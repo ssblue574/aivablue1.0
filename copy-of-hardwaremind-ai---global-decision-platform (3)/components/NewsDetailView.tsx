@@ -3,6 +3,7 @@ import { ArrowLeft, Calendar, Share2, ExternalLink, Clock, User } from 'lucide-r
 import { clsx } from 'clsx';
 import { NewsItem, Language } from '../data';
 import { useTheme } from '../ThemeContext';
+import { EditorialDepthView } from './EditorialDepthView';
 
 interface NewsDetailViewProps {
     news: NewsItem | null;
@@ -16,6 +17,10 @@ export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t,
     const isDark = theme === 'dark';
 
     if (!news) return null;
+    if (import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW && news.editorialDepth) {
+        return <EditorialDepthView key={news.id} articleId={news.id} depthArticle={news.editorialDepth}
+            isDark={isDark} onBack={onBack} />;
+    }
 
     const paragraphs = news.description.split('\n').filter(p => p.trim().length > 0);
     const summary = paragraphs[0] || news.description;

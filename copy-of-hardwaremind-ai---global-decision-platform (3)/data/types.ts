@@ -204,6 +204,7 @@ export interface NewsItem {
     source?: string;
     readMoreUrl?: string;
     editorialInsight?: string;
+    editorialDepth?: import('./editorialDepthPreview').EditorialDepthArticle;
     editorialChannel?: 'frontier' | 'startup';
     tags?: string[];
     stage?: NewsStage;

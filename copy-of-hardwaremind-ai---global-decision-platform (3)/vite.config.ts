@@ -5,11 +5,31 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({ mode }) => {
     return {
       base: './',
+      define: {
+        'import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW': JSON.stringify(
+          process.env.CONTEXT === 'deploy-preview' && process.env.REVIEW_ID === '1'
+        ),
+      },
       server: {
         port: 3000,
         host: '0.0.0.0',
       },
-      plugins: [react()],
+      plugins: [
+        react(),
+        {
+          name: 'editorial-review-script-policy',
+          transformIndexHtml: {
+            order: 'pre',
+            handler(html) {
+              if (process.env.CONTEXT !== 'deploy-preview' || process.env.REVIEW_ID !== '1') return html;
+              return html
+                .replace(/<script[^>]*src="https:\/\/(?:cdn\.tailwindcss\.com|unpkg\.com)[^"]*"[^>]*><\/script>/g, '')
+                .replace(/<script>\s*tailwind\.config\s*=[\s\S]*?<\/script>/, '')
+                .replace('<head>', "<head>\n    <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'\">");
+            },
+          },
+        },
+      ],
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
