@@ -1,4 +1,5 @@
 import path from 'path';
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -17,7 +18,15 @@ export default defineConfig(({ mode }) => {
       plugins: [
         react(),
         {
-          name: 'editorial-review-script-policy',
+          name: 'editorial-review-preview',
+          generateBundle() {
+            if (process.env.CONTEXT !== 'deploy-preview' || process.env.REVIEW_ID !== '1') return;
+            this.emitFile({
+              type: 'asset',
+              fileName: 'editorial-review.json',
+              source: readFileSync(path.join(__dirname, 'data/editorialDepthPreview.enc.json'), 'utf8'),
+            });
+          },
           transformIndexHtml: {
             order: 'pre',
             handler(html) {

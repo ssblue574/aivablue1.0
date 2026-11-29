@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, Bookmark, Heart, MessageCircle, Share2 } from 'lucide-react';
-import type { EditorialDepthArticle } from '../data/editorialDepthPreview';
+import type { EditorialDepthArticle, EditorialFigure, EditorialText } from '../data/editorialDepthPreview';
 import { publicEditorialShareUrl } from '../data/editorialShare';
 import { ArticleDiscussion } from './ArticleDiscussion';
 import './EditorialDepthView.css';
@@ -17,18 +17,23 @@ function useArticleToggle(articleId: string, action: 'like' | 'bookmark') {
     }] as const;
 }
 
-function ArticleFigure({ figure }: { figure: EditorialDepthArticle['sections'][number]['figure'] }) {
+function LinkedText({ parts }: { parts: EditorialText }) {
+    return <>{parts.map((part, index) => typeof part === 'string'
+        ? part : <a key={index} href={part.href}>{part.text}</a>)}</>;
+}
+
+function ArticleFigure({ figure }: { figure: EditorialFigure }) {
     const [expanded, setExpanded] = useState(false);
     return (
         <figure>
             <div className="depth-figure-scroll" role={expanded ? 'region' : undefined}
                 tabIndex={expanded ? 0 : undefined} aria-label={expanded ? figure.title : undefined}>
-                <img className={expanded ? 'depth-figure-expanded' : undefined} width={640} height={312}
+                <img className={expanded ? 'depth-figure-expanded' : undefined} width={figure.width} height={figure.height}
                     src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(figure.svg)}`}
-                    alt={`${figure.title}。${figure.description}`} />
+                    alt={figure.title} />
             </div>
             <figcaption>
-                {figure.before}<a href={figure.source[0]}>{figure.source[1]}</a>{figure.after}
+                <LinkedText parts={figure.caption} />
             </figcaption>
             <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
                 {expanded ? '还原图片' : '放大图片'}
@@ -72,21 +77,27 @@ export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, 
         <article className={`editorial-depth${isDark ? ' editorial-depth-dark' : ''}`} lang="zh-CN">
             <button type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />返回</button>
             <header>
-                <p className="depth-meta">前沿情报 · <time dateTime="2026-11-28T04:00:00+09:00">2026 年 11 月 28 日</time> · NIMS、东京理科大学</p>
+                <p className="depth-meta">
+                    {depthArticle.channel === 'frontier' ? '前沿情报' : '初创雷达'} ·{' '}
+                    <time dateTime={depthArticle.datePrecision === 'day' ? depthArticle.dateLabel : depthArticle.occurredAt}>
+                        {depthArticle.dateLabel}
+                    </time>{' · '}{depthArticle.source}
+                </p>
                 <h1>{depthArticle.title}</h1>
                 <p className="depth-dek">{depthArticle.lead}</p>
             </header>
             {depthArticle.sections.map(section => (
                 <section key={section.heading}>
                     <h2>{section.heading}</h2>
-                    {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-                    <ArticleFigure figure={section.figure} />
+                    {section.blocks.map((block, index) => block.kind === 'figure'
+                        ? <ArticleFigure key={index} figure={block} />
+                        : <p key={index}><LinkedText parts={block.content} /></p>)}
                 </section>
             ))}
             <section className="depth-sources">
                 <h2>原始来源与核验范围</h2>
-                <ol>{depthArticle.sources.map(({ link, note }) => (
-                    <li key={link[0]}><a href={link[0]}>{link[1]}</a>{note}</li>
+                <ol>{depthArticle.sources.map((source, index) => (
+                    <li key={index}><LinkedText parts={source} /></li>
                 ))}</ol>
             </section>
             <aside className="depth-analysis" aria-labelledby="depth-analysis">

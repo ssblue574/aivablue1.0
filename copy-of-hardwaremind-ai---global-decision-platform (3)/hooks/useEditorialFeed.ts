@@ -19,10 +19,9 @@ export function useEditorialFeed(lang: Language) {
     }, []);
     const visibleDocument = useMemo(() => {
         if (!depth) return document;
-        const [article] = depth.feed.articles;
         return {
             ...document,
-            articles: [...document.articles.filter(item => item.id !== article.id), article],
+            articles: [...document.articles.filter(item => !Object.hasOwn(depth.articles, item.id)), ...depth.feed.articles],
         };
     }, [document, depth]);
     useEffect(() => {
@@ -49,10 +48,12 @@ export function useEditorialFeed(lang: Language) {
         const timer = window.setTimeout(() => setNow(Date.now()), Math.min(2_147_483_647, Math.max(1, boundary - Date.now())));
         return () => window.clearTimeout(timer);
     }, [visibleDocument, now]);
-    return useMemo(() => {
+    const newsFeed = useMemo(() => {
         const stories = editorialStories(visibleDocument, lang, now);
         if (!depth) return stories;
-        const [article] = depth.feed.articles;
-        return stories.map(story => story.id === article.id ? { ...story, editorialDepth: depth.article } : story);
+        return stories.map(story => Object.hasOwn(depth.articles, story.id)
+            ? { ...story, editorialDepth: depth.articles[story.id] }
+            : story);
     }, [visibleDocument, lang, now, depth]);
+    return { newsFeed, previewQuickNote: depth?.quickNote };
 }

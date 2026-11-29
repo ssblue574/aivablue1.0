@@ -385,7 +385,7 @@ const AppContent: React.FC = () => {
     syncStatus, lastSynced
   } = useAppLogic(lang, t, toast);
 
-  const newsFeed = useEditorialFeed(lang);
+  const { newsFeed, previewQuickNote } = useEditorialFeed(lang);
 
   // Helper to handle product view navigation
   const handleViewProduct = (p: Product) => {
@@ -751,7 +751,7 @@ const AppContent: React.FC = () => {
               } />
 
               <Route path="/keynote" element={
-                <KeynoteView t={t} keynotes={keynoteItems} />
+                <KeynoteView t={t} keynotes={keynoteItems} previewQuickNote={previewQuickNote} />
               } />
 
               <Route path="/products" element={

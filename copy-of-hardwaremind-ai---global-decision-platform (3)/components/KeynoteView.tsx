@@ -7,12 +7,15 @@ import { storageService } from '../services/storageService';
 import { GlassmorphicCard } from './GlassmorphicCard';
 import { useInteractionFeedback } from '../hooks/useInteractionFeedback';
 
+import type { EditorialQuickNote } from '../data/editorialDepthPreview';
+
 interface KeynoteViewProps {
+    previewQuickNote?: EditorialQuickNote;
     t: (key: any) => string;
     keynotes: KeynoteItem[];
 }
 
-export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
+export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, previewQuickNote }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const [activeKeynote, setActiveKeynote] = useState<KeynoteItem | null>(null);
@@ -177,6 +180,15 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
         }
     };
 
+    const quickNote = previewQuickNote && (
+        <article className="border border-black/10 dark:border-white/20 rounded-xl p-5 mb-6 text-left" id={previewQuickNote.id}>
+            <p className="text-sm opacity-80"><time dateTime={previewQuickNote.date}>{previewQuickNote.date}</time> · 活动快讯</p>
+            <h2 className="text-lg font-bold my-2">{previewQuickNote.title}</h2>
+            <p className="mb-3">{previewQuickNote.summary}</p>
+            <a className="underline" href={previewQuickNote.officialUrl} target="_blank" rel="noreferrer">查看主办方活动通知</a>
+        </article>
+    );
+
     if (!activeKeynote) {
         return (
             <div className={clsx("min-h-screen flex items-center justify-center", isDark ? "bg-black" : "bg-gray-50")}>
@@ -187,7 +199,8 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
                     <h2 className={clsx("text-4xl font-bold mb-4 tracking-tight", isDark ? "text-white" : "text-black")}>
                         {t('section_keynote_title')}
                     </h2>
-                    <p className={clsx("text-lg mb-2", isDark ? "text-white/60" : "text-black/60")}>{t('keynote_empty')}</p>
+                    {quickNote}
+                    {!quickNote && <p className={clsx("text-lg mb-2", isDark ? "text-white/60" : "text-black/60")}>{t('keynote_empty')}</p>}
                     <p className={clsx("text-sm", isDark ? "text-white/40" : "text-gray-500")}>
                         {t('home_date_format') === 'zh-CN' ? '请稍后再来查看最新发布会' : 'Please check back later for the latest keynotes'}
                     </p>
@@ -211,6 +224,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
     return (
         <div className={clsx("min-h-screen", isDark ? "bg-black" : "bg-gray-50")}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-24">
+                {quickNote}
                 {/* Header */}
                 <div className="mb-6">
                     <div className="border-l-4 border-[#FF4D00] pl-4 mb-4">
