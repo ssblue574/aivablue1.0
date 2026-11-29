@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, Bookmark, Heart, MessageCircle, Share2 } from 'lucide-react';
 import type { EditorialDepthArticle, EditorialFigure, EditorialText } from '../data/editorialDepthPreview';
 import { publicEditorialShareUrl } from '../data/editorialShare';
+import { editorialArtFor } from '../data/editorialArt';
 import { ArticleDiscussion } from './ArticleDiscussion';
 import './EditorialDepthView.css';
 
@@ -42,6 +43,16 @@ function ArticleFigure({ figure }: { figure: EditorialFigure }) {
     );
 }
 
+function EditorialPlate({ plate, cover = false }: {
+    plate: { src: string; alt: string; caption: string };
+    cover?: boolean;
+}) {
+    return <figure className={'depth-plate' + (cover ? ' depth-cover' : '')}>
+        <img src={plate.src} alt={plate.alt} decoding="async" loading={cover ? 'eager' : 'lazy'} />
+        <figcaption><span>{plate.caption}</span><small>Aiva · AI 概念配图</small></figcaption>
+    </figure>;
+}
+
 export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, isDark, backLabel = '返回' }: {
     articleId: string;
     depthArticle: EditorialDepthArticle;
@@ -55,6 +66,7 @@ export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, 
     const [showShare, setShowShare] = useState(false);
     const [shareStatus, setShareStatus] = useState('');
     const comments = useRef<HTMLElement>(null);
+    const art = editorialArtFor(articleId);
     const shareUrl = publicEditorialShareUrl(articleId);
 
     async function share(method: 'system' | 'copy') {
@@ -75,24 +87,26 @@ export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, 
     }
 
     return (
-        <article className={`editorial-depth${isDark ? ' editorial-depth-dark' : ''}`} lang="zh-CN">
+        <article className={`editorial-depth${isDark ? ' editorial-depth-dark' : ''}`} data-tone={art?.tone} lang="zh-CN">
             <button type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />{backLabel}</button>
             <header>
+                <div className="depth-mast"><b>Aiva</b><span>{depthArticle.channel === 'frontier' ? '前沿情报' : '初创雷达'}</span></div>
+                <h1>{depthArticle.title}</h1>
                 <p className="depth-meta">
-                    {depthArticle.channel === 'frontier' ? '前沿情报' : '初创雷达'} ·{' '}
                     <time dateTime={depthArticle.datePrecision === 'day' ? depthArticle.dateLabel : depthArticle.occurredAt}>
                         {depthArticle.dateLabel}
                     </time>{' · '}{depthArticle.source}
                 </p>
-                <h1>{depthArticle.title}</h1>
+                {art && <EditorialPlate plate={art.cover} cover />}
                 <p className="depth-dek">{depthArticle.lead}</p>
             </header>
-            {depthArticle.sections.map(section => (
-                <section key={section.heading}>
+            {depthArticle.sections.map((section, sectionIndex) => (
+                <section className="depth-story-section" key={section.heading}>
                     <h2>{section.heading}</h2>
                     {section.blocks.map((block, index) => block.kind === 'figure'
                         ? <ArticleFigure key={index} figure={block} />
                         : <p key={index}><LinkedText parts={block.content} /></p>)}
+                    {art && sectionIndex === 0 && <EditorialPlate plate={art.detail} />}
                 </section>
             ))}
             <section className="depth-sources">

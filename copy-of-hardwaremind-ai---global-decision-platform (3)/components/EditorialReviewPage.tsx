@@ -8,6 +8,7 @@ import {
 } from '../data/editorialReviewEntry';
 import { editorialReviewPath } from '../data/editorialReviewAccess';
 import { EditorialDepthView } from './EditorialDepthView';
+import { editorialArtFor } from '../data/editorialArt';
 import './EditorialReviewPage.css';
 
 type Result = Awaited<ReturnType<typeof loadEditorialReviewEntry>>;
@@ -80,8 +81,10 @@ export function EditorialReviewPage({ onSignIn }: { onSignIn: () => void }) {
                     <ul>
                         {ready.preview.feed.articles.map(({ id }) => {
                             const story = ready.preview.articles[id];
+                            const art = editorialArtFor(id);
                             return <li key={id}>
                                 <Link to={listPath + '/read/' + id}>
+                                    {art && <img src={art.cover.src} alt="" />}
                                     <span>{story.channel === 'frontier' ? '前沿情报' : '初创雷达'}</span>
                                     <strong>{story.title}</strong>
                                 </Link>

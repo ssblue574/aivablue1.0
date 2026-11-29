@@ -32,3 +32,11 @@
 .editorial-review-list li a strong { font-size: 1.2rem; line-height: 1.45; }
 .editorial-review-list p a, .editorial-review-list button { color: #11675c; text-decoration: underline; }
 .editorial-review-list :focus-visible { outline: 2px solid #11675c; outline-offset: 3px; }
+.editorial-review { background: #fafaf8; color: #202124; }
+.editorial-review-list { width: min(100%, 1030px); }
+.editorial-review-list h1 { letter-spacing: -.045em; }
+.editorial-review-list ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 24px; }
+.editorial-review-list li a { height: 100%; align-content: start; gap: 8px; padding: 0 0 18px; border: 0; border-bottom: 1px solid #d6d8d6; border-radius: 0; background: transparent; }
+.editorial-review-list li img { width: 100%; aspect-ratio: 1.8; object-fit: cover; margin-bottom: 5px; }
+.editorial-review-list li a span { color: #565e59; font-size: .8rem; }
+.editorial-review-list li a strong { font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 650; letter-spacing: -.03em; text-wrap: balance; }
