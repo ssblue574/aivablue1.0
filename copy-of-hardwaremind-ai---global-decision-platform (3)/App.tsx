@@ -76,6 +76,7 @@ interface ProductDetailRouteProps {
 }
 
 interface NewsDetailRouteProps {
+  onSignIn: () => void;
   newsFeed: NewsItem[];
   t: (key: any) => string;
   lang: Language;
@@ -132,7 +133,7 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   );
 };
 
-const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, t, lang }) => {
+const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, t, lang, onSignIn }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const news = newsFeed.find(n => n.id === id);
@@ -151,6 +152,7 @@ const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, t, lang }) 
   return (
     <NewsDetailView
       news={news}
+      onSignIn={onSignIn}
       onBack={() => {
         if (window.history.length > 1) navigate(-1);
         else navigate('/');
@@ -220,6 +222,13 @@ const AppContent: React.FC = () => {
   const [authOtp, setAuthOtp] = useState('');
   const [isAuthSending, setIsAuthSending] = useState(false);
   const [authMessage, setAuthMessage] = useState('');
+
+  function openSignIn() {
+    setAuthStep('email');
+    setAuthOtp('');
+    setAuthMessage('');
+    setIsAuthModalOpen(true);
+  }
 
   // Translation Helper
   const t = (key: keyof typeof TRANSLATIONS.en) => TRANSLATIONS[lang][key];
@@ -710,12 +719,7 @@ const AppContent: React.FC = () => {
         onToggleChat={() => setIsChatOpen(prev => !prev)}
         t={t}
         currentUser={currentUser}
-        onLoginClick={() => {
-          setIsAuthModalOpen(true);
-          setAuthStep('email');
-          setAuthOtp('');
-          setAuthMessage('');
-        }}
+        onLoginClick={openSignIn}
         onLogout={handleLogout}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -895,6 +899,7 @@ const AppContent: React.FC = () => {
               {/* Dynamic News Detail Route - Supports /news/:id */}
               <Route path="/news/:id" element={
                 <NewsDetailRoute
+                  onSignIn={openSignIn}
                   newsFeed={newsFeed}
                   t={t}
                   lang={lang}

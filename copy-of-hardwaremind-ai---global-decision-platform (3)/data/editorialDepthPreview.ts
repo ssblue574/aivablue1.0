@@ -1,5 +1,6 @@
 import { parseEditorialDocument, type EditorialDocument } from './editorialFeed';
 import sealedPayload from './editorialDepthPreview.enc.json';
+import { editorialReviewStorageKey, readEditorialReviewKey } from './editorialReviewAccess';
 
 export interface EditorialDepthArticle {
     title: string;
@@ -20,8 +21,6 @@ export interface EditorialDepthArticle {
     sources: { link: [string, string]; note: string }[];
 }
 
-const reviewKeyStorage = 'aiva:editorial:preview-key';
-const keyPattern = /^[0-9a-f]{64}$/;
 
 export async function openEditorialDepthPreview(): Promise<{
     article: EditorialDepthArticle;
@@ -29,8 +28,8 @@ export async function openEditorialDepthPreview(): Promise<{
 } | null> {
     const url = new URL(window.location.href);
     const keyFromLink = /^#review=([0-9a-f]{64})$/.exec(url.hash)?.[1];
-    const keyText = keyFromLink ?? sessionStorage.getItem(reviewKeyStorage);
-    if (!keyText || !keyPattern.test(keyText)) return null;
+    const keyText = keyFromLink ?? readEditorialReviewKey();
+    if (!keyText) return null;
 
     const rawKey = Uint8Array.from(keyText.match(/../g) ?? [], byte => Number.parseInt(byte, 16));
     const key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
@@ -43,7 +42,7 @@ export async function openEditorialDepthPreview(): Promise<{
     if (feed?.articles.length !== 1) return null;
 
     if (keyFromLink) {
-        sessionStorage.setItem(reviewKeyStorage, keyFromLink);
+        sessionStorage.setItem(editorialReviewStorageKey, keyFromLink);
         url.hash = '';
         history.replaceState(history.state, '', url);
     }

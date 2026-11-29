@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, Bookmark, Heart, MessageCircle, Share2 } from 'lucide-react';
 import type { EditorialDepthArticle } from '../data/editorialDepthPreview';
 import { publicEditorialShareUrl } from '../data/editorialShare';
+import { ArticleDiscussion } from './ArticleDiscussion';
 import './EditorialDepthView.css';
 
 function useArticleToggle(articleId: string, action: 'like' | 'bookmark') {
@@ -36,10 +37,11 @@ function ArticleFigure({ figure }: { figure: EditorialDepthArticle['sections'][n
     );
 }
 
-export function EditorialDepthView({ articleId, depthArticle, onBack, isDark }: {
+export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, isDark }: {
     articleId: string;
     depthArticle: EditorialDepthArticle;
     onBack: () => void;
+    onSignIn: () => void;
     isDark: boolean;
 }) {
     const [liked, toggleLike] = useArticleToggle(articleId, 'like');
@@ -122,7 +124,7 @@ export function EditorialDepthView({ articleId, depthArticle, onBack, isDark }: 
             </div>
             <section ref={comments} className="depth-comments" tabIndex={-1} aria-labelledby="depth-comments">
                 <h2 id="depth-comments">用户评论</h2>
-                <p>此预览尚未接入文章评论服务，暂时无法读取或提交评论。</p>
+                <ArticleDiscussion articleId={articleId} onSignIn={onSignIn} />
             </section>
         </article>
     );

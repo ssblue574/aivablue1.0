@@ -9,18 +9,19 @@ import { publicEditorialShareUrl } from '../data/editorialShare';
 interface NewsDetailViewProps {
     news: NewsItem | null;
     onBack: () => void;
+    onSignIn: () => void;
     t: (key: any) => string;
     lang: Language;
 }
 
-export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t, lang }) => {
+export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, onSignIn, t, lang }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
 
     if (!news) return null;
     if (import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW && news.editorialDepth) {
         return <EditorialDepthView key={news.id} articleId={news.id} depthArticle={news.editorialDepth}
-            isDark={isDark} onBack={onBack} />;
+            isDark={isDark} onBack={onBack} onSignIn={onSignIn} />;
     }
 
     const shareUrl = publicEditorialShareUrl(news.id);
