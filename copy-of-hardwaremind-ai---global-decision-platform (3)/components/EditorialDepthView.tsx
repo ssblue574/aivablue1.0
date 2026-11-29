@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, Bookmark, Heart, MessageCircle, Share2 } from 'lucide-react';
 import type { EditorialDepthArticle } from '../data/editorialDepthPreview';
+import { publicEditorialShareUrl } from '../data/editorialShare';
 import './EditorialDepthView.css';
 
 function useArticleToggle(articleId: string, action: 'like' | 'bookmark') {
@@ -46,22 +47,21 @@ export function EditorialDepthView({ articleId, depthArticle, onBack, isDark }: 
     const [showShare, setShowShare] = useState(false);
     const [shareStatus, setShareStatus] = useState('');
     const comments = useRef<HTMLElement>(null);
+    const shareUrl = publicEditorialShareUrl(articleId);
 
     async function share(method: 'system' | 'copy') {
+        if (!shareUrl) return;
         setShareStatus('');
         try {
-            const url = new URL(window.location.href);
-            const reviewKey = sessionStorage.getItem('aiva:editorial:preview-key');
-            if (reviewKey) url.hash = 'review=' + reviewKey;
             if (method === 'system') {
-                await navigator.share({ title: depthArticle.title, url: url.href });
+                await navigator.share({ url: shareUrl });
                 return;
             }
-            await navigator.clipboard.writeText(url.href);
+            await navigator.clipboard.writeText(shareUrl);
             setShareStatus('文章链接已复制');
         } catch (error) {
             if (!(error instanceof DOMException && error.name === 'AbortError')) {
-                setShareStatus('无法打开分享，请复制地址栏链接。');
+                setShareStatus('暂时无法分享，请重试。');
             }
         }
     }
@@ -108,12 +108,15 @@ export function EditorialDepthView({ articleId, depthArticle, onBack, isDark }: 
                 </button>
                 {showShare && (
                     <div id="depth-share" className="depth-share-options">
-                        <p>审阅链接包含访问密钥，请只转给有权审阅的人。</p>
-                        {typeof navigator.share === 'function' && (
-                            <button type="button" onClick={() => void share('system')}>系统分享</button>
-                        )}
-                        <button type="button" onClick={() => void share('copy')}>复制链接</button>
-                        {shareStatus && <p role="status">{shareStatus}</p>}
+                        {shareUrl ? (
+                            <>
+                                {typeof navigator.share === 'function' && (
+                                    <button type="button" onClick={() => void share('system')}>系统分享</button>
+                                )}
+                                <button type="button" onClick={() => void share('copy')}>复制链接</button>
+                                {shareStatus && <p role="status">{shareStatus}</p>}
+                            </>
+                        ) : <p role="status">文章尚未公开</p>}
                     </div>
                 )}
             </div>

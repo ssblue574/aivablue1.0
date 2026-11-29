@@ -4,6 +4,7 @@ import { clsx } from 'clsx';
 import { NewsItem, Language } from '../data';
 import { useTheme } from '../ThemeContext';
 import { EditorialDepthView } from './EditorialDepthView';
+import { publicEditorialShareUrl } from '../data/editorialShare';
 
 interface NewsDetailViewProps {
     news: NewsItem | null;
@@ -22,6 +23,7 @@ export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t,
             isDark={isDark} onBack={onBack} />;
     }
 
+    const shareUrl = publicEditorialShareUrl(news.id);
     const paragraphs = news.description.split('\n').filter(p => p.trim().length > 0);
     const summary = paragraphs[0] || news.description;
     const restParagraphs = paragraphs.slice(1);
@@ -153,9 +155,9 @@ export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t,
                         ))}
                     </div>
                     <div className="flex gap-3">
-                        {typeof navigator.share === 'function' && (
+                        {shareUrl && typeof navigator.share === 'function' && (
                             <button type="button" aria-label={lang === 'zh' ? '分享' : 'Share'}
-                                onClick={() => { void navigator.share({ title: news.title, url: window.location.href }).catch(() => {}); }}
+                                onClick={() => { void navigator.share({ url: shareUrl }).catch(() => {}); }}
                                 className={clsx("p-3 rounded-full border transition-colors", isDark ? "border-white/20 hover:bg-white/10" : "border-black/10 hover:bg-black/5")}>
                                 <Share2 size={20} />
                             </button>
