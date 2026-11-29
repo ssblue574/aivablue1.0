@@ -4,12 +4,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
+    const editorialPreview = process.env.CONTEXT === 'deploy-preview' && process.env.REVIEW_ID === '1';
     return {
-      base: './',
+      base: editorialPreview ? '/' : './',
       define: {
-        'import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW': JSON.stringify(
-          process.env.CONTEXT === 'deploy-preview' && process.env.REVIEW_ID === '1'
-        ),
+        'import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW': JSON.stringify(editorialPreview),
       },
       server: {
         port: 3000,
@@ -20,21 +19,26 @@ export default defineConfig(({ mode }) => {
         {
           name: 'editorial-review-preview',
           generateBundle() {
-            if (process.env.CONTEXT !== 'deploy-preview' || process.env.REVIEW_ID !== '1') return;
+            if (!editorialPreview) return;
             this.emitFile({
               type: 'asset',
               fileName: 'editorial-review.json',
               source: readFileSync(path.join(__dirname, 'data/editorialDepthPreview.enc.json'), 'utf8'),
             });
+            this.emitFile({
+              type: 'asset',
+              fileName: 'editorial-review-access.json',
+              source: readFileSync(path.join(__dirname, 'data/editorialReviewEntry.enc.json'), 'utf8'),
+            });
           },
           transformIndexHtml: {
             order: 'pre',
             handler(html) {
-              if (process.env.CONTEXT !== 'deploy-preview' || process.env.REVIEW_ID !== '1') return html;
+              if (!editorialPreview) return html;
               return html
                 .replace(/<script[^>]*src="https:\/\/(?:cdn\.tailwindcss\.com|unpkg\.com)[^"]*"[^>]*><\/script>/g, '')
                 .replace(/<script>\s*tailwind\.config\s*=[\s\S]*?<\/script>/, '')
-                .replace('<head>', "<head>\n    <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'\">");
+                .replace('<head>', "<head>\n    <meta name=\"referrer\" content=\"no-referrer\">\n    <meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'\">");
             },
           },
         },

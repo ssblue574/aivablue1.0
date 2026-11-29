@@ -1,3 +1,4 @@
+export const editorialReviewPath = '/editorial-review';
 export const editorialReviewStorageKey = 'aiva:editorial:preview-key';
 const editorialReviewKeyPattern = /^[0-9a-f]{64}$/;
 

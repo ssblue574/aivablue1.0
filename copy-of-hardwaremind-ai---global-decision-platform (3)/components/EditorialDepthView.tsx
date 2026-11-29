@@ -42,10 +42,11 @@ function ArticleFigure({ figure }: { figure: EditorialFigure }) {
     );
 }
 
-export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, isDark }: {
+export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, isDark, backLabel = '返回' }: {
     articleId: string;
     depthArticle: EditorialDepthArticle;
     onBack: () => void;
+    backLabel?: string;
     onSignIn: () => void;
     isDark: boolean;
 }) {
@@ -75,7 +76,7 @@ export function EditorialDepthView({ articleId, depthArticle, onBack, onSignIn, 
 
     return (
         <article className={`editorial-depth${isDark ? ' editorial-depth-dark' : ''}`} lang="zh-CN">
-            <button type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />返回</button>
+            <button type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />{backLabel}</button>
             <header>
                 <p className="depth-meta">
                     {depthArticle.channel === 'frontier' ? '前沿情报' : '初创雷达'} ·{' '}

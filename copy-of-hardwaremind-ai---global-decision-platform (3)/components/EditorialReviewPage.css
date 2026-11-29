@@ -1,0 +1,34 @@
+.editorial-review {
+    min-height: 100dvh;
+    background: #f5f8f5;
+    color: #142c30;
+    font-family: system-ui, "PingFang SC", sans-serif;
+}
+.editorial-review-list {
+    box-sizing: border-box;
+    width: min(100%, 680px);
+    margin: auto;
+    padding: clamp(32px, 9vw, 72px) clamp(16px, 6vw, 40px);
+}
+.editorial-review-list h1 {
+    margin: 0 0 24px;
+    font-size: clamp(1.65rem, 5.5vw, 2.4rem);
+    font-weight: 750;
+    line-height: 1.2;
+}
+.editorial-review-list p { margin: 12px 0; line-height: 1.7; }
+.editorial-review-list ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.editorial-review-list li a {
+    display: grid;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid #cad9d3;
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+}
+.editorial-review-list li a span { color: #11675c; font-size: .875rem; }
+.editorial-review-list li a strong { font-size: 1.2rem; line-height: 1.45; }
+.editorial-review-list p a, .editorial-review-list button { color: #11675c; text-decoration: underline; }
+.editorial-review-list :focus-visible { outline: 2px solid #11675c; outline-offset: 3px; }

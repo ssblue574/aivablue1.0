@@ -12,6 +12,7 @@ import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { NewsDetailView } from './components/NewsDetailView';
+import { editorialReviewPath } from './data/editorialReviewAccess';
 import { FavoritesView } from './components/FavoritesView';
 import { ProfileView } from './components/ProfileView';
 import { useAppLogic } from './hooks/useAppLogic';
@@ -47,6 +48,7 @@ import { WifiOff, Wifi, Search as SearchIcon, Command } from 'lucide-react';
 
 // Lazy load large view components for better performance
 const ProductsView = lazy(() => import('./components/ProductsView').then(m => ({ default: m.ProductsView })));
+const EditorialReviewPage = lazy(() => import('./components/EditorialReviewPage').then(m => ({ default: m.EditorialReviewPage })));
 const KeynoteView = lazy(() => import('./components/KeynoteView').then(m => ({ default: m.KeynoteView })));
 const CommunityView = lazy(() => import('./components/CommunityView').then(m => ({ default: m.CommunityView })));
 const MilestonesView = lazy(() => import('./components/MilestonesView').then(m => ({ default: m.MilestonesView })));
@@ -168,6 +170,8 @@ const AppContent: React.FC = () => {
   const isDark = theme === 'dark';
   const navigate = useNavigate();
   const location = useLocation();
+  const isEditorialReview = import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW
+    && (location.pathname === editorialReviewPath || location.pathname.startsWith(editorialReviewPath + '/'));
 
   // Auto theme switching
   useAutoTheme(true);
@@ -253,10 +257,11 @@ const AppContent: React.FC = () => {
 
   // Global page view tracking on route change
   useEffect(() => {
+    if (isEditorialReview) return;
     logEvent('page_view', {
       path: location.pathname,
     });
-  }, [location.pathname]);
+  }, [isEditorialReview, location.pathname]);
 
   // Handle online/offline status changes
   useEffect(() => {
@@ -557,6 +562,12 @@ const AppContent: React.FC = () => {
   };
 
   return (
+    <>
+      {isEditorialReview ? (
+        <Suspense fallback={<main lang="zh-CN"><p role="status">正在打开审阅入口…</p></main>}>
+          <EditorialReviewPage onSignIn={openSignIn} />
+        </Suspense>
+      ) : (
     <div className={clsx(
       "w-screen min-h-screen overflow-x-hidden font-sans transition-colors duration-300",
       isDark ? "bg-black text-white" : "bg-[#f5f5f7] text-[#1d1d1f]"
@@ -1043,6 +1054,9 @@ const AppContent: React.FC = () => {
         </form>
       </div>
 
+    </div>
+      )}
+
       {/* Auth Modal */}
       <FuturisticModal
         isOpen={isAuthModalOpen}
@@ -1146,7 +1160,7 @@ const AppContent: React.FC = () => {
           </form>
         </div>
       </FuturisticModal>
-    </div>
+    </>
   );
 };
 

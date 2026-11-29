@@ -33,17 +33,8 @@ export type EditorialQuickNote = {
     officialUrl: string;
 };
 
-export async function openEditorialDepthPreview(): Promise<{
-    articles: Record<string, EditorialDepthArticle>;
-    feed: EditorialDocument;
-    quickNote: EditorialQuickNote;
-} | null> {
-    const url = new URL(window.location.href);
-    const keyFromLink = /^#review=([0-9a-f]{64})$/.exec(url.hash)?.[1];
-    const keyText = keyFromLink ?? readEditorialReviewKey();
-    if (!keyText) return null;
-
-    const response = await fetch('/editorial-review.json', { credentials: 'omit', redirect: 'error' });
+export async function decryptEditorialEnvelope(path: string, keyText: string, signal?: AbortSignal) {
+    const response = await fetch(path, { credentials: 'omit', redirect: 'error', cache: 'no-store', signal });
     if (!response.ok || !response.headers.get('content-type')?.startsWith('application/json')) return null;
     const envelope = await response.json();
     const rawKey = Uint8Array.from(keyText.match(/../g) ?? [], byte => Number.parseInt(byte, 16));
@@ -52,14 +43,32 @@ export async function openEditorialDepthPreview(): Promise<{
     const data = await crypto.subtle.decrypt(
         { name: 'AES-GCM', iv: toBytes(envelope.iv) }, key, toBytes(envelope.ciphertext)
     );
-    const payload = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data));
-    const feed = parseEditorialDocument(payload.feed);
-    if (!feed?.articles.length || feed.articles.some(article => !payload.articles?.[article.id])) return null;
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data));
+}
 
-    if (keyFromLink) {
-        sessionStorage.setItem(editorialReviewStorageKey, keyFromLink);
-        url.hash = '';
-        history.replaceState(history.state, '', url);
-    }
+export async function loadEditorialDepthPreview(keyText: string, signal?: AbortSignal): Promise<{
+    articles: Record<string, EditorialDepthArticle>;
+    feed: EditorialDocument;
+    quickNote: EditorialQuickNote;
+} | null> {
+    const payload = await decryptEditorialEnvelope('/editorial-review.json', keyText, signal);
+    const feed = payload ? parseEditorialDocument(payload.feed) : null;
+    if (!feed?.articles.length || feed.articles.some(article => !payload.articles?.[article.id])) return null;
     return { articles: payload.articles, feed, quickNote: payload.quickNote };
+}
+
+export async function openEditorialDepthPreview() {
+    const url = new URL(window.location.href);
+    const keyFromLink = /^#review=([0-9a-f]{64})$/.exec(url.hash)?.[1];
+    const keyText = keyFromLink ?? readEditorialReviewKey();
+    if (!keyText) return null;
+    const preview = await loadEditorialDepthPreview(keyText);
+    if (preview && keyFromLink) {
+        try {
+            sessionStorage.setItem(editorialReviewStorageKey, keyFromLink);
+            url.hash = '';
+            history.replaceState(history.state, '', url);
+        } catch { /* Keep the link available when storage is unavailable. */ }
+    }
+    return preview;
 }

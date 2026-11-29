@@ -65,6 +65,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const { pathname } = new URL(event.request.url);
+  if (pathname === '/editorial-review' || pathname.startsWith('/editorial-review/') ||
+      pathname === '/editorial-review.json' || pathname === '/editorial-review-access.json') {
+    return;
+  }
+
   if (shouldBypassCache(event.request.url)) {
     event.respondWith(fetch(event.request));
     return;

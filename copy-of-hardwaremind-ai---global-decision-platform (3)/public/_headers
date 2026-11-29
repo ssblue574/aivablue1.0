@@ -1,3 +1,19 @@
 /editorial-feed.json
   Cache-Control: no-cache, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
+
+/editorial-review
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+
+/editorial-review/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+
+/editorial-review-access.json
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
