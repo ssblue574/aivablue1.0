@@ -6,13 +6,33 @@ import { CommunityPost } from '../data';
 // VITE_SUPABASE_URL=https://your-project.supabase.co
 // VITE_SUPABASE_ANON_KEY=your-anon-key
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+function origin(value: string | undefined): string | undefined {
+  try {
+    if (!value) return undefined;
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return undefined;
+    return url.origin;
+  } catch {
+    return undefined;
+  }
+}
+
+const productionUrl = import.meta.env.VITE_SUPABASE_URL;
+const previewUrl = import.meta.env.VITE_PREVIEW_SUPABASE_URL;
+const previewKey = import.meta.env.VITE_PREVIEW_SUPABASE_ANON_KEY;
+const previewOrigin = origin(previewUrl);
+const isolatedPreview = import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW
+  && Boolean(previewOrigin && previewKey && previewOrigin !== origin(productionUrl));
+
+const supabaseUrl = isolatedPreview ? previewUrl : productionUrl;
+const supabaseKey = isolatedPreview ? previewKey : import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 // Fallback if not configured (so app doesn't crash, just warns)
 export const supabase = (supabaseUrl && supabaseKey)
   ? createClient(supabaseUrl, supabaseKey)
   : null;
+
+export const articleDiscussionClient = isolatedPreview ? supabase : null;
 
 export const cloudService = {
   // Posts

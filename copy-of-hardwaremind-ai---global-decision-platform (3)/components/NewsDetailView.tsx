@@ -3,20 +3,28 @@ import { ArrowLeft, Calendar, Share2, ExternalLink, Clock, User } from 'lucide-r
 import { clsx } from 'clsx';
 import { NewsItem, Language } from '../data';
 import { useTheme } from '../ThemeContext';
+import { EditorialDepthView } from './EditorialDepthView';
+import { publicEditorialShareUrl } from '../data/editorialShare';
 
 interface NewsDetailViewProps {
     news: NewsItem | null;
     onBack: () => void;
+    onSignIn: () => void;
     t: (key: any) => string;
     lang: Language;
 }
 
-export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t, lang }) => {
+export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, onSignIn, t, lang }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
 
     if (!news) return null;
+    if (import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW && news.editorialDepth) {
+        return <EditorialDepthView key={news.id} articleId={news.id} depthArticle={news.editorialDepth}
+            isDark={isDark} onBack={onBack} onSignIn={onSignIn} />;
+    }
 
+    const shareUrl = publicEditorialShareUrl(news.id);
     const paragraphs = news.description.split('\n').filter(p => p.trim().length > 0);
     const summary = paragraphs[0] || news.description;
     const restParagraphs = paragraphs.slice(1);
@@ -128,7 +136,7 @@ export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t,
                         <span>{lang === 'zh' ? '怎么看这条情报？' : 'How Aiva reads this intel'}</span>
                     </h3>
                     <p className="text-sm leading-relaxed">
-                        {buildAivaInsight()}
+                        {news.editorialInsight || buildAivaInsight()}
                     </p>
                 </div>
 
@@ -148,12 +156,13 @@ export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t,
                         ))}
                     </div>
                     <div className="flex gap-3">
-                        <button className={clsx(
-                            "p-3 rounded-full border transition-colors",
-                            isDark ? "border-white/20 hover:bg-white/10" : "border-black/10 hover:bg-black/5"
-                        )}>
-                            <Share2 size={20} />
-                        </button>
+                        {shareUrl && typeof navigator.share === 'function' && (
+                            <button type="button" aria-label={lang === 'zh' ? '分享' : 'Share'}
+                                onClick={() => { void navigator.share({ url: shareUrl }).catch(() => {}); }}
+                                className={clsx("p-3 rounded-full border transition-colors", isDark ? "border-white/20 hover:bg-white/10" : "border-black/10 hover:bg-black/5")}>
+                                <Share2 size={20} />
+                            </button>
+                        )}
                         {news.readMoreUrl && (
                             <a 
                                 href={news.readMoreUrl} 
@@ -164,7 +173,7 @@ export const NewsDetailView: React.FC<NewsDetailViewProps> = ({ news, onBack, t,
                                     isDark ? "bg-white text-black hover:bg-gray-200" : "bg-black text-white hover:bg-gray-800"
                                 )}
                             >
-                                {t('home_read_more')} <ExternalLink size={16} />
+                                {lang === 'zh' ? '查看原始来源' : 'View original source'} <ExternalLink size={16} />
                             </a>
                         )}
                     </div>

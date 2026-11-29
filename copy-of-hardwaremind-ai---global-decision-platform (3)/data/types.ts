@@ -203,6 +203,9 @@ export interface NewsItem {
     videoUrl?: string;
     source?: string;
     readMoreUrl?: string;
+    editorialInsight?: string;
+    editorialDepth?: import('./editorialDepthPreview').EditorialDepthArticle;
+    editorialChannel?: 'frontier' | 'startup';
     tags?: string[];
     stage?: NewsStage;
     isRadar?: boolean; // If true, show in Radar Stream

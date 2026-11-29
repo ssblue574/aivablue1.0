@@ -15,6 +15,7 @@ const shouldBypassCache = (url) => {
   return (
     url.includes('/@') ||
     url.includes('/node_modules/') ||
+    url.endsWith('/editorial-runtime.json') ||
     url.includes('.tsx') ||
     url.includes('.ts') ||
     url.includes('.jsx') ||
@@ -61,6 +62,12 @@ self.addEventListener('fetch', (event) => {
 
   // Skip cross-origin requests
   if (!event.request.url.startsWith(self.location.origin)) {
+    return;
+  }
+
+  const { pathname } = new URL(event.request.url);
+  if (pathname === '/editorial-review' || pathname.startsWith('/editorial-review/') ||
+      pathname === '/editorial-review.json' || pathname === '/editorial-review-access.json') {
     return;
   }
 

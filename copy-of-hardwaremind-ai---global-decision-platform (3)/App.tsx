@@ -1,3 +1,4 @@
+import { useEditorialFeed } from './hooks/useEditorialFeed';
 
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Send, X } from 'lucide-react';
@@ -11,6 +12,7 @@ import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { NewsDetailView } from './components/NewsDetailView';
+import { editorialReviewPath } from './data/editorialReviewAccess';
 import { FavoritesView } from './components/FavoritesView';
 import { ProfileView } from './components/ProfileView';
 import { useAppLogic } from './hooks/useAppLogic';
@@ -46,6 +48,7 @@ import { WifiOff, Wifi, Search as SearchIcon, Command } from 'lucide-react';
 
 // Lazy load large view components for better performance
 const ProductsView = lazy(() => import('./components/ProductsView').then(m => ({ default: m.ProductsView })));
+const EditorialReviewPage = lazy(() => import('./components/EditorialReviewPage').then(m => ({ default: m.EditorialReviewPage })));
 const KeynoteView = lazy(() => import('./components/KeynoteView').then(m => ({ default: m.KeynoteView })));
 const CommunityView = lazy(() => import('./components/CommunityView').then(m => ({ default: m.CommunityView })));
 const MilestonesView = lazy(() => import('./components/MilestonesView').then(m => ({ default: m.MilestonesView })));
@@ -75,6 +78,7 @@ interface ProductDetailRouteProps {
 }
 
 interface NewsDetailRouteProps {
+  onSignIn: () => void;
   newsFeed: NewsItem[];
   t: (key: any) => string;
   lang: Language;
@@ -131,7 +135,7 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   );
 };
 
-const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, t, lang }) => {
+const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, t, lang, onSignIn }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const news = newsFeed.find(n => n.id === id);
@@ -150,6 +154,7 @@ const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, t, lang }) 
   return (
     <NewsDetailView
       news={news}
+      onSignIn={onSignIn}
       onBack={() => {
         if (window.history.length > 1) navigate(-1);
         else navigate('/');
@@ -165,6 +170,8 @@ const AppContent: React.FC = () => {
   const isDark = theme === 'dark';
   const navigate = useNavigate();
   const location = useLocation();
+  const isEditorialReview = import.meta.env.VITE_EDITORIAL_DEPTH_PREVIEW
+    && (location.pathname === editorialReviewPath || location.pathname.startsWith(editorialReviewPath + '/'));
 
   // Auto theme switching
   useAutoTheme(true);
@@ -220,6 +227,13 @@ const AppContent: React.FC = () => {
   const [isAuthSending, setIsAuthSending] = useState(false);
   const [authMessage, setAuthMessage] = useState('');
 
+  function openSignIn() {
+    setAuthStep('email');
+    setAuthOtp('');
+    setAuthMessage('');
+    setIsAuthModalOpen(true);
+  }
+
   // Translation Helper
   const t = (key: keyof typeof TRANSLATIONS.en) => TRANSLATIONS[lang][key];
 
@@ -243,10 +257,11 @@ const AppContent: React.FC = () => {
 
   // Global page view tracking on route change
   useEffect(() => {
+    if (isEditorialReview) return;
     logEvent('page_view', {
       path: location.pathname,
     });
-  }, [location.pathname]);
+  }, [isEditorialReview, location.pathname]);
 
   // Handle online/offline status changes
   useEffect(() => {
@@ -368,13 +383,14 @@ const AppContent: React.FC = () => {
     selectedProducts, toggleSelection,
     favorites, toggleFavorite,
     searchQuery, setSearchQuery, handleSearch, isSearching,
-    newsFeed,
     isComparing, comparisonResult, runComparison,
     activeCategory, setActiveCategory, categories,
     isChatOpen, setIsChatOpen, chatMessages, chatInput, setChatInput, isChatLoading, handleSendChat, chatEndRef,
     keynoteItems, communityPosts, milestones, catalog, latestFiveProducts, handleAddPost, handleUpdatePost, handleDeletePost,
     syncStatus, lastSynced
   } = useAppLogic(lang, t, toast);
+
+  const { newsFeed, previewQuickNote } = useEditorialFeed(lang);
 
   // Helper to handle product view navigation
   const handleViewProduct = (p: Product) => {
@@ -546,6 +562,12 @@ const AppContent: React.FC = () => {
   };
 
   return (
+    <>
+      {isEditorialReview ? (
+        <Suspense fallback={<main lang="zh-CN"><p role="status">正在打开审阅入口…</p></main>}>
+          <EditorialReviewPage onSignIn={openSignIn} />
+        </Suspense>
+      ) : (
     <div className={clsx(
       "w-screen min-h-screen overflow-x-hidden font-sans transition-colors duration-300",
       isDark ? "bg-black text-white" : "bg-[#f5f5f7] text-[#1d1d1f]"
@@ -708,12 +730,7 @@ const AppContent: React.FC = () => {
         onToggleChat={() => setIsChatOpen(prev => !prev)}
         t={t}
         currentUser={currentUser}
-        onLoginClick={() => {
-          setIsAuthModalOpen(true);
-          setAuthStep('email');
-          setAuthOtp('');
-          setAuthMessage('');
-        }}
+        onLoginClick={openSignIn}
         onLogout={handleLogout}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -745,7 +762,7 @@ const AppContent: React.FC = () => {
               } />
 
               <Route path="/keynote" element={
-                <KeynoteView t={t} keynotes={keynoteItems} />
+                <KeynoteView t={t} keynotes={keynoteItems} previewQuickNote={previewQuickNote} />
               } />
 
               <Route path="/products" element={
@@ -893,6 +910,7 @@ const AppContent: React.FC = () => {
               {/* Dynamic News Detail Route - Supports /news/:id */}
               <Route path="/news/:id" element={
                 <NewsDetailRoute
+                  onSignIn={openSignIn}
                   newsFeed={newsFeed}
                   t={t}
                   lang={lang}
@@ -1036,6 +1054,9 @@ const AppContent: React.FC = () => {
         </form>
       </div>
 
+    </div>
+      )}
+
       {/* Auth Modal */}
       <FuturisticModal
         isOpen={isAuthModalOpen}
@@ -1139,7 +1160,7 @@ const AppContent: React.FC = () => {
           </form>
         </div>
       </FuturisticModal>
-    </div>
+    </>
   );
 };
 
