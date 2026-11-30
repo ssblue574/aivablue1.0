@@ -1,0 +1,236 @@
+{
+  "robots-last-exam-first-release": {
+    "title": "会拿杯子，为什么还做不出一杯奶茶？",
+    "lead": "同一个 AI 模型，用仿真里自由移动的夹爪能把奶茶做好，换成有底盘和双臂关节限制的仿真机器人，取完杯就卡住。新评测把「会做动作」和「能交付一份工作」分开了。",
+    "sections": [
+      {
+        "heading": "01｜一杯奶茶，差点在封口前失败",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "content": [
+              "新公开的 ",
+              {
+                "href": "https://robots-last-exam.com/blog/from-robot-skills-to-real-work/",
+                "text": "Robots’ Last Exam（RLE）"
+              },
+              "用仿真评估模型能否完成一个工位的完整工作，而不只看它会不会抓、放、倒。在团队公开的一次珍珠红茶测试里，模型要自己从空杯开始，依次加糖浆、珍珠、冰和红茶，确认液面接近杯沿，再封口并把杯子直立送到规定取餐位。"
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "content": [
+              "团队的回放显示，Claude Fable 5.2 第一次准备封口时发现茶没补够，停下封口、补了两次，最后才封好交付。独立倒茶子任务可以从摆好的杯子开始，整单却得自己留下可用的杯位和正确的液量。子任务成绩不能换算成接单成功率，早一步留下的问题会跟着走到后面。"
+            ]
+          },
+          {
+            "kind": "figure",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" id=\"figure-workflow\" viewBox=\"0 0 600 294\" role=\"img\" aria-label=\"奶茶任务在封口前核对液量，发现不足先返回补茶\">\n<rect x=\"21\" y=\"25\" width=\"558\" height=\"69\" rx=\"14\" fill=\"#fff\"/><text x=\"40\" y=\"68\" font-size=\"29\" fill=\"#174f48\">取杯 → 加料 → 加茶</text>\n<rect x=\"21\" y=\"116\" width=\"558\" height=\"69\" rx=\"14\" fill=\"#e1b86d\"/><text x=\"40\" y=\"159\" font-size=\"26\" fill=\"#243129\">封口前：茶不够？先补，再检查</text>\n<rect x=\"21\" y=\"207\" width=\"558\" height=\"62\" rx=\"14\" fill=\"#fff\"/><text x=\"40\" y=\"247\" font-size=\"27\" fill=\"#174f48\">液量达标 → 封口 → 直立交付</text></svg>",
+            "width": 600,
+            "height": 294,
+            "title": "稿件原图",
+            "caption": [
+              "图 1｜为什么只会倒茶还不够。Aiva 根据",
+              {
+                "href": "https://robots-last-exam.com/blog/from-robot-skills-to-real-work/",
+                "text": "项目组奶茶回放"
+              },
+              "自绘；这是流程说明，不是真机照片，也没有照搬原图。"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "02｜换一种控制方式，首轮九个模型都没完成整单",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "content": [
+              "项目开放了 10 个工作场景，首轮成绩覆盖其中 8 个的 16 项完整流程。第一种模式允许模型分别移动仿真的夹爪和相机，领先模型完成 5 项。第二种仍在仿真中，模型改为操控 Astribot S1 的双臂和移动底盘，能伸到哪里取决于关节和机身位置。在这套条件下，参评的九个模型都没有完成任何整单；那杯珍珠红茶也在取杯后中断。"
+            ]
+          },
+          {
+            "kind": "figure",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" id=\"figure-results\" viewBox=\"0 0 618 238\" role=\"img\" aria-label=\"同一模型首轮十六项完整流程，自由夹爪完成五项，仿真双臂与底盘完成零项\">\n<text x=\"32\" y=\"40\" font-size=\"27\" fill=\"#174f48\">同一模型，两个仿真控制设置</text>\n<text x=\"32\" y=\"85\" font-size=\"25\" fill=\"#174f48\">自由夹爪：5 / 16</text><circle cx=\"45\" cy=\"111\" r=\"10\" fill=\"#0d695e\"/><circle cx=\"81\" cy=\"111\" r=\"10\" fill=\"#0d695e\"/><circle cx=\"117\" cy=\"111\" r=\"10\" fill=\"#0d695e\"/><circle cx=\"153\" cy=\"111\" r=\"10\" fill=\"#0d695e\"/><circle cx=\"189\" cy=\"111\" r=\"10\" fill=\"#0d695e\"/><circle cx=\"225\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"261\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"297\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"333\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"369\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"405\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"441\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"477\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"513\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"549\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"585\" cy=\"111\" r=\"10\" fill=\"#d3e1da\"/>\n<text x=\"32\" y=\"165\" font-size=\"25\" fill=\"#174f48\">仿真双臂与底盘：0 / 16</text><circle cx=\"45\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"81\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"117\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"153\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"189\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"225\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"261\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"297\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"333\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"369\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"405\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"441\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"477\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"513\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"549\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/><circle cx=\"585\" cy=\"192\" r=\"10\" fill=\"#d3e1da\"/></svg>",
+            "width": 618,
+            "height": 238,
+            "title": "稿件原图",
+            "caption": [
+              "图 2｜每个圆代表一项完整流程，深色为通过。口径和数据来自 ",
+              {
+                "href": "https://robots-last-exam.com/blog/from-robot-skills-to-real-work/",
+                "text": "RLE 团队原始研究"
+              },
+              "；",
+              {
+                "href": "https://robots-last-exam.com/leaderboard/",
+                "text": "官方榜单"
+              },
+              "公开了自由夹爪模式的口径。两种模式改变了控制条件，不把两个比例相减当作机器人身体造成的损失。"
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "content": [
+              "每个模型、任务、模式的组合只从一个新初始状态开始一次；整单最多使用 30 分钟仿真时间及 10 小时现实计算时间。模型提交或耗尽预算后，独立于模型的评分器检查成品、过程记录和最终状态，但评分器仍是研究团队的工具，不是第三方复测。研究另有真机动作演示，也不等于九个模型的整单成绩搬到了现实门店。"
+            ]
+          }
+        ]
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "这件事影响谁？",
+        "paragraph": "准备采购服务机器人、做商超或仓储试点的人。看演示时，与其问「会不会抓取」，不如让供应商从原始订单一直做到验收，并记下哪一步需要人工接手。"
+      },
+      {
+        "heading": "现有证据支持什么判断？",
+        "paragraph": "这套环境表明，已经会做几个独立动作的模型依然可能交不出整单；真实工位的几何与设备限制值得单独验证。这不是相关硬件或模型没有商用价值的结论。"
+      },
+      {
+        "heading": "什么证据会改变判断？",
+        "paragraph": "在真实门店，由未参与研发的团队用不同摆位、器材、连续订单重复验收，并公开单次耗时、人工介入和失败环节。如果整单在这些条件下仍能稳定交付，我们才会提高对实际部署的信心。"
+      }
+    ],
+    "sources": [
+      [
+        {
+          "href": "https://robots-last-exam.com/blog/from-robot-skills-to-real-work/",
+          "text": "研究团队：技术说明、测试口径和珍珠红茶多视角回放"
+        },
+        "。原页标 2026 年 11 月，说明这是首次公开版本。"
+      ],
+      [
+        {
+          "href": "https://robots-last-exam.com/leaderboard/",
+          "text": "项目首轮公开榜单"
+        },
+        "。主要展示自由夹爪口径。"
+      ],
+      [
+        {
+          "href": "https://m.sohu.com/a/1107477293_122014422",
+          "text": "机器之心同日现场报道的可读转载"
+        },
+        "。用于佐证 11 月 28 日公开日期，08:25 是该页面时间，不是原始首发时分。"
+      ]
+    ],
+    "source": "Robots’ Last Exam 团队",
+    "channel": "frontier",
+    "occurredAt": "2026-11-28T00:00:00+08:00",
+    "datePrecision": "day",
+    "dateLabel": "2026-11-28"
+  },
+  "nayuta-map-launch": {
+    "title": "NAYUTA MAP：一张地图怎样帮地产团队做第一轮筛查",
+    "lead": "东京三轩茶屋附近，同一个位置可以同时看用途分区、周边公示地价和洪水风险。NAYUTA 新上线的工具把这些公开资料放进同一视图，服务于更快排出下一步核查清单。",
+    "sections": [
+      {
+        "heading": "这家公司做什么，服务谁？",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "content": [
+              "NAYUTA 的公告显示，公司于 2026 年 10 月设立于千叶县，主要为住宅企业、建筑承包商和房地产经纪公司做营销，并开发配套的网络工具。地产人员筛一块地时，往往要在不同站点反复定位：附近公示地价在哪、政府划定什么用途、哪里有洪水风险。地图把定位统一，便于先决定哪些候选点值得去现场。公开版免费浏览，无需账号。公告另说可做叠加企业自有数据的定制地图，未披露具名付费客户。"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "一次具体核查：三轩茶屋的一处候选区域",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "content": [
+              "官方公告用东京世田谷区三轩茶屋一丁目附近举例。产品公开页面能读到这一区域的默认地点、图层与数据来源。用地初筛时，可以先看附近的公示地价，再打开用途分区和灾害图层。这里的“附近地价”可能是标准地点的价格；页面的成交统计也可能按市区町村汇总，并不是某个门牌的成交价。人口有网格数据，也有推算值。资料粒度不同，叠到一张图上也不会变得一样精确。"
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "content": [
+              "如果地图提示积水风险，可直接回到",
+              {
+                "href": "https://www.city.setagaya.lg.jp/02049/609.html",
+                "text": "世田谷区公开风险图索引"
+              },
+              "，打开列有三轩茶屋的",
+              {
+                "href": "https://www.city.setagaya.lg.jp/documents/609/r8_3_4_naisuityusyo_bunkatsu4_2.pdf",
+                "text": "分割版 4"
+              },
+              "核对。它覆盖的是内涝和中小河流洪水，不代表所有灾害；这次只核到官方覆盖范围，未对具体门牌读出淹水深度，也未证明两套地图的数据版本完全相同。"
+            ]
+          },
+          {
+            "kind": "figure",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 275\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">从选点到查原始资料</title><desc id=\"desc\">先选区域，再把地价、用途和风险并列核查，最后回到原始数据库和地方政府。</desc><rect width=\"640\" height=\"275\" fill=\"#e7f1ea\"/><g fill=\"#16443b\" font-family=\"sans-serif\" font-weight=\"700\"><text x=\"25\" y=\"39\" font-size=\"23\">一张地图，三类问题</text></g><g fill=\"#fff\" stroke=\"#87ac9a\"><rect x=\"25\" y=\"66\" width=\"179\" height=\"95\" rx=\"12\"/><rect x=\"230\" y=\"66\" width=\"179\" height=\"95\" rx=\"12\"/><rect x=\"435\" y=\"66\" width=\"179\" height=\"95\" rx=\"12\"/></g><g fill=\"#153335\" font-size=\"22\" font-weight=\"700\"><text x=\"41\" y=\"104\">附近多贵？</text><text x=\"246\" y=\"104\">划为什么用途？</text><text x=\"451\" y=\"104\">有什么风险？</text></g><g fill=\"#446356\" font-size=\"17\"><text x=\"41\" y=\"137\">查周边标准地价</text><text x=\"246\" y=\"137\">看规划用途分区</text><text x=\"451\" y=\"137\">读洪水等风险图层</text></g><rect x=\"25\" y=\"188\" width=\"589\" height=\"57\" rx=\"10\" fill=\"#216951\"/><text x=\"43\" y=\"224\" fill=\"white\" font-size=\"22\">再回官方原始资料，核实这一处地块</text></svg>",
+            "width": 640,
+            "height": 275,
+            "title": "从选点到查原始资料",
+            "caption": [
+              "图 1｜Aiva 自绘初筛流程。依据 ",
+              {
+                "href": "https://nayuta-inc.jp/map",
+                "text": "NAYUTA MAP 公开页面"
+              },
+              "和 ",
+              {
+                "href": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
+                "text": "公司发布说明"
+              },
+              "，并非地图截图或真实地块的判断结果。"
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "content": [
+              "这次核读只检查公开页面的默认区域、可读控件、数据来源与公告是否一致，未提交表单、未测试逐地块覆盖和手机地图性能。页面写明地价与交易数据主要来自日本国土交通省，人口统计使用 e-Stat，底图含国土地理院资料；决定前应回到这些原始来源，并核对地方政府当前资料。"
+            ]
+          }
+        ]
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "影响谁？",
+        "paragraph": "每天要过多处候选地的中小地产团队，可把它放在看地和查规划之前。它提供的是问题排序，比如哪块先查风险、哪块先核用途。"
+      },
+      {
+        "heading": "证据支持什么？",
+        "paragraph": "团队确实从提供营销服务往前走了一步，做出一个无需先联系销售即可读到的公开工具。未核到独立具名团队因它缩短多少工时，也没有证据证明出现了付费转化或更准确的估值。"
+      },
+      {
+        "heading": "什么会改变判断？",
+        "paragraph": "如果具名客户公开一批实际选址，用相同地点比较旧流程和新流程，报告耗时、漏查率和与政府原件不一致的案例，就能判断这种整合对决策有没有帮助。遇到数据年份不同或风险图层更新滞后，即便首页好用，也不能直接当签约依据。"
+      }
+    ],
+    "sources": [
+      [
+        {
+          "href": "https://www.reinfolib.mlit.go.jp/",
+          "text": "日本国土交通省不动产信息资料库"
+        },
+        " · ",
+        {
+          "href": "https://www.e-stat.go.jp/",
+          "text": "日本政府统计门户"
+        },
+        " · ",
+        {
+          "href": "https://nayuta-inc.jp/map",
+          "text": "实际产品入口"
+        },
+        " · ",
+        {
+          "href": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
+          "text": "公司原公告"
+        }
+      ]
+    ],
+    "source": "NAYUTA",
+    "channel": "startup",
+    "occurredAt": "2026-11-27T19:45:00+09:00",
+    "datePrecision": "time",
+    "dateLabel": "2026-11-27"
+  }
+}

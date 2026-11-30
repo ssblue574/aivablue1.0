@@ -1,3 +1,4 @@
+import type { PublicEditorialEntry } from '../data/publicEditorial';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { ChevronRight, ArrowUpRight, Clock, Calendar, ExternalLink, Radar, Rocket, Brain, Sparkles, Globe, Zap, TrendingUp, Users, Eye, Radio, Target, Lightbulb, Award, Play, ChevronDown, ShoppingBag, History, User, Star, Search, X, ArrowUp, Mail, Building2, Briefcase, Newspaper, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
 import { clsx } from 'clsx';
@@ -17,6 +18,7 @@ interface HomeViewProps {
     t: (key: any) => string;
     setView: (view: AppView) => void;
     newsFeed: NewsItem[];
+    publicEditorial?: readonly PublicEditorialEntry[];
     onViewNews: (news: NewsItem) => void;
     milestones: Product[];
     /** 首页「最近 5 款」横条；来源 data/homeShowcase.ts，不是发现新品全量列表 */
@@ -25,7 +27,9 @@ interface HomeViewProps {
     minimalUI?: boolean;
 }
 
-export const HomeView: React.FC<HomeViewProps> = ({ t, setView, newsFeed, onViewNews, milestones, latestProducts, onViewProduct, minimalUI = false }) => {
+const emptyPublicEditorial: readonly PublicEditorialEntry[] = [];
+
+export const HomeView: React.FC<HomeViewProps> = ({ t, setView, newsFeed, publicEditorial = emptyPublicEditorial, onViewNews, milestones, latestProducts, onViewProduct, minimalUI = false }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const minimal = minimalUI;
@@ -176,12 +180,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, newsFeed, onView
         if (combined.length < 17) combined = buildList(180);
         if (combined.length < 17) combined = buildList(); // 无时间限制兜底
 
-        return combined.slice(0, 17); // 严格保留 17 条
-    }, [newsFeed]);
+        const published = publicEditorial.filter(item => item.article.channel === 'startup').map(item => item.news);
+        return [...published, ...combined].slice(0, 17);
+    }, [newsFeed, publicEditorial, isBigBrandStory]);
 
     // 深度情报：显示新闻和热点（不含初创雷达内容），不足时放宽时间窗口并允许更多类别
     const latestIntel = useMemo(() => {
-        if (!newsFeed || newsFeed.length === 0) return [];
+        const published = publicEditorial.filter(item => item.article.channel === 'frontier').map(item => item.news);
+        if (!newsFeed || newsFeed.length === 0) return published;
 
         const productCategories = [
             'Product Launch', 'Product Teaser', 'Crowdfunding',
@@ -209,8 +215,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, newsFeed, onView
             newsItems = buildList(undefined, true, true); // 全量兜底
         }
 
-        return newsItems.slice(0, 17); // 严格保留 17 条
-    }, [newsFeed]);
+        return [...published, ...newsItems].slice(0, 17);
+    }, [newsFeed, publicEditorial]);
+
+    const isPublishedCover = (item: NewsItem) => publicEditorial.some(entry => entry.news.id === item.id);
 
     // Random 20 milestones for expansion support
     const displayedMilestones = useMemo(() => {
@@ -1152,6 +1160,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, newsFeed, onView
                                         <span className={clsx("text-[10px]", isDark ? "text-white/50" : "text-gray-500")}>{startupStories[0].date}</span>
                                     </div>
                                     <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#FF4D00] transition-colors", isDark ? "text-white" : "text-gray-900")}>{startupStories[0].title}</h3>
+                                        {isPublishedCover(startupStories[0]) && <p className="text-xs mb-2">Aiva · AI 概念配图</p>}
                                     <p className={clsx("text-xs sm:text-sm line-clamp-2 mb-3", isDark ? "text-white/60" : "text-gray-600")}>{startupStories[0].description}</p>
                                     <div className="flex items-center justify-between pt-3 border-t border-dashed border-gray-200 dark:border-white/10">
                                         <div className="flex items-center gap-2"><Zap size={14} className="text-[#FF4D00]" /><span className={clsx("text-xs font-medium", isDark ? "text-white/50" : "text-gray-500")}>{t('home_date_format') === 'zh-CN' ? '热门新品' : 'Hot Launch'}</span></div>
@@ -1349,9 +1358,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, newsFeed, onView
                                             <span className={clsx("px-2 py-1 text-[10px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{latestIntel[0].category}</span>
                                         </div>
                                         <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#FF4D00] transition-colors", isDark ? "text-white" : "text-gray-900")}>{latestIntel[0].title}</h3>
+                                        {isPublishedCover(latestIntel[0]) && <p className="text-xs mb-2">Aiva · AI 概念配图</p>}
                                         <p className={clsx("text-xs sm:text-sm line-clamp-2 mb-3", isDark ? "text-white/60" : "text-gray-600")}>{latestIntel[0].description}</p>
                                         <div className="flex items-center justify-between pt-3 border-t border-dashed border-gray-200 dark:border-white/10">
-                                            <div className="flex items-center gap-1.5 text-[10px] text-gray-400"><span className={clsx("font-medium", isDark ? "text-white/40" : "text-gray-500")}>TechCrunch</span><span>·</span><span>{latestIntel[0].date}</span></div>
+                                            <div className="flex items-center gap-1.5 text-[10px] text-gray-400"><span className={clsx("font-medium", isDark ? "text-white/40" : "text-gray-500")}>{isPublishedCover(latestIntel[0]) ? latestIntel[0].source : 'TechCrunch'}</span><span>·</span><span>{latestIntel[0].date}</span></div>
                                             <span className={clsx("text-xs font-medium flex items-center gap-1", isDark ? "text-white/50 group-hover:text-[#FF4D00]" : "text-gray-500 group-hover:text-[#FF4D00]")}>{t('home_date_format') === 'zh-CN' ? '阅读' : 'Read'} <ArrowUpRight size={12} /></span>
                                         </div>
                                     </div>

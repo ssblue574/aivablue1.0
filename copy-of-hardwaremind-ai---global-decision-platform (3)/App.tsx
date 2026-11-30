@@ -11,6 +11,9 @@ import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { NewsDetailView } from './components/NewsDetailView';
+import { EditorialDepthView } from './components/EditorialDepthView';
+import { isPublicEditorialId, type PublicEditorialEntry } from './data/publicEditorial';
+import { usePublicEditorial } from './hooks/usePublicEditorial';
 import { FavoritesView } from './components/FavoritesView';
 import { ProfileView } from './components/ProfileView';
 import { useAppLogic } from './hooks/useAppLogic';
@@ -76,6 +79,7 @@ interface ProductDetailRouteProps {
 
 interface NewsDetailRouteProps {
   newsFeed: NewsItem[];
+  publicEditorial: PublicEditorialEntry[];
   t: (key: any) => string;
   lang: Language;
 }
@@ -131,9 +135,21 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   );
 };
 
-const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, t, lang }) => {
+const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, publicEditorial, t, lang }) => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const edition = publicEditorial.find(item => item.news.id === id);
+  if (edition) return (
+    <div className="public-editorial">
+      <EditorialDepthView key={edition.news.id} articleId={edition.news.id} depthArticle={edition.article} />
+    </div>
+  );
+  if (isPublicEditorialId(id)) return (
+    <section className="editorial-depth" lang={lang}>
+      <h1>{lang === 'zh' ? '这篇稿件已退出展示' : 'This article is no longer displayed'}</h1>
+      <button type="button" onClick={() => navigate('/')}>{lang === 'zh' ? '返回首页' : 'Back to home'}</button>
+    </section>
+  );
   const news = newsFeed.find(n => n.id === id);
 
   if (!news) {
@@ -375,6 +391,7 @@ const AppContent: React.FC = () => {
     keynoteItems, communityPosts, milestones, catalog, latestFiveProducts, handleAddPost, handleUpdatePost, handleDeletePost,
     syncStatus, lastSynced
   } = useAppLogic(lang, t, toast);
+  const publicEditorial = usePublicEditorial();
 
   // Helper to handle product view navigation
   const handleViewProduct = (p: Product) => {
@@ -737,6 +754,7 @@ const AppContent: React.FC = () => {
                   t={t}
                   setView={(v) => navigate(v === AppView.HOME ? '/' : `/${v.toLowerCase()}`)}
                   newsFeed={newsFeed}
+                  publicEditorial={publicEditorial}
                   onViewNews={(news) => navigate(`/news/${news.id}`)}
                   milestones={milestones}
                   latestProducts={latestFiveProducts}
@@ -894,6 +912,7 @@ const AppContent: React.FC = () => {
               <Route path="/news/:id" element={
                 <NewsDetailRoute
                   newsFeed={newsFeed}
+                  publicEditorial={publicEditorial}
                   t={t}
                   lang={lang}
                 />
