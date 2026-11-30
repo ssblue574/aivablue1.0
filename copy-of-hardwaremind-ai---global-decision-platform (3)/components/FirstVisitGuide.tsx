@@ -4,6 +4,8 @@ import { clsx } from 'clsx';
 import { useTheme } from '../ThemeContext';
 import { createPortal } from 'react-dom';
 
+const SEEN_KEY = 'aiva_onboarding_seen';
+
 interface FirstVisitGuideProps {
   isOpen: boolean;
   onClose: () => void;
@@ -20,13 +22,25 @@ export const FirstVisitGuide: React.FC<FirstVisitGuideProps> = ({
   const isZh = lang === 'zh';
   const [currentStep, setCurrentStep] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const [alreadySeen, setAlreadySeen] = useState(() => {
+    try {
+      return localStorage.getItem(SEEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     setMounted(true);
     return () => setMounted(false);
   }, []);
 
-  if (!isOpen || !mounted) return null;
+  // A returning visitor never sees the guide again; the host keeps its own visibility state.
+  useEffect(() => {
+    if (isOpen && alreadySeen) onClose();
+  }, [isOpen, alreadySeen, onClose]);
+
+  if (!isOpen || !mounted || alreadySeen) return null;
 
   const steps = [
     {
@@ -62,16 +76,26 @@ export const FirstVisitGuide: React.FC<FirstVisitGuideProps> = ({
   const currentStepData = steps[currentStep];
   const Icon = currentStepData.icon;
 
+  const finish = () => {
+    try {
+      localStorage.setItem(SEEN_KEY, '1');
+    } catch {
+      // Private mode: the guide simply stays one-shot for this load.
+    }
+    setAlreadySeen(true);
+    onClose();
+  };
+
   const handleNext = () => {
     if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      onClose();
+      finish();
     }
   };
 
   const handleSkip = () => {
-    onClose();
+    finish();
   };
 
   return createPortal(
@@ -216,4 +240,3 @@ export const FirstVisitGuide: React.FC<FirstVisitGuideProps> = ({
     document.body
   );
 };
-
