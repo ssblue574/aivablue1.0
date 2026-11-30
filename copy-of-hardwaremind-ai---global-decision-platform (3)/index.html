@@ -109,6 +109,25 @@
       }
     </style>
 <link rel="stylesheet" href="/index.css">
+<script>
+  (function () {
+    var SEED_DETAIL_PATHS = { '/cards/68815059aec5163c': '/cards/ifi-idsd-gr-2/' };
+    function hop(path) {
+      var target = SEED_DETAIL_PATHS[path.replace(/\/+$/, '')];
+      if (!target) return false;
+      window.location.replace(target);
+      return true;
+    }
+    if (hop(window.location.pathname)) return;
+    var pushState = window.history.pushState;
+    window.history.pushState = function () {
+      var result = pushState.apply(this, arguments);
+      hop(window.location.pathname);
+      return result;
+    };
+    window.addEventListener('popstate', function () { hop(window.location.pathname); });
+  })();
+</script>
 </head>
   <body>
     <div id="root"></div>
