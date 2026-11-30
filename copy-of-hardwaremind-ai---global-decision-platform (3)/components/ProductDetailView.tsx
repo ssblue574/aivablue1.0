@@ -7,6 +7,7 @@ import { Language, Product, ProductDetail, PurchaseChannel, AppView, CommunityPo
 import { useTheme } from '../ThemeContext';
 import { logEvent } from '../services/supabaseService';
 import { ScrollytellingGallery } from './ScrollytellingGallery';
+import { ResearchCardDetail } from './ResearchCards';
 
 interface ProductDetailViewProps {
     product: Product | null;
@@ -255,7 +256,10 @@ const ChannelRow: React.FC<{ channel: PurchaseChannel; lang: Language; isDark: b
     </div>
 );
 
-export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
+export const ProductDetailView: React.FC<ProductDetailViewProps | { researchCard: true }> = props =>
+    'researchCard' in props ? <ResearchCardDetail /> : <CatalogProductDetailView {...props} />;
+
+const CatalogProductDetailView: React.FC<ProductDetailViewProps> = ({
     product,
     related,
     selectedProducts,

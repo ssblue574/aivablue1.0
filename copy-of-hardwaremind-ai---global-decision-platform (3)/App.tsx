@@ -10,6 +10,7 @@ import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
+import { ResearchCardsHomeLink, ResearchCardsList } from './components/ResearchCards';
 import { NewsDetailView } from './components/NewsDetailView';
 import { EditorialDepthView } from './components/EditorialDepthView';
 import { isPublicEditorialId, type PublicEditorialEntry } from './data/publicEditorial';
@@ -750,17 +751,23 @@ const AppContent: React.FC = () => {
           }>
             <Routes>
               <Route path="/" element={
-                <HomeView
-                  t={t}
-                  setView={(v) => navigate(v === AppView.HOME ? '/' : `/${v.toLowerCase()}`)}
-                  newsFeed={newsFeed}
-                  publicEditorial={publicEditorial}
-                  onViewNews={(news) => navigate(`/news/${news.id}`)}
-                  milestones={milestones}
-                  latestProducts={latestFiveProducts}
-                  onViewProduct={handleViewProduct}
-                />
+                <>
+                  <ResearchCardsHomeLink />
+                  <HomeView
+                    t={t}
+                    setView={(v) => navigate(v === AppView.HOME ? '/' : `/${v.toLowerCase()}`)}
+                    newsFeed={newsFeed}
+                    publicEditorial={publicEditorial}
+                    onViewNews={(news) => navigate(`/news/${news.id}`)}
+                    milestones={milestones}
+                    latestProducts={latestFiveProducts}
+                    onViewProduct={handleViewProduct}
+                  />
+                </>
               } />
+
+              <Route path="/cards" element={<ResearchCardsList />} />
+              <Route path="/cards/:id" element={<ProductDetailView researchCard />} />
 
               <Route path="/keynote" element={
                 <KeynoteView t={t} keynotes={keynoteItems} />
