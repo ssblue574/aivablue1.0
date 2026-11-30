@@ -16,6 +16,7 @@ type Card = {
     sources: number | null;
     primaryUrl: string | null;
     checkedAt: string | null;
+    featured?: { title: string; badge: '海外可购' | '中国未上市' };
 };
 
 function useCards() {
@@ -48,11 +49,44 @@ function priceLabel(card: Card) {
 const panel = 'rounded-2xl border border-current/15 p-4 sm:p-6';
 const link = 'underline underline-offset-4 focus-visible:outline focus-visible:outline-2';
 
-export function ResearchCardsHomeLink() {
+function ResearchCardTile({ card, state = '全部', compact = false }: { card: Card; state?: string; compact?: boolean }) {
+    const query = state === '全部' ? '' : `?state=${encodeURIComponent(state)}`;
     return (
-        <div className="mx-auto flex max-w-6xl justify-end px-5 pb-2 pt-4">
-            <Link className="rounded-full border border-current/30 px-4 py-2 text-sm font-semibold" to="/cards">产品卡片 →</Link>
-        </div>
+        <li>
+            <Link to={`/cards/${card.id}${query}`}
+                className={`block h-full ${compact ? 'rounded-2xl border border-current/15 px-4 py-3' : panel}`}>
+                <div className="flex items-start justify-between gap-2">
+                    <h2 className={`min-w-0 break-words font-semibold ${compact ? 'text-sm' : 'text-lg'}`}>
+                        {card.featured?.title || card.name}
+                    </h2>
+                    {card.featured && (
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-950">
+                            {card.featured.badge}
+                        </span>
+                    )}
+                </div>
+                {!compact && <p className="mt-2 text-sm">{card.state} · {priceLabel(card)}</p>}
+                {!compact && card.gist && <p className="mt-2 line-clamp-2 text-sm">{card.gist}</p>}
+            </Link>
+        </li>
+    );
+}
+
+export function ResearchCardsHomeLink() {
+    const { cards } = useCards();
+    const { theme } = useTheme();
+    const featured = cards?.filter(card => card.featured);
+    return (
+        <section aria-label="首屏产品卡片" className={`mx-auto max-w-6xl px-5 pb-2 pt-4 ${theme === 'dark' ? 'text-zinc-100' : 'text-zinc-900'}`}>
+            <div className="mb-3 flex justify-end">
+                <Link className="rounded-full border border-current/30 px-4 py-2 text-sm font-semibold" to="/cards">产品卡片 →</Link>
+            </div>
+            {!!featured?.length && (
+                <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {featured.map(card => <ResearchCardTile key={card.id} card={card} compact />)}
+                </ul>
+            )}
+        </section>
     );
 }
 
@@ -80,16 +114,7 @@ export function ResearchCardsList() {
             {!cards && !error && <p role="status">正在加载卡片…</p>}
             {selected?.length === 0 && <p role="status">此状态暂无卡片。</p>}
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {selected?.map(card => (
-                    <li key={card.id}>
-                        <Link to={`/cards/${card.id}${active === '全部' ? '' : `?state=${encodeURIComponent(active)}`}`}
-                            className={`block h-full ${panel}`}>
-                            <p className="mb-2 text-sm">{card.state} · {priceLabel(card)}</p>
-                            <h2 className="break-words text-lg font-semibold">{card.name}</h2>
-                            {card.gist && <p className="mt-2 line-clamp-2 text-sm">{card.gist}</p>}
-                        </Link>
-                    </li>
-                ))}
+                {selected?.map(card => <ResearchCardTile key={card.id} card={card} state={active} />)}
             </ul>
         </section>
     );
