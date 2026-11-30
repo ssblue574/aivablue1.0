@@ -59,11 +59,11 @@ function ResearchCardTile({ card, state = '全部', compact = false }: { card: C
     return (
         <li>
             <Link to={`/cards/${card.id}${query}`}
-                className="block h-full overflow-hidden rounded-2xl border border-current/15">
+                className="block h-full overflow-hidden rounded-2xl border border-current/15" style={{ padding: 0 }}>
                 <div className="relative aspect-square">
                     {image ? (
                         <img src={image} alt="" loading={compact ? 'eager' : 'lazy'}
-                            className="absolute inset-0 h-full w-full object-contain p-2"
+                            className={`absolute inset-0 h-full w-full object-contain px-2 pb-2 ${card.featured ? 'pt-7' : 'pt-2'}`}
                             onError={() => setFailedImage(image)} />
                     ) : (
                         <div aria-hidden="true" className="absolute inset-0 grid place-items-center border border-zinc-300 bg-zinc-100 text-2xl font-semibold text-zinc-700">
