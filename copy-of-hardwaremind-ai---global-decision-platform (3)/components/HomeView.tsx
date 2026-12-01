@@ -10,12 +10,26 @@ import { RecommendationRail } from './RecommendationRail';
 const desktopPreviewLimit = 7; // One lead card and six compact cards.
 const mobilePreviewLimit = 3;  // One lead card and two compact cards.
 
-function mapArticle(article: RuntimeArticle): HomeItem {
+// The source article format has no topic field. Only override reviewed subjects
+// without a usable catalog category; other cards use the category of the same ID.
+const reviewedArticleTopics = new Map<string, string>([
+    ['llama-cpp-small-test-merge-20261128', 'AI 开发工具'],
+    ['skydrive-helikorea-verty-mou', '电动航空'],
+    ['nayuta-map-launch', '地理信息'],
+    ['robots-last-exam-first-release', '机器人'],
+    ['ark-capture-solutions-carbon-capture-industrial-pilot-eu', '工业碳捕集'],
+    ['fujiiryoki-kc-230-momina-r26-jp', '按摩设备'],
+    ['bionto-ozmo-ionjector-eye-serum-entry-jp', '美容护理'],
+]);
+
+function mapArticle(article: RuntimeArticle, card?: RuntimeCard): HomeItem {
     const { title, lead, body } = article.locales.zh;
     return {
         id: article.id, section: article.channel, title, desc: lead,
         badge: article.occurredAt.slice(5, 10), brand: article.source,
         category: homeSectionNames[article.channel],
+        topic: reviewedArticleTopics.get(article.id) ?? card?.category,
+        market: card?.market,
         figure: body.find(block => block.kind === 'figure'), article,
     };
 }
@@ -75,6 +89,7 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
 type HeroKey = keyof typeof import('../locales/zh').zh;
 
 export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; error: boolean; t: (key: HeroKey) => string }) {
+    const cardsById = new Map((runtime?.cards ?? []).map(card => [card.id, card] as const));
     return (
         <div className="text-zinc-900 dark:text-zinc-100">
             <LegacyHomeHero t={t} cardCount={runtime?.cards.length} />
@@ -85,8 +100,8 @@ export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; er
                 {!runtime && !error && <p role="status" className="py-8">正在加载公开目录…</p>}
                 {runtime && (
                     <>
-                        <HomeCollection section="intel" items={articleList(runtime, 'intel').map(mapArticle)} />
-                        <HomeCollection section="startup" items={articleList(runtime, 'startup').map(mapArticle)} />
+                        <HomeCollection section="intel" items={articleList(runtime, 'intel').map(article => mapArticle(article, cardsById.get(article.id)))} />
+                        <HomeCollection section="startup" items={articleList(runtime, 'startup').map(article => mapArticle(article, cardsById.get(article.id)))} />
                         <HomeCollection section="classic" items={classicCards(runtime).map(mapClassic)} />
                     </>
                 )}
