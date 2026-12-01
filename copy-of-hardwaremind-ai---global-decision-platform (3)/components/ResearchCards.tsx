@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
+import type { NewsItem } from '../data';
 
 const states = ['概念', '可见', '可订', '可购'] as const;
 type CardState = typeof states[number];
-type Card = {
+export type Card = {
     id: string;
     name: string;
     model: string | null;
@@ -17,14 +18,18 @@ type Card = {
     primaryUrl: string | null;
     checkedAt: string | null;
     image?: string;
-    featured?: { title: string; badge: '海外可购' | '中国未上市' };
+    featured?: { title: string; badge: '海外可购' | '中国未上市' } | null;
 };
 
-function useCards() {
-    const [cards, setCards] = useState<Card[]>();
+export type RuntimeArticle = NewsItem & { channel?: 'frontier' | 'startup' | 'milestone' };
+
+export function useEditorialRuntime(enabled = true) {
+    const [runtime, setRuntime] = useState<{ cards: Card[]; articles: RuntimeArticle[] }>();
     const [error, setError] = useState(false);
     useEffect(() => {
+        if (!enabled) return;
         const controller = new AbortController();
+        setError(false);
         fetch('/editorial-runtime.json', { signal: controller.signal, cache: 'no-store' })
             .then(async response => {
                 if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
@@ -32,12 +37,14 @@ function useCards() {
                 }
                 const data = await response.json();
                 if (!Array.isArray(data.cards)) throw new Error('Missing cards');
-                setCards(data.cards);
+                if (!controller.signal.aborted) {
+                    setRuntime({ cards: data.cards, articles: Array.isArray(data.articles) ? data.articles : [] });
+                }
             })
             .catch(() => { if (!controller.signal.aborted) setError(true); });
         return () => controller.abort();
-    }, []);
-    return { cards, error };
+    }, [enabled]);
+    return { cards: runtime?.cards, articles: runtime?.articles, error };
 }
 
 function priceLabel(card: Card) {
@@ -88,8 +95,7 @@ function ResearchCardTile({ card, state = '全部', compact = false }: { card: C
     );
 }
 
-export function ResearchCardsHomeLink() {
-    const { cards } = useCards();
+export function ResearchCardsHomeLink({ cards }: { cards?: Card[] }) {
     const { theme } = useTheme();
     const featured = cards?.filter(card => card.featured);
     return (
@@ -107,7 +113,7 @@ export function ResearchCardsHomeLink() {
 }
 
 export function ResearchCardsList() {
-    const { cards, error } = useCards();
+    const { cards, error } = useEditorialRuntime();
     const { theme } = useTheme();
     const [query, setQuery] = useSearchParams();
     const available = ['全部', ...states];
@@ -139,7 +145,7 @@ export function ResearchCardsList() {
 export function ResearchCardDetail() {
     const { id } = useParams();
     const [query] = useSearchParams();
-    const { cards, error } = useCards();
+    const { cards, error } = useEditorialRuntime();
     const { theme } = useTheme();
     const card = cards?.find(item => item.id === id);
     const state = query.toString();

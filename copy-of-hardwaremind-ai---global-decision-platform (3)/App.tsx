@@ -10,7 +10,7 @@ import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
-import { ResearchCardsHomeLink, ResearchCardsList } from './components/ResearchCards';
+import { ResearchCardsHomeLink, ResearchCardsList, useEditorialRuntime } from './components/ResearchCards';
 import { NewsDetailView } from './components/NewsDetailView';
 import { EditorialDepthView } from './components/EditorialDepthView';
 import { isPublicEditorialId, type PublicEditorialEntry } from './data/publicEditorial';
@@ -389,10 +389,13 @@ const AppContent: React.FC = () => {
     isComparing, comparisonResult, runComparison,
     activeCategory, setActiveCategory, categories,
     isChatOpen, setIsChatOpen, chatMessages, chatInput, setChatInput, isChatLoading, handleSendChat, chatEndRef,
-    keynoteItems, communityPosts, milestones, catalog, latestFiveProducts, handleAddPost, handleUpdatePost, handleDeletePost,
+    keynoteItems, communityPosts, milestones, catalog, handleAddPost, handleUpdatePost, handleDeletePost,
     syncStatus, lastSynced
   } = useAppLogic(lang, t, toast);
   const publicEditorial = usePublicEditorial();
+  const { cards: editorialCards, articles: runtimeArticles } = useEditorialRuntime(
+    location.pathname === '/' || location.pathname.startsWith('/news/'),
+  );
 
   // Helper to handle product view navigation
   const handleViewProduct = (p: Product) => {
@@ -752,15 +755,14 @@ const AppContent: React.FC = () => {
             <Routes>
               <Route path="/" element={
                 <>
-                  <ResearchCardsHomeLink />
+                  <ResearchCardsHomeLink cards={editorialCards} />
                   <HomeView
                     t={t}
                     setView={(v) => navigate(v === AppView.HOME ? '/' : `/${v.toLowerCase()}`)}
-                    newsFeed={newsFeed}
-                    publicEditorial={publicEditorial}
+                    cards={editorialCards}
+                    articles={runtimeArticles}
                     onViewNews={(news) => navigate(`/news/${news.id}`)}
                     milestones={milestones}
-                    latestProducts={latestFiveProducts}
                     onViewProduct={handleViewProduct}
                   />
                 </>
@@ -918,7 +920,7 @@ const AppContent: React.FC = () => {
               {/* Dynamic News Detail Route - Supports /news/:id */}
               <Route path="/news/:id" element={
                 <NewsDetailRoute
-                  newsFeed={newsFeed}
+                  newsFeed={runtimeArticles?.concat(newsFeed) ?? newsFeed}
                   publicEditorial={publicEditorial}
                   t={t}
                   lang={lang}

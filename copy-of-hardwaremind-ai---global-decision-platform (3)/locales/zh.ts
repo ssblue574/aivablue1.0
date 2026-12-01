@@ -90,7 +90,7 @@ export const zh = {
     lab_crowd_pledge_success: '感谢支持！认筹成功。',
     lab_crowd_empty: '暂无众筹作品，成为第一个发布者吧',
     lab_crowd_mine: '我发布的',
-    hero_badge: 'AIVA 全球智能硬件前瞻哨站 · 2025',
+    hero_badge: 'AIVA 全球智能硬件前瞻哨站 · 2026',
     hero_title: '永远比市场早一步看见未来',
     hero_subtitle: '不仅是发现，更是战略洞察。我们消除信息时差，让您第一时间直击全球科技前沿。',
     hero_cta: '启动全球雷达',

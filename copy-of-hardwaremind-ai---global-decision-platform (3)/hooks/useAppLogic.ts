@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { AppView, Product, ComparisonResult, ChatMessage, NewsItem, Language, CommunityPost } from '../data';
 import { discoverHardware, compareProductsAI, sendChatMessage } from '../services/geminiService';
-import { getNewsFeed, getLatestDrops, getCategories, getKeynotes, getCommunityPosts, getMilestones, resolveHomeShowcaseProducts } from '../data';
+import { getNewsFeed, getLatestDrops, getCategories, getKeynotes, getCommunityPosts, getMilestones } from '../data';
 import { storageService } from '../services/storageService';
 import { cloudService, supabase, logEvent } from '../services/supabaseService';
 import { generateProductImage } from '../services/imageGenerationService';
@@ -23,7 +23,6 @@ export const useAppLogic = (lang: Language, t: (key: any) => string, toast?: Toa
   const [isSearching, setIsSearching] = useState(false);
   const [newsFeed, setNewsFeed] = useState<NewsItem[]>([]);
   const [localPosts, setLocalPosts] = useState<CommunityPost[]>([]);
-  const [latestFiveProducts, setLatestFiveProducts] = useState<Product[]>([]); // 仅首页横条，见 data/homeShowcase.ts
 
   // AI图片生成：默认关闭，避免首屏卡在图片生成导致产品列表一直为空
   // 需要时在控制台执行：localStorage.setItem('useAIGeneratedImages','true') 后刷新
@@ -123,7 +122,6 @@ export const useAppLogic = (lang: Language, t: (key: any) => string, toast?: Toa
         setCatalog(sortedDrops);
         setProducts(sortedDrops); // 发现新品 /products — 全量目录，勿与首页 showcase 混用
 
-        setLatestFiveProducts(resolveHomeShowcaseProducts(sortedDrops, baseSorted));
         setCategories(cats);
         if (cats.length > 0) {
           setActiveCategory(cats[0]);
@@ -595,7 +593,7 @@ export const useAppLogic = (lang: Language, t: (key: any) => string, toast?: Toa
     isComparing, comparisonResult, runComparison,
     activeCategory, setActiveCategory, categories,
     isChatOpen, setIsChatOpen, chatMessages, chatInput, setChatInput, isChatLoading, handleSendChat, chatEndRef,
-    keynoteItems, communityPosts, milestones, catalog, latestFiveProducts,
+    keynoteItems, communityPosts, milestones, catalog,
     handleAddPost, handleUpdatePost, handleDeletePost,
     useAIGeneratedImages, setUseAIGeneratedImages, imageGenerationProgress,
     syncStatus, lastSynced

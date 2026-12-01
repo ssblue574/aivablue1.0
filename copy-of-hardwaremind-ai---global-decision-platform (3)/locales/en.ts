@@ -90,7 +90,7 @@ export const en = {
     lab_crowd_pledge_success: 'Thanks! Your pledge was successful.',
     lab_crowd_empty: 'No campaigns yet — be the first to publish',
     lab_crowd_mine: 'My projects',
-    hero_badge: 'AIVA GLOBAL HARDWARE OUTPOST · 2025',
+    hero_badge: 'AIVA GLOBAL HARDWARE OUTPOST · 2026',
     hero_title: 'See the Future First',
     hero_subtitle: 'More than discovery—strategic insight. We bridge the information gap, bringing you front-line global tech intelligence instantly.',
     hero_cta: 'Launch Radar',

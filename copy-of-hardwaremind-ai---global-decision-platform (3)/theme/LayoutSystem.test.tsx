@@ -70,7 +70,7 @@ describe('Layout System Property Tests', () => {
               id: fc.uuid(),
               title: fc.string({ minLength: 5, maxLength: 50 }),
               description: fc.string({ minLength: 10, maxLength: 100 }),
-              date: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
+              date: fc.constant(new Date().toISOString().slice(0, 10)),
               category: fc.constantFrom('Product Launch', 'News', 'Update'),
               stage: fc.constantFrom('startup', 'established'),
             }),
@@ -84,7 +84,6 @@ describe('Layout System Property Tests', () => {
               url: 'https://example.com',
             }));
 
-            const mockProducts: Product[] = [];
             const mockMilestones: Product[] = [];
 
             const { container, unmount } = render(
@@ -93,10 +92,9 @@ describe('Layout System Property Tests', () => {
                   <HomeView
                     t={(key: any) => String(key)}
                     setView={() => {}}
-                    newsFeed={mockNews}
+                    articles={mockNews}
                     onViewNews={() => {}}
                     milestones={mockMilestones}
-                    latestProducts={mockProducts}
                   />
                 </div>
               </ThemeProvider>
@@ -356,7 +354,7 @@ describe('Layout System Property Tests', () => {
               id: fc.uuid(),
               title: fc.string({ minLength: 5, maxLength: 50 }),
               description: fc.string({ minLength: 10, maxLength: 100 }),
-              date: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
+              date: fc.constant(new Date().toISOString().slice(0, 10)),
               category: fc.constantFrom('Product Launch', 'News', 'Update'),
               stage: fc.constantFrom('startup', 'established'),
             }),
@@ -370,7 +368,6 @@ describe('Layout System Property Tests', () => {
               url: 'https://example.com',
             }));
 
-            const mockProducts: Product[] = [];
             const mockMilestones: Product[] = [];
 
             const { container } = render(
@@ -379,10 +376,9 @@ describe('Layout System Property Tests', () => {
                   <HomeView
                     t={(key: any) => String(key)}
                     setView={() => {}}
-                    newsFeed={mockNews}
+                    articles={mockNews}
                     onViewNews={() => {}}
                     milestones={mockMilestones}
-                    latestProducts={mockProducts}
                   />
                 </div>
               </ThemeProvider>
@@ -415,7 +411,7 @@ describe('Layout System Property Tests', () => {
               id: fc.uuid(),
               title: fc.string({ minLength: 5, maxLength: 50 }),
               description: fc.string({ minLength: 10, maxLength: 100 }),
-              date: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
+              date: fc.constant(new Date().toISOString().slice(0, 10)),
               category: fc.constantFrom('Product Launch', 'News', 'Update'),
               stage: fc.constantFrom('startup', 'established'),
             }),
@@ -429,7 +425,6 @@ describe('Layout System Property Tests', () => {
               url: 'https://example.com',
             }));
 
-            const mockProducts: Product[] = [];
             const mockMilestones: Product[] = [];
 
             const { container } = render(
@@ -438,10 +433,9 @@ describe('Layout System Property Tests', () => {
                   <HomeView
                     t={(key: any) => String(key)}
                     setView={() => {}}
-                    newsFeed={mockNews}
+                    articles={mockNews}
                     onViewNews={() => {}}
                     milestones={mockMilestones}
-                    latestProducts={mockProducts}
                   />
                 </div>
               </ThemeProvider>
