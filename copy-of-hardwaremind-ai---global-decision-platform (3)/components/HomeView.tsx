@@ -29,6 +29,54 @@ interface HomeViewProps {
 const noNews: readonly NewsItem[] = [];
 const noPublicEditorial: readonly PublicEditorialEntry[] = [];
 
+type ClassicDisplayFields = {
+    year?: string;
+    name?: string;
+    brand?: string;
+    brandZh?: string;
+    person?: string;
+    description?: { zh: string; en: string };
+};
+
+// Match historical corrections and verified people to individual products.
+const classicDisplayFields: Readonly<Partial<Record<string, ClassicDisplayFields>>> = {
+    milestone_1972_0: { person: 'Bill Hewlett' },
+    milestone_1976_2: { person: 'Steve Jobs' },
+    milestone_1977_3: { person: 'Steve Jobs' },
+    milestone_1982_9: { name: 'CDP-101', brand: 'Sony' },
+    milestone_1983_10: { year: '1984' },
+    milestone_1984_11: { brand: 'Soviet Academy of Sciences', brandZh: '苏联科学院' },
+    milestone_1985_13: { person: 'Bill Gates' },
+    milestone_1986_14: { person: 'Ed Catmull & Alvy Ray Smith' },
+    milestone_1988_16: {
+        description: {
+            zh: 'NeXT 推出的工作站，曾在 CERN 运行世界首台 Web 服务器。',
+            en: 'The NeXT workstation ran the world’s first Web server at CERN.',
+        },
+    },
+    milestone_1995_21: { person: 'Bill Gates' },
+    milestone_1997_24: { year: '1996', name: 'SD-3000 DVD Player', brand: 'Toshiba' },
+    milestone_1998_25: { person: 'Steve Jobs' },
+    milestone_1998_26: { person: 'Larry Page & Sergey Brin' },
+    milestone_1999_27: { person: 'Mike Lazaridis' },
+    milestone_2001_30: { person: 'Steve Jobs' },
+    milestone_2001_31: { person: 'Bill Gates' },
+    milestone_2001_32: { brand: 'Bomis' },
+    milestone_2003_33: { person: 'Steve Jobs' },
+    milestone_2004_34: { person: 'Mark Zuckerberg' },
+    milestone_2006_39: { person: 'Jack Dorsey' },
+    milestone_2007_40: { person: 'Jeff Bezos' },
+    milestone_2008_41: { person: 'Steve Jobs' },
+    milestone_2008_42: { person: 'Steve Jobs' },
+    milestone_2010_45: { person: 'Steve Jobs' },
+    milestone_2011_47: { person: 'Steve Jobs' },
+    milestone_2012_48: { person: 'Elon Musk' },
+    milestone_2012_49: { year: '2013' },
+    milestone_2014_51: { person: 'Jeff Bezos' },
+    milestone_2020_58: { year: '2013', person: 'Eric Yuan' },
+    milestone_2023_60: { year: '2024' },
+};
+
 function isMilestoneArticle(article: NewsItem) {
     return article.category === 'Milestone' || article.category === '里程碑';
 }
@@ -115,7 +163,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
         return () => clearInterval(interval);
     }, []);
 
-    const featuredCards = cards?.filter(card => card.featured).slice(0, 5) ?? [];
+    const featuredCards = cards?.filter(card => card.featured).slice(0, 5).map(card => ({
+        ...card,
+        displayName: card.featured?.title?.trim() || card.name,
+    })) ?? [];
     const cardTotal = cards?.length.toLocaleString(t('home_date_format')) ?? '—';
     const now = Date.now();
     const curatedIds = new Set(publicEditorial.map(({ news }) => news.id));
@@ -132,43 +183,22 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
     ];
 
     // Random 20 milestones for expansion support
+    const isChinese = t('home_date_format') === 'zh-CN';
     const displayedMilestones = useMemo(() => {
-        if (!milestones || milestones.length === 0) return [];
         const shuffled = [...milestones].filter(m => m != null).sort(() => Math.random() - 0.5);
-        return shuffled.slice(0, 20);
-    }, [milestones]);
-
-
-    // 获取产品创始人信息
-    const getFounder = (product: Product): string | null => {
-        const founderMap: Record<string, string> = {
-            'Apple': 'Steve Jobs',
-            'Microsoft': 'Bill Gates',
-            'Amazon': 'Jeff Bezos',
-            'Google': 'Larry Page & Sergey Brin',
-            'Facebook': 'Mark Zuckerberg',
-            'Tesla': 'Elon Musk',
-            'Sony': 'Akio Morita',
-            'Nintendo': 'Fusajiro Yamauchi',
-            'IBM': 'Thomas J. Watson',
-            'Intel': 'Robert Noyce & Gordon Moore',
-            'HP': 'Bill Hewlett & Dave Packard',
-            'Dell': 'Michael Dell',
-            'Adobe': 'John Warnock & Charles Geschke',
-            'Zoom': 'Eric Yuan',
-            'Netflix': 'Reed Hastings',
-            'Spotify': 'Daniel Ek',
-            'Airbnb': 'Brian Chesky',
-            'Uber': 'Travis Kalanick',
-            'Twitter': 'Jack Dorsey',
-            'Snapchat': 'Evan Spiegel',
-            'Pixar': 'Ed Catmull & Alvy Ray Smith',
-            'RIM': 'Mike Lazaridis',
-            'Polaroid': 'Edwin Land',
-            'Taito': 'Michael Kogan',
-        };
-        return founderMap[product.brand] || null;
-    };
+        return shuffled.slice(0, 20).map(product => {
+            const fields = classicDisplayFields[product.id];
+            return {
+                product,
+                year: fields?.year ?? product.launchDate.split('-')[0],
+                name: fields?.name ?? product.name,
+                brand: (isChinese ? fields?.brandZh : undefined) ?? fields?.brand ?? product.brand,
+                person: fields?.person,
+                description: fields?.description?.[isChinese ? 'zh' : 'en'] ?? (product.legacyImpact || product.description),
+            };
+        });
+    }, [milestones, isChinese]);
+    const featuredMilestone = displayedMilestones[0];
 
     // Three Core Value Pillars
     const valuePillars = [
@@ -904,7 +934,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                         index === featuredCards.length - 1 ? "sm:mr-0 mr-16" : "",
                                         isDark ? "glass-card" : "glass-card-light"
                                     )}
-                                    aria-label={card.name}
+                                    aria-label={card.displayName}
                                 >
                                     <div className="relative w-full h-32 bg-gray-100 dark:bg-white/5 overflow-hidden">
                                         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800" aria-hidden="true">
@@ -923,7 +953,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                     </div>
                                     <div className="px-3 py-2.5 space-y-1">
                                         <div className={clsx("text-sm font-bold line-clamp-2 leading-snug group-hover:text-[#FF4D00] transition-colors", isDark ? "text-white" : "text-black")}>
-                                            {card.name}
+                                            {card.displayName}
                                         </div>
                                         {card.gist && <p className={clsx("text-[11px] leading-snug line-clamp-2 mb-1", isDark ? "text-white/70" : "text-gray-700")}>
                                             {card.gist}
@@ -1471,35 +1501,35 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                     {/* 经典回顾 - 左右分栏 + 展开后下方网格 */}
                     <div className="flex flex-col lg:flex-row gap-4">
                         {/* 左侧大卡片 - 始终显示 */}
-                        {displayedMilestones.length > 0 && (
+                        {featuredMilestone && (
                             <GlassmorphicCard
                                 hoverEffect="lift"
                                 borderGlow={true}
                                 className="group overflow-hidden cursor-pointer w-full lg:w-[40%] lg:flex-shrink-0 transition-all duration-300 hover:-translate-y-1"
                             >
-                                <article onClick={() => onViewProduct && onViewProduct(displayedMilestones[0])} className="flex flex-col h-full">
+                                <article onClick={() => onViewProduct && onViewProduct(featuredMilestone.product)} className="flex flex-col h-full">
                                 <div className="relative w-full">
                                     <div style={{ aspectRatio: '4/3' }} className="overflow-hidden bg-gray-100 dark:bg-white/5">
-                                        <img src={displayedMilestones[0].imageUrl} alt={displayedMilestones[0].name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                                        <img src={featuredMilestone.product.imageUrl} alt={featuredMilestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                                     </div>
                                 </div>
                                 <div className={clsx("p-4", isDark ? "bg-[#111]" : "bg-white")}>
                                     <div className="flex items-center gap-2 mb-2">
-                                        <span className="px-2 py-1 bg-[#8B5CF6] text-white text-[10px] font-bold rounded">{displayedMilestones[0].launchDate.split('-')[0]}</span>
-                                        <span className={clsx("px-2 py-1 text-[10px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{displayedMilestones[0].category || (t('home_date_format') === 'zh-CN' ? '经典产品' : 'Classic')}</span>
+                                        <span className="px-2 py-1 bg-[#8B5CF6] text-white text-[10px] font-bold rounded">{featuredMilestone.year}</span>
+                                        <span className={clsx("px-2 py-1 text-[10px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{featuredMilestone.product.category || (t('home_date_format') === 'zh-CN' ? '经典产品' : 'Classic')}</span>
                                     </div>
                                     <div className="flex items-center justify-between mb-1">
-                                        <div className="text-xs uppercase tracking-wider text-[#8B5CF6] font-bold">{displayedMilestones[0].brand}</div>
-                                        {getFounder(displayedMilestones[0]) && (
+                                        <div className="text-xs uppercase tracking-wider text-[#8B5CF6] font-bold">{featuredMilestone.brand}</div>
+                                        {featuredMilestone.person && (
                                             <div className={clsx("text-[10px] flex items-center gap-1", isDark ? "text-white/60" : "text-gray-500")}>
                                                 <User size={10} className="text-[#8B5CF6]" />
-                                                <span>{getFounder(displayedMilestones[0])}</span>
+                                                <span>{featuredMilestone.person}</span>
                                             </div>
                                         )}
                                     </div>
-                                    <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#8B5CF6] transition-colors", isDark ? "text-white" : "text-gray-900")}>{displayedMilestones[0].name}</h3>
+                                    <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#8B5CF6] transition-colors", isDark ? "text-white" : "text-gray-900")}>{featuredMilestone.name}</h3>
                                     <p className={clsx("text-xs sm:text-sm line-clamp-2 mb-3", isDark ? "text-white/60" : "text-gray-600")}>
-                                        {displayedMilestones[0].legacyImpact || displayedMilestones[0].description || (t('home_date_format') === 'zh-CN'
+                                        {featuredMilestone.description || (t('home_date_format') === 'zh-CN'
                                             ? '改变世界的经典产品'
                                             : 'A product that changed the world')}
                                     </p>
@@ -1517,35 +1547,35 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                 const mobileHidden = index > 1 ? 'hidden sm:block' : '';
                                 return (
                                     <GlassmorphicCard
-                                        key={milestone.id}
+                                        key={milestone.product.id}
                                         hoverEffect="glow"
                                         className={clsx("group overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1", mobileHidden)}
                                     >
-                                        <article onClick={() => onViewProduct && onViewProduct(milestone)} className="h-full flex flex-col">
+                                        <article onClick={() => onViewProduct && onViewProduct(milestone.product)} className="h-full flex flex-col">
                                         <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                            <div style={{ aspectRatio: '3/2' }}><img src={milestone.imageUrl} alt={milestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
+                                            <div style={{ aspectRatio: '3/2' }}><img src={milestone.product.imageUrl} alt={milestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
                                         </div>
                                         <div className="p-2.5">
                                             <div className="flex items-center gap-1.5 mb-1">
-                                                <span className="px-1.5 py-0.5 bg-[#8B5CF6] text-white text-[8px] font-bold rounded">{milestone.launchDate.split('-')[0]}</span>
-                                                <span className={clsx("px-1.5 py-0.5 text-[8px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{milestone.category || 'Classic'}</span>
+                                                <span className="px-1.5 py-0.5 bg-[#8B5CF6] text-white text-[8px] font-bold rounded">{milestone.year}</span>
+                                                <span className={clsx("px-1.5 py-0.5 text-[8px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{milestone.product.category || 'Classic'}</span>
                                             </div>
                                             <h3 className={clsx("text-[11px] sm:text-[12px] font-bold leading-snug line-clamp-2 group-hover:text-[#8B5CF6] transition-colors mb-1", isDark ? "text-white" : "text-gray-900")}>{milestone.name}</h3>
                                             <p className={clsx("text-[9px] line-clamp-1 mb-1.5", isDark ? "text-white/60" : "text-gray-600")}>
-                                                {milestone.legacyImpact || milestone.description || (t('home_date_format') === 'zh-CN'
+                                                {milestone.description || (t('home_date_format') === 'zh-CN'
                                                     ? '改变世界的经典产品'
                                                     : 'A classic that changed the world')}
                                             </p>
-                                            {getFounder(milestone) && (
+                                            {milestone.person && (
                                                 <div className={clsx("text-[8px] flex items-center gap-1 mb-1.5", isDark ? "text-white/50" : "text-gray-500")}>
                                                     <User size={8} className="text-[#8B5CF6]" />
-                                                    <span className="line-clamp-1">{getFounder(milestone)}</span>
+                                                    <span className="line-clamp-1">{milestone.person}</span>
                                                 </div>
                                             )}
                                             <div className="flex items-center gap-2 mt-2 pt-2 border-t border-dashed border-gray-100 dark:border-white/5">
                                                 <span className={clsx("text-[9px] font-medium", isDark ? "text-[#8B5CF6]/70" : "text-[#8B5CF6]")}>{milestone.brand}</span>
                                                 <span className="text-gray-300 dark:text-white/20">·</span>
-                                                <span className="text-[9px] text-gray-400 flex items-center gap-1"><History size={9} />{milestone.launchDate.split('-')[0]}</span>
+                                                <span className="text-[9px] text-gray-400 flex items-center gap-1"><History size={9} />{milestone.year}</span>
                                                 <span className={clsx("ml-auto text-[9px] font-medium flex items-center gap-0.5", isDark ? "text-[#8B5CF6]/70" : "text-[#8B5CF6]")}><ArrowUpRight size={9} /></span>
                                             </div>
                                         </div>
@@ -1560,35 +1590,35 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                         <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                             {displayedMilestones.slice(7, 17).map((milestone) => (
                                 <GlassmorphicCard
-                                    key={milestone.id}
+                                    key={milestone.product.id}
                                     hoverEffect="glow"
                                     className="group overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1"
                                 >
-                                    <article onClick={() => onViewProduct && onViewProduct(milestone)} className="h-full flex flex-col">
+                                    <article onClick={() => onViewProduct && onViewProduct(milestone.product)} className="h-full flex flex-col">
                                     <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                        <div style={{ aspectRatio: '3/2' }}><img src={milestone.imageUrl} alt={milestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+                                        <div style={{ aspectRatio: '3/2' }}><img src={milestone.product.imageUrl} alt={milestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
                                     </div>
                                     <div className="p-2.5">
                                         <div className="flex items-center gap-1.5 mb-1">
-                                            <span className="px-1.5 py-0.5 bg-[#8B5CF6] text-white text-[8px] font-bold rounded">{milestone.launchDate.split('-')[0]}</span>
-                                            <span className={clsx("px-1.5 py-0.5 text-[8px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{milestone.category || 'Classic'}</span>
+                                            <span className="px-1.5 py-0.5 bg-[#8B5CF6] text-white text-[8px] font-bold rounded">{milestone.year}</span>
+                                            <span className={clsx("px-1.5 py-0.5 text-[8px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{milestone.product.category || 'Classic'}</span>
                                         </div>
                                         <h3 className={clsx("text-[11px] sm:text-[12px] font-bold leading-snug line-clamp-2 group-hover:text-[#8B5CF6] transition-colors mb-1", isDark ? "text-white" : "text-gray-900")}>{milestone.name}</h3>
                                         <p className={clsx("text-[9px] line-clamp-1 mb-1.5", isDark ? "text-white/60" : "text-gray-600")}>
-                                            {milestone.legacyImpact || milestone.description || (t('home_date_format') === 'zh-CN'
+                                            {milestone.description || (t('home_date_format') === 'zh-CN'
                                                 ? '改变世界的经典产品'
                                                 : 'A classic that changed the world')}
                                         </p>
-                                        {getFounder(milestone) && (
+                                        {milestone.person && (
                                             <div className={clsx("text-[8px] flex items-center gap-1 mb-1.5", isDark ? "text-white/50" : "text-gray-500")}>
                                                 <User size={8} className="text-[#8B5CF6]" />
-                                                <span className="line-clamp-1">{getFounder(milestone)}</span>
+                                                <span className="line-clamp-1">{milestone.person}</span>
                                             </div>
                                         )}
                                         <div className="flex items-center gap-2 mt-2 pt-2 border-t border-dashed border-gray-100 dark:border-white/5">
                                             <span className={clsx("text-[9px] font-medium", isDark ? "text-[#8B5CF6]/70" : "text-[#8B5CF6]")}>{milestone.brand}</span>
                                             <span className="text-gray-300 dark:text-white/20">·</span>
-                                            <span className="text-[9px] text-gray-400 flex items-center gap-1"><History size={9} />{milestone.launchDate.split('-')[0]}</span>
+                                            <span className="text-[9px] text-gray-400 flex items-center gap-1"><History size={9} />{milestone.year}</span>
                                             <span className={clsx("ml-auto text-[9px] font-medium flex items-center gap-0.5", isDark ? "text-[#8B5CF6]/70" : "text-[#8B5CF6]")}><ArrowUpRight size={9} /></span>
                                         </div>
                                     </div>
