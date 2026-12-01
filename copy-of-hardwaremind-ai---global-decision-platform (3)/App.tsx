@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { Send, X } from 'lucide-react';
 import { clsx } from 'clsx';
 import { BrowserRouter, Routes, Route, useNavigate, useParams, Navigate, useLocation } from 'react-router-dom';
@@ -12,8 +12,9 @@ import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
 
 import { NewsDetailView } from './components/NewsDetailView';
-import { useEditorialRuntime } from './hooks/useEditorialRuntime';
+import { productCards, useEditorialRuntime } from './hooks/useEditorialRuntime';
 import type { EditorialRuntime } from './data/editorialRuntime';
+import { matchesDiscoverySearch, toDiscoveryProduct } from './data/discoveryCatalog';
 import { storageService } from './services/storageService';
 
 
@@ -54,6 +55,9 @@ import { WifiOff, Wifi, Search as SearchIcon, Command } from 'lucide-react';
 // Lazy load large view components for better performance
 const ProductsView = lazy(() => import('./components/ProductsView').then(m => ({ default: m.ProductsView })));
 const RuntimeProductDetail = lazy(() => import('./components/ProductsView').then(m => ({ default: m.RuntimeProductDetail })));
+const KeynoteView = lazy(() => import('./components/KeynoteView').then(m => ({ default: m.KeynoteView })));
+const LabView = lazy(() => import('./components/LabView').then(m => ({ default: m.LabView })));
+const CommunityView = lazy(() => import('./components/CommunityView').then(m => ({ default: m.CommunityView })));
 
 // --- TRANSLATIONS ---
 // --- TRANSLATIONS ---
@@ -343,12 +347,32 @@ const AppContent: React.FC = () => {
     favorites, toggleFavorite,
     isComparing, comparisonResult, runComparison,
     isChatOpen, setIsChatOpen, chatMessages, chatInput, setChatInput, isChatLoading, handleSendChat, chatEndRef,
-    communityPosts, milestones,
+    keynoteItems, communityPosts, milestones,
+    handleAddPost, handleUpdatePost, handleDeletePost, syncStatus, lastSynced,
   } = useAppLogic(lang, t, toast);
   const { runtime: editorial, error: runtimeError } = useEditorialRuntime(
     location.pathname === '/' || location.pathname === '/products' ||
     location.pathname.startsWith('/products/') || location.pathname.startsWith('/news/'),
   );
+
+  const submittedDiscoveryQuery = new URLSearchParams(location.search).get('q') ?? '';
+  const [discoveryQuery, setDiscoveryQuery] = useState(submittedDiscoveryQuery);
+  const [discoveryCategory, setDiscoveryCategory] = useState('');
+  useEffect(() => {
+    setDiscoveryQuery(submittedDiscoveryQuery);
+    setDiscoveryCategory('');
+  }, [submittedDiscoveryQuery]);
+  const verifiedCards = useMemo(() => editorial ? productCards(editorial) : [], [editorial]);
+  const allCategory = lang === 'zh' ? '全部' : 'All';
+  const discoveryCategories = useMemo(() => [
+    allCategory, ...new Set(verifiedCards.flatMap(card => card.category ? [card.category] : [])),
+  ], [allCategory, verifiedCards]);
+  const discoveryProducts = useMemo(() => verifiedCards
+    .filter(card => matchesDiscoverySearch(card, submittedDiscoveryQuery))
+    .map(toDiscoveryProduct), [verifiedCards, submittedDiscoveryQuery]);
+  const discoveryDates = useMemo(() => new Map(verifiedCards.flatMap(card =>
+    card.occurredAt ? [[card.id, card.occurredAt] as const] : []
+  )), [verifiedCards]);
 
   // Helper to handle product view navigation
   const handleViewProduct = (p: Product) => {
@@ -707,7 +731,30 @@ const AppContent: React.FC = () => {
             <Routes>
               <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} t={t} />} />
               <Route path="/cards" element={<Navigate to="/products" replace />} />
-              <Route path="/products" element={<ProductsView runtime={editorial} error={runtimeError} />} />
+              <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} />} />
+              <Route path="/lab" element={<LabView t={t} lang={lang} />} />
+              <Route path="/community" element={
+                <CommunityView t={t} posts={communityPosts} products={products}
+                  onViewProduct={handleViewProduct} onAddPost={handleAddPost} onUpdatePost={handleUpdatePost}
+                  onDeletePost={handleDeletePost} currentUser={currentUser} lang={lang}
+                  syncStatus={syncStatus} lastSynced={lastSynced} />
+              } />
+              <Route path="/products" element={
+                <ProductsView t={t} lang={lang} userPersona={userPersona}
+                  categories={discoveryCategories} activeCategory={discoveryCategory || allCategory}
+                  setActiveCategory={setDiscoveryCategory} searchQuery={discoveryQuery}
+                  setSearchQuery={setDiscoveryQuery}
+                  handleSearch={event => {
+                    event?.preventDefault();
+                    const term = discoveryQuery.trim();
+                    navigate(term ? '/products?q=' + encodeURIComponent(term) : '/products');
+                  }}
+                  isSearching={!editorial && !runtimeError} resultError={runtimeError}
+                  products={discoveryProducts} catalogLatest={discoveryDates}
+                  selectedProducts={selectedProducts} favorites={favorites} toggleSelection={toggleSelection}
+                  toggleFavorite={handleToggleFavorite}
+                  onViewProduct={p => navigate('/products/' + encodeURIComponent(p.id), { state: { fromDiscovery: true } })} />
+              } />
 
               <Route path="/favorites" element={
                 <FavoritesView
