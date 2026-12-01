@@ -1,69 +1,135 @@
 .aiva-intro {
+    --intro-ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: fixed;
     inset: 0;
-    z-index: 9999;
-    display: grid;
-    place-items: center;
-    background: #0b0b0c;
-    color: #f3f2ee;
-    animation: aiva-intro-exit 400ms ease 2200ms both;
+    z-index: 10000;
+    pointer-events: none;
 }
-.aiva-intro-radar { width: min(92vw, 92vh, 660px); }
-.aiva-intro-skip {
+
+.aiva-intro-scene {
     position: absolute;
     inset: 0;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    animation: aiva-intro-finish 140ms var(--intro-ease) 3060ms both;
+}
+
+.aiva-intro[data-aiva-intro="skipping"] {
+    animation: aiva-intro-skip-out 120ms var(--intro-ease) both;
+}
+
+.aiva-intro-mark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    user-select: none;
+}
+.aiva-intro-mark > * { grid-area: 1 / 1; }
+
+.aiva-intro-scanner {
+    width: min(78vw, 700px);
+    animation: aiva-intro-sweep 560ms var(--intro-ease) 520ms both,
+               aiva-intro-recenter 390ms var(--intro-ease) 1200ms forwards;
+}
+.aiva-intro-line {
+    height: .5px;
+    background: #fff;
+    animation: aiva-intro-open 520ms var(--intro-ease) both,
+               aiva-intro-contract 390ms var(--intro-ease) 1200ms forwards;
+}
+.aiva-intro-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #a78bfa;
+    animation: aiva-intro-dot 260ms var(--intro-ease) 1470ms both;
+}
+.aiva-intro-label {
     width: 100%;
+    height: 84px;
+    display: grid;
+    place-items: center;
+    clip-path: inset(0 0 100% 0);
+    animation: aiva-intro-reveal 560ms var(--intro-ease) 520ms both,
+               aiva-intro-label-up 490ms var(--intro-ease) 1460ms both;
+}
+.aiva-intro-label span {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(9px, 2.4vw, 12px);
+    font-weight: 500;
+    letter-spacing: .36em;
+    white-space: nowrap;
+    padding-inline-start: .36em;
+}
+.aiva-intro-globe {
+    width: min(72vw, 420px, 72vh);
+    stroke: #fff;
+    animation: aiva-intro-globe 670ms var(--intro-ease) 1740ms both;
+}
+.aiva-intro-globe > * {
+    vector-effect: non-scaling-stroke;
+    stroke-width: .5px;
+}
+
+.aiva-intro-title {
+    margin: 0;
+    color: #fff;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: clamp(14px, 5vw, 48px);
+    line-height: 1.25;
+    white-space: nowrap;
+    animation: aiva-intro-title 570ms var(--intro-ease) 2330ms both;
+}
+.aiva-intro-title span {
+    display: inline-block;
+    animation: aiva-intro-letter 570ms var(--intro-ease) 2410ms both;
+}
+
+.aiva-intro-skip {
+    pointer-events: auto;
+    position: absolute;
+    inset-inline-end: max(16px, env(safe-area-inset-right));
+    bottom: max(15px, env(safe-area-inset-bottom));
+    min-height: 44px;
+    min-width: 54px;
     border: 0;
+    padding: 0 10px;
     background: transparent;
-    padding: max(16px, env(safe-area-inset-top)) 20px;
-    text-align: right;
-    align-content: start;
-    font-size: 14px;
+    color: #fff;
+    font: 400 12px/1 system-ui, sans-serif;
+    letter-spacing: .16em;
+    cursor: pointer;
 }
-.aiva-intro-rings { animation: aiva-intro-rings 2200ms ease-out both; }
-.aiva-intro-point {
-    animation: aiva-intro-appear 110ms var(--appear) both,
-        aiva-intro-gather 800ms cubic-bezier(.6, .05, .8, .45) 700ms forwards,
-        aiva-intro-vanish 1ms 1500ms forwards;
+.aiva-intro-skip:focus-visible { outline: .5px solid #fff; }
+.aiva-intro[data-aiva-intro="skipping"] .aiva-intro-skip { pointer-events: none; }
+
+@keyframes aiva-intro-open { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes aiva-intro-sweep { from { transform: translateY(-42px); } to { transform: translateY(42px); } }
+@keyframes aiva-intro-recenter { from { transform: translateY(42px); } to { transform: translateY(0); } }
+@keyframes aiva-intro-contract {
+    from { transform: scaleX(1); opacity: 1; }
+    85% { opacity: 1; }
+    to { transform: scaleX(0); opacity: 0; }
 }
-.aiva-intro-tail { animation: aiva-intro-tail 800ms ease 700ms both; }
-.aiva-intro-flash { animation: aiva-intro-flash 375ms ease-out 1390ms both; }
-.aiva-intro-sweep { transform-origin: 0 0; animation: aiva-intro-sweep 700ms linear 1500ms both; }
-.aiva-intro-afterglow { animation: aiva-intro-glow 160ms ease-out var(--sweep) both; }
-.aiva-intro-eye { animation: aiva-intro-eye 2600ms ease-in-out both; }
-.aiva-hero-letter { display: inline-block; }
-.aiva-hero-reveal .aiva-hero-letter {
-    animation: aiva-hero-letter 260ms ease-out calc(2200ms + var(--letter) * 40ms) forwards;
+@keyframes aiva-intro-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes aiva-intro-label-up { from { transform: translateY(0); } to { transform: translateY(-58px); } }
+@keyframes aiva-intro-dot { 0%, 100% { opacity: 0; } 30% { opacity: 1; } }
+@keyframes aiva-intro-globe { from { opacity: 0; } to { opacity: .06; } }
+@keyframes aiva-intro-title {
+    from { opacity: 0; letter-spacing: .2em; transform: translateY(8px); }
+    to { opacity: 1; letter-spacing: 0; transform: translateY(0); }
 }
-@keyframes aiva-intro-rings {
-    0% { transform: scale(.003); opacity: 0; }
-    30%, 92% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(1); opacity: 0; }
+@keyframes aiva-intro-letter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-@keyframes aiva-intro-appear { from { opacity: 0; } to { opacity: 1; } }
-@keyframes aiva-intro-gather { to { transform: translate3d(var(--dx), var(--dy), 0); } }
-@keyframes aiva-intro-vanish { to { opacity: 0; } }
-@keyframes aiva-intro-tail { 0%, 100% { opacity: 0; } 28%, 85% { opacity: .9; } }
-@keyframes aiva-intro-flash {
-    0% { transform: scale(.03); opacity: 0; }
-    30% { transform: scale(.68); opacity: 1; }
-    100% { transform: scale(2); opacity: 0; }
-}
-@keyframes aiva-intro-sweep {
-    0% { transform: rotate(0); opacity: 0; }
-    3%, 93% { opacity: 1; }
-    100% { transform: rotate(360deg); opacity: 0; }
-}
-@keyframes aiva-intro-glow { 0%, 100% { opacity: 0; } 25% { opacity: .95; } }
-@keyframes aiva-intro-eye {
-    0% { transform: scale(1); opacity: 1; }
-    22%, 78% { transform: scale(3); opacity: .6; }
-    89% { transform: scale(10); opacity: 1; }
-    100% { transform: scale(5); opacity: .7; }
-}
-@keyframes aiva-intro-exit { to { transform: translateY(-8px); opacity: 0; } }
-@keyframes aiva-hero-letter { from { transform: translateY(.15em); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes aiva-intro-finish { from { opacity: 1; } to { opacity: 0; } }
+@keyframes aiva-intro-skip-out { from { opacity: 1; } to { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
     .aiva-intro { display: none; }
-    .aiva-hero-reveal .aiva-hero-letter { animation: none; }
 }

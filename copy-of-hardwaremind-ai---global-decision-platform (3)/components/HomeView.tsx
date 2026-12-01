@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { HomeCard, hasHomeVisual, homeSectionNames, type HomeItem, type HomeSection } from './HomeCard';
 import type { EditorialRuntime, RuntimeArticle, RuntimeCard } from '../data/editorialRuntime';
 import { articleList, classicCards, productCards } from '../hooks/useEditorialRuntime';
+import { IntroAnimation } from './IntroAnimation';
 import { LegacyHomeHero } from './LegacyHomeHero';
 import { RecommendationRail } from './RecommendationRail';
 
@@ -69,6 +70,7 @@ export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; er
     return (
         <div className="text-zinc-900 dark:text-zinc-100">
             <LegacyHomeHero t={t} cardCount={runtime?.cards.length} />
+            <IntroAnimation />
             {runtime && <RecommendationRail cards={productCards(runtime).slice(0, 24)} />}
             <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
                 {error && <p role="alert" className="py-8">内容加载失败，请刷新</p>}
