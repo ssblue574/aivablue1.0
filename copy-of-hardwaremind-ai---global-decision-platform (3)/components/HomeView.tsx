@@ -1,10 +1,9 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { HomeCard, hasHomeVisual, homeSectionNames, type HomeItem, type HomeSection } from './HomeCard';
 import type { EditorialRuntime, RuntimeArticle, RuntimeCard } from '../data/editorialRuntime';
 import { articleList, classicCards, productCards } from '../hooks/useEditorialRuntime';
-import { EarthBackground } from './EarthBackground';
-import { IntroAnimation } from './IntroAnimation';
+import { LegacyHomeHero } from './LegacyHomeHero';
 import { RecommendationRail } from './RecommendationRail';
 
 const previewLimit = 6;
@@ -64,33 +63,12 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
     );
 }
 
-type HeroKey = 'hero_badge' | 'hero_title' | 'hero_subtitle' | 'hero_cta';
+type HeroKey = keyof typeof import('../locales/zh').zh;
 
 export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; error: boolean; t: (key: HeroKey) => string }) {
-    const [revealTitle, setRevealTitle] = useState(false);
-    const title = t('hero_title');
-    let letter = 0;
     return (
         <div className="text-zinc-900 dark:text-zinc-100">
-            <header data-home-masthead="" className="relative flex h-[60vh] items-center justify-center overflow-hidden px-5 text-center text-white md:h-[78vh]">
-                <EarthBackground />
-                <div className="relative z-10 mx-auto max-w-4xl">
-                    <p className="mb-4 text-xs font-semibold tracking-widest text-[#c9a87c] sm:text-sm">{t('hero_badge')}</p>
-                    <h1 data-aiva-hero-title="" aria-label={title} className={'break-words text-4xl font-bold leading-tight sm:text-6xl lg:text-7xl' + (revealTitle ? ' aiva-hero-reveal' : '')}>
-                        {title.split(' ').map((word, i) => <span key={i} aria-hidden="true">
-                            {i > 0 && ' '}{Array.from(word, char => {
-                                const index = letter++;
-                                return <span key={index} className="aiva-hero-letter" style={{ '--letter': index } as CSSProperties}>{char}</span>;
-                            })}
-                        </span>)}
-                    </h1>
-                    <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-zinc-200 sm:text-lg">{t('hero_subtitle')}</p>
-                    <a href="#home-intel" className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9a87c] px-5 py-2.5 text-sm font-semibold text-[#f3f2ee] hover:bg-white/10">
-                        {t('hero_cta')}<ChevronDown size={16} aria-hidden="true" />
-                    </a>
-                </div>
-            </header>
-            <IntroAnimation onReveal={setRevealTitle} />
+            <LegacyHomeHero t={t} cardCount={runtime?.cards.length} />
             {runtime && <RecommendationRail cards={productCards(runtime).slice(0, 24)} />}
             <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
                 {error && <p role="alert" className="py-8">内容加载失败，请刷新</p>}
