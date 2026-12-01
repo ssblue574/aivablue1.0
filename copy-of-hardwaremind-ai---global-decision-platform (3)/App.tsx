@@ -97,7 +97,7 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   const { id } = useParams();
   const navigate = useNavigate();
   const card = runtime?.cards.find(item => item.id === id && item.kind !== 'classic');
-  if (card) return <RuntimeProductDetail card={card} />;
+  if (card) return <RuntimeProductDetail card={card} catalog={runtime!.cards} />;
   if (runtimeError) return <p role="alert" className="p-6">内容加载失败，请刷新</p>;
   if (!runtime) return <p role="status" className="p-6">正在加载产品详情…</p>;
 
@@ -545,7 +545,8 @@ const AppContent: React.FC = () => {
 
   return (
     <div className={clsx(
-      "w-screen min-h-screen overflow-x-hidden font-sans transition-colors duration-300",
+      "w-screen min-h-screen font-sans transition-colors duration-300",
+      location.pathname.startsWith("/news/") ? "overflow-x-clip" : "overflow-x-hidden",
       isDark ? "bg-black text-white" : "bg-[#f5f5f7] text-[#1d1d1f]"
     )}>
       {/* Skip Links for Keyboard Navigation */}

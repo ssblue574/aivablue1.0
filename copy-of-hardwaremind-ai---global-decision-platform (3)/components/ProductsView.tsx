@@ -1,5 +1,5 @@
-import type { RuntimeCard } from '../data/editorialRuntime';
-import { RuntimeCardFacts } from './HomeCard';
+import { displayPrice, newestFirst, sourceLink, type RuntimeCard } from '../data/editorialRuntime';
+import './DetailLayout.css';
 import { ArrowLeft } from 'lucide-react';
 import './DiscoveryGrid.css';
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
@@ -1449,27 +1449,82 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     );
 };
 
-export function RuntimeProductDetail({ card }: { card: RuntimeCard }) {
+function productFact(value?: string | null) {
+    const text = value?.trim();
+    return text && !/^(未核实|待核|来源待核|未知|暂无|未标|—|-)$/.test(text) ? text : undefined;
+}
+
+function relatedProducts(card: RuntimeCard, catalog: RuntimeCard[]) {
+    const category = productFact(card.category);
+    const watchesAndRings = /手环|手表|腕表|运动表|智能戒指|\b(?:ring|watch|watch[ -]band)\b/i;
+    const ring = /戒指|\bring\b/i;
+    const healthWearable = (!category || category === '智能穿戴') && watchesAndRings.test(card.name);
+    const score = (other: RuntimeCard) => {
+        if (healthWearable && (!other.category || other.category === '智能穿戴') && watchesAndRings.test(other.name)) {
+            return ring.test(card.name) && ring.test(other.name) ? 3 : 2;
+        }
+        return category && other.category === category ? 1 : 0;
+    };
+    const available = newestFirst(catalog.filter(other => other.id !== card.id && other.kind !== 'classic'));
+    return available.filter(other => score(other) > 0).sort((a, b) => score(b) - score(a)).slice(0, 3);
+}
+
+export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; catalog: RuntimeCard[] }) {
     const navigate = useNavigate();
     const { state } = useLocation();
     const hasList = state?.fromDiscovery === true;
     const returnLabel = <><ArrowLeft size={16} aria-hidden="true" />返回发现新品</>;
-    const returnClass = 'mb-5 inline-flex items-center gap-2 text-sm underline underline-offset-4';
+    const [failedImages, setFailedImages] = useState<string[]>([]);
+    const source = sourceLink(card.sourceUrl);
+    const publisher = productFact(card.source);
+    const physicalImage = card.image?.startsWith('/images/') && !failedImages.includes(card.image) ? card.image : undefined;
+    const kind = productFact(card.category);
+    const specs = [
+        ['价格', card.price ? displayPrice({ ...card.price, type: productFact(card.price.type) ?? null }) : undefined],
+        ['来源', source ? <a className="detail-spec-link" href={source} target="_blank" rel="noreferrer">{publisher ?? '查看原始来源'} ↗</a> : publisher],
+        ['状态', productFact(card.state)],
+        ['地区', productFact(card.market)],
+        ['类别', kind],
+    ].filter(([, value]) => Boolean(value));
+    const risk = productFact(card.risk);
+    const gap = productFact(card.gap);
+    const related = relatedProducts(card, catalog);
+    const hasDetails = specs.length > 0 || risk || gap;
     return (
-        <article className="mx-auto max-w-3xl px-4 py-8 text-zinc-900 dark:text-zinc-100 sm:px-6 sm:py-12">
+        <article className="aiva-detail" lang="zh" data-product-layout="">
             {hasList
-                ? <button type="button" className={returnClass} onClick={() => navigate(-1)}>{returnLabel}</button>
-                : <Link to="/products" className={returnClass}>{returnLabel}</Link>}
-            <header className="mb-6">
-                <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-300">
-                    {card.source ?? '来源待核'}
-                    {card.occurredAt && <> · <time dateTime={card.occurredAt}>{card.occurredAt}</time></>}
-                </p>
-                <h1 className="break-words text-3xl font-bold leading-snug sm:text-4xl">{card.name}</h1>
-                <p className="mt-2 text-zinc-700 dark:text-zinc-200">{card.gist}</p>
+                ? <button type="button" className="detail-back" onClick={() => navigate(-1)}>{returnLabel}</button>
+                : <Link to="/products" className="detail-back">{returnLabel}</Link>}
+            <header className="detail-heading">
+                {(publisher || card.occurredAt) && <div className="detail-kicker">
+                    {publisher && <span>{publisher}</span>}
+                    {card.occurredAt && <time dateTime={card.occurredAt}>记录日期 {card.occurredAt}</time>}
+                </div>}
+                <h1>{card.name}</h1>
+                {card.gist.trim() && <p className="detail-lead">{card.gist}</p>}
             </header>
-            {card.image && <img src={card.image} alt={card.name} className="mb-5 max-h-72 rounded-xl object-contain" />}
-            <RuntimeCardFacts card={card} />
+            {(physicalImage || hasDetails) && <div className={`detail-product-grid${!physicalImage ? ' no-image' : !hasDetails ? ' image-only' : ''}`}>
+                {physicalImage && <div className="detail-product-media">
+                    <img src={physicalImage} alt={card.imageStatus === 'fallback' ? '' : card.name}
+                        onError={() => setFailedImages(images => [...images, physicalImage])} />
+                    {card.imageStatus === 'fallback' && <span className="detail-art-label">示意图</span>}
+                </div>}
+                {hasDetails && <div className="detail-product-info">
+                    {specs.length > 0 && <dl className="detail-specs" aria-label="产品信息">
+                        {specs.map(([label, value], i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}
+                    </dl>}
+                    {risk && <section className="detail-panel"><h2>风险</h2><p>{risk}</p></section>}
+                    {gap && <section className="detail-panel"><h2>待核缺口</h2><p>{gap}</p></section>}
+                </div>}
+            </div>}
+            {related.length > 0 && <section className="detail-related" aria-label="同类可对比">
+                <h2>同类可对比</h2>
+                <ul>{related.map(item => <li key={item.id}><Link to={`/products/${encodeURIComponent(item.id)}`}>
+                    {item.imageStatus === 'real' && item.image?.startsWith('/images/') && !failedImages.includes(item.image) && <img src={item.image} alt="" loading="lazy"
+                        onError={() => setFailedImages(images => [...images, item.image])} />}
+                    <span>{item.name}</span>
+                </Link></li>)}</ul>
+            </section>}
         </article>
     );
 }
