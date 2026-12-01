@@ -1,16 +1,6 @@
 import { Product } from './types';
 
-/**
- * 首页「最近发布的 5 款新品」横条 —— 仅此模块配置。
- *
- * | 数据用途           | 修改位置                          |
- * |--------------------|-----------------------------------|
- * | 发现新品 / 全站列表 | `getLatestDrops()` in index.ts    |
- * | 首页 5 张样板卡片   | 本文件 `HOME_SHOWCASE_PRODUCT_IDS` |
- *
- * 不要在 getLatestDrops / PRODUCT_LIBRARY 里为首页单独改日期或删数据；
- * 首页固定展示哪几款，只改下面的 ID 列表即可。
- */
+/** 旧版首页横条的选品映射。正式首页由 editorial-runtime.json 渲染。 */
 export const HOME_SHOWCASE_COUNT = 5;
 
 /** 按顺序优先展示；找不到 ID 时自动用目录里最新的产品补齐 */

@@ -13,6 +13,8 @@ import { ProductDetailView } from './components/ProductDetailView';
 
 import { NewsDetailView } from './components/NewsDetailView';
 import { useEditorialRuntime } from './hooks/useEditorialRuntime';
+import type { EditorialRuntime } from './data/editorialRuntime';
+import { storageService } from './services/storageService';
 
 
 
@@ -51,6 +53,7 @@ import { WifiOff, Wifi, Search as SearchIcon, Command } from 'lucide-react';
 
 // Lazy load large view components for better performance
 const ProductsView = lazy(() => import('./components/ProductsView').then(m => ({ default: m.ProductsView })));
+const RuntimeProductDetail = lazy(() => import('./components/ProductsView').then(m => ({ default: m.RuntimeProductDetail })));
 
 // --- TRANSLATIONS ---
 // --- TRANSLATIONS ---
@@ -60,6 +63,8 @@ const TRANSLATIONS = {
 };
 
 interface ProductDetailRouteProps {
+  runtime?: EditorialRuntime;
+  runtimeError: boolean;
   products: Product[];
   milestones: Product[];
   selectedProducts: Product[];
@@ -73,6 +78,8 @@ interface ProductDetailRouteProps {
 }
 
 const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
+  runtime,
+  runtimeError,
   products,
   milestones,
   selectedProducts,
@@ -85,7 +92,10 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
 }) => {
   const { id } = useParams();
   const navigate = useNavigate();
-  // Search in both lists
+  const card = runtime?.cards.find(item => item.id === id && item.kind !== 'classic');
+  if (card) return <RuntimeProductDetail card={card} />;
+  if (!runtime && !runtimeError) return <p role="status" className="p-6">正在加载产品详情…</p>;
+
   const product = products.find(p => p.id === id) || milestones.find(p => p.id === id);
 
   // Fallback for finding by name if ID fails (for robustness)
@@ -330,14 +340,13 @@ const AppContent: React.FC = () => {
     products,
     selectedProducts, toggleSelection,
     favorites, toggleFavorite,
-    searchQuery, setSearchQuery, handleSearch, isSearching,
     isComparing, comparisonResult, runComparison,
-    activeCategory, setActiveCategory, categories,
     isChatOpen, setIsChatOpen, chatMessages, chatInput, setChatInput, isChatLoading, handleSendChat, chatEndRef,
-    communityPosts, milestones, catalog,
+    communityPosts, milestones,
   } = useAppLogic(lang, t, toast);
   const { runtime: editorial, error: runtimeError } = useEditorialRuntime(
-    location.pathname === '/' || location.pathname === '/cards' || location.pathname.startsWith('/news/'),
+    location.pathname === '/' || location.pathname === '/products' ||
+    location.pathname.startsWith('/products/') || location.pathname.startsWith('/news/'),
   );
 
   // Helper to handle product view navigation
@@ -679,12 +688,11 @@ const AppContent: React.FC = () => {
           setAuthMessage('');
         }}
         onLogout={handleLogout}
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
         onSearch={(query) => {
-          setSearchQuery(query);
-          navigate('/products');
-          handleSearch(undefined, query);
+          const term = query.trim();
+          storageService.addSearchHistory(term);
+          logEvent('search', { query: term });
+          navigate('/products?q=' + encodeURIComponent(term));
         }}
       />
 
@@ -697,28 +705,8 @@ const AppContent: React.FC = () => {
           }>
             <Routes>
               <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} />} />
-              <Route path="/cards" element={<HomeView runtime={editorial} error={runtimeError} catalog />} />
-
-              <Route path="/products" element={
-                <ProductsView
-                  t={t}
-                  categories={categories}
-                  activeCategory={activeCategory}
-                  setActiveCategory={setActiveCategory}
-                  searchQuery={searchQuery}
-                  setSearchQuery={setSearchQuery}
-                  handleSearch={handleSearch}
-                  isSearching={isSearching}
-                  products={products}
-                  selectedProducts={selectedProducts}
-                  favorites={favorites}
-                  toggleSelection={toggleSelection}
-                  onViewProduct={handleViewProduct}
-                  toggleFavorite={handleToggleFavorite}
-                  lang={lang === 'zh' ? 'zh' : 'en'}
-                  userPersona={userPersona}
-                />
-              } />
+              <Route path="/cards" element={<Navigate to="/products" replace />} />
+              <Route path="/products" element={<ProductsView runtime={editorial} error={runtimeError} />} />
 
               <Route path="/favorites" element={
                 <FavoritesView
@@ -770,6 +758,8 @@ const AppContent: React.FC = () => {
               {/* Dynamic Product Detail Route - Supports /products/:id */}
               <Route path="/products/:id" element={
                 <ProductDetailRoute
+                  runtime={editorial}
+                  runtimeError={runtimeError}
                   products={products}
                   milestones={milestones}
                   selectedProducts={selectedProducts}

@@ -1,8 +1,7 @@
 import { LocalizedProductDefinition } from './types';
 
 /**
- * 核心产品定义（真实/样板 SKU）。运行时由 getLatestDrops() 合并 mock 并刷新 launchDate。
- * 首页固定展示哪几款 → 改 data/homeShowcase.ts，不要在这里为首页单独删改条目。
+ * 旧产品档案。正式「发现新品」使用 public/editorial-runtime.json。
  */
 export const PRODUCT_LIBRARY: LocalizedProductDefinition[] = [
     {

@@ -33,14 +33,17 @@ const sections: Record<HomeSection, { Icon: LucideIcon; shade: string; ink: stri
     classic: { Icon: History, shade: '#eee9f5', ink: '#645185' },
 };
 
-export function HomeCard({ item, variant }: { item: HomeItem; variant: 'hero' | 'compact' }) {
+type HomeCardProps = { item: HomeItem; variant: 'hero' | 'compact' }
+    | { item: HomeItem & { card: RuntimeCard }; variant: 'row' };
+
+export function HomeCard({ item, variant }: HomeCardProps) {
     const [opened, setOpened] = useState(false);
     const [failedImage, setFailedImage] = useState<string>();
     const detailsId = useId();
     const hero = variant === 'hero';
     const { Icon, shade, ink } = sections[item.section];
     const figure = item.figure;
-    const hasImage = item.image && item.image !== failedImage;
+    const image = item.image;
     const initial = Array.from(item.title.trim())[0]?.toUpperCase() ?? '·';
     const placeholder = (
         <div aria-hidden="true" data-media="placeholder" className="flex h-full w-full items-center justify-center gap-2"
@@ -49,7 +52,44 @@ export function HomeCard({ item, variant }: { item: HomeItem; variant: 'hero' | 
             <span className={clsx('font-bold leading-none', hero ? 'text-3xl' : 'text-xl')}>{initial}</span>
         </div>
     );
-    const url = item.card && sourceLink(item.card.sourceUrl);
+    const media = image && image !== failedImage ? (
+        <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
+            className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedImage(image)} />
+    ) : figure ? (
+        <div aria-hidden="true" data-media="figure" className="h-full w-full bg-[#f7f5ef] p-2">
+            <RuntimeArticleSvg svg={figure.svg} thumbnail fallback={placeholder} />
+        </div>
+    ) : placeholder;
+
+    if (variant === 'row') {
+        const card = item.card;
+        return (
+            <Link data-home-card="row" data-card-id={card.id} to={`/products/${encodeURIComponent(card.id)}`}
+                aria-label={item.title}
+                className="group flex min-w-0 items-center gap-2.5 rounded-xl border border-black/10 bg-white p-2 text-zinc-900 hover:border-violet-400 focus-visible:outline focus-visible:outline-2 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 sm:gap-4 sm:p-3">
+                <div data-home-card-media="" className="relative h-[120px] w-[160px] shrink-0 overflow-hidden rounded-lg" aria-hidden="true">
+                    {media}
+                </div>
+                <div className="min-w-0 flex-1">
+                    <h2 className="line-clamp-2 break-words text-sm font-bold leading-snug group-hover:text-violet-700 dark:group-hover:text-violet-300 sm:text-lg">{item.title}</h2>
+                    <p className="mt-1 truncate text-xs text-zinc-700 dark:text-zinc-300 sm:text-sm">{item.desc}</p>
+                    <p className="mt-1 flex min-w-0 items-baseline gap-1 text-[11px] text-zinc-600 dark:text-zinc-300 sm:text-xs">
+                        <span className="min-w-0 truncate">{item.brand}</span>
+                        <span aria-hidden="true">·</span>
+                        {card.occurredAt
+                            ? <time className="shrink-0 tabular-nums" dateTime={card.occurredAt}>{card.occurredAt}</time>
+                            : <span className="shrink-0">日期待核</span>}
+                    </p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] sm:text-sm">
+                        {card.price && <span data-product-price="" className="font-semibold tabular-nums">{displayPrice(card.price)}</span>}
+                        <span data-product-state="" className="rounded bg-violet-50 px-1.5 py-0.5 text-violet-800 dark:bg-violet-950 dark:text-violet-200">
+                            {card.state ?? '未核实'}
+                        </span>
+                    </div>
+                </div>
+            </Link>
+        );
+    }
 
     return (
         <article data-home-card={variant} data-card-id={item.id} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
@@ -57,11 +97,7 @@ export function HomeCard({ item, variant }: { item: HomeItem; variant: 'hero' | 
                 <div data-home-card-media="" className={hero
                     ? "relative w-full shrink-0 overflow-hidden flex-1 min-h-0"
                     : "relative aspect-[4/3] w-full shrink-0 overflow-hidden"}>
-                    {hasImage ? <img src={item.image!} alt="" data-media="image" loading="lazy" decoding="async"
-                        className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedImage(item.image!)} />
-                        : figure ? <div aria-hidden="true" data-media="figure" className="h-full w-full bg-[#f7f5ef] p-2">
-                            <RuntimeArticleSvg svg={figure.svg} thumbnail fallback={placeholder} />
-                        </div> : placeholder}
+                    {media}
                 </div>
                 <div className={clsx('flex flex-col', hero ? 'shrink-0 p-4' : 'flex-1 p-2.5 sm:p-3')}>
                     <div className="mb-1.5 flex min-w-0 items-center gap-1.5 text-[10px]">
@@ -88,20 +124,25 @@ export function HomeCard({ item, variant }: { item: HomeItem; variant: 'hero' | 
                         <ArticleBody article={item.article} />
                         <Link className="mt-3 inline-block underline underline-offset-4" to={`/news/${item.id}`}>打开全文 <span aria-hidden="true">↗</span></Link>
                     </>
-                ) : item.card && (
-                    <>
-                        <dl className="space-y-2">
-                            {item.card.market && <div><dt className="font-semibold">地区</dt><dd>{item.card.market}</dd></div>}
-                            {item.section !== 'classic' && <div><dt className="font-semibold">价格</dt><dd>{displayPrice(item.card.price)}</dd></div>}
-                            {item.card.category && <div><dt className="font-semibold">类别</dt><dd>{item.card.category}</dd></div>}
-                            <div><dt className="font-semibold">状态</dt><dd>{item.card.state ?? '未核实'}</dd></div>
-                            <div><dt className="font-semibold">风险</dt><dd>{item.card.risk}</dd></div>
-                            <div><dt className="font-semibold">待核缺口</dt><dd>{item.card.gap}</dd></div>
-                        </dl>
-                        {url && <a href={url} target="_blank" rel="noreferrer" className="mt-3 inline-block underline underline-offset-4">查看原始来源 <span aria-hidden="true">↗</span></a>}
-                    </>
-                ))}
+                ) : item.card && <RuntimeCardFacts card={item.card} />)}
             </div>
         </article>
+    );
+}
+
+export function RuntimeCardFacts({ card }: { card: RuntimeCard }) {
+    const url = sourceLink(card.sourceUrl);
+    return (
+        <>
+            <dl className="space-y-2">
+                {card.market && <div><dt className="font-semibold">地区</dt><dd>{card.market}</dd></div>}
+                {card.kind !== 'classic' && <div><dt className="font-semibold">价格</dt><dd>{displayPrice(card.price)}</dd></div>}
+                {card.category && <div><dt className="font-semibold">类别</dt><dd>{card.category}</dd></div>}
+                <div><dt className="font-semibold">状态</dt><dd>{card.state ?? '未核实'}</dd></div>
+                <div><dt className="font-semibold">风险</dt><dd>{card.risk}</dd></div>
+                <div><dt className="font-semibold">待核缺口</dt><dd>{card.gap}</dd></div>
+            </dl>
+            {url && <a href={url} target="_blank" rel="noreferrer" className="mt-3 inline-block underline underline-offset-4">查看原始来源 <span aria-hidden="true">↗</span></a>}
+        </>
     );
 }

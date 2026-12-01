@@ -67,12 +67,6 @@ export function recentArticles(articles: readonly RuntimeArticle[], now = Date.n
     });
 }
 
-export function latestProducts(cards: readonly RuntimeCard[]) {
-    const ordered = newestFirst(uniqueById(cards).filter(card => card.kind === 'product' && card.occurredAt));
-    const latestDay = ordered[0]?.occurredAt?.slice(0, 10);
-    return ordered.filter(card => card.occurredAt?.slice(0, 10) === latestDay);
-}
-
 export function classicCards(cards: readonly RuntimeCard[]) {
     return uniqueById(cards).filter(card => card.kind === 'classic').sort((a, b) =>
         Number(b.occurredAt) - Number(a.occurredAt) || a.id.localeCompare(b.id)
