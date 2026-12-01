@@ -1,5 +1,6 @@
 import React, { KeyboardEvent } from 'react';
 import { Product } from '../data';
+import { marketDateLabel } from '../data/editorialRuntime';
 import { Check, AlertTriangle, Lock, ArrowUpRight, Rocket, Sparkles, Heart, ShoppingCart, Zap, TrendingUp, Star, Gift, Tag, Compass, FileText, Video, MessageCircle, Globe } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useTheme } from '../ThemeContext';
@@ -247,6 +248,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
     // 紧凑模式：更小体积，明确展示国家 / 生存率 / 购买指数
     if (compact) {
+        const facts = product.editorialFacts;
+        const date = facts?.marketDate;
         const buyIndex = typeof product.recommendScore === 'number'
             ? product.recommendScore
             : (survivalRate > 0
@@ -287,11 +290,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
                     <div className="absolute top-2 left-2 right-2 flex items-start justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/40 text-white/90 backdrop-blur-sm border border-white/10">
-                            <span aria-hidden="true">{countryInfo.flag}</span>
-                            <span>{countryInfo.name}</span>
-                        </span>
-                        <div className="flex items-center gap-1.5">
+                        {(!facts || facts.market) && <span className="min-w-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/40 text-white/90 backdrop-blur-sm border border-white/10" aria-label={facts ? (isZh ? `市场：${facts.market}` : `Market: ${facts.market}`) : undefined}>
+                            {!facts && <span aria-hidden="true">{countryInfo.flag}</span>}
+                            <span className="truncate">{facts ? facts.market : countryInfo.name}</span>
+                        </span>}
+                        <div className="ml-auto shrink-0 flex items-center gap-1.5">
                             <button
                                 type="button"
                                 onClick={(e) => {
@@ -333,7 +336,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
                     <div className="absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
                         <span className="text-xs font-semibold text-white tabular-nums drop-shadow-sm">
-                            {product.priceEstimate}
+                            {facts && product.priceEstimate === '—' ? null : product.priceEstimate}
                         </span>
                         <span className="text-[10px] text-white/65 tabular-nums">
                             {product.launchDate}
@@ -357,8 +360,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         </h3>
                     </div>
 
-                    {/* 核心指标：生存率 / 购买指数 / 国家 */}
-                    <div className={clsx(
+                    {facts ? (date || facts.state || product.category) && <dl className={clsx(
+                        "flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1 border-t text-[11px]",
+                        isDark ? "border-white/10 text-white/75" : "border-black/10 text-black/75"
+                    )}>
+                        {date && <div className="flex items-baseline gap-1">
+                            <dt>{marketDateLabel(date.field, isZh)}</dt>
+                            <dd><time className="tabular-nums" dateTime={date.value}>{date.value}</time></dd>
+                        </div>}
+                        {facts.state && <div><dt className="sr-only">{isZh ? '状态' : 'Status'}</dt><dd>{facts.state}</dd></div>}
+                        {!date && product.category && <div><dt className="sr-only">{isZh ? '类别' : 'Category'}</dt><dd>{product.category}</dd></div>}
+                    </dl> : <div className={clsx(
                         "grid grid-cols-3 gap-1.5 pt-1 border-t",
                         isDark ? "border-white/10" : "border-black/10"
                     )}>
@@ -396,7 +408,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                                 <span>{countryInfo.name}</span>
                             </p>
                         </div>
-                    </div>
+                    </div>}
                 </div>
             </div>
         );

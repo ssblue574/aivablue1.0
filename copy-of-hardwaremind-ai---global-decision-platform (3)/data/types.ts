@@ -1,4 +1,4 @@
-import type { CardImageStatus } from './editorialRuntime';
+import type { CardImageStatus, MarketDate } from './editorialRuntime';
 
 export interface ProductSpec {
     label: string;
@@ -81,6 +81,7 @@ export interface Product {
     name: string;
     brand: string;
     country?: string; // 产品来源国家，如 'US', 'CN', 'JP', 'KR', 'EU' 等
+    editorialFacts?: { market?: string; marketDate?: MarketDate; state?: string };
     category: string;
     priceEstimate: string;
     imageUrl: string;

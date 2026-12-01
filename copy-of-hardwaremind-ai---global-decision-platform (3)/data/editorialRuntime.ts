@@ -18,6 +18,26 @@ export type RuntimeArticle = {
 export const cardStates = ['在售', '可订', '概念', '停产'] as const;
 export type RuntimeCardState = (typeof cardStates)[number];
 
+export type MarketDate = {
+    field: 'firstSaleDate' | 'scheduledSaleDate' | 'crowdfundingDate';
+    value: string;
+    sourceUrl: string;
+};
+
+export function marketDateLabel(field: MarketDate['field'], isZh = true) {
+    return ({
+        firstSaleDate: isZh ? '当地上市' : 'Local launch',
+        scheduledSaleDate: isZh ? '公告开售' : 'Announced sale',
+        crowdfundingDate: isZh ? '众筹开启' : 'Campaign opened',
+    })[field];
+}
+
+export function verifiedMarketLabel(market?: string | null) {
+    const text = market?.trim();
+    if (!text || /^(未知|未核实|可送达地区未核|unknown|unverified|—|-)$/i.test(text)) return undefined;
+    return text;
+}
+
 export type RuntimeCard = {
     id: string;
     name: string;
@@ -31,6 +51,7 @@ export type RuntimeCard = {
     image: string;
     imageStatus: CardImageStatus;
     market: string | null;
+    marketDate?: MarketDate;
     price: { value: number; currency: string | null; type: string | null } | null;
     state: RuntimeCardState | null;
     risk: string;

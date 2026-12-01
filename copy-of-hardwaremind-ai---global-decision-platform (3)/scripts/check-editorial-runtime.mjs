@@ -25,7 +25,16 @@ assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    keys(card, 'id name gist source sourceUrl occurredAt channel kind category image imageStatus market price state risk gap', card.id);
+    keys(card, 'id name gist source sourceUrl occurredAt channel kind category image imageStatus market price state risk gap' + (Object.hasOwn(card, 'marketDate') ? ' marketDate' : ''), card.id);
+    if (Object.hasOwn(card, 'marketDate')) {
+        const date = card.marketDate;
+        assert.ok(date && typeof date === 'object' && card.market && card.kind !== 'classic', card.id);
+        keys(date, 'field value sourceUrl', card.id);
+        assert.ok(['firstSaleDate', 'scheduledSaleDate', 'crowdfundingDate'].includes(date.field), card.id);
+        assert.ok(typeof date.value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date.value), card.id);
+        assert.ok(!Number.isNaN(Date.parse(date.value)) && new Date(date.value).toISOString().slice(0,10) === date.value, card.id);
+        assert.ok(typeof date.sourceUrl === 'string' && /^https?:\/\//i.test(date.sourceUrl), card.id);
+    }
     checkImage(card);
     assert.ok(card.id && [card.name, card.gist].every(hasText), card.id);
     assert.ok([card.source, card.sourceUrl, card.occurredAt, card.image, card.market, card.category].every(nullableText), card.id);
