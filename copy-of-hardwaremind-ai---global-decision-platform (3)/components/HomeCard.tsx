@@ -68,17 +68,17 @@ export function HomeCard(props: HomeCardProps) {
     const { Icon, shade, ink } = categoryStyles.find(style => style.match.test(item.category)) ?? section;
     const image = localImage(item.image);
     const imageAvailable = Boolean(image && image !== failedImage);
-    const figure = item.figure;
+    const figure = item.figure?.svg ? item.figure : undefined;
     const noMedia = !imageAvailable && !figure;
     const initial = Array.from(item.title.trim())[0]?.toUpperCase() ?? '·';
-    const placeholder = (
+    const placeholder = variant === 'row' ? (
         <div aria-hidden="true" data-media="placeholder" className="aiva-card-strip flex w-full items-center justify-center gap-2 px-2"
             style={{ backgroundColor: shade, color: ink }}>
             <Icon className="shrink-0" size={hero ? 20 : 16} strokeWidth={1.6} />
             <span className="shrink-0 text-sm font-bold">{initial}</span>
             <span className="truncate text-xs">{item.category}</span>
         </div>
-    );
+    ) : null;
     const media = imageAvailable ? (
         (!rail || props.loadImage) && <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
             className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedImage(image)} />
@@ -91,10 +91,9 @@ export function HomeCard(props: HomeCardProps) {
     if (rail) {
         return (
             <article data-rail-card="" data-card-id={item.id} className="h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
-                <div data-home-card-media="" data-no-image={noMedia ? '' : undefined}
-                    className={clsx('relative w-full overflow-hidden', !noMedia && 'aspect-[4/3]')}>
+                {!noMedia && <div data-home-card-media="" className="relative aspect-[4/3] w-full overflow-hidden">
                     {media}
-                </div>
+                </div>}
                 <div className="min-w-0 space-y-1 px-3 py-2">
                     <h3 className="truncate text-sm font-bold">{item.title}</h3>
                     <p className="truncate text-xs text-zinc-700 dark:text-zinc-300">{item.desc}</p>
@@ -137,10 +136,10 @@ export function HomeCard(props: HomeCardProps) {
     return (
         <article data-home-card={variant} data-card-id={item.id} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
             <div className="relative flex flex-1 flex-col">
-                <div data-home-card-media="" data-no-image={noMedia ? '' : undefined}
-                    className={clsx('relative w-full shrink-0 overflow-hidden', !noMedia && (hero ? 'flex-1 min-h-0' : 'aspect-[4/3]'))}>
+                {!noMedia && <div data-home-card-media=""
+                    className={clsx('relative w-full shrink-0 overflow-hidden', hero ? 'flex-1 min-h-0' : 'aspect-[4/3]')}>
                     {media}
-                </div>
+                </div>}
                 <div className={clsx('flex flex-col', hero ? 'shrink-0 p-4' : 'flex-1 p-2.5 sm:p-3')}>
                     <div className="mb-1.5 flex min-w-0 items-center gap-1.5 text-[10px]">
                         <span className="shrink-0 rounded bg-[#8B5CF6] px-2 py-0.5 font-bold text-white">{item.badge}</span>

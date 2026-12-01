@@ -7,7 +7,8 @@ import { IntroAnimation } from './IntroAnimation';
 import { LegacyHomeHero } from './LegacyHomeHero';
 import { RecommendationRail } from './RecommendationRail';
 
-const previewLimit = 6;
+const desktopPreviewLimit = 7; // One lead card and six compact cards.
+const mobilePreviewLimit = 3;  // One lead card and two compact cards.
 
 function mapArticle(article: RuntimeArticle): HomeItem {
     const { title, lead, body } = article.locales.zh;
@@ -33,30 +34,37 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
     const extra = `${heading}-extra`;
     const heroIndex = items.findIndex(hasHomeVisual);
     const ordered = heroIndex > 0 ? [items[heroIndex], ...items.filter((_, index) => index !== heroIndex)] : items;
-    const initial = ordered.slice(0, previewLimit);
-    const visibleCount = expanded ? items.length : initial.length;
+    const initial = ordered.slice(0, desktopPreviewLimit);
+    const desktopVisible = expanded ? items.length : initial.length;
+    const mobileVisible = expanded ? items.length : Math.min(items.length, mobilePreviewLimit);
 
     return (
         <section data-home-section={section} aria-labelledby={heading} className="border-t border-zinc-200 py-8 dark:border-white/10 sm:py-10">
             <header className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h2 id={heading} className="scroll-mt-24 text-2xl font-bold tracking-tight sm:text-3xl">{homeSectionNames[section]}</h2>
-                <span className="text-xs text-zinc-600 dark:text-zinc-300" aria-live="polite">{visibleCount} / {items.length} 条</span>
+                <span className="text-xs text-zinc-600 dark:text-zinc-300" aria-live="polite">
+                    <span className="sm:hidden">{mobileVisible}</span><span className="hidden sm:inline">{desktopVisible}</span> / {items.length} 条
+                </span>
             </header>
-            {initial.length === 0 ? <p className="text-sm text-zinc-600 dark:text-zinc-300">暂无条目</p> : (
-                <div data-home-columns="" className="flex flex-col items-stretch gap-3 lg:flex-row">
-                    <div data-home-hero="" className="w-full shrink-0 lg:w-[40%]"><HomeCard item={initial[0]} variant="hero" /></div>
-                    <div data-home-grid="" className="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
-                        {initial.slice(1).map(item => <HomeCard key={item.id} item={item} variant="compact" />)}
+            <div id={extra}>
+                {initial.length === 0 ? <p className="text-sm text-zinc-600 dark:text-zinc-300">暂无条目</p> : (
+                    <div data-home-columns="" className="flex flex-col items-stretch gap-3 lg:flex-row">
+                        <div data-home-hero="" className="w-full shrink-0 lg:w-[40%]"><HomeCard item={initial[0]} variant="hero" /></div>
+                        {initial.length > 1 && <div data-home-grid="" className="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
+                            {initial.slice(1).map((item, index) => (
+                                <div key={item.id} className={!expanded && index >= mobilePreviewLimit - 1 ? 'hidden sm:block' : undefined}>
+                                    <HomeCard item={item} variant="compact" />
+                                </div>
+                            ))}
+                        </div>}
                     </div>
-                </div>
-            )}
-            <div id={extra} hidden={!expanded}>
-                {expanded && <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                    {ordered.slice(previewLimit).map(item => <HomeCard key={item.id} item={item} variant="compact" />)}
+                )}
+                {expanded && items.length > desktopPreviewLimit && <div className="mt-3 grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                    {ordered.slice(desktopPreviewLimit).map(item => <HomeCard key={item.id} item={item} variant="compact" />)}
                 </div>}
             </div>
-            {items.length > previewLimit && <button type="button"
-                className="mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 px-5 text-sm hover:bg-zinc-100 dark:border-white/20 dark:hover:bg-white/10"
+            {items.length > mobilePreviewLimit && <button type="button"
+                className={`mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 px-5 text-sm hover:bg-zinc-100 dark:border-white/20 dark:hover:bg-white/10${items.length <= desktopPreviewLimit ? ' sm:hidden' : ''}`}
                 aria-expanded={expanded} aria-controls={extra} onClick={() => setExpanded(value => !value)}>
                 {expanded ? '收起' : '展开更多'} <ChevronDown className={expanded ? 'rotate-180' : undefined} size={16} aria-hidden="true" />
             </button>}
