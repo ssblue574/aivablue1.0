@@ -22,13 +22,14 @@ const reviewedArticleTopics = new Map<string, string>([
     ['bionto-ozmo-ionjector-eye-serum-entry-jp', '美容护理'],
 ]);
 
-function mapArticle(article: RuntimeArticle, cardCategory?: string | null): HomeItem {
+function mapArticle(article: RuntimeArticle, card?: RuntimeCard): HomeItem {
     const { title, lead, body } = article.locales.zh;
     return {
         id: article.id, section: article.channel, title, desc: lead,
         badge: article.occurredAt.slice(5, 10), brand: article.source,
         category: homeSectionNames[article.channel],
-        topic: reviewedArticleTopics.get(article.id) ?? cardCategory,
+        topic: reviewedArticleTopics.get(article.id) ?? card?.category,
+        market: card?.market,
         figure: body.find(block => block.kind === 'figure'), article,
     };
 }
@@ -88,7 +89,7 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
 type HeroKey = keyof typeof import('../locales/zh').zh;
 
 export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; error: boolean; t: (key: HeroKey) => string }) {
-    const categories = new Map((runtime?.cards ?? []).map(card => [card.id, card.category] as const));
+    const cardsById = new Map((runtime?.cards ?? []).map(card => [card.id, card] as const));
     return (
         <div className="text-zinc-900 dark:text-zinc-100">
             <LegacyHomeHero t={t} cardCount={runtime?.cards.length} />
@@ -99,8 +100,8 @@ export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; er
                 {!runtime && !error && <p role="status" className="py-8">正在加载公开目录…</p>}
                 {runtime && (
                     <>
-                        <HomeCollection section="intel" items={articleList(runtime, 'intel').map(article => mapArticle(article, categories.get(article.id)))} />
-                        <HomeCollection section="startup" items={articleList(runtime, 'startup').map(article => mapArticle(article, categories.get(article.id)))} />
+                        <HomeCollection section="intel" items={articleList(runtime, 'intel').map(article => mapArticle(article, cardsById.get(article.id)))} />
+                        <HomeCollection section="startup" items={articleList(runtime, 'startup').map(article => mapArticle(article, cardsById.get(article.id)))} />
                         <HomeCollection section="classic" items={classicCards(runtime).map(mapClassic)} />
                     </>
                 )}

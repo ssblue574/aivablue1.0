@@ -13,6 +13,7 @@ export type HomeItem = {
     badge: string;
     category: string;
     topic?: string | null;
+    market?: string | null;
     brand: string;
     title: string;
     desc: string;
@@ -55,11 +56,14 @@ export function hasHomeVisual(item: HomeItem) {
     return Boolean(localImage(item.image) || item.figure?.svg);
 }
 
+function realMetadata(value: string | null | undefined) {
+    const text = value?.trim();
+    const placeholder = /^(其他|未知|未核|待核|未分类|未核实|未标注|暂无|来源待核|日期待核|硬件产品|前沿情报|初创雷达|经典回顾|发现新品|—|-|\d+\s*条\s*来源)$/;
+    return text && !placeholder.test(text) ? text : undefined;
+}
+
 function cardFooter(item: HomeItem) {
-    const topic = (item.topic ?? item.card?.category)?.trim();
-    const detail = topic && !/^(其他|未知|未分类|未核实|硬件产品|前沿情报|初创雷达|经典回顾|发现新品|—|-)$/.test(topic)
-        ? topic
-        : undefined;
+    const detail = realMetadata(item.topic ?? item.card?.category);
 
     if (item.article) {
         const body = item.article.locales.zh.body;
@@ -105,7 +109,12 @@ export function HomeCard(props: HomeCardProps) {
         </div>
     ) : placeholder;
 
+    const date = realMetadata(item.badge);
+    const market = realMetadata(item.market ?? item.card?.market);
+    const credit = realMetadata(item.brand);
+
     if (rail) {
+        const railMetadata = Array.from(new Set([realMetadata(item.card?.category), market ?? credit, date].filter(Boolean)));
         return (
             <article data-rail-card="" data-card-id={item.id} className="h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
                 {!noMedia && <div data-home-card-media="" className="relative aspect-[4/3] w-full overflow-hidden">
@@ -114,7 +123,7 @@ export function HomeCard(props: HomeCardProps) {
                 <div className="min-w-0 space-y-1 px-3 py-2">
                     <h3 className="truncate text-sm font-bold">{item.title}</h3>
                     <p className="truncate text-xs text-zinc-700 dark:text-zinc-300">{item.desc}</p>
-                    <p className="truncate text-[11px] text-zinc-600 dark:text-zinc-300">{item.brand} · {item.badge}</p>
+                    {railMetadata.length > 0 && <p className="truncate text-[11px] text-zinc-600 dark:text-zinc-300">{railMetadata.join(' · ')}</p>}
                 </div>
             </article>
         );
@@ -161,11 +170,11 @@ export function HomeCard(props: HomeCardProps) {
                     {media}
                 </div>}
                 <div className={clsx('flex flex-col', hero ? 'shrink-0 p-4' : 'flex-1 p-2.5 sm:p-3')}>
-                    <div className="mb-1.5 flex min-w-0 items-center gap-1.5 text-[10px]">
-                        <span className="shrink-0 rounded bg-[#8B5CF6] px-2 py-0.5 font-bold text-white">{item.badge}</span>
-                        {item.category !== footer.detail && <span className="truncate rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">{item.category}</span>}
-                    </div>
-                    <p className="truncate text-[11px] font-bold tracking-wide text-violet-700 dark:text-violet-300">{item.brand}</p>
+                    {(date || market) && <div className="mb-1.5 flex min-w-0 items-center gap-1.5 text-[10px]">
+                        {date && <span className="shrink-0 rounded bg-[#8B5CF6] px-2 py-0.5 font-bold text-white">{date}</span>}
+                        {market && market !== footer.detail && <span className="truncate rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">{market}</span>}
+                    </div>}
+                    {credit && credit !== market && credit !== footer.detail && <p className="truncate text-[11px] font-bold tracking-wide text-violet-700 dark:text-violet-300">{credit}</p>}
                     <h3 className={clsx('mt-1 line-clamp-2 break-words font-bold leading-snug text-zinc-950 dark:text-white', hero ? 'text-lg sm:text-xl' : 'text-xs sm:text-sm')}>
                         {item.title}
                     </h3>
@@ -173,7 +182,7 @@ export function HomeCard(props: HomeCardProps) {
                     <div data-card-footer="" className="mt-auto flex items-center gap-2 border-t border-dashed border-zinc-200 pt-2 text-[10px] text-zinc-600 dark:border-white/10 dark:text-zinc-300">
                         {footer.detail && <span data-card-footer-detail="" className="min-w-0 truncate" title={footer.detail}>{footer.detail}</span>}
                         <span className="ml-auto flex shrink-0 items-center gap-0.5 text-violet-700 dark:text-violet-300">
-                            {action}<ArrowUpRight size={12} aria-hidden="true" />
+                            <ArrowUpRight size={12} aria-hidden="true" className={opened ? 'rotate-180' : undefined} />
                         </span>
                     </div>
                 </div>
