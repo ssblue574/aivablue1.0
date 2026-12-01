@@ -22,6 +22,19 @@ function versionServiceWorker(): Plugin {
     };
 }
 
+function publishCardFacts(): Plugin {
+    return {
+        name: 'aiva-publish-card-facts',
+        apply: 'build',
+        async generateBundle() {
+            for (const fileName of ['utils/cardFacts.mjs', 'utils/cardFacts.css']) {
+                const source = await readFile(new URL('./' + fileName, import.meta.url), 'utf8');
+                this.emitFile({ type: 'asset', fileName, source });
+            }
+        },
+    };
+}
+
 export default defineConfig(({ mode }) => {
     return {
       base: './',
@@ -29,7 +42,7 @@ export default defineConfig(({ mode }) => {
         port: 3000,
         host: '0.0.0.0',
       },
-      plugins: [react(), versionServiceWorker()],
+      plugins: [react(), versionServiceWorker(), publishCardFacts()],
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
+import { formatCardPrice, getCardFacts } from '../utils/cardFacts.mjs';
+import '../utils/cardFacts.css';
 
 const states = ['概念', '可见', '可订', '可购'] as const;
 type CardState = typeof states[number];
@@ -16,6 +18,8 @@ export type Card = {
     sources: number | null;
     primaryUrl: string | null;
     checkedAt: string | null;
+    risk?: string | null;
+    gap?: string | null;
     image?: string;
     featured?: { title: string; badge: '海外可购' | '中国未上市' } | null;
 };
@@ -67,13 +71,6 @@ export function useEditorialRuntime(enabled = true) {
     return { cards: runtime?.cards, articles: runtime?.articles, error };
 }
 
-function priceLabel(card: Card) {
-    if (!card.price) return '未提供';
-    const { currency, value, type } = card.price;
-    return [currency === 'CNY' ? '¥' + value.toLocaleString('zh-CN') : [currency, value.toLocaleString('zh-CN')].filter(Boolean).join(' '), type]
-        .filter(Boolean).join(' · ');
-}
-
 const panel = 'rounded-2xl border border-current/15 p-4 sm:p-6';
 const link = 'underline underline-offset-4 focus-visible:outline focus-visible:outline-2';
 
@@ -108,7 +105,7 @@ function ResearchCardTile({ card, state = '全部', compact = false }: { card: C
                     <h2 className={`break-words font-semibold ${compact ? 'text-xs sm:text-sm' : 'text-base sm:text-lg'}`}>
                         {card.featured?.title || card.name}
                     </h2>
-                    {!compact && <p className="mt-2 text-sm">{card.state} · {priceLabel(card)}</p>}
+                    {!compact && <p className="mt-2 text-sm">{card.state} · {formatCardPrice(card.price) ?? '价格待核'}</p>}
                     {!compact && card.gist && <p className="mt-2 line-clamp-2 text-sm">{card.gist}</p>}
                 </div>
             </Link>
@@ -163,6 +160,27 @@ export function ResearchCardsList() {
     );
 }
 
+function ResearchCardFacts({ card }: { card: Card }) {
+    return (
+        <section className="card-facts mt-5" aria-labelledby="card-facts-title">
+            <h2 id="card-facts-title">事实区</h2>
+            <dl>
+                {getCardFacts(card).map(row => (
+                    <div key={row.label}>
+                        <dt>{row.label}</dt>
+                        <dd>
+                            {row.lines.map((line, index) => <p key={index}>{line}</p>)}
+                            {row.sourceUrl && <a href={row.sourceUrl}>查看原始来源</a>}
+                            {row.checkedAt && <p className="fact-date">核对于 {row.checkedAt}</p>}
+                            {!row.lines.length && !row.sourceUrl && '—'}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
+    );
+}
+
 export function ResearchCardDetail() {
     const { id } = useParams();
     const [query] = useSearchParams();
@@ -172,11 +190,8 @@ export function ResearchCardDetail() {
     const state = query.toString();
     const rows = card && [
         ['型号', card.model || '未提供'],
-        ['一句话价值', card.gist || '未提供'],
         ['状态', card.state],
-        ['价格', priceLabel(card)],
-        ['地区', card.market || '未提供'],
-        ['大陆状态', card.china || '未核实'],
+        ['证据条数', card.sources ?? '未提供'],
     ];
     return (
         <section className={`mx-auto max-w-3xl px-5 py-10 ${theme === 'dark' ? 'text-zinc-100' : 'text-zinc-900'}`}>
@@ -187,17 +202,11 @@ export function ResearchCardDetail() {
             {card && (
                 <article className={`mt-5 ${panel}`}>
                     <h1 className="break-words text-2xl font-bold">{card.name}</h1>
+                    <ResearchCardFacts card={card} />
                     <dl className="mt-6 space-y-4">
                         {rows?.map(([label, value]) => (
                             <div key={label}><dt className="text-sm font-semibold">{label}</dt><dd className="mt-1 break-words">{value}</dd></div>
                         ))}
-                    </dl>
-                    <h2 className="mt-8 text-lg font-semibold">来源</h2>
-                    <dl className="mt-3 space-y-2">
-                        <div><dt className="inline font-semibold">原始来源</dt>{' · '}<dd className="inline break-words">{card.primaryUrl
-                            ? <a className={link} href={card.primaryUrl}>打开原始来源</a> : '未提供链接'}</dd></div>
-                        <div><dt className="inline font-semibold">证据条数</dt>{' · '}<dd className="inline">{card.sources ?? '未提供'}</dd></div>
-                        <div><dt className="inline font-semibold">核验日期</dt>{' · '}<dd className="inline">{card.checkedAt || '未提供'}</dd></div>
                     </dl>
                 </article>
             )}

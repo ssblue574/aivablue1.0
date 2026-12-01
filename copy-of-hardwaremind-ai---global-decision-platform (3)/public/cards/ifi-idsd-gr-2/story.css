@@ -61,7 +61,10 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 .offers a { color: var(--accent); }
 .quote { font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-.story.motion { min-height: 400svh; }
+.facts-break { padding: 36px clamp(40px, 8vw, 96px) 36px 24px; background: var(--dark); }
+.facts-break .card-facts { max-width: 42rem; margin: 0 auto; }
+.motion .opening { position: relative; min-height: 100svh; overflow: hidden; }
+.motion .continuation { min-height: 300svh; }
 .motion .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--dark); transition: background-color 700ms var(--ease); }
 .motion[data-segment="3"] .stage { background: var(--paper); }
 .motion .chapter { position: absolute; inset: 0; min-height: 0; padding: 0; background: transparent; }

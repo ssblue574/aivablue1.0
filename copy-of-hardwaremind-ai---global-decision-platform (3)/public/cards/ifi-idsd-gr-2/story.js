@@ -1,4 +1,8 @@
+import { formatCardPrice, getCardFacts } from '/utils/cardFacts.mjs';
+
 const story = document.querySelector('.story');
+const opening = story.querySelector('.opening');
+const continuation = story.querySelector('.continuation');
 const chapters = [...story.querySelectorAll('.chapter')];
 const rail = document.querySelector('.rail');
 const track = rail.querySelector('.track');
@@ -8,22 +12,46 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const productId = '68815059aec5163c';
 let currentSegment = 0;
 let queuedFrame = 0;
-let quoteRequested = false;
 
-async function requestQuote() {
-  if (quoteRequested) return;
-  quoteRequested = true;
+function factNode(tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+async function loadCardFacts() {
+  const status = document.querySelector('[data-fact-status]');
+  const list = document.querySelector('[data-fact-rows]');
   try {
     const response = await fetch('/editorial-runtime.json', { cache: 'no-store' });
-    if (!response.ok) return;
+    if (!response.ok) throw new Error('Card data request failed');
     const { cards } = await response.json();
-    const price = cards?.find(card => card.id === productId)?.price;
-    if (price?.value == null || !price.currency) return;
+    const card = cards?.find(card => card.id === productId);
+    if (!card) throw new Error('Card not found');
+
+    const rows = getCardFacts(card).map(row => {
+      const item = document.createElement('div');
+      const content = document.createElement('dd');
+      for (const line of row.lines) content.append(factNode('p', line));
+      if (row.sourceUrl) {
+        const link = factNode('a', '查看原始来源');
+        link.href = row.sourceUrl;
+        content.append(link);
+      }
+      if (row.checkedAt) content.append(factNode('p', '核对于 ' + row.checkedAt, 'fact-date'));
+      if (!row.lines.length && !row.sourceUrl) content.textContent = '—';
+      item.append(factNode('dt', row.label), content);
+      return item;
+    });
+    list.replaceChildren(...rows);
+    status.hidden = true;
     const quote = document.querySelector('[data-quote]');
-    quote.textContent = [price.currency, price.value, price.type].filter(Boolean).join(' ');
+    quote.textContent = formatCardPrice(card.price) ?? '官方未标价';
     quote.hidden = false;
+    if (!motionPreference.matches) scheduleProgress();
   } catch {
-    // The official purchase link remains available if the runtime feed cannot load.
+    status.textContent = '卡片事实加载失败，请刷新重试。';
   }
 }
 
@@ -38,14 +66,17 @@ function setSegment(segment) {
     chapter.inert = !active;
   });
   readout.textContent = String(segment).padStart(2, '0') + ' / 04';
-  if (segment === 4) requestQuote();
 }
 
 function updateProgress() {
   queuedFrame = 0;
   const travel = document.documentElement.scrollHeight - window.innerHeight;
   const p = travel > 0 ? Math.min(1, Math.max(0, window.scrollY / travel)) : 0;
-  setSegment(Math.min(3, Math.floor(p * 4)) + 1);
+  const tailTop = continuation.offsetTop;
+  const remaining = Math.max(1, continuation.offsetHeight - window.innerHeight);
+  const sectionProgress = Math.max(0, (window.scrollY - tailTop) / remaining);
+  const tailVisible = Math.max(opening.offsetHeight, tailTop - window.innerHeight / 2);
+  setSegment(window.scrollY < tailVisible ? 1 : 2 + Math.min(2, Math.floor(sectionProgress * 3)));
   thumb.style.transform = 'translateY(' + p * 278 + 'px)';
   track.setAttribute('aria-valuenow', String(Math.round(p * 100)));
   story.style.setProperty('--turn', (-14 + 30 * p) + 'deg');
@@ -75,9 +106,9 @@ function applyMotionPreference() {
     delete story.dataset.segment;
     document.documentElement.removeAttribute('data-light');
     chapters.forEach(chapter => { chapter.inert = false; });
-    requestQuote();
   }
 }
 
 motionPreference.addEventListener('change', applyMotionPreference);
 applyMotionPreference();
+loadCardFacts();
