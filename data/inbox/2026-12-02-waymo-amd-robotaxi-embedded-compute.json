@@ -1,0 +1,20 @@
+{
+  "channel": "intel",
+  "id": "waymo-amd-robotaxi-embedded-compute",
+  "title": "Waymo 选用 AMD 车载处理器，无人出租车如何在车上做决定？",
+  "lead": "Waymo 确认选用 AMD 嵌入式处理器，支持无人出租车在车上识别路况、规划路线和实时控制，具体装车计划尚未公开。",
+  "content": "Waymo 确认选用 AMD 嵌入式处理器，支持无人出租车在车上识别路况、规划路线和实时控制，具体装车计划尚未公开。\n\n01｜一辆车如何在路上做决定\n\n12 月 1 日，Waymo 和 AMD 公布多年合作，明确车载计算平台将使用 AMD 的嵌入式技术，包括 x86 处理器。Waymo 公告把相关工作分为感知、规划和实时车辆控制。以车辆驶近路口为例，感知是从传感器数据判断车前发生了什么，规划是选择接下来的行驶路径，控制则把选择变成转向或制动。Waymo 表示，从处理传感器数据到采取行动，整个过程在车上完成。按照公告披露的分工，AMD 提供计算硬件，自动驾驶软件仍由 Waymo 自己掌握。\n\n02｜一份合作协议不能当作整车配置表\n\nWaymo 介绍新车型 Ojai 时说，它将率先搭载第六代 Waymo Driver。Waymo 在 8 月公开的技术说明里已经把 AMD 列为合作伙伴，还展示了负责预处理和融合传感器原始数据的定制芯片。这次的新信息是双方签下多年协议，并公开了 AMD 硬件将支持哪些驾驶任务。这次公告谈的是自动驾驶平台，没有逐一列出车型和芯片的对应关系。嵌入式处理器与定制芯片可以承担不同任务；现有材料不足以据此断言 Ojai 已经换芯，或旧车将统一更换硬件。配图为 Waymo 官方公布的 Ojai 座舱，仅用于展示车型，不代表这辆车已装有本次公告涉及的处理器。\n\n03｜路况为什么比芯片型号更值得跟踪\n\n美国国家公路交通安全管理局公开的召回文件指出，部分第五代和第六代 Waymo 自动驾驶系统的软件可能让车辆驶入已关闭的高速公路车道。文件记录了 Waymo 已调整运行范围，最终补救措施当时仍在开发。这个案例解释了为什么评价无人出租车不能只看车载算力：还要看系统是否能正确识别封闭车道，以及这种判断在哪些实际路况下经过验证。该召回针对软件，监管文件没有把问题归因于 AMD 或本次合作。\n\n04｜还没说清的事\n\n待核：两家公司没有公布 AMD 芯片的具体型号、首批车型、装车时间，也没有给出换用这套方案前后的实测功耗和处理延迟。Waymo 公告所列的美国 15 城无人叫车服务是公司披露的现有运营范围，不是新芯片的部署范围。对哪些车辆已经使用相关处理器、乘客何时能感受到变化，暂不作推断。\n\nAiva 的判断：目前这项合作交代了车载计算由谁提供；要判断它能否改善乘车体验，下一步应看具名车型的装车确认，以及同一运行条件下的公开验证。",
+  "insight": "合作明确了 AMD 供硬件、Waymo 掌握自动驾驶软件的分工。没有具名车型和对照测试前，不把供货协议当成装车覆盖或安全提升的证据。",
+  "verifiedSources": [
+    "https://waymo.com/blog/2026/12/waymoxamd/",
+    "https://www.wsj.com/business/autos/waymo-picks-amd-chips-to-power-autonomous-ride-hailing-fleet-b027adc8",
+    "https://static.nhtsa.gov/odi/rcl/2026/RCAK-26E086-9086.pdf",
+    "https://waymo.com/blog/2026/08/look-under-our-trunk/",
+    "https://waymo.com/blog/2026/05/welcoming-riders-in-the-ojai/"
+  ],
+  "source": "Waymo 官方公告",
+  "sourceUrl": "https://waymo.com/blog/2026/12/waymoxamd/",
+  "imageSourceUrl": "https://lh3.googleusercontent.com/Nzc_FXu6KrvROK_hzpuwGPYYnu-9psKk7R_6lX-ptYqabB4S3Ie7l-AuFmEtL-9a7Uxn9mpEWcVoXCfK2P30UBW0BKo3jvkU_0c=e365-s1000-rw-v1",
+  "imageKind": "official-press",
+  "occurredAt": "2026-12-01"
+}
