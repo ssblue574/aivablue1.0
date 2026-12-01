@@ -276,6 +276,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 )}>
                     <ImageWithFallback
                         src={product.imageUrl}
+                        imageStatus={product.imageStatus}
                         alt={product.name || 'Product image'}
                         category={product.category}
                         className="absolute inset-0 h-full w-full"
@@ -479,6 +480,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 <div className="relative aspect-[4/3] overflow-hidden bg-black">
                     <ImageWithFallback
                         src={product.imageUrl}
+                        imageStatus={product.imageStatus}
                         alt={product.name}
                         category={product.category}
                         className="absolute inset-0 h-full w-full"

@@ -7,7 +7,8 @@ export function toDiscoveryProduct(card: RuntimeCard): Product {
         name: card.name,
         brand: card.source ?? '',
         category: card.category ?? '',
-        imageUrl: card.image ?? '',
+        imageUrl: card.image,
+        imageStatus: card.imageStatus,
         description: card.gist,
         priceEstimate: card.price
             ? [card.price.currency, String(card.price.value), card.price.type].filter(Boolean).join(' ')

@@ -2,7 +2,7 @@ import { useId, useState, type MouseEventHandler } from 'react';
 import { ArrowUpRight, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { displayPrice, sourceLink, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
+import { displayPrice, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import './HomeCard.css';
 
@@ -18,6 +18,7 @@ export type HomeItem = {
     title: string;
     desc: string;
     image?: string | null;
+    imageStatus?: CardImageStatus;
     figure?: Figure;
     article?: RuntimeArticle;
     card?: RuntimeCard;
@@ -44,7 +45,7 @@ export function mapProductCard(card: RuntimeCard) {
     return {
         id: card.id, section: 'discovery' as const, title: card.name, desc: card.gist, card,
         badge: card.occurredAt ?? '日期待核', category: card.category ?? '硬件产品',
-        brand: card.source ?? '来源待核', image: card.image,
+        brand: card.source ?? '来源待核', image: card.image, imageStatus: card.imageStatus,
     };
 }
 
@@ -53,7 +54,8 @@ function localImage(value: HomeItem['image']) {
 }
 
 export function hasHomeVisual(item: HomeItem) {
-    return Boolean(localImage(item.image) || item.figure?.svg);
+    return item.imageStatus ? item.imageStatus === 'real' && Boolean(localImage(item.image))
+        : Boolean(localImage(item.image) || item.figure?.svg);
 }
 
 function realMetadata(value: string | null | undefined) {
@@ -90,7 +92,8 @@ export function HomeCard(props: HomeCardProps) {
     const image = localImage(item.image);
     const imageAvailable = Boolean(image && image !== failedImage);
     const figure = item.figure?.svg ? item.figure : undefined;
-    const noMedia = !imageAvailable && !figure;
+    const illustration = item.imageStatus === 'fallback' || (item.imageStatus === 'real' && !imageAvailable);
+    const noMedia = !imageAvailable && !figure && !item.imageStatus;
     const initial = Array.from(item.title.trim())[0]?.toUpperCase() ?? '·';
     const placeholder = variant === 'row' ? (
         <div aria-hidden="true" data-media="placeholder" className="aiva-card-strip flex w-full items-center justify-center gap-2 px-2"
@@ -102,7 +105,11 @@ export function HomeCard(props: HomeCardProps) {
     ) : null;
     const media = imageAvailable ? (
         (!rail || props.loadImage) && <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
-            className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedImage(image)} />
+            className={clsx('absolute inset-0 h-full w-full', item.imageStatus ? 'object-contain bg-[#f1f2f5]' : 'object-cover')} onError={() => setFailedImage(image)} />
+    ) : item.imageStatus ? (
+        <div aria-hidden="true" data-media="illustration" className="absolute inset-0 grid place-items-center bg-zinc-100 text-zinc-500">
+            <Icon size={48} strokeWidth={1.25} />
+        </div>
     ) : figure ? (
         <div aria-hidden="true" data-media="figure" className="absolute inset-0 bg-[#f7f5ef] p-2">
             <RuntimeArticleSvg svg={figure.svg} thumbnail fallback={placeholder} />
@@ -116,14 +123,17 @@ export function HomeCard(props: HomeCardProps) {
     if (rail) {
         const railMetadata = Array.from(new Set([realMetadata(item.card?.category), market ?? credit, date].filter(Boolean)));
         return (
-            <article data-rail-card="" data-card-id={item.id} className="h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
+            <article data-rail-card="" data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
                 {!noMedia && <div data-home-card-media="" className="relative aspect-[4/3] w-full overflow-hidden">
                     {media}
                 </div>}
                 <div className="min-w-0 space-y-1 px-3 py-2">
                     <h3 className="truncate text-sm font-bold">{item.title}</h3>
                     <p className="truncate text-xs text-zinc-700 dark:text-zinc-300">{item.desc}</p>
-                    {railMetadata.length > 0 && <p className="truncate text-[11px] text-zinc-600 dark:text-zinc-300">{railMetadata.join(' · ')}</p>}
+                    <div className="flex items-center gap-1">
+                        {railMetadata.length > 0 && <p className="min-w-0 truncate text-[11px] text-zinc-600 dark:text-zinc-300">{railMetadata.join(' · ')}</p>}
+                        {illustration && <IllustrationNote />}
+                    </div>
                 </div>
             </article>
         );
@@ -163,7 +173,7 @@ export function HomeCard(props: HomeCardProps) {
     const action = opened ? '收起' : footer.action;
 
     return (
-        <article data-home-card={variant} data-card-id={item.id} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
+        <article data-home-card={variant} data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
             <div className="relative flex flex-1 flex-col">
                 {!noMedia && <div data-home-card-media=""
                     className={clsx('relative w-full shrink-0 overflow-hidden', hero ? 'flex-1 min-h-0' : 'aspect-[4/3]')}>
@@ -181,7 +191,8 @@ export function HomeCard(props: HomeCardProps) {
                     <p className={clsx('mb-3 mt-1 line-clamp-2 text-zinc-600 dark:text-zinc-300', hero ? 'text-sm' : 'text-[11px]')}>{item.desc}</p>
                     <div data-card-footer="" className="mt-auto flex items-center gap-2 border-t border-dashed border-zinc-200 pt-2 text-[10px] text-zinc-600 dark:border-white/10 dark:text-zinc-300">
                         {footer.detail && <span data-card-footer-detail="" className="min-w-0 truncate" title={footer.detail}>{footer.detail}</span>}
-                        <span className="ml-auto flex shrink-0 items-center gap-0.5 text-violet-700 dark:text-violet-300">
+                        <span className="ml-auto flex shrink-0 items-center gap-1.5 text-violet-700 dark:text-violet-300">
+                            {illustration && <IllustrationNote />}
                             <ArrowUpRight size={12} aria-hidden="true" className={opened ? 'rotate-180' : undefined} />
                         </span>
                     </div>
@@ -197,6 +208,10 @@ export function HomeCard(props: HomeCardProps) {
             </div>
         </article>
     );
+}
+
+function IllustrationNote() {
+    return <span data-illustration-note="" className="ml-auto shrink-0" style={{ fontSize: 10, color: '#6b7280' }}>示意图</span>;
 }
 
 export function RuntimeCardFacts({ card }: { card: RuntimeCard }) {

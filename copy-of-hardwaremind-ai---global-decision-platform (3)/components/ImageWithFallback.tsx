@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Aperture, Bot, Camera, Car, Gamepad2, Headphones, House, Monitor, Package, Router, Smartphone, Telescope, Watch } from 'lucide-react';
 import { clsx } from 'clsx';
+import type { CardImageStatus } from '../data/editorialRuntime';
 
 interface ImageWithFallbackProps {
     src?: string;
+    imageStatus?: CardImageStatus;
     alt: string;
     className?: string;
     imageClassName?: string;
@@ -28,9 +30,26 @@ function getFallbackIcon(category: string | undefined, name: string) {
     return Package;
 }
 
-export function ImageWithFallback({ src, alt, className, imageClassName, category, loading = 'lazy' }: ImageWithFallbackProps) {
+export function ImageWithFallback({ src, alt, className, imageClassName, category, imageStatus, loading = 'lazy' }: ImageWithFallbackProps) {
     const [failedSrc, setFailedSrc] = useState<string>();
     const image = src?.trim();
+    if (imageStatus) {
+        const validLocalImage = image?.startsWith('/images/') && image !== failedSrc;
+        const illustrated = imageStatus === 'fallback' || !validLocalImage;
+        const Icon = getFallbackIcon(category, alt);
+        return (
+            <div data-image-status={illustrated ? 'fallback' : 'real'} className={clsx(className, 'bg-[#f1f2f5]')}>
+                {validLocalImage ? (
+                    <img src={image} alt={illustrated ? '' : alt} loading={loading} decoding="async"
+                        className="absolute inset-0 h-full w-full object-contain" onError={() => setFailedSrc(image)} />
+                ) : (
+                    <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-zinc-500"><Icon size={48} strokeWidth={1.25} /></div>
+                )}
+                {illustrated && <span data-illustration-note="" style={{ fontSize: 10, color: '#6b7280', backgroundColor: '#f1f2f5' }}
+                    className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded px-1.5 py-0.5">示意图</span>}
+            </div>
+        );
+    }
     if (image && image !== failedSrc) {
         return (
             <img src={image} alt={alt} className={clsx(className, imageClassName)}
