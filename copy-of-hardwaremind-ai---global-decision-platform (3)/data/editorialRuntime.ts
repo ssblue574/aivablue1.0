@@ -11,6 +11,9 @@ export type RuntimeArticle = {
     locales: { zh: { title: string; lead: string; body: (Paragraph | Figure)[]; insight: string } };
 };
 
+export const cardStates = ['在售', '可订', '概念', '停产'] as const;
+export type RuntimeCardState = (typeof cardStates)[number];
+
 export type RuntimeCard = {
     id: string;
     name: string;
@@ -18,14 +21,18 @@ export type RuntimeCard = {
     source: string | null;
     sourceUrl: string | null;
     occurredAt: string | null;
-    channel: 'product' | 'catalog' | 'review' | 'classic';
+    channel: RuntimeArticle['channel'];
+    kind: 'catalog' | 'product' | 'classic';
+    category: string | null;
     image: string | null;
     market: string | null;
     price: { value: number; currency: string | null; type: string | null } | null;
-    state: string | null;
+    state: RuntimeCardState | null;
+    risk: string;
+    gap: string;
 };
 
-export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[] };
+export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[]; classics: RuntimeCard[] };
 
 const publicUrl = /^https?:\/\//i;
 
@@ -61,13 +68,13 @@ export function recentArticles(articles: readonly RuntimeArticle[], now = Date.n
 }
 
 export function latestProducts(cards: readonly RuntimeCard[]) {
-    const ordered = newestFirst(uniqueById(cards).filter(card => card.channel === 'product' && card.occurredAt));
+    const ordered = newestFirst(uniqueById(cards).filter(card => card.kind === 'product' && card.occurredAt));
     const latestDay = ordered[0]?.occurredAt?.slice(0, 10);
     return ordered.filter(card => card.occurredAt?.slice(0, 10) === latestDay);
 }
 
 export function classicCards(cards: readonly RuntimeCard[]) {
-    return uniqueById(cards).filter(card => card.channel === 'classic').sort((a, b) =>
+    return uniqueById(cards).filter(card => card.kind === 'classic').sort((a, b) =>
         Number(b.occurredAt) - Number(a.occurredAt) || a.id.localeCompare(b.id)
     );
 }

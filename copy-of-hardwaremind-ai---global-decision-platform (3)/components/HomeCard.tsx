@@ -54,14 +54,16 @@ export function HomeCard({ item, variant }: { item: HomeItem; variant: 'hero' | 
     return (
         <article data-home-card={variant} data-card-id={item.id} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
             <div className="relative flex flex-1 flex-col">
-                <div data-home-card-media="" className="relative aspect-[4/3] w-full shrink-0 overflow-hidden">
+                <div data-home-card-media="" className={hero
+                    ? "relative w-full shrink-0 overflow-hidden flex-1 min-h-0"
+                    : "relative aspect-[4/3] w-full shrink-0 overflow-hidden"}>
                     {hasImage ? <img src={item.image!} alt="" data-media="image" loading="lazy" decoding="async"
                         className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedImage(item.image!)} />
                         : figure ? <div aria-hidden="true" data-media="figure" className="h-full w-full bg-[#f7f5ef] p-2">
                             <RuntimeArticleSvg svg={figure.svg} thumbnail fallback={placeholder} />
                         </div> : placeholder}
                 </div>
-                <div className={clsx('flex flex-1 flex-col', hero ? 'p-4' : 'p-2.5 sm:p-3')}>
+                <div className={clsx('flex flex-col', hero ? 'shrink-0 p-4' : 'flex-1 p-2.5 sm:p-3')}>
                     <div className="mb-1.5 flex min-w-0 items-center gap-1.5 text-[10px]">
                         <span className="shrink-0 rounded bg-[#8B5CF6] px-2 py-0.5 font-bold text-white">{item.badge}</span>
                         <span className="truncate rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">{item.category}</span>
@@ -91,7 +93,10 @@ export function HomeCard({ item, variant }: { item: HomeItem; variant: 'hero' | 
                         <dl className="space-y-2">
                             {item.card.market && <div><dt className="font-semibold">地区</dt><dd>{item.card.market}</dd></div>}
                             {item.section !== 'classic' && <div><dt className="font-semibold">价格</dt><dd>{displayPrice(item.card.price)}</dd></div>}
-                            {item.card.state && <div><dt className="font-semibold">{item.section === 'classic' ? '类别' : '状态'}</dt><dd>{item.card.state}</dd></div>}
+                            {item.card.category && <div><dt className="font-semibold">类别</dt><dd>{item.card.category}</dd></div>}
+                            <div><dt className="font-semibold">状态</dt><dd>{item.card.state ?? '未核实'}</dd></div>
+                            <div><dt className="font-semibold">风险</dt><dd>{item.card.risk}</dd></div>
+                            <div><dt className="font-semibold">待核缺口</dt><dd>{item.card.gap}</dd></div>
                         </dl>
                         {url && <a href={url} target="_blank" rel="noreferrer" className="mt-3 inline-block underline underline-offset-4">查看原始来源 <span aria-hidden="true">↗</span></a>}
                     </>

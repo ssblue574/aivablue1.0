@@ -5,3 +5,9 @@
 .aiva-home-card [hidden] {
     display: none;
 }
+
+@media (max-width: 1023px) {
+    .aiva-home-card[data-home-card="hero"] [data-home-card-media] {
+        min-height: clamp(176px, 50vw, 360px);
+    }
+}

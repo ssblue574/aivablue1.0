@@ -15,7 +15,7 @@ export function useEditorialRuntime(enabled: boolean) {
                     throw new Error('Editorial data unavailable');
                 }
                 const data: EditorialRuntime = await response.json();
-                if (!Array.isArray(data.cards) || !Array.isArray(data.articles)) {
+                if (!Array.isArray(data.cards) || !Array.isArray(data.articles) || !Array.isArray(data.classics)) {
                     throw new Error('Editorial data is incomplete');
                 }
                 if (!controller.signal.aborted) setRuntime(data);

@@ -1,22 +1,27 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const { cards, articles, ...extra } = JSON.parse(readFileSync(new URL('../public/editorial-runtime.json', import.meta.url)));
+const { cards, articles, classics, ...extra } = JSON.parse(readFileSync(new URL('../public/editorial-runtime.json', import.meta.url)));
 const keys = (value, expected, label) => assert.deepEqual(Object.keys(value).sort(), expected.split(' ').sort(), label);
 const hasText = value => typeof value === 'string';
 const nullableText = value => value === null || hasText(value);
 const ids = list => new Set(list.map(x => x.id));
 
 assert.equal(Object.keys(extra).length, 0, 'Unexpected runtime root keys');
-assert.ok(Array.isArray(cards) && Array.isArray(articles));
+assert.ok(Array.isArray(cards) && Array.isArray(articles) && Array.isArray(classics));
+assert.deepEqual(classics, cards.filter(card => card.kind === 'classic'), 'Classic archive differs from cards');
 assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    keys(card, 'id name gist source sourceUrl occurredAt channel image market price state', card.id);
+    keys(card, 'id name gist source sourceUrl occurredAt channel kind category image market price state risk gap', card.id);
     assert.ok(card.id && [card.name, card.gist].every(hasText), card.id);
-    assert.ok([card.source, card.sourceUrl, card.occurredAt, card.image, card.market, card.state].every(nullableText), card.id);
-    assert.ok(['product', 'catalog', 'review', 'classic'].includes(card.channel), card.id);
+    assert.ok([card.source, card.sourceUrl, card.occurredAt, card.image, card.market, card.category].every(nullableText), card.id);
+    assert.ok(['startup', 'intel'].includes(card.channel), card.id);
+    assert.ok(['catalog', 'product', 'classic'].includes(card.kind), card.id);
+    assert.ok(card.kind !== 'classic' || card.channel === 'intel', card.id);
+    assert.ok(card.state === null || ['在售', '可订', '概念', '停产'].includes(card.state), card.id);
+    assert.ok([card.risk, card.gap].every(value => hasText(value) && value.trim()), card.id);
     if (card.price !== null) {
         keys(card.price, 'value currency type', card.id);
         assert.ok(Number.isFinite(card.price.value) && nullableText(card.price.currency) && nullableText(card.price.type), card.id);
