@@ -352,12 +352,12 @@ const AppContent: React.FC = () => {
   const actionHistory = useActionHistory();
 
   // PWA support
-  const pwa = usePWA();
+  const { registerServiceWorker } = usePWA();
   
   // Register service worker on mount
   useEffect(() => {
-    pwa.registerServiceWorker();
-  }, [pwa]);
+    void registerServiceWorker();
+  }, [registerServiceWorker]);
 
   // Offline sync
   const offlineSync = useOfflineSync(lang);

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface PWAInstallPrompt extends Event {
   prompt: () => Promise<void>;
@@ -111,16 +111,16 @@ export const usePWA = () => {
   /**
    * Register service worker
    */
-  const registerServiceWorker = async (): Promise<void> => {
+  const registerServiceWorker = useCallback(async (): Promise<void> => {
     if ('serviceWorker' in navigator) {
       try {
-        const registration = await navigator.serviceWorker.register('/sw.js');
+        const registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
         console.log('Service Worker registered:', registration);
       } catch (error) {
         console.error('Service Worker registration failed:', error);
       }
     }
-  };
+  }, []);
 
   return {
     isInstallable,

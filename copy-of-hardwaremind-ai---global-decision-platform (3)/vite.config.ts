@@ -1,6 +1,26 @@
 import path from 'path';
-import { defineConfig } from 'vite';
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+
+function versionServiceWorker(): Plugin {
+    return {
+        name: 'aiva-version-service-worker',
+        apply: 'build',
+        async generateBundle() {
+            const buildId = process.env.DEPLOY_ID || process.env.COMMIT_REF?.slice(0, 12) || randomUUID();
+            const source = await readFile(new URL('./public/sw.js', import.meta.url), 'utf8');
+            const placeholder = "'__AIVA_BUILD_ID__'";
+            if (!source.includes(placeholder)) this.error('Service worker build ID placeholder is missing.');
+            this.emitFile({
+                type: 'asset',
+                fileName: 'sw.js',
+                source: source.replace(placeholder, () => JSON.stringify(buildId)),
+            });
+        },
+    };
+}
 
 export default defineConfig(({ mode }) => {
     return {
@@ -9,7 +29,7 @@ export default defineConfig(({ mode }) => {
         port: 3000,
         host: '0.0.0.0',
       },
-      plugins: [react()],
+      plugins: [react(), versionServiceWorker()],
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
