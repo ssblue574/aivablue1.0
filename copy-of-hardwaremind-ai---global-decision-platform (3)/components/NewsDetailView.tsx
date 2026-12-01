@@ -1,22 +1,32 @@
+import type { CSSProperties, ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { sourceLink, type EditorialRuntime, type RuntimeArticle } from '../data/editorialRuntime';
+import { newestFirst, sourceLink, type EditorialRuntime, type RuntimeArticle } from '../data/editorialRuntime';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
+import './DetailLayout.css';
 
-function ArticleBody({ article }: { article: RuntimeArticle }) {
-    const { body, insight } = article.locales.zh;
-    const source = sourceLink(article.sourceUrl);
+function usable(value?: string | null) {
+    const text = value?.trim();
+    return text && !/^(未核实|待核|来源待核|未知|暂无|—|-|\d+\s*条\s*来源)$/.test(text) ? text : undefined;
+}
 
+function Panel({ title, children }: { title: string; children: ReactNode }) {
+    return <section className="detail-panel"><h2>{title}</h2>{children}</section>;
+}
+
+function ArticleBody({ article, conclusion }: { article: RuntimeArticle; conclusion: string }) {
+    const { body } = article.locales.zh;
     return (
-        <div className="space-y-4 leading-relaxed">
-            {body.map((block, index) => block.kind === 'paragraph' ? <p key={index}>{block.text}</p> : (
-                <figure key={index} className="my-6">
-                    <RuntimeArticleSvg svg={block.svg} />
-                    <figcaption className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{block.caption}</figcaption>
-                </figure>
-            ))}
-            {insight && <p className="whitespace-pre-line"><strong>Aiva 洞察</strong>{'　'}{insight}</p>}
-            {source && <a href={source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{article.source}</a>}
+        <div className="detail-story">
+            {body.map((block, index) => {
+                if (block.kind === 'figure') {
+                    return <figure key={index}><RuntimeArticleSvg svg={block.svg} />{block.caption.trim() && <figcaption>{block.caption}</figcaption>}</figure>;
+                }
+                const text = block.text.trim();
+                if (!text || (index === 0 && text === conclusion.trim())) return null;
+                const heading = /^(\d{2})｜\s*(.+)$/.exec(text);
+                return heading ? <h2 key={index}><span>{heading[1]}</span><span>{heading[2]}</span></h2> : <p key={index}>{block.text}</p>;
+            })}
         </div>
     );
 }
@@ -24,17 +34,69 @@ function ArticleBody({ article }: { article: RuntimeArticle }) {
 export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime; error: boolean }) {
     const { id } = useParams();
     const article = runtime?.articles.find(item => item.id === id);
+    const card = runtime?.cards.find(item => item.id === id);
     const title = article?.locales.zh.title ?? (error ? '内容加载失败，请刷新' : runtime ? '未找到稿件' : '正在加载稿件…');
+    const back = <Link to="/" className="detail-back"><ArrowLeft size={16} aria-hidden="true" />返回首页</Link>;
+    if (!article) return <article className="aiva-detail" lang="zh">{back}<h1 role={error ? 'alert' : undefined}>{title}</h1></article>;
+
+    const { lead, body, insight } = article.locales.zh;
+    const startup = article.channel === 'startup';
+    const paragraphs = body.flatMap(block => block.kind === 'paragraph' ? [block.text] : []);
+    const first = body[0]?.kind === 'paragraph' ? body[0].text.trim() : '';
+    const conclusion = lead.trim() && first.startsWith(lead.trim()) && first.length <= 360 ? first : lead;
+    const publisher = usable(article.source) ?? usable(card?.source);
+    const source = sourceLink(article.sourceUrl) ?? sourceLink(card?.sourceUrl ?? null);
+    const date = usable(article.displayDate);
+    const cover = article.imageStatus === 'real' && article.image?.startsWith('/images/') ? article.image : undefined;
+    const foundingLine = startup ? paragraphs.find(text => /公司于.*(?:设立|成立)于/.test(text)) : undefined;
+    const founding = foundingLine?.match(/公司于\s*(\d{4}\s*年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)\s*(?:设立|成立)于([^，。；]+)/);
+    const customers = foundingLine?.match(/主要为([^。；]+?)做营销/)?.[1];
+    const stage = foundingLine?.match(/公开版免费浏览[^。]*/)?.[0];
+    const audience = !startup ? insight?.match(/^(?:这件事)?影响谁[？?][\r\n]+([^。\n]+)/)?.[1] : undefined;
+    const category = usable(card?.category) ?? (!startup && /机器人/.test(lead) && /评测/.test(conclusion) ? '机器人评测' : undefined);
+    const facts = (startup && founding
+        ? [['成立时间', founding[1]], ['所在地', founding[2]], ['客户类型', customers], ['阶段', stage]]
+        : [['发布方', publisher], ['时间', date], ['领域', category], [startup ? '市场' : '影响面', startup ? usable(card?.market) : audience]])
+        .filter(([, value]) => Boolean(value));
+    const risk = usable(card?.risk);
+    const gap = usable(card?.gap);
+    const related = !startup ? newestFirst((runtime?.articles ?? []).filter(other => other.id !== article.id && other.channel === article.channel))
+        .filter(other => !category || runtime?.cards.some(c => c.id === other.id && c.category === (category === '机器人评测' ? '机器人' : category)))
+        .slice(0, 3) : [];
+    const timeline = startup ? [
+        ...(founding ? [{ date: founding[1], label: '公司设立' }] : []),
+        ...(date ? [{ date, label: article.locales.zh.title, iso: article.occurredAt }] : []),
+    ] : [];
+    const panels = [
+        usable(insight) && <Panel key="judgment" title="判断"><p>{insight}</p></Panel>,
+        (publisher || source) && <Panel key="source" title="来源与核对">
+            {source ? <a href={source} target="_blank" rel="noreferrer">{publisher ?? '查看原始来源'} ↗</a> : <p>{publisher}</p>}
+        </Panel>,
+        risk && <Panel key="risk" title="风险"><p>{risk}</p></Panel>,
+        gap && <Panel key="gap" title="待核缺口"><p>{gap}</p></Panel>,
+        startup ? (timeline.length > 0 && <Panel key="timeline" title="时间线"><ul className="detail-timeline">
+            {timeline.map(entry => <li key={entry.date}><time dateTime={'iso' in entry ? entry.iso : undefined}>{entry.date}</time>{entry.label}</li>)}
+        </ul></Panel>) : (related.length > 0 && <Panel key="related" title="相关内容"><ul>
+            {related.map(other => <li key={other.id}><Link to={`/news/${encodeURIComponent(other.id)}`}>{other.locales.zh.title}</Link></li>)}
+        </ul></Panel>),
+    ].filter(Boolean);
+
     return (
-        <article className="mx-auto max-w-4xl px-6 py-10 text-zinc-900 dark:text-zinc-100" lang="zh">
-            <Link to="/" className="mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 hover:bg-zinc-500/10">
-                <ArrowLeft size={18} aria-hidden="true" />返回首页
-            </Link>
-            <header className="mb-6 border-b border-current/15 pb-6">
-                {article && <p className="mb-2 text-sm">{article.source} · <time dateTime={article.occurredAt}>{article.displayDate}</time></p>}
-                <h1 role={error ? 'alert' : undefined} className="text-3xl font-bold leading-snug md:text-4xl">{title}</h1>
+        <article className="aiva-detail" lang="zh" data-news-layout={article.channel}>
+            {back}
+            <header className="detail-heading">
+                {cover && <img src={cover} alt="" className="detail-cover" />}
+                {(publisher || date) && <div className="detail-kicker">{publisher && <span>{publisher}</span>}{date && <time dateTime={article.occurredAt}>{date}</time>}</div>}
+                <h1>{title}</h1>
+                {conclusion.trim() && <p className="detail-lead">{conclusion}</p>}
             </header>
-            {article && <ArticleBody article={article} />}
+            {facts.length > 0 && <dl className="detail-facts" style={{ '--detail-fact-count': facts.length } as CSSProperties}>
+                {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>}
+            <div className={`detail-news-grid${panels.length ? '' : ' no-aside'}`}>
+                <ArticleBody article={article} conclusion={conclusion} />
+                {panels.length > 0 && <aside className="detail-aside" aria-label="文章判断与证据">{panels}</aside>}
+            </div>
         </article>
     );
 }
