@@ -12,6 +12,7 @@ export type HomeItem = {
     section: HomeSection;
     badge: string;
     category: string;
+    topic?: string | null;
     brand: string;
     title: string;
     desc: string;
@@ -54,35 +55,19 @@ export function hasHomeVisual(item: HomeItem) {
     return Boolean(localImage(item.image) || item.figure?.svg);
 }
 
-function sourceDomain(raw: string | null | undefined) {
-    if (!raw) return undefined;
-    try {
-        const url = new URL(raw);
-        return /^https?:$/.test(url.protocol) ? url.hostname.replace(/^www\./i, '') : undefined;
-    } catch {
-        return undefined;
-    }
-}
-
 function cardFooter(item: HomeItem) {
-    const domain = sourceDomain(item.article?.sourceUrl ?? item.card?.sourceUrl);
-    const source = domain && domain.toLowerCase() !== item.brand.trim().toLowerCase() ? domain : undefined;
+    const topic = (item.topic ?? item.card?.category)?.trim();
+    const detail = topic && !/^(其他|未知|未分类|未核实|硬件产品|前沿情报|初创雷达|经典回顾|发现新品|—|-)$/.test(topic)
+        ? topic
+        : undefined;
 
     if (item.article) {
         const body = item.article.locales.zh.body;
         const hasFigure = body.some(block => block.kind === 'figure' && block.svg.trim());
         const shortRead = body.length > 0 && body.length <= 2 && body.every(block => block.kind === 'paragraph');
-        return { detail: source, action: hasFigure ? '看图文' : shortRead ? '读速览' : '读全文' };
+        return { detail, action: hasFigure ? '看图文' : shortRead ? '读速览' : '读全文' };
     }
 
-    const card = item.card;
-    const market = card?.market?.trim();
-    const knownMarket = market && !/^(未知|未核实|未核|待核|—|-)$/.test(market) ? market : undefined;
-    const price = card?.price;
-    const priced = price && price.currency?.trim() && Number.isFinite(price.value) && price.value > 0
-        ? displayPrice(price)
-        : undefined;
-    const detail = [knownMarket, card?.state].filter(Boolean).join(' · ') || priced || source;
     return { detail, action: item.section === 'classic' ? '看档案' : '看产品信息' };
 }
 
@@ -178,7 +163,7 @@ export function HomeCard(props: HomeCardProps) {
                 <div className={clsx('flex flex-col', hero ? 'shrink-0 p-4' : 'flex-1 p-2.5 sm:p-3')}>
                     <div className="mb-1.5 flex min-w-0 items-center gap-1.5 text-[10px]">
                         <span className="shrink-0 rounded bg-[#8B5CF6] px-2 py-0.5 font-bold text-white">{item.badge}</span>
-                        <span className="truncate rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">{item.category}</span>
+                        {item.category !== footer.detail && <span className="truncate rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">{item.category}</span>}
                     </div>
                     <p className="truncate text-[11px] font-bold tracking-wide text-violet-700 dark:text-violet-300">{item.brand}</p>
                     <h3 className={clsx('mt-1 line-clamp-2 break-words font-bold leading-snug text-zinc-950 dark:text-white', hero ? 'text-lg sm:text-xl' : 'text-xs sm:text-sm')}>
