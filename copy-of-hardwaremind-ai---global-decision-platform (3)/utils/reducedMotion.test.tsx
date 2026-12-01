@@ -10,9 +10,6 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import * as fc from 'fast-check';
 import React from 'react';
-import { NeuralNetworkBackground } from '../components/NeuralNetworkBackground';
-import { ParticleSystem } from '../components/ParticleSystem';
-import { HolographicButton } from '../components/HolographicButton';
 import { prefersReducedMotion } from './animation';
 import { ThemeProvider } from '../ThemeContext';
 
@@ -66,132 +63,9 @@ describe('Property 16: Reduced Motion Preference Support', () => {
   });
 
   describe('NeuralNetworkBackground component', () => {
-    it('Property: should disable will-change when reduced motion is enabled', () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            density: fc.double({ min: 0, max: 1 }),
-            connectionOpacity: fc.double({ min: 0, max: 1 }),
-            animationSpeed: fc.double({ min: 0.1, max: 2 }),
-          }),
-          (props) => {
-            // Enable reduced motion
-            window.matchMedia = createMatchMediaMock(true) as any;
-
-            const { container } = render(
-              <ThemeProvider>
-                <NeuralNetworkBackground {...props} />
-              </ThemeProvider>
-            );
-
-            const canvas = container.querySelector('canvas');
-            if (!canvas) return false;
-
-            const style = window.getComputedStyle(canvas);
-            const willChange = canvas.style.willChange;
-
-            // When reduced motion is enabled, will-change should be 'auto' or not set
-            return willChange === 'auto' || willChange === '';
-          }
-        ),
-        { numRuns: 50 }
-      );
-    });
-
-    it('Property: should set will-change when reduced motion is disabled', () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            density: fc.double({ min: 0, max: 1 }),
-            connectionOpacity: fc.double({ min: 0, max: 1 }),
-            animationSpeed: fc.double({ min: 0.1, max: 2 }),
-          }),
-          (props) => {
-            // Disable reduced motion
-            window.matchMedia = createMatchMediaMock(false) as any;
-
-            const { container } = render(
-              <ThemeProvider>
-                <NeuralNetworkBackground {...props} />
-              </ThemeProvider>
-            );
-
-            const canvas = container.querySelector('canvas');
-            if (!canvas) return false;
-
-            const willChange = canvas.style.willChange;
-
-            // When reduced motion is disabled, will-change should be set
-            return willChange !== 'auto' && willChange !== '';
-          }
-        ),
-        { numRuns: 50 }
-      );
-    });
   });
 
   describe('ParticleSystem component', () => {
-    it('Property: should disable will-change when reduced motion is enabled', () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            count: fc.integer({ min: 10, max: 200 }),
-            speed: fc.double({ min: 0.1, max: 2 }),
-            behavior: fc.constantFrom('float', 'flow', 'burst'),
-          }),
-          (props) => {
-            // Enable reduced motion
-            window.matchMedia = createMatchMediaMock(true) as any;
-
-            const { container } = render(
-              <ThemeProvider>
-                <ParticleSystem {...props} />
-              </ThemeProvider>
-            );
-
-            const canvas = container.querySelector('canvas');
-            if (!canvas) return false;
-
-            const willChange = canvas.style.willChange;
-
-            // When reduced motion is enabled, will-change should be 'auto' or not set
-            return willChange === 'auto' || willChange === '';
-          }
-        ),
-        { numRuns: 50 }
-      );
-    });
-
-    it('Property: should set will-change when reduced motion is disabled', () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            count: fc.integer({ min: 10, max: 200 }),
-            speed: fc.double({ min: 0.1, max: 2 }),
-            behavior: fc.constantFrom('float', 'flow', 'burst'),
-          }),
-          (props) => {
-            // Disable reduced motion
-            window.matchMedia = createMatchMediaMock(false) as any;
-
-            const { container } = render(
-              <ThemeProvider>
-                <ParticleSystem {...props} />
-              </ThemeProvider>
-            );
-
-            const canvas = container.querySelector('canvas');
-            if (!canvas) return false;
-
-            const willChange = canvas.style.willChange;
-
-            // When reduced motion is disabled, will-change should be set
-            return willChange !== 'auto' && willChange !== '';
-          }
-        ),
-        { numRuns: 50 }
-      );
-    });
   });
 
   describe('CSS animations with prefers-reduced-motion', () => {
@@ -341,35 +215,6 @@ describe('Property 16: Reduced Motion Preference Support', () => {
   });
 
   describe('Particle effects with reduced motion', () => {
-    it('Property: particle count should be reduced or zero when reduced motion is enabled', () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            normalCount: fc.integer({ min: 50, max: 200 }),
-            behavior: fc.constantFrom('float', 'flow', 'burst'),
-          }),
-          ({ normalCount, behavior }) => {
-            // Enable reduced motion
-            window.matchMedia = createMatchMediaMock(true) as any;
-
-            const { container } = render(
-              <ThemeProvider>
-                <ParticleSystem count={normalCount} behavior={behavior} />
-              </ThemeProvider>
-            );
-
-            const canvas = container.querySelector('canvas');
-            
-            // With reduced motion, particles should not animate
-            // We verify this by checking the will-change property
-            const willChange = canvas?.style.willChange;
-
-            return willChange === 'auto' || willChange === '';
-          }
-        ),
-        { numRuns: 50 }
-      );
-    });
   });
 
   describe('Comprehensive reduced motion support', () => {

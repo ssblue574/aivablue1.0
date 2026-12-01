@@ -5,16 +5,17 @@ import { clsx } from 'clsx';
 import { BrowserRouter, Routes, Route, useNavigate, useParams, Navigate, useLocation } from 'react-router-dom';
 import { ThemeProvider, useTheme } from './ThemeContext';
 import { ThemeEngineProvider, useThemeEngine } from './theme';
-import { Product, AppView, Language, NewsItem, UserProfile } from './data';
+import { Product, AppView, Language, UserProfile } from './data';
 import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
-import { ResearchCardsHomeLink, ResearchCardsList, useEditorialRuntime, type RuntimeArticle } from './components/ResearchCards';
-import { NewsDetailView, RuntimeArticleDetail } from './components/NewsDetailView';
-import { EditorialDepthView } from './components/EditorialDepthView';
-import { isPublicEditorialId } from './data/publicEditorial';
-import { usePublicEditorial } from './hooks/usePublicEditorial';
+
+import { NewsDetailView } from './components/NewsDetailView';
+import { useEditorialRuntime } from './hooks/useEditorialRuntime';
+
+
+
 import { FavoritesView } from './components/FavoritesView';
 import { ProfileView } from './components/ProfileView';
 import { useAppLogic } from './hooks/useAppLogic';
@@ -50,13 +51,6 @@ import { WifiOff, Wifi, Search as SearchIcon, Command } from 'lucide-react';
 
 // Lazy load large view components for better performance
 const ProductsView = lazy(() => import('./components/ProductsView').then(m => ({ default: m.ProductsView })));
-const KeynoteView = lazy(() => import('./components/KeynoteView').then(m => ({ default: m.KeynoteView })));
-const CommunityView = lazy(() => import('./components/CommunityView').then(m => ({ default: m.CommunityView })));
-const MilestonesView = lazy(() => import('./components/MilestonesView').then(m => ({ default: m.MilestonesView })));
-const AdminView = lazy(() => import('./components/AdminView').then(m => ({ default: m.AdminView })));
-const TrendingView = lazy(() => import('./components/TrendingView').then(m => ({ default: m.TrendingView })));
-const RoundtableView = lazy(() => import('./components/RoundtableView').then(m => ({ default: m.RoundtableView })));
-const LabView = lazy(() => import('./components/LabView').then(m => ({ default: m.LabView })));
 
 // --- TRANSLATIONS ---
 // --- TRANSLATIONS ---
@@ -76,14 +70,6 @@ interface ProductDetailRouteProps {
   lang: Language;
   posts: any[];
   userPersona: 'consumer' | 'geek';
-}
-
-interface NewsDetailRouteProps {
-  newsFeed: NewsItem[];
-  runtimeArticles?: readonly RuntimeArticle[];
-  runtimeError: boolean;
-  t: (key: any) => string;
-  lang: Language;
 }
 
 const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
@@ -133,52 +119,6 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
       t={t}
       lang={lang}
       posts={posts}
-    />
-  );
-};
-
-const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, runtimeArticles, runtimeError, t, lang }) => {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const goBack = () => {
-    if (window.history.length > 1) navigate(-1);
-    else navigate('/');
-  };
-  const publicEditorial = usePublicEditorial();
-  const runtimeArticle = runtimeArticles?.find(article => article.id === id);
-  if (runtimeArticle) return <RuntimeArticleDetail article={runtimeArticle} onBack={goBack} />;
-  const edition = publicEditorial.find(item => item.news.id === id);
-  if (edition) return (
-    <div className="public-editorial">
-      <EditorialDepthView key={edition.news.id} articleId={edition.news.id} depthArticle={edition.article} />
-    </div>
-  );
-  if (isPublicEditorialId(id)) return (
-    <section className="editorial-depth" lang={lang}>
-      <h1>{lang === 'zh' ? '这篇稿件已退出展示' : 'This article is no longer displayed'}</h1>
-      <button type="button" onClick={() => navigate('/')}>{lang === 'zh' ? '返回首页' : 'Back to home'}</button>
-    </section>
-  );
-  const news = newsFeed.find(n => n.id === id);
-
-  if (!news) {
-    if (!runtimeArticles && !runtimeError) return <p role="status" className="p-6">{lang === 'zh' ? '正在加载文章…' : 'Loading article…'}</p>;
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen">
-        <h2 className="text-2xl font-bold mb-4">{lang === 'zh' ? '新闻未找到' : 'News Not Found'}</h2>
-        <button onClick={() => navigate(-1)} className="px-4 py-2 bg-black text-white rounded-full">
-          {lang === 'zh' ? '返回' : 'Go Back'}
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <NewsDetailView
-      news={news}
-      onBack={goBack}
-      t={t}
-      lang={lang}
     />
   );
 };
@@ -391,15 +331,13 @@ const AppContent: React.FC = () => {
     selectedProducts, toggleSelection,
     favorites, toggleFavorite,
     searchQuery, setSearchQuery, handleSearch, isSearching,
-    newsFeed,
     isComparing, comparisonResult, runComparison,
     activeCategory, setActiveCategory, categories,
     isChatOpen, setIsChatOpen, chatMessages, chatInput, setChatInput, isChatLoading, handleSendChat, chatEndRef,
-    keynoteItems, communityPosts, milestones, catalog, handleAddPost, handleUpdatePost, handleDeletePost,
-    syncStatus, lastSynced
+    communityPosts, milestones, catalog,
   } = useAppLogic(lang, t, toast);
-  const { cards: editorialCards, articles: runtimeArticles, error: runtimeError } = useEditorialRuntime(
-    location.pathname === '/' || location.pathname.startsWith('/news/'),
+  const { runtime: editorial, error: runtimeError } = useEditorialRuntime(
+    location.pathname === '/' || location.pathname === '/cards' || location.pathname.startsWith('/news/'),
   );
 
   // Helper to handle product view navigation
@@ -758,28 +696,8 @@ const AppContent: React.FC = () => {
             </div>
           }>
             <Routes>
-              <Route path="/" element={
-                <>
-                  <ResearchCardsHomeLink cards={editorialCards} />
-                  <HomeView
-                    t={t}
-                    setView={(v) => navigate(v === AppView.HOME ? '/' : `/${v.toLowerCase()}`)}
-                    cards={editorialCards}
-                    newsFeed={newsFeed}
-                    runtimeArticles={runtimeArticles}
-                    onViewNews={(news) => navigate(`/news/${news.id}`)}
-                    milestones={milestones}
-                    onViewProduct={handleViewProduct}
-                  />
-                </>
-              } />
-
-              <Route path="/cards" element={<ResearchCardsList />} />
-              <Route path="/cards/:id" element={<ProductDetailView researchCard />} />
-
-              <Route path="/keynote" element={
-                <KeynoteView t={t} keynotes={keynoteItems} />
-              } />
+              <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} />} />
+              <Route path="/cards" element={<HomeView runtime={editorial} error={runtimeError} catalog />} />
 
               <Route path="/products" element={
                 <ProductsView
@@ -811,53 +729,6 @@ const AppContent: React.FC = () => {
                   onViewProduct={handleViewProduct}
                   onToggleFavorite={handleToggleFavorite}
                   lang={lang === 'zh' ? 'zh' : 'en'}
-                />
-              } />
-
-              <Route path="/community" element={
-                <CommunityView
-                  t={t}
-                  posts={communityPosts}
-                  products={products}
-                  onViewProduct={handleViewProduct}
-                  onAddPost={handleAddPost}
-                  onUpdatePost={handleUpdatePost}
-                  onDeletePost={handleDeletePost}
-                  currentUser={currentUser}
-                  lang={lang === 'zh' ? 'zh' : 'en'}
-                  syncStatus={syncStatus}
-                  lastSynced={lastSynced}
-                />
-              } />
-
-              <Route path="/trending" element={
-                <TrendingView
-                  t={t}
-                  products={products}
-                  onViewProduct={handleViewProduct}
-                  lang={lang === 'zh' ? 'zh' : 'en'}
-                />
-              } />
-
-              <Route path="/roundtable" element={
-                <RoundtableView
-                  t={t}
-                  lang={lang === 'zh' ? 'zh' : 'en'}
-                />
-              } />
-
-              <Route path="/lab" element={
-                <LabView
-                  t={t}
-                  lang={lang === 'zh' ? 'zh' : 'en'}
-                />
-              } />
-
-              <Route path="/legacy" element={
-                <MilestonesView
-                  t={t}
-                  milestones={milestones}
-                  onViewProduct={handleViewProduct}
                 />
               } />
 
@@ -896,17 +767,6 @@ const AppContent: React.FC = () => {
               } />
 
               <Route path="/contact" element={<div className="text-center py-40"><h1 className="text-6xl font-bold">Contact Aiva</h1></div>} />
-              <Route path="/admin" element={
-                <AdminView
-                  t={t}
-                  products={products}
-                  milestones={milestones}
-                  posts={communityPosts}
-                  onDeletePost={handleDeletePost}
-                  currentUserEmail={currentUser?.email}
-                />
-              } />
-
               {/* Dynamic Product Detail Route - Supports /products/:id */}
               <Route path="/products/:id" element={
                 <ProductDetailRoute
@@ -924,15 +784,7 @@ const AppContent: React.FC = () => {
               } />
 
               {/* Dynamic News Detail Route - Supports /news/:id */}
-              <Route path="/news/:id" element={
-                <NewsDetailRoute
-                  newsFeed={newsFeed}
-                  runtimeArticles={runtimeArticles}
-                  runtimeError={runtimeError}
-                  t={t}
-                  lang={lang}
-                />
-              } />
+              <Route path="/news/:id" element={<NewsDetailView runtime={editorial} error={runtimeError} />} />
 
               {/* Redirect legacy enums to paths if necessary, or default to home */}
               <Route path="*" element={<Navigate to="/" replace />} />

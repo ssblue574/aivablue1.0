@@ -1,0 +1,12 @@
+.runtime-article-svg > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: transparent;
+}
+
+.runtime-article-svg-thumbnail,
+.runtime-article-svg-thumbnail > svg {
+    width: 100%;
+    height: 100%;
+}

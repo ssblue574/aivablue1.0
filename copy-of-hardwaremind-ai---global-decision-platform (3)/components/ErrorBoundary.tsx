@@ -1,7 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home, Bug } from 'lucide-react';
 import { clsx } from 'clsx';
-import { ErrorRecoverySuggestions } from './ErrorRecoverySuggestions';
 
 interface Props {
   children: ReactNode;
@@ -179,13 +178,6 @@ export class ErrorBoundary extends Component<Props, State> {
                 </pre>
               </details>
             )}
-
-            {/* Recovery Suggestions */}
-            <ErrorRecoverySuggestions 
-              error={this.state.error}
-              isDark={isDark}
-              lang="zh"
-            />
 
             {/* Help Text */}
             <p className={clsx(

@@ -3,7 +3,6 @@ import { render } from '@testing-library/react';
 import fc from 'fast-check';
 import { HomeView } from '../components/HomeView';
 import { ProductsView } from '../components/ProductsView';
-import { KeynoteView } from '../components/KeynoteView';
 import { ThemeProvider } from '../ThemeContext';
 import { AppView, NewsItem, Product, KeynoteItem } from '../data';
 import React from 'react';
@@ -230,56 +229,6 @@ describe('Layout System Property Tests', () => {
               const className = grid.className || '';
               return className.includes('gap-');
             });
-          }
-        ),
-        { numRuns: 15 }
-      );
-    });
-
-    it('all major sections use max-width containers for consistent layout', { timeout: 20000 }, () => {
-      fc.assert(
-        fc.property(
-          fc.constantFrom('dark', 'light'),
-          fc.array(
-            fc.record({
-              id: fc.string(),
-              title: fc.string({ minLength: 5, maxLength: 100 }),
-              speaker: fc.string({ minLength: 3, maxLength: 50 }),
-              description: fc.string({ minLength: 10, maxLength: 200 }),
-              date: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
-              videoUrl: fc.constant('https://example.com/video.mp4'),
-              thumbnailUrl: fc.constant('https://via.placeholder.com/400x225'),
-              preorderStatus: fc.constantFrom('announced', 'preorder', 'released'),
-              stage: fc.constantFrom('startup', 'established'),
-            }),
-            { minLength: 1, maxLength: 5 }
-          ),
-          (theme, keynotes) => {
-            const mockKeynotes: KeynoteItem[] = keynotes.map(k => ({
-              ...k,
-              preorderUrl: 'https://example.com',
-              preorderCta: 'Learn More',
-              preorderShipWindow: 'Q1 2024',
-              preorderDeposit: '$99',
-              preorderNote: 'Limited availability',
-            }));
-
-            const { container } = render(
-              <ThemeProvider>
-                <div data-theme={theme}>
-                  <KeynoteView
-                    t={(key: any) => String(key)}
-                    keynotes={mockKeynotes}
-                  />
-                </div>
-              </ThemeProvider>
-            );
-
-            // Check for max-width containers (max-w-7xl, max-w-[1600px], etc.)
-            const maxWidthContainers = container.querySelectorAll('[class*="max-w"]');
-            
-            // Should have at least one max-width container for layout consistency
-            return maxWidthContainers.length > 0;
           }
         ),
         { numRuns: 15 }

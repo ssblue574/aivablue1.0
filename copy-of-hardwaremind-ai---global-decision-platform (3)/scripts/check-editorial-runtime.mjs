@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const { cards, articles, ...extra } = JSON.parse(readFileSync(new URL('../public/editorial-runtime.json', import.meta.url)));
+const keys = (value, expected, label) => assert.deepEqual(Object.keys(value).sort(), expected.split(' ').sort(), label);
+const hasText = value => typeof value === 'string';
+const nullableText = value => value === null || hasText(value);
+const ids = list => new Set(list.map(x => x.id));
+
+assert.equal(Object.keys(extra).length, 0, 'Unexpected runtime root keys');
+assert.ok(Array.isArray(cards) && Array.isArray(articles));
+assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
+assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
+
+for (const card of cards) {
+    keys(card, 'id name gist source sourceUrl occurredAt channel image market price state', card.id);
+    assert.ok(card.id && [card.name, card.gist].every(hasText), card.id);
+    assert.ok([card.source, card.sourceUrl, card.occurredAt, card.image, card.market, card.state].every(nullableText), card.id);
+    assert.ok(['product', 'catalog', 'review', 'classic'].includes(card.channel), card.id);
+    if (card.price !== null) {
+        keys(card.price, 'value currency type', card.id);
+        assert.ok(Number.isFinite(card.price.value) && nullableText(card.price.currency) && nullableText(card.price.type), card.id);
+    }
+}
+for (const article of articles) {
+    keys(article, 'id channel occurredAt displayDate source sourceUrl locales', article.id);
+    assert.ok(article.id && ['startup', 'intel'].includes(article.channel), article.id);
+    assert.ok([article.occurredAt, article.displayDate, article.source].every(hasText) && nullableText(article.sourceUrl), article.id);
+    keys(article.locales, 'zh', article.id);
+    const locale = article.locales.zh;
+    keys(locale, 'title lead body insight', article.id);
+    assert.ok([locale.title, locale.lead, locale.insight].every(hasText) && Array.isArray(locale.body), article.id);
+    for (const block of locale.body) {
+        if (block.kind === 'paragraph') {
+            keys(block, 'kind text', article.id);
+            assert.ok(hasText(block.text), article.id);
+        } else {
+            assert.equal(block.kind, 'figure', article.id);
+            keys(block, 'kind svg caption', article.id);
+            assert.ok(block.svg.startsWith('<svg') && hasText(block.caption), article.id);
+        }
+    }
+}
+console.log(`[editorial] schema valid: ${cards.length} cards, ${articles.length} articles`);

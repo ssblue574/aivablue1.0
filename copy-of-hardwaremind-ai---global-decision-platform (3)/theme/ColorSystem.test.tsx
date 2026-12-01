@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import fc from 'fast-check';
-import { HolographicButton } from '../components/HolographicButton';
 import { GlassmorphicCard } from '../components/GlassmorphicCard';
 import { DynamicInput } from '../components/DynamicInput';
 import { ThemeProvider } from '../ThemeContext';
@@ -23,47 +22,6 @@ describe('Color System Property Tests', () => {
    * with cyan, magenta, or purple colors.
    */
   describe('Property 11: Emphasis Element Colors', () => {
-    it('should use cyan, magenta, or purple gradient glow effects for all emphasis elements', { timeout: 15000 }, () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            variant: fc.constantFrom('primary', 'secondary'),
-            theme: fc.constantFrom('dark', 'light'),
-            glowIntensity: fc.double({ min: 0.1, max: 1, noNaN: true }),
-          }),
-          (props) => {
-            // Render HolographicButton with different variants
-            const { container } = render(
-              <ThemeProvider>
-                <div data-theme={props.theme}>
-                  <HolographicButton
-                    variant={props.variant as 'primary' | 'secondary'}
-                    glowIntensity={props.glowIntensity}
-                  >
-                    Test Button
-                  </HolographicButton>
-                </div>
-              </ThemeProvider>
-            );
-
-            const button = container.querySelector('.holographic-button');
-            expect(button).toBeTruthy();
-
-            if (!button) return false;
-
-            // Check for glow layer and edge highlight elements which indicate
-            // the button has the proper emphasis styling
-            const glowLayer = button.querySelector('div[style*="radial-gradient"]');
-            const edgeHighlight = button.querySelector('div[style*="linear-gradient"]');
-
-            // Emphasis buttons should have glow layers or edge highlights
-            // These elements contain the cyan/magenta/purple gradient effects
-            return glowLayer !== null || edgeHighlight !== null;
-          }
-        ),
-        { numRuns: 50 }
-      );
-    });
 
     it('should apply gradient effects to emphasis text elements', () => {
       fc.assert(
@@ -142,45 +100,6 @@ describe('Color System Property Tests', () => {
    * glowing border effects.
    */
   describe('Property 12: Interactive Element Glow', () => {
-    it('should have dynamic glow effects on all interactive buttons', { timeout: 10000 }, () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            variant: fc.constantFrom('primary', 'secondary', 'ghost'),
-            size: fc.constantFrom('sm', 'md', 'lg'),
-            theme: fc.constantFrom('dark', 'light'),
-          }),
-          (props) => {
-            const { container, unmount } = render(
-              <ThemeProvider>
-                <div data-theme={props.theme}>
-                  <HolographicButton
-                    variant={props.variant as 'primary' | 'secondary' | 'ghost'}
-                    size={props.size as 'sm' | 'md' | 'lg'}
-                  >
-                    Interactive Button
-                  </HolographicButton>
-                </div>
-              </ThemeProvider>
-            );
-
-            const button = container.querySelector('.holographic-button');
-            expect(button).toBeTruthy();
-
-            const result = button ? (
-              // Check for glow layer element
-              button.querySelector('div[style*="radial-gradient"]') !== null ||
-              // Check for edge highlight
-              button.querySelector('div[style*="linear-gradient"]') !== null
-            ) : false;
-
-            unmount();
-            return result;
-          }
-        ),
-        { numRuns: 50 }
-      );
-    });
 
     it('should have glow effects on focused input elements', { timeout: 10000 }, () => {
       fc.assert(
@@ -259,75 +178,12 @@ describe('Color System Property Tests', () => {
         { numRuns: 20 }
       );
     });
-
-    it('should maintain glow effects across different component states', { timeout: 10000 }, () => {
-      fc.assert(
-        fc.property(
-          fc.record({
-            theme: fc.constantFrom('dark', 'light'),
-            disabled: fc.boolean(),
-            variant: fc.constantFrom('primary', 'secondary', 'ghost'),
-          }),
-          (props) => {
-            const { container } = render(
-              <ThemeProvider>
-                <div data-theme={props.theme}>
-                  <HolographicButton
-                    variant={props.variant as 'primary' | 'secondary' | 'ghost'}
-                    disabled={props.disabled}
-                  >
-                    State Test Button
-                  </HolographicButton>
-                </div>
-              </ThemeProvider>
-            );
-
-            const button = container.querySelector('.holographic-button');
-            expect(button).toBeTruthy();
-
-            if (!button) return false;
-
-            // Even disabled buttons should have the glow structure
-            // (though it may be visually dimmed via opacity)
-            const glowLayer = button.querySelector('div');
-            
-            return glowLayer !== null;
-          }
-        ),
-        { numRuns: 20 }
-      );
-    });
   });
 
   /**
    * Additional Color System Validation Tests
    */
   describe('Color System Consistency', () => {
-    it('should use consistent color palette across themes', { timeout: 10000 }, () => {
-      fc.assert(
-        fc.property(
-          fc.constantFrom('dark', 'light'),
-          (theme) => {
-            const { container } = render(
-              <ThemeProvider>
-                <div data-theme={theme}>
-                  <HolographicButton variant="primary">Primary</HolographicButton>
-                  <HolographicButton variant="secondary">Secondary</HolographicButton>
-                  <GlassmorphicCard>Card</GlassmorphicCard>
-                </div>
-              </ThemeProvider>
-            );
-
-            // All components should render successfully
-            const buttons = container.querySelectorAll('.holographic-button');
-            const card = container.querySelector('.glassmorphic-card');
-
-            return buttons.length === 2 && card !== null;
-          }
-        ),
-        { numRuns: 20 }
-      );
-    });
 
     it('should apply glassmorphic effects with proper color opacity', () => {
       fc.assert(

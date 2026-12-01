@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { clsx } from 'clsx';
-import { Sun, Moon, Radar, FileText, Sparkles, Users, User, Search, X, CircuitBoard } from 'lucide-react';
+import { Sun, Moon, Radar, Sparkles, User, Search, X } from 'lucide-react';
 import { AppView, Language, UserProfile } from '../data';
 import { useTheme } from '../ThemeContext';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -76,10 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     // Redesigned icons mapping (Profile entry removed; use avatar as single entry point)
     const navItems = [
         { path: '/', id: AppView.HOME, label: t('nav_home'), icon: Radar },
-        { path: '/keynote', id: AppView.KEYNOTE, label: t('nav_keynote'), icon: FileText },
         { path: '/products', id: AppView.PRODUCTS, label: t('nav_products'), icon: Sparkles },
-        { path: '/lab', id: AppView.LAB, label: t('nav_lab'), icon: CircuitBoard },
-        { path: '/community', id: AppView.COMMUNITY, label: t('nav_community'), icon: Users },
     ];
 
     const isCurrent = (path: string) => {

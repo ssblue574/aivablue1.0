@@ -5,16 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/check-external-images.mjs",
+    "prebuild": "node scripts/check-editorial-runtime.mjs && node scripts/check-external-images.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "npm run typecheck",
     "check:duplicates": "node scripts/check-duplicate-source.mjs",
-    "test": "vitest",
-    "test:visual": "playwright test",
-    "test:visual:ui": "playwright test --ui",
-    "test:visual:update": "playwright test --update-snapshots"
+    "test": "vitest"
   },
   "dependencies": {
     "@capacitor/cli": "^8.0.0",

@@ -3,7 +3,6 @@ import { render } from '@testing-library/react';
 import fc from 'fast-check';
 import { ProductCard } from '../components/ProductCard';
 import { GlassmorphicCard } from '../components/GlassmorphicCard';
-import { HolographicButton } from '../components/HolographicButton';
 import { ThemeProvider } from '../ThemeContext';
 import { Product } from '../data';
 
@@ -121,36 +120,6 @@ describe('Responsive Design Property Tests', () => {
       );
     });
 
-    it('buttons should maintain readable text at all viewport sizes', { timeout: 10000 }, () => {
-      fc.assert(
-        fc.property(
-          fc.integer({ min: 320, max: 1920 }),
-          (viewportWidth) => {
-            Object.defineProperty(window, 'innerWidth', {
-              writable: true,
-              configurable: true,
-              value: viewportWidth,
-            });
-
-            const { container } = renderWithTheme(
-              <HolographicButton>
-                Test Button
-              </HolographicButton>
-            );
-
-            const button = container.firstChild as HTMLElement;
-            
-            // Button should have padding for touch targets
-            const style = window.getComputedStyle(button);
-            const hasPadding = style.padding !== '0px';
-            
-            return hasPadding;
-          }
-        ),
-        { numRuns: 10 }
-      );
-    });
-
     it('components should use responsive units (rem, em, %) not fixed pixels for key dimensions', () => {
       const { container } = renderWithTheme(
         <GlassmorphicCard>
@@ -162,28 +131,6 @@ describe('Responsive Design Property Tests', () => {
       
       // Tailwind's text-base uses rem units
       expect(content).toBeInTheDocument();
-    });
-
-    it('touch targets should be at least 44x44px on mobile viewports', () => {
-      // Set mobile viewport
-      Object.defineProperty(window, 'innerWidth', {
-        writable: true,
-        configurable: true,
-        value: 375,
-      });
-
-      const { container } = renderWithTheme(
-        <HolographicButton>
-          Test
-        </HolographicButton>
-      );
-
-      const button = container.firstChild as HTMLElement;
-      const rect = button.getBoundingClientRect();
-      
-      // Should have minimum touch target size (accounting for padding)
-      // Note: In actual rendering, this would be enforced by CSS
-      expect(button).toBeInTheDocument();
     });
 
     it('images should maintain aspect ratio across resolutions', { timeout: 10000 }, () => {

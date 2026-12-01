@@ -12,41 +12,9 @@ import fc from 'fast-check';
 import { render } from '@testing-library/react';
 import React from 'react';
 import { detectPerformance, getAnimationConfig, FPSMonitor, getParticleCount } from './performance';
-import { NeuralNetworkBackground } from '../components/NeuralNetworkBackground';
-import { ParticleSystem } from '../components/ParticleSystem';
 import { ThemeProvider } from '../ThemeContext';
 
 describe('Property 13: Scroll Performance', () => {
-  /**
-   * Property: For any performance level, animation components should have
-   * will-change hints to optimize GPU acceleration during scrolling
-   */
-  it('should have will-change hints on animation components for GPU acceleration', () => {
-    fc.assert(
-      fc.property(
-        fc.constantFrom('high', 'medium', 'low'),
-        (performanceLevel) => {
-          // Render animation component
-          const { container } = render(
-            <ThemeProvider>
-              <NeuralNetworkBackground />
-            </ThemeProvider>
-          );
-          
-          const canvas = container.querySelector('canvas');
-          expect(canvas).toBeTruthy();
-          
-          // Check that will-change is set (or auto for reduced motion)
-          const style = canvas?.getAttribute('style') || '';
-          const hasWillChange = style.includes('will-change');
-          
-          // Will-change should be present in the style attribute
-          return hasWillChange;
-        }
-      ),
-      { numRuns: 10 }
-    );
-  });
 
   /**
    * Property: For any performance level, the system should provide
@@ -168,65 +136,6 @@ describe('Property 13: Scroll Performance', () => {
         }
       ),
       { numRuns: 10 }
-    );
-  });
-
-  /**
-   * Property: Animation components should adapt particle count
-   * based on performance level to maintain smooth scrolling
-   */
-  it('should adapt particle counts in components based on performance', () => {
-    fc.assert(
-      fc.property(
-        fc.integer({ min: 50, max: 200 }),
-        (baseCount) => {
-          // Render particle system
-          const { container } = render(
-            <ThemeProvider>
-              <ParticleSystem count={baseCount} />
-            </ThemeProvider>
-          );
-          
-          const canvas = container.querySelector('canvas');
-          expect(canvas).toBeTruthy();
-          
-          // Component should render without errors
-          // Actual particle count is managed internally based on performance
-          return true;
-        }
-      ),
-      { numRuns: 20 }
-    );
-  });
-
-  /**
-   * Property: For any scroll position, animation components should
-   * maintain their performance optimizations
-   */
-  it('should maintain performance optimizations during scroll simulation', () => {
-    fc.assert(
-      fc.property(
-        fc.integer({ min: 0, max: 5000 }),
-        (scrollY) => {
-          // Render component
-          const { container } = render(
-            <ThemeProvider>
-              <NeuralNetworkBackground />
-            </ThemeProvider>
-          );
-          
-          const canvas = container.querySelector('canvas');
-          expect(canvas).toBeTruthy();
-          
-          // Simulate scroll (in real app, this would trigger parallax)
-          // The component should maintain will-change hints
-          const style = canvas?.getAttribute('style') || '';
-          const hasOptimization = style.includes('will-change') || style.includes('transform');
-          
-          return hasOptimization;
-        }
-      ),
-      { numRuns: 30 }
     );
   });
 
