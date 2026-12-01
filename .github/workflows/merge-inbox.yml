@@ -1,0 +1,60 @@
+name: merge-inbox
+
+# 每小时把 data/inbox/ 的待审内容合并进 web 数据文件。
+# 没有待审文件时只做一次轻量检查，不装依赖、不提交，省 Actions 分钟数。
+
+on:
+  schedule:
+    - cron: '17 * * * *' # UTC，对应北京时间每小时 :17
+  workflow_dispatch:
+
+concurrency:
+  group: merge-inbox
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check inbox
+        id: inbox
+        run: |
+          n=$(ls data/inbox/*.json 2>/dev/null | grep -v 'last-run.json' | wc -l)
+          echo "待审文件：$n"
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node
+        if: steps.inbox.outputs.count != '0'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install image tools
+        if: steps.inbox.outputs.count != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick webp
+
+      - name: Merge inbox
+        if: steps.inbox.outputs.count != '0'
+        run: node scripts/merge-inbox.mjs
+
+      - name: Commit and push
+        if: steps.inbox.outputs.count != '0'
+        run: |
+          git config user.name "aiva-bot"
+          git config user.email "aiva-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有变更，跳过提交"
+          else
+            git commit -m "content: 自动合并 data/inbox 待审内容"
+            git push
+          fi
