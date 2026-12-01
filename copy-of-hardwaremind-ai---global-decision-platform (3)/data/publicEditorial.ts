@@ -27,8 +27,11 @@ export interface EditorialDepthArticle {
     sources: EditorialText[];
 }
 
-const HOUR = 60 * 60 * 1000;
-const displayHours = { frontier: 72, startup: 168 } as const;
+const EDITORIAL_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
+
+export function isWithinEditorialWindow(startsAt: number, now: number) {
+    return startsAt <= now && now <= startsAt + EDITORIAL_WINDOW_MS;
+}
 
 const edition = Object.entries(manuscripts as Record<string, EditorialDepthArticle>).map(([id, article]) => {
     const startsAt = Date.parse(article.occurredAt);
@@ -42,7 +45,7 @@ const edition = Object.entries(manuscripts as Record<string, EditorialDepthArtic
         source: article.source,
         imageUrl: editorialArtFor(id).cover.src,
     };
-    return { news, article, startsAt, endsAt: startsAt + HOUR * displayHours[article.channel] };
+    return { news, article, startsAt, endsAt: startsAt + EDITORIAL_WINDOW_MS };
 });
 
 export type PublicEditorialEntry = (typeof edition)[number];
@@ -52,7 +55,7 @@ export function isPublicEditorialId(id: string | undefined) {
 }
 
 export function visiblePublicEditorial(now: number) {
-    return edition.filter(item => now >= item.startsAt && now <= item.endsAt);
+    return edition.filter(item => isWithinEditorialWindow(item.startsAt, now));
 }
 
 export function nextPublicEditorialChange(now: number) {

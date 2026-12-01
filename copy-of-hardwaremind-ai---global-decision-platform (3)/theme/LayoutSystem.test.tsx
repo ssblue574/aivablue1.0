@@ -92,7 +92,7 @@ describe('Layout System Property Tests', () => {
                   <HomeView
                     t={(key: any) => String(key)}
                     setView={() => {}}
-                    articles={mockNews}
+                    newsFeed={mockNews}
                     onViewNews={() => {}}
                     milestones={mockMilestones}
                   />
@@ -376,7 +376,7 @@ describe('Layout System Property Tests', () => {
                   <HomeView
                     t={(key: any) => String(key)}
                     setView={() => {}}
-                    articles={mockNews}
+                    newsFeed={mockNews}
                     onViewNews={() => {}}
                     milestones={mockMilestones}
                   />
@@ -433,7 +433,7 @@ describe('Layout System Property Tests', () => {
                   <HomeView
                     t={(key: any) => String(key)}
                     setView={() => {}}
-                    articles={mockNews}
+                    newsFeed={mockNews}
                     onViewNews={() => {}}
                     milestones={mockMilestones}
                   />

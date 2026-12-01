@@ -1,4 +1,5 @@
-import type { Card, RuntimeArticle } from './ResearchCards';
+import type { Card } from './ResearchCards';
+import { isWithinEditorialWindow, type PublicEditorialEntry } from '../data/publicEditorial';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { ChevronRight, ArrowUpRight, Clock, Calendar, ExternalLink, Radar, Rocket, Brain, Sparkles, Globe, Zap, Users, Eye, Radio, Target, Lightbulb, Award, Play, ChevronDown, ShoppingBag, History, User, Star, Search, X, ArrowUp, Mail, Building2, Briefcase, Newspaper, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
 import { clsx } from 'clsx';
@@ -17,20 +18,22 @@ interface HomeViewProps {
     t: (key: any) => string;
     setView: (view: AppView) => void;
     cards?: readonly Card[];
-    articles?: readonly RuntimeArticle[];
+    newsFeed?: readonly NewsItem[];
+    publicEditorial?: readonly PublicEditorialEntry[];
     onViewNews: (news: NewsItem) => void;
     milestones: Product[];
     onViewProduct?: (product: Product) => void;
     minimalUI?: boolean;
 }
 
-const noArticles: readonly RuntimeArticle[] = [];
+const noNews: readonly NewsItem[] = [];
+const noPublicEditorial: readonly PublicEditorialEntry[] = [];
 
-function isMilestoneArticle(article: RuntimeArticle) {
-    return article.channel ? article.channel === 'milestone' : ['Milestone', '里程碑'].includes(article.category);
+function isMilestoneArticle(article: NewsItem) {
+    return article.category === 'Milestone' || article.category === '里程碑';
 }
 
-export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles = noArticles, onViewNews, milestones, onViewProduct, minimalUI = false }) => {
+export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed = noNews, publicEditorial = noPublicEditorial, onViewNews, milestones, onViewProduct, minimalUI = false }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const minimal = minimalUI;
@@ -86,17 +89,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
         }
     }, [onViewProduct]);
 
-    // 通用时间窗口判断：仅用于前端展示时效控制
-    const isWithinDays = (dateStr: string | undefined, days: number) => {
-        if (!dateStr) return true;
-        const d = new Date(dateStr);
-        if (isNaN(d.getTime())) return true; // 无法解析的日期不过滤，防止误伤
-        const now = new Date();
-        const diff = now.getTime() - d.getTime();
-        if (diff < 0) return true; // 未来事件（预告）保留
-        return diff <= days * 24 * 60 * 60 * 1000;
-    };
-
     useEffect(() => {
         const updateTime = () => {
             const now = new Date();
@@ -125,13 +117,19 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
 
     const featuredCards = cards?.filter(card => card.featured).slice(0, 5) ?? [];
     const cardTotal = cards?.length.toLocaleString(t('home_date_format')) ?? '—';
-    const runtimeMilestones = articles.filter(isMilestoneArticle);
-    const startupStories = articles.filter(article => (
-        !isMilestoneArticle(article) && (article.channel ? article.channel === 'startup' : article.stage === 'startup') && isWithinDays(article.date, 90)
-    )).slice(0, 17);
-    const latestIntel = articles.filter(article => (
-        !isMilestoneArticle(article) && (article.channel ? article.channel === 'frontier' : article.stage !== 'startup') && isWithinDays(article.date, 30)
-    )).slice(0, 17);
+    const now = Date.now();
+    const curatedIds = new Set(publicEditorial.map(({ news }) => news.id));
+    const recentNews = newsFeed.filter(item => !curatedIds.has(item.id) && isWithinEditorialWindow(Date.parse(item.date), now));
+    const recentMilestones = recentNews.filter(isMilestoneArticle);
+    const otherRecentNews = recentNews.filter(item => !isMilestoneArticle(item));
+    const startupStories = [
+        ...publicEditorial.filter(({ article }) => article.channel === 'startup').map(({ news }) => news),
+        ...otherRecentNews.filter(item => item.stage === 'startup'),
+    ];
+    const latestIntel = [
+        ...publicEditorial.filter(({ article }) => article.channel === 'frontier').map(({ news }) => news),
+        ...otherRecentNews.filter(item => item.stage !== 'startup'),
+    ];
 
     // Random 20 milestones for expansion support
     const displayedMilestones = useMemo(() => {
@@ -952,7 +950,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
                                     "px-3 py-1 rounded-full text-xs font-medium",
                                     isDark ? "bg-[#FF4D00]/20 text-[#FF4D00]" : "bg-[#FF4D00]/10 text-[#FF4D00]"
                                 )}>
-                                    {startupStories.length} {t('home_date_format') === 'zh-CN' ? '个' : 'items'}
+                                    {expandedStartups ? startupStories.length : Math.min(startupStories.length, 7)} {t('home_date_format') === 'zh-CN' ? '个' : 'items'}
                                 </span>
                             </div>
                             <p className={clsx("text-sm", isDark ? "text-white/60" : "text-gray-600")}>
@@ -1023,6 +1021,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
                                         <span className={clsx("text-[10px]", isDark ? "text-white/50" : "text-gray-500")}>{startupStories[0].date}</span>
                                     </div>
                                     <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#FF4D00] transition-colors", isDark ? "text-white" : "text-gray-900")}>{startupStories[0].title}</h3>
+                                    {curatedIds.has(startupStories[0].id) && <p className="text-xs mb-2">Aiva · AI 概念配图</p>}
                                     <p className={clsx("text-xs sm:text-sm line-clamp-2 mb-3", isDark ? "text-white/60" : "text-gray-600")}>{startupStories[0].description}</p>
                                     <div className="flex items-center justify-between pt-3 border-t border-dashed border-gray-200 dark:border-white/10">
                                         <div className="flex items-center gap-2"><Zap size={14} className="text-[#FF4D00]" /><span className={clsx("text-xs font-medium", isDark ? "text-white/50" : "text-gray-500")}>{t('home_date_format') === 'zh-CN' ? '热门新品' : 'Hot Launch'}</span></div>
@@ -1101,7 +1100,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
                     {/* 展开后：下方更多卡片，根据评分调整大小 */}
                     {expandedStartups && startupStories.length > 7 && (
                         <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 auto-rows-fr gap-3">
-                            {startupStories.slice(7, 17).map((item) => {
+                            {startupStories.slice(7).map((item) => {
                                 const isValidHighScore = isHighScore(item.recommendScore);
                                 const sizeClass = isValidHighScore ? 'scale-110 z-10' : '';
                                 const borderClass = isValidHighScore ? 'ring-2 ring-[#FF4D00] ring-opacity-50' : '';
@@ -1181,13 +1180,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
                                         "px-3 py-1 rounded-full text-xs font-medium",
                                         isDark ? "bg-blue-500/20 text-blue-400" : "bg-blue-500/10 text-blue-600"
                                     )}>
-                                        {latestIntel.length} {t('home_date_format') === 'zh-CN' ? '条' : 'items'}
+                                        {expandedNews ? latestIntel.length : Math.min(latestIntel.length, 7)} {t('home_date_format') === 'zh-CN' ? '条' : 'items'}
                                     </span>
                                 </div>
                                 <p className={clsx("text-sm", isDark ? "text-white/60" : "text-gray-600")}>
                                     {t('home_date_format') === 'zh-CN'
-                                        ? '只展示近 30 天内的深度情报和重点新闻，为您提供战略洞察'
-                                        : 'Only showing key intel and headlines from the last 30 days, providing strategic insights'}
+                                        ? '只展示近 90 天内的深度情报和重点新闻，为您提供战略洞察'
+                                        : 'Only showing key intel and headlines from the last 90 days, providing strategic insights'}
                                 </p>
                             </div>
                             <div className="flex flex-wrap gap-3 text-sm font-medium">
@@ -1220,6 +1219,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
                                             <span className={clsx("px-2 py-1 text-[10px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{latestIntel[0].category}</span>
                                         </div>
                                         <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#FF4D00] transition-colors", isDark ? "text-white" : "text-gray-900")}>{latestIntel[0].title}</h3>
+                                        {curatedIds.has(latestIntel[0].id) && <p className="text-xs mb-2">Aiva · AI 概念配图</p>}
                                         <p className={clsx("text-xs sm:text-sm line-clamp-2 mb-3", isDark ? "text-white/60" : "text-gray-600")}>{latestIntel[0].description}</p>
                                         <div className="flex items-center justify-between pt-3 border-t border-dashed border-gray-200 dark:border-white/10">
                                             <div className="flex items-center gap-1.5 text-[10px] text-gray-400"><span className={clsx("font-medium", isDark ? "text-white/40" : "text-gray-500")}>{latestIntel[0].source}</span>{latestIntel[0].source && <span>·</span>}<span>{latestIntel[0].date}</span></div>
@@ -1272,7 +1272,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
                         {/* 展开后：下方更多卡片 */}
                         {expandedNews && latestIntel.length > 7 && (
                             <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                                {latestIntel.slice(7, 17).map((news) => {
+                                {latestIntel.slice(7).map((news) => {
                                     return (
                                         <GlassmorphicCard
                                             key={news.id}
@@ -1327,14 +1327,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, articles 
                 </div>
             </section>}
 
-            {runtimeMilestones.length > 0 && (
+            {recentMilestones.length > 0 && (
                 <section className="py-8 border-b border-gray-100 dark:border-white/5 relative z-10">
                     <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
                         <h2 className={clsx("text-2xl font-bold tracking-tight mb-6", isDark ? "text-white" : "text-black")}>
                             {t('home_date_format') === 'zh-CN' ? '里程碑' : 'Milestones'}
                         </h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {runtimeMilestones.map(article => (
+                            {recentMilestones.map(article => (
                                 <GlassmorphicCard key={article.id} hoverEffect="lift" className="overflow-hidden">
                                     <button type="button" onClick={() => onViewNews(article)} className="w-full p-4 text-left">
                                         <time className={clsx("text-xs", isDark ? "text-white/50" : "text-gray-500")}>{article.date}</time>

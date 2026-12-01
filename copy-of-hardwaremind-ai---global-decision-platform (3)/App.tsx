@@ -760,7 +760,8 @@ const AppContent: React.FC = () => {
                     t={t}
                     setView={(v) => navigate(v === AppView.HOME ? '/' : `/${v.toLowerCase()}`)}
                     cards={editorialCards}
-                    articles={runtimeArticles}
+                    newsFeed={newsFeed}
+                    publicEditorial={publicEditorial}
                     onViewNews={(news) => navigate(`/news/${news.id}`)}
                     milestones={milestones}
                     onViewProduct={handleViewProduct}
