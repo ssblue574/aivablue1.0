@@ -6,6 +6,17 @@ const keys = (value, expected, label) => assert.deepEqual(Object.keys(value).sor
 const hasText = value => typeof value === 'string';
 const nullableText = value => value === null || hasText(value);
 const ids = list => new Set(list.map(x => x.id));
+const approvedId = /^[A-Za-z0-9_-]+$/;
+function checkImage(record) {
+    assert.ok(approvedId.test(record.id), record.id);
+    const isReal = record.imageStatus === 'real';
+    assert.ok(isReal || record.imageStatus === 'fallback', record.id);
+    assert.ok(isReal ? record.image === `/images/cards/${record.id}.webp`
+        : /^\/images\/card-illustrations\/[a-z]+\.svg$/.test(record.image), record.id);
+    const image = readFileSync(new URL(`../public${record.image}`, import.meta.url));
+    if (isReal) assert.ok(image.subarray(0, 4).toString() === 'RIFF' && image.subarray(8, 12).toString() === 'WEBP', record.id);
+    else assert.ok(image.toString().startsWith('<svg '), record.id);
+}
 
 assert.equal(Object.keys(extra).length, 0, 'Unexpected runtime root keys');
 assert.ok(Array.isArray(cards) && Array.isArray(articles) && Array.isArray(classics));
@@ -14,7 +25,8 @@ assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    keys(card, 'id name gist source sourceUrl occurredAt channel kind category image market price state risk gap', card.id);
+    keys(card, 'id name gist source sourceUrl occurredAt channel kind category image imageStatus market price state risk gap', card.id);
+    checkImage(card);
     assert.ok(card.id && [card.name, card.gist].every(hasText), card.id);
     assert.ok([card.source, card.sourceUrl, card.occurredAt, card.image, card.market, card.category].every(nullableText), card.id);
     assert.ok(['startup', 'intel'].includes(card.channel), card.id);
@@ -28,7 +40,8 @@ for (const card of cards) {
     }
 }
 for (const article of articles) {
-    keys(article, 'id channel occurredAt displayDate source sourceUrl locales', article.id);
+    keys(article, 'id channel occurredAt displayDate source sourceUrl locales image imageStatus', article.id);
+    checkImage(article);
     assert.ok(article.id && ['startup', 'intel'].includes(article.channel), article.id);
     assert.ok([article.occurredAt, article.displayDate, article.source].every(hasText) && nullableText(article.sourceUrl), article.id);
     keys(article.locales, 'zh', article.id);

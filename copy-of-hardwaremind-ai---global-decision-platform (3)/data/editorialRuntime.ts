@@ -1,11 +1,15 @@
 export type Paragraph = { kind: 'paragraph'; text: string };
 export type Figure = { kind: 'figure'; svg: string; caption: string };
 
+export type CardImageStatus = 'real' | 'fallback';
+
 export type RuntimeArticle = {
     id: string;
     channel: 'startup' | 'intel';
     occurredAt: string;
     displayDate: string;
+    image: string;
+    imageStatus: CardImageStatus;
     source: string;
     sourceUrl: string | null;
     locales: { zh: { title: string; lead: string; body: (Paragraph | Figure)[]; insight: string } };
@@ -24,7 +28,8 @@ export type RuntimeCard = {
     channel: RuntimeArticle['channel'];
     kind: 'catalog' | 'product' | 'classic';
     category: string | null;
-    image: string | null;
+    image: string;
+    imageStatus: CardImageStatus;
     market: string | null;
     price: { value: number; currency: string | null; type: string | null } | null;
     state: RuntimeCardState | null;

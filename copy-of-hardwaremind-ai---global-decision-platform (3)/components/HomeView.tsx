@@ -29,7 +29,7 @@ function mapArticle(article: RuntimeArticle, card?: RuntimeCard): HomeItem {
         badge: article.occurredAt.slice(5, 10), brand: article.source,
         category: homeSectionNames[article.channel],
         topic: reviewedArticleTopics.get(article.id) ?? card?.category,
-        market: card?.market,
+        market: card?.market, image: article.image, imageStatus: article.imageStatus,
         figure: body.find(block => block.kind === 'figure'), article,
     };
 }
@@ -38,7 +38,7 @@ function mapClassic(card: RuntimeCard): HomeItem {
     return {
         id: card.id, section: 'classic', title: card.name, desc: card.gist,
         badge: card.occurredAt ?? '日期待核',
-        category: card.category ?? homeSectionNames.classic, brand: card.source ?? '来源待核', image: card.image, card,
+        category: card.category ?? homeSectionNames.classic, brand: card.source ?? '来源待核', image: card.image, imageStatus: card.imageStatus, card,
     };
 }
 

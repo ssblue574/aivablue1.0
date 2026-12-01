@@ -1,3 +1,5 @@
+import type { CardImageStatus } from './editorialRuntime';
+
 export interface ProductSpec {
     label: string;
     value: string;
@@ -82,6 +84,7 @@ export interface Product {
     category: string;
     priceEstimate: string;
     imageUrl: string;
+    imageStatus?: CardImageStatus;
     description: string;
     launchDate: string;
     buyingChannel: string;
