@@ -19,6 +19,7 @@ export function toDiscoveryProduct(card: RuntimeCard): Product {
             market: verifiedMarketLabel(card.market),
             marketDate: card.marketDate,
             state: card.state ?? undefined,
+            price: card.price,
         },
         buyingChannel: '',
         isClassic: false,
