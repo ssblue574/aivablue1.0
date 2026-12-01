@@ -39,6 +39,10 @@ export type RuntimeArticle = {
     };
 };
 
+export const RESEARCH_CARD_STORY_PATHS: Readonly<Partial<Record<string, string>>> = {
+    '68815059aec5163c': '/cards/ifi-idsd-gr-2/',
+};
+
 export function useEditorialRuntime(enabled = true) {
     const [runtime, setRuntime] = useState<{ cards: Card[]; articles: RuntimeArticle[] }>();
     const [error, setError] = useState(false);
@@ -75,13 +79,14 @@ const link = 'underline underline-offset-4 focus-visible:outline focus-visible:o
 
 function ResearchCardTile({ card, state = '全部', compact = false }: { card: Card; state?: string; compact?: boolean }) {
     const query = state === '全部' ? '' : `?state=${encodeURIComponent(state)}`;
+    const storyPath = RESEARCH_CARD_STORY_PATHS[card.id];
     const [failedImage, setFailedImage] = useState<string>();
     const image = card.image !== failedImage ? card.image : undefined;
     const model = card.model?.trim() || card.name.trim();
     const initial = (model.match(/\p{L}/u)?.[0] ?? Array.from(model)[0] ?? '·').toUpperCase();
     return (
         <li>
-            <Link to={`/cards/${card.id}${query}`}
+            <Link to={(storyPath ?? `/cards/${card.id}`) + query} reloadDocument={!!storyPath}
                 className="block h-full overflow-hidden rounded-2xl border border-current/15" style={{ padding: 0 }}>
                 <div className="relative aspect-square">
                     {image ? (

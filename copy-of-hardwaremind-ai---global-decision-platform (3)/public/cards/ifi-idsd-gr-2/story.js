@@ -1,12 +1,11 @@
 const story = document.querySelector('.story');
 const chapters = [...story.querySelectorAll('.chapter')];
-const frames = [...story.querySelectorAll('.chapter .frame:not(.frame-ghost)')];
 const rail = document.querySelector('.rail');
 const track = rail.querySelector('.track');
 const thumb = rail.querySelector('.thumb');
 const readout = rail.querySelector('.readout');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const staticDetail = '/cards/68815059aec5163c';
+const productId = '68815059aec5163c';
 let currentSegment = 0;
 let queuedFrame = 0;
 let quoteRequested = false;
@@ -18,13 +17,13 @@ async function requestQuote() {
     const response = await fetch('/editorial-runtime.json', { cache: 'no-store' });
     if (!response.ok) return;
     const { cards } = await response.json();
-    const price = cards?.find(card => '/cards/' + card.id === staticDetail)?.price;
+    const price = cards?.find(card => card.id === productId)?.price;
     if (price?.value == null || !price.currency) return;
     const quote = document.querySelector('[data-quote]');
     quote.textContent = [price.currency, price.value, price.type].filter(Boolean).join(' ');
     quote.hidden = false;
   } catch {
-    // A missing feed leaves the official channel and the original detail link usable.
+    // The official purchase link remains available if the runtime feed cannot load.
   }
 }
 
@@ -80,13 +79,5 @@ function applyMotionPreference() {
   }
 }
 
-if (frames.length === 3) {
-  for (const frame of frames) {
-    frame.addEventListener('error', () => window.location.replace(staticDetail), { once: true });
-    if (frame.complete && frame.naturalWidth === 0) window.location.replace(staticDetail);
-  }
-  motionPreference.addEventListener('change', applyMotionPreference);
-  applyMotionPreference();
-} else {
-  window.location.replace(staticDetail);
-}
+motionPreference.addEventListener('change', applyMotionPreference);
+applyMotionPreference();

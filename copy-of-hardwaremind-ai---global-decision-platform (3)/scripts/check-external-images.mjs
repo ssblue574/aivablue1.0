@@ -25,7 +25,7 @@ async function* sourceFiles(directory) {
 }
 
 function scanFile(file, text, found) {
-    function add(value, imageContext, position) {
+    function add(value, imageContext, position, id) {
         const src = value.trim();
         if (!/^(?:https?:)?\/\//i.test(src)) return;
         let url;
@@ -35,8 +35,9 @@ function scanFile(file, text, found) {
         url.hash = '';
         if (!found.has(url.href)) {
             const line = text.slice(0, position).split('\n').length;
-            found.set(url.href, path.relative(process.cwd(), file) + ':' + line);
+            found.set(url.href, { source: path.relative(process.cwd(), file) + ':' + line, ids: new Set() });
         }
+        if (id) found.get(url.href).ids.add(id);
     }
 
     if (/\.html$/i.test(file)) {
@@ -48,19 +49,25 @@ function scanFile(file, text, found) {
     }
 
     const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
-    function visit(node, imageContext = false) {
+    function visit(node, imageContext = false, ownerId) {
+        if (ts.isObjectLiteralExpression(node)) {
+            const ownId = node.properties.find(property => ts.isPropertyAssignment(property) &&
+                (ts.isStringLiteralLike(property.name) ? property.name.text : property.name.getText(source)) === 'id' &&
+                ts.isStringLiteralLike(property.initializer));
+            ownerId = ownId?.initializer.text ?? ownerId;
+        }
         if (ts.isJsxAttribute(node) && node.name.getText(source) === 'src' &&
             ['img', 'imagewithfallback'].includes(node.parent?.parent?.tagName?.getText(source).toLowerCase())) {
-            if (node.initializer) visit(node.initializer, true);
+            if (node.initializer) visit(node.initializer, true, ownerId);
         } else if (ts.isPropertyAssignment(node) || ts.isVariableDeclaration(node)) {
             if (!node.initializer) return;
             const name = ts.isStringLiteralLike(node.name) ? node.name.text : node.name.getText(source);
             const isImage = IMAGE_FIELD.test(name) || (imageContext && /^(src|url)$/i.test(name));
-            visit(node.initializer, isImage);
+            visit(node.initializer, isImage, ownerId);
         } else if (ts.isStringLiteralLike(node)) {
-            add(node.text, imageContext, node.getStart(source));
+            add(node.text, imageContext, node.getStart(source), ownerId);
         } else {
-            ts.forEachChild(node, child => visit(child, imageContext));
+            ts.forEachChild(node, child => visit(child, imageContext, ownerId));
         }
     }
     visit(source);
@@ -75,13 +82,14 @@ async function checkImages() {
     await Promise.all(Array.from({ length: Math.min(16, entries.length) }, async () => {
         while (next < entries.length) {
             const index = next++;
-            const [url, source] = entries[index];
+            const [url, { source, ids }] = entries[index];
+            const reference = `IDs=${[...ids].sort().join(', ') || 'unassigned'}; ${source}`;
             try {
                 const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(5000) });
-                if (response.status >= 400) results[index] = { kind: 'http', message: `HTTP ${response.status} ${url} (${source})` };
+                if (response.status >= 400) results[index] = { kind: 'http', message: `HTTP ${response.status} ${url} (${reference})` };
             } catch (error) {
                 const reason = error.cause?.code ?? error.name;
-                results[index] = { kind: 'network', message: `HEAD unavailable (${reason}) ${url} (${source})` };
+                results[index] = { kind: 'network', message: `HEAD unavailable (${reason}) ${url} (${reference})` };
             }
         }
     }));

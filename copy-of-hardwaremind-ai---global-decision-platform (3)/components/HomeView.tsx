@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { Card, RuntimeArticle } from './ResearchCards';
+import { RESEARCH_CARD_STORY_PATHS, type Card, type RuntimeArticle } from './ResearchCards';
 import { RuntimeArticleContent } from './NewsDetailView';
 import { ImageWithFallback } from './ImageWithFallback';
 import { isWithinEditorialWindow } from '../data/publicEditorial';
@@ -990,7 +990,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                             {featuredCards.map((card, index) => (
                                 <a
                                     key={card.id}
-                                    href={'/cards/' + card.id}
+                                    href={RESEARCH_CARD_STORY_PATHS[card.id] ?? '/cards/' + card.id}
                                     className={clsx(
                                         "group flex-shrink-0 w-56 rounded-xl overflow-hidden text-left hover:-translate-y-1 hover:shadow-xl transition-all snap-start",
                                         "focus:outline-none focus:ring-2 focus:ring-[#00FFC6] focus:ring-offset-2 dark:focus:ring-offset-gray-900",
