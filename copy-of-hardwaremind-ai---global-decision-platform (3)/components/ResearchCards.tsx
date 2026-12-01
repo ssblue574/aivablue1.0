@@ -25,6 +25,8 @@ export type RuntimeArticle = {
     channel: 'startup' | 'intel';
     occurredAt: string;
     displayDate?: string;
+    image?: string | null;
+    brand?: string | null;
     source: string;
     sourceUrl: string;
     locales: {

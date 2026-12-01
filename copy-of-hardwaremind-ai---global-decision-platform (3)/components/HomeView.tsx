@@ -3,7 +3,7 @@ import type { Card, RuntimeArticle } from './ResearchCards';
 import { RuntimeArticleContent } from './NewsDetailView';
 import { isWithinEditorialWindow } from '../data/publicEditorial';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { ChevronRight, ArrowUpRight, Calendar, ExternalLink, Radar, Brain, Sparkles, Globe, Zap, Users, Eye, Radio, Target, Lightbulb, Play, ChevronDown, ShoppingBag, History, User, Search, X, ArrowUp, Mail, Building2, Briefcase, Newspaper, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
+import { ChevronRight, ArrowUpRight, Calendar, ExternalLink, Radar, Rocket, Brain, Sparkles, Globe, Zap, Users, Eye, Radio, Target, Lightbulb, Play, ChevronDown, ShoppingBag, History, User, Search, X, ArrowUp, Mail, Building2, Briefcase, Newspaper, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
 import { clsx } from 'clsx';
 import { AppView, NewsItem, Product } from '../data';
 import { useTheme } from '../ThemeContext';
@@ -84,20 +84,58 @@ function isMilestoneArticle(article: NewsItem) {
     return article.category === 'Milestone' || article.category === '里程碑';
 }
 
+function RuntimeArticleMedia({ article }: { article: RuntimeArticle }) {
+    const [failedImage, setFailedImage] = useState<string>();
+    const image = article.image?.trim();
+    const initial = article.brand?.match(/\p{L}/u)?.[0].toUpperCase();
+    const isStartup = article.channel === 'startup';
+    const Icon = isStartup ? Rocket : Radio;
+
+    return (
+        <div aria-hidden="true" className="relative aspect-[3/2] w-[72px] overflow-hidden rounded-lg sm:w-24">
+            {image && image !== failedImage ? (
+                <img
+                    src={image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    onError={() => setFailedImage(image)}
+                />
+            ) : (
+                <div className={clsx(
+                    "grid h-full w-full place-items-center text-2xl font-semibold ring-1 ring-inset",
+                    isStartup
+                        ? "bg-[#fef3c7] text-[#78350f] ring-[#fde68a] dark:bg-amber-900/40 dark:text-amber-200 dark:ring-amber-500/25"
+                        : "bg-[#e0f2fe] text-[#0c4a6e] ring-[#bae6fd] dark:bg-sky-900/40 dark:text-sky-200 dark:ring-sky-500/25",
+                )}>
+                    {initial || <Icon size={25} strokeWidth={1.6} />}
+                </div>
+            )}
+        </div>
+    );
+}
+
 function RuntimeArticleGrid({ articles }: { articles: readonly RuntimeArticle[] }) {
     return (
         <div className="grid gap-4 lg:grid-cols-2">
             {articles.map(article => (
-                <GlassmorphicCard key={article.id} hoverEffect="lift" className={articles.length === 1 ? 'lg:col-span-2' : ''}>
+                <GlassmorphicCard key={article.id} hoverEffect="lift" className={articles.length === 1 ? 'lg:col-span-2 lg:w-full lg:max-w-[38rem]' : ''}>
                     <article lang="zh" className="p-4 text-sm text-zinc-700 dark:text-zinc-300 sm:p-6">
-                        <p className="mb-2 text-xs">
-                            {article.locales.zh.category} · <time dateTime={article.occurredAt}>{article.displayDate ?? article.occurredAt.slice(0, 10)}</time>
-                        </p>
-                        <h3 className="mb-3 text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100">
-                            <Link to={`/news/${article.id}`} className="hover:underline focus-visible:underline">
-                                {article.locales.zh.title} <ArrowUpRight size={14} className="inline" aria-hidden="true" />
-                            </Link>
-                        </h3>
+                        <header className="mb-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
+                            <RuntimeArticleMedia article={article} />
+                            <div>
+                                <p className="mb-1 text-xs">
+                                    {article.locales.zh.category} · <time dateTime={article.occurredAt}>{article.displayDate ?? article.occurredAt.slice(0, 10)}</time>
+                                </p>
+                                <h3 className="text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100">
+                                    <Link to={`/news/${article.id}`} className="inline-flex items-start gap-1.5 hover:underline focus-visible:underline">
+                                        <span>{article.locales.zh.title}</span>
+                                        <ArrowUpRight size={14} className="mt-1 shrink-0" aria-hidden="true" />
+                                    </Link>
+                                </h3>
+                            </div>
+                        </header>
                         <RuntimeArticleContent article={article} />
                     </article>
                 </GlassmorphicCard>
