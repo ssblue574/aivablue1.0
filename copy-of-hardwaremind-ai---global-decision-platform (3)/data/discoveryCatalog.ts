@@ -1,4 +1,4 @@
-import type { RuntimeCard } from './editorialRuntime';
+import { verifiedMarketLabel, type RuntimeCard } from './editorialRuntime';
 import type { Product } from './types';
 
 export function toDiscoveryProduct(card: RuntimeCard): Product {
@@ -15,6 +15,11 @@ export function toDiscoveryProduct(card: RuntimeCard): Product {
             : '—',
         // The editorial occurrence is not evidence of the product's first sale.
         launchDate: '',
+        editorialFacts: {
+            market: verifiedMarketLabel(card.market),
+            marketDate: card.marketDate,
+            state: card.state ?? undefined,
+        },
         buyingChannel: '',
         isClassic: false,
         tags: card.market ? [card.market] : [],

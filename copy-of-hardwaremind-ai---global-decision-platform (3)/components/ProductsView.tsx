@@ -1,4 +1,4 @@
-import { displayPrice, newestFirst, sourceLink, type RuntimeCard } from '../data/editorialRuntime';
+import { displayPrice, marketDateLabel, newestFirst, sourceLink, verifiedMarketLabel, type RuntimeCard } from '../data/editorialRuntime';
 import './DetailLayout.css';
 import { ArrowLeft } from 'lucide-react';
 import './DiscoveryGrid.css';
@@ -1479,11 +1479,15 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     const publisher = productFact(card.source);
     const physicalImage = card.image?.startsWith('/images/') && !failedImages.includes(card.image) ? card.image : undefined;
     const kind = productFact(card.category);
+    const marketDate = card.marketDate;
+    const dateSource = marketDate && sourceLink(marketDate.sourceUrl);
     const specs = [
         ['价格', card.price ? displayPrice({ ...card.price, type: productFact(card.price.type) ?? null }) : undefined],
         ['来源', source ? <a className="detail-spec-link" href={source} target="_blank" rel="noreferrer">{publisher ?? '查看原始来源'} ↗</a> : publisher],
         ['状态', productFact(card.state)],
-        ['地区', productFact(card.market)],
+        ['市场', verifiedMarketLabel(card.market)],
+        [marketDate && marketDateLabel(marketDate.field), dateSource && marketDate
+            ? <a className="detail-spec-link" href={dateSource} target="_blank" rel="noreferrer"><time dateTime={marketDate.value}>{marketDate.value}</time> ↗</a> : undefined],
         ['类别', kind],
     ].filter(([, value]) => Boolean(value));
     const risk = productFact(card.risk);
