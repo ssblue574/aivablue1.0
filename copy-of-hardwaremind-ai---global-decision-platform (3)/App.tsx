@@ -13,7 +13,7 @@ import { ProductDetailView } from './components/ProductDetailView';
 import { ResearchCardsHomeLink, ResearchCardsList, useEditorialRuntime, type RuntimeArticle } from './components/ResearchCards';
 import { NewsDetailView, RuntimeArticleDetail } from './components/NewsDetailView';
 import { EditorialDepthView } from './components/EditorialDepthView';
-import { isPublicEditorialId, type PublicEditorialEntry } from './data/publicEditorial';
+import { isPublicEditorialId } from './data/publicEditorial';
 import { usePublicEditorial } from './hooks/usePublicEditorial';
 import { FavoritesView } from './components/FavoritesView';
 import { ProfileView } from './components/ProfileView';
@@ -82,7 +82,6 @@ interface NewsDetailRouteProps {
   newsFeed: NewsItem[];
   runtimeArticles?: readonly RuntimeArticle[];
   runtimeError: boolean;
-  publicEditorial: PublicEditorialEntry[];
   t: (key: any) => string;
   lang: Language;
 }
@@ -138,13 +137,14 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   );
 };
 
-const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, runtimeArticles, runtimeError, publicEditorial, t, lang }) => {
+const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, runtimeArticles, runtimeError, t, lang }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const goBack = () => {
     if (window.history.length > 1) navigate(-1);
     else navigate('/');
   };
+  const publicEditorial = usePublicEditorial();
   const runtimeArticle = runtimeArticles?.find(article => article.id === id);
   if (runtimeArticle) return <RuntimeArticleDetail article={runtimeArticle} onBack={goBack} />;
   const edition = publicEditorial.find(item => item.news.id === id);
@@ -398,7 +398,6 @@ const AppContent: React.FC = () => {
     keynoteItems, communityPosts, milestones, catalog, handleAddPost, handleUpdatePost, handleDeletePost,
     syncStatus, lastSynced
   } = useAppLogic(lang, t, toast);
-  const publicEditorial = usePublicEditorial();
   const { cards: editorialCards, articles: runtimeArticles, error: runtimeError } = useEditorialRuntime(
     location.pathname === '/' || location.pathname.startsWith('/news/'),
   );
@@ -930,7 +929,6 @@ const AppContent: React.FC = () => {
                   newsFeed={newsFeed}
                   runtimeArticles={runtimeArticles}
                   runtimeError={runtimeError}
-                  publicEditorial={publicEditorial}
                   t={t}
                   lang={lang}
                 />

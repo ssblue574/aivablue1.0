@@ -117,7 +117,7 @@ export const TrendingView: React.FC<TrendingViewProps> = ({
                                 <ImageWithFallback
                                     src={product.imageUrl}
                                     alt={product.name}
-                                    brand={product.brand}
+                                    category={product.category}
                                     className="w-full h-full object-cover"
                                 />
                                 {/* Rank Badge */}

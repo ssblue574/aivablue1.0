@@ -948,8 +948,9 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                         <ImageWithFallback
                             src={spotlightProduct.imageUrl}
                             alt={spotlightProduct.name}
-                            brand={spotlightProduct.brand}
-                            className="w-full h-full object-cover scale-[1.02] transition-transform duration-[1.4s] ease-out group-hover:scale-105"
+                            category={spotlightProduct.category}
+                            className="absolute inset-0 h-full w-full"
+                            imageClassName="object-cover scale-[1.02] transition-transform duration-[1.4s] ease-out group-hover:scale-105"
                         />
                         <div className={clsx(
                             "absolute inset-0 bg-gradient-to-t via-30%",

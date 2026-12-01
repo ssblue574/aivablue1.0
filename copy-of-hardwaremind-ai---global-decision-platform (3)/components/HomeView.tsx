@@ -88,24 +88,25 @@ function isMilestoneArticle(article: NewsItem) {
 function RuntimeArticleMedia({ article }: { article: RuntimeArticle }) {
     const [failedImage, setFailedImage] = useState<string>();
     const image = article.image?.trim();
+    const hasImage = image && image !== failedImage;
     const initial = article.brand?.match(/\p{L}/u)?.[0].toUpperCase();
     const isStartup = article.channel === 'startup';
     const Icon = isStartup ? Rocket : Radio;
 
     return (
-        <div aria-hidden="true" className="relative aspect-[3/2] w-[72px] overflow-hidden rounded-lg sm:w-24">
-            {image && image !== failedImage ? (
+        <div aria-hidden="true" className={clsx("grid h-16 w-[72px] place-items-center", hasImage && "sm:w-24")}>
+            {hasImage ? (
                 <img
                     src={image}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className="aspect-[3/2] w-full rounded-lg object-cover"
                     onError={() => setFailedImage(image)}
                 />
             ) : (
-                <div className={clsx(
-                    "grid h-full w-full place-items-center text-2xl font-semibold ring-1 ring-inset",
+                <div data-brand-initial={initial ? "" : undefined} className={clsx(
+                    "grid h-[56px] w-[56px] place-items-center rounded-lg text-[20px] font-semibold leading-none ring-1 ring-inset",
                     isStartup
                         ? "bg-[#fef3c7] text-[#78350f] ring-[#fde68a] dark:bg-amber-900/40 dark:text-amber-200 dark:ring-amber-500/25"
                         : "bg-[#e0f2fe] text-[#0c4a6e] ring-[#bae6fd] dark:bg-sky-900/40 dark:text-sky-200 dark:ring-sky-500/25",
@@ -678,7 +679,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                         <ImageWithFallback
                                             src={product.imageUrl}
                                             alt={product.name}
-                                            brand={product.brand}
+                                            category={product.category}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                             loading="lazy"
                                         />
@@ -999,17 +1000,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                     )}
                                     aria-label={card.displayName}
                                 >
-                                    <div className="relative w-full h-32 bg-gray-100 dark:bg-white/5 overflow-hidden">
-                                        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800" aria-hidden="true">
-                                            <Sparkles size={24} className="text-gray-400 dark:text-gray-500" />
-                                        </div>
-                                        {card.image && <img
+                                    <div data-product-media="" className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100">
+                                        <ImageWithFallback
                                             src={card.image}
-                                            alt=""
-                                            className="relative w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                            loading="lazy"
-                                            onError={(event) => { event.currentTarget.style.display = 'none'; }}
-                                        />}
+                                            alt={card.name}
+                                            category={card.category}
+                                            className="absolute inset-0 h-full w-full"
+                                            imageClassName="object-contain p-2 pt-7"
+                                        />
                                         <span className="absolute top-2 right-2 px-2 py-1 bg-[#FF4D00] text-white text-[10px] font-bold rounded-md z-10">
                                             {card.featured?.badge}
                                         </span>
@@ -1302,7 +1300,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                 <article onClick={() => onViewProduct && onViewProduct(featuredMilestone.product)} className="flex flex-col h-full">
                                 <div className="relative w-full">
                                     <div style={{ aspectRatio: '4/3' }} className="overflow-hidden bg-gray-100 dark:bg-white/5">
-                                        <ImageWithFallback src={featuredMilestone.product.imageUrl} alt={featuredMilestone.name} brand={featuredMilestone.brand} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                                        <ImageWithFallback src={featuredMilestone.product.imageUrl} alt={featuredMilestone.name} category={featuredMilestone.product.category} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                                     </div>
                                 </div>
                                 <div className={clsx("p-4", isDark ? "bg-[#111]" : "bg-white")}>
@@ -1345,7 +1343,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                     >
                                         <article onClick={() => onViewProduct && onViewProduct(milestone.product)} className="h-full flex flex-col">
                                         <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                            <div style={{ aspectRatio: '3/2' }}><ImageWithFallback src={milestone.product.imageUrl} alt={milestone.name} brand={milestone.brand} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
+                                            <div style={{ aspectRatio: '3/2' }}><ImageWithFallback src={milestone.product.imageUrl} alt={milestone.name} category={milestone.product.category} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
                                         </div>
                                         <div className="p-2.5">
                                             <div className="flex items-center gap-1.5 mb-1">
@@ -1388,7 +1386,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                 >
                                     <article onClick={() => onViewProduct && onViewProduct(milestone.product)} className="h-full flex flex-col">
                                     <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                        <div style={{ aspectRatio: '3/2' }}><ImageWithFallback src={milestone.product.imageUrl} alt={milestone.name} brand={milestone.brand} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+                                        <div style={{ aspectRatio: '3/2' }}><ImageWithFallback src={milestone.product.imageUrl} alt={milestone.name} category={milestone.product.category} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
                                     </div>
                                     <div className="p-2.5">
                                         <div className="flex items-center gap-1.5 mb-1">

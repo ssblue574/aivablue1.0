@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
+import { ImageWithFallback } from './ImageWithFallback';
 import { formatCardPrice, getCardFacts } from '../utils/cardFacts.mjs';
 import '../utils/cardFacts.css';
 
@@ -21,6 +22,7 @@ export type Card = {
     risk?: string | null;
     gap?: string | null;
     image?: string;
+    category?: string;
     featured?: { title: string; badge: '海外可购' | '中国未上市' } | null;
 };
 
@@ -77,24 +79,19 @@ const link = 'underline underline-offset-4 focus-visible:outline focus-visible:o
 function ResearchCardTile({ card, state = '全部', compact = false }: { card: Card; state?: string; compact?: boolean }) {
     const query = state === '全部' ? '' : `?state=${encodeURIComponent(state)}`;
     const storyPath = RESEARCH_CARD_STORY_PATHS[card.id];
-    const [failedImage, setFailedImage] = useState<string>();
-    const image = card.image !== failedImage ? card.image : undefined;
-    const model = card.model?.trim() || card.name.trim();
-    const initial = (model.match(/\p{L}/u)?.[0] ?? Array.from(model)[0] ?? '·').toUpperCase();
     return (
         <li>
             <Link to={(storyPath ?? `/cards/${card.id}`) + query} reloadDocument={!!storyPath}
                 className="block h-full overflow-hidden rounded-2xl border border-current/15" style={{ padding: 0 }}>
-                <div className="relative aspect-square">
-                    {image ? (
-                        <img src={image} alt="" loading={compact ? 'eager' : 'lazy'}
-                            className={`absolute inset-0 h-full w-full object-contain px-2 pb-2 ${card.featured ? 'pt-7' : 'pt-2'}`}
-                            onError={() => setFailedImage(image)} />
-                    ) : (
-                        <div aria-hidden="true" className="absolute inset-0 grid place-items-center border border-zinc-300 bg-zinc-100 text-2xl font-semibold text-zinc-700">
-                            {initial}
-                        </div>
-                    )}
+                <div data-product-media="" className="relative aspect-square overflow-hidden">
+                    <ImageWithFallback
+                        src={card.image}
+                        alt={card.name}
+                        category={card.category}
+                        className="absolute inset-0 h-full w-full"
+                        imageClassName={`object-contain px-2 pb-2 ${card.featured ? 'pt-7' : 'pt-2'}`}
+                        loading={compact ? 'eager' : 'lazy'}
+                    />
                     {card.featured && (
                         <span className="absolute right-1.5 top-1.5 whitespace-nowrap rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-950">
                             {card.featured.badge}

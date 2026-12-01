@@ -87,7 +87,7 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ t, milestones, o
             {heroMilestone && (
                 <div className="relative h-[70vh] min-h-[500px] overflow-hidden">
                     {/* Background Image */}
-                    <ImageWithFallback src={heroMilestone.imageUrl} alt="" brand={heroMilestone.brand}
+                    <ImageWithFallback src={heroMilestone.imageUrl} alt="" category={heroMilestone.category}
                         loading="eager" className="absolute inset-0 w-full h-full object-cover transition-all duration-1000" />
                     {/* Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
@@ -227,7 +227,7 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ t, milestones, o
                             )}
                         >
                             {/* Background Image */}
-                            <ImageWithFallback src={milestone.imageUrl} alt="" brand={milestone.brand}
+                            <ImageWithFallback src={milestone.imageUrl} alt="" category={milestone.category}
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                             
                             {/* Overlay */}
@@ -295,7 +295,7 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ t, milestones, o
                             <ImageWithFallback
                                 src={selectedMilestone.imageUrl}
                                 alt={selectedMilestone.name}
-                                brand={selectedMilestone.brand}
+                                category={selectedMilestone.category}
                                 className="w-full h-full object-cover"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />

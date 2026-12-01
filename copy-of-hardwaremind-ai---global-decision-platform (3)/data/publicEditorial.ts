@@ -33,7 +33,7 @@ export function isWithinEditorialWindow(startsAt: number, now: number) {
     return startsAt <= now && now <= startsAt + EDITORIAL_WINDOW_MS;
 }
 
-const edition = Object.entries(manuscripts as Record<string, EditorialDepthArticle>).map(([id, article]) => {
+const loadEdition = () => Object.entries(manuscripts as Record<string, EditorialDepthArticle>).map(([id, article]) => {
     const startsAt = Date.parse(article.occurredAt);
     const news: NewsItem = {
         id,
@@ -48,17 +48,22 @@ const edition = Object.entries(manuscripts as Record<string, EditorialDepthArtic
     return { news, article, startsAt, endsAt: startsAt + EDITORIAL_WINDOW_MS };
 });
 
-export type PublicEditorialEntry = (typeof edition)[number];
+let edition: ReturnType<typeof loadEdition> | undefined;
+function getEdition() {
+    return edition ??= loadEdition();
+}
+
+export type PublicEditorialEntry = ReturnType<typeof loadEdition>[number];
 
 export function isPublicEditorialId(id: string | undefined) {
-    return edition.some(item => item.news.id === id);
+    return getEdition().some(item => item.news.id === id);
 }
 
 export function visiblePublicEditorial(now: number) {
-    return edition.filter(item => isWithinEditorialWindow(item.startsAt, now));
+    return getEdition().filter(item => isWithinEditorialWindow(item.startsAt, now));
 }
 
 export function nextPublicEditorialChange(now: number) {
-    const changes = edition.flatMap(item => [item.startsAt, item.endsAt + 1]).filter(time => time > now);
+    const changes = getEdition().flatMap(item => [item.startsAt, item.endsAt + 1]).filter(time => time > now);
     return changes.length ? Math.min(...changes) : null;
 }

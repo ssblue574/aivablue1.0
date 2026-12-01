@@ -1,29 +1,51 @@
 import { useState } from 'react';
-import { Package } from 'lucide-react';
+import { Aperture, Bot, Camera, Car, Gamepad2, Headphones, House, Monitor, Package, Router, Smartphone, Telescope, Watch } from 'lucide-react';
 import { clsx } from 'clsx';
 
 interface ImageWithFallbackProps {
     src?: string;
     alt: string;
-    brand?: string;
     className?: string;
+    imageClassName?: string;
+    category?: string;
     loading?: 'eager' | 'lazy';
 }
 
-export function ImageWithFallback({ src, alt, brand, className, loading = 'lazy' }: ImageWithFallbackProps) {
+function getFallbackIcon(category: string | undefined, name: string) {
+    const label = `${category ?? ''} ${name}`;
+    if (/望远镜|星邻|\b(?:seestar|telescope)\b/i.test(label)) return Telescope;
+    if (/镜头|\blens\b|\b\d+(?:\.\d+)?\s*mm\s+f\d/i.test(label)) return Aperture;
+    if (/路由|无线网络|\b(?:router|wifi|wi-fi|archer)\b/i.test(label)) return Router;
+    if (/穿戴|手表|腕表|运动表|智能表|手环|智能戒指|\b(?:watch|smartwatch|wearable)\b/i.test(label)) return Watch;
+    if (/音频|耳机|耳放|音响|\b(?:audio|headphones?|speaker|dac)\b/i.test(label)) return Headphones;
+    if (/机器人|\brobot/i.test(label)) return Bot;
+    if (/影像|相机|摄像|\bcamera\b/i.test(label)) return Camera;
+    if (/智能家居|家用智能|家电|\bsmart home\b/i.test(label)) return House;
+    if (/汽车|\b(?:car|automotive|vehicle)\b/i.test(label)) return Car;
+    if (/游戏|\b(?:gaming|console)\b/i.test(label)) return Gamepad2;
+    if (/手机|\b(?:phone|smartphone)\b/i.test(label)) return Smartphone;
+    if (/数码与计算|显示器|电脑|\b(?:computer|monitor|laptop)\b/i.test(label)) return Monitor;
+    return Package;
+}
+
+export function ImageWithFallback({ src, alt, className, imageClassName, category, loading = 'lazy' }: ImageWithFallbackProps) {
     const [failedSrc, setFailedSrc] = useState<string>();
     const image = src?.trim();
     if (image && image !== failedSrc) {
-        return <img src={image} alt={alt} className={className} loading={loading} onError={() => setFailedSrc(image)} />;
+        return (
+            <img src={image} alt={alt} className={clsx(className, imageClassName)}
+                loading={loading} onError={() => setFailedSrc(image)} />
+        );
     }
 
-    const initial = (brand || alt).match(/\p{L}/u)?.[0].toUpperCase();
+    const Icon = getFallbackIcon(category, alt);
     return (
         <div
             aria-hidden="true"
-            className={clsx(className, 'grid place-items-center bg-[#eee8df] font-semibold text-[#6b5545] dark:bg-[#292621] dark:text-[#dec2a6]')}
+            data-image-fallback=""
+            className={clsx(className, 'grid place-items-center bg-zinc-100 text-zinc-500')}
         >
-            {initial ? <span className="text-3xl">{initial}</span> : <Package size={24} />}
+            <Icon size={32} strokeWidth={1.6} />
         </div>
     );
 }

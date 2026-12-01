@@ -61,7 +61,7 @@ export const CompareBar: React.FC<CompareBarProps> = ({
                             <ImageWithFallback
                                 src={product.imageUrl}
                                 alt={product.name}
-                                brand={product.brand}
+                                category={product.category}
                                 className="w-full h-full object-cover"
                             />
                             <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

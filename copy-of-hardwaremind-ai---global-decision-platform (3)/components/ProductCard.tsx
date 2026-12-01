@@ -277,8 +277,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     <ImageWithFallback
                         src={product.imageUrl}
                         alt={product.name || 'Product image'}
-                        brand={product.brand}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        category={product.category}
+                        className="absolute inset-0 h-full w-full"
+                        imageClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         loading="lazy"
 
                     />
@@ -475,12 +476,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 />
 
                 {/* === IMAGE SECTION === */}
-                <div className="relative aspect-[3/2] sm:aspect-[4/3] overflow-hidden bg-black">
+                <div className="relative aspect-[4/3] overflow-hidden bg-black">
                     <ImageWithFallback
                         src={product.imageUrl}
                         alt={product.name}
-                        brand={product.brand}
-                        className="w-full h-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-110"
+                        category={product.category}
+                        className="absolute inset-0 h-full w-full"
+                        imageClassName="object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-110"
                         loading="lazy"
 
                     />

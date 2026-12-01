@@ -5,14 +5,14 @@ import { ImageWithFallback } from './ImageWithFallback';
 
 interface ScrollytellingGalleryProps {
     images: string[];
-    brand?: string;
+    category?: string;
     highlights: string[];
     lang: 'zh' | 'en';
 }
 
 export const ScrollytellingGallery: React.FC<ScrollytellingGalleryProps> = ({
     images,
-    brand,
+    category,
     highlights,
     lang
 }) => {
@@ -38,7 +38,7 @@ export const ScrollytellingGallery: React.FC<ScrollytellingGalleryProps> = ({
                 )}
                 style={{ aspectRatio: '16 / 10', minHeight: 280, maxHeight: 560 }}
             >
-                <ImageWithFallback src={currentSrc} alt="" brand={brand} className="absolute inset-0 w-full h-full object-cover" />
+                <ImageWithFallback src={currentSrc} alt="" category={category} className="absolute inset-0 w-full h-full object-cover" />
                 <div className={clsx(
                     'absolute inset-0 bg-gradient-to-t',
                     isDark

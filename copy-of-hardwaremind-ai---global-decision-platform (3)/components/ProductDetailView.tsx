@@ -542,7 +542,7 @@ const CatalogProductDetailView: React.FC<ProductDetailViewProps> = ({
                     </div>
 
                     <ScrollytellingGallery
-                        brand={product.brand}
+                        category={product.category}
                         images={(detail.gallery?.length ? detail.gallery : [product.imageUrl]).filter(Boolean)}
                         highlights={
                             detail.highlights?.length
