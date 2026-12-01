@@ -1,13 +1,12 @@
 import { formatCardPrice, getCardFacts } from '/utils/cardFacts.mjs';
 
 const story = document.querySelector('.story');
-const opening = story.querySelector('.opening');
-const continuation = story.querySelector('.continuation');
+const narrative = story.querySelector('.narrative');
 const chapters = [...story.querySelectorAll('.chapter')];
 const rail = document.querySelector('.rail');
 const track = rail.querySelector('.track');
 const thumb = rail.querySelector('.thumb');
-const readout = rail.querySelector('.readout');
+const readout = document.querySelector('.masthead .readout');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const productId = '68815059aec5163c';
 let currentSegment = 0;
@@ -70,13 +69,9 @@ function setSegment(segment) {
 
 function updateProgress() {
   queuedFrame = 0;
-  const travel = document.documentElement.scrollHeight - window.innerHeight;
-  const p = travel > 0 ? Math.min(1, Math.max(0, window.scrollY / travel)) : 0;
-  const tailTop = continuation.offsetTop;
-  const remaining = Math.max(1, continuation.offsetHeight - window.innerHeight);
-  const sectionProgress = Math.max(0, (window.scrollY - tailTop) / remaining);
-  const tailVisible = Math.max(opening.offsetHeight, tailTop - window.innerHeight / 2);
-  setSegment(window.scrollY < tailVisible ? 1 : 2 + Math.min(2, Math.floor(sectionProgress * 3)));
+  const travel = Math.max(1, narrative.offsetHeight - window.innerHeight);
+  const p = Math.min(1, Math.max(0, window.scrollY / travel));
+  setSegment(Math.min(3, Math.floor(p * 4)) + 1);
   thumb.style.transform = 'translateY(' + p * 278 + 'px)';
   track.setAttribute('aria-valuenow', String(Math.round(p * 100)));
   story.style.setProperty('--turn', (-14 + 30 * p) + 'deg');
@@ -98,6 +93,7 @@ function applyMotionPreference() {
   const animate = !motionPreference.matches;
   story.classList.toggle('motion', animate);
   rail.hidden = !animate;
+  readout.hidden = !animate;
   if (animate) {
     window.addEventListener('scroll', scheduleProgress, { passive: true });
     window.addEventListener('resize', scheduleProgress);
