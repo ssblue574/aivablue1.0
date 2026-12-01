@@ -1,39 +1,32 @@
 import React, { useMemo, useState } from 'react';
 import { clsx } from 'clsx';
 import { useTheme } from '../ThemeContext';
+import { ImageWithFallback } from './ImageWithFallback';
 
 interface ScrollytellingGalleryProps {
     images: string[];
+    brand?: string;
     highlights: string[];
     lang: 'zh' | 'en';
 }
 
-const FALLBACK_IMAGE =
-    'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1200&q=80';
-
 export const ScrollytellingGallery: React.FC<ScrollytellingGalleryProps> = ({
     images,
+    brand,
     highlights,
     lang
 }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const [activeIndex, setActiveIndex] = useState(0);
-    const [brokenUrls, setBrokenUrls] = useState<Record<string, boolean>>({});
-
-    const safeImages = useMemo(() => {
-        const list = (images || []).filter(Boolean);
-        return list.length > 0 ? list : [FALLBACK_IMAGE];
-    }, [images]);
+    const safeImages = useMemo(() => images.filter(Boolean), [images]);
 
     const contentBlocks = useMemo(
         () => (highlights || []).filter(text => text && text.trim().length > 0).map(text => text.trim()),
         [highlights]
     );
 
-    const currentSrc = brokenUrls[safeImages[activeIndex]]
-        ? FALLBACK_IMAGE
-        : safeImages[activeIndex];
+    const currentSrc = safeImages[activeIndex] ?? safeImages[0];
 
     return (
         <div className="w-full space-y-8">
@@ -45,15 +38,7 @@ export const ScrollytellingGallery: React.FC<ScrollytellingGalleryProps> = ({
                 )}
                 style={{ aspectRatio: '16 / 10', minHeight: 280, maxHeight: 560 }}
             >
-                <img
-                    key={currentSrc}
-                    src={currentSrc}
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover"
-                    onError={() => {
-                        setBrokenUrls(prev => ({ ...prev, [safeImages[activeIndex]]: true }));
-                    }}
-                />
+                <ImageWithFallback src={currentSrc} alt="" brand={brand} className="absolute inset-0 w-full h-full object-cover" />
                 <div className={clsx(
                     'absolute inset-0 bg-gradient-to-t',
                     isDark

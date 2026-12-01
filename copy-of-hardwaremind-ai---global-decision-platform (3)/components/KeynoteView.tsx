@@ -5,6 +5,7 @@ import { KeynoteItem, Language } from '../data';
 import { useTheme } from '../ThemeContext';
 import { storageService } from '../services/storageService';
 import { GlassmorphicCard } from './GlassmorphicCard';
+import { ImageWithFallback } from './ImageWithFallback';
 import { useInteractionFeedback } from '../hooks/useInteractionFeedback';
 
 interface KeynoteViewProps {
@@ -309,7 +310,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
                                 key={activeKeynote.videoUrl}
                                 className="w-full h-full object-cover"
                                 controls
-                                poster={activeKeynote.thumbnailUrl}
+                                poster={activeKeynote.thumbnailUrl || undefined}
                                 playsInline
                                         onLoadedData={() => setVideoLoading(false)}
                                         onError={() => {
@@ -508,16 +509,11 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
                                 )}
                             >
                                     <div className="relative w-24 h-16 sm:w-28 sm:h-18 lg:w-32 lg:h-20 flex-shrink-0 bg-gray-800 rounded-lg overflow-hidden shadow-sm">
-                                    <img 
+                                    <ImageWithFallback
                                         src={keynote.thumbnailUrl} 
                                         alt={keynote.title} 
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform" 
                                         loading="lazy"
-                                        onError={(e) => {
-                                            // 图片加载失败时使用占位符
-                                            const target = e.target as HTMLImageElement;
-                                            target.src = `https://via.placeholder.com/400x225?text=${encodeURIComponent(keynote.title.substring(0, 20))}`;
-                                        }}
                                     />
                                     {activeKeynote.id === keynote.id && (
                                         <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
@@ -656,16 +652,11 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
                                 >
                                     {/* 缩略图 */}
                                     <div className="relative aspect-video overflow-hidden">
-                                        <img 
+                                        <ImageWithFallback
                                             src={keynote.thumbnailUrl} 
                                             alt={keynote.title} 
                                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
                                             loading="lazy"
-                                            onError={(e) => {
-                                                // 图片加载失败时使用占位符
-                                                const target = e.target as HTMLImageElement;
-                                                target.src = `https://via.placeholder.com/400x225?text=${encodeURIComponent(keynote.title.substring(0, 20))}`;
-                                            }}
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                                         

@@ -5,6 +5,7 @@ import { Product, AivaRiskLevel, PRODUCT_TYPES, ProductTypeId, matchesProductTyp
 import { ProductCard } from './ProductCard';
 import { GlassmorphicCard } from './GlassmorphicCard';
 import { useTheme } from '../ThemeContext';
+import { ImageWithFallback } from './ImageWithFallback';
 import { storageService } from '../services/storageService';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { detectPerformance } from '../utils/performance';
@@ -944,9 +945,10 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                     }}
                 >
                     <div className="relative h-[38vh] min-h-[260px] max-h-[420px] overflow-hidden rounded-none sm:rounded-3xl sm:mx-5 lg:mx-auto sm:max-w-[1400px]">
-                        <img
+                        <ImageWithFallback
                             src={spotlightProduct.imageUrl}
                             alt={spotlightProduct.name}
+                            brand={spotlightProduct.brand}
                             className="w-full h-full object-cover scale-[1.02] transition-transform duration-[1.4s] ease-out group-hover:scale-105"
                         />
                         <div className={clsx(

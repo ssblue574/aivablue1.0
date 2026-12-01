@@ -3,6 +3,7 @@ import { Product } from '../data';
 import { Check, AlertTriangle, Lock, ArrowUpRight, Rocket, Sparkles, Heart, ShoppingCart, Zap, TrendingUp, Star, Gift, Tag, Compass, FileText, Video, MessageCircle, Globe } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useTheme } from '../ThemeContext';
+import { ImageWithFallback } from './ImageWithFallback';
 
 // 根据品牌推断国家（如果产品没有 country 字段）
 const inferCountryFromBrand = (brand: string | undefined): string => {
@@ -45,8 +46,6 @@ const getCountryInfo = (countryCode: string, lang: string) => {
     };
     return countryMap[countryCode] || countryMap['UNKNOWN'];
 };
-
-const IMG_FALLBACK = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><rect width="480" height="320" fill="%23f2f3f5"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2399a1b3" font-family="sans-serif" font-size="16">Image unavailable</text></svg>';
 
 interface ProductCardProps {
   product: Product;
@@ -227,12 +226,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     const countryCode = product.country || inferCountryFromBrand(product.brand);
     const countryInfo = getCountryInfo(countryCode, lang);
 
-    const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-        const img = e.currentTarget;
-        img.onerror = null;
-        img.src = IMG_FALLBACK;
-    };
-
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -281,12 +274,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     isDark ? "bg-[#111]" : "bg-[#e8e8ed]",
                     isSelected && "ring-1 ring-[#FF4D00]"
                 )}>
-                    <img
+                    <ImageWithFallback
                         src={product.imageUrl}
                         alt={product.name || 'Product image'}
+                        brand={product.brand}
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         loading="lazy"
-                        onError={handleImageError}
+
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
@@ -482,12 +476,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
                 {/* === IMAGE SECTION === */}
                 <div className="relative aspect-[3/2] sm:aspect-[4/3] overflow-hidden bg-black">
-                    <img
+                    <ImageWithFallback
                         src={product.imageUrl}
                         alt={product.name}
+                        brand={product.brand}
                         className="w-full h-full object-cover saturate-[1.1] transition-transform duration-700 group-hover:scale-110"
                         loading="lazy"
-                        onError={handleImageError}
+
                     />
 
                     {/* Enhanced Gradient Overlay with depth */}

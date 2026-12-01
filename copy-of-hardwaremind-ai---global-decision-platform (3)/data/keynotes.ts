@@ -248,7 +248,7 @@ export const KEYNOTE_LIBRARY: LocalizedKeynoteDefinition[] = [
         "id": "k_samsung_unpacked_2024",
         "releaseDate": "2024-07-10",
         "videoUrl": "https://www.youtube.com/watch?v=2-2-2-2-2",
-        "thumbnailUrl": "/images/keynotes/samsung-unpacked.jpg",
+        "thumbnailUrl": "",
         "products": ["p_galaxy_ring"],
         "locales": {
             "en": {
@@ -383,7 +383,7 @@ export const KEYNOTE_LIBRARY: LocalizedKeynoteDefinition[] = [
         "id": "k_nintendo_direct",
         "releaseDate": "2024-06-18",
         "videoUrl": "https://www.youtube.com/watch?v=7-7-7-7-7",
-        "thumbnailUrl": "/images/keynotes/nintendo-direct.jpg",
+        "thumbnailUrl": "",
         "products": ["p_switch_games"],
         "locales": {
             "en": {

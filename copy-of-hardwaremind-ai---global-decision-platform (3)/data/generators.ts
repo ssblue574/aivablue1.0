@@ -468,11 +468,12 @@ export const generateMilestones = (): LocalizedProductDefinition[] => {
         { year: 2023, name: 'Vision Pro', brand: 'Apple', category: { en: 'Spatial', zh: '空间计算' }, inventor: 'Apple Team', price: '$3,499', impact: { en: 'Spatial computing begins, most advanced headset', zh: '空间计算开始，最先进的头显设备' } },
     ];
 
+    // Keep the other archive images at their original indices.
     const IMAGES = [
-        'https://images.unsplash.com/photo-1517430816045-df4b7de35d1d?auto=format&fit=crop&w=800&q=80',
+        undefined,
         'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=800&q=80',
         'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1611000272963-a2944c00a52e?auto=format&fit=crop&w=800&q=80',
+        undefined,
         'https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?auto=format&fit=crop&w=800&q=80',
         'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80',
         'https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=800&q=80',
@@ -483,7 +484,7 @@ export const generateMilestones = (): LocalizedProductDefinition[] => {
 
     return MILESTONE_DATA.map((m, idx) => ({
         id: `milestone_${m.year}_${idx}`,
-        imageUrl: IMAGES[idx % IMAGES.length],
+        ...(IMAGES[idx % IMAGES.length] ? { imageUrl: IMAGES[idx % IMAGES.length] } : {}),
         launchDate: `${m.year}-01-01`,
         isClassic: true,
         stage: 'enterprise' as MakerStage,

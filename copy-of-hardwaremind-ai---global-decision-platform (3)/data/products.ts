@@ -852,7 +852,6 @@ export const PRODUCT_LIBRARY: LocalizedProductDefinition[] = [
         "launchDate": "2023-05-10",
         "price": "$1499",
         "status": "released",
-        "imageUrl": "/images/products/tp7.png",
         "category": "Audio",
         "tags": ["Design", "Field Recorder", "Premium"],
         "isClassic": false,

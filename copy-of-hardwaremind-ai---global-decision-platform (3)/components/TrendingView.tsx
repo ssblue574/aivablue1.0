@@ -4,6 +4,7 @@ import { clsx } from 'clsx';
 import { Product } from '../data';
 import { useTheme } from '../ThemeContext';
 import { useNavigate } from 'react-router-dom';
+import { ImageWithFallback } from './ImageWithFallback';
 
 interface TrendingViewProps {
     t: (key: any) => string;
@@ -113,9 +114,10 @@ export const TrendingView: React.FC<TrendingViewProps> = ({
                         >
                             {/* Image */}
                             <div className="relative aspect-square">
-                                <img 
-                                    src={product.imageUrl} 
+                                <ImageWithFallback
+                                    src={product.imageUrl}
                                     alt={product.name}
+                                    brand={product.brand}
                                     className="w-full h-full object-cover"
                                 />
                                 {/* Rank Badge */}

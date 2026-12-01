@@ -3,6 +3,7 @@ import { Product } from '../data';
 import { Award, Calendar, User, DollarSign, Newspaper, Clock, Sparkles, X, ChevronLeft, ChevronRight, History, Star, Globe, Lightbulb, BookOpen, Quote } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useTheme } from '../ThemeContext';
+import { ImageWithFallback } from './ImageWithFallback';
 
 interface MilestonesViewProps {
     t: (key: any) => string;
@@ -86,10 +87,8 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ t, milestones, o
             {heroMilestone && (
                 <div className="relative h-[70vh] min-h-[500px] overflow-hidden">
                     {/* Background Image */}
-                    <div 
-                        className="absolute inset-0 bg-cover bg-center transition-all duration-1000"
-                        style={{ backgroundImage: `url(${heroMilestone.imageUrl})` }}
-                    />
+                    <ImageWithFallback src={heroMilestone.imageUrl} alt="" brand={heroMilestone.brand}
+                        loading="eager" className="absolute inset-0 w-full h-full object-cover transition-all duration-1000" />
                     {/* Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-transparent" />
@@ -228,10 +227,8 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ t, milestones, o
                             )}
                         >
                             {/* Background Image */}
-                            <div 
-                                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                                style={{ backgroundImage: `url(${milestone.imageUrl})` }}
-                            />
+                            <ImageWithFallback src={milestone.imageUrl} alt="" brand={milestone.brand}
+                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                             
                             {/* Overlay */}
                             <div className={clsx(
@@ -295,9 +292,10 @@ export const MilestonesView: React.FC<MilestonesViewProps> = ({ t, milestones, o
 
                         {/* Hero Image */}
                         <div className="relative aspect-video overflow-hidden rounded-t-3xl">
-                            <img 
-                                src={selectedMilestone.imageUrl} 
+                            <ImageWithFallback
+                                src={selectedMilestone.imageUrl}
                                 alt={selectedMilestone.name}
+                                brand={selectedMilestone.brand}
                                 className="w-full h-full object-cover"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />

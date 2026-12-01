@@ -291,7 +291,7 @@ export interface LocalizedProductDefinition {
         coreFeatures?: string[]; // 核心功能列表
         notableHighlights?: string[]; // 显著亮点
     }>;
-    imageUrl: string;
+    imageUrl?: string;
     launchDate: string;
     isClassic?: boolean;
     stage?: MakerStage;

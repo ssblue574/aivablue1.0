@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Card, RuntimeArticle } from './ResearchCards';
 import { RuntimeArticleContent } from './NewsDetailView';
+import { ImageWithFallback } from './ImageWithFallback';
 import { isWithinEditorialWindow } from '../data/publicEditorial';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { ChevronRight, ArrowUpRight, Calendar, ExternalLink, Radar, Rocket, Brain, Sparkles, Globe, Zap, Users, Eye, Radio, Target, Lightbulb, Play, ChevronDown, ShoppingBag, History, User, Search, X, ArrowUp, Mail, Building2, Briefcase, Newspaper, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
@@ -674,9 +675,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                     )}
                                 >
                                     <div className="relative w-full h-32 bg-gray-100 dark:bg-white/5 overflow-hidden">
-                                        <img
+                                        <ImageWithFallback
                                             src={product.imageUrl}
                                             alt={product.name}
+                                            brand={product.brand}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                             loading="lazy"
                                         />
@@ -1300,7 +1302,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                 <article onClick={() => onViewProduct && onViewProduct(featuredMilestone.product)} className="flex flex-col h-full">
                                 <div className="relative w-full">
                                     <div style={{ aspectRatio: '4/3' }} className="overflow-hidden bg-gray-100 dark:bg-white/5">
-                                        <img src={featuredMilestone.product.imageUrl} alt={featuredMilestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                                        <ImageWithFallback src={featuredMilestone.product.imageUrl} alt={featuredMilestone.name} brand={featuredMilestone.brand} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                                     </div>
                                 </div>
                                 <div className={clsx("p-4", isDark ? "bg-[#111]" : "bg-white")}>
@@ -1343,7 +1345,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                     >
                                         <article onClick={() => onViewProduct && onViewProduct(milestone.product)} className="h-full flex flex-col">
                                         <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                            <div style={{ aspectRatio: '3/2' }}><img src={milestone.product.imageUrl} alt={milestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
+                                            <div style={{ aspectRatio: '3/2' }}><ImageWithFallback src={milestone.product.imageUrl} alt={milestone.name} brand={milestone.brand} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
                                         </div>
                                         <div className="p-2.5">
                                             <div className="flex items-center gap-1.5 mb-1">
@@ -1386,7 +1388,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                 >
                                     <article onClick={() => onViewProduct && onViewProduct(milestone.product)} className="h-full flex flex-col">
                                     <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                        <div style={{ aspectRatio: '3/2' }}><img src={milestone.product.imageUrl} alt={milestone.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+                                        <div style={{ aspectRatio: '3/2' }}><ImageWithFallback src={milestone.product.imageUrl} alt={milestone.name} brand={milestone.brand} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
                                     </div>
                                     <div className="p-2.5">
                                         <div className="flex items-center gap-1.5 mb-1">
