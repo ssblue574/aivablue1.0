@@ -1,6 +1,6 @@
 import React, { KeyboardEvent } from 'react';
 import { Product } from '../data';
-import { marketDateLabel } from '../data/editorialRuntime';
+import { cardPriceLabel, marketDateLabel } from '../data/editorialRuntime';
 import { Check, AlertTriangle, Lock, ArrowUpRight, Rocket, Sparkles, Heart, ShoppingCart, Zap, TrendingUp, Star, Gift, Tag, Compass, FileText, Video, MessageCircle, Globe } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useTheme } from '../ThemeContext';
@@ -250,6 +250,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     if (compact) {
         const facts = product.editorialFacts;
         const date = facts?.marketDate;
+        const price = facts && cardPriceLabel(facts.price ?? null, isZh);
         const buyIndex = typeof product.recommendScore === 'number'
             ? product.recommendScore
             : (survivalRate > 0
@@ -334,14 +335,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         </div>
                     </div>
 
-                    <div className="absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
+                    {!facts && <div className="absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
                         <span className="text-xs font-semibold text-white tabular-nums drop-shadow-sm">
-                            {facts && product.priceEstimate === '—' ? null : product.priceEstimate}
+                            {product.priceEstimate}
                         </span>
                         <span className="text-[10px] text-white/65 tabular-nums">
                             {product.launchDate}
                         </span>
-                    </div>
+                    </div>}
                 </div>
 
                 <div className="space-y-2 px-0.5">
@@ -360,6 +361,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         </h3>
                     </div>
 
+                    {price && <dl data-card-price="" className={clsx("flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
+                        isDark ? "text-white" : "text-black")}>
+                        <dt className="order-2 text-[10px] opacity-60">{price.label}</dt>
+                        <dd className="order-1 text-base font-semibold leading-tight tracking-tight tabular-nums">{price.amount}</dd>
+                    </dl>}
                     {facts ? (date || facts.state || product.category) && <dl className={clsx(
                         "flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1 border-t text-[11px]",
                         isDark ? "border-white/10 text-white/75" : "border-black/10 text-black/75"
