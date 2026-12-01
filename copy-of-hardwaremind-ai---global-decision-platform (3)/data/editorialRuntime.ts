@@ -66,9 +66,3 @@ export function recentArticles(articles: readonly RuntimeArticle[], now = Date.n
         return date >= cutoff && date <= now;
     });
 }
-
-export function classicCards(cards: readonly RuntimeCard[]) {
-    return uniqueById(cards).filter(card => card.kind === 'classic').sort((a, b) =>
-        Number(b.occurredAt) - Number(a.occurredAt) || a.id.localeCompare(b.id)
-    );
-}

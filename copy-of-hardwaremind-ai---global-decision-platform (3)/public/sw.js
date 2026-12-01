@@ -1,7 +1,7 @@
 // Vite replaces this value when emitting /sw.js.
 const BUILD_ID = '__AIVA_BUILD_ID__';
-const CACHE_NAME = `aiva-images-v4-${BUILD_ID}`;
-const oldCache = /^(?:hardwaremind-(?:runtime-)?v3-|aiva-images-v4-)/;
+const CACHE_NAME = `aiva-images-v5-${BUILD_ID}`;
+const oldCache = /^(?:hardwaremind-(?:runtime-)?v3-|aiva-images-v[45]-)/;
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 
@@ -16,7 +16,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
     const { request } = event;
     const url = new URL(request.url);
-    if (request.method !== 'GET' || request.destination !== 'image' || url.origin !== self.location.origin) return;
+    if (request.method !== 'GET' || request.destination !== 'image' || url.origin !== self.location.origin
+        || !url.pathname.startsWith('/images/')) return;
     event.respondWith((async () => {
         const cache = await caches.open(CACHE_NAME);
         const cached = await cache.match(request);

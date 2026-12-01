@@ -1,0 +1,69 @@
+.aiva-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: #0b0b0c;
+    color: #f3f2ee;
+    animation: aiva-intro-exit 400ms ease 2200ms both;
+}
+.aiva-intro-radar { width: min(92vw, 92vh, 660px); }
+.aiva-intro-skip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: max(16px, env(safe-area-inset-top)) 20px;
+    text-align: right;
+    align-content: start;
+    font-size: 14px;
+}
+.aiva-intro-rings { animation: aiva-intro-rings 2200ms ease-out both; }
+.aiva-intro-point {
+    animation: aiva-intro-appear 110ms var(--appear) both,
+        aiva-intro-gather 800ms cubic-bezier(.6, .05, .8, .45) 700ms forwards,
+        aiva-intro-vanish 1ms 1500ms forwards;
+}
+.aiva-intro-tail { animation: aiva-intro-tail 800ms ease 700ms both; }
+.aiva-intro-flash { animation: aiva-intro-flash 375ms ease-out 1390ms both; }
+.aiva-intro-sweep { transform-origin: 0 0; animation: aiva-intro-sweep 700ms linear 1500ms both; }
+.aiva-intro-afterglow { animation: aiva-intro-glow 160ms ease-out var(--sweep) both; }
+.aiva-intro-eye { animation: aiva-intro-eye 2600ms ease-in-out both; }
+.aiva-hero-letter { display: inline-block; }
+.aiva-hero-reveal .aiva-hero-letter {
+    animation: aiva-hero-letter 260ms ease-out calc(2200ms + var(--letter) * 40ms) forwards;
+}
+@keyframes aiva-intro-rings {
+    0% { transform: scale(.003); opacity: 0; }
+    30%, 92% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+@keyframes aiva-intro-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aiva-intro-gather { to { transform: translate3d(var(--dx), var(--dy), 0); } }
+@keyframes aiva-intro-vanish { to { opacity: 0; } }
+@keyframes aiva-intro-tail { 0%, 100% { opacity: 0; } 28%, 85% { opacity: .9; } }
+@keyframes aiva-intro-flash {
+    0% { transform: scale(.03); opacity: 0; }
+    30% { transform: scale(.68); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+@keyframes aiva-intro-sweep {
+    0% { transform: rotate(0); opacity: 0; }
+    3%, 93% { opacity: 1; }
+    100% { transform: rotate(360deg); opacity: 0; }
+}
+@keyframes aiva-intro-glow { 0%, 100% { opacity: 0; } 25% { opacity: .95; } }
+@keyframes aiva-intro-eye {
+    0% { transform: scale(1); opacity: 1; }
+    22%, 78% { transform: scale(3); opacity: .6; }
+    89% { transform: scale(10); opacity: 1; }
+    100% { transform: scale(5); opacity: .7; }
+}
+@keyframes aiva-intro-exit { to { transform: translateY(-8px); opacity: 0; } }
+@keyframes aiva-hero-letter { from { transform: translateY(.15em); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .aiva-intro { display: none; }
+    .aiva-hero-reveal .aiva-hero-letter { animation: none; }
+}

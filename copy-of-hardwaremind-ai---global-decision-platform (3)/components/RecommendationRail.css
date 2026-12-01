@@ -1,0 +1,53 @@
+.aiva-rail {
+    --aiva-rail-edge: #fff;
+    height: 268px;
+    overflow: hidden;
+}
+.dark .aiva-rail { --aiva-rail-edge: #09090b; }
+.aiva-rail-viewport {
+    overflow-x: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    scrollbar-width: none;
+}
+.aiva-rail-viewport[data-dragging] { cursor: grabbing; user-select: none; }
+.aiva-rail-viewport::-webkit-scrollbar { display: none; }
+.aiva-rail-track {
+    display: flex;
+    width: max-content;
+    animation: aiva-rail-slide var(--aiva-rail-duration) linear var(--aiva-rail-delay, 0s) infinite;
+}
+.aiva-rail:focus-within .aiva-rail-track,
+.aiva-rail-viewport:active .aiva-rail-track { animation-play-state: paused; }
+.aiva-rail-viewport[data-dragging] .aiva-rail-track { animation: none; }
+.aiva-rail-group {
+    display: flex;
+    align-items: start;
+    gap: 16px;
+    margin: 0;
+    padding: 0 16px 0 0;
+    list-style: none;
+}
+.aiva-rail-slot { flex: 0 0 220px; width: 220px; }
+.aiva-rail-slot [data-rail-card] { max-height: 200px; }
+.aiva-rail-slot [data-home-card-media]:not([data-no-image]) { height: 128px; }
+.aiva-rail-fade { position: absolute; inset-block: 0; width: 48px; pointer-events: none; }
+.aiva-rail-fade-left { left: 0; background: linear-gradient(to right, var(--aiva-rail-edge), transparent); }
+.aiva-rail-fade-right { right: 0; background: linear-gradient(to left, var(--aiva-rail-edge), transparent); }
+@keyframes aiva-rail-slide {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(var(--aiva-rail-distance), 0, 0); }
+}
+@media (hover: hover) {
+    .aiva-rail:hover .aiva-rail-track { animation-play-state: paused; }
+}
+@media (max-width: 639px) {
+    .aiva-rail { height: 240px; }
+    .aiva-rail-slot [data-rail-card] { max-height: 176px; }
+    .aiva-rail-slot [data-home-card-media]:not([data-no-image]) { height: 106px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aiva-rail-track { animation: none; }
+    .aiva-rail-viewport { overflow-x: auto; }
+    .aiva-rail-group[aria-hidden="true"] { display: none; }
+}

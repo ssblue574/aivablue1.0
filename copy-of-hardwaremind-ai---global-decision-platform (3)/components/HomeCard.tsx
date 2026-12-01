@@ -1,9 +1,8 @@
-import { useId, useState } from 'react';
-import { ArrowUpRight, Box, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
+import { useId, useState, type MouseEventHandler } from 'react';
+import { ArrowUpRight, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
 import { displayPrice, sourceLink, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
-import { ArticleBody } from './NewsDetailView';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import './HomeCard.css';
 
@@ -33,41 +32,85 @@ const sections: Record<HomeSection, { Icon: LucideIcon; shade: string; ink: stri
     classic: { Icon: History, shade: '#eee9f5', ink: '#645185' },
 };
 
-type HomeCardProps = { item: HomeItem; variant: 'hero' | 'compact' }
-    | { item: HomeItem & { card: RuntimeCard }; variant: 'row' };
+const categoryStyles = [
+    { match: /音频|耳机|audio/i, Icon: Headphones, shade: '#eee9f5', ink: '#645185' },
+    { match: /相机|摄影|光学/i, Icon: Camera, shade: '#f6ecde', ink: '#83552e' },
+    { match: /游戏|主机/i, Icon: Gamepad2, shade: '#e8eef5', ink: '#305778' },
+];
 
-export function HomeCard({ item, variant }: HomeCardProps) {
+export function mapProductCard(card: RuntimeCard) {
+    return {
+        id: card.id, section: 'discovery' as const, title: card.name, desc: card.gist, card,
+        badge: card.occurredAt ?? '日期待核', category: card.category ?? '硬件产品',
+        brand: card.source ?? '来源待核', image: card.image,
+    };
+}
+
+function localImage(value: HomeItem['image']) {
+    return value?.startsWith('/images/') ? value : undefined;
+}
+
+export function hasHomeVisual(item: HomeItem) {
+    return Boolean(localImage(item.image) || item.figure?.svg);
+}
+
+type HomeCardProps = { item: HomeItem; variant: 'hero' | 'compact'; rail?: boolean; loadImage?: boolean }
+    | { item: HomeItem & { card: RuntimeCard }; variant: 'row'; listKey?: string; onOpen?: MouseEventHandler<HTMLAnchorElement> };
+
+export function HomeCard(props: HomeCardProps) {
+    const { item, variant } = props;
     const [opened, setOpened] = useState(false);
     const [failedImage, setFailedImage] = useState<string>();
     const detailsId = useId();
     const hero = variant === 'hero';
-    const { Icon, shade, ink } = sections[item.section];
+    const rail = variant !== 'row' && props.rail;
+    const section = sections[item.section];
+    const { Icon, shade, ink } = categoryStyles.find(style => style.match.test(item.category)) ?? section;
+    const image = localImage(item.image);
+    const imageAvailable = Boolean(image && image !== failedImage);
     const figure = item.figure;
-    const image = item.image;
+    const noMedia = !imageAvailable && !figure;
     const initial = Array.from(item.title.trim())[0]?.toUpperCase() ?? '·';
     const placeholder = (
-        <div aria-hidden="true" data-media="placeholder" className="flex h-full w-full items-center justify-center gap-2"
+        <div aria-hidden="true" data-media="placeholder" className="aiva-card-strip flex w-full items-center justify-center gap-2 px-2"
             style={{ backgroundColor: shade, color: ink }}>
-            <Icon size={hero ? 48 : 32} strokeWidth={1.45} />
-            <span className={clsx('font-bold leading-none', hero ? 'text-3xl' : 'text-xl')}>{initial}</span>
+            <Icon className="shrink-0" size={hero ? 20 : 16} strokeWidth={1.6} />
+            <span className="shrink-0 text-sm font-bold">{initial}</span>
+            <span className="truncate text-xs">{item.category}</span>
         </div>
     );
-    const media = image && image !== failedImage ? (
-        <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
+    const media = imageAvailable ? (
+        (!rail || props.loadImage) && <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
             className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedImage(image)} />
     ) : figure ? (
-        <div aria-hidden="true" data-media="figure" className="h-full w-full bg-[#f7f5ef] p-2">
+        <div aria-hidden="true" data-media="figure" className="absolute inset-0 bg-[#f7f5ef] p-2">
             <RuntimeArticleSvg svg={figure.svg} thumbnail fallback={placeholder} />
         </div>
     ) : placeholder;
+
+    if (rail) {
+        return (
+            <article data-rail-card="" data-card-id={item.id} className="h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
+                <div data-home-card-media="" data-no-image={noMedia ? '' : undefined}
+                    className={clsx('relative w-full overflow-hidden', !noMedia && 'aspect-[4/3]')}>
+                    {media}
+                </div>
+                <div className="min-w-0 space-y-1 px-3 py-2">
+                    <h3 className="truncate text-sm font-bold">{item.title}</h3>
+                    <p className="truncate text-xs text-zinc-700 dark:text-zinc-300">{item.desc}</p>
+                    <p className="truncate text-[11px] text-zinc-600 dark:text-zinc-300">{item.brand} · {item.badge}</p>
+                </div>
+            </article>
+        );
+    }
 
     if (variant === 'row') {
         const card = item.card;
         return (
             <Link data-home-card="row" data-card-id={card.id} to={`/products/${encodeURIComponent(card.id)}`}
-                aria-label={item.title}
+                aria-label={item.title} onClick={props.onOpen} state={props.listKey ? { productListKey: props.listKey } : undefined}
                 className="group flex min-w-0 items-center gap-2.5 rounded-xl border border-black/10 bg-white p-2 text-zinc-900 hover:border-violet-400 focus-visible:outline focus-visible:outline-2 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 sm:gap-4 sm:p-3">
-                <div data-home-card-media="" className="relative h-[120px] w-[160px] shrink-0 overflow-hidden rounded-lg" aria-hidden="true">
+                <div data-home-card-media="" className="relative flex h-[120px] w-[160px] shrink-0 items-center overflow-hidden rounded-lg bg-zinc-100 dark:bg-white/5" aria-hidden="true">
                     {media}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -94,9 +137,8 @@ export function HomeCard({ item, variant }: HomeCardProps) {
     return (
         <article data-home-card={variant} data-card-id={item.id} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
             <div className="relative flex flex-1 flex-col">
-                <div data-home-card-media="" className={hero
-                    ? "relative w-full shrink-0 overflow-hidden flex-1 min-h-0"
-                    : "relative aspect-[4/3] w-full shrink-0 overflow-hidden"}>
+                <div data-home-card-media="" data-no-image={noMedia ? '' : undefined}
+                    className={clsx('relative w-full shrink-0 overflow-hidden', !noMedia && (hero ? 'flex-1 min-h-0' : 'aspect-[4/3]'))}>
                     {media}
                 </div>
                 <div className={clsx('flex flex-col', hero ? 'shrink-0 p-4' : 'flex-1 p-2.5 sm:p-3')}>
@@ -114,17 +156,14 @@ export function HomeCard({ item, variant }: HomeCardProps) {
                         <span className="flex shrink-0 items-center gap-0.5 text-violet-700 dark:text-violet-300">{opened ? '收起' : '了解更多'}<ArrowUpRight size={12} aria-hidden="true" /></span>
                     </div>
                 </div>
+                {item.article ? <Link to={`/news/${encodeURIComponent(item.id)}`}
+                    aria-label={`了解更多：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
                 <button type="button" className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]"
                     aria-expanded={opened} aria-controls={detailsId} aria-label={`${opened ? '收起' : '了解更多'}：${item.title}`}
-                    onClick={() => setOpened(value => !value)} />
+                    onClick={() => setOpened(value => !value)} />}
             </div>
             <div id={detailsId} hidden={!opened} className="border-t border-zinc-200 p-4 text-sm text-zinc-700 dark:border-white/10 dark:text-zinc-200">
-                {opened && (item.article ? (
-                    <>
-                        <ArticleBody article={item.article} />
-                        <Link className="mt-3 inline-block underline underline-offset-4" to={`/news/${item.id}`}>打开全文 <span aria-hidden="true">↗</span></Link>
-                    </>
-                ) : item.card && <RuntimeCardFacts card={item.card} />)}
+                {opened && item.card && <RuntimeCardFacts card={item.card} />}
             </div>
         </article>
     );

@@ -94,7 +94,8 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   const navigate = useNavigate();
   const card = runtime?.cards.find(item => item.id === id && item.kind !== 'classic');
   if (card) return <RuntimeProductDetail card={card} />;
-  if (!runtime && !runtimeError) return <p role="status" className="p-6">正在加载产品详情…</p>;
+  if (runtimeError) return <p role="alert" className="p-6">内容加载失败，请刷新</p>;
+  if (!runtime) return <p role="status" className="p-6">正在加载产品详情…</p>;
 
   const product = products.find(p => p.id === id) || milestones.find(p => p.id === id);
 
@@ -704,7 +705,7 @@ const AppContent: React.FC = () => {
             </div>
           }>
             <Routes>
-              <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} />} />
+              <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} t={t} />} />
               <Route path="/cards" element={<Navigate to="/products" replace />} />
               <Route path="/products" element={<ProductsView runtime={editorial} error={runtimeError} />} />
 

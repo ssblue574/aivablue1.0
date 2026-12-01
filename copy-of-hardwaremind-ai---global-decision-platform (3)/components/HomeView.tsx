@@ -1,18 +1,19 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, type CSSProperties } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { HomeCard, homeSectionNames, type HomeItem, type HomeSection } from './HomeCard';
-import {
-    classicCards, recentArticles, type EditorialRuntime, type RuntimeArticle, type RuntimeCard,
-} from '../data/editorialRuntime';
+import { HomeCard, hasHomeVisual, homeSectionNames, type HomeItem, type HomeSection } from './HomeCard';
+import type { EditorialRuntime, RuntimeArticle, RuntimeCard } from '../data/editorialRuntime';
+import { articleList, classicCards, productCards } from '../hooks/useEditorialRuntime';
+import { EarthBackground } from './EarthBackground';
+import { IntroAnimation } from './IntroAnimation';
+import { RecommendationRail } from './RecommendationRail';
 
-const previewLimit = 7;
+const previewLimit = 6;
 
 function mapArticle(article: RuntimeArticle): HomeItem {
     const { title, lead, body } = article.locales.zh;
     return {
         id: article.id, section: article.channel, title, desc: lead,
-        badge: article.displayDate.slice(5, 10), brand: article.source,
+        badge: article.occurredAt.slice(5, 10), brand: article.source,
         category: homeSectionNames[article.channel],
         figure: body.find(block => block.kind === 'figure'), article,
     };
@@ -30,13 +31,15 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
     const [expanded, setExpanded] = useState(false);
     const heading = `home-${section}`;
     const extra = `${heading}-extra`;
-    const initial = items.slice(0, previewLimit);
+    const heroIndex = items.findIndex(hasHomeVisual);
+    const ordered = heroIndex > 0 ? [items[heroIndex], ...items.filter((_, index) => index !== heroIndex)] : items;
+    const initial = ordered.slice(0, previewLimit);
     const visibleCount = expanded ? items.length : initial.length;
 
     return (
         <section data-home-section={section} aria-labelledby={heading} className="border-t border-zinc-200 py-8 dark:border-white/10 sm:py-10">
             <header className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h2 id={heading} className="text-2xl font-bold tracking-tight sm:text-3xl">{homeSectionNames[section]}</h2>
+                <h2 id={heading} className="scroll-mt-24 text-2xl font-bold tracking-tight sm:text-3xl">{homeSectionNames[section]}</h2>
                 <span className="text-xs text-zinc-600 dark:text-zinc-300" aria-live="polite">{visibleCount} / {items.length} 条</span>
             </header>
             {initial.length === 0 ? <p className="text-sm text-zinc-600 dark:text-zinc-300">暂无条目</p> : (
@@ -49,7 +52,7 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
             )}
             <div id={extra} hidden={!expanded}>
                 {expanded && <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                    {items.slice(previewLimit).map(item => <HomeCard key={item.id} item={item} variant="compact" />)}
+                    {ordered.slice(previewLimit).map(item => <HomeCard key={item.id} item={item} variant="compact" />)}
                 </div>}
             </div>
             {items.length > previewLimit && <button type="button"
@@ -61,26 +64,45 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
     );
 }
 
-export function HomeView({ runtime, error }: { runtime?: EditorialRuntime; error: boolean }) {
-    const articles = recentArticles(runtime?.articles ?? []);
+type HeroKey = 'hero_badge' | 'hero_title' | 'hero_subtitle' | 'hero_cta';
+
+export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; error: boolean; t: (key: HeroKey) => string }) {
+    const [revealTitle, setRevealTitle] = useState(false);
+    const title = t('hero_title');
+    let letter = 0;
     return (
-        <div className="mx-auto max-w-[1440px] px-4 text-zinc-900 dark:text-zinc-100 sm:px-6 lg:px-8">
-            <header className="flex flex-wrap items-end justify-between gap-4 py-8 sm:py-12">
-                <div>
-                    <p className="mb-2 text-xs font-semibold tracking-widest text-violet-700 dark:text-violet-300">AIVA · 2026</p>
-                    <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">全球智能硬件前瞻哨站</h1>
+        <div className="text-zinc-900 dark:text-zinc-100">
+            <header data-home-masthead="" className="relative flex h-[60vh] items-center justify-center overflow-hidden px-5 text-center text-white md:h-[78vh]">
+                <EarthBackground />
+                <div className="relative z-10 mx-auto max-w-4xl">
+                    <p className="mb-4 text-xs font-semibold tracking-widest text-[#c9a87c] sm:text-sm">{t('hero_badge')}</p>
+                    <h1 data-aiva-hero-title="" aria-label={title} className={'break-words text-4xl font-bold leading-tight sm:text-6xl lg:text-7xl' + (revealTitle ? ' aiva-hero-reveal' : '')}>
+                        {title.split(' ').map((word, i) => <span key={i} aria-hidden="true">
+                            {i > 0 && ' '}{Array.from(word, char => {
+                                const index = letter++;
+                                return <span key={index} className="aiva-hero-letter" style={{ '--letter': index } as CSSProperties}>{char}</span>;
+                            })}
+                        </span>)}
+                    </h1>
+                    <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-zinc-200 sm:text-lg">{t('hero_subtitle')}</p>
+                    <a href="#home-intel" className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#c9a87c] px-5 py-2.5 text-sm font-semibold text-[#f3f2ee] hover:bg-white/10">
+                        {t('hero_cta')}<ChevronDown size={16} aria-hidden="true" />
+                    </a>
                 </div>
-                <Link to="/products" className="rounded-full border border-current/25 px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-white/10">产品卡片 ↗</Link>
             </header>
-            {error && <p role="alert" className="pb-8">公开目录加载失败，请刷新重试。</p>}
-            {!runtime && !error && <p role="status" className="pb-8">正在加载公开目录…</p>}
-            {runtime && (
-                <>
-                    <HomeCollection section="startup" items={articles.filter(article => article.channel === 'startup').map(mapArticle)} />
-                    <HomeCollection section="intel" items={articles.filter(article => article.channel === 'intel').map(mapArticle)} />
-                    <HomeCollection section="classic" items={classicCards(runtime.classics).map(mapClassic)} />
-                </>
-            )}
+            <IntroAnimation onReveal={setRevealTitle} />
+            {runtime && <RecommendationRail cards={productCards(runtime).slice(0, 24)} />}
+            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+                {error && <p role="alert" className="py-8">内容加载失败，请刷新</p>}
+                {!runtime && !error && <p role="status" className="py-8">正在加载公开目录…</p>}
+                {runtime && (
+                    <>
+                        <HomeCollection section="intel" items={articleList(runtime, 'intel').map(mapArticle)} />
+                        <HomeCollection section="startup" items={articleList(runtime, 'startup').map(mapArticle)} />
+                        <HomeCollection section="classic" items={classicCards(runtime).map(mapClassic)} />
+                    </>
+                )}
+            </div>
         </div>
     );
 }

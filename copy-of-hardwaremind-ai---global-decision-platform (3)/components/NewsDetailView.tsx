@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { sourceLink, type EditorialRuntime, type RuntimeArticle } from '../data/editorialRuntime';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 
-export function ArticleBody({ article }: { article: RuntimeArticle }) {
+function ArticleBody({ article }: { article: RuntimeArticle }) {
     const { body, insight } = article.locales.zh;
     const source = sourceLink(article.sourceUrl);
 
@@ -24,7 +24,7 @@ export function ArticleBody({ article }: { article: RuntimeArticle }) {
 export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime; error: boolean }) {
     const { id } = useParams();
     const article = runtime?.articles.find(item => item.id === id);
-    const title = article?.locales.zh.title ?? (error ? '稿件加载失败' : runtime ? '未找到稿件' : '正在加载稿件…');
+    const title = article?.locales.zh.title ?? (error ? '内容加载失败，请刷新' : runtime ? '未找到稿件' : '正在加载稿件…');
     return (
         <article className="mx-auto max-w-4xl px-6 py-10 text-zinc-900 dark:text-zinc-100" lang="zh">
             <Link to="/" className="mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 hover:bg-zinc-500/10">
@@ -32,7 +32,7 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
             </Link>
             <header className="mb-6 border-b border-current/15 pb-6">
                 {article && <p className="mb-2 text-sm">{article.source} · <time dateTime={article.occurredAt}>{article.displayDate}</time></p>}
-                <h1 className="text-3xl font-bold leading-snug md:text-4xl">{title}</h1>
+                <h1 role={error ? 'alert' : undefined} className="text-3xl font-bold leading-snug md:text-4xl">{title}</h1>
             </header>
             {article && <ArticleBody article={article} />}
         </article>

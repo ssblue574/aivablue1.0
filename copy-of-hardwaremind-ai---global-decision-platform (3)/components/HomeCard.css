@@ -6,8 +6,13 @@
     display: none;
 }
 
+.aiva-card-strip {
+    height: 72px;
+    flex: none;
+}
+
 @media (max-width: 1023px) {
-    .aiva-home-card[data-home-card="hero"] [data-home-card-media] {
+    .aiva-home-card[data-home-card="hero"] [data-home-card-media]:not([data-no-image]) {
         min-height: clamp(176px, 50vw, 360px);
     }
 }
