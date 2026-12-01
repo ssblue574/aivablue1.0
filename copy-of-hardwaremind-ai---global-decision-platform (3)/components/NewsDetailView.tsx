@@ -3,6 +3,40 @@ import { ArrowLeft, Calendar, Share2, ExternalLink, Clock, User } from 'lucide-r
 import { clsx } from 'clsx';
 import { NewsItem, Language } from '../data';
 import { useTheme } from '../ThemeContext';
+import type { RuntimeArticle } from './ResearchCards';
+
+export function RuntimeArticleContent({ article }: { article: RuntimeArticle }) {
+    const { body, insight } = article.locales.zh;
+
+    return (
+        <div className="space-y-3 leading-relaxed">
+            {body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            <p><strong>Aiva 洞察</strong>　{insight}</p>
+            <p className="text-sm">
+                来源　<a href={article.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">{article.source}</a>
+            </p>
+        </div>
+    );
+}
+
+export function RuntimeArticleDetail({ article, onBack }: { article: RuntimeArticle; onBack: () => void }) {
+    const { title, category } = article.locales.zh;
+
+    return (
+        <article lang="zh" className="mx-auto max-w-4xl px-6 py-10 text-zinc-900 dark:text-zinc-100">
+            <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 hover:bg-zinc-500/10">
+                <ArrowLeft size={18} /> 返回
+            </button>
+            <header className="mb-6 border-b border-current/15 pb-6">
+                <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-300">
+                    {category} · <time dateTime={article.occurredAt}>{article.displayDate ?? article.occurredAt.slice(0, 10)}</time>
+                </p>
+                <h1 className="text-3xl font-bold leading-snug md:text-4xl">{title}</h1>
+            </header>
+            <RuntimeArticleContent article={article} />
+        </article>
+    );
+}
 
 interface NewsDetailViewProps {
     news: NewsItem | null;

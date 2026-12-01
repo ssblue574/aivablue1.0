@@ -1,7 +1,9 @@
-import type { Card } from './ResearchCards';
-import { isWithinEditorialWindow, type PublicEditorialEntry } from '../data/publicEditorial';
+import { Link } from 'react-router-dom';
+import type { Card, RuntimeArticle } from './ResearchCards';
+import { RuntimeArticleContent } from './NewsDetailView';
+import { isWithinEditorialWindow } from '../data/publicEditorial';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { ChevronRight, ArrowUpRight, Clock, Calendar, ExternalLink, Radar, Rocket, Brain, Sparkles, Globe, Zap, Users, Eye, Radio, Target, Lightbulb, Award, Play, ChevronDown, ShoppingBag, History, User, Star, Search, X, ArrowUp, Mail, Building2, Briefcase, Newspaper, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
+import { ChevronRight, ArrowUpRight, Calendar, ExternalLink, Radar, Brain, Sparkles, Globe, Zap, Users, Eye, Radio, Target, Lightbulb, Play, ChevronDown, ShoppingBag, History, User, Search, X, ArrowUp, Mail, Building2, Briefcase, Newspaper, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
 import { clsx } from 'clsx';
 import { AppView, NewsItem, Product } from '../data';
 import { useTheme } from '../ThemeContext';
@@ -19,7 +21,7 @@ interface HomeViewProps {
     setView: (view: AppView) => void;
     cards?: readonly Card[];
     newsFeed?: readonly NewsItem[];
-    publicEditorial?: readonly PublicEditorialEntry[];
+    runtimeArticles?: readonly RuntimeArticle[];
     onViewNews: (news: NewsItem) => void;
     milestones: Product[];
     onViewProduct?: (product: Product) => void;
@@ -27,7 +29,8 @@ interface HomeViewProps {
 }
 
 const noNews: readonly NewsItem[] = [];
-const noPublicEditorial: readonly PublicEditorialEntry[] = [];
+const noRuntimeArticles: readonly RuntimeArticle[] = [];
+const EDITORIAL_PREVIEW_LIMIT = 7;
 
 type ClassicDisplayFields = {
     year?: string;
@@ -81,7 +84,29 @@ function isMilestoneArticle(article: NewsItem) {
     return article.category === 'Milestone' || article.category === '里程碑';
 }
 
-export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed = noNews, publicEditorial = noPublicEditorial, onViewNews, milestones, onViewProduct, minimalUI = false }) => {
+function RuntimeArticleGrid({ articles }: { articles: readonly RuntimeArticle[] }) {
+    return (
+        <div className="grid gap-4 lg:grid-cols-2">
+            {articles.map(article => (
+                <GlassmorphicCard key={article.id} hoverEffect="lift" className={articles.length === 1 ? 'lg:col-span-2' : ''}>
+                    <article lang="zh" className="p-4 text-sm text-zinc-700 dark:text-zinc-300 sm:p-6">
+                        <p className="mb-2 text-xs">
+                            {article.locales.zh.category} · <time dateTime={article.occurredAt}>{article.displayDate ?? article.occurredAt.slice(0, 10)}</time>
+                        </p>
+                        <h3 className="mb-3 text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100">
+                            <Link to={`/news/${article.id}`} className="hover:underline focus-visible:underline">
+                                {article.locales.zh.title} <ArrowUpRight size={14} className="inline" aria-hidden="true" />
+                            </Link>
+                        </h3>
+                        <RuntimeArticleContent article={article} />
+                    </article>
+                </GlassmorphicCard>
+            ))}
+        </div>
+    );
+}
+
+export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed = noNews, runtimeArticles = noRuntimeArticles, onViewNews, milestones, onViewProduct, minimalUI = false }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const minimal = minimalUI;
@@ -169,18 +194,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
     })) ?? [];
     const cardTotal = cards?.length.toLocaleString(t('home_date_format')) ?? '—';
     const now = Date.now();
-    const curatedIds = new Set(publicEditorial.map(({ news }) => news.id));
-    const recentNews = newsFeed.filter(item => !curatedIds.has(item.id) && isWithinEditorialWindow(Date.parse(item.date), now));
-    const recentMilestones = recentNews.filter(isMilestoneArticle);
-    const otherRecentNews = recentNews.filter(item => !isMilestoneArticle(item));
-    const startupStories = [
-        ...publicEditorial.filter(({ article }) => article.channel === 'startup').map(({ news }) => news),
-        ...otherRecentNews.filter(item => item.stage === 'startup'),
-    ];
-    const latestIntel = [
-        ...publicEditorial.filter(({ article }) => article.channel === 'frontier').map(({ news }) => news),
-        ...otherRecentNews.filter(item => item.stage !== 'startup'),
-    ];
+    const recentMilestones = newsFeed.filter(item => isMilestoneArticle(item) && isWithinEditorialWindow(Date.parse(item.date), now));
+    const recentArticles = runtimeArticles
+        .map(article => ({ article, occurredAt: Date.parse(article.occurredAt) }))
+        .filter(({ occurredAt }) => isWithinEditorialWindow(occurredAt, now))
+        .sort((a, b) => b.occurredAt - a.occurredAt)
+        .map(({ article }) => article);
+    const startupStories = recentArticles.filter(article => article.channel === 'startup');
+    const latestIntel = recentArticles.filter(article => article.channel === 'intel');
+    const visibleStartups = expandedStartups ? startupStories : startupStories.slice(0, EDITORIAL_PREVIEW_LIMIT);
+    const visibleIntel = expandedNews ? latestIntel : latestIntel.slice(0, EDITORIAL_PREVIEW_LIMIT);
 
     // Random 20 milestones for expansion support
     const isChinese = t('home_date_format') === 'zh-CN';
@@ -980,13 +1003,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                     "px-3 py-1 rounded-full text-xs font-medium",
                                     isDark ? "bg-[#FF4D00]/20 text-[#FF4D00]" : "bg-[#FF4D00]/10 text-[#FF4D00]"
                                 )}>
-                                    {expandedStartups ? startupStories.length : Math.min(startupStories.length, 7)} {t('home_date_format') === 'zh-CN' ? '个' : 'items'}
+                                    {visibleStartups.length} {t('home_date_format') === 'zh-CN' ? '个' : 'items'}
                                 </span>
                             </div>
                             <p className={clsx("text-sm", isDark ? "text-white/60" : "text-gray-600")}>
                                 {t('home_date_format') === 'zh-CN'
-                                    ? '聚焦近 90 天最值得关注的新品与项目，AI 智能推荐评分 80+ 的产品将突出显示'
-                                    : 'Highlights from the most interesting launches in the last 90 days. Products with AI recommendation score 80+ are highlighted'}
+                                    ? '聚焦近 90 天的初创项目与进展'
+                                    : 'Startup launches and developments from the last 90 days'}
                             </p>
                         </div>
                         <button
@@ -1002,178 +1025,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                         </button>
                     </div>
 
-                    {/* 初创雷达 - 左右分栏 + 展开后下方网格 */}
-                    <div className="flex flex-col lg:flex-row gap-4">
-                        {/* 左侧大卡片 - 始终显示 */}
-                        {startupStories.length > 0 && (
-                            <GlassmorphicCard
-                                hoverEffect="lift"
-                                borderGlow={true}
-                                className={clsx(
-                                    "group flex flex-col overflow-hidden cursor-pointer w-full lg:w-[40%] lg:flex-shrink-0 transition-all duration-300 hover:-translate-y-1",
-                                    "focus:outline-none focus:ring-2 focus:ring-[#FF4D00] focus:ring-offset-2 dark:focus:ring-offset-gray-900"
-                                )}
-                            >
-                                <article
-                                    onClick={() => onViewNews(startupStories[0])}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter' || e.key === ' ') {
-                                            e.preventDefault();
-                                            onViewNews(startupStories[0]);
-                                        }
-                                    }}
-                                    tabIndex={0}
-                                    aria-label={`${startupStories[0].title} - ${t('home_date_format') === 'zh-CN' ? '查看详情' : 'View details'}`}
-                                    className="flex flex-col h-full"
-                                >
-                                <div className="relative w-full">
-                                    <div style={{ aspectRatio: '4/3' }} className="overflow-hidden bg-gray-100 dark:bg-white/5">
-                                        <img
-                                            src={startupStories[0].imageUrl}
-                                            alt={startupStories[0].title}
-                                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                            loading="lazy"
-                                            onError={(e) => {
-                                                const target = e.target as HTMLImageElement;
-                                                target.style.display = 'none';
-                                                const fallback = target.parentElement?.querySelector('.image-fallback') as HTMLElement;
-                                                if (fallback) fallback.style.display = 'flex';
-                                            }}
-                                        />
-                                        <div className="image-fallback hidden absolute inset-0 items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800">
-                                            <Rocket size={32} className="text-gray-400 dark:text-gray-500" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className={clsx("p-4", isDark ? "bg-[#111]" : "bg-white")}>
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <span className="px-2 py-1 bg-[#FF4D00] text-white text-[10px] font-bold uppercase tracking-wider rounded flex items-center gap-1"><Rocket size={10} />{startupStories[0].category}</span>
-                                        <span className={clsx("text-[10px]", isDark ? "text-white/50" : "text-gray-500")}>{startupStories[0].date}</span>
-                                    </div>
-                                    <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#FF4D00] transition-colors", isDark ? "text-white" : "text-gray-900")}>{startupStories[0].title}</h3>
-                                    {curatedIds.has(startupStories[0].id) && <p className="text-xs mb-2">Aiva · AI 概念配图</p>}
-                                    <p className={clsx("text-xs sm:text-sm line-clamp-2 mb-3", isDark ? "text-white/60" : "text-gray-600")}>{startupStories[0].description}</p>
-                                    <div className="flex items-center justify-between pt-3 border-t border-dashed border-gray-200 dark:border-white/10">
-                                        <div className="flex items-center gap-2"><Zap size={14} className="text-[#FF4D00]" /><span className={clsx("text-xs font-medium", isDark ? "text-white/50" : "text-gray-500")}>{t('home_date_format') === 'zh-CN' ? '热门新品' : 'Hot Launch'}</span></div>
-                                        <span className={clsx("text-xs font-medium flex items-center gap-1", isDark ? "text-white/50 group-hover:text-[#FF4D00]" : "text-gray-500 group-hover:text-[#FF4D00]")}>{t('home_date_format') === 'zh-CN' ? '查看详情' : 'View'} <ArrowUpRight size={12} /></span>
-                                    </div>
-                                </div>
-                                </article>
-                            </GlassmorphicCard>
-                        )}
-                        {/* 右侧小卡片网格 - 默认6个，根据评分调整大小 */}
-                        <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 auto-rows-fr gap-3">
-                            {startupStories.slice(1, 7).map((item, index) => {
-                                const mobileHidden = index > 1 ? 'hidden sm:block' : '';
-                                const isValidHighScore = isHighScore(item.recommendScore);
-                                const sizeClass = isValidHighScore ? 'scale-110 z-10' : '';
-                                const borderClass = isValidHighScore ? 'ring-2 ring-[#FF4D00] ring-opacity-50' : '';
-                                return (
-                                    <div key={item.id} className={clsx("relative", mobileHidden)}>
-                                        <GlassmorphicCard
-                                            hoverEffect="glow"
-                                            borderGlow={isValidHighScore}
-                                            className={clsx(
-                                                "group overflow-hidden cursor-pointer w-full h-full transition-all duration-300 hover:-translate-y-1",
-                                                sizeClass,
-                                                borderClass
-                                            )}
-                                        >
-                                            <article
-                                                onClick={() => onViewNews(item)}
-                                                className="h-full flex flex-col"
-                                            >
-                                            <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                                <div style={{ aspectRatio: '3/2' }}>
-                                                    <img
-                                                        src={item.imageUrl}
-                                                        alt={item.title}
-                                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                                        loading="lazy"
-                                                        onError={(e) => {
-                                                            const target = e.target as HTMLImageElement;
-                                                            target.style.display = 'none';
-                                                            const fallback = target.parentElement?.parentElement?.querySelector('.image-fallback') as HTMLElement;
-                                                            if (fallback) fallback.style.display = 'flex';
-                                                        }}
-                                                    />
-                                                    <div className="image-fallback hidden absolute inset-0 items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800">
-                                                        <Rocket size={24} className="text-gray-400 dark:text-gray-500" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="p-2.5">
-                                                <div className="flex items-center gap-1.5 mb-1.5">
-                                                    <span className="px-1.5 py-0.5 bg-[#FF4D00] text-white text-[8px] font-bold uppercase rounded flex items-center gap-1"><Rocket size={8} />{item.category}</span>
-                                                    {item.recommendScore !== undefined && item.recommendScore >= 80 && (
-                                                        <span className="px-1.5 py-0.5 bg-[#FF4D00]/20 text-[#FF4D00] text-[8px] font-bold rounded flex items-center gap-0.5">
-                                                            <Star size={7} fill="currentColor" />
-                                                            {item.recommendScore}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <h3 className={clsx("text-[11px] sm:text-[12px] font-bold leading-snug line-clamp-2 group-hover:text-[#FF4D00] transition-colors mb-1", isDark ? "text-white" : "text-gray-900")}>{item.title}</h3>
-                                                <p className={clsx("text-[9px] line-clamp-2 mb-2 leading-snug", isDark ? "text-white/60" : "text-gray-600")}>{item.description}</p>
-                                                <div className="flex items-center gap-2 mt-2 pt-2 border-t border-dashed border-gray-100 dark:border-white/5">
-                                                    <div className="flex items-center gap-1 text-[9px] text-gray-400"><Clock size={9} /><span>{item.date}</span></div>
-                                                    <span className="text-gray-300 dark:text-white/20">·</span>
-                                                    <span className={clsx("text-[9px] font-medium flex items-center gap-0.5", isDark ? "text-[#FF4D00]/70" : "text-[#FF4D00]")}>{t('home_date_format') === 'zh-CN' ? '查看' : 'View'} <ArrowUpRight size={9} /></span>
-                                                </div>
-                                            </div>
-                                            </article>
-                                        </GlassmorphicCard>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </div>
-                    {/* 展开后：下方更多卡片，根据评分调整大小 */}
-                    {expandedStartups && startupStories.length > 7 && (
-                        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 auto-rows-fr gap-3">
-                            {startupStories.slice(7).map((item) => {
-                                const isValidHighScore = isHighScore(item.recommendScore);
-                                const sizeClass = isValidHighScore ? 'scale-110 z-10' : '';
-                                const borderClass = isValidHighScore ? 'ring-2 ring-[#FF4D00] ring-opacity-50' : '';
-                                return (
-                                    <div key={item.id} className="relative">
-                                        <GlassmorphicCard
-                                            hoverEffect="glow"
-                                            borderGlow={isValidHighScore}
-                                            className={clsx(
-                                                "group overflow-hidden cursor-pointer w-full h-full transition-all duration-300 hover:-translate-y-1",
-                                                sizeClass,
-                                                borderClass
-                                            )}
-                                        >
-                                            <article
-                                                onClick={() => onViewNews(item)}
-                                                className="h-full flex flex-col"
-                                            >
-                                            <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                                <div style={{ aspectRatio: '3/2' }}><img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
-                                            </div>
-                                            <div className="p-2.5">
-                                                <div className="flex items-center gap-1.5 mb-1">
-                                                    <span className="px-1.5 py-0.5 bg-[#FF4D00] text-white text-[8px] font-bold uppercase rounded flex items-center gap-1"><Rocket size={8} />{item.category}</span>
-                                                </div>
-                                                <h3 className={clsx("text-[11px] sm:text-[12px] font-bold leading-snug line-clamp-2 group-hover:text-[#FF4D00] transition-colors mb-1", isDark ? "text-white" : "text-gray-900")}>{item.title}</h3>
-                                                <p className={clsx("text-[9px] line-clamp-1 mb-2", isDark ? "text-white/60" : "text-gray-600")}>{item.description}</p>
-                                                <div className="flex items-center gap-2 mt-2 pt-2 border-t border-dashed border-gray-100 dark:border-white/5">
-                                                    <div className="flex items-center gap-1 text-[9px] text-gray-400"><Clock size={9} /><span>{item.date}</span></div>
-                                                    <span className="text-gray-300 dark:text-white/20">·</span>
-                                                    <span className={clsx("text-[9px] font-medium flex items-center gap-0.5", isDark ? "text-[#FF4D00]/70" : "text-[#FF4D00]")}>{t('home_date_format') === 'zh-CN' ? '查看' : 'View'} <ArrowUpRight size={9} /></span>
-                                                </div>
-                                            </div>
-                                            </article>
-                                        </GlassmorphicCard>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    )}
+                    <RuntimeArticleGrid articles={visibleStartups} />
 
                     {/* 展开/收起按钮 */}
-                    {startupStories.length > 7 && (
+                    {startupStories.length > EDITORIAL_PREVIEW_LIMIT && (
                         <button
                             onClick={() => setExpandedStartups(!expandedStartups)}
                             className={clsx(
@@ -1210,7 +1065,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                                         "px-3 py-1 rounded-full text-xs font-medium",
                                         isDark ? "bg-blue-500/20 text-blue-400" : "bg-blue-500/10 text-blue-600"
                                     )}>
-                                        {expandedNews ? latestIntel.length : Math.min(latestIntel.length, 7)} {t('home_date_format') === 'zh-CN' ? '条' : 'items'}
+                                        {visibleIntel.length} {t('home_date_format') === 'zh-CN' ? '条' : 'items'}
                                     </span>
                                 </div>
                                 <p className={clsx("text-sm", isDark ? "text-white/60" : "text-gray-600")}>
@@ -1228,113 +1083,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ t, setView, cards, newsFeed 
                             </div>
                         </div>
 
-                        {/* 深度情报 - 左右分栏 + 展开后下方网格 */}
-                        <div className="flex flex-col lg:flex-row gap-4">
-                            {/* 左侧大卡片 - 始终显示 */}
-                            {latestIntel.length > 0 && (
-                                <GlassmorphicCard
-                                    hoverEffect="lift"
-                                    borderGlow={true}
-                                    className="group overflow-hidden cursor-pointer w-full lg:w-[40%] lg:flex-shrink-0 transition-all duration-300 hover:-translate-y-1"
-                                >
-                                    <article onClick={() => onViewNews(latestIntel[0])} className="flex flex-col h-full">
-                                    <div className="relative w-full">
-                                        <div style={{ aspectRatio: '4/3' }} className="overflow-hidden bg-gray-100 dark:bg-white/5">
-                                            <img src={latestIntel[0].imageUrl} alt={latestIntel[0].title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                                        </div>
-                                    </div>
-                                    <div className={clsx("p-4", isDark ? "bg-[#111]" : "bg-white")}>
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <span className="px-2 py-1 bg-[#FF4D00] text-white text-[10px] font-bold rounded flex items-center gap-1"><Award size={10} />{t('home_date_format') === 'zh-CN' ? '头条' : 'Top'}</span>
-                                            <span className={clsx("px-2 py-1 text-[10px] rounded", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{latestIntel[0].category}</span>
-                                        </div>
-                                        <h3 className={clsx("text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-[#FF4D00] transition-colors", isDark ? "text-white" : "text-gray-900")}>{latestIntel[0].title}</h3>
-                                        {curatedIds.has(latestIntel[0].id) && <p className="text-xs mb-2">Aiva · AI 概念配图</p>}
-                                        <p className={clsx("text-xs sm:text-sm line-clamp-2 mb-3", isDark ? "text-white/60" : "text-gray-600")}>{latestIntel[0].description}</p>
-                                        <div className="flex items-center justify-between pt-3 border-t border-dashed border-gray-200 dark:border-white/10">
-                                            <div className="flex items-center gap-1.5 text-[10px] text-gray-400"><span className={clsx("font-medium", isDark ? "text-white/40" : "text-gray-500")}>{latestIntel[0].source}</span>{latestIntel[0].source && <span>·</span>}<span>{latestIntel[0].date}</span></div>
-                                            <span className={clsx("text-xs font-medium flex items-center gap-1", isDark ? "text-white/50 group-hover:text-[#FF4D00]" : "text-gray-500 group-hover:text-[#FF4D00]")}>{t('home_date_format') === 'zh-CN' ? '阅读' : 'Read'} <ArrowUpRight size={12} /></span>
-                                        </div>
-                                    </div>
-                                    </article>
-                                </GlassmorphicCard>
-                            )}
-                            {/* 右侧小卡片网格 - 默认6个 */}
-                            <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                {latestIntel.slice(1, 7).map((news, index) => {
-                                    const mobileHidden = index > 1 ? 'hidden sm:block' : '';
-                                    return (
-                                        <GlassmorphicCard
-                                            key={news.id}
-                                            hoverEffect="glow"
-                                            borderGlow={news.recommendScore !== undefined && news.recommendScore >= 80}
-                                            className={clsx("group overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1", mobileHidden)}
-                                        >
-                                            <article onClick={() => onViewNews(news)} className="h-full flex flex-col">
-                                            <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                                <div style={{ aspectRatio: '3/2' }}><img src={news.imageUrl} alt={news.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
-                                            </div>
-                                            <div className="p-2.5">
-                                                <div className="flex items-center gap-1.5 mb-1.5">
-                                                    <span className={clsx("px-1.5 py-0.5 rounded text-[8px] font-medium", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{news.category}</span>
-                                                    {news.recommendScore !== undefined && news.recommendScore >= 80 && (
-                                                        <span className="px-1.5 py-0.5 bg-[#FF4D00]/20 text-[#FF4D00] text-[8px] font-bold rounded flex items-center gap-0.5">
-                                                            <Star size={7} fill="currentColor" />
-                                                            {news.recommendScore}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <h3 className={clsx("text-[11px] sm:text-[12px] font-bold leading-snug line-clamp-2 group-hover:text-[#FF4D00] transition-colors mb-1", isDark ? "text-white" : "text-gray-900")}>{news.title}</h3>
-                                                <p className={clsx("text-[9px] line-clamp-2 mb-2 leading-snug", isDark ? "text-white/60" : "text-gray-600")}>{news.description}</p>
-                                                <div className="flex items-center gap-2 mt-2 pt-2 border-t border-dashed border-gray-100 dark:border-white/5">
-                                                    <span className={clsx("text-[9px] font-medium", isDark ? "text-white/50" : "text-gray-500")}>{news.source}</span>
-                                                    {news.source && <span className="text-gray-300 dark:text-white/20">·</span>}
-                                                    <span className="text-[9px] text-gray-400">{news.date}</span>
-                                                    <span className={clsx("ml-auto text-[9px] font-medium flex items-center gap-0.5", isDark ? "text-[#FF4D00]/70" : "text-[#FF4D00]")}><ArrowUpRight size={9} /></span>
-                                                </div>
-                                            </div>
-                                            </article>
-                                        </GlassmorphicCard>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                        {/* 展开后：下方更多卡片 */}
-                        {expandedNews && latestIntel.length > 7 && (
-                            <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                                {latestIntel.slice(7).map((news) => {
-                                    return (
-                                        <GlassmorphicCard
-                                            key={news.id}
-                                            hoverEffect="glow"
-                                            className="group overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1"
-                                        >
-                                            <article onClick={() => onViewNews(news)} className="h-full flex flex-col">
-                                            <div className="relative w-full overflow-hidden bg-gray-100 dark:bg-white/5">
-                                                <div style={{ aspectRatio: '3/2' }}><img src={news.imageUrl} alt={news.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" /></div>
-                                            </div>
-                                            <div className="p-2.5">
-                                                <div className="flex items-center gap-1.5 mb-1">
-                                                    <span className={clsx("px-1.5 py-0.5 rounded text-[8px] font-medium", isDark ? "bg-white/10 text-white/80" : "bg-gray-100 text-gray-700")}>{news.category}</span>
-                                                </div>
-                                                <h3 className={clsx("text-[11px] sm:text-[12px] font-bold leading-snug line-clamp-2 group-hover:text-[#FF4D00] transition-colors mb-1", isDark ? "text-white" : "text-gray-900")}>{news.title}</h3>
-                                                <p className={clsx("text-[9px] line-clamp-1 mb-2", isDark ? "text-white/60" : "text-gray-600")}>{news.description}</p>
-                                                <div className="flex items-center gap-2 mt-2 pt-2 border-t border-dashed border-gray-100 dark:border-white/5">
-                                                    <span className={clsx("text-[9px] font-medium", isDark ? "text-white/50" : "text-gray-500")}>{news.source}</span>
-                                                    {news.source && <span className="text-gray-300 dark:text-white/20">·</span>}
-                                                    <span className="text-[9px] text-gray-400">{news.date}</span>
-                                                    <span className={clsx("ml-auto text-[9px] font-medium flex items-center gap-0.5", isDark ? "text-[#FF4D00]/70" : "text-[#FF4D00]")}><ArrowUpRight size={9} /></span>
-                                                </div>
-                                            </div>
-                                            </article>
-                                        </GlassmorphicCard>
-                                    );
-                                })}
-                            </div>
-                        )}
+                        <RuntimeArticleGrid articles={visibleIntel} />
 
                         {/* 展开/收起按钮 */}
-                        {latestIntel.length > 7 && (
+                        {latestIntel.length > EDITORIAL_PREVIEW_LIMIT && (
                             <button
                                 onClick={() => setExpandedNews(!expandedNews)}
                                 className={clsx(

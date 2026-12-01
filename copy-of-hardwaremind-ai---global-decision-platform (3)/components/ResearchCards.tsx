@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
-import type { NewsItem } from '../data';
 
 const states = ['概念', '可见', '可订', '可购'] as const;
 type CardState = typeof states[number];
@@ -21,7 +20,22 @@ export type Card = {
     featured?: { title: string; badge: '海外可购' | '中国未上市' } | null;
 };
 
-export type RuntimeArticle = NewsItem & { channel?: 'frontier' | 'startup' | 'milestone' };
+export type RuntimeArticle = {
+    id: string;
+    channel: 'startup' | 'intel';
+    occurredAt: string;
+    displayDate?: string;
+    source: string;
+    sourceUrl: string;
+    locales: {
+        zh: {
+            title: string;
+            category: string;
+            body: string[];
+            insight: string;
+        };
+    };
+};
 
 export function useEditorialRuntime(enabled = true) {
     const [runtime, setRuntime] = useState<{ cards: Card[]; articles: RuntimeArticle[] }>();

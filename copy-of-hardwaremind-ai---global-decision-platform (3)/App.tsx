@@ -10,8 +10,8 @@ import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
-import { ResearchCardsHomeLink, ResearchCardsList, useEditorialRuntime } from './components/ResearchCards';
-import { NewsDetailView } from './components/NewsDetailView';
+import { ResearchCardsHomeLink, ResearchCardsList, useEditorialRuntime, type RuntimeArticle } from './components/ResearchCards';
+import { NewsDetailView, RuntimeArticleDetail } from './components/NewsDetailView';
 import { EditorialDepthView } from './components/EditorialDepthView';
 import { isPublicEditorialId, type PublicEditorialEntry } from './data/publicEditorial';
 import { usePublicEditorial } from './hooks/usePublicEditorial';
@@ -80,6 +80,8 @@ interface ProductDetailRouteProps {
 
 interface NewsDetailRouteProps {
   newsFeed: NewsItem[];
+  runtimeArticles?: readonly RuntimeArticle[];
+  runtimeError: boolean;
   publicEditorial: PublicEditorialEntry[];
   t: (key: any) => string;
   lang: Language;
@@ -136,9 +138,15 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   );
 };
 
-const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, publicEditorial, t, lang }) => {
+const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, runtimeArticles, runtimeError, publicEditorial, t, lang }) => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const goBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/');
+  };
+  const runtimeArticle = runtimeArticles?.find(article => article.id === id);
+  if (runtimeArticle) return <RuntimeArticleDetail article={runtimeArticle} onBack={goBack} />;
   const edition = publicEditorial.find(item => item.news.id === id);
   if (edition) return (
     <div className="public-editorial">
@@ -154,6 +162,7 @@ const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, publicEdito
   const news = newsFeed.find(n => n.id === id);
 
   if (!news) {
+    if (!runtimeArticles && !runtimeError) return <p role="status" className="p-6">{lang === 'zh' ? '正在加载文章…' : 'Loading article…'}</p>;
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
         <h2 className="text-2xl font-bold mb-4">{lang === 'zh' ? '新闻未找到' : 'News Not Found'}</h2>
@@ -167,10 +176,7 @@ const NewsDetailRoute: React.FC<NewsDetailRouteProps> = ({ newsFeed, publicEdito
   return (
     <NewsDetailView
       news={news}
-      onBack={() => {
-        if (window.history.length > 1) navigate(-1);
-        else navigate('/');
-      }}
+      onBack={goBack}
       t={t}
       lang={lang}
     />
@@ -393,7 +399,7 @@ const AppContent: React.FC = () => {
     syncStatus, lastSynced
   } = useAppLogic(lang, t, toast);
   const publicEditorial = usePublicEditorial();
-  const { cards: editorialCards, articles: runtimeArticles } = useEditorialRuntime(
+  const { cards: editorialCards, articles: runtimeArticles, error: runtimeError } = useEditorialRuntime(
     location.pathname === '/' || location.pathname.startsWith('/news/'),
   );
 
@@ -761,7 +767,7 @@ const AppContent: React.FC = () => {
                     setView={(v) => navigate(v === AppView.HOME ? '/' : `/${v.toLowerCase()}`)}
                     cards={editorialCards}
                     newsFeed={newsFeed}
-                    publicEditorial={publicEditorial}
+                    runtimeArticles={runtimeArticles}
                     onViewNews={(news) => navigate(`/news/${news.id}`)}
                     milestones={milestones}
                     onViewProduct={handleViewProduct}
@@ -921,7 +927,9 @@ const AppContent: React.FC = () => {
               {/* Dynamic News Detail Route - Supports /news/:id */}
               <Route path="/news/:id" element={
                 <NewsDetailRoute
-                  newsFeed={runtimeArticles?.concat(newsFeed) ?? newsFeed}
+                  newsFeed={newsFeed}
+                  runtimeArticles={runtimeArticles}
+                  runtimeError={runtimeError}
                   publicEditorial={publicEditorial}
                   t={t}
                   lang={lang}
