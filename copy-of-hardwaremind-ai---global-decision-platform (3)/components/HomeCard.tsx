@@ -54,6 +54,38 @@ export function hasHomeVisual(item: HomeItem) {
     return Boolean(localImage(item.image) || item.figure?.svg);
 }
 
+function sourceDomain(raw: string | null | undefined) {
+    if (!raw) return undefined;
+    try {
+        const url = new URL(raw);
+        return /^https?:$/.test(url.protocol) ? url.hostname.replace(/^www\./i, '') : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+function cardFooter(item: HomeItem) {
+    const domain = sourceDomain(item.article?.sourceUrl ?? item.card?.sourceUrl);
+    const source = domain && domain.toLowerCase() !== item.brand.trim().toLowerCase() ? domain : undefined;
+
+    if (item.article) {
+        const body = item.article.locales.zh.body;
+        const hasFigure = body.some(block => block.kind === 'figure' && block.svg.trim());
+        const shortRead = body.length > 0 && body.length <= 2 && body.every(block => block.kind === 'paragraph');
+        return { detail: source, action: hasFigure ? '看图文' : shortRead ? '读速览' : '读全文' };
+    }
+
+    const card = item.card;
+    const market = card?.market?.trim();
+    const knownMarket = market && !/^(未知|未核实|未核|待核|—|-)$/.test(market) ? market : undefined;
+    const price = card?.price;
+    const priced = price && price.currency?.trim() && Number.isFinite(price.value) && price.value > 0
+        ? displayPrice(price)
+        : undefined;
+    const detail = [knownMarket, card?.state].filter(Boolean).join(' · ') || priced || source;
+    return { detail, action: item.section === 'classic' ? '看档案' : '看产品信息' };
+}
+
 type HomeCardProps = { item: HomeItem; variant: 'hero' | 'compact'; rail?: boolean; loadImage?: boolean }
     | { item: HomeItem & { card: RuntimeCard }; variant: 'row'; listKey?: string; onOpen?: MouseEventHandler<HTMLAnchorElement> };
 
@@ -133,6 +165,9 @@ export function HomeCard(props: HomeCardProps) {
         );
     }
 
+    const footer = cardFooter(item);
+    const action = opened ? '收起' : footer.action;
+
     return (
         <article data-home-card={variant} data-card-id={item.id} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
             <div className="relative flex flex-1 flex-col">
@@ -150,15 +185,17 @@ export function HomeCard(props: HomeCardProps) {
                         {item.title}
                     </h3>
                     <p className={clsx('mb-3 mt-1 line-clamp-2 text-zinc-600 dark:text-zinc-300', hero ? 'text-sm' : 'text-[11px]')}>{item.desc}</p>
-                    <div className="mt-auto flex items-center justify-between gap-1 border-t border-dashed border-zinc-200 pt-2 text-[10px] text-zinc-600 dark:border-white/10 dark:text-zinc-300">
-                        <span className="flex min-w-0 items-center gap-1.5"><Icon className="shrink-0 text-[#8B5CF6]" size={hero ? 14 : 12} aria-hidden="true" /><span className="truncate">{homeSectionNames[item.section]}</span></span>
-                        <span className="flex shrink-0 items-center gap-0.5 text-violet-700 dark:text-violet-300">{opened ? '收起' : '了解更多'}<ArrowUpRight size={12} aria-hidden="true" /></span>
+                    <div data-card-footer="" className="mt-auto flex items-center gap-2 border-t border-dashed border-zinc-200 pt-2 text-[10px] text-zinc-600 dark:border-white/10 dark:text-zinc-300">
+                        {footer.detail && <span data-card-footer-detail="" className="min-w-0 truncate" title={footer.detail}>{footer.detail}</span>}
+                        <span className="ml-auto flex shrink-0 items-center gap-0.5 text-violet-700 dark:text-violet-300">
+                            {action}<ArrowUpRight size={12} aria-hidden="true" />
+                        </span>
                     </div>
                 </div>
                 {item.article ? <Link to={`/news/${encodeURIComponent(item.id)}`}
-                    aria-label={`了解更多：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
+                    aria-label={`${action}：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
                 <button type="button" className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]"
-                    aria-expanded={opened} aria-controls={detailsId} aria-label={`${opened ? '收起' : '了解更多'}：${item.title}`}
+                    aria-expanded={opened} aria-controls={detailsId} aria-label={`${action}：${item.title}`}
                     onClick={() => setOpened(value => !value)} />}
             </div>
             <div id={detailsId} hidden={!opened} className="border-t border-zinc-200 p-4 text-sm text-zinc-700 dark:border-white/10 dark:text-zinc-200">
