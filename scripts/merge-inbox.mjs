@@ -279,6 +279,28 @@ async function main() {
       continue;
     }
 
+    // story：不新增卡，只给已有卡补故事章节 / 规格 / 价格
+    if (entry.channel === 'story') {
+      const target = rt.cards.find((c) => c && c.id === entry.id);
+      if (!target) {
+        rejected.push({ file, reason: `story 目标卡不存在：${entry.id}` });
+        console.log(`REJ  ${file} :: story 目标卡不存在`);
+        continue;
+      }
+      const patch = {};
+      for (const key of ['story', 'specs', 'price', 'gist']) {
+        if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];
+      }
+      if (!Object.keys(patch).length) {
+        rejected.push({ file, reason: 'story 条目没有任何可写字段' });
+        console.log(`REJ  ${file} :: 无可写字段`);
+        continue;
+      }
+      accepted.push({ file, kind: 'story', id: entry.id, patch });
+      console.log(`OK   ${file} -> patch ${entry.id} (${Object.keys(patch).join('/')})`);
+      continue;
+    }
+
     try {
       const item = await build(entry);
       if (seenIds.has(item.id)) throw new Error(`id 重复：${item.id}`);
@@ -306,8 +328,15 @@ async function main() {
   await fsp.mkdir(BACKUP_DIR, { recursive: true });
   await fsp.copyFile(RUNTIME, path.join(BACKUP_DIR, `${today()}-editorial-runtime.json`));
 
-  const newCards = accepted.filter((a) => a.item.kind === 'product').map((a) => a.item);
-  const newArticles = accepted.filter((a) => a.item.kind !== 'product').map((a) => a.item);
+  // 先给已有卡打 story / specs / price 补丁，再前置新卡
+  const storyPatches = accepted.filter((a) => a.kind === 'story');
+  for (const sp of storyPatches) {
+    const target = rt.cards.find((c) => c && c.id === sp.id);
+    if (target) Object.assign(target, sp.patch);
+  }
+
+  const newCards = accepted.filter((a) => a.item && a.item.kind === 'product').map((a) => a.item);
+  const newArticles = accepted.filter((a) => a.item && a.item.kind !== 'product').map((a) => a.item);
 
   rt.cards = [...newCards, ...rt.cards];
   rt.articles = [...newArticles, ...rt.articles];
@@ -333,14 +362,15 @@ async function main() {
     articles: newArticles.length,
     rejected: rejected.length,
     skipped: skipped.length,
-    acceptedIds: accepted.map((a) => a.item.id),
+    acceptedIds: accepted.map((a) => (a.item ? a.item.id : a.id)),
+    storyPatches: storyPatches.length,
     rejectedDetail: rejected,
     totals: { cards: rt.cards.length, articles: rt.articles.length, classics: (rt.classics || []).length },
   };
   await fsp.writeFile(REPORT, JSON.stringify(report, null, 2));
 
   console.log(
-    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 拒绝 ${rejected.length} 条 / 探针跳过 ${skipped.length} 条` +
+    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 故事补丁 ${storyPatches.length} 条 / 拒绝 ${rejected.length} 条 / 探针跳过 ${skipped.length} 条` +
       `\n入库后总量：cards ${rt.cards.length}，articles ${rt.articles.length}`,
   );
   if (rejected.length) {
