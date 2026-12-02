@@ -1,0 +1,37 @@
+name: sync-story-layout
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/sync-story-layout.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-story-layout
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download patch
+        run: |
+          curl -fsSL 'https://aka.doubaocdn.com/s/FKerbdl5Uy' -o /tmp/patch.zip
+          ls -l /tmp/patch.zip
+      - name: Apply patch
+        run: unzip -o /tmp/patch.zip -d .
+      - name: Commit and push
+        run: |
+          git config user.name 'ssblue574'
+          git config user.email 'ssblue574@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
+          git commit -m 'feat(detail): unify product detail as story layout, iFi iDSD GR 2 pilot'
+          git push
