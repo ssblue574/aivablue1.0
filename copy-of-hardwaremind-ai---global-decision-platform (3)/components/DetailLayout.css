@@ -98,3 +98,76 @@
 }
 .detail-product-grid.image-only { grid-template-columns: minmax(0, 520px); }
 .detail-spec-link { color: var(--detail-accent); }
+
+/* ---- 产品故事版式（由 card.story 驱动） ---- */
+.story-hero, .story-chapters {
+  background: #0a0b0d;
+  color: #f4f4f6;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.story-hero { padding: 34px 40px 40px; margin-top: 18px; }
+.story-brandline {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #838894;
+}
+.story-brand { font-weight: 600; color: #cfd3db; letter-spacing: 0.28em; }
+.story-hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 46px; align-items: center; margin-top: 22px;
+}
+.story-shot {
+  position: relative;
+  background: #ffffff; border-radius: 10px; padding: 20px;
+  display: flex; align-items: center; justify-content: center; min-height: 240px;
+}
+.story-shot-label {
+  position: absolute; inset: auto 10px 8px auto;
+  font-size: 10px; color: #6b7280; background: #eef0f4; padding: 1px 6px; border-radius: 3px;
+}
+.story-stamp { margin: 16px 0 0; font-size: 11px; color: #6f7480; letter-spacing: 0.06em; }
+.story-editor { margin-top: 30px; }
+.story-shot img { display: block; width: 100%; max-width: 420px; height: auto; object-fit: contain; }
+.story-shot-empty { font-size: 12px; color: #9aa0ab; }
+.story-intro h1 { font-size: 32px; line-height: 1.3; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.story-opening { margin: 16px 0 0; font-size: 15px; line-height: 1.85; color: #b6bbc5; }
+.story-hero-facts {
+  display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 26px 0 0;
+  padding-top: 18px; border-top: 1px solid #23262c;
+}
+.story-hero-facts dt { font-size: 11px; color: #7b818d; letter-spacing: 0.08em; }
+.story-hero-facts dd { margin: 5px 0 0; font-size: 16px; font-weight: 600; color: #f4f4f6; }
+
+.story-chapters { margin-top: 10px; }
+.story-chapter { padding: 42px 40px; border-bottom: 1px solid #1b1e23; }
+.story-chapter:last-child { border-bottom: 0; }
+.story-kicker { margin: 0; font-size: 11px; letter-spacing: 0.22em; color: #6f7480; text-transform: uppercase; }
+.story-chapter h2 {
+  margin: 14px 0 14px; font-size: 30px; line-height: 1.35; font-weight: 600; color: #ffffff;
+  letter-spacing: -0.01em;
+}
+.story-body { margin: 0; font-size: 14px; line-height: 1.95; color: #a7acb7; max-width: 640px; }
+.story-facts { display: flex; flex-wrap: wrap; gap: 16px 54px; margin: 28px 0 0; }
+.story-facts dt { font-size: 26px; font-weight: 600; color: #ffffff; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.story-facts dd { margin: 6px 0 0; font-size: 11px; color: #7b818d; letter-spacing: 0.06em; }
+
+.story-specs { margin-top: 40px; }
+.story-specs h2 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
+.story-specs dl { margin: 0; border-top: 1px solid var(--detail-rule); }
+.story-specs dl > div {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid var(--detail-rule);
+}
+.story-specs dt { color: var(--detail-muted); font-size: 13px; }
+.story-specs dd { margin: 0; font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .story-hero { padding: 26px 22px 30px; }
+  .story-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .story-intro h1 { font-size: 25px; }
+  .story-chapter { padding: 30px 22px; }
+  .story-chapter h2 { font-size: 23px; }
+  .story-facts { gap: 16px 30px; }
+  .story-facts dt { font-size: 21px; }
+  .story-specs dl > div { grid-template-columns: 110px minmax(0, 1fr); }
+}

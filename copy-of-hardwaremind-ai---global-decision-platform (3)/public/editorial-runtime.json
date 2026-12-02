@@ -169,14 +169,110 @@
       "occurredAt": "2026-11-29",
       "image": "/images/cards/68815059aec5163c.webp",
       "market": "英国（直营）",
-      "price": null,
+      "price": {
+        "value": 529,
+        "currency": "GBP",
+        "type": "官方售价"
+      },
       "channel": "intel",
       "kind": "catalog",
       "category": "音频设备",
       "state": "在售",
       "risk": "续航与充电时长受使用方式影响。配套 App 的平台支持有限，批次质量与维修统计缺失。",
       "gap": "独立购用证据待补。",
-      "imageStatus": "real"
+      "imageStatus": "real",
+      "specs": [
+        {
+          "label": "DAC 芯片",
+          "value": "Burr-Brown PCM1795 · XMOS XU316"
+        },
+        {
+          "label": "输出功率",
+          "value": "6.94V / 1,513mW @32Ω（平衡）；8.60V / 119mW @600Ω（平衡）"
+        },
+        {
+          "label": "蓝牙编码",
+          "value": "5.4 · aptX Lossless / aptX Adaptive / LDAC / LHDC / AAC / SBC"
+        },
+        {
+          "label": "数字输入",
+          "value": "USB-C ×1；S/PDIF（光纤、同轴）×1；蓝牙 5.4"
+        },
+        {
+          "label": "耳机输出",
+          "value": "4.4mm 平衡 ×1；3.5mm S-Balanced ×1"
+        },
+        {
+          "label": "电池与机身",
+          "value": "4,900mAh 锂聚合物，约 7 小时；141 × 75 × 19mm / 268g"
+        }
+      ],
+      "story": {
+        "brandLine": "iFi · iDSD GR 2",
+        "opening": "xDSD Gryphon 的继任者：换了 DAC 芯片，加了彩色触控屏，推力又往上抬了一半。",
+        "chapters": [
+          {
+            "kicker": "01 — 点亮",
+            "title": "屏幕一亮，码率就在眼前。",
+            "body": "正面 2.3 英寸 OLED 彩色触屏同时显示音量、PCM 采样率与滤波模式，耳机、蓝牙、电量状态排在旁边。核心设置直接在屏上点，不用再一层层翻菜单。",
+            "facts": [
+              {
+                "label": "屏幕",
+                "value": "2.3 英寸 OLED 触控"
+              },
+              {
+                "label": "最高解码",
+                "value": "PCM 768kHz / DSD512"
+              }
+            ]
+          },
+          {
+            "kicker": "02 — 推力",
+            "title": "难推的耳机，也留出余量。",
+            "body": "换成电流输出的 PCM1795 之后，模拟输出级重做成全平衡，运放用 Class A，iEMatch 改用低阻抗 MOSFET。平衡口在 32Ω 下做到 1,513mW，比上一代多出约五成。",
+            "facts": [
+              {
+                "label": "平衡输出 @32Ω",
+                "value": "1,513mW"
+              },
+              {
+                "label": "平衡输出 @600Ω",
+                "value": "119mW"
+              }
+            ]
+          },
+          {
+            "kicker": "03 — 无线",
+            "title": "蓝牙第一次接近有线。",
+            "body": "蓝牙 5.4 配上 aptX Lossless，无线可以跑满 CD 规格的 44.1kHz/16bit 无损；需要更高码率时退回 LDAC，最高 990kbps。",
+            "facts": [
+              {
+                "label": "蓝牙",
+                "value": "5.4 / aptX Lossless"
+              },
+              {
+                "label": "LDAC 码率",
+                "value": "990kbps"
+              }
+            ]
+          },
+          {
+            "kicker": "04 — 供电",
+            "title": "插着电，也不必一直喂电池。",
+            "body": "混合供电先吃外接电源，峰值不够时才从电池补，需求降下来又自动切回外接。4,900mAh 电池约 7 小时，USB-C 5V/1.8A 充电约 3.5 小时。",
+            "facts": [
+              {
+                "label": "电池容量",
+                "value": "4,900mAh"
+              },
+              {
+                "label": "续航",
+                "value": "约 7 小时"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "0dfc005651b4390c",

@@ -25,7 +25,31 @@ assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    keys(card, 'id name gist source sourceUrl occurredAt channel kind category image imageStatus market price state risk gap' + (Object.hasOwn(card, 'marketDate') ? ' marketDate' : ''), card.id);
+    const optionalCardFields = ['marketDate', 'specs', 'story'].filter(key => Object.hasOwn(card, key));
+    keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
+        'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
+    if (Object.hasOwn(card, 'specs')) {
+        assert.ok(Array.isArray(card.specs) && card.specs.length > 0, card.id);
+        for (const spec of card.specs) {
+            keys(spec, 'label value', card.id);
+            assert.ok([spec.label, spec.value].every(value => hasText(value) && value.trim()), card.id);
+        }
+    }
+    if (Object.hasOwn(card, 'story')) {
+        const story = card.story;
+        keys(story, 'brandLine opening chapters', card.id);
+        assert.ok([story.brandLine, story.opening].every(value => hasText(value) && value.trim()), card.id);
+        assert.ok(Array.isArray(story.chapters) && story.chapters.length >= 2, card.id);
+        for (const chapter of story.chapters) {
+            keys(chapter, 'kicker title body facts', card.id);
+            assert.ok([chapter.kicker, chapter.title, chapter.body].every(value => hasText(value) && value.trim()), card.id);
+            assert.ok(Array.isArray(chapter.facts) && chapter.facts.length === 2, card.id);
+            for (const fact of chapter.facts) {
+                keys(fact, 'label value', card.id);
+                assert.ok([fact.label, fact.value].every(value => hasText(value) && value.trim()), card.id);
+            }
+        }
+    }
     if (Object.hasOwn(card, 'marketDate')) {
         const date = card.marketDate;
         assert.ok(date && typeof date === 'object' && card.market && card.kind !== 'classic', card.id);

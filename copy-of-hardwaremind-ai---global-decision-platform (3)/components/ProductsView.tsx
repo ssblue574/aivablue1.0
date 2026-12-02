@@ -1471,7 +1471,8 @@ function relatedProducts(card: RuntimeCard, catalog: RuntimeCard[]) {
 
 export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; catalog: RuntimeCard[] }) {
     const navigate = useNavigate();
-    const { state } = useLocation();
+    const { state, search } = useLocation();
+    const editorView = /(?:^|[?&])editor=1(?:&|$)/.test(search);
     const hasList = state?.fromDiscovery === true;
     const returnLabel = <><ArrowLeft size={16} aria-hidden="true" />返回发现新品</>;
     const [failedImages, setFailedImages] = useState<string[]>([]);
@@ -1480,47 +1481,69 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     const physicalImage = card.image?.startsWith('/images/') && !failedImages.includes(card.image) ? card.image : undefined;
     const kind = productFact(card.category);
     const marketDate = card.marketDate;
-    const dateSource = marketDate && sourceLink(marketDate.sourceUrl);
-    const specs = [
-        ['价格', card.price ? displayPrice({ ...card.price, type: productFact(card.price.type) ?? null }) : undefined],
-        ['来源', source ? <a className="detail-spec-link" href={source} target="_blank" rel="noreferrer">{publisher ?? '查看原始来源'} ↗</a> : publisher],
-        ['状态', productFact(card.state)],
-        ['市场', verifiedMarketLabel(card.market)],
-        [marketDate && marketDateLabel(marketDate.field), dateSource && marketDate
-            ? <a className="detail-spec-link" href={dateSource} target="_blank" rel="noreferrer"><time dateTime={marketDate.value}>{marketDate.value}</time> ↗</a> : undefined],
-        ['类别', kind],
-    ].filter(([, value]) => Boolean(value));
     const risk = productFact(card.risk);
     const gap = productFact(card.gap);
     const related = relatedProducts(card, catalog);
-    const hasDetails = specs.length > 0 || risk || gap;
+    const story = card.story;
+    const storySpecs = (card.specs ?? []).filter(spec => Boolean(productFact(spec.label) && productFact(spec.value)));
+    const heroFacts: [string, string][] = [];
+    if (card.price) heroFacts.push(['价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
+    const stateFact = productFact(card.state);
+    if (stateFact) heroFacts.push(['状态', stateFact]);
+    const marketFact = verifiedMarketLabel(card.market);
+    if (marketFact) heroFacts.push(['市场', marketFact]);
+    if (kind) heroFacts.push(['类别', kind]);
+    if (marketDate) heroFacts.push([marketDateLabel(marketDate.field), marketDate.value]);
     return (
         <article className="aiva-detail" lang="zh" data-product-layout="">
             {hasList
                 ? <button type="button" className="detail-back" onClick={() => navigate(-1)}>{returnLabel}</button>
                 : <Link to="/products" className="detail-back">{returnLabel}</Link>}
-            <header className="detail-heading">
-                {(publisher || card.occurredAt) && <div className="detail-kicker">
-                    {publisher && <span>{publisher}</span>}
-                    {card.occurredAt && <time dateTime={card.occurredAt}>记录日期 {card.occurredAt}</time>}
-                </div>}
-                <h1>{card.name}</h1>
-                {card.gist.trim() && <p className="detail-lead">{card.gist}</p>}
+            <header className="story-hero">
+                <div className="story-brandline">
+                    <span className="story-brand">AIVA</span>
+                    <span>{story?.brandLine ?? ([publisher, productFact(card.category)].filter(Boolean).join(' · ') || 'AIVA')}</span>
+                </div>
+                <div className="story-hero-grid">
+                    <div className="story-shot">
+                        {physicalImage
+                            ? <img src={physicalImage} alt={card.imageStatus === 'fallback' ? '' : card.name}
+                                onError={() => setFailedImages(images => [...images, physicalImage])} />
+                            : <span className="story-shot-empty">主图待补</span>}
+                        {card.imageStatus === 'fallback' && <span className="story-shot-label">示意图</span>}
+                    </div>
+                    <div className="story-intro">
+                        <h1>{card.name}</h1>
+                        <p className="story-opening">{story?.opening ?? card.gist}</p>
+                        {heroFacts.length > 0 && <dl className="story-hero-facts">
+                            {heroFacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                        </dl>}
+                        {card.occurredAt && <p className="story-stamp">记录日期 {card.occurredAt}</p>}
+                    </div>
+                </div>
             </header>
-            {(physicalImage || hasDetails) && <div className={`detail-product-grid${!physicalImage ? ' no-image' : !hasDetails ? ' image-only' : ''}`}>
-                {physicalImage && <div className="detail-product-media">
-                    <img src={physicalImage} alt={card.imageStatus === 'fallback' ? '' : card.name}
-                        onError={() => setFailedImages(images => [...images, physicalImage])} />
-                    {card.imageStatus === 'fallback' && <span className="detail-art-label">示意图</span>}
-                </div>}
-                {hasDetails && <div className="detail-product-info">
-                    {specs.length > 0 && <dl className="detail-specs" aria-label="产品信息">
-                        {specs.map(([label, value], i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}
+            {story && <div className="story-chapters">
+                {story.chapters.map((chapter, index) => <section className="story-chapter" key={`${index}-${chapter.kicker}`}>
+                    <p className="story-kicker">{chapter.kicker}</p>
+                    <h2>{chapter.title}</h2>
+                    <p className="story-body">{chapter.body}</p>
+                    {chapter.facts.length > 0 && <dl className="story-facts">
+                        {chapter.facts.map(fact => <div key={fact.label}>
+                            <dt>{fact.value}</dt>
+                            <dd>{fact.label}</dd>
+                        </div>)}
                     </dl>}
-                    {risk && <section className="detail-panel"><h2>风险</h2><p>{risk}</p></section>}
-                    {gap && <section className="detail-panel"><h2>待核缺口</h2><p>{gap}</p></section>}
-                </div>}
+                </section>)}
             </div>}
+            {storySpecs.length > 0 && <section className="story-specs">
+                <h2>规格</h2>
+                <dl>{storySpecs.map(spec => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
+                {source && <a className="detail-source" href={source} target="_blank" rel="noreferrer">规格出处：{publisher ?? '原始来源'} ↗</a>}
+            </section>}
+            {editorView && (risk || gap) && <section className="detail-panel story-editor">
+                {risk && <><h2>风险（编辑）</h2><p>{risk}</p></>}
+                {gap && <><h2>待核缺口（编辑）</h2><p>{gap}</p></>}
+            </section>}
             {related.length > 0 && <section className="detail-related" aria-label="同类可对比">
                 <h2>同类可对比</h2>
                 <ul>{related.map(item => <li key={item.id}><Link to={`/products/${encodeURIComponent(item.id)}`}>
