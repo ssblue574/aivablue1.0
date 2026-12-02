@@ -114,6 +114,38 @@ async function localizeImage(url, id) {
   return `/images/cards/${id}.webp`;
 }
 
+/**
+ * 价格统一成运行时结构 { value, currency, type } | null
+ * 前端 displayPrice() 直接读 price.value，拿到裸数字会抛异常把首页整块渲染打挂，
+ * 所以这里必须始终输出对象或 null，绝不输出数字。
+ * - 对象：沿用原字段
+ * - 裸数字/数字串：只保留金额，币种与类型留空
+ * - 「未披露」「待核」「—」等文字：视为 null，不算错误
+ */
+function normalizePrice(raw) {
+  const UNKNOWN = /^(未披露|未公开|待核|未知|暂无|无|—|-|n\/a|na|tbd)$/i;
+  if (raw === null || raw === undefined) return null;
+
+  if (typeof raw === 'object' && !Array.isArray(raw)) {
+    const value = Number(raw.value);
+    if (!Number.isFinite(value) || value <= 0) return null;
+    const currency = typeof raw.currency === 'string' && /^[A-Z]{3}$/.test(raw.currency.trim())
+      ? raw.currency.trim()
+      : null;
+    const type = typeof raw.type === 'string' && raw.type.trim() ? raw.type.trim() : null;
+    return { value, currency, type };
+  }
+
+  if (typeof raw === 'string' && UNKNOWN.test(raw.trim())) return null;
+  if (typeof raw === 'string' && !raw.trim()) return null;
+
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error(`price 非法：${JSON.stringify(raw)}`);
+  }
+  return { value, currency: null, type: null };
+}
+
 /** 单条 inbox 记录 → runtime 条目 */
 async function build(entry) {
   const id = String(entry.id || '').trim();
@@ -130,10 +162,7 @@ async function build(entry) {
     if (miss.length) throw new Error(`产品卡缺字段：${miss.join(', ')}`);
     const vs = Array.isArray(entry.verifiedSources) ? entry.verifiedSources.filter(Boolean) : [];
     if (vs.length < 1) throw new Error('产品卡至少需要 1 条 verifiedSources');
-    let price = entry.price;
-    if (price && typeof price === 'object') price = price.value ?? null;
-    price = price === null || price === undefined || price === '' ? null : Number(price);
-    if (price !== null && (!Number.isFinite(price) || price <= 0)) throw new Error(`price 非法：${JSON.stringify(entry.price)}`);
+    const price = normalizePrice(entry.price);
 
     return {
       id,
@@ -208,6 +237,7 @@ async function build(entry) {
 async function main() {
   const rejected = [];
   const accepted = [];
+  const skipped = [];
 
   let files = [];
   try {
@@ -242,6 +272,13 @@ async function main() {
       rejected.push({ file, reason: `JSON 解析失败：${e.message}` });
       continue;
     }
+
+    // 探针只验证写入通道，不参与发布，也不占用拒绝队列
+    if (entry.channel === 'probe') {
+      skipped.push(file);
+      continue;
+    }
+
     try {
       const item = await build(entry);
       if (seenIds.has(item.id)) throw new Error(`id 重复：${item.id}`);
@@ -260,7 +297,7 @@ async function main() {
     console.log('本轮 0 条通过，不写库');
     await fsp.writeFile(
       REPORT,
-      JSON.stringify({ at: nowISO(), accepted: 0, rejected: rejected.length, rejectedDetail: rejected }, null, 2),
+      JSON.stringify({ at: nowISO(), accepted: 0, rejected: rejected.length, skipped: skipped.length, rejectedDetail: rejected }, null, 2),
     );
     return;
   }
@@ -295,6 +332,7 @@ async function main() {
     cards: newCards.length,
     articles: newArticles.length,
     rejected: rejected.length,
+    skipped: skipped.length,
     acceptedIds: accepted.map((a) => a.item.id),
     rejectedDetail: rejected,
     totals: { cards: rt.cards.length, articles: rt.articles.length, classics: (rt.classics || []).length },
@@ -302,7 +340,7 @@ async function main() {
   await fsp.writeFile(REPORT, JSON.stringify(report, null, 2));
 
   console.log(
-    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 拒绝 ${rejected.length} 条` +
+    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 拒绝 ${rejected.length} 条 / 探针跳过 ${skipped.length} 条` +
       `\n入库后总量：cards ${rt.cards.length}，articles ${rt.articles.length}`,
   );
   if (rejected.length) {
