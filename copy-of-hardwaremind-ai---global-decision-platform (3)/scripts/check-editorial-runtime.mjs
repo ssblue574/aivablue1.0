@@ -49,7 +49,8 @@ for (const card of cards) {
     }
 }
 for (const article of articles) {
-    keys(article, 'id channel occurredAt displayDate source sourceUrl locales image imageStatus', article.id);
+    keys(article, 'id channel occurredAt displayDate source sourceUrl locales image imageStatus' + (Object.hasOwn(article, 'gap') ? ' gap' : ''), article.id);
+    if (Object.hasOwn(article, 'gap')) assert.ok(hasText(article.gap) && article.gap.trim(), article.id);
     checkImage(article);
     assert.ok(article.id && ['startup', 'intel'].includes(article.channel), article.id);
     assert.ok([article.occurredAt, article.displayDate, article.source].every(hasText) && nullableText(article.sourceUrl), article.id);
