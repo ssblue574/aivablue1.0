@@ -1547,7 +1547,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
             {related.length > 0 && <section className="detail-related" aria-label="同类可对比">
                 <h2>同类可对比</h2>
                 <ul>{related.map(item => <li key={item.id}><Link to={`/products/${encodeURIComponent(item.id)}`}>
-                    {item.imageStatus === 'real' && item.image?.startsWith('/images/') && !failedImages.includes(item.image) && <img src={item.image} alt="" loading="lazy"
+                    {item.image?.startsWith('/images/') && !failedImages.includes(item.image) && <img src={item.image} alt="" loading="lazy"
                         onError={() => setFailedImages(images => [...images, item.image])} />}
                     <span>{item.name}</span>
                 </Link></li>)}</ul>
