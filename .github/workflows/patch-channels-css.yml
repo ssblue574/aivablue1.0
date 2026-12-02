@@ -1,0 +1,55 @@
+name: patch-channels-css
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/patch-channels-css.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          p = 'copy-of-hardwaremind-ai---global-decision-platform (3)/components/DetailLayout.css'
+          s = open(p, encoding='utf-8').read()
+          i = s.index('/* 购买渠道')
+          new = """/* 购买渠道（浅底，跟随规格表） */
+          .story-channels { margin: 0 auto; max-width: 1180px; padding: 0 24px 56px; }
+          .story-channels-head { border-top: 1px solid #e6e8eb; padding-top: 32px; margin-bottom: 18px; }
+          .story-channels-head span { display: block; font-size: 12px; letter-spacing: .18em; color: #6b7280; margin-bottom: 8px; }
+          .story-channels-head h2 { margin: 0; font-size: 24px; font-weight: 500; color: #111315; }
+          .story-channel-table { border-top: 1px solid #e6e8eb; }
+          .story-channel-row { display: grid; grid-template-columns: 1.2fr .8fr 1.4fr 1.4fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e6e8eb; font-size: 13px; line-height: 1.6; color: #4b5058; }
+          .story-channel-row.is-head { font-size: 11px; letter-spacing: .12em; color: #8b9097; }
+          .story-channel-name { display: flex; flex-direction: column; gap: 4px; color: #111315; }
+          .story-channel-name a { color: #111315; text-decoration: none; border-bottom: 1px solid #c9ccd2; }
+          .story-channel-name em { font-style: normal; font-size: 11px; color: #8b9097; }
+          .story-channel-price { color: #111315; font-variant-numeric: tabular-nums; }
+          .story-channels-note { margin-top: 12px; font-size: 11px; color: #8b9097; }
+          @media (max-width: 900px) {
+            .story-channel-row { grid-template-columns: 1fr 1fr; row-gap: 6px; }
+            .story-channel-row.is-head { display: none; }
+          }
+          """
+          open(p, 'w', encoding='utf-8').write(s[:i] + new)
+          print('ok')
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'ssblue574'
+          git config user.email 'ssblue574@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
+          git commit -m 'style(channels): light background to match spec table'
+          git push
