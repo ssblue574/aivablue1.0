@@ -1,6 +1,24 @@
 {
   "cards": [
     {
+      "id": "lenovo-thinksmart-panel-pro-qcs5430",
+      "name": "联想 ThinkSmart Panel Pro 会议室预约面板（10.1 英寸 / QCS5430 / 地区未核实）",
+      "gist": "贴在会议室门口预约与查看空闲，10.1 英寸触控、PoE 供电，Teams 与 Zoom 双认证。",
+      "source": "IT之家（引联想 PSREF 产品库）",
+      "sourceUrl": "https://www.ithome.com/1/035/455.htm",
+      "occurredAt": "2026-12-02",
+      "image": "/images/cards/lenovo-thinksmart-panel-pro-qcs5430.webp",
+      "market": "未核实",
+      "price": null,
+      "channel": "intel",
+      "kind": "product",
+      "category": "数码与计算",
+      "state": "可订",
+      "risk": "企业级会议设备：联想 PSREF 产品库已上线该机型，但未给任何价格；Notebookcheck 明确「官方价格与供货信息尚未公布」，故 price 只能记「未披露」。state 标「可订」依据是 PSREF 只收录可售机型，非实测现货。配图为联想 PSREF 官方 2000×2000 白底渲染图，对普通 UA 返回 200，imageKind 如实标 official-product，非媒体转存。",
+      "gap": "官方售价、上市日期、发售地区、整机 MTM 编号均未公布；是否需另购 ThinkSmart Manager 授权未披露。",
+      "imageStatus": "real"
+    },
+    {
       "id": "fujifilm-instax-mini-evo2-cn",
       "name": "富士 instax mini Evo 2 数模一次成像相机（国行）",
       "gist": "4.5 英寸触控屏加镜头与底片双拨盘，拍完先预览再决定打印。",
@@ -272,7 +290,18 @@
             ]
           }
         ]
-      }
+      },
+      "channels": [
+        {
+          "name": "iFi 官方商店",
+          "kind": "官方直营",
+          "region": "英国",
+          "price": "GBP 529",
+          "url": "https://ifi-audio.com/products/idsd-gr-2/",
+          "pros": "官方定价、官方保修，页面显示有货",
+          "cons": "跳境配送，进口税与运费另计"
+        }
+      ]
     },
     {
       "id": "0dfc005651b4390c",
@@ -3905,6 +3934,65 @@
     }
   ],
   "articles": [
+    {
+      "id": "nvidia-igx-thor-component-certification-digit-warehouse",
+      "channel": "intel",
+      "occurredAt": "2026-12-01",
+      "displayDate": "2026-12-01",
+      "source": "NVIDIA",
+      "sourceUrl": "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/",
+      "locales": {
+        "zh": {
+          "title": "英伟达 IGX Thor 芯片获安全认证，为什么还不能给整台机器人发通行证？",
+          "lead": "英伟达宣布 IGX Thor 芯片获功能安全认证；用它的机器人，仍须证明自己的安全系统在真实仓库里有效。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "英伟达宣布 IGX Thor 芯片获得功能安全认证；这让机器人厂商有了经评估的计算部件，但并不能证明整台机器人已获证，更不能替代仓库现场验收。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "01｜这次获得认证的是芯片，不是整机"
+            },
+            {
+              "kind": "paragraph",
+              "text": "美国当地时间 12 月 1 日，英伟达在华盛顿 GTC 披露，IGX Thor 片上系统获得 TÜV Rheinland 的 IEC 61508 符合性认证。英伟达产品资料称，平台有独立处理安全关键任务的处理器；同一设备上用于运行感知或推理的计算，与承担特定安全任务的处理，可以在设计上分开。[英伟达发布说明](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/)；[IGX 产品资料](https://www.nvidia.com/en-us/edge-computing/products/igx/)"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这个区别可以用仓库的两种问题来理解：第一，摄像头能不能认出有人进入通道；第二，摄像头被遮挡、通信中断或检测结果不可信时，机器人能不能进入预先设计的安全状态。前者关乎识别能力，后者还要看传感器接入、故障处理和执行机构如何配合。芯片厂商提供了可用于构建安全功能的计算基础，不能替仓库回答它自己的设备和作业条件能否通过验收。配图为英伟达官网的 IGX T5000 模组，不是整机，也不是认证证书。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜Digit 5 采用这颗芯片，但仍须验证自己的安全系统"
+            },
+            {
+              "kind": "paragraph",
+              "text": "机器人厂商 Agility Robotics 表示，下一代 Digit 5 的机载计算将统一采用 IGX Thor 模组，并把部分 Halos 能力接入自身的人员检测系统。其披露把实验室评估和最终第三方认证写成不同环节。也就是说，采用已认证芯片能为后续评估提供依据，但不会把部件的认证直接转移到机械结构、传感器、制动系统或软件集成上。[Agility Robotics 原始披露](https://investors.agilityrobotics.com/node/6856/pdf#page=1)"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜真实仓库验证了什么，又没验证什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "运营方 GXO 披露，已有 Digit 在乔治亚州 Flowery Branch 的仓库搬运超过 10 万个周转箱，具体任务是将周转箱搬到输送线上。GXO 同时写明，计划扩展的新站点起步用的是 Digit 4，等 Digit 5 商用后再迁移。这笔搬运量能说明上一代在指定流程里真实做过活，不能拿来证明 Digit 5 或 IGX Thor 已在同一现场取得同样的结果。[GXO 仓库项目披露](https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/)"
+            },
+            {
+              "kind": "paragraph",
+              "text": "04｜还没说清的事"
+            },
+            {
+              "kind": "paragraph",
+              "text": "本次读到的公开出处中，Thor 芯片认证在大会当天的具体进展来自英伟达披露；尚未核到新版证书公开正文、完整适用条件，也没找到 Digit 5 在上述仓库的整机安全验收或新旧代际对照数据，对通行距离、停机表现和运营收益暂不作推断。对要采购的仓库来说，可以把这次认证当作继续评估的理由，但是否能与员工同场运行，仍应由整机的安全文件和目标场地的实际验收决定。"
+            }
+          ],
+          "insight": "对仓库采购方而言，部件获证值得进入下一轮评估；是否能与员工同场工作，要看整机安全文件和目标场地的验收，上一代的搬运量不能作为替代。"
+        }
+      },
+      "image": "/images/cards/nvidia-igx-thor-component-certification-digit-warehouse.webp",
+      "imageStatus": "real"
+    },
     {
       "id": "aws-reinvent-trainium3sr-nitro-v7-hardware",
       "channel": "intel",
