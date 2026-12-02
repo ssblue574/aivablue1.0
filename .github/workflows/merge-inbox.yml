@@ -1,11 +1,15 @@
 name: merge-inbox
 
-# 每 15 分钟把 data/inbox/ 的待审内容合并进 web 数据文件。
-# 没有待审文件时只做一次轻量检查，不装依赖、不提交，省 Actions 分钟数。
+# 有新的待审文件就合并；没文件时只做一次轻量检查，不装依赖、不提交。
+# 主要靠 push 触发（文件一提交就合），每 30 分钟跑一次做兜底。
 
 on:
+  push:
+    paths:
+      - 'data/inbox/*.json'
+      - '.github/workflows/merge-inbox.yml'
   schedule:
-    - cron: '*/15 * * * *' # UTC，每 15 分钟一次
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -19,6 +23,8 @@ jobs:
   merge:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # 机器人自己合并完的提交不再触发，避免自己咬自己
+    if: github.actor != 'aiva-bot'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
