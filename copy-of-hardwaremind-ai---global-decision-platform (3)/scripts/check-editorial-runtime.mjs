@@ -49,8 +49,10 @@ for (const card of cards) {
     }
 }
 for (const article of articles) {
-    keys(article, 'id channel occurredAt displayDate source sourceUrl locales image imageStatus' + (Object.hasOwn(article, 'gap') ? ' gap' : ''), article.id);
-    if (Object.hasOwn(article, 'gap')) assert.ok(hasText(article.gap) && article.gap.trim(), article.id);
+    // 情报稿可带可选的 gap（待核说明）；初创档案可带四格事实。存在即校验非空，不强制全带。
+    const optional = ['gap', 'founded', 'location', 'customerType', 'stage'].filter(key => Object.hasOwn(article, key));
+    for (const key of optional) assert.ok(hasText(article[key]) && article[key].trim(), `${article.id} 的 ${key} 为空`);
+    keys(article, ['id', 'channel', 'occurredAt', 'displayDate', 'source', 'sourceUrl', 'locales', 'image', 'imageStatus', ...optional].join(' '), article.id);
     checkImage(article);
     assert.ok(article.id && ['startup', 'intel'].includes(article.channel), article.id);
     assert.ok([article.occurredAt, article.displayDate, article.source].every(hasText) && nullableText(article.sourceUrl), article.id);
