@@ -1,0 +1,20 @@
+{
+  "channel": "intel",
+  "id": "nvidia-rtx-spark-native-linux-preview",
+  "title": "RTX Spark 笔记本开放试装 Linux，离日常主力还有多远？",
+  "lead": "RTX Spark 笔记本可以试装原生 Linux 了，但能启动、能跑模型和能当日常主力，是三件不同的事。",
+  "content": "RTX Spark 笔记本可以试装原生 Linux 了，但能启动、能跑模型和能当日常主力，是三件不同的事。\n\n## 01｜变化是多出原生 Linux 的选择\n\n英伟达在华盛顿 GTC 公布了 Ubuntu 和 Omarchy 的实验性支持。这次不是推出新的笔记本，也不是把 Windows 里的 Linux 子系统换个名字，而是让兼容机型能直接从 Linux 启动。对已有这类笔记本的开发者，意义在于可以把熟悉的 Linux 工具和本地模型放在同一台便携机器上试跑，不必先把整套开发环境搬去另一台电脑。但能装哪套系统，要先看具体机型。[英伟达公告](https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/)\n\n## 02｜同一台电脑，两套名单不能混用\n\nCanonical 的 Ubuntu 指南明确列出华硕 ProArt P14、戴尔 XPS 16 Creator Edition 等机型。Omarchy 自己的发行说明也点名这两台，但称其支持仍处在早期。两边的文档可以确认这些机器有试用入口，不能据此推断 Ubuntu 名单上的其他电脑也能跑 Omarchy，更不能把一台机器上的成功当成整个系列都兼容。以图中的 ProArt P14 为例，先对照发行版名单和机型，再用自己的应用验证，信息比看到机身上的 RTX Spark 标识更有用。[Ubuntu 安装指南](https://ubuntu.com/docs/nvidia-workstation/how-to/rtx-spark/) · [Omarchy 发行说明](https://omarchy.org/news/2026/11/omarchy-4-5/) · [配图：华硕 ProArt P14 官方产品图](https://press.asus.com/news/press-releases/asus-proart-p16-p14-mini-pc-nvidia-rtx-spark-computex-2026)\n\n## 03｜能进入桌面，不代表每天都好用\n\nCanonical 的已知问题清单给出了比发布会更实际的边界：有的笔记本休眠失败或刚休眠就唤醒，部分机型的亮度快捷键还不支持，联想机型的内置 MIPI 摄像头目前不受支持。对移动办公的人，合盖唤醒、视频会议和外接屏都值得先试。对只想在本机跑模型的人，检查点也不只是程序能打开：Ubuntu 文档还说，vLLM 加载模型慢于预期，暂时没有已知解决办法。[Ubuntu 已知问题](https://ubuntu.com/docs/nvidia-workstation/reference/rtx-spark-known-issues/)\n\n## 04｜还没说清的事\n\n英伟达没有给出各机型实验支持转为正式支持的时间，也没有公布同一台笔记本在 Windows 与 Linux 下的同条件续航和推理对比。联想机型的内置摄像头限制、vLLM 加载缓慢，在本次核查中以 Canonical 的问题清单为依据，没有第二份独立实测可确认影响范围；暂不作推断。基于安装名单和已知问题，现在适合用兼容机型试跑自己的工作负载，不宜只凭这次公告就替换主力系统。",
+  "insight": "这次更新值得已有兼容机器的本地 AI 开发者试用，但不构成换机理由。若同机同任务的独立测试能确认唤醒、外接屏、续航和模型加载都可靠，再重新判断它能否当主力。",
+  "verifiedSources": [
+    "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+    "https://ubuntu.com/docs/nvidia-workstation/how-to/rtx-spark/",
+    "https://omarchy.org/news/2026/11/omarchy-4-5/",
+    "https://ubuntu.com/docs/nvidia-workstation/reference/rtx-spark-known-issues/",
+    "https://press.asus.com/news/press-releases/asus-proart-p16-p14-mini-pc-nvidia-rtx-spark-computex-2026"
+  ],
+  "source": "NVIDIA",
+  "sourceUrl": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+  "imageSourceUrl": "https://press.asus.com/assets/w_894%2Ch_894/e756aea9-bbf8-487e-a63e-f1f3d519d6f5/ASUS%20ProArt%20P14_H7407_Product%20photo_Black_07.png",
+  "imageKind": "official-press",
+  "occurredAt": "2026-12-01"
+}
