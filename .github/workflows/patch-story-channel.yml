@@ -1,0 +1,81 @@
+name: patch-story-channel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/patch-story-channel.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Patch merge-inbox
+        run: |
+          python3 - <<'PY'
+          p = 'scripts/merge-inbox.mjs'
+          s = open(p, encoding='utf-8').read()
+          orig_len = len(s)
+
+          blk = """    // story：不新增卡，只给已有卡补故事章节 / 规格 / 价格
+              if (entry.channel === 'story') {
+                const target = rt.cards.find((c) => c && c.id === entry.id);
+                if (!target) {
+                  rejected.push({ file, reason: `story 目标卡不存在：${entry.id}` });
+                  console.log(`REJ  ${file} :: story 目标卡不存在`);
+                  continue;
+                }
+                const patch = {};
+                for (const key of ['story', 'specs', 'price', 'gist']) {
+                  if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];
+                }
+                if (!Object.keys(patch).length) {
+                  rejected.push({ file, reason: 'story 条目没有任何可写字段' });
+                  console.log(`REJ  ${file} :: 无可写字段`);
+                  continue;
+                }
+                accepted.push({ file, kind: 'story', id: entry.id, patch });
+                console.log(`OK   ${file} -> patch ${entry.id} (${Object.keys(patch).join('/')})`);
+                continue;
+              }
+
+          """
+          a1 = "    try {\n      const item = await build(entry);"
+          assert s.count(a1) == 1, 'anchor1'
+          s = s.replace(a1, blk + a1, 1)
+
+          old2 = "  const newCards = accepted.filter((a) => a.item.kind === 'product').map((a) => a.item);\n  const newArticles = accepted.filter((a) => a.item.kind !== 'product').map((a) => a.item);"
+          new2 = "  // 先给已有卡打 story / specs / price 补丁，再前置新卡\n  const storyPatches = accepted.filter((a) => a.kind === 'story');\n  for (const sp of storyPatches) {\n    const target = rt.cards.find((c) => c && c.id === sp.id);\n    if (target) Object.assign(target, sp.patch);\n  }\n\n  const newCards = accepted.filter((a) => a.item && a.item.kind === 'product').map((a) => a.item);\n  const newArticles = accepted.filter((a) => a.item && a.item.kind !== 'product').map((a) => a.item);"
+          assert s.count(old2) == 1, 'anchor2'
+          s = s.replace(old2, new2, 1)
+
+          old3 = "    acceptedIds: accepted.map((a) => a.item.id),"
+          new3 = "    acceptedIds: accepted.map((a) => (a.item ? a.item.id : a.id)),\n    storyPatches: storyPatches.length,"
+          assert s.count(old3) == 1, 'anchor3'
+          s = s.replace(old3, new3, 1)
+
+          old4 = "/ 拒绝 ${rejected.length} 条 / 探针跳过"
+          new4 = "/ 故事补丁 ${storyPatches.length} 条 / 拒绝 ${rejected.length} 条 / 探针跳过"
+          assert s.count(old4) == 1, 'anchor4'
+          s = s.replace(old4, new4, 1)
+
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched', orig_len, '->', len(s))
+          PY
+          node --check scripts/merge-inbox.mjs && echo 'syntax ok'
+      - name: Commit
+        run: |
+          git config user.name 'ssblue574'
+          git config user.email 'ssblue574@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
+          git commit -m 'feat(merge): story patch channel for product narratives'
+          git push
