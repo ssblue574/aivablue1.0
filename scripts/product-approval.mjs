@@ -97,15 +97,23 @@ export async function approvedProduct(root, entry, day) {
   if (found.length !== 1 || candidateDigest(found[0].entry) !== hash)
     throw new Error('发布内容与唯一的现有候选不一致');
   if (await checkRegistration(root, entry) !== hash) throw new Error('送审快照不一致');
-  const p = REVIEW_PATH(root,'approvals',entry.id,entry.reviewVersion);
-  const receipt = await readJson(p).catch(() => null);
-  if (!receipt || receipt.decision !== 'approve' || receipt.id !== entry.id ||
-      receipt.reviewVersion !== entry.reviewVersion || receipt.candidateSha256 !== hash ||
-      typeof receipt.sourceMessageId !== 'string' || !/^Sentinel_[a-f0-9]{32}$/i.test(receipt.sourceMessageId) ||
-      typeof receipt.approvedAt !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(receipt.approvedAt) ||
-      !Number.isFinite(Date.parse(receipt.approvedAt)) || Date.parse(receipt.approvedAt) > Date.now())
+  if (await approvalStatus(root, entry, hash) !== 'approved')
     throw new Error('未获此产品及精确版本的有效人工批准');
 }
+
+export async function approvalStatus(root, entry, hash = candidateDigest(entry)) {
+  const p = REVIEW_PATH(root,'approvals',entry.id,entry.reviewVersion);
+  let receipt;
+  try { receipt = await readJson(p); }
+  catch (e) { return e.code === 'ENOENT' ? 'missing' : 'invalid'; }
+  if (!receipt || receipt.id !== entry.id || receipt.reviewVersion !== entry.reviewVersion ||
+      receipt.candidateSha256 !== hash ||
+      typeof receipt.sourceMessageId !== 'string' || !/^Sentinel_[a-f0-9]{32}$/i.test(receipt.sourceMessageId) ||
+      typeof receipt.approvedAt !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(receipt.approvedAt) ||
+      !Number.isFinite(Date.parse(receipt.approvedAt)) || Date.parse(receipt.approvedAt) > Date.now()) return 'invalid';
+  return receipt.decision === 'approve' ? 'approved' : receipt.decision === 'withdraw' ? 'withdrawn' : 'invalid';
+}
+
 export const runtimePath = root => path.join(root,'copy-of-hardwaremind-ai---global-decision-platform (3)','public','editorial-runtime.json');
 export const alreadyReleased = (rt, id, source) =>
   [...(rt.cards ?? []), ...(rt.articles ?? []), ...(rt.classics ?? [])]

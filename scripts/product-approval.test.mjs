@@ -96,3 +96,23 @@ test('absence of evidence cannot be made actionable by a receipt',async t=>{
   assert.equal(result.status,1);
   assert.match(result.stderr,/缺质量/);
 });
+
+test('listing excludes an exact approval and abnormal receipts without pretending the card is released',async t=>{
+  const ctx=await fixture(t), a=entry();
+  await ctx.add('a.json',a); await ctx.register(a);
+  const list=()=>{const r=run('list-candidates.mjs',ctx.root,['--json']);assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};
+  assert.equal(list().pending.length,1);
+  await ctx.approve(a);
+  assert.equal(list().pending.length,0);
+  assert.equal(list().approved[0].id,a.id);
+  const md=run('list-candidates.mjs',ctx.root,['--stdout']);
+  assert.match(md.stdout,/已批待执行（未发布，无需重复审批）/);
+  assert.deepEqual(JSON.parse(await readFile(runtimePath(ctx.root),'utf8')).cards,[]);
+  await ctx.approve(a,{reviewVersion:'v2'});
+  assert.equal(list().pending.length,0);
+  assert.equal(list().approved.length,0);
+  assert.match(list().blocked[0].issues.join(' '),/回执异常/);
+  await ctx.approve(a,{decision:'withdraw'});
+  assert.equal(list().pending.length,0);
+  assert.match(list().blocked[0].issues.join(' '),/已撤回/);
+});
