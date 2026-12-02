@@ -1,0 +1,25 @@
+name: sync-homecard-price-line
+on:
+  push:
+    paths:
+      - .github/workflows/sync-homecard-price-line.yml
+permissions:
+  contents: write
+concurrency: sync-homecard-price-line
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: sync
+        run: |
+          set -e
+          curl -fsSL 'https://aka.doubaocdn.com/s/JRF0yZnl3q' -o /tmp/hc.tsx
+          wc -c /tmp/hc.tsx
+          cp /tmp/hc.tsx 'copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.tsx'
+          git config user.name ssblue574
+          git config user.email ssblue574@gmail.com
+          git add -A
+          git commit -m 'feat(home): 卡片标题下独立价格行，金额突出并标注售价类型'
+          git push
