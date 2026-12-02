@@ -182,6 +182,8 @@ async function build(entry) {
       risk: entry.risk,
       gap: entry.gap,
       imageStatus: 'real',
+      ...(entry.story ? { story: entry.story } : {}),
+      ...(entry.specs ? { specs: entry.specs } : {}),
     };
   }
 
