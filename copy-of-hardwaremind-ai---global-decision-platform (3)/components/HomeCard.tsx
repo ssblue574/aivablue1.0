@@ -122,6 +122,16 @@ export function HomeCard(props: HomeCardProps) {
 
     if (rail) {
         const railMetadata = Array.from(new Set([realMetadata(item.card?.category), market ?? credit, date].filter(Boolean)));
+        const railPrice = item.card && item.card.kind !== 'classic' ? item.card.price : null;
+        const symbol: Record<string, string> = { CNY: '¥', USD: '$', EUR: '€', JPY: 'JP¥', SEK: 'kr ', GBP: '£' };
+        const priceLine = railPrice && (
+            <p data-product-price="" className="flex min-w-0 items-baseline gap-1.5">
+                <span className="truncate text-[13px] font-bold leading-tight tabular-nums text-violet-700 dark:text-violet-300">
+                    {symbol[railPrice.currency ?? ''] ?? (railPrice.currency ? railPrice.currency + ' ' : '')}{railPrice.value.toLocaleString('zh-CN')}
+                </span>
+                <span className="shrink-0 text-[10px] font-normal text-zinc-500 dark:text-zinc-400">{railPrice.type ?? '参考价'}</span>
+            </p>
+        );
         return (
             <article data-rail-card="" data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
                 {!noMedia && <div data-home-card-media="" className="relative aspect-[4/3] w-full overflow-hidden">
@@ -129,6 +139,7 @@ export function HomeCard(props: HomeCardProps) {
                 </div>}
                 <div className="min-w-0 space-y-1 px-3 py-2">
                     <h3 className="truncate text-sm font-bold">{item.title}</h3>
+                    {priceLine}
                     <p className="truncate text-xs text-zinc-700 dark:text-zinc-300">{item.desc}</p>
                     <div className="flex items-center gap-1">
                         {railMetadata.length > 0 && <p className="min-w-0 truncate text-[11px] text-zinc-600 dark:text-zinc-300">{railMetadata.join(' · ')}</p>}
