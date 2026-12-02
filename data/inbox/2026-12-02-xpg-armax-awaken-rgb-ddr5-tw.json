@@ -16,9 +16,9 @@
     "https://www.ithome.com/1/035/447.htm",
     "https://www.hartware.de/2026/12/01/xpg-launches-armax-awaken-rgb-ddr5-memory/"
   ],
-  "risk": "官方产品页与规格页均未标价，价格与上市日期只能写「未披露」；state 标「在售」依据为官方产品页与购买渠道区块已上线，非实测现货，任何具体售价、套装型号、开卖日都不可推断；规格页「測試工作電壓」一行标注为温度区间（0°C to 85°C），属官网字段错位，本条不引用电压数值；官方新闻稿未在 XPG 自有 news 列表出现，媒体转述（Hartware 摘要）仅作交叉印证；配图为 XPG 官方 CDN 原图，URL 中的 600x600 尺寸后缀被 CDN 忽略、实际返回 2000×2000 白底主图。",
-  "gap": "零售价、各容量/频率对应型号与套条编号、上市铺货时间待核；官方未公布 XMP/EXPO 具体时序档位，实测时序（46-45-45 / 38-46-46）为官网标注的测试 CL，非零售工作参数；是否进入中国大陆渠道未披露。",
-  "imageSourceUrl": "https://assets.adata.com/storage/product/xpg_armax_awaken_rgb_ddr5_p_600x600_01.png",
-  "imageKind": "official-product",
+  "risk": "官方产品页与规格页均未标价，价格与上市日期只能写「未披露」；state 标「在售」依据为官方产品页与购买渠道区块已上线，非实测现货，任何具体售价、套装型号、开卖日都不可推断；规格页「測試工作電壓」一行标注为温度区间（0°C to 85°C），属官网字段错位，本条不引用电压数值；官方新闻稿未在 XPG 自有 news 列表出现，媒体转述（Hartware 摘要）仅作交叉印证；配图为 XPG 官方发布的产品渲染物料经 IT之家转存（白底、四根内存交叉、无促销文字）；官方原图直链 https://assets.adata.com/storage/product/xpg_armax_awaken_rgb_ddr5_p_600x600_01.png 对非浏览器 UA 返回 403，合并端无法下载，故改用转存地址，imageKind 如实标 official-press 而非 official-product。",
+  "gap": "零售价、各容量/频率对应型号与套条编号、上市铺货时间待核；官方未公布 XMP/EXPO 具体时序档位，实测时序（46-45-45 / 38-46-46）为官网标注的测试 CL，非零售工作参数；是否进入中国大陆渠道未披露。 官方白底主图原始直链（2000×2000，本环境浏览器 UA 可取、合并端 UA 被拒）待脚本加 UA 放行后替换。",
+  "imageSourceUrl": "https://img.ithome.com/newsuploadfiles/2026/12/60340931-6ee1-4e1d-92b6-35d2c9b69b89.png",
+  "imageKind": "official-press",
   "occurredAt": "2026-12-01"
 }
