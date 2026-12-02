@@ -14,6 +14,29 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
     return <section className="detail-panel"><h2>{title}</h2>{children}</section>;
 }
 
+function articleLinks(text: string): ReactNode[] {
+    // Only inline Markdown links are supported; all other input remains React text.
+    const links = /\[([^\[\]\r\n]+)\]\(((?:[^()\s<>]|\([^()\s<>]*\))+)\)/g;
+    const parts: ReactNode[] = [];
+    let cursor = 0;
+    for (const match of text.matchAll(links)) {
+        const [literal, label, href] = match;
+        const index = match.index;
+        // Disallow relative URLs, non-web schemes, and disguised destinations.
+        if (index === undefined || (text[index - 1] === '!' || text[index - 1] === '\\') || !/^https?:\/\//i.test(href) || /[\\\u0000-\u0020\u007f]/.test(href)) continue;
+        try {
+            const url = new URL(href);
+            if ((url.protocol !== 'https:' && url.protocol !== 'http:') || !url.hostname || url.username || url.password) continue;
+        } catch {
+            continue;
+        }
+        parts.push(text.slice(cursor, index), <a key={index} href={href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--detail-accent)', textDecoration: 'underline' }}>{label}</a>);
+        cursor = index + literal.length;
+    }
+    parts.push(text.slice(cursor));
+    return parts;
+}
+
 function ArticleBody({ article, conclusion }: { article: RuntimeArticle; conclusion: string }) {
     const { body } = article.locales.zh;
     return (
@@ -25,7 +48,7 @@ function ArticleBody({ article, conclusion }: { article: RuntimeArticle; conclus
                 const text = block.text.trim();
                 if (!text || (index === 0 && text === conclusion.trim())) return null;
                 const heading = /^(\d{2})｜\s*(.+)$/.exec(text);
-                return heading ? <h2 key={index}><span>{heading[1]}</span><span>{heading[2]}</span></h2> : <p key={index}>{block.text}</p>;
+                return heading ? <h2 key={index}><span>{heading[1]}</span><span>{articleLinks(heading[2])}</span></h2> : <p key={index}>{articleLinks(block.text)}</p>;
             })}
         </div>
     );
@@ -88,7 +111,7 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
                 {cover && <img src={cover} alt="" className="detail-cover" />}
                 {(publisher || date) && <div className="detail-kicker">{publisher && <span>{publisher}</span>}{date && <time dateTime={article.occurredAt}>{date}</time>}</div>}
                 <h1>{title}</h1>
-                {conclusion.trim() && <p className="detail-lead">{conclusion}</p>}
+                {conclusion.trim() && <p className="detail-lead">{articleLinks(conclusion)}</p>}
             </header>
             {facts.length > 0 && <dl className="detail-facts" style={{ '--detail-fact-count': facts.length } as CSSProperties}>
                 {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
