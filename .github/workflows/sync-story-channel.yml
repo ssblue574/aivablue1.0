@@ -10,9 +10,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: sync-story-channel
-
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -20,11 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      - name: Apply
+          fetch-depth: 1
+      - name: Download
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/WddgW0w2W2' -o /tmp/p3.zip
+          set -x
+          curl -fSL --retry 3 --retry-delay 5 --max-time 180 --connect-timeout 30 \
+            'https://aka.doubaocdn.com/s/WddgW0w2W2' -o /tmp/p3.zip
+          ls -la /tmp/p3.zip
           unzip -o /tmp/p3.zip -d .
+          ls -la scripts/merge-inbox.mjs
       - name: Commit
         run: |
           git config user.name 'ssblue574'
