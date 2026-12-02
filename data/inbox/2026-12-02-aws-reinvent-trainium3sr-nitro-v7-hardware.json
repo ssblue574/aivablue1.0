@@ -1,0 +1,21 @@
+{
+  "channel": "intel",
+  "id": "aws-reinvent-trainium3sr-nitro-v7-hardware",
+  "title": "AWS 发布 Trainium3SR 和 Nitro v7：生成回答与搬运数据，各由谁负责？",
+  "lead": "AWS 在 re:Invent 公布两套新硬件：Trainium3SR 把读取提示和生成回答分给不同芯片，Nitro v7 则承担云服务器的数据传输。两者的性能数字不能混着看。",
+  "content": "AWS 在 re:Invent 公布两套新硬件：Trainium3SR 把读取提示和生成回答分给不同芯片，Nitro v7 则承担云服务器的数据传输。两者的性能数字不能混着看。\n\n01｜先读完问题，再开始写答案\n\n美国当地 12 月 1 日，亚马逊在拉斯维加斯介绍 Trainium3SR。用户提交一份长文档并提问时，模型要先读入原文和问题，把内容整理成生成答案时可用的状态；这一步叫预填充。接着，模型逐步生成回答，每一步都要取用权重；这一步叫解码。亚马逊的方案是让原有的 Trainium3 负责预填充，由采用片上 SRAM 的专用芯片处理解码。后者把生成时频繁使用的数据放得更靠近计算单元，减少从外部内存反复取数。路透社对亚马逊芯片部门的采访也确认了这项设计取向。\n\n02｜每秒生成多少词元，只回答一个问题\n\n按亚马逊披露，同一个 Ergo 模型在 Trainium3 上每秒输出超过 400 个词元，在搭配专用芯片的系统上最高为 2,200。可据此读出厂商演示中输出阶段的速度，不能据此推断用户等待第一段回答的时间，也不能把它当作整套应用的提速幅度。GeekWire 在发布会采访中得到的解释是，亚马逊把模型与硬件一起调校。对要读取长文档、调用工具再生成结果的团队来说，实测应分开记下开始输出、输出结束和工具返回的等待时间，才能看到瓶颈究竟在哪。\n\n03｜板卡的带宽和租到的实例带宽要分开看\n\n同场公布的 Nitro v7 是云服务器里的板卡。AWS 用 Nitro 接手网络、存储和虚拟化等工作，让主处理器更多地处理客户应用。亚马逊公布的 Nitro v7 单卡带宽上限是 1.6 Tbps；AWS 对首批搭载该卡的 C9gn 实例公布的是最高 600 Gbps，并说明预览先在美国北弗吉尼亚开放。Data Center Dynamics 的现场报道分别记录了这两个口径。配图是亚马逊发布的 Nitro v7 板卡，不是 Trainium3SR 机柜。\n\n04｜还没说清的事\n\n待核：Trainium3SR 仍是限量预览。公告没有公布普遍可用日期、硬件实例定价，也没有提供足以复现演示的并发量、完整输入长度和持续负载数据。目前 2,200 的峰值来自亚马逊演示，媒体采访确认的是发布内容，未提供独立用户复测；对其他模型的实际速度、单次任务成本和可获得地区，暂不作推断。\n\nAiva 的判断：对需要连续生成长回答的团队，这套分工值得测；采购前应先用自己的输入和并发量测端到端等待及成本，因为厂商当前只披露了指定模型的输出峰值。",
+  "insight": "Trainium3SR 的输出词元峰值与 Nitro v7 的板卡带宽属于不同层级。部署判断应以自己的端到端延迟、并发、区域和成本为准，不把厂商演示外推为通用收益。",
+  "verifiedSources": [
+    "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+    "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
+    "https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+    "https://www.datacenterdynamics.com/en/news/aws-launches-seventh-generation-nitro-card/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c9gn-instances-preview/",
+    "https://www.ithome.com/1/035/428.htm"
+  ],
+  "source": "亚马逊官方发布",
+  "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+  "imageSourceUrl": "https://assets.aboutamazon.com/36/9a/142d02664adbbb712baff6f97769/nitrov7-inline-amazonnews-1.jpeg",
+  "imageKind": "official-press",
+  "occurredAt": "2026-12-01"
+}
