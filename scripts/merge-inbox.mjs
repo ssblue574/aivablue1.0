@@ -184,6 +184,7 @@ async function build(entry) {
       imageStatus: 'real',
       ...(entry.story ? { story: entry.story } : {}),
       ...(entry.specs ? { specs: entry.specs } : {}),
+      ...(entry.channels ? { channels: entry.channels } : {}),
     };
   }
 
@@ -290,7 +291,7 @@ async function main() {
         continue;
       }
       const patch = {};
-      for (const key of ['story', 'specs', 'price', 'gist']) {
+      for (const key of ['story', 'specs', 'channels', 'price', 'gist']) {
         if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];
       }
       if (!Object.keys(patch).length) {

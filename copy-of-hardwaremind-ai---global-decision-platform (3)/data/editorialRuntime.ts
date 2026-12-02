@@ -38,6 +38,17 @@ export function verifiedMarketLabel(market?: string | null) {
     return text;
 }
 
+export type CardChannelOffer = {
+    name: string;
+    kind?: string;
+    region?: string;
+    price?: string;
+    url?: string;
+    pros?: string;
+    cons?: string;
+    note?: string;
+};
+
 export type CardSpec = { label: string; value: string };
 
 export type CardStoryFact = { label: string; value: string };
@@ -60,6 +71,7 @@ export type RuntimeCard = {
     name: string;
     gist: string;
     specs?: CardSpec[];
+    channels?: CardChannelOffer[];
     story?: CardStory;
     source: string | null;
     sourceUrl: string | null;

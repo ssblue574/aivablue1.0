@@ -1486,6 +1486,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     const related = relatedProducts(card, catalog);
     const story = card.story;
     const storySpecs = (card.specs ?? []).filter(spec => Boolean(productFact(spec.label) && productFact(spec.value)));
+    const storyChannels = (card.channels ?? []).filter(channel => Boolean(productFact(channel.name)));
     const heroFacts: [string, string][] = [];
     if (card.price) heroFacts.push(['价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
     const stateFact = productFact(card.state);
@@ -1539,6 +1540,29 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                 <h2>规格</h2>
                 <dl>{storySpecs.map(spec => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
                 {source && <a className="detail-source" href={source} target="_blank" rel="noreferrer">规格出处：{publisher ?? '原始来源'} ↗</a>}
+            </section>}
+            {storyChannels.length > 0 && <section className="story-channels">
+                <div className="story-channels-head">
+                    <span>购买渠道</span>
+                    <h2>同一台机器，差在哪儿。</h2>
+                </div>
+                <div className="story-channel-table">
+                    <div className="story-channel-row is-head">
+                        <span>渠道</span><span>价格</span><span>特点</span><span>短板</span>
+                    </div>
+                    {storyChannels.map((channel, index) => <div className="story-channel-row" key={`${channel.name}-${index}`}>
+                        <span className="story-channel-name">
+                            {channel.url
+                                ? <a href={channel.url} target="_blank" rel="noreferrer">{channel.name} ↗</a>
+                                : channel.name}
+                            {(channel.kind || channel.region) && <em>{[channel.kind, channel.region].filter(Boolean).join(' · ')}</em>}
+                        </span>
+                        <span className="story-channel-price">{productFact(channel.price) ?? '未披露'}</span>
+                        <span className="story-channel-pros">{productFact(channel.pros) ?? '—'}</span>
+                        <span className="story-channel-cons">{productFact(channel.cons) ?? '—'}</span>
+                    </div>)}
+                </div>
+                <p className="story-channels-note">渠道与价格均为记录当日信息，下单前请以商家页面为准。</p>
             </section>}
             {editorView && (risk || gap) && <section className="detail-panel story-editor">
                 {risk && <><h2>风险（编辑）</h2><p>{risk}</p></>}

@@ -25,7 +25,7 @@ assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    const optionalCardFields = ['marketDate', 'specs', 'story'].filter(key => Object.hasOwn(card, key));
+    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story'].filter(key => Object.hasOwn(card, key));
     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
         'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
     if (Object.hasOwn(card, 'specs')) {
@@ -50,6 +50,14 @@ for (const card of cards) {
             }
         }
     }
+    if (Object.hasOwn(card, 'channels')) {
+        const channels = card.channels;
+        assert.ok(Array.isArray(channels) && channels.length > 0, card.id);
+        for (const channel of channels) {
+            assert.ok(hasText(channel.name) && channel.name.trim(), card.id);
+        }
+    }
+
     if (Object.hasOwn(card, 'marketDate')) {
         const date = card.marketDate;
         assert.ok(date && typeof date === 'object' && card.market && card.kind !== 'classic', card.id);
