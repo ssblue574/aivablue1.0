@@ -17,6 +17,7 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { alreadyReleased, approvedProduct } from './product-approval.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
 const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
@@ -305,6 +306,11 @@ async function main() {
     }
 
     try {
+      if (entry.channel === 'product') {
+        await approvedProduct(process.cwd(), entry, today());
+        if (alreadyReleased(rt, entry.id, entry.sourceUrl) || seenIds.has(entry.id) || seenUrls.has(entry.sourceUrl))
+          throw new Error('已存在相同产品编号或来源，不重复写入');
+      }
       const item = await build(entry);
       if (seenIds.has(item.id)) throw new Error(`id 重复：${item.id}`);
       if (item.sourceUrl && seenUrls.has(item.sourceUrl)) throw new Error(`sourceUrl 重复：${item.sourceUrl}`);
