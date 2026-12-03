@@ -19,7 +19,7 @@ export const cardStates = ['在售', '可订', '概念', '停产'] as const;
 export type RuntimeCardState = (typeof cardStates)[number];
 
 export type MarketDate = {
-    field: 'firstSaleDate' | 'scheduledSaleDate' | 'crowdfundingDate';
+    field: 'firstSaleDate' | 'announcedDate' | 'scheduledSaleDate' | 'crowdfundingDate';
     value: string;
     sourceUrl: string;
 };
@@ -27,6 +27,7 @@ export type MarketDate = {
 export function marketDateLabel(field: MarketDate['field'], isZh = true) {
     return ({
         firstSaleDate: isZh ? '当地上市' : 'Local launch',
+        announcedDate: isZh ? '正式发布' : 'Announced',
         scheduledSaleDate: isZh ? '公告开售' : 'Announced sale',
         crowdfundingDate: isZh ? '众筹开启' : 'Campaign opened',
     })[field];

@@ -370,9 +370,6 @@ const AppContent: React.FC = () => {
   const discoveryProducts = useMemo(() => verifiedCards
     .filter(card => matchesDiscoverySearch(card, submittedDiscoveryQuery))
     .map(toDiscoveryProduct), [verifiedCards, submittedDiscoveryQuery]);
-  const discoveryDates = useMemo(() => new Map(verifiedCards.flatMap(card =>
-    card.occurredAt ? [[card.id, card.occurredAt] as const] : []
-  )), [verifiedCards]);
 
   // Helper to handle product view navigation
   const handleViewProduct = (p: Product) => {
@@ -751,7 +748,7 @@ const AppContent: React.FC = () => {
                     navigate(term ? '/products?q=' + encodeURIComponent(term) : '/products');
                   }}
                   isSearching={!editorial && !runtimeError} resultError={runtimeError}
-                  products={discoveryProducts} catalogLatest={discoveryDates}
+                  products={discoveryProducts}
                   selectedProducts={selectedProducts} favorites={favorites} toggleSelection={toggleSelection}
                   toggleFavorite={handleToggleFavorite}
                   onViewProduct={p => navigate('/products/' + encodeURIComponent(p.id), { state: { fromDiscovery: true } })} />

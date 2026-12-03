@@ -1,4 +1,5 @@
 import { displayPrice, marketDateLabel, newestFirst, sourceLink, verifiedMarketLabel, type RuntimeCard } from '../data/editorialRuntime';
+import { canSpotlightDiscovery, compareDiscoveryDates, discoveryEventDate } from '../data/discoveryCatalog';
 import './DetailLayout.css';
 import { ArrowLeft } from 'lucide-react';
 import './DiscoveryGrid.css';
@@ -28,7 +29,6 @@ interface ProductsViewProps {
     isSearching: boolean;
     /** 鍙戠幇鏂板搧鍏ㄩ噺鍒楄〃锛屾潵鑷?getLatestDrops()锛涗笌棣栭〉 latestProducts 鏃犲叧 */
     products: Product[];
-    catalogLatest?: ReadonlyMap<string, string>;
     resultError?: boolean;
     selectedProducts: Product[];
     favorites?: Product[];
@@ -72,7 +72,6 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     heroTitle,
     lang = 'en',
     userPersona,
-    catalogLatest,
     resultError = false
 }) => {
     const navigate = useNavigate();
@@ -220,18 +219,13 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                 case 'survival-high':
                     return (b.survivalRate ?? 0) - (a.survivalRate ?? 0);
                 case 'latest':
-                default: {
-                    const dateA = Date.parse(catalogLatest?.get(a.id) || a.launchDate || '');
-                    const dateB = Date.parse(catalogLatest?.get(b.id) || b.launchDate || '');
-                    const safeA = Number.isFinite(dateA) ? dateA : Number.NEGATIVE_INFINITY;
-                    const safeB = Number.isFinite(dateB) ? dateB : Number.NEGATIVE_INFINITY;
-                    return safeB - safeA;
-                }
+                default:
+                    return compareDiscoveryDates(a, b);
             }
         });
 
         return filtered;
-    }, [products, filters, sortBy, selectedType, activeCategory, categories, catalogLatest]);
+    }, [products, filters, sortBy, selectedType, activeCategory, categories]);
 
     useEffect(() => {
         setVisibleCount(12);
@@ -240,11 +234,12 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     // Personalized recommendations
     const { recommendations } = usePersonalizedRecommendations(products, userPersona);
 
-    // Spotlight: newest in current type
+    // Spotlight remains the newest eligible card regardless of manual list sorting.
     const spotlightProduct = useMemo(() => {
         if (searchQuery) return null;
-        return filteredAndSortedProducts[0] || null;
+        return filteredAndSortedProducts.filter(canSpotlightDiscovery).sort(compareDiscoveryDates)[0] ?? null;
     }, [filteredAndSortedProducts, searchQuery]);
+    const spotlightDate = spotlightProduct ? discoveryEventDate(spotlightProduct) : undefined;
 
     const gridProducts = useMemo(() => {
         const rest = spotlightProduct
@@ -972,9 +967,9 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                         {(isZh ? selectedType.labelZh : selectedType.labelEn) +
                                             (isZh ? ' · 焦点' : ' · Focus')}
                                     </span>
-                                    {spotlightProduct.launchDate && (
+                                    {spotlightDate && (
                                         <span className="text-[11px] text-white/40 tracking-wide">
-                                            · {spotlightProduct.launchDate}
+                                            · {marketDateLabel(spotlightDate.field, isZh)} {spotlightDate.value}
                                         </span>
                                     )}
                                 </div>

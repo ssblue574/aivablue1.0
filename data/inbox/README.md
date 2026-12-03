@@ -7,7 +7,7 @@
 
 1. 一个条目一个文件，文件名 `{YYYY-MM-DD}-{id}.json`，不复用 id。
 2. 只放通过全部硬门槛的条目，不合格的不要写进来；拿不准就留空槽并在 `daily-gaps.log` 记原因。
-3. 图片不要放这里。JSON 里写 `imageSourceUrl`（真实图原始地址，官方域名优先）与 `imageKind`（official-product / official-press / official-gallery / fallback）。由发布端下载、转 webp、落 `public/images/cards/{id}.webp`。
+3. 图片文件不要放这里。JSON 里写 `imageSourceUrl`（真实图原始地址，官方域名优先）与 `imageKind`（official-product / official-press / official-gallery / fallback）。文章由发布端下载、转 WebP、自托管。产品须先备妥自托管图（见下文），不得用网图替换获批图。
 4. 合并成功后由发布端把文件移到 `data/inbox/done/{YYYY-MM}/`，不要删除，留审计。
 
 ## 必填字段
@@ -17,14 +17,14 @@
 ```json
 {
   "channel": "product",
-  "id": "kebab-case-id",
+  "id": "brand-model-configuration-cn",
   "name": "产品全名（含版本/地区）",
   "gist": "60 字内一句话",
   "category": "品类",
-  "market": "销售地区",
-  "state": "在售|可订|概念",
+  "market": "中国大陆",
+  "state": "在售",
   "price": { "value": 3298, "currency": "CNY", "type": "商城价" },
-  "launchDate": "YYYY-MM-DD",
+  "launchDate": "2026-12-02",
   "source": "来源媒体名",
   "sourceUrl": "https://...",
   "verifiedSources": ["https://...", "https://..."],
@@ -32,9 +32,14 @@
   "gap": "待核项，一句；没有写“无”",
   "imageSourceUrl": "https://官方图...",
   "imageKind": "official-product",
+  "image": "/images/cards/brand-model-configuration-cn.webp",
+  "reviewVersion": "v2",
   "occurredAt": "YYYY-MM-DD"
 }
 ```
+
+产品自检：ID 末段与 market 对应（中国大陆 cn、中国台湾 tw、中国香港 hk、美国 us、英国 uk、日本 jp、澳大利亚 au、加拿大 ca、泰国 th、欧盟 eu、全球 global、未核实 unknown）；价格是 null 或含非空币种、类型的数字价格对象；状态白名单是「在售／已发布／预售／众筹／停产／未核实」；story 固定四章、每章两条 facts；specs 为四到八条；launchDate 可省略，提供时须为有效的 YYYY-MM-DD。预售和众筹在现行运行库归到「可订」；已发布和未核实不伪装为在售，当前不显示购买状态徽标。
+产品须在 data/review/approvals.json 有本人批准的 ID、版本、内容哈希对应记录，并引用预先存在的站内 WebP。没有批准的商品或改价等故事补丁不合并。来源 URL 用证据绑定当前 ID（须在 verifiedSources 中，不允许重复绑定另一条，不要求 URL 文本出现内部 ID）；不能替代人工核实链接内容。
 
 ### 频道 channel = intel | startup
 
@@ -63,4 +68,8 @@ startup 额外必填：`founded`、`location`、`customerType`、`stage`；核�
 - 所有数字必须来自来源原文，禁止估算、禁止写“约”。
 - intel 至少 3 个可打开独立来源、700-1200 字、3 个以上小节。
 - startup 四格事实任一核不实即为待核，不得编造融资额与客户名。
-- 同一 id 或同一 sourceUrl 不得重复入库。
+- 同一 id 或同一 sourceUrl 不得重复入库。拒收时原文件保留，last-run.json 的 rejectedDetail 记录 file / id / reason，其余合格文件继续合并。
+
+## 入箱与发布分开
+
+合并器的每次实际提交均带 `[skip netlify]`；没有变更就不提交。入库成功不表示已经上线，正式站目前只在批准后通过手动 Netlify Hook 发布，21:00 发布排程未开启。测试样本不得进入真实入箱。

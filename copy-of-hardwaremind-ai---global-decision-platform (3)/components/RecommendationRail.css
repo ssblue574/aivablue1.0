@@ -42,8 +42,8 @@
     .aiva-rail:hover .aiva-rail-track { animation-play-state: paused; }
 }
 @media (max-width: 639px) {
-    .aiva-rail { height: 240px; }
-    .aiva-rail-slot [data-rail-card] { max-height: 176px; }
+    .aiva-rail { height: auto; padding-bottom: 12px; }
+    .aiva-rail-slot [data-rail-card] { max-height: none; }
     .aiva-rail-slot [data-home-card-media]:not([data-no-image]) { height: 106px; }
 }
 @media (prefers-reduced-motion: reduce) {

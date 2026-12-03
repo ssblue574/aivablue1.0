@@ -91,7 +91,7 @@ type HeroKey = keyof typeof import('../locales/zh').zh;
 export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; error: boolean; t: (key: HeroKey) => string }) {
     const cardsById = new Map((runtime?.cards ?? []).map(card => [card.id, card] as const));
     return (
-        <div className="text-zinc-900 dark:text-zinc-100">
+        <div className="bg-[#f5f5f7] text-zinc-900 dark:bg-black dark:text-zinc-100">
             <LegacyHomeHero t={t} cardCount={runtime?.cards.length} />
             <IntroAnimation />
             {runtime && <RecommendationRail cards={productCards(runtime).slice(0, 24)} />}

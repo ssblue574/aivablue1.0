@@ -17,6 +17,7 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { validateInbox, runtimeState, urlKey } from './inbox-validation.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
 const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
@@ -25,6 +26,8 @@ const INBOX = 'data/inbox';
 const BACKUP_DIR = 'data/backup';
 const DONE_DIR = path.join(INBOX, 'done');
 const REPORT = path.join(INBOX, 'last-run.json');
+const PUBLIC_DIR = path.join(APP, 'public');
+const APPROVALS = 'data/review/approvals.json';
 
 const MAX_IMG_BYTES = 300 * 1024;
 const MIN_IMG_BYTES = 3 * 1024;
@@ -84,66 +87,33 @@ async function localizeImage(url, id) {
   if (buf.length < MIN_IMG_BYTES) throw new Error(`图片过小 ${buf.length}B，疑似占位图或 logo`);
   if (buf.length > 12 * 1024 * 1024) throw new Error(`图片过大 ${buf.length}B`);
 
-  const tmp = path.join(os.tmpdir(), `aiva-${id}-${Date.now()}`);
-  await fsp.writeFile(tmp, buf);
+  const work = await fsp.mkdtemp(path.join(os.tmpdir(), 'aiva-image-'));
+  const tmp = path.join(work, 'source');
+  const staged = path.join(work, 'converted.webp');
   const dest = path.join(IMG_DIR, `${id}.webp`);
-
   const tryCmd = (cmd, args) => {
     try {
       execFileSync(cmd, args, { stdio: 'pipe' });
       return true;
-    } catch {
-      return false;
-    }
+    } catch { return false; }
   };
-
-  // ImageMagick 7 用 magick，Ubuntu 默认装的是 v6，命令叫 convert；再兜底 cwebp
-  const converted =
-    tryCmd('magick', [tmp, '-resize', '1200x1200>', '-quality', '82', dest]) ||
-    tryCmd('convert', [tmp, '-resize', '1200x1200>', '-quality', '82', dest]) ||
-    tryCmd('cwebp', ['-quiet', '-q', '82', '-resize', '1200', '0', tmp, '-o', dest]);
-
-  if (!converted) {
-    await fsp.unlink(tmp).catch(() => {});
-    throw new Error('图片转 webp 失败（magick / convert / cwebp 均不可用）');
+  try {
+    await fsp.writeFile(tmp, buf);
+    const converted =
+      tryCmd('magick', [tmp, '-resize', '1200x1200>', '-quality', '82', staged]) ||
+      tryCmd('convert', [tmp, '-resize', '1200x1200>', '-quality', '82', staged]) ||
+      tryCmd('cwebp', ['-quiet', '-q', '82', '-resize', '1200', '0', tmp, '-o', staged]);
+    if (!converted) throw new Error('图片转 webp 失败');
+    const image = await fsp.readFile(staged);
+    if (image.length < MIN_IMG_BYTES || image.length > MAX_IMG_BYTES ||
+        image.toString('ascii', 0, 4) !== 'RIFF' || image.toString('ascii', 8, 12) !== 'WEBP') {
+      throw new Error(`转码后不是合规 WebP 或尺寸超限：${image.length}B`);
+    }
+    await fsp.copyFile(staged, dest, fs.constants.COPYFILE_EXCL);
+    return `/images/cards/${id}.webp`;
+  } finally {
+    await fsp.rm(work, { recursive: true, force: true });
   }
-
-  const size = (await fsp.stat(dest)).size;
-  await fsp.unlink(tmp).catch(() => {});
-  if (size > MAX_IMG_BYTES) throw new Error(`转码后仍过大 ${size}B > ${MAX_IMG_BYTES}B`);
-  return `/images/cards/${id}.webp`;
-}
-
-/**
- * 价格统一成运行时结构 { value, currency, type } | null
- * 前端 displayPrice() 直接读 price.value，拿到裸数字会抛异常把首页整块渲染打挂，
- * 所以这里必须始终输出对象或 null，绝不输出数字。
- * - 对象：沿用原字段
- * - 裸数字/数字串：只保留金额，币种与类型留空
- * - 「未披露」「待核」「—」等文字：视为 null，不算错误
- */
-function normalizePrice(raw) {
-  const UNKNOWN = /^(未披露|未公开|待核|未知|暂无|无|—|-|n\/a|na|tbd)$/i;
-  if (raw === null || raw === undefined) return null;
-
-  if (typeof raw === 'object' && !Array.isArray(raw)) {
-    const value = Number(raw.value);
-    if (!Number.isFinite(value) || value <= 0) return null;
-    const currency = typeof raw.currency === 'string' && /^[A-Z]{3}$/.test(raw.currency.trim())
-      ? raw.currency.trim()
-      : null;
-    const type = typeof raw.type === 'string' && raw.type.trim() ? raw.type.trim() : null;
-    return { value, currency, type };
-  }
-
-  if (typeof raw === 'string' && UNKNOWN.test(raw.trim())) return null;
-  if (typeof raw === 'string' && !raw.trim()) return null;
-
-  const value = Number(raw);
-  if (!Number.isFinite(value) || value <= 0) {
-    throw new Error(`price 非法：${JSON.stringify(raw)}`);
-  }
-  return { value, currency: null, type: null };
 }
 
 /** 单条 inbox 记录 → runtime 条目 */
@@ -154,7 +124,6 @@ async function build(entry) {
   if (!entry.sourceUrl) throw new Error('缺 sourceUrl');
   if (!entry.imageSourceUrl) throw new Error('缺 imageSourceUrl（无图不合并）');
 
-  const image = await localizeImage(entry.imageSourceUrl, id);
   const ch = entry.channel;
 
   if (ch === 'product') {
@@ -162,7 +131,8 @@ async function build(entry) {
     if (miss.length) throw new Error(`产品卡缺字段：${miss.join(', ')}`);
     const vs = Array.isArray(entry.verifiedSources) ? entry.verifiedSources.filter(Boolean) : [];
     if (vs.length < 1) throw new Error('产品卡至少需要 1 条 verifiedSources');
-    const price = normalizePrice(entry.price);
+    const price = entry.price;
+    const image = entry.image;
 
     return {
       id,
@@ -170,7 +140,7 @@ async function build(entry) {
       gist: entry.gist,
       source: entry.source,
       sourceUrl: entry.sourceUrl,
-      occurredAt: entry.occurredAt || today(),
+      occurredAt: entry.occurredAt || entry.launchDate || today(),
       image,
       market: entry.market,
       price,
@@ -178,7 +148,7 @@ async function build(entry) {
       channel: 'intel',
       kind: 'product',
       category: entry.category,
-      state: entry.state,
+      state: runtimeState.get(entry.state),
       risk: entry.risk,
       gap: entry.gap,
       imageStatus: 'real',
@@ -199,7 +169,8 @@ async function build(entry) {
     const plainLen = body.map((b) => b.text).join('').length;
 
     if (ch === 'intel') {
-      if (vs.length < 3) throw new Error(`情报来源仅 ${vs.length} 条，要求至少 3 条`);
+      const sourceCount = new Set(vs.map(url => urlKey(url))).size;
+      if (sourceCount < 3) throw new Error(`情报独立链接仅 ${sourceCount} 条，要求至少 3 条`);
       if (plainLen < 600) throw new Error(`正文仅 ${plainLen} 字，不足 700 字门槛`);
     } else {
       const miss2 = missing(entry, ['founded', 'location', 'customerType', 'stage']);
@@ -209,6 +180,7 @@ async function build(entry) {
     }
 
     const occurredAt = entry.occurredAt || nowISO();
+    const image = entry.image ?? await localizeImage(entry.imageSourceUrl, id);
     const item = {
       id,
       channel: ch,
@@ -264,21 +236,35 @@ async function main() {
   rt.articles = Array.isArray(rt.articles) ? rt.articles : [];
 
   const seenIds = new Set([...rt.cards, ...rt.articles].map((x) => x && x.id).filter(Boolean));
-  const seenUrls = new Set([...rt.cards, ...rt.articles].map((x) => x && x.sourceUrl).filter(Boolean));
+  const seenUrls = new Set([...rt.cards, ...rt.articles].flatMap(x => {
+    try { return [urlKey(x?.sourceUrl)]; } catch { return []; }
+  }));
+  const approvals = await fsp.readFile(APPROVALS, 'utf8').then(JSON.parse).catch(() => []);
 
   for (const file of files.sort()) {
     const p = path.join(INBOX, file);
-    let entry;
+    let entry, payload;
     try {
-      entry = JSON.parse(await fsp.readFile(p, 'utf8'));
+      payload = await fsp.readFile(p, 'utf8');
+      entry = JSON.parse(payload);
     } catch (e) {
-      rejected.push({ file, reason: `JSON 解析失败：${e.message}` });
+      rejected.push({ file, id: null, reason: `JSON 解析失败：${e.message}` });
       continue;
     }
 
     // 探针只验证写入通道，不参与发布，也不占用拒绝队列
-    if (entry.channel === 'probe') {
+    if (entry?.channel === 'probe') {
       skipped.push(file);
+      continue;
+    }
+
+    try {
+      await validateInbox(entry, { raw: payload, publicDir: PUBLIC_DIR,
+        approvals: Array.isArray(approvals) ? approvals : [], seenIds, seenUrls,
+        target: entry?.channel === 'story' ? rt.cards.find(c => c?.id === entry.id) : null });
+    } catch (e) {
+      rejected.push({ file, id: typeof entry?.id === 'string' ? entry.id : null, reason: e.message });
+      console.log(`REJ  ${file} :: ${e.message}`);
       continue;
     }
 
@@ -286,7 +272,7 @@ async function main() {
     if (entry.channel === 'story') {
       const target = rt.cards.find((c) => c && c.id === entry.id);
       if (!target) {
-        rejected.push({ file, reason: `story 目标卡不存在：${entry.id}` });
+        rejected.push({ file, id: entry.id, reason: `story 目标卡不存在：${entry.id}` });
         console.log(`REJ  ${file} :: story 目标卡不存在`);
         continue;
       }
@@ -295,7 +281,7 @@ async function main() {
         if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];
       }
       if (!Object.keys(patch).length) {
-        rejected.push({ file, reason: 'story 条目没有任何可写字段' });
+        rejected.push({ file, id: entry.id, reason: 'story 条目没有任何可写字段' });
         console.log(`REJ  ${file} :: 无可写字段`);
         continue;
       }
@@ -306,20 +292,21 @@ async function main() {
 
     try {
       const item = await build(entry);
-      if (seenIds.has(item.id)) throw new Error(`id 重复：${item.id}`);
-      if (item.sourceUrl && seenUrls.has(item.sourceUrl)) throw new Error(`sourceUrl 重复：${item.sourceUrl}`);
       accepted.push({ file, item });
       seenIds.add(item.id);
-      if (item.sourceUrl) seenUrls.add(item.sourceUrl);
+      if (item.sourceUrl) seenUrls.add(urlKey(item.sourceUrl));
       console.log(`OK   ${file} -> ${item.id}`);
     } catch (e) {
-      rejected.push({ file, reason: e.message });
+      rejected.push({ file, id: entry.id, reason: e.message });
       console.log(`REJ  ${file} :: ${e.message}`);
     }
   }
 
   if (!accepted.length) {
     console.log('本轮 0 条通过，不写库');
+    if (!rejected.length) return;
+    const previous = await fsp.readFile(REPORT, 'utf8').then(JSON.parse).catch(() => null);
+    if (previous?.accepted === 0 && JSON.stringify(previous.rejectedDetail) === JSON.stringify(rejected)) return;
     await fsp.writeFile(
       REPORT,
       JSON.stringify({ at: nowISO(), accepted: 0, rejected: rejected.length, skipped: skipped.length, rejectedDetail: rejected }, null, 2),
@@ -329,7 +316,14 @@ async function main() {
 
   // 备份
   await fsp.mkdir(BACKUP_DIR, { recursive: true });
-  await fsp.copyFile(RUNTIME, path.join(BACKUP_DIR, `${today()}-editorial-runtime.json`));
+  const backup = path.join(BACKUP_DIR, `${today()}-editorial-runtime.json`);
+  try {
+    await fsp.copyFile(RUNTIME, backup, fs.constants.COPYFILE_EXCL);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    const timestamp = nowISO().slice(11, 23).replace(/[:.]/g, '');
+    await fsp.copyFile(RUNTIME, path.join(BACKUP_DIR, `${today()}-${timestamp}-editorial-runtime.json`), fs.constants.COPYFILE_EXCL);
+  }
 
   // 先给已有卡打 story / specs / price 补丁，再前置新卡
   const storyPatches = accepted.filter((a) => a.kind === 'story');

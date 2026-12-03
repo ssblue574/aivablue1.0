@@ -62,7 +62,7 @@ for (const card of cards) {
         const date = card.marketDate;
         assert.ok(date && typeof date === 'object' && card.market && card.kind !== 'classic', card.id);
         keys(date, 'field value sourceUrl', card.id);
-        assert.ok(['firstSaleDate', 'scheduledSaleDate', 'crowdfundingDate'].includes(date.field), card.id);
+        assert.ok(['firstSaleDate', 'announcedDate', 'scheduledSaleDate', 'crowdfundingDate'].includes(date.field), card.id);
         assert.ok(typeof date.value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date.value), card.id);
         assert.ok(!Number.isNaN(Date.parse(date.value)) && new Date(date.value).toISOString().slice(0,10) === date.value, card.id);
         assert.ok(typeof date.sourceUrl === 'string' && /^https?:\/\//i.test(date.sourceUrl), card.id);

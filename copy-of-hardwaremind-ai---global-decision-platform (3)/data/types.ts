@@ -81,7 +81,7 @@ export interface Product {
     name: string;
     brand: string;
     country?: string; // 产品来源国家，如 'US', 'CN', 'JP', 'KR', 'EU' 等
-    editorialFacts?: { market?: string; marketDate?: MarketDate; state?: string; price?: RuntimeCard['price'] };
+    editorialFacts?: { sourceUrl?: string; market?: string; marketDate?: MarketDate; state?: string; price?: RuntimeCard['price'] };
     category: string;
     priceEstimate: string;
     imageUrl: string;
