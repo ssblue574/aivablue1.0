@@ -1,0 +1,22 @@
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/components/RuntimeProductDetail.classic.test.tsx b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/RuntimeProductDetail.classic.test.tsx
+index 0db6228..d8f88b8 100644
+--- a/copy-of-hardwaremind-ai---global-decision-platform (3)/components/RuntimeProductDetail.classic.test.tsx
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/RuntimeProductDetail.classic.test.tsx
+@@ -100,6 +100,16 @@ describe('详情页取卡', () => {
+         expect(findDetailCard(runtime, 'classic-only-in-classics')?.id).toBe('classic-only-in-classics');
+     });
+ 
++    it('还没补正文也没补规格的经典回顾不开新页，维持旧版', () => {
++        const bare = { cards: [{ ...classic, id: 'bare-classic', story: undefined, specs: undefined }], articles: [], classics: [] } as unknown as EditorialRuntime;
++        expect(findDetailCard(bare, 'bare-classic')).toBeUndefined();
++    });
++
++    it('只补了规格的经典回顾也能打开', () => {
++        const specsOnly = { cards: [{ ...classic, id: 'specs-only', story: undefined }], articles: [], classics: [] } as unknown as EditorialRuntime;
++        expect(findDetailCard(specsOnly, 'specs-only')?.id).toBe('specs-only');
++    });
++
+     it('查不到的 id 与未加载时安全返回 undefined', () => {
+         expect(findDetailCard(runtime, 'missing')).toBeUndefined();
+         expect(findDetailCard(undefined, 'classic-in-cards')).toBeUndefined();
+     });
