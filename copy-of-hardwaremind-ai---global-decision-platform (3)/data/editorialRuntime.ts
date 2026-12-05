@@ -98,9 +98,13 @@ export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[
  */
 export function findDetailCard(runtime: EditorialRuntime | undefined | null, id: string | undefined) {
     if (!runtime || !id) return undefined;
-    return runtime.cards.find(item => item.id === id && item.kind !== 'classic')
-        ?? runtime.cards.find(item => item.id === id && item.kind === 'classic')
+    const product = runtime.cards.find(item => item.id === id && item.kind !== 'classic');
+    if (product) return product;
+    const classic = runtime.cards.find(item => item.id === id && item.kind === 'classic')
         ?? runtime.classics?.find(item => item?.id === id);
+    // 经典回顾只有补上正文或规格后才走新详情页；否则维持旧版展示，不开一张空页
+    if (!classic) return undefined;
+    return classic.story || (classic.specs?.length ?? 0) > 0 ? classic : undefined;
 }
 
 const publicUrl = /^https?:\/\//i;
