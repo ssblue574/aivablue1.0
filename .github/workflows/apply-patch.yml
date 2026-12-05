@@ -16,13 +16,15 @@ concurrency:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: 应用补丁
+          cache: npm
+          cache-dependency-path: 'copy-of-hardwaremind-ai---global-decision-platform (3)/package-lock.json'
+      - name: 应用补丁并看改了哪里
         id: apply
         run: |
           set -euo pipefail
@@ -38,7 +40,11 @@ jobs:
             fi
           done
           echo "applied=$applied" >> "$GITHUB_OUTPUT"
-      - name: 自检
+          hit=0
+          if git diff --name-only | grep -q '^copy-of-hardwaremind'; then hit=1; fi
+          echo "frontend=$hit" >> "$GITHUB_OUTPUT"
+          git diff --name-only
+      - name:  inbox 脚本自检
         if: steps.apply.outputs.applied == '1'
         run: |
           set -euo pipefail
@@ -49,13 +55,20 @@ jobs:
           else
             echo 'WARN 未找到 classic 用例，仅做语法检查'
           fi
+      - name: 前端构建自检
+        if: steps.apply.outputs.applied == '1' && steps.apply.outputs.frontend == '1'
+        working-directory: 'copy-of-hardwaremind-ai---global-decision-platform (3)'
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npx vite build
       - name: 提交并推送
         if: steps.apply.outputs.applied == '1'
         run: |
           set -euo pipefail
           git config user.name 'aiva-bot'
           git config user.email 'aiva-bot@users.noreply.github.com'
-          git add scripts/inbox-validation.mjs scripts/merge-inbox.mjs
+          git add -A
           if git diff --cached --quiet; then echo '无变更'; exit 0; fi
-          git commit -m 'feat(inbox): 打通经典回顾更新通道 classic [skip netlify]'
+          git commit -m 'chore: 应用仓库补丁（已通过自检） [skip netlify]'
           git push
