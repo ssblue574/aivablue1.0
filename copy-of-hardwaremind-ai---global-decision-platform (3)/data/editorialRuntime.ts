@@ -92,6 +92,17 @@ export type RuntimeCard = {
 
 export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[]; classics: RuntimeCard[] };
 
+/**
+ * 详情页取卡：产品和高亮卡优先，经典回顾（kind=classic）单独兜底。
+ * 经典回顾在 cards 与 classics 里各存一份，两处任一有就能打开。
+ */
+export function findDetailCard(runtime: EditorialRuntime | undefined | null, id: string | undefined) {
+    if (!runtime || !id) return undefined;
+    return runtime.cards.find(item => item.id === id && item.kind !== 'classic')
+        ?? runtime.cards.find(item => item.id === id && item.kind === 'classic')
+        ?? runtime.classics?.find(item => item?.id === id);
+}
+
 const publicUrl = /^https?:\/\//i;
 
 export function sourceLink(url: string | null) {

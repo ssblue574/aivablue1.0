@@ -13,7 +13,7 @@ import { ProductDetailView } from './components/ProductDetailView';
 
 import { NewsDetailView } from './components/NewsDetailView';
 import { productCards, useEditorialRuntime } from './hooks/useEditorialRuntime';
-import type { EditorialRuntime } from './data/editorialRuntime';
+import { findDetailCard, type EditorialRuntime } from './data/editorialRuntime';
 import { matchesDiscoverySearch, toDiscoveryProduct } from './data/discoveryCatalog';
 import { storageService } from './services/storageService';
 
@@ -96,7 +96,7 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
 }) => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const card = runtime?.cards.find(item => item.id === id && item.kind !== 'classic');
+  const card = findDetailCard(runtime, id);
   if (card) return <RuntimeProductDetail card={card} catalog={runtime!.cards} />;
   if (runtimeError) return <p role="alert" className="p-6">内容加载失败，请刷新</p>;
   if (!runtime) return <p role="status" className="p-6">正在加载产品详情…</p>;

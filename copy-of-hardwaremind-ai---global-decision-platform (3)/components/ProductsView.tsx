@@ -1472,29 +1472,32 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     const returnLabel = <><ArrowLeft size={16} aria-hidden="true" />返回发现新品</>;
     const [failedImages, setFailedImages] = useState<string[]>([]);
     const source = sourceLink(card.sourceUrl);
+    const isClassic = card.kind === 'classic';
     const publisher = productFact(card.source);
     const physicalImage = card.image?.startsWith('/images/') && !failedImages.includes(card.image) ? card.image : undefined;
     const kind = productFact(card.category);
     const marketDate = card.marketDate;
     const risk = productFact(card.risk);
     const gap = productFact(card.gap);
-    const related = relatedProducts(card, catalog);
+    const related = isClassic ? [] : relatedProducts(card, catalog);
     const story = card.story;
     const storySpecs = (card.specs ?? []).filter(spec => Boolean(productFact(spec.label) && productFact(spec.value)));
     const storyChannels = (card.channels ?? []).filter(channel => Boolean(productFact(channel.name)));
     const heroFacts: [string, string][] = [];
-    if (card.price) heroFacts.push(['价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
+    if (!isClassic && card.price) heroFacts.push(['价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
     const stateFact = productFact(card.state);
-    if (stateFact) heroFacts.push(['状态', stateFact]);
+    if (!isClassic && stateFact) heroFacts.push(['状态', stateFact]);
     const marketFact = verifiedMarketLabel(card.market);
-    if (marketFact) heroFacts.push(['市场', marketFact]);
+    if (!isClassic && marketFact) heroFacts.push(['市场', marketFact]);
     if (kind) heroFacts.push(['类别', kind]);
     if (marketDate) heroFacts.push([marketDateLabel(marketDate.field), marketDate.value]);
     return (
         <article className="aiva-detail" lang="zh" data-product-layout="">
-            {hasList
-                ? <button type="button" className="detail-back" onClick={() => navigate(-1)}>{returnLabel}</button>
-                : <Link to="/products" className="detail-back">{returnLabel}</Link>}
+            {isClassic
+                ? <Link to="/" className="detail-back"><ArrowLeft size={16} aria-hidden="true" />返回经典回顾</Link>
+                : hasList
+                    ? <button type="button" className="detail-back" onClick={() => navigate(-1)}>{returnLabel}</button>
+                    : <Link to="/products" className="detail-back">{returnLabel}</Link>}
             <header className="story-hero">
                 <div className="story-brandline">
                     <span className="story-brand">AIVA</span>
