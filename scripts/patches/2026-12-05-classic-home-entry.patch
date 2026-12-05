@@ -1,0 +1,137 @@
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.classic.test.tsx b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.classic.test.tsx
+new file mode 100644
+index 0000000..17fa3e5
+--- /dev/null
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.classic.test.tsx
+@@ -0,0 +1,73 @@
++import { describe, expect, it } from 'vitest';
++import { render, screen } from '@testing-library/react';
++import { MemoryRouter } from 'react-router-dom';
++import { HomeCard, type HomeItem } from './HomeCard';
++import type { RuntimeCard } from '../data/editorialRuntime';
++
++const base: RuntimeCard = {
++    id: 'milestone_1972_0',
++    name: 'HP-35',
++    gist: '首款科学口袋计算器',
++    channel: 'intel',
++    kind: 'classic',
++    category: '计算器',
++    source: 'HP 官方历史资料',
++    sourceUrl: 'https://example.com/hp-35',
++    occurredAt: '1972',
++    image: '/images/card-illustrations/computing.svg',
++    imageStatus: 'fallback',
++    market: null,
++    price: null,
++    state: null,
++    risk: '未核实',
++    gap: '首年产量未核',
++};
++
++const item = (card: RuntimeCard): HomeItem => ({
++    id: card.id, section: 'classic', title: card.name, desc: card.gist,
++    badge: card.occurredAt ?? '日期待核', category: card.category ?? '经典回顾',
++    brand: card.source ?? '来源待核', image: card.image, imageStatus: card.imageStatus, card,
++});
++
++const renderCard = (card: RuntimeCard) => render(
++    <MemoryRouter>
++        <HomeCard item={item(card)} variant="compact" />
++    </MemoryRouter>,
++);
++
++const detailLink = (container: HTMLElement) => container.querySelector('a[href^="/products/"]');
++
++describe('首页经典回顾入口', () => {
++    it('已有正文的经典回顾，看档案直接进详情页', () => {
++        const ready: RuntimeCard = {
++            ...base,
++            story: {
++                brandLine: 'HP 掌上计算器产品线',
++                opening: '开场',
++                chapters: [1, 2, 3, 4].map(n => ({
++                    kicker: `0${n}`, title: `第 ${n} 章`, body: '正文',
++                    facts: [{ label: '事实', value: '值' }, { label: '来源', value: '源' }],
++                })),
++            },
++        };
++        const { container } = renderCard(ready);
++        const link = detailLink(container);
++        expect(link).toBeTruthy();
++        expect(link?.getAttribute('href')).toBe('/products/milestone_1972_0');
++        expect(screen.getByLabelText('看档案：HP-35').tagName).toBe('A');
++    });
++
++    it('只补了规格的经典回顾同样进详情页', () => {
++        const specsOnly: RuntimeCard = { ...base, specs: [{ label: '年份', value: '1972' }] };
++        const { container } = renderCard(specsOnly);
++        expect(detailLink(container)?.getAttribute('href')).toBe('/products/milestone_1972_0');
++    });
++
++    it('还没补内容的经典回顾保持原样，原地展开旧信息、不跳转', () => {
++        const { container } = renderCard(base);
++        expect(detailLink(container)).toBeNull();
++        const trigger = screen.getByLabelText('看档案：HP-35');
++        expect(trigger.tagName).toBe('BUTTON');
++        expect(trigger.getAttribute('aria-expanded')).toBe('false');
++    });
++});
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.tsx b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.tsx
+index 916aadb..9bacbce 100644
+--- a/copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.tsx
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/HomeCard.tsx
+@@ -2,7 +2,7 @@ import { useId, useState, type MouseEventHandler } from 'react';
+ import { ArrowUpRight, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
+ import { Link } from 'react-router-dom';
+ import { clsx } from 'clsx';
+-import { displayPrice, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
++import { classicHasDetail, displayPrice, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
+ import { RuntimeArticleSvg } from './RuntimeArticleSvg';
+ import './HomeCard.css';
+ 
+@@ -181,7 +181,9 @@ export function HomeCard(props: HomeCardProps) {
+     }
+ 
+     const footer = cardFooter(item);
+-    const action = opened ? '收起' : footer.action;
++    // 已经补上正文或规格的经典回顾：点「看档案」进详情页，不再原地展开旧信息
++    const detailReady = item.section === 'classic' && classicHasDetail(item.card);
++    const action = detailReady ? footer.action : opened ? '收起' : footer.action;
+ 
+     return (
+         <article data-home-card={variant} data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
+@@ -210,6 +212,8 @@ export function HomeCard(props: HomeCardProps) {
+                 </div>
+                 {item.article ? <Link to={`/news/${encodeURIComponent(item.id)}`}
+                     aria-label={`${action}：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
++                detailReady ? <Link to={`/products/${encodeURIComponent(item.id)}`}
++                    aria-label={`${action}：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
+                 <button type="button" className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]"
+                     aria-expanded={opened} aria-controls={detailsId} aria-label={`${action}：${item.title}`}
+                     onClick={() => setOpened(value => !value)} />}
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts b/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts
+index e54ea0c..b4266be 100644
+--- a/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts
+@@ -96,6 +96,10 @@ export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[
+  * 详情页取卡：产品和高亮卡优先，经典回顾（kind=classic）单独兜底。
+  * 经典回顾在 cards 与 classics 里各存一份，两处任一有就能打开。
+  */
++export function classicHasDetail(card: RuntimeCard | undefined | null) {
++    return Boolean(card && (card.story || (card.specs?.length ?? 0) > 0));
++}
++
+ export function findDetailCard(runtime: EditorialRuntime | undefined | null, id: string | undefined) {
+     if (!runtime || !id) return undefined;
+     const product = runtime.cards.find(item => item.id === id && item.kind !== 'classic');
+@@ -103,8 +107,7 @@ export function findDetailCard(runtime: EditorialRuntime | undefined | null, id:
+     const classic = runtime.cards.find(item => item.id === id && item.kind === 'classic')
+         ?? runtime.classics?.find(item => item?.id === id);
+     // 经典回顾只有补上正文或规格后才走新详情页；否则维持旧版展示，不开一张空页
+-    if (!classic) return undefined;
+-    return classic.story || (classic.specs?.length ?? 0) > 0 ? classic : undefined;
++    return classicHasDetail(classic) ? classic : undefined;
+ }
+ 
+ const publicUrl = /^https?:\/\//i;
