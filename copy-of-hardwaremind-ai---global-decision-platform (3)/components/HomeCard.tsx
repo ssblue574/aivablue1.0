@@ -2,7 +2,7 @@ import { useId, useState, type MouseEventHandler } from 'react';
 import { ArrowUpRight, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { displayPrice, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
+import { classicHasDetail, displayPrice, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import './HomeCard.css';
 
@@ -181,7 +181,9 @@ export function HomeCard(props: HomeCardProps) {
     }
 
     const footer = cardFooter(item);
-    const action = opened ? '收起' : footer.action;
+    // 已经补上正文或规格的经典回顾：点「看档案」进详情页，不再原地展开旧信息
+    const detailReady = item.section === 'classic' && classicHasDetail(item.card);
+    const action = detailReady ? footer.action : opened ? '收起' : footer.action;
 
     return (
         <article data-home-card={variant} data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
@@ -209,6 +211,8 @@ export function HomeCard(props: HomeCardProps) {
                     </div>
                 </div>
                 {item.article ? <Link to={`/news/${encodeURIComponent(item.id)}`}
+                    aria-label={`${action}：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
+                detailReady ? <Link to={`/products/${encodeURIComponent(item.id)}`}
                     aria-label={`${action}：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
                 <button type="button" className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]"
                     aria-expanded={opened} aria-controls={detailsId} aria-label={`${action}：${item.title}`}

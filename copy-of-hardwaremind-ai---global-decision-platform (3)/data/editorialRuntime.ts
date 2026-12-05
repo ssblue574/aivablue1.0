@@ -96,6 +96,10 @@ export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[
  * 详情页取卡：产品和高亮卡优先，经典回顾（kind=classic）单独兜底。
  * 经典回顾在 cards 与 classics 里各存一份，两处任一有就能打开。
  */
+export function classicHasDetail(card: RuntimeCard | undefined | null) {
+    return Boolean(card && (card.story || (card.specs?.length ?? 0) > 0));
+}
+
 export function findDetailCard(runtime: EditorialRuntime | undefined | null, id: string | undefined) {
     if (!runtime || !id) return undefined;
     const product = runtime.cards.find(item => item.id === id && item.kind !== 'classic');
@@ -103,8 +107,7 @@ export function findDetailCard(runtime: EditorialRuntime | undefined | null, id:
     const classic = runtime.cards.find(item => item.id === id && item.kind === 'classic')
         ?? runtime.classics?.find(item => item?.id === id);
     // 经典回顾只有补上正文或规格后才走新详情页；否则维持旧版展示，不开一张空页
-    if (!classic) return undefined;
-    return classic.story || (classic.specs?.length ?? 0) > 0 ? classic : undefined;
+    return classicHasDetail(classic) ? classic : undefined;
 }
 
 const publicUrl = /^https?:\/\//i;
