@@ -1,0 +1,88 @@
+diff --git a/scripts/merge-inbox.mjs b/scripts/merge-inbox.mjs
+index 9c0c053..b7a0279 100644
+--- a/scripts/merge-inbox.mjs
++++ b/scripts/merge-inbox.mjs
+@@ -234,6 +234,7 @@ async function main() {
+   const rt = JSON.parse(raw);
+   rt.cards = Array.isArray(rt.cards) ? rt.cards : [];
+   rt.articles = Array.isArray(rt.articles) ? rt.articles : [];
++  rt.classics = Array.isArray(rt.classics) ? rt.classics : [];
+ 
+   const seenIds = new Set([...rt.cards, ...rt.articles].map((x) => x && x.id).filter(Boolean));
+   const seenUrls = new Set([...rt.cards, ...rt.articles].flatMap(x => {
+@@ -261,7 +262,10 @@ async function main() {
+     try {
+       await validateInbox(entry, { raw: payload, publicDir: PUBLIC_DIR,
+         approvals: Array.isArray(approvals) ? approvals : [], seenIds, seenUrls,
+-        target: entry?.channel === 'story' ? rt.cards.find(c => c?.id === entry.id) : null });
++        target: entry?.channel === 'story' ? rt.cards.find(c => c?.id === entry.id)
++          : entry?.channel === 'classic' ? (rt.classics.find(c => c?.id === entry.id) ||
++            rt.cards.find(c => c?.id === entry.id && c?.kind === 'classic') || null)
++          : null });
+     } catch (e) {
+       rejected.push({ file, id: typeof entry?.id === 'string' ? entry.id : null, reason: e.message });
+       console.log(`REJ  ${file} :: ${e.message}`);
+@@ -290,6 +294,27 @@ async function main() {
+       continue;
+     }
+ 
++    // classic：只更新已存在的经典回顾，两处记录（cards 内 kind=classic 与顶层 classics）同步打补丁
++    if (entry.channel === 'classic') {
++      const allowed = ['name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'image', 'imageStatus',
++        'category', 'price', 'risk', 'gap', 'story', 'specs', 'channels'];
++      const patch = {};
++      for (const key of allowed) {
++        if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];
++      }
++      if (!Object.keys(patch).length) {
++        rejected.push({ file, id: entry.id, reason: 'classic 条目没有任何可写字段' });
++        console.log(`REJ  ${file} :: 无可写字段`);
++        continue;
++      }
++      if (patch.image) {
++        patch.imageStatus = /^\/images\/cards\//.test(patch.image) ? 'real' : 'fallback';
++      }
++      accepted.push({ file, kind: 'classic', id: entry.id, patch });
++      console.log(`OK   ${file} -> classic patch ${entry.id} (${Object.keys(patch).join('/')})`);
++      continue;
++    }
++
+     try {
+       const item = await build(entry);
+       accepted.push({ file, item });
+@@ -332,6 +357,19 @@ async function main() {
+     if (target) Object.assign(target, sp.patch);
+   }
+ 
++  const classicPatches = accepted.filter((a) => a.kind === 'classic');
++  const classicMissed = [];
++  for (const cp of classicPatches) {
++    const inClassics = rt.classics.find((c) => c && c.id === cp.id);
++    const inCards = rt.cards.find((c) => c && c.id === cp.id);
++    if (!inClassics && !inCards) { classicMissed.push(cp.id); continue; }
++    if (inClassics) Object.assign(inClassics, cp.patch);
++    if (inCards) Object.assign(inCards, cp.patch);
++  }
++  if (classicMissed.length) {
++    console.log(`WARN 经典回顾补丁找不到目标：${classicMissed.join(', ')}`);
++  }
++
+   const newCards = accepted.filter((a) => a.item && a.item.kind === 'product').map((a) => a.item);
+   const newArticles = accepted.filter((a) => a.item && a.item.kind !== 'product').map((a) => a.item);
+ 
+@@ -361,13 +399,14 @@ async function main() {
+     skipped: skipped.length,
+     acceptedIds: accepted.map((a) => (a.item ? a.item.id : a.id)),
+     storyPatches: storyPatches.length,
++    classicPatches: classicPatches.length,
+     rejectedDetail: rejected,
+     totals: { cards: rt.cards.length, articles: rt.articles.length, classics: (rt.classics || []).length },
+   };
+   await fsp.writeFile(REPORT, JSON.stringify(report, null, 2));
+ 
+   console.log(
+-    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 故事补丁 ${storyPatches.length} 条 / 拒绝 ${rejected.length} 条 / 探针跳过 ${skipped.length} 条` +
++    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 故事补丁 ${storyPatches.length} 条 / 经典补丁 ${classicPatches.length} 条 / 拒绝 ${rejected.length} 条 / 探针跳过 ${skipped.length} 条` +
+       `\n入库后总量：cards ${rt.cards.length}，articles ${rt.articles.length}`,
+   );
+   if (rejected.length) {
