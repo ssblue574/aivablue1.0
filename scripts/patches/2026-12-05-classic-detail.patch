@@ -1,0 +1,88 @@
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/App.tsx b/copy-of-hardwaremind-ai---global-decision-platform (3)/App.tsx
+index c808184..d030c22 100644
+--- a/copy-of-hardwaremind-ai---global-decision-platform (3)/App.tsx
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/App.tsx
+@@ -13,7 +13,7 @@ import { ProductDetailView } from './components/ProductDetailView';
+ 
+ import { NewsDetailView } from './components/NewsDetailView';
+ import { productCards, useEditorialRuntime } from './hooks/useEditorialRuntime';
+-import type { EditorialRuntime } from './data/editorialRuntime';
++import { findDetailCard, type EditorialRuntime } from './data/editorialRuntime';
+ import { matchesDiscoverySearch, toDiscoveryProduct } from './data/discoveryCatalog';
+ import { storageService } from './services/storageService';
+ 
+@@ -96,7 +96,7 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
+ }) => {
+   const { id } = useParams();
+   const navigate = useNavigate();
+-  const card = runtime?.cards.find(item => item.id === id && item.kind !== 'classic');
++  const card = findDetailCard(runtime, id);
+   if (card) return <RuntimeProductDetail card={card} catalog={runtime!.cards} />;
+   if (runtimeError) return <p role="alert" className="p-6">内容加载失败，请刷新</p>;
+   if (!runtime) return <p role="status" className="p-6">正在加载产品详情…</p>;
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/components/ProductsView.tsx b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/ProductsView.tsx
+index b2b6156..b96f49c 100644
+--- a/copy-of-hardwaremind-ai---global-decision-platform (3)/components/ProductsView.tsx
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/components/ProductsView.tsx
+@@ -1472,29 +1472,32 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
+     const returnLabel = <><ArrowLeft size={16} aria-hidden="true" />返回发现新品</>;
+     const [failedImages, setFailedImages] = useState<string[]>([]);
+     const source = sourceLink(card.sourceUrl);
++    const isClassic = card.kind === 'classic';
+     const publisher = productFact(card.source);
+     const physicalImage = card.image?.startsWith('/images/') && !failedImages.includes(card.image) ? card.image : undefined;
+     const kind = productFact(card.category);
+     const marketDate = card.marketDate;
+     const risk = productFact(card.risk);
+     const gap = productFact(card.gap);
+-    const related = relatedProducts(card, catalog);
++    const related = isClassic ? [] : relatedProducts(card, catalog);
+     const story = card.story;
+     const storySpecs = (card.specs ?? []).filter(spec => Boolean(productFact(spec.label) && productFact(spec.value)));
+     const storyChannels = (card.channels ?? []).filter(channel => Boolean(productFact(channel.name)));
+     const heroFacts: [string, string][] = [];
+-    if (card.price) heroFacts.push(['价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
++    if (!isClassic && card.price) heroFacts.push(['价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
+     const stateFact = productFact(card.state);
+-    if (stateFact) heroFacts.push(['状态', stateFact]);
++    if (!isClassic && stateFact) heroFacts.push(['状态', stateFact]);
+     const marketFact = verifiedMarketLabel(card.market);
+-    if (marketFact) heroFacts.push(['市场', marketFact]);
++    if (!isClassic && marketFact) heroFacts.push(['市场', marketFact]);
+     if (kind) heroFacts.push(['类别', kind]);
+     if (marketDate) heroFacts.push([marketDateLabel(marketDate.field), marketDate.value]);
+     return (
+         <article className="aiva-detail" lang="zh" data-product-layout="">
+-            {hasList
+-                ? <button type="button" className="detail-back" onClick={() => navigate(-1)}>{returnLabel}</button>
+-                : <Link to="/products" className="detail-back">{returnLabel}</Link>}
++            {isClassic
++                ? <Link to="/" className="detail-back"><ArrowLeft size={16} aria-hidden="true" />返回经典回顾</Link>
++                : hasList
++                    ? <button type="button" className="detail-back" onClick={() => navigate(-1)}>{returnLabel}</button>
++                    : <Link to="/products" className="detail-back">{returnLabel}</Link>}
+             <header className="story-hero">
+                 <div className="story-brandline">
+                     <span className="story-brand">AIVA</span>
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts b/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts
+index fc33aa8..c432ca3 100644
+--- a/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialRuntime.ts
+@@ -92,6 +92,17 @@ export type RuntimeCard = {
+ 
+ export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[]; classics: RuntimeCard[] };
+ 
++/**
++ * 详情页取卡：产品和高亮卡优先，经典回顾（kind=classic）单独兜底。
++ * 经典回顾在 cards 与 classics 里各存一份，两处任一有就能打开。
++ */
++export function findDetailCard(runtime: EditorialRuntime | undefined | null, id: string | undefined) {
++    if (!runtime || !id) return undefined;
++    return runtime.cards.find(item => item.id === id && item.kind !== 'classic')
++        ?? runtime.cards.find(item => item.id === id && item.kind === 'classic')
++        ?? runtime.classics?.find(item => item?.id === id);
++}
++
+ const publicUrl = /^https?:\/\//i;
+ 
+ export function sourceLink(url: string | null) {
