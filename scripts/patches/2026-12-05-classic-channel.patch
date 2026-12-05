@@ -1,0 +1,126 @@
+diff --git a/scripts/inbox-validation.mjs b/scripts/inbox-validation.mjs
+index 864f49d..b9bd8e2 100644
+--- a/scripts/inbox-validation.mjs
++++ b/scripts/inbox-validation.mjs
+@@ -3,6 +3,8 @@ import { lstat, readFile, realpath } from 'node:fs/promises';
+ import path from 'node:path';
+ 
+ const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
++// 经典回顾沿用历史 id（如 milestone_1972_0），允许下划线分段
++const classicIdPattern = /^[a-z0-9][a-z0-9_-]*$/;
+ const markets = new Map([
+   ['中国大陆', 'cn'], ['中国台湾', 'tw'], ['中国香港', 'hk'], ['美国', 'us'],
+   ['英国', 'uk'], ['日本', 'jp'], ['澳大利亚', 'au'], ['加拿大', 'ca'],
+@@ -47,13 +49,33 @@ async function checkImage(value, id, publicDir) {
+   }
+ }
+ 
++/** 经典回顾的图：要么是站内已有的示意图 SVG，要么是该 id 的合规 WebP */
++async function checkClassicImage(value, id, publicDir) {
++  if (value === `/images/cards/${id}.webp`) return checkImage(value, id, publicDir);
++  if (!/^\/images\/card-illustrations\/[a-z0-9-]+\.svg$/.test(value)) {
++    throw new Error('经典回顾的 image 只能是 /images/cards/{id}.webp 或既有的 /images/card-illustrations/*.svg');
++  }
++  const file = path.join(publicDir, value.slice(1));
++  try {
++    const [root, full, stat] = await Promise.all([realpath(publicDir), realpath(file), lstat(file)]);
++    if (!full.startsWith(root + path.sep) || !stat.isFile() || stat.size < 200) throw new Error();
++  } catch {
++    throw new Error(`示意图在 public 下不存在或为空：${value}`);
++  }
++}
++
+ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds, seenUrls, target }) {
+   if (!record(entry)) throw new Error('JSON 顶层必须是单个对象');
+   const { id, channel } = entry;
+-  if (typeof id !== 'string' || !idPattern.test(id)) throw new Error('id 必须为小写字母数字、以单个连字符分段');
+-  if (!['product', 'intel', 'startup', 'story'].includes(channel)) throw new Error(`未知 channel：${channel}`);
++  if (!['product', 'intel', 'startup', 'story', 'classic'].includes(channel)) throw new Error(`未知 channel：${channel}`);
++  if (typeof id !== 'string' || !(channel === 'classic' ? classicIdPattern : idPattern).test(id)) {
++    throw new Error(channel === 'classic'
++      ? 'id 必须为小写字母数字，可用连字符或下划线分段（经典回顾沿用历史 id）'
++      : 'id 必须为小写字母数字、以单个连字符分段');
++  }
+   if (channel === 'story' && !target) throw new Error(`story 目标卡不存在：${id}`);
+-  if (channel !== 'story' && seenIds.has(id)) throw new Error(`id 重复：${id}`);
++  if (channel === 'classic' && !target) throw new Error(`经典回顾目标不存在：${id}`);
++  if (channel !== 'story' && channel !== 'classic' && seenIds.has(id)) throw new Error(`id 重复：${id}`);
+ 
+   if (channel === 'story') {
+     if (Object.hasOwn(entry, 'sourceUrl') && urlKey(entry.sourceUrl, 'sourceUrl') !== urlKey(target.sourceUrl)) {
+@@ -63,6 +85,18 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
+     if (Object.hasOwn(entry, 'gist') && !nonempty(entry.gist)) throw new Error('gist 必须为非空文字');
+     if (Object.hasOwn(entry, 'channels') && !(Array.isArray(entry.channels) && entry.channels.length &&
+       entry.channels.every(c => record(c) && nonempty(c.name)))) throw new Error('channels 必须含非空渠道名');
++  } else if (channel === 'classic') {
++    // 经典回顾只允许更新已存在条目：不新建卡、不占新产品位
++    if (entry.sourceUrl !== undefined && entry.sourceUrl !== null) urlKey(entry.sourceUrl, 'sourceUrl');
++    if (entry.imageSourceUrl !== undefined && entry.imageSourceUrl !== null) urlKey(entry.imageSourceUrl, 'imageSourceUrl');
++    const evidence = new Set((Array.isArray(entry.verifiedSources) ? entry.verifiedSources : [])
++      .map(url => urlKey(url, 'verifiedSources')));
++    if (nonempty(entry.sourceUrl) && evidence.size && !evidence.has(urlKey(entry.sourceUrl))) {
++      throw new Error('sourceUrl 未出现在该 id 的 verifiedSources 中');
++    }
++    const needed = ['name', 'gist', 'source'].filter(key => !nonempty(entry[key]));
++    if (needed.length) throw new Error(`经典回顾必填文字为空：${needed.join(', ')}`);
++    if (!nonempty(entry.occurredAt)) throw new Error('经典回顾必须写明 occurredAt（年代或确切日期）');
+   } else {
+     // A product URL may use a numeric SKU rather than the internal slug. Require it
+     // to be linked to the entry evidence, and never bind the same URL to another ID.
+@@ -78,6 +112,7 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
+     throw new Error('launchDate 必须为真实日期 YYYY-MM-DD');
+   }
+   const fields = channel === 'product' ? ['name', 'gist', 'category', 'risk', 'gap', 'source']
++    : channel === 'classic' ? ['name', 'gist', 'source']
+     : channel === 'story' ? [] : ['title', 'lead', 'content', 'insight', 'source',
+       ...(channel === 'startup' ? ['founded', 'location', 'customerType', 'stage'] : [])];
+   const missing = fields.filter(key => !nonempty(entry[key]));
+@@ -85,7 +120,7 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
+   if ((channel === 'startup' || channel === 'intel') && Object.hasOwn(entry, 'gap') && !nonempty(entry.gap)) {
+     throw new Error('gap 若提供须为非空文字');
+   }
+-  if (channel === 'product' && Object.hasOwn(entry, 'channels') &&
++  if ((channel === 'product' || channel === 'classic') && Object.hasOwn(entry, 'channels') &&
+       !(Array.isArray(entry.channels) && entry.channels.length && entry.channels.every(c => record(c) && nonempty(c.name)))) {
+     throw new Error('channels 必须含非空渠道名');
+   }
+@@ -94,7 +129,7 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
+     if (!suffix || !id.endsWith('-' + suffix)) throw new Error(`id 地区后缀与 market 不一致：${entry.market ?? '缺失'}`);
+     if (!runtimeState.has(entry.state)) throw new Error('state 必须是：在售 / 已发布 / 预售 / 众筹 / 停产 / 未核实');
+   }
+-  if (channel === 'product' || (channel === 'story' && Object.hasOwn(entry, 'price'))) {
++  if (channel === 'product' || ((channel === 'story' || channel === 'classic') && Object.hasOwn(entry, 'price'))) {
+     const p = entry.price;
+     if (p !== null && !(hasKeys(p, ['value', 'currency', 'type']) &&
+       typeof p.value === 'number' && Number.isFinite(p.value) && p.value > 0 &&
+@@ -102,7 +137,7 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
+       throw new Error('price 必须为 null 或 {value:number, currency, type}；币种和价格类型不能为空');
+     }
+   }
+-  if (channel === 'product' || (channel === 'story' && Object.hasOwn(entry, 'story'))) {
++  if (channel === 'product' || ((channel === 'story' || channel === 'classic') && Object.hasOwn(entry, 'story'))) {
+     const story = entry.story;
+     if (!(hasKeys(story, ['brandLine', 'opening', 'chapters']) &&
+       [story.brandLine, story.opening].every(nonempty) && Array.isArray(story.chapters) &&
+@@ -113,14 +148,18 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
+       throw new Error('story 必须恰好 4 章，每章恰好 2 条非空 facts');
+     }
+   }
+-  if (channel === 'product' || (channel === 'story' && Object.hasOwn(entry, 'specs'))) {
++  if (channel === 'product' || ((channel === 'story' || channel === 'classic') && Object.hasOwn(entry, 'specs'))) {
+     if (!(Array.isArray(entry.specs) && entry.specs.length >= 4 && entry.specs.length <= 8 &&
+       entry.specs.every(s => hasKeys(s, ['label', 'value']) && [s.label, s.value].every(nonempty)))) {
+       throw new Error('specs 必须有 4–8 条非空规格');
+     }
+   }
+-  if (channel === 'product' || Object.hasOwn(entry, 'image')) await checkImage(entry.image, id, publicDir);
+-  if (channel === 'product' || channel === 'story') {
++  if (channel === 'classic' && Object.hasOwn(entry, 'image') && entry.image !== null) {
++    await checkClassicImage(entry.image, id, publicDir);
++  } else if (channel !== 'classic' && (channel === 'product' || Object.hasOwn(entry, 'image'))) {
++    await checkImage(entry.image, id, publicDir);
++  }
++  if (channel === 'product' || channel === 'story' || channel === 'classic') {
+     const hash = createHash('sha256').update(raw).digest('hex');
+     if (!approvals.some(a => a.id === id && a.version === entry.reviewVersion && a.candidateSha256 === hash &&
+       nonempty(a.approvedBy) && nonempty(a.approvedAt))) {

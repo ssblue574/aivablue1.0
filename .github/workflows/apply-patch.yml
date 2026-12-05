@@ -1,0 +1,61 @@
+name: apply-patch
+
+on:
+  push:
+    paths:
+      - 'scripts/patches/*.patch'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-patch
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 应用补丁
+        id: apply
+        run: |
+          set -euo pipefail
+          applied=0
+          for p in scripts/patches/*.patch; do
+            [ -e "$p" ] || continue
+            if git apply --check "$p" 2>/dev/null; then
+              git apply "$p"
+              echo "applied: $p"
+              applied=1
+            else
+              echo "skip: $p（已应用或不适用）"
+            fi
+          done
+          echo "applied=$applied" >> "$GITHUB_OUTPUT"
+      - name: 自检
+        if: steps.apply.outputs.applied == '1'
+        run: |
+          set -euo pipefail
+          node --check scripts/inbox-validation.mjs
+          node --check scripts/merge-inbox.mjs
+          if [ -f scripts/tests/classic-channel.test.mjs ]; then
+            node --test scripts/tests/classic-channel.test.mjs
+          else
+            echo 'WARN 未找到 classic 用例，仅做语法检查'
+          fi
+      - name: 提交并推送
+        if: steps.apply.outputs.applied == '1'
+        run: |
+          set -euo pipefail
+          git config user.name 'aiva-bot'
+          git config user.email 'aiva-bot@users.noreply.github.com'
+          git add scripts/inbox-validation.mjs scripts/merge-inbox.mjs
+          if git diff --cached --quiet; then echo '无变更'; exit 0; fi
+          git commit -m 'feat(inbox): 打通经典回顾更新通道 classic [skip netlify]'
+          git push
