@@ -1464,6 +1464,15 @@ function relatedProducts(card: RuntimeCard, catalog: RuntimeCard[]) {
     return available.filter(other => score(other) > 0).sort((a, b) => score(b) - score(a)).slice(0, 3);
 }
 
+
+const classicPhotoCredits: Record<string, { author: string; source: string; license: string; licenseUrl?: string }> = {
+    milestone_1972_0: { author: 'Holger Weihe', source: 'Hp-35_1972.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+    milestone_1977_3: { author: 'The wub', source: 'Apple_II,_1977,_Computer_History_Museum.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    milestone_2016_53: { author: 'Maurizio Pesce', source: 'AirPods.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+    milestone_2017_55: { author: 'Evan-Amos', source: 'Nintendo-Switch-Console-Docked-wJoyConRB.jpg', license: '公有领域' },
+    milestone_2017_56: { author: 'Gregory Varnum', source: 'Apple_iPhone_X_and_included_accessories_(8127).jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+};
+
 export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; catalog: RuntimeCard[] }) {
     const navigate = useNavigate();
     const { state, search } = useLocation();
@@ -1491,6 +1500,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     if (!isClassic && marketFact) heroFacts.push(['市场', marketFact]);
     if (kind) heroFacts.push(['类别', kind]);
     if (marketDate) heroFacts.push([marketDateLabel(marketDate.field), marketDate.value]);
+    const photoCredit = isClassic && physicalImage === `/images/cards/${card.id}.webp` ? classicPhotoCredits[card.id] : undefined;
     return (
         <article className="aiva-detail" lang="zh" data-product-layout="">
             {isClassic
@@ -1521,6 +1531,12 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                     </div>
                 </div>
             </header>
+            {photoCredit && <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300" data-classic-photo-credit>
+                配图：<a className="underline" href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photoCredit.source)}`} target="_blank" rel="noreferrer">{photoCredit.author} / Wikimedia Commons</a>
+                {' · '}{photoCredit.licenseUrl
+                    ? <a className="underline" href={photoCredit.licenseUrl} target="_blank" rel="noreferrer">{photoCredit.license}</a>
+                    : photoCredit.license}{' · 已缩放并转为 WebP'}
+            </p>}
             {story && <div className="story-chapters">
                 {story.chapters.map((chapter, index) => <section className="story-chapter" key={`${index}-${chapter.kicker}`}>
                     <p className="story-kicker">{chapter.kicker}</p>

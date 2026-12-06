@@ -3077,20 +3077,104 @@
     {
       "id": "milestone_1972_0",
       "name": "HP-35",
-      "gist": "首款科学口袋计算器，取代了计算尺",
-      "source": "HP",
-      "sourceUrl": null,
+      "gist": "把三角函数、对数和科学记数法装进口袋。",
+      "source": "HP 虚拟博物馆／科学史研究所",
+      "sourceUrl": "https://www.hp.com/hpinfo/abouthp/histnfacts/museum/personalsystems/0023/0023history.html",
       "occurredAt": "1972",
-      "image": "/images/card-illustrations/computing.svg",
+      "image": "/images/cards/milestone_1972_0.webp",
       "market": null,
       "price": null,
       "channel": "intel",
       "kind": "classic",
-      "category": "计算器",
+      "category": "科学计算器",
       "state": null,
-      "risk": "未核实",
-      "gap": "未核实",
-      "imageStatus": "fallback"
+      "risk": "历史回顾；不提供当前购买指导。",
+      "gap": "不同地区的确切首售日期不在本文断定范围。",
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "惠普 · 口袋里的科学计算",
+        "opening": "过去需要在桌边或拿出计算尺做的科学运算，HP-35 让工程师在现场也能算。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "科学计算进了口袋",
+            "body": "惠普在 1972 年推出 HP-35。它不同于只能处理基本算术的手持设备，可以直接按键做三角函数、对数与指数运算。",
+            "facts": [
+              {
+                "label": "时间",
+                "value": "1972 年公开"
+              },
+              {
+                "label": "定位",
+                "value": "手持科学计算"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "从看刻度到读数字",
+            "body": "计算尺靠对齐刻度读取估算，HP-35 用电子电路给出数字结果。现场能立即重算，才是这件硬件对工作的改变。",
+            "facts": [
+              {
+                "label": "显示",
+                "value": "LED 数字显示"
+              },
+              {
+                "label": "技术",
+                "value": "集成电路与 LED"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜实物",
+            "title": "把专用运算放在按键上",
+            "body": "科学史研究所保存了 HP-35 和保护套的实物档案。面板上的多排专用键体现了这不是把办公计算器缩小一次。",
+            "facts": [
+              {
+                "label": "馆藏",
+                "value": "Science History Institute：Model 35 with case"
+              },
+              {
+                "label": "配图",
+                "value": "Holger Weihe 摄，CC BY-SA 3.0；此图已转为 WebP。"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜今天",
+            "title": "便携的价值在现场",
+            "body": "今天手机也能运算。回看 HP-35，值得记住的是硬件缩小后，专业计算第一次能用这种方式走到工程师身边。",
+            "facts": [
+              {
+                "label": "功能边界",
+                "value": "不是后来可编程的 HP-65"
+              },
+              {
+                "label": "早期用户",
+                "value": "惠普史料提到工程师、科学家与学生"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "公开年份",
+          "value": "1972"
+        },
+        {
+          "label": "形态",
+          "value": "手持科学计算器"
+        },
+        {
+          "label": "显示",
+          "value": "LED"
+        },
+        {
+          "label": "运算",
+          "value": "三角函数、对数、指数"
+        }
+      ]
     },
     {
       "id": "milestone_1975_1",
@@ -3131,11 +3215,11 @@
     {
       "id": "milestone_1977_3",
       "name": "Apple II",
-      "gist": "首款量产个人电脑，创造了PC产业",
-      "source": "Apple",
-      "sourceUrl": null,
-      "occurredAt": "1977",
-      "image": "/images/card-illustrations/computing.svg",
+      "gist": "把键盘、彩色图形和扩展接口装进可直接使用的个人电脑。",
+      "source": "计算机历史博物馆与苹果 1977 年资料",
+      "sourceUrl": "https://www.computerhistory.org/tdih/june/10/",
+      "occurredAt": "1977-06-10",
+      "image": "/images/cards/milestone_1977_3.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -3144,7 +3228,99 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Apple Computer · 1977 初代",
+        "opening": "Apple II 把原先需要自己装配的部分做进整机，减少普通用户坐下来开始使用电脑所要跨过的门槛。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "从公开展示到整机出货",
+            "body": "1977 年 4 月向公众展示，5 月已有主板交付，6 月 10 日才是计算机历史博物馆记录的整机发货日。",
+            "facts": [
+              {
+                "label": "公开展示",
+                "value": "1977 年 4 月"
+              },
+              {
+                "label": "整机发货",
+                "value": "1977 年 6 月 10 日"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "不用自行装上键盘和外壳",
+            "body": "初代 Apple II 把键盘、机壳、电源和扬声器放进整机；仍要另接显示设备。彩色图形和声音让机器能用于学习或娱乐。",
+            "facts": [
+              {
+                "label": "结构",
+                "value": "一体键盘和机壳"
+              },
+              {
+                "label": "输出",
+                "value": "彩色图形及声音"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜扩展",
+            "title": "基本配置并非最终上限",
+            "body": "计算机历史博物馆记录基本内存 4 KB、可扩到 48 KB。1977 年苹果资料还列有外设板连接位置，不把后来磁盘套装倒填为首批标配。",
+            "facts": [
+              {
+                "label": "基本内存",
+                "value": "4 KB"
+              },
+              {
+                "label": "可扩内存",
+                "value": "最高 48 KB"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "软件给家庭电脑另一种用途",
+            "body": "1979 年 VisiCalc 推出 Apple II 版本，显示这个平台也能承担办公计算。照片是 2023 年拍摄的馆藏初代 Apple II，而非 1977 年现场；转为 WebP。",
+            "facts": [
+              {
+                "label": "馆藏照片",
+                "value": "The wub / Wikimedia Commons"
+              },
+              {
+                "label": "授权",
+                "value": "CC BY-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "机型",
+          "value": "Apple II 初代"
+        },
+        {
+          "label": "基本内存",
+          "value": "4 KB"
+        },
+        {
+          "label": "内存上限",
+          "value": "48 KB"
+        },
+        {
+          "label": "图形",
+          "value": "彩色"
+        },
+        {
+          "label": "输入",
+          "value": "集成键盘"
+        },
+        {
+          "label": "声音",
+          "value": "内置扬声器"
+        }
+      ]
     },
     {
       "id": "milestone_1977_4",
@@ -4031,11 +4207,11 @@
     {
       "id": "milestone_2016_53",
       "name": "AirPods",
-      "gist": "杀死了耳机孔，真无线耳机无处不在",
-      "source": "Apple",
-      "sourceUrl": null,
-      "occurredAt": "2016",
-      "image": "/images/card-illustrations/audio.svg",
+      "gist": "初代 AirPods 用无线配对、佩戴检测与随身充电盒重做耳机的日常使用。",
+      "source": "苹果首发新闻稿与官方型号识别文档",
+      "sourceUrl": "https://www.apple.com/newsroom/2016/12/apple-airpods-are-now-available/",
+      "occurredAt": "2016-12-13",
+      "image": "/images/cards/milestone_2016_53.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -4044,7 +4220,95 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Apple · AirPods 第一代",
+        "opening": "初代 AirPods 不是最早的无线耳机。它把连接手机、摘下暂停和装盒补电连了起来，减少了从想听到开始听所需的动作。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "从亮相到开放订购",
+            "body": "苹果 9 月介绍 AirPods 时曾预计 10 月下旬开卖。12 月 13 日才确认当天开始线上接单，并说明配送和门店到货计划在下一周启动。",
+            "facts": [
+              {
+                "label": "发布日",
+                "value": "2016-09-07"
+              },
+              {
+                "label": "开放订购",
+                "value": "2016-12-13"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "耳机和手机怎样接上",
+            "body": "W1 芯片配合光学传感器和加速度计识别佩戴；打开盒盖靠近支持的 iPhone，用户可以点选完成配对。它不是只把一条线去掉，也把连接和摘戴做成了一套流程。",
+            "facts": [
+              {
+                "label": "芯片",
+                "value": "Apple W1"
+              },
+              {
+                "label": "佩戴检测",
+                "value": "光学传感器与加速度计"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜使用",
+            "title": "充电盒把续航拆成几段",
+            "body": "苹果当时标称，单次充电最长可听五小时；放回盒内可以补电，累计最长超过 24 小时。两组时长不是同一个测试条件，也不能用于判断现存旧机的电池。",
+            "facts": [
+              {
+                "label": "单次聆听",
+                "value": "最长 5 小时（官方标称）"
+              },
+              {
+                "label": "配盒累计",
+                "value": "超过 24 小时（官方标称）"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "外形相似，要读型号",
+            "body": "初代为 A1523 和 A1722，2019 年二代则为 A2032 和 A2031。需要辨认实物时先核型号，不只看耳机柄与盒子外观。图摄于 2016 年 9 月 7 日初代亮相当天，展示耳机与充电盒；采用缩放、重新编码版本。",
+            "facts": [
+              {
+                "label": "实物摄影",
+                "value": "Maurizio Pesce / Wikimedia Commons"
+              },
+              {
+                "label": "图片许可",
+                "value": "https://creativecommons.org/licenses/by/2.0/"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "耳机型号",
+          "value": "A1523 / A1722"
+        },
+        {
+          "label": "芯片",
+          "value": "Apple W1"
+        },
+        {
+          "label": "佩戴检测",
+          "value": "光学传感器、加速度计"
+        },
+        {
+          "label": "充电盒",
+          "value": "首发为 Lightning 有线充电"
+        },
+        {
+          "label": "标称聆听",
+          "value": "单次最长 5 小时，带盒累计超过 24 小时"
+        }
+      ]
     },
     {
       "id": "milestone_2016_54",
@@ -4067,11 +4331,11 @@
     {
       "id": "milestone_2017_55",
       "name": "Nintendo Switch",
-      "gist": "混合主机革命，销量超1.4亿",
-      "source": "Nintendo",
-      "sourceUrl": null,
-      "occurredAt": "2017",
-      "image": "/images/card-illustrations/game.svg",
+      "gist": "初代 Switch 把电视、桌面与掌机装进同一套设备。",
+      "source": "任天堂首发档案及北美支持文档",
+      "sourceUrl": "https://press.nintendo.com/en-CA/CompanyHistory",
+      "occurredAt": "2017-03-03",
+      "image": "/images/cards/milestone_2017_55.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -4080,16 +4344,108 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "任天堂 · 2017 初代 HAC-001",
+        "opening": "同一台主机能从电视底座取下继续玩，也能放在桌上和朋友分享手柄。变化不只是变小，而是把原本要换机器的场景连起来。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "同一台机器用在三处",
+            "body": "2017 年 3 月 3 日首发。放进底座可输出到电视，取出后能用机身屏幕，也能立在桌面；具体支持模式取决于游戏。",
+            "facts": [
+              {
+                "label": "首发",
+                "value": "2017-03-03"
+              },
+              {
+                "label": "用法",
+                "value": "电视、桌面、掌机"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "两只 Joy-Con 能合也能分",
+            "body": "两只控制器可插在屏幕两侧或接到握把上。适配的游戏可以让两名玩家各用一只，但不是所有游戏都支持单只 Joy-Con。",
+            "facts": [
+              {
+                "label": "控制器",
+                "value": "可拆卸的左右 Joy-Con"
+              },
+              {
+                "label": "双人",
+                "value": "取决于游戏支持"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜使用",
+            "title": "续航要核机身型号",
+            "body": "原版 HAC-001 的官方续航约 2.5 至 6.5 小时，游戏不同会变动。后期同外形的续航改良版与 OLED 并不是这张卡所讲的初代。",
+            "facts": [
+              {
+                "label": "初版续航",
+                "value": "约 2.5–6.5 小时"
+              },
+              {
+                "label": "机内存储",
+                "value": "标称 32 GB，部分供系统使用"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "从客厅出门不用换一台",
+            "body": "《塞尔达传说：旷野之息》与主机同日推出。同一台硬件切换环境的价值，比声称某个功能是首创更容易解释；图片为 2017 实物，并非上市当天。 这是 2017 年 6 月的公有领域照片，使用缩放版转为 WebP。",
+            "facts": [
+              {
+                "label": "图片作者",
+                "value": "Evan-Amos / Wikimedia Commons"
+              },
+              {
+                "label": "授权",
+                "value": "原作者释放入公有领域，保留署名和来源"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "型号",
+          "value": "HAC-001 初代"
+        },
+        {
+          "label": "屏幕",
+          "value": "6.2 英寸 LCD"
+        },
+        {
+          "label": "分辨率",
+          "value": "1280×720"
+        },
+        {
+          "label": "机内存储",
+          "value": "32 GB，系统占用部分"
+        },
+        {
+          "label": "控制器",
+          "value": "左右 Joy-Con 可分离"
+        },
+        {
+          "label": "标称续航",
+          "value": "约 2.5–6.5 小时"
+        }
+      ]
     },
     {
       "id": "milestone_2017_56",
       "name": "iPhone X",
-      "gist": "Face ID、刘海设计，杀死了Home键",
-      "source": "Apple",
-      "sourceUrl": null,
-      "occurredAt": "2017",
-      "image": "/images/card-illustrations/phone.svg",
+      "gist": "iPhone X 把返回主页与解锁，从实体键改为手势和面容。",
+      "source": "Apple 发布公告、上市记录与官方规格",
+      "sourceUrl": "https://www.apple.com/newsroom/2017/11/iphone-x-arriving-in-stores-around-the-world/",
+      "occurredAt": "2017-11-03",
+      "image": "/images/cards/milestone_2017_56.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -4098,7 +4454,95 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Apple · 2017 年 iPhone X",
+        "opening": "原本按一下 Home 键完成的动作，在 iPhone X 上要靠屏幕底部的手势；解锁从按指纹变成看向屏幕。比屏幕样子更值得回看的，是这些每天重复的操作如何重新分配。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "发布与第一次开卖隔了七周",
+            "body": "苹果在 9 月公开 iPhone X，10 月 27 日才开放预订。11 月 3 日首批市场门店开卖，中国大陆也在首批；后来增加的市场不能沿用这一上市日。",
+            "facts": [
+              {
+                "label": "公布",
+                "value": "2017-09-12"
+              },
+              {
+                "label": "首批开售",
+                "value": "2017-11-03"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜交互",
+            "title": "底部手势接替 Home 键",
+            "body": "用户从屏幕底部向上轻扫返回主屏幕。Face ID 用屏幕顶部的原深感摄像头识别人脸，用于解锁和验证；同年 iPhone 8 仍使用带 Touch ID 的 Home 键，这并不是所有 iPhone 同时改变。",
+            "facts": [
+              {
+                "label": "回到主页",
+                "value": "屏幕底部上滑"
+              },
+              {
+                "label": "解锁",
+                "value": "Face ID／原深感摄像头"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜硬件",
+            "title": "上方开口承载了识别部件",
+            "body": "5.8 英寸 OLED 覆盖了更多正面面积，屏幕顶部留给原深感组件等部件。苹果技术规格标称 2436 × 1125 像素，屏幕按矩形测量，实际可视区小于整个矩形。",
+            "facts": [
+              {
+                "label": "显示面板",
+                "value": "5.8 英寸 OLED"
+              },
+              {
+                "label": "分辨率",
+                "value": "2436 × 1125"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "为何外形不能代替型号",
+            "body": "苹果列出 A1865、A1901、A1902 三个 iPhone X 型号，后者对应日本。留档时把型号、容量和销售地分开记录；仅凭顶端开口不能区分它和后来的 XS。 配图摄于 2017 年 11 月，照片不证明具体地区型号。采用缩放及重新编码版本，沿用原许可。",
+            "facts": [
+              {
+                "label": "实拍署名",
+                "value": "Gregory Varnum / Wikimedia Commons（2017-11-19）"
+              },
+              {
+                "label": "图片许可",
+                "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "芯片",
+          "value": "Apple A11 仿生"
+        },
+        {
+          "label": "显示",
+          "value": "5.8 英寸 OLED，2436 × 1125"
+        },
+        {
+          "label": "容量",
+          "value": "64 GB／256 GB"
+        },
+        {
+          "label": "面容识别",
+          "value": "Face ID，原深感摄像头"
+        },
+        {
+          "label": "无线充电",
+          "value": "支持 Qi"
+        }
+      ]
     },
     {
       "id": "milestone_2020_57",
@@ -5683,20 +6127,104 @@
     {
       "id": "milestone_1972_0",
       "name": "HP-35",
-      "gist": "首款科学口袋计算器，取代了计算尺",
-      "source": "HP",
-      "sourceUrl": null,
+      "gist": "把三角函数、对数和科学记数法装进口袋。",
+      "source": "HP 虚拟博物馆／科学史研究所",
+      "sourceUrl": "https://www.hp.com/hpinfo/abouthp/histnfacts/museum/personalsystems/0023/0023history.html",
       "occurredAt": "1972",
-      "image": "/images/card-illustrations/computing.svg",
+      "image": "/images/cards/milestone_1972_0.webp",
       "market": null,
       "price": null,
       "channel": "intel",
       "kind": "classic",
-      "category": "计算器",
+      "category": "科学计算器",
       "state": null,
-      "risk": "未核实",
-      "gap": "未核实",
-      "imageStatus": "fallback"
+      "risk": "历史回顾；不提供当前购买指导。",
+      "gap": "不同地区的确切首售日期不在本文断定范围。",
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "惠普 · 口袋里的科学计算",
+        "opening": "过去需要在桌边或拿出计算尺做的科学运算，HP-35 让工程师在现场也能算。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "科学计算进了口袋",
+            "body": "惠普在 1972 年推出 HP-35。它不同于只能处理基本算术的手持设备，可以直接按键做三角函数、对数与指数运算。",
+            "facts": [
+              {
+                "label": "时间",
+                "value": "1972 年公开"
+              },
+              {
+                "label": "定位",
+                "value": "手持科学计算"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "从看刻度到读数字",
+            "body": "计算尺靠对齐刻度读取估算，HP-35 用电子电路给出数字结果。现场能立即重算，才是这件硬件对工作的改变。",
+            "facts": [
+              {
+                "label": "显示",
+                "value": "LED 数字显示"
+              },
+              {
+                "label": "技术",
+                "value": "集成电路与 LED"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜实物",
+            "title": "把专用运算放在按键上",
+            "body": "科学史研究所保存了 HP-35 和保护套的实物档案。面板上的多排专用键体现了这不是把办公计算器缩小一次。",
+            "facts": [
+              {
+                "label": "馆藏",
+                "value": "Science History Institute：Model 35 with case"
+              },
+              {
+                "label": "配图",
+                "value": "Holger Weihe 摄，CC BY-SA 3.0；此图已转为 WebP。"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜今天",
+            "title": "便携的价值在现场",
+            "body": "今天手机也能运算。回看 HP-35，值得记住的是硬件缩小后，专业计算第一次能用这种方式走到工程师身边。",
+            "facts": [
+              {
+                "label": "功能边界",
+                "value": "不是后来可编程的 HP-65"
+              },
+              {
+                "label": "早期用户",
+                "value": "惠普史料提到工程师、科学家与学生"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "公开年份",
+          "value": "1972"
+        },
+        {
+          "label": "形态",
+          "value": "手持科学计算器"
+        },
+        {
+          "label": "显示",
+          "value": "LED"
+        },
+        {
+          "label": "运算",
+          "value": "三角函数、对数、指数"
+        }
+      ]
     },
     {
       "id": "milestone_1975_1",
@@ -5737,11 +6265,11 @@
     {
       "id": "milestone_1977_3",
       "name": "Apple II",
-      "gist": "首款量产个人电脑，创造了PC产业",
-      "source": "Apple",
-      "sourceUrl": null,
-      "occurredAt": "1977",
-      "image": "/images/card-illustrations/computing.svg",
+      "gist": "把键盘、彩色图形和扩展接口装进可直接使用的个人电脑。",
+      "source": "计算机历史博物馆与苹果 1977 年资料",
+      "sourceUrl": "https://www.computerhistory.org/tdih/june/10/",
+      "occurredAt": "1977-06-10",
+      "image": "/images/cards/milestone_1977_3.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -5750,7 +6278,99 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Apple Computer · 1977 初代",
+        "opening": "Apple II 把原先需要自己装配的部分做进整机，减少普通用户坐下来开始使用电脑所要跨过的门槛。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "从公开展示到整机出货",
+            "body": "1977 年 4 月向公众展示，5 月已有主板交付，6 月 10 日才是计算机历史博物馆记录的整机发货日。",
+            "facts": [
+              {
+                "label": "公开展示",
+                "value": "1977 年 4 月"
+              },
+              {
+                "label": "整机发货",
+                "value": "1977 年 6 月 10 日"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "不用自行装上键盘和外壳",
+            "body": "初代 Apple II 把键盘、机壳、电源和扬声器放进整机；仍要另接显示设备。彩色图形和声音让机器能用于学习或娱乐。",
+            "facts": [
+              {
+                "label": "结构",
+                "value": "一体键盘和机壳"
+              },
+              {
+                "label": "输出",
+                "value": "彩色图形及声音"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜扩展",
+            "title": "基本配置并非最终上限",
+            "body": "计算机历史博物馆记录基本内存 4 KB、可扩到 48 KB。1977 年苹果资料还列有外设板连接位置，不把后来磁盘套装倒填为首批标配。",
+            "facts": [
+              {
+                "label": "基本内存",
+                "value": "4 KB"
+              },
+              {
+                "label": "可扩内存",
+                "value": "最高 48 KB"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "软件给家庭电脑另一种用途",
+            "body": "1979 年 VisiCalc 推出 Apple II 版本，显示这个平台也能承担办公计算。照片是 2023 年拍摄的馆藏初代 Apple II，而非 1977 年现场；转为 WebP。",
+            "facts": [
+              {
+                "label": "馆藏照片",
+                "value": "The wub / Wikimedia Commons"
+              },
+              {
+                "label": "授权",
+                "value": "CC BY-SA 4.0"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "机型",
+          "value": "Apple II 初代"
+        },
+        {
+          "label": "基本内存",
+          "value": "4 KB"
+        },
+        {
+          "label": "内存上限",
+          "value": "48 KB"
+        },
+        {
+          "label": "图形",
+          "value": "彩色"
+        },
+        {
+          "label": "输入",
+          "value": "集成键盘"
+        },
+        {
+          "label": "声音",
+          "value": "内置扬声器"
+        }
+      ]
     },
     {
       "id": "milestone_1977_4",
@@ -6637,11 +7257,11 @@
     {
       "id": "milestone_2016_53",
       "name": "AirPods",
-      "gist": "杀死了耳机孔，真无线耳机无处不在",
-      "source": "Apple",
-      "sourceUrl": null,
-      "occurredAt": "2016",
-      "image": "/images/card-illustrations/audio.svg",
+      "gist": "初代 AirPods 用无线配对、佩戴检测与随身充电盒重做耳机的日常使用。",
+      "source": "苹果首发新闻稿与官方型号识别文档",
+      "sourceUrl": "https://www.apple.com/newsroom/2016/12/apple-airpods-are-now-available/",
+      "occurredAt": "2016-12-13",
+      "image": "/images/cards/milestone_2016_53.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -6650,7 +7270,95 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Apple · AirPods 第一代",
+        "opening": "初代 AirPods 不是最早的无线耳机。它把连接手机、摘下暂停和装盒补电连了起来，减少了从想听到开始听所需的动作。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "从亮相到开放订购",
+            "body": "苹果 9 月介绍 AirPods 时曾预计 10 月下旬开卖。12 月 13 日才确认当天开始线上接单，并说明配送和门店到货计划在下一周启动。",
+            "facts": [
+              {
+                "label": "发布日",
+                "value": "2016-09-07"
+              },
+              {
+                "label": "开放订购",
+                "value": "2016-12-13"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "耳机和手机怎样接上",
+            "body": "W1 芯片配合光学传感器和加速度计识别佩戴；打开盒盖靠近支持的 iPhone，用户可以点选完成配对。它不是只把一条线去掉，也把连接和摘戴做成了一套流程。",
+            "facts": [
+              {
+                "label": "芯片",
+                "value": "Apple W1"
+              },
+              {
+                "label": "佩戴检测",
+                "value": "光学传感器与加速度计"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜使用",
+            "title": "充电盒把续航拆成几段",
+            "body": "苹果当时标称，单次充电最长可听五小时；放回盒内可以补电，累计最长超过 24 小时。两组时长不是同一个测试条件，也不能用于判断现存旧机的电池。",
+            "facts": [
+              {
+                "label": "单次聆听",
+                "value": "最长 5 小时（官方标称）"
+              },
+              {
+                "label": "配盒累计",
+                "value": "超过 24 小时（官方标称）"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "外形相似，要读型号",
+            "body": "初代为 A1523 和 A1722，2019 年二代则为 A2032 和 A2031。需要辨认实物时先核型号，不只看耳机柄与盒子外观。图摄于 2016 年 9 月 7 日初代亮相当天，展示耳机与充电盒；采用缩放、重新编码版本。",
+            "facts": [
+              {
+                "label": "实物摄影",
+                "value": "Maurizio Pesce / Wikimedia Commons"
+              },
+              {
+                "label": "图片许可",
+                "value": "https://creativecommons.org/licenses/by/2.0/"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "耳机型号",
+          "value": "A1523 / A1722"
+        },
+        {
+          "label": "芯片",
+          "value": "Apple W1"
+        },
+        {
+          "label": "佩戴检测",
+          "value": "光学传感器、加速度计"
+        },
+        {
+          "label": "充电盒",
+          "value": "首发为 Lightning 有线充电"
+        },
+        {
+          "label": "标称聆听",
+          "value": "单次最长 5 小时，带盒累计超过 24 小时"
+        }
+      ]
     },
     {
       "id": "milestone_2016_54",
@@ -6673,11 +7381,11 @@
     {
       "id": "milestone_2017_55",
       "name": "Nintendo Switch",
-      "gist": "混合主机革命，销量超1.4亿",
-      "source": "Nintendo",
-      "sourceUrl": null,
-      "occurredAt": "2017",
-      "image": "/images/card-illustrations/game.svg",
+      "gist": "初代 Switch 把电视、桌面与掌机装进同一套设备。",
+      "source": "任天堂首发档案及北美支持文档",
+      "sourceUrl": "https://press.nintendo.com/en-CA/CompanyHistory",
+      "occurredAt": "2017-03-03",
+      "image": "/images/cards/milestone_2017_55.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -6686,16 +7394,108 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "任天堂 · 2017 初代 HAC-001",
+        "opening": "同一台主机能从电视底座取下继续玩，也能放在桌上和朋友分享手柄。变化不只是变小，而是把原本要换机器的场景连起来。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "同一台机器用在三处",
+            "body": "2017 年 3 月 3 日首发。放进底座可输出到电视，取出后能用机身屏幕，也能立在桌面；具体支持模式取决于游戏。",
+            "facts": [
+              {
+                "label": "首发",
+                "value": "2017-03-03"
+              },
+              {
+                "label": "用法",
+                "value": "电视、桌面、掌机"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜改变",
+            "title": "两只 Joy-Con 能合也能分",
+            "body": "两只控制器可插在屏幕两侧或接到握把上。适配的游戏可以让两名玩家各用一只，但不是所有游戏都支持单只 Joy-Con。",
+            "facts": [
+              {
+                "label": "控制器",
+                "value": "可拆卸的左右 Joy-Con"
+              },
+              {
+                "label": "双人",
+                "value": "取决于游戏支持"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜使用",
+            "title": "续航要核机身型号",
+            "body": "原版 HAC-001 的官方续航约 2.5 至 6.5 小时，游戏不同会变动。后期同外形的续航改良版与 OLED 并不是这张卡所讲的初代。",
+            "facts": [
+              {
+                "label": "初版续航",
+                "value": "约 2.5–6.5 小时"
+              },
+              {
+                "label": "机内存储",
+                "value": "标称 32 GB，部分供系统使用"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "从客厅出门不用换一台",
+            "body": "《塞尔达传说：旷野之息》与主机同日推出。同一台硬件切换环境的价值，比声称某个功能是首创更容易解释；图片为 2017 实物，并非上市当天。 这是 2017 年 6 月的公有领域照片，使用缩放版转为 WebP。",
+            "facts": [
+              {
+                "label": "图片作者",
+                "value": "Evan-Amos / Wikimedia Commons"
+              },
+              {
+                "label": "授权",
+                "value": "原作者释放入公有领域，保留署名和来源"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "型号",
+          "value": "HAC-001 初代"
+        },
+        {
+          "label": "屏幕",
+          "value": "6.2 英寸 LCD"
+        },
+        {
+          "label": "分辨率",
+          "value": "1280×720"
+        },
+        {
+          "label": "机内存储",
+          "value": "32 GB，系统占用部分"
+        },
+        {
+          "label": "控制器",
+          "value": "左右 Joy-Con 可分离"
+        },
+        {
+          "label": "标称续航",
+          "value": "约 2.5–6.5 小时"
+        }
+      ]
     },
     {
       "id": "milestone_2017_56",
       "name": "iPhone X",
-      "gist": "Face ID、刘海设计，杀死了Home键",
-      "source": "Apple",
-      "sourceUrl": null,
-      "occurredAt": "2017",
-      "image": "/images/card-illustrations/phone.svg",
+      "gist": "iPhone X 把返回主页与解锁，从实体键改为手势和面容。",
+      "source": "Apple 发布公告、上市记录与官方规格",
+      "sourceUrl": "https://www.apple.com/newsroom/2017/11/iphone-x-arriving-in-stores-around-the-world/",
+      "occurredAt": "2017-11-03",
+      "image": "/images/cards/milestone_2017_56.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -6704,7 +7504,95 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Apple · 2017 年 iPhone X",
+        "opening": "原本按一下 Home 键完成的动作，在 iPhone X 上要靠屏幕底部的手势；解锁从按指纹变成看向屏幕。比屏幕样子更值得回看的，是这些每天重复的操作如何重新分配。",
+        "chapters": [
+          {
+            "kicker": "01｜年代",
+            "title": "发布与第一次开卖隔了七周",
+            "body": "苹果在 9 月公开 iPhone X，10 月 27 日才开放预订。11 月 3 日首批市场门店开卖，中国大陆也在首批；后来增加的市场不能沿用这一上市日。",
+            "facts": [
+              {
+                "label": "公布",
+                "value": "2017-09-12"
+              },
+              {
+                "label": "首批开售",
+                "value": "2017-11-03"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜交互",
+            "title": "底部手势接替 Home 键",
+            "body": "用户从屏幕底部向上轻扫返回主屏幕。Face ID 用屏幕顶部的原深感摄像头识别人脸，用于解锁和验证；同年 iPhone 8 仍使用带 Touch ID 的 Home 键，这并不是所有 iPhone 同时改变。",
+            "facts": [
+              {
+                "label": "回到主页",
+                "value": "屏幕底部上滑"
+              },
+              {
+                "label": "解锁",
+                "value": "Face ID／原深感摄像头"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜硬件",
+            "title": "上方开口承载了识别部件",
+            "body": "5.8 英寸 OLED 覆盖了更多正面面积，屏幕顶部留给原深感组件等部件。苹果技术规格标称 2436 × 1125 像素，屏幕按矩形测量，实际可视区小于整个矩形。",
+            "facts": [
+              {
+                "label": "显示面板",
+                "value": "5.8 英寸 OLED"
+              },
+              {
+                "label": "分辨率",
+                "value": "2436 × 1125"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜档案",
+            "title": "为何外形不能代替型号",
+            "body": "苹果列出 A1865、A1901、A1902 三个 iPhone X 型号，后者对应日本。留档时把型号、容量和销售地分开记录；仅凭顶端开口不能区分它和后来的 XS。 配图摄于 2017 年 11 月，照片不证明具体地区型号。采用缩放及重新编码版本，沿用原许可。",
+            "facts": [
+              {
+                "label": "实拍署名",
+                "value": "Gregory Varnum / Wikimedia Commons（2017-11-19）"
+              },
+              {
+                "label": "图片许可",
+                "value": "https://creativecommons.org/licenses/by-sa/4.0/"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "芯片",
+          "value": "Apple A11 仿生"
+        },
+        {
+          "label": "显示",
+          "value": "5.8 英寸 OLED，2436 × 1125"
+        },
+        {
+          "label": "容量",
+          "value": "64 GB／256 GB"
+        },
+        {
+          "label": "面容识别",
+          "value": "Face ID，原深感摄像头"
+        },
+        {
+          "label": "无线充电",
+          "value": "支持 Qi"
+        }
+      ]
     },
     {
       "id": "milestone_2020_57",

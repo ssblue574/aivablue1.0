@@ -115,3 +115,19 @@ test('真实 PICO 稿与荣耀 v2、混合拒收、备份、归档及重跑不�
     assert.deepEqual(get(wd,runtime),output);
   } finally { rmSync(wd, {recursive:true,force:true}); }
 });
+
+test('新品仍不接受编辑记录，仍可凭原站长审批入库', async () => {
+  const { validateInbox } = await import('../inbox-validation.mjs');
+  const file = process.env.AIVA_HONOR_V2;
+  assert.ok(file, 'Provide the frozen approved Honor v2 JSON with AIVA_HONOR_V2');
+  const raw = readFileSync(file, 'utf8');
+  const entry = JSON.parse(raw);
+  const existing = JSON.parse(readFileSync('data/review/approvals.json','utf8'));
+  const { createHash } = await import('node:crypto');
+  const receipt = { id: entry.id, version: entry.reviewVersion, candidateSha256: createHash('sha256').update(raw).digest('hex'),
+    approvedBy: 'Aiva editorial QA', approvedAt: '2026-12-07T00:00:00+08:00', admissionMode: 'editorial-qa',
+    policy: 'non-product-editorial-v1', channel: 'product', checks: {facts:true,image:true,mobile:true,desktop:true} };
+  const context = { raw, publicDir: join(app,'public'), seenIds: new Set(), seenUrls: new Set() };
+  await assert.rejects(validateInbox(entry,{...context, approvals: [receipt]}), /人工批准或适用的编辑验收/);
+  await validateInbox(entry,{...context, approvals: existing});
+});
