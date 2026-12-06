@@ -1466,6 +1466,9 @@ function relatedProducts(card: RuntimeCard, catalog: RuntimeCard[]) {
 
 
 const classicPhotoCredits: Record<string, { author: string; source: string; license: string; licenseUrl?: string }> = {
+    milestone_1986_14: {"author":"Seiya Ishibashi","source":"Pixar_Image_computer_and_Sun_1_workstation.jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+    milestone_1987_15: {"author":"Thomas Steiner","source":"Canon_EOS_650.jpg","license":"CC BY-SA 2.5","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.5/"},
+    milestone_2010_45: {"author":"Evan-Amos","source":"IPad-WiFi-1stGen.jpg","license":"公有领域"},
     milestone_1972_0: { author: 'Holger Weihe', source: 'Hp-35_1972.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
     milestone_1977_3: { author: 'The wub', source: 'Apple_II,_1977,_Computer_History_Museum.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     milestone_2016_53: { author: 'Maurizio Pesce', source: 'AirPods.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },

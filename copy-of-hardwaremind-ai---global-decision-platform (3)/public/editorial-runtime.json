@@ -3505,11 +3505,11 @@
     {
       "id": "milestone_1986_14",
       "name": "Pixar Image Computer",
-      "gist": "开创了电影CGI技术，催生了《玩具总动员》",
-      "source": "Pixar",
-      "sourceUrl": null,
+      "gist": "一台专用图像机如何进入动画制作流程。",
+      "source": "Pixar／1986 原厂手册／计算机历史博物馆",
+      "sourceUrl": "https://www.pixar.com/our-story",
       "occurredAt": "1986",
-      "image": "/images/card-illustrations/computing.svg",
+      "image": "/images/cards/milestone_1986_14.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -3518,16 +3518,100 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Pixar Image Computer",
+        "opening": "皮克斯起步时也卖硬件。1986 年的 Pixar Image Computer 把图像运算分给专用设备，留下的不只是一段动画公司创业史。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先有图像团队，后有独立的皮克斯",
+            "body": "皮克斯的前身是卢卡斯影业的图形团队，曾在 1984–85 年间展示图像设备原型。乔布斯在 1986 年收购该部门，成立独立的皮克斯。",
+            "facts": [
+              {
+                "label": "原型展示",
+                "value": "SIGGRAPH"
+              },
+              {
+                "label": "公司独立",
+                "value": "1986"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "图像运算不必都挤在主机里",
+            "body": "原厂手册将输入、通用操作和控制交给主机，由专用设备负责图像计算。实物照片右侧是搭配使用的 Sun 1 工作站，不是专用机器本身。",
+            "facts": [
+              {
+                "label": "主机侧",
+                "value": "网络、存储与开发工具"
+              },
+              {
+                "label": "专用设备",
+                "value": "数字图像运算"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "数字工具进入手绘片流程",
+            "body": "皮克斯记载 1986 年与迪士尼启动 CAPS 合作；计算机历史博物馆记载该类机器用于手绘动画着色。《Red’s Dream》也只有部分画面由该机器渲染。",
+            "facts": [
+              {
+                "label": "合作",
+                "value": "CAPS"
+              },
+              {
+                "label": "使用边界",
+                "value": "不是《玩具总动员》的制作机"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "昂贵的工作方式，后来成了常见思路",
+            "body": "计算机历史博物馆记录设备本体约 13.5 万美元，之外还要配工作站。它最值得回看的地方不是价格，而是通用主机与图像专用硬件的分工。",
+            "facts": [
+              {
+                "label": "历史售价",
+                "value": "约 13.5 万美元"
+              },
+              {
+                "label": "影响边界",
+                "value": "不是现代 GPU 的直接谱系"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "年份",
+          "value": "1986"
+        },
+        {
+          "label": "职责",
+          "value": "数字图像处理与合成"
+        },
+        {
+          "label": "主机职责",
+          "value": "输入、控制、存储与网络"
+        },
+        {
+          "label": "文档列出的配套主机",
+          "value": "Sun、Symbolics、DEC、Silicon Graphics"
+        }
+      ]
     },
     {
       "id": "milestone_1987_15",
-      "name": "Canon EOS",
-      "gist": "首款全电子单反卡口，沿用至今",
-      "source": "Canon",
-      "sourceUrl": null,
+      "name": "Canon EOS 650",
+      "gist": "EOS 的起点：把对焦指令变成卡口电子通信。",
+      "source": "佳能相机博物馆／佳能开发回顾",
+      "sourceUrl": "https://global.canon/en/c-museum/product/film122.html",
       "occurredAt": "1987",
-      "image": "/images/card-illustrations/camera.svg",
+      "image": "/images/cards/milestone_1987_15.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -3536,7 +3620,99 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Canon EOS 650",
+        "opening": "佳能第一部 EOS 是胶片相机。它最大的变化不在底片，而在机身如何把对焦指令发给镜头。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "第一台 EOS 是一部胶片机",
+            "body": "佳能档案记录 EOS 650 于 1987 年 3 月 1 日推出，使用 135 胶片。同年 9 月推出的石英日期背版本是 EOS 650 QD，不与 3 月初代混称。",
+            "facts": [
+              {
+                "label": "首款",
+                "value": "Canon EOS 650"
+              },
+              {
+                "label": "画幅",
+                "value": "24 × 36 mm"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把通信搬到镜头卡口",
+            "body": "EOS 650 随新 EF 卡口推出。机身以电子信号和镜头通信，对焦由镜头自身的马达驱动，不靠机身机械轴带动每个镜头。",
+            "facts": [
+              {
+                "label": "新卡口",
+                "value": "EF"
+              },
+              {
+                "label": "旧系统",
+                "value": "FD"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "不用手动卷片，也能连续对焦",
+            "body": "原机提供单次与连续对焦，并内置进片、回卷；原厂所列连拍约每秒 3 张。相位检测不等于今天的人眼识别。",
+            "facts": [
+              {
+                "label": "连拍",
+                "value": "约每秒 3 张"
+              },
+              {
+                "label": "对焦",
+                "value": "TTL 相位检测"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "今天还在用的思路，不是同一个卡口",
+            "body": "不同镜头可搭配适合各自结构的对焦马达。后来 EOS R 采用 RF 系统；品牌延续不是 1987 年机身可以直接装 RF 镜头的证据。",
+            "facts": [
+              {
+                "label": "后来的系统",
+                "value": "EOS R／RF"
+              },
+              {
+                "label": "原机系统",
+                "value": "EOS 650／EF"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "公开日期",
+          "value": "1987 年 3 月 1 日"
+        },
+        {
+          "label": "胶片画幅",
+          "value": "135，24 × 36 mm"
+        },
+        {
+          "label": "卡口",
+          "value": "Canon EF"
+        },
+        {
+          "label": "对焦",
+          "value": "TTL 相位检测"
+        },
+        {
+          "label": "最快快门",
+          "value": "1/2000 秒"
+        },
+        {
+          "label": "电池",
+          "value": "6 V 2CR5"
+        }
+      ]
     },
     {
       "id": "milestone_1988_16",
@@ -4062,12 +4238,12 @@
     },
     {
       "id": "milestone_2010_45",
-      "name": "iPad",
-      "gist": "创造了平板市场，后PC时代开始",
-      "source": "Apple",
-      "sourceUrl": null,
+      "name": "初代 iPad",
+      "gist": "让阅读、照片与网页直接成为手指触碰的内容。",
+      "source": "Apple 2010 年同期发布档案",
+      "sourceUrl": "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
       "occurredAt": "2010",
-      "image": "/images/card-illustrations/phone.svg",
+      "image": "/images/cards/milestone_2010_45.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -4076,7 +4252,91 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "初代 iPad",
+        "opening": "在沙发上摊开一块屏幕，用手指翻页、缩放和换内容。初代 iPad 给手机和笔记本之间的尺寸找到了清楚的用途。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先公布，再分版本开卖",
+            "body": "苹果 2010 年 1 月 27 日展示初代 iPad。美国先上 Wi-Fi 版，月底才轮到 Wi-Fi + 3G 版；这不是同一批首售。",
+            "facts": [
+              {
+                "label": "美国 Wi-Fi 版",
+                "value": "4 月 3 日"
+              },
+              {
+                "label": "美国 Wi-Fi + 3G 版",
+                "value": "4 月 30 日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "手指直接操作内容",
+            "body": "9.7 英寸多点触控屏给网页、照片、书和视频留出空间。设备可按持握方向横竖显示，而不是把鼠标和窗口照搬进平板。",
+            "facts": [
+              {
+                "label": "屏幕",
+                "value": "9.7 英寸"
+              },
+              {
+                "label": "界面",
+                "value": "横向或竖向查看"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "大陆另有首售时间表",
+            "body": "苹果当年公告列明中国市场先上 Wi-Fi 版，开售从 9 月 17 日上午 10 点开始。三档价格是 2010 年的建议零售价，不代表今天能买到或二手价格。",
+            "facts": [
+              {
+                "label": "中国大陆 Wi-Fi 版",
+                "value": "9 月 17 日 10:00"
+              },
+              {
+                "label": "历史建议价",
+                "value": "16 GB ¥3,988／32 GB ¥4,788／64 GB ¥5,588"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "早期平板瞄准日常内容",
+            "body": "苹果称 Wi-Fi 版约 1.5 磅，在 Wi-Fi 浏览、看视频、听音乐等条件下最长约 10 小时。它说明当时的设计用途，不是今天旧电池的续航保证。",
+            "facts": [
+              {
+                "label": "图中实物",
+                "value": "2011 年拍摄的 32 GB Wi-Fi 版"
+              },
+              {
+                "label": "厂商续航",
+                "value": "指定用途最长 10 小时"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "9.7 英寸 Multi-Touch"
+        },
+        {
+          "label": "容量",
+          "value": "16、32、64 GB"
+        },
+        {
+          "label": "Wi-Fi 版重量",
+          "value": "约 1.5 磅"
+        },
+        {
+          "label": "Wi-Fi 版厚度",
+          "value": "0.5 英寸"
+        }
+      ]
     },
     {
       "id": "milestone_2010_46",
@@ -6555,11 +6815,11 @@
     {
       "id": "milestone_1986_14",
       "name": "Pixar Image Computer",
-      "gist": "开创了电影CGI技术，催生了《玩具总动员》",
-      "source": "Pixar",
-      "sourceUrl": null,
+      "gist": "一台专用图像机如何进入动画制作流程。",
+      "source": "Pixar／1986 原厂手册／计算机历史博物馆",
+      "sourceUrl": "https://www.pixar.com/our-story",
       "occurredAt": "1986",
-      "image": "/images/card-illustrations/computing.svg",
+      "image": "/images/cards/milestone_1986_14.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -6568,16 +6828,100 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Pixar Image Computer",
+        "opening": "皮克斯起步时也卖硬件。1986 年的 Pixar Image Computer 把图像运算分给专用设备，留下的不只是一段动画公司创业史。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先有图像团队，后有独立的皮克斯",
+            "body": "皮克斯的前身是卢卡斯影业的图形团队，曾在 1984–85 年间展示图像设备原型。乔布斯在 1986 年收购该部门，成立独立的皮克斯。",
+            "facts": [
+              {
+                "label": "原型展示",
+                "value": "SIGGRAPH"
+              },
+              {
+                "label": "公司独立",
+                "value": "1986"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "图像运算不必都挤在主机里",
+            "body": "原厂手册将输入、通用操作和控制交给主机，由专用设备负责图像计算。实物照片右侧是搭配使用的 Sun 1 工作站，不是专用机器本身。",
+            "facts": [
+              {
+                "label": "主机侧",
+                "value": "网络、存储与开发工具"
+              },
+              {
+                "label": "专用设备",
+                "value": "数字图像运算"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "数字工具进入手绘片流程",
+            "body": "皮克斯记载 1986 年与迪士尼启动 CAPS 合作；计算机历史博物馆记载该类机器用于手绘动画着色。《Red’s Dream》也只有部分画面由该机器渲染。",
+            "facts": [
+              {
+                "label": "合作",
+                "value": "CAPS"
+              },
+              {
+                "label": "使用边界",
+                "value": "不是《玩具总动员》的制作机"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "昂贵的工作方式，后来成了常见思路",
+            "body": "计算机历史博物馆记录设备本体约 13.5 万美元，之外还要配工作站。它最值得回看的地方不是价格，而是通用主机与图像专用硬件的分工。",
+            "facts": [
+              {
+                "label": "历史售价",
+                "value": "约 13.5 万美元"
+              },
+              {
+                "label": "影响边界",
+                "value": "不是现代 GPU 的直接谱系"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "年份",
+          "value": "1986"
+        },
+        {
+          "label": "职责",
+          "value": "数字图像处理与合成"
+        },
+        {
+          "label": "主机职责",
+          "value": "输入、控制、存储与网络"
+        },
+        {
+          "label": "文档列出的配套主机",
+          "value": "Sun、Symbolics、DEC、Silicon Graphics"
+        }
+      ]
     },
     {
       "id": "milestone_1987_15",
-      "name": "Canon EOS",
-      "gist": "首款全电子单反卡口，沿用至今",
-      "source": "Canon",
-      "sourceUrl": null,
+      "name": "Canon EOS 650",
+      "gist": "EOS 的起点：把对焦指令变成卡口电子通信。",
+      "source": "佳能相机博物馆／佳能开发回顾",
+      "sourceUrl": "https://global.canon/en/c-museum/product/film122.html",
       "occurredAt": "1987",
-      "image": "/images/card-illustrations/camera.svg",
+      "image": "/images/cards/milestone_1987_15.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -6586,7 +6930,99 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "Canon EOS 650",
+        "opening": "佳能第一部 EOS 是胶片相机。它最大的变化不在底片，而在机身如何把对焦指令发给镜头。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "第一台 EOS 是一部胶片机",
+            "body": "佳能档案记录 EOS 650 于 1987 年 3 月 1 日推出，使用 135 胶片。同年 9 月推出的石英日期背版本是 EOS 650 QD，不与 3 月初代混称。",
+            "facts": [
+              {
+                "label": "首款",
+                "value": "Canon EOS 650"
+              },
+              {
+                "label": "画幅",
+                "value": "24 × 36 mm"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把通信搬到镜头卡口",
+            "body": "EOS 650 随新 EF 卡口推出。机身以电子信号和镜头通信，对焦由镜头自身的马达驱动，不靠机身机械轴带动每个镜头。",
+            "facts": [
+              {
+                "label": "新卡口",
+                "value": "EF"
+              },
+              {
+                "label": "旧系统",
+                "value": "FD"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "不用手动卷片，也能连续对焦",
+            "body": "原机提供单次与连续对焦，并内置进片、回卷；原厂所列连拍约每秒 3 张。相位检测不等于今天的人眼识别。",
+            "facts": [
+              {
+                "label": "连拍",
+                "value": "约每秒 3 张"
+              },
+              {
+                "label": "对焦",
+                "value": "TTL 相位检测"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "今天还在用的思路，不是同一个卡口",
+            "body": "不同镜头可搭配适合各自结构的对焦马达。后来 EOS R 采用 RF 系统；品牌延续不是 1987 年机身可以直接装 RF 镜头的证据。",
+            "facts": [
+              {
+                "label": "后来的系统",
+                "value": "EOS R／RF"
+              },
+              {
+                "label": "原机系统",
+                "value": "EOS 650／EF"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "公开日期",
+          "value": "1987 年 3 月 1 日"
+        },
+        {
+          "label": "胶片画幅",
+          "value": "135，24 × 36 mm"
+        },
+        {
+          "label": "卡口",
+          "value": "Canon EF"
+        },
+        {
+          "label": "对焦",
+          "value": "TTL 相位检测"
+        },
+        {
+          "label": "最快快门",
+          "value": "1/2000 秒"
+        },
+        {
+          "label": "电池",
+          "value": "6 V 2CR5"
+        }
+      ]
     },
     {
       "id": "milestone_1988_16",
@@ -7112,12 +7548,12 @@
     },
     {
       "id": "milestone_2010_45",
-      "name": "iPad",
-      "gist": "创造了平板市场，后PC时代开始",
-      "source": "Apple",
-      "sourceUrl": null,
+      "name": "初代 iPad",
+      "gist": "让阅读、照片与网页直接成为手指触碰的内容。",
+      "source": "Apple 2010 年同期发布档案",
+      "sourceUrl": "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
       "occurredAt": "2010",
-      "image": "/images/card-illustrations/phone.svg",
+      "image": "/images/cards/milestone_2010_45.webp",
       "market": null,
       "price": null,
       "channel": "intel",
@@ -7126,7 +7562,91 @@
       "state": null,
       "risk": "未核实",
       "gap": "未核实",
-      "imageStatus": "fallback"
+      "imageStatus": "real",
+      "story": {
+        "brandLine": "初代 iPad",
+        "opening": "在沙发上摊开一块屏幕，用手指翻页、缩放和换内容。初代 iPad 给手机和笔记本之间的尺寸找到了清楚的用途。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先公布，再分版本开卖",
+            "body": "苹果 2010 年 1 月 27 日展示初代 iPad。美国先上 Wi-Fi 版，月底才轮到 Wi-Fi + 3G 版；这不是同一批首售。",
+            "facts": [
+              {
+                "label": "美国 Wi-Fi 版",
+                "value": "4 月 3 日"
+              },
+              {
+                "label": "美国 Wi-Fi + 3G 版",
+                "value": "4 月 30 日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "手指直接操作内容",
+            "body": "9.7 英寸多点触控屏给网页、照片、书和视频留出空间。设备可按持握方向横竖显示，而不是把鼠标和窗口照搬进平板。",
+            "facts": [
+              {
+                "label": "屏幕",
+                "value": "9.7 英寸"
+              },
+              {
+                "label": "界面",
+                "value": "横向或竖向查看"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "大陆另有首售时间表",
+            "body": "苹果当年公告列明中国市场先上 Wi-Fi 版，开售从 9 月 17 日上午 10 点开始。三档价格是 2010 年的建议零售价，不代表今天能买到或二手价格。",
+            "facts": [
+              {
+                "label": "中国大陆 Wi-Fi 版",
+                "value": "9 月 17 日 10:00"
+              },
+              {
+                "label": "历史建议价",
+                "value": "16 GB ¥3,988／32 GB ¥4,788／64 GB ¥5,588"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "早期平板瞄准日常内容",
+            "body": "苹果称 Wi-Fi 版约 1.5 磅，在 Wi-Fi 浏览、看视频、听音乐等条件下最长约 10 小时。它说明当时的设计用途，不是今天旧电池的续航保证。",
+            "facts": [
+              {
+                "label": "图中实物",
+                "value": "2011 年拍摄的 32 GB Wi-Fi 版"
+              },
+              {
+                "label": "厂商续航",
+                "value": "指定用途最长 10 小时"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "9.7 英寸 Multi-Touch"
+        },
+        {
+          "label": "容量",
+          "value": "16、32、64 GB"
+        },
+        {
+          "label": "Wi-Fi 版重量",
+          "value": "约 1.5 磅"
+        },
+        {
+          "label": "Wi-Fi 版厚度",
+          "value": "0.5 英寸"
+        }
+      ]
     },
     {
       "id": "milestone_2010_46",
