@@ -67,7 +67,7 @@ async function checkClassicImage(value, id, publicDir) {
 export async function validateInbox(entry, { raw, publicDir, approvals, seenIds, seenUrls, target }) {
   if (!record(entry)) throw new Error('JSON 顶层必须是单个对象');
   const { id, channel } = entry;
-  if (!['product', 'intel', 'startup', 'story', 'classic'].includes(channel)) throw new Error(`未知 channel：${channel}`);
+  if (!['product', 'intel', 'startup', 'story', 'classic', 'flash'].includes(channel)) throw new Error(`未知 channel：${channel}`);
   if (typeof id !== 'string' || !(channel === 'classic' ? classicIdPattern : idPattern).test(id)) {
     throw new Error(channel === 'classic'
       ? 'id 必须为小写字母数字，可用连字符或下划线分段（经典回顾沿用历史 id）'
@@ -108,6 +108,16 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     urlKey(entry.imageSourceUrl, 'imageSourceUrl');
   }
 
+  if ((channel === 'flash' || channel === 'intel') && Object.hasOwn(entry, 'kind') &&
+      entry.kind !== (channel === 'flash' ? 'flash' : 'headline')) {
+    throw new Error(`kind 与频道不匹配：${channel}`);
+  }
+  if (channel === 'flash') {
+    const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    if (!strictDate(entry.occurredAt) || entry.occurredAt > today) {
+      throw new Error('快讯 occurredAt 必须是已举行活动的有效日期 YYYY-MM-DD');
+    }
+  }
   if (Object.hasOwn(entry, 'launchDate') && !strictDate(entry.launchDate)) {
     throw new Error('launchDate 必须为真实日期 YYYY-MM-DD');
   }
@@ -117,7 +127,7 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
       ...(channel === 'startup' ? ['founded', 'location', 'customerType', 'stage'] : [])];
   const missing = fields.filter(key => !nonempty(entry[key]));
   if (missing.length) throw new Error(`必填文字字段为空或类型不符：${missing.join(', ')}`);
-  if ((channel === 'startup' || channel === 'intel') && Object.hasOwn(entry, 'gap') && !nonempty(entry.gap)) {
+  if ((channel === 'startup' || channel === 'intel' || channel === 'flash') && Object.hasOwn(entry, 'gap') && !nonempty(entry.gap)) {
     throw new Error('gap 若提供须为非空文字');
   }
   if ((channel === 'product' || channel === 'classic') && Object.hasOwn(entry, 'channels') &&
@@ -156,7 +166,7 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
   }
   if (channel === 'classic' && Object.hasOwn(entry, 'image') && entry.image !== null) {
     await checkClassicImage(entry.image, id, publicDir);
-  } else if (channel !== 'classic' && (channel === 'product' || Object.hasOwn(entry, 'image'))) {
+  } else if (channel !== 'classic' && (channel === 'product' || channel === 'flash' || Object.hasOwn(entry, 'image'))) {
     await checkImage(entry.image, id, publicDir);
   }
   if (channel === 'product' || channel === 'story' || channel === 'classic') {

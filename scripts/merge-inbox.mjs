@@ -158,7 +158,7 @@ async function build(entry) {
     };
   }
 
-  if (ch === 'intel' || ch === 'startup') {
+  if (ch === 'intel' || ch === 'startup' || ch === 'flash') {
     const miss = missing(entry, ['title', 'lead', 'content', 'insight', 'source']);
     if (miss.length) throw new Error(`文章缺字段：${miss.join(', ')}`);
 
@@ -172,7 +172,7 @@ async function build(entry) {
       const sourceCount = new Set(vs.map(url => urlKey(url))).size;
       if (sourceCount < 3) throw new Error(`情报独立链接仅 ${sourceCount} 条，要求至少 3 条`);
       if (plainLen < 600) throw new Error(`正文仅 ${plainLen} 字，不足 700 字门槛`);
-    } else {
+    } else if (ch === 'startup') {
       const miss2 = missing(entry, ['founded', 'location', 'customerType', 'stage']);
       if (miss2.length) throw new Error(`初创四格事实缺：${miss2.join(', ')}`);
       if (vs.length < 2) throw new Error(`初创来源仅 ${vs.length} 条，要求至少 2 条`);
@@ -183,7 +183,8 @@ async function build(entry) {
     const image = entry.image ?? await localizeImage(entry.imageSourceUrl, id);
     const item = {
       id,
-      channel: ch,
+      channel: ch === 'flash' ? 'intel' : ch,
+      ...(ch === 'flash' ? { kind: 'flash' } : ch === 'intel' && entry.kind === 'headline' ? { kind: 'headline' } : {}),
       occurredAt,
       displayDate: String(occurredAt).slice(0, 10),
       source: entry.source,

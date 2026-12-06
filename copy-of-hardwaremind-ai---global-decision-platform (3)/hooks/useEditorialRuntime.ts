@@ -51,5 +51,5 @@ export function classicCards(runtime: EditorialRuntime) {
 }
 
 export function articleList(runtime: EditorialRuntime, channel: RuntimeArticle['channel']) {
-    return recentArticles(runtime.articles.filter(article => article.channel === channel));
+    return recentArticles(runtime.articles.filter(article => article.channel === channel && article.kind !== 'flash'));
 }

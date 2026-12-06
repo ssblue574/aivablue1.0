@@ -6,6 +6,7 @@ export type CardImageStatus = 'real' | 'fallback';
 export type RuntimeArticle = {
     id: string;
     channel: 'startup' | 'intel';
+    kind?: 'flash' | 'headline';
     occurredAt: string;
     displayDate: string;
     image: string;

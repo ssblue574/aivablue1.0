@@ -351,7 +351,7 @@ const AppContent: React.FC = () => {
     handleAddPost, handleUpdatePost, handleDeletePost, syncStatus, lastSynced,
   } = useAppLogic(lang, t, toast);
   const { runtime: editorial, error: runtimeError } = useEditorialRuntime(
-    location.pathname === '/' || location.pathname === '/products' ||
+    location.pathname === '/' || location.pathname === '/products' || location.pathname === '/keynote' ||
     location.pathname.startsWith('/products/') || location.pathname.startsWith('/news/'),
   );
 
@@ -729,7 +729,7 @@ const AppContent: React.FC = () => {
             <Routes>
               <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} t={t} />} />
               <Route path="/cards" element={<Navigate to="/products" replace />} />
-              <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} />} />
+              <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} articles={editorial?.articles} />} />
               <Route path="/lab" element={<LabView t={t} lang={lang} />} />
               <Route path="/community" element={
                 <CommunityView t={t} posts={communityPosts} products={products}
