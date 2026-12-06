@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { Play, Calendar, User, Video, Sparkles, ChevronRight, Clock, ChevronDown, Grid3X3, List, AlertCircle, Search, Heart, Share2, Gauge } from 'lucide-react';
 import { clsx } from 'clsx';
+import { Link } from 'react-router-dom';
+import { recentArticles, sourceLink, type RuntimeArticle } from '../data/editorialRuntime';
 import { KeynoteItem, Language } from '../data';
 import { useTheme } from '../ThemeContext';
 import { storageService } from '../services/storageService';
@@ -11,9 +13,10 @@ import { useInteractionFeedback } from '../hooks/useInteractionFeedback';
 interface KeynoteViewProps {
     t: (key: any) => string;
     keynotes: KeynoteItem[];
+    articles?: RuntimeArticle[];
 }
 
-export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
+export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const [activeKeynote, setActiveKeynote] = useState<KeynoteItem | null>(null);
@@ -177,6 +180,37 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
             alert(t('home_date_format') === 'zh-CN' ? '链接已复制到剪贴板' : 'Link copied to clipboard');
         }
     };
+
+    const now = Date.now();
+    const day = 24 * 60 * 60 * 1000;
+    const dateInBeijing = (stamp: number) => new Date(stamp + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const startDate = dateInBeijing(now - 6 * day);
+    const endDate = dateInBeijing(now);
+    const textReports = recentArticles((articles ?? []).filter(item =>
+        item.kind === 'flash' && sourceLink(item.sourceUrl) &&
+        item.displayDate >= startDate && item.displayDate <= endDate), now + 8 * 60 * 60 * 1000);
+    const isZh = t('home_date_format') === 'zh-CN';
+    const reports = textReports.length ? (
+        <section aria-label={isZh ? '图文快讯' : 'Event briefings'} className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+            <h2 className="text-xl font-bold mb-3">{isZh ? '图文快讯' : 'Event briefings'}</h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {textReports.map(item => <li key={item.id}>
+                    <Link className={clsx('block rounded-xl border p-4', isDark ? 'border-white/20 text-white' : 'border-black/15 text-black')} to={`/news/${encodeURIComponent(item.id)}`}>
+                        <time className="text-sm block mb-1" dateTime={item.occurredAt}>{item.displayDate}</time>
+                        <h3 className="font-bold">{item.locales.zh.title}</h3>
+                        <p className="mt-2">{item.locales.zh.lead}</p>
+                    </Link>
+                </li>)}
+            </ul>
+        </section>
+    ) : null;
+
+    if (!activeKeynote && reports) {
+        return <div className={clsx('min-h-screen px-4 pt-8', isDark ? 'bg-black text-white' : 'bg-gray-50 text-black')}>
+            <h1 className="max-w-7xl mx-auto text-3xl font-bold">{t('section_keynote_title')}</h1>
+            {reports}
+        </div>;
+    }
 
     if (!activeKeynote) {
         return (
@@ -750,6 +784,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes }) => {
                 )}
             </div>
             </div>
+            {reports}
         </div>
     );
 };

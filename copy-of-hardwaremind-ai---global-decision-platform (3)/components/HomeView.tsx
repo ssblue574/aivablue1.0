@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { HomeCard, hasHomeVisual, homeSectionNames, type HomeItem, type HomeSection } from './HomeCard';
 import type { EditorialRuntime, RuntimeArticle, RuntimeCard } from '../data/editorialRuntime';
 import { articleList, classicCards, productCards } from '../hooks/useEditorialRuntime';
+import { isFrontierHeadline, legacyFrontierTopic } from '../data/frontierTopics';
 import { IntroAnimation } from './IntroAnimation';
 import { LegacyHomeHero } from './LegacyHomeHero';
 import { RecommendationRail } from './RecommendationRail';
@@ -28,7 +29,7 @@ function mapArticle(article: RuntimeArticle, card?: RuntimeCard): HomeItem {
         id: article.id, section: article.channel, title, desc: lead,
         badge: article.occurredAt.slice(5, 10), brand: article.source,
         category: homeSectionNames[article.channel],
-        topic: reviewedArticleTopics.get(article.id) ?? card?.category,
+        topic: legacyFrontierTopic(article.id) ?? reviewedArticleTopics.get(article.id) ?? card?.category,
         market: card?.market, image: article.image, imageStatus: article.imageStatus,
         figure: body.find(block => block.kind === 'figure'), article,
     };
@@ -61,7 +62,7 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
                 </span>
             </header>
             <div id={extra}>
-                {initial.length === 0 ? <p className="text-sm text-zinc-600 dark:text-zinc-300">暂无条目</p> : (
+                {initial.length === 0 ? <p className="text-sm text-zinc-600 dark:text-zinc-300">{section === 'intel' ? '暂无已核验的全球科技头条' : '暂无条目'}</p> : (
                     <div data-home-columns="" className="flex flex-col items-stretch gap-3 lg:flex-row">
                         <div data-home-hero="" className="w-full shrink-0 lg:w-[40%]"><HomeCard item={initial[0]} variant="hero" /></div>
                         {initial.length > 1 && <div data-home-grid="" className="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
@@ -100,7 +101,7 @@ export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; er
                 {!runtime && !error && <p role="status" className="py-8">正在加载公开目录…</p>}
                 {runtime && (
                     <>
-                        <HomeCollection section="intel" items={articleList(runtime, 'intel').map(article => mapArticle(article, cardsById.get(article.id)))} />
+                        <HomeCollection section="intel" items={articleList(runtime, 'intel').filter(isFrontierHeadline).map(article => mapArticle(article, cardsById.get(article.id)))} />
                         <HomeCollection section="startup" items={articleList(runtime, 'startup').map(article => mapArticle(article, cardsById.get(article.id)))} />
                         <HomeCollection section="classic" items={classicCards(runtime).map(mapClassic)} />
                     </>

@@ -41,7 +41,13 @@
 产品自检：ID 末段与 market 对应（中国大陆 cn、中国台湾 tw、中国香港 hk、美国 us、英国 uk、日本 jp、澳大利亚 au、加拿大 ca、泰国 th、欧盟 eu、全球 global、未核实 unknown）；价格是 null 或含非空币种、类型的数字价格对象；状态白名单是「在售／已发布／预售／众筹／停产／未核实」；story 固定四章、每章两条 facts；specs 为四到八条；launchDate 可省略，提供时须为有效的 YYYY-MM-DD。预售和众筹在现行运行库归到「可订」；已发布和未核实不伪装为在售，当前不显示购买状态徽标。
 产品须在 data/review/approvals.json 有本人批准的 ID、版本、内容哈希对应记录，并引用预先存在的站内 WebP。没有批准的商品或改价等故事补丁不合并。来源 URL 用证据绑定当前 ID（须在 verifiedSources 中，不允许重复绑定另一条，不要求 URL 文本出现内部 ID）；不能替代人工核实链接内容。
 
+### 频道 channel = flash（发布快讯）
+
+使用单条已举行的活动，写实测可打开的主办方或发布方正式原文。必填 `id`、`title`、`lead`、`content`、`insight`、`source`、`sourceUrl`、`verifiedSources`、`occurredAt`（活动日期，不能是未来日期）、`imageSourceUrl` 与已核相符授权的现存站内 `image`。合并后写为 `channel: intel, kind: flash`，只进「发布快讯」而不串入前沿情报。没有可验证的完整官方回放，保留图文，不增加播放按钮。
+
 ### 频道 channel = intel | startup
+
+`intel` 可以用 `kind: headline` 明确标记综合科技事件头条，原图、独立来源和正文门槛不变。
 
 ```json
 {
