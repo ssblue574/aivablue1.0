@@ -171,9 +171,18 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
   }
   if (channel === 'product' || channel === 'story' || channel === 'classic') {
     const hash = createHash('sha256').update(raw).digest('hex');
-    if (!approvals.some(a => a.id === id && a.version === entry.reviewVersion && a.candidateSha256 === hash &&
-      nonempty(a.approvedBy) && nonempty(a.approvedAt))) {
-      throw new Error('没有此 id、版本和文件内容的明确人工批准');
+    const eligibleForEditorialIntake = (channel === 'classic' || channel === 'story') &&
+      !['price', 'market', 'state', 'launchDate', 'marketDate', 'channels'].some(key => Object.hasOwn(entry, key));
+    const validReceipt = approvals.some(a => {
+      if (!a || a.id !== id || a.version !== entry.reviewVersion || a.candidateSha256 !== hash ||
+        !nonempty(a.approvedBy) || !nonempty(a.approvedAt)) return false;
+      if (a.admissionMode !== 'editorial-qa') return true;
+      return eligibleForEditorialIntake && a.policy === 'non-product-editorial-v1' &&
+        a.channel === channel && a.checks?.facts === true && a.checks?.image === true &&
+        a.checks?.mobile === true && a.checks?.desktop === true;
+    });
+    if (!validReceipt) {
+      throw new Error('没有此 id、版本和文件内容的明确人工批准或适用的编辑验收记录');
     }
   }
 }

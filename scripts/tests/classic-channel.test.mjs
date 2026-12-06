@@ -97,3 +97,33 @@ test('classic 拒收：目标不存在、缺 occurredAt、无审批、图不存�
   assert.equal(report.accepted, 0);
   assert.match(report.rejectedDetail[0].reason, /人工批准/);
 });
+
+const editorialReceipt = (entry, changed = {}) => {
+  const payload = JSON.stringify(entry, null, 2);
+  return {
+    id: entry.id, version: entry.reviewVersion,
+    candidateSha256: createHash('sha256').update(payload).digest('hex'),
+    approvedBy: 'Aiva editorial QA', approvedAt: '2026-12-07T00:00:00+08:00',
+    admissionMode: 'editorial-qa', policy: 'non-product-editorial-v1', channel: entry.channel,
+    checks: { facts: true, image: true, mobile: true, desktop: true }, ...changed,
+  };
+};
+
+test('编辑记录只供非商业补齐；缺验收、改价、错版本均拒收', () => {
+  const cases = [
+    [draft, {}, 1],
+    [draft, { checks: { facts: true, image: true, mobile: true } }, 0],
+    [draft, { candidateSha256: '0'.repeat(64) }, 0],
+    [{ ...draft, price: null }, {}, 0],
+    [draft, { channel: 'product' }, 0],
+  ];
+  for (const [entry, changes, accepted] of cases) {
+    const wd = world();
+    put(wd, entry, '00-classic.json', false);
+    writeFileSync(join(wd, 'data/review/approvals.json'), JSON.stringify([editorialReceipt(entry, changes)]));
+    try { merge(wd); } catch {}
+    const report = JSON.parse(readFileSync(join(wd, 'data/inbox/last-run.json'), 'utf8'));
+    assert.equal(report.accepted, accepted);
+    if (!accepted) assert.match(report.rejectedDetail[0].reason, /人工批准或适用的编辑验收/);
+  }
+});
