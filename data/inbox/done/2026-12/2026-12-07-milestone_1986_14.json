@@ -1,0 +1,101 @@
+{
+  "channel": "classic",
+  "id": "milestone_1986_14",
+  "name": "Pixar Image Computer",
+  "gist": "一台专用图像机如何进入动画制作流程。",
+  "source": "Pixar／1986 原厂手册／计算机历史博物馆",
+  "sourceUrl": "https://www.pixar.com/our-story",
+  "verifiedSources": [
+    "https://www.pixar.com/our-story",
+    "https://bitsavers.trailing-edge.com/pdf/pixar/Pixar_Image_Computer_Users_Manual_v1.2_Dec1986.pdf#page=4",
+    "https://www.computerhistory.org/revolution/computer-graphics-music-and-art/15/213/611?position=0"
+  ],
+  "occurredAt": "1986",
+  "image": "/images/cards/milestone_1986_14.webp",
+  "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Pixar_Image_computer_and_Sun_1_workstation.jpg",
+  "reviewVersion": "v1",
+  "specs": [
+    {
+      "label": "年份",
+      "value": "1986"
+    },
+    {
+      "label": "职责",
+      "value": "数字图像处理与合成"
+    },
+    {
+      "label": "主机职责",
+      "value": "输入、控制、存储与网络"
+    },
+    {
+      "label": "文档列出的配套主机",
+      "value": "Sun、Symbolics、DEC、Silicon Graphics"
+    }
+  ],
+  "story": {
+    "brandLine": "Pixar Image Computer",
+    "opening": "皮克斯起步时也卖硬件。1986 年的 Pixar Image Computer 把图像运算分给专用设备，留下的不只是一段动画公司创业史。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先有图像团队，后有独立的皮克斯",
+        "body": "皮克斯的前身是卢卡斯影业的图形团队，曾在 1984–85 年间展示图像设备原型。乔布斯在 1986 年收购该部门，成立独立的皮克斯。",
+        "facts": [
+          {
+            "label": "原型展示",
+            "value": "SIGGRAPH"
+          },
+          {
+            "label": "公司独立",
+            "value": "1986"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "图像运算不必都挤在主机里",
+        "body": "原厂手册将输入、通用操作和控制交给主机，由专用设备负责图像计算。实物照片右侧是搭配使用的 Sun 1 工作站，不是专用机器本身。",
+        "facts": [
+          {
+            "label": "主机侧",
+            "value": "网络、存储与开发工具"
+          },
+          {
+            "label": "专用设备",
+            "value": "数字图像运算"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "数字工具进入手绘片流程",
+        "body": "皮克斯记载 1986 年与迪士尼启动 CAPS 合作；计算机历史博物馆记载该类机器用于手绘动画着色。《Red’s Dream》也只有部分画面由该机器渲染。",
+        "facts": [
+          {
+            "label": "合作",
+            "value": "CAPS"
+          },
+          {
+            "label": "使用边界",
+            "value": "不是《玩具总动员》的制作机"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "昂贵的工作方式，后来成了常见思路",
+        "body": "计算机历史博物馆记录设备本体约 13.5 万美元，之外还要配工作站。它最值得回看的地方不是价格，而是通用主机与图像专用硬件的分工。",
+        "facts": [
+          {
+            "label": "历史售价",
+            "value": "约 13.5 万美元"
+          },
+          {
+            "label": "影响边界",
+            "value": "不是现代 GPU 的直接谱系"
+          }
+        ]
+      }
+    ]
+  }
+}
