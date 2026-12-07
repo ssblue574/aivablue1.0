@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+/**
+ * 选题打分：把 data/queue/candidates/ 的候选过一遍硬条件，按容量配额吐出当天计划。
+ *
+ * 用法：node scripts/plan-queue.mjs [--date 2026-12-07] [--dry]
+ *
+ * 只做规则，不做创作判断：
+ *   - 时间窗（config.limits.maxAgeDays）
+ *   - 来源条数（config.limits.minSources）
+ *   - 是否已在运行库（按 id）
+ *   - 中国占比不超 config.limits.maxChinaShare
+ *   - 按配额取分数最高的若干条
+ *
+ * 产出 data/queue/plan/<日期>-plan.json；写作线只认里面的 selected。
+ */
+
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repo = fileURLToPath(new URL('../', import.meta.url));
+const QUEUE = path.join(repo, 'data', 'queue');
+const CANDS = path.join(QUEUE, 'candidates');
+const PLANS = path.join(QUEUE, 'plan');
+const CONFIG = path.join(repo, 'data', 'config', 'capacity.json');
+const CHANNELS = ['intel', 'flash', 'classic', 'startup', 'product'];
+const CHINA = /中国大陆|中国香港|中国台湾|中国澳门/;
+
+const pad = (n) => String(n).padStart(2, '0');
+const dateOf = (offsetDays = 0) => {
+  const d = new Date(Date.now() + 8 * 3600 * 1000 + offsetDays * 86400000);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+};
+
+function arg(name, fallback) {
+  const i = process.argv.indexOf(name);
+  return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
+}
+
+async function publicRoot() {
+  for (const entry of ['public', 'copy-of-hardwaremind-ai---global-decision-platform (3)/public']) {
+    const target = path.join(repo, entry);
+    try {
+      await fsp.access(path.join(target, 'editorial-runtime.json'));
+      return target;
+    } catch {}
+  }
+  throw new Error('找不到 public/editorial-runtime.json');
+}
+
+async function loadCandidates() {
+  const files = await fsp.readdir(CANDS).catch(() => []);
+  const out = [];
+  for (const name of files.filter((n) => n.endsWith('.json')).sort()) {
+    let data;
+    try {
+      data = JSON.parse(await fsp.readFile(path.join(CANDS, name), 'utf8'));
+    } catch (error) {
+      out.push({ file: name, bad: `JSON 读不出来：${error.message}` });
+      continue;
+    }
+    const list = Array.isArray(data) ? data : [data];
+    for (const item of list) out.push({ ...item, file: name });
+  }
+  return out;
+}
+
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+function judge(item, { config, known, today, seen }) {
+  const channel = CHANNELS.includes(item.channel) ? item.channel : null;
+  if (item.bad) return { ok: false, reason: item.bad };
+  if (!item.id || typeof item.id !== 'string') return { ok: false, reason: '缺 id' };
+  if (!channel) return { ok: false, reason: `channel 不认识：${item.channel}` };
+  if (known.has(item.id)) return { ok: false, reason: '运行库已有该 id（补内容请带 reviewVersion 走 inbox）' };
+  if (seen.has(item.id)) return { ok: false, reason: '本批重复' };
+  if (!item.occurredAt || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.occurredAt))) return { ok: false, reason: '缺 occurredAt' };
+  const age = daysBetween(item.occurredAt, today);
+  const maxAge = config.limits.maxAgeDays[channel] ?? 7;
+  if (channel !== 'classic' && (age < 0 || age > maxAge)) return { ok: false, reason: `超出时间窗（${age} 天，上限 ${maxAge}）` };
+
+  const sources = Array.isArray(item.sources) ? item.sources.filter((s) => typeof s === 'string' && /^https?:\/\//.test(s)) : [];
+  const uniq = [...new Set(sources.map((s) => s.replace(/[#?].*$/, '')))];
+  const need = config.limits.minSources[channel] ?? 2;
+  if (uniq.length < need) return { ok: false, reason: `来源 ${uniq.length} 条（需 ${need}）` };
+
+  const hasImage = typeof item.imageSourceUrl === 'string' && /^https:\/\//.test(item.imageSourceUrl);
+  const freshness = channel === 'classic' ? 1 : Math.max(0, 2 - age);
+  const score = uniq.length * 2 + (hasImage ? 1 : 0) + freshness;
+  const why = `${uniq.length} 源可读${hasImage ? '、有官方图' : '、无图' }、${age} 天前`;
+  return { ok: true, channel, score, why, sources: uniq.length, hasImage, china: CHINA.test(String(item.market ?? '')) };
+}
+
+async function main() {
+  const today = arg('--date', dateOf(0));
+  const dry = process.argv.includes('--dry');
+  const config = JSON.parse(await fsp.readFile(CONFIG, 'utf8'));
+  const runtime = JSON.parse(await fsp.readFile(path.join(await publicRoot(), 'editorial-runtime.json'), 'utf8'));
+  const known = new Set(['cards', 'articles', 'classics'].flatMap((g) => (runtime[g] ?? []).map((x) => x?.id)).filter(Boolean));
+
+  const pool = await loadCandidates();
+  const seen = new Set();
+  const pass = [];
+  const rejected = [];
+  for (const item of pool) {
+    const verdict = judge(item, { config, known, today, seen });
+    if (verdict.ok) {
+      seen.add(item.id);
+      pass.push({ ...item, ...verdict });
+    } else {
+      rejected.push({ id: item.id ?? item.file, channel: item.channel ?? null, reason: verdict.reason });
+    }
+  }
+
+  const quota = { ...config.daily };
+  const selected = [];
+  for (const channel of CHANNELS) {
+    const room = Math.max(0, Math.floor(quota[channel] ?? 0));
+    if (!room) continue;
+    pass
+      .filter((x) => x.channel === channel)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, room)
+      .forEach((x) => selected.push(x));
+  }
+
+  // 中国占比：超了就按分数从低砍
+  const cap = Number(config.limits.maxChinaShare ?? 0.4);
+  let china = selected.filter((x) => x.china).length;
+  while (selected.length && china / selected.length > cap) {
+    const victim = selected.filter((x) => x.china).sort((a, b) => a.score - b.score)[0];
+    if (!victim) break;
+    selected.splice(selected.indexOf(victim), 1);
+    rejected.push({ id: victim.id, channel: victim.channel, reason: `中国占比超过 ${Math.round(cap * 100)}%，让位` });
+    china -= 1;
+  }
+
+  const plan = {
+    date: today,
+    generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00'),
+    quota,
+    pool: pool.length,
+    selected: selected.map((x) => ({ id: x.id, channel: x.channel, score: x.score, why: x.why, market: x.market ?? null, file: x.file })),
+    rejected,
+  };
+
+  if (!dry) {
+    await fsp.mkdir(PLANS, { recursive: true });
+    await fsp.writeFile(path.join(PLANS, `${today}-plan.json`), JSON.stringify(plan, null, 2) + '\n');
+  }
+
+  console.log(`候选 ${pool.length} 条 → 选 ${selected.length} 条，拒 ${rejected.length} 条${dry ? '［试跑］' : ''}`);
+  for (const x of plan.selected) console.log(`  写 ${x.channel.padEnd(7)} ${x.id}  (${x.score}) ${x.why}`);
+  const top = rejected.slice(0, 6);
+  for (const x of top) console.log(`  拒 ${String(x.channel ?? '-').padEnd(7)} ${x.id}  ${x.reason}`);
+  if (rejected.length > top.length) console.log(`  拒 …另有 ${rejected.length - top.length} 条`);
+  console.log(`计划文件：data/queue/plan/${today}-plan.json`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

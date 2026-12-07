@@ -1,0 +1,31 @@
+{
+  "_note": "想提速只改这里的数字，不要改流程。daily 是每天目标条数，weekly 是周目标。",
+  "updatedAt": "2026-12-07",
+  "daily": {
+    "intel": 2,
+    "flash": 2,
+    "classic": 3,
+    "startup": 0.4,
+    "product": 1
+  },
+  "weekly": {
+    "startup": 3
+  },
+  "limits": {
+    "maxChinaShare": 0.4,
+    "maxAgeDays": {
+      "intel": 3,
+      "flash": 2,
+      "startup": 45,
+      "product": 30,
+      "classic": 0
+    },
+    "minSources": {
+      "intel": 3,
+      "startup": 2,
+      "flash": 1,
+      "product": 2,
+      "classic": 1
+    }
+  }
+}
