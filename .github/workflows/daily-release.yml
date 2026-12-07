@@ -1,0 +1,80 @@
+name: daily-release
+
+# 每天北京时间 21:00 发布一次日批：主库与线上不一致就触发一次部署，一致就记「无变化」。
+# 一天最多触发一次；触发过就不再重复，只核对结果。
+# 回执写 data/review/daily/<日期>.json，提交消息带 [skip netlify]。
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # 13:00 UTC = 21:00 北京时间
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/daily-release.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 决策（比对主库与线上）
+        id: plan
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: node scripts/daily-release.mjs --plan
+
+      - name: 触发部署（Build Hook）
+        if: steps.plan.outputs.action == 'trigger' && steps.plan.outputs.method == 'hook'
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          set -euo pipefail
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$NETLIFY_BUILD_HOOK")
+          echo "Hook 返回 HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "Hook 触发失败"
+            exit 1
+          fi
+
+      - name: 触发部署（提交推送，Hook 未配置时）
+        if: steps.plan.outputs.action == 'trigger' && steps.plan.outputs.method == 'push'
+        run: |
+          set -euo pipefail
+          git config user.name "aiva-bot"
+          git config user.email "aiva-bot@users.noreply.github.com"
+          git commit --allow-empty -m "release: 日批 $(TZ=Asia/Shanghai date +%F) [daily-release]"
+          git push
+
+      - name: 轮询线上
+        env:
+          WAIT_MINUTES: '20'
+        run: node scripts/daily-release.mjs --wait
+
+      - name: 回执入库
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "aiva-bot"
+          git config user.email "aiva-bot@users.noreply.github.com"
+          git add data/review/daily
+          if git diff --cached --quiet; then
+            echo "没有回执变更"
+          else
+            git commit -m "chore: 日批回执 $(TZ=Asia/Shanghai date +%F) [skip netlify]"
+            git push
+          fi
