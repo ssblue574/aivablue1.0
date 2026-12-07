@@ -1,5 +1,6 @@
 import { useId, useState, type MouseEventHandler } from 'react';
-import { ArrowUpRight, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
+import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
+import { ArrowUpRight, ChevronDown, ChevronUp, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
 import { classicHasDetail, displayPrice, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
@@ -77,12 +78,13 @@ function cardFooter(item: HomeItem) {
     return { detail, action: item.section === 'classic' ? '看档案' : '看产品信息' };
 }
 
-type HomeCardProps = { item: HomeItem; variant: 'hero' | 'compact'; rail?: boolean; loadImage?: boolean }
+type HomeCardProps = { item: HomeItem; variant: 'hero' | 'compact'; rail?: boolean; railDuplicate?: boolean; loadImage?: boolean }
     | { item: HomeItem & { card: RuntimeCard }; variant: 'row'; listKey?: string; onOpen?: MouseEventHandler<HTMLAnchorElement> };
 
 export function HomeCard(props: HomeCardProps) {
     const { item, variant } = props;
     const [opened, setOpened] = useState(false);
+    const disclose = useDisclosureActivation(() => setOpened(value => !value));
     const [failedImage, setFailedImage] = useState<string>();
     const detailsId = useId();
     const hero = variant === 'hero';
@@ -133,7 +135,7 @@ export function HomeCard(props: HomeCardProps) {
             </p>
         );
         return (
-            <article data-rail-card="" data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
+            <article data-rail-card="" data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="relative h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
                 {!noMedia && <div data-home-card-media="" className="relative aspect-[4/3] w-full overflow-hidden">
                     {media}
                 </div>}
@@ -146,6 +148,9 @@ export function HomeCard(props: HomeCardProps) {
                         {illustration && <IllustrationNote />}
                     </div>
                 </div>
+                <Link to={`/products/${encodeURIComponent(item.id)}`} aria-label={`查看产品详情：${item.title}`}
+                    tabIndex={props.railDuplicate ? -1 : undefined} draggable={false}
+                    className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px]" />
             </article>
         );
     }
@@ -206,7 +211,9 @@ export function HomeCard(props: HomeCardProps) {
                         {footer.detail && <span data-card-footer-detail="" className="min-w-0 truncate" title={footer.detail}>{footer.detail}</span>}
                         <span className="ml-auto flex shrink-0 items-center gap-1.5 text-violet-700 dark:text-violet-300">
                             {illustration && <IllustrationNote />}
-                            <ArrowUpRight size={12} aria-hidden="true" className={opened ? 'rotate-180' : undefined} />
+                            {item.article || detailReady ? <ArrowUpRight size={12} aria-hidden="true" />
+                                : opened ? <ChevronUp data-chevron="up" size={14} aria-hidden="true" />
+                                : <ChevronDown data-chevron="down" size={14} aria-hidden="true" />}
                         </span>
                     </div>
                 </div>
@@ -216,7 +223,7 @@ export function HomeCard(props: HomeCardProps) {
                     aria-label={`${action}：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
                 <button type="button" className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]"
                     aria-expanded={opened} aria-controls={detailsId} aria-label={`${action}：${item.title}`}
-                    onClick={() => setOpened(value => !value)} />}
+                    style={{ touchAction: 'manipulation' }} {...disclose} />}
             </div>
             <div id={detailsId} hidden={!opened} className="border-t border-zinc-200 p-4 text-sm text-zinc-700 dark:border-white/10 dark:text-zinc-200">
                 {opened && item.card && <RuntimeCardFacts card={item.card} />}

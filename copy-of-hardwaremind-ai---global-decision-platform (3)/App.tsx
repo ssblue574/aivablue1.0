@@ -7,6 +7,8 @@ import { ThemeProvider, useTheme } from './ThemeContext';
 import { ThemeEngineProvider, useThemeEngine } from './theme';
 import { Product, AppView, Language, UserProfile } from './data';
 import { Navbar } from './components/Navbar';
+import { SiteSearchView } from './components/SiteSearchView';
+import { scoreProductSearch } from './data/siteSearch';
 import { HomeView } from './components/HomeView';
 import { CompareView } from './components/CompareView';
 import { ProductDetailView } from './components/ProductDetailView';
@@ -14,7 +16,7 @@ import { ProductDetailView } from './components/ProductDetailView';
 import { NewsDetailView } from './components/NewsDetailView';
 import { productCards, useEditorialRuntime } from './hooks/useEditorialRuntime';
 import { findDetailCard, type EditorialRuntime } from './data/editorialRuntime';
-import { matchesDiscoverySearch, toDiscoveryProduct } from './data/discoveryCatalog';
+import { toDiscoveryProduct } from './data/discoveryCatalog';
 import { storageService } from './services/storageService';
 
 
@@ -351,7 +353,7 @@ const AppContent: React.FC = () => {
     handleAddPost, handleUpdatePost, handleDeletePost, syncStatus, lastSynced,
   } = useAppLogic(lang, t, toast);
   const { runtime: editorial, error: runtimeError } = useEditorialRuntime(
-    location.pathname === '/' || location.pathname === '/products' || location.pathname === '/keynote' ||
+    location.pathname === '/' || location.pathname === '/search' || location.pathname === '/products' || location.pathname === '/keynote' ||
     location.pathname.startsWith('/products/') || location.pathname.startsWith('/news/'),
   );
 
@@ -367,9 +369,14 @@ const AppContent: React.FC = () => {
   const discoveryCategories = useMemo(() => [
     allCategory, ...new Set(verifiedCards.flatMap(card => card.category ? [card.category] : [])),
   ], [allCategory, verifiedCards]);
-  const discoveryProducts = useMemo(() => verifiedCards
-    .filter(card => matchesDiscoverySearch(card, submittedDiscoveryQuery))
-    .map(toDiscoveryProduct), [verifiedCards, submittedDiscoveryQuery]);
+  const discoveryProducts = useMemo(() => {
+    if (!submittedDiscoveryQuery.trim()) return verifiedCards.map(toDiscoveryProduct);
+    return verifiedCards.map(card => ({card, score: scoreProductSearch(card, submittedDiscoveryQuery)}))
+      .filter(match => match.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(({card}) => toDiscoveryProduct(card));
+  }, [verifiedCards, submittedDiscoveryQuery]);
+  const legacyMilestoneIds = useMemo(() => new Set(milestones.map(item => item.id)), [milestones]);
 
   // Helper to handle product view navigation
   const handleViewProduct = (p: Product) => {
@@ -715,7 +722,7 @@ const AppContent: React.FC = () => {
           const term = query.trim();
           storageService.addSearchHistory(term);
           logEvent('search', { query: term });
-          navigate('/products?q=' + encodeURIComponent(term));
+          if (term) navigate('/search?q=' + encodeURIComponent(term));
         }}
       />
 
@@ -728,6 +735,7 @@ const AppContent: React.FC = () => {
           }>
             <Routes>
               <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} t={t} />} />
+              <Route path="/search" element={<SiteSearchView query={submittedDiscoveryQuery} runtime={editorial} error={runtimeError} lang={lang} legacyMilestoneIds={legacyMilestoneIds} />} />
               <Route path="/cards" element={<Navigate to="/products" replace />} />
               <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} articles={editorial?.articles} />} />
               <Route path="/lab" element={<LabView t={t} lang={lang} />} />
@@ -738,7 +746,7 @@ const AppContent: React.FC = () => {
                   syncStatus={syncStatus} lastSynced={lastSynced} />
               } />
               <Route path="/products" element={
-                <ProductsView t={t} lang={lang} userPersona={userPersona}
+                <ProductsView key={submittedDiscoveryQuery} submittedQuery={submittedDiscoveryQuery} t={t} lang={lang} userPersona={userPersona}
                   categories={discoveryCategories} activeCategory={discoveryCategory || allCategory}
                   setActiveCategory={setDiscoveryCategory} searchQuery={discoveryQuery}
                   setSearchQuery={setDiscoveryQuery}

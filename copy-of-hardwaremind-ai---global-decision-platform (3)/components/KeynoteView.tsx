@@ -195,10 +195,19 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
             <h2 className="text-xl font-bold mb-3">{isZh ? '图文快讯' : 'Event briefings'}</h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {textReports.map(item => <li key={item.id}>
-                    <Link className={clsx('block rounded-xl border p-4', isDark ? 'border-white/20 text-white' : 'border-black/15 text-black')} to={`/news/${encodeURIComponent(item.id)}`}>
-                        <time className="text-sm block mb-1" dateTime={item.occurredAt}>{item.displayDate}</time>
-                        <h3 className="font-bold">{item.locales.zh.title}</h3>
-                        <p className="mt-2">{item.locales.zh.lead}</p>
+                    <Link className={clsx(
+                        'block h-full overflow-hidden rounded-xl border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400',
+                        isDark ? 'border-white/20 bg-white/5 text-white' : 'border-black/15 bg-white text-black'
+                    )} to={`/news/${encodeURIComponent(item.id)}`}>
+                        {item.image?.startsWith('/images/') && (
+                            <ImageWithFallback src={item.image} imageStatus={item.imageStatus}
+                                alt="" className="relative aspect-video w-full overflow-hidden" />
+                        )}
+                        <div className="p-4 sm:p-5">
+                            <time className="text-sm block mb-1" dateTime={item.occurredAt}>{item.displayDate}</time>
+                            <h3 className="font-bold">{item.locales.zh.title}</h3>
+                            <p className="mt-2">{item.locales.zh.lead}</p>
+                        </div>
                     </Link>
                 </li>)}
             </ul>

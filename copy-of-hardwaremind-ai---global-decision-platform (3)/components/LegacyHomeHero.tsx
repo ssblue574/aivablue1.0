@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Brain, ChevronDown, Play, Radar, ShoppingBag, Sparkles, Target } from 'lucide-react';
+import { ArrowUpRight, Brain, ChevronDown, ChevronUp, Play, Radar, ShoppingBag, Sparkles, Target } from 'lucide-react';
 import { clsx } from 'clsx';
 import { EarthBackground } from './EarthBackground';
 import { PageTransition } from './PageTransition';
@@ -294,6 +294,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                             >
                                 <button
                                     aria-expanded={showCoreValues}
+                                    aria-controls="core-values"
                                     onClick={() => {
                                         if (!showCoreValues) {
                                             setShowCoreValues(true);
@@ -313,14 +314,8 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                     <span className="text-sm">
                                         {t('core_values_badge')}
                                     </span>
-                                    <ChevronDown
-                                        size={14}
-                                        className={clsx(
-                                            "transition-transform duration-300",
-                                            showCoreValues ? "rotate-180" : ""
-                                        )}
-                                        strokeWidth={1.5}
-                                    />
+                                    {showCoreValues ? <ChevronUp size={14} strokeWidth={1.5} aria-hidden="true" data-chevron="up" />
+                                        : <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" data-chevron="down" />}
                                 </button>
                             </PageTransition>
                         </div>

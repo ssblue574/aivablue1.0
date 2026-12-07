@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { clsx } from 'clsx';
 import { Sun, Moon, Radar, FileText, Sparkles, Users, User, Search, X, CircuitBoard } from 'lucide-react';
 import { AppView, Language, UserProfile } from '../data';
@@ -45,6 +46,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [globalSearchQuery, setGlobalSearchQuery] = useState('');
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const mobileSearchInput = useRef<HTMLInputElement>(null);
+    const runSearch = () => {
+        const term = globalSearchQuery.trim();
+        if (!term) return;
+        if (onSearch) onSearch(term);
+        else navigate('/search?q=' + encodeURIComponent(term));
+    };
+    const activateSearch = useDisclosureActivation(runSearch, true);
+    const submitSearch = (event: React.FormEvent) => { event.preventDefault(); runSearch(); };
     const location = useLocation();
 
     // 快捷键 "/" 聚焦搜索框
@@ -57,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             // 按下 "/" 键聚焦搜索框
             if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
                 e.preventDefault();
-                searchInputRef.current?.focus();
+                [searchInputRef.current, mobileSearchInput.current].find(input => input?.getClientRects().length)?.focus();
             }
         };
         window.addEventListener('keydown', handleKeyPress);
@@ -190,28 +200,22 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                         {/* Global Search - Desktop with Dynamic Expand Animation */}
                         <div className="flex-1 max-w-md mx-8">
-                            <div className="relative group">
-                                <Search size={16} className={clsx(
-                                    "absolute left-3 top-1/2 -translate-y-1/2 transition-all duration-300",
+                            <form className="relative group" role="search" aria-label={lang === 'zh' ? '全站搜索' : 'Site search'} onSubmit={submitSearch}>
+                                <button type="submit" style={{ touchAction: 'manipulation' }} {...activateSearch} aria-label={lang === 'zh' ? '搜索全站' : 'Search site'} className={clsx(
+                                    "absolute left-0 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center transition-all duration-300",
                                     isDark ? "text-white/40 group-focus-within:text-[#00FFC6]" : "text-black/40 group-focus-within:text-[#0071E3]"
-                                )} />
+                                )}><Search size={16} aria-hidden="true" /></button>
                                 <input
                                     ref={searchInputRef}
-                                    type="text"
+                                    type="search"
+                                    enterKeyHint="search"
                                     value={globalSearchQuery}
                                     onChange={(e) => {
                                         setGlobalSearchQuery(e.target.value);
                                         if (setSearchQuery) setSearchQuery(e.target.value);
                                     }}
                                     onKeyDown={(e) => {
-                                        if (e.key === 'Enter' && globalSearchQuery.trim()) {
-                                            e.preventDefault();
-                                            if (onSearch) {
-                                                onSearch(globalSearchQuery);
-                                            } else {
-                                                navigate(`/products?q=${encodeURIComponent(globalSearchQuery)}`);
-                                            }
-                                        }
+                                    if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault();
                                         if (e.key === 'Escape') {
                                             setGlobalSearchQuery('');
                                             if (setSearchQuery) setSearchQuery('');
@@ -220,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     }}
                                     placeholder={t('search_placeholder')}
                                     className={clsx(
-                                        "w-full pl-10 pr-4 py-2 rounded-full text-sm transition-all duration-300",
+                                        "w-full pl-11 pr-10 py-2 rounded-full text-sm transition-all duration-300",
                                         "focus:outline-none",
                                         isDark
                                             ? "bg-white/5 border border-white/10 text-white placeholder-white/40 focus:bg-white/10 focus:border-[#00FFC6]/50 focus:shadow-[0_0_16px_rgba(0,255,198,0.15)]"
@@ -231,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     aria-label={t('search_placeholder')}
                                 />
                                 {globalSearchQuery && (
-                                    <button
+                                    <button type="button" aria-label={lang === 'zh' ? '清空全站搜索' : 'Clear site search'}
                                         onClick={() => {
                                             setGlobalSearchQuery('');
                                             if (setSearchQuery) setSearchQuery('');
@@ -252,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                         ? "shadow-[0_0_20px_rgba(0,255,198,0.2)]"
                                         : "shadow-[0_0_16px_rgba(0,113,227,0.15)]"
                                 )} />
-                            </div>
+                            </form>
                         </div>
 
                         {/* Center Navigation with Light Effect Indicators */}
@@ -372,27 +376,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="md:hidden relative z-10">
                     {/* Mobile Global Search with Enhanced Touch Targets */}
                     <div className="px-4 py-2 border-b border-gray-200 dark:border-white/10">
-                        <div className="relative group">
-                            <Search size={16} className={clsx(
-                                "absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-300",
+                        <form className="relative group" role="search" aria-label={lang === 'zh' ? '全站搜索' : 'Site search'} onSubmit={submitSearch}>
+                            <button type="submit" style={{ touchAction: 'manipulation' }} {...activateSearch} aria-label={lang === 'zh' ? '搜索全站' : 'Search site'} className={clsx(
+                                "absolute left-0 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center transition-colors duration-300",
                                 isDark ? "text-white/40 group-focus-within:text-[#00FFC6]" : "text-black/40 group-focus-within:text-[#0071E3]"
-                            )} />
+                            )}><Search size={16} aria-hidden="true" /></button>
                             <input
-                                type="text"
+                                ref={mobileSearchInput}
+                                type="search"
+                                enterKeyHint="search"
+                                aria-label={t('search_placeholder')}
                                 value={globalSearchQuery}
                                 onChange={(e) => {
                                     setGlobalSearchQuery(e.target.value);
                                     if (setSearchQuery) setSearchQuery(e.target.value);
                                 }}
                                 onKeyDown={(e) => {
-                                    if (e.key === 'Enter' && globalSearchQuery.trim()) {
-                                        e.preventDefault();
-                                        if (onSearch) {
-                                            onSearch(globalSearchQuery);
-                                        } else {
-                                            navigate(`/products?q=${encodeURIComponent(globalSearchQuery)}`);
-                                        }
-                                    }
+                                    if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault();
                                     if (e.key === 'Escape') {
                                         setGlobalSearchQuery('');
                                         if (setSearchQuery) setSearchQuery('');
@@ -400,7 +400,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 }}
                                 placeholder={t('search_placeholder')}
                                 className={clsx(
-                                    "w-full pl-10 pr-10 py-2.5 rounded-full text-sm transition-all duration-300",
+                                    "w-full pl-11 pr-10 py-2.5 rounded-full text-sm transition-all duration-300",
                                     "focus:outline-none",
                                     // Enhanced touch target size (44px minimum)
                                     "min-h-[44px]",
@@ -410,7 +410,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 )}
                             />
                             {globalSearchQuery && (
-                                <button
+                                <button type="button" aria-label={lang === 'zh' ? '清空全站搜索' : 'Clear site search'}
                                     onClick={() => {
                                         setGlobalSearchQuery('');
                                         if (setSearchQuery) setSearchQuery('');
@@ -425,7 +425,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     <X size={14} />
                                 </button>
                             )}
-                        </div>
+                        </form>
                     </div>
                     {/* Top Bar */}
                     <div className="flex items-center justify-between w-full px-4 h-11 transition-all duration-500 relative z-10">
