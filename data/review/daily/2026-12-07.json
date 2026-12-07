@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-07",
+  "runs": [
+    {
+      "at": "2026-12-07T11:57:54.838+08:00",
+      "stage": "plan",
+      "action": "no-change",
+      "method": "none",
+      "reason": "线上与主库一致，今天不需要发布",
+      "live": {
+        "cards": 205,
+        "articles": 47,
+        "classics": 61
+      },
+      "liveFp": "6ddae1cbb638"
+    },
+    {
+      "at": "2026-12-07T11:57:55.261+08:00",
+      "stage": "verify",
+      "before": {
+        "cards": 205,
+        "articles": 47,
+        "classics": 61
+      },
+      "after": {
+        "cards": 205,
+        "articles": 47,
+        "classics": 61
+      },
+      "main": {
+        "cards": 205,
+        "articles": 47,
+        "classics": 61
+      },
+      "match": true,
+      "seconds": 0,
+      "error": ""
+    }
+  ],
+  "main": {
+    "counts": {
+      "cards": 205,
+      "articles": 47,
+      "classics": 61
+    },
+    "fp": "6ddae1cbb638"
+  },
+  "mainSha": "a05a7039260ea4e181a34c50218173bd82d9b1a4",
+  "lastRelease": {
+    "at": "2026-12-07T11:57:55.261+08:00",
+    "fp": "6ddae1cbb638",
+    "counts": {
+      "cards": 205,
+      "articles": 47,
+      "classics": 61
+    }
+  }
+}
