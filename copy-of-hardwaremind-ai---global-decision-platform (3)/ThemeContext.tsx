@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { useOptionalThemeEngine } from './theme/ThemeEngine';
 
 type Theme = 'dark' | 'light';
 
@@ -11,10 +12,17 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>('light');
+  const engine = useOptionalThemeEngine();
+  const [localTheme, setLocalTheme] = useState<Theme>('light');
+  const theme = engine?.theme ?? localTheme;
+  const setTheme = (next: Theme) => {
+    if (engine) { if (next !== engine.theme) engine.toggleTheme(); }
+    else setLocalTheme(next);
+  };
 
   const toggleTheme = () => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+    if (engine) engine.toggleTheme();
+    else setLocalTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   return (

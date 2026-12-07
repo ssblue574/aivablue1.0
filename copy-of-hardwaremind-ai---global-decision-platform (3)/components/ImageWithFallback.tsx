@@ -38,7 +38,7 @@ export function ImageWithFallback({ src, alt, className, imageClassName, categor
         const illustrated = imageStatus === 'fallback' || !validLocalImage;
         const Icon = getFallbackIcon(category, alt);
         return (
-            <div data-image-status={illustrated ? 'fallback' : 'real'} className={clsx(className, 'bg-[#f1f2f5]')}>
+            <div data-image-status={illustrated ? 'fallback' : 'real'} className={clsx(className, 'bg-[#f1f2f5] dark:bg-[#202126]')}>
                 {validLocalImage ? (
                     <img src={image} alt={illustrated ? '' : alt} loading={loading} decoding="async"
                         className="absolute inset-0 h-full w-full object-contain" onError={() => setFailedSrc(image)} />

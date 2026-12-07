@@ -107,9 +107,9 @@ export function HomeCard(props: HomeCardProps) {
     ) : null;
     const media = imageAvailable ? (
         (!rail || props.loadImage) && <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
-            className={clsx('absolute inset-0 h-full w-full', item.imageStatus ? 'object-contain bg-[#f1f2f5]' : 'object-cover')} onError={() => setFailedImage(image)} />
+            className={clsx('absolute inset-0 h-full w-full', item.imageStatus ? 'object-contain bg-[#f1f2f5] dark:bg-[#202126]' : 'object-cover')} onError={() => setFailedImage(image)} />
     ) : item.imageStatus ? (
-        <div aria-hidden="true" data-media="illustration" className="absolute inset-0 grid place-items-center bg-zinc-100 text-zinc-500">
+        <div aria-hidden="true" data-media="illustration" className="absolute inset-0 grid place-items-center bg-zinc-100 text-zinc-500 dark:bg-[#202126] dark:text-zinc-400">
             <Icon size={48} strokeWidth={1.25} />
         </div>
     ) : figure ? (

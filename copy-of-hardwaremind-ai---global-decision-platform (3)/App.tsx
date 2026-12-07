@@ -45,7 +45,6 @@ import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 import { supabase, logEvent } from './services/supabaseService';
 import { updateSEO, addStructuredData, generateOrganizationStructuredData } from './utils/seo';
 import { useNotifications } from './hooks/useNotifications';
-import { useAutoTheme } from './hooks/useAutoTheme';
 import { useActionHistory } from './hooks/useActionHistory';
 import { usePWA } from './hooks/usePWA';
 import { useOfflineSync } from './hooks/useOfflineSync';
@@ -141,13 +140,10 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
 };
 
 const AppContent: React.FC = () => {
-  const { theme, setTheme } = useTheme();
+  const { theme } = useTheme();
   const isDark = theme === 'dark';
   const navigate = useNavigate();
   const location = useLocation();
-
-  // Auto theme switching
-  useAutoTheme(true);
 
   // Notifications
   const notifications = useNotifications();
@@ -208,18 +204,6 @@ const AppContent: React.FC = () => {
 
   // Online status detection
   const { isOnline, wasOffline } = useOnlineStatus();
-
-  // Sync Theme with DOM for Global Styles (Scrollbar, Selection)
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.setAttribute('data-theme', 'dark');
-      document.body.style.backgroundColor = '#000000';
-    } else {
-      root.setAttribute('data-theme', 'light');
-      document.body.style.backgroundColor = '#f5f5f7';
-    }
-  }, [isDark]);
 
   // Global page view tracking on route change
   useEffect(() => {

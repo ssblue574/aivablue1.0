@@ -133,11 +133,29 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </div>
                 </div>
                 {/* Desktop Navigation */}
-                <div className="hidden md:block relative z-10">
-                    <div className="max-w-7xl mx-auto px-8 h-14 flex items-center justify-between">
+                <div data-desktop-nav="" className="hidden md:block relative z-10">
+                    <style>{`
+                        @media (min-width: 768px) and (max-width: 1100px) {
+                            [data-desktop-nav] [data-desktop-nav-row] { padding-inline: clamp(8px, 1.3vw, 14px); }
+                            [data-desktop-nav] [data-desktop-nav-search] { min-width: 68px; margin-inline: 6px; }
+                            [data-desktop-nav] [data-desktop-nav-search] input { padding-left: 32px; padding-right: 14px; }
+                            [data-desktop-nav] [data-desktop-nav-search] button[type="submit"] { width: 32px; }
+                            [data-desktop-nav] [data-desktop-nav-link] { gap: 4px; padding-inline: 6px; white-space: nowrap; font-size: clamp(11px, 1.26vw, 14px); }
+                            [data-desktop-nav] [data-desktop-nav-link] svg { flex: none; width: 13px; height: 13px; }
+                            [data-desktop-nav] [data-desktop-nav-actions] { gap: 4px; }
+                            [data-desktop-nav] [data-desktop-nav-actions] button { padding-inline: 7px; min-width: 34px; white-space: nowrap; }
+                            [data-desktop-nav] [data-desktop-nav-actions] a span { max-width: 6ch; }
+                        }
+                        @media (min-width: 768px) and (max-width: 860px) {
+                            [data-desktop-nav] [data-desktop-nav-link] svg { display: none; }
+                            [data-desktop-nav] [data-desktop-nav-link] { padding-inline: 5px; }
+                            [data-desktop-nav] [data-desktop-nav-search] { min-width: 58px; }
+                        }
+                    `}</style>
+                    <div data-desktop-nav-row="" className="max-w-7xl mx-auto px-3 lg:px-5 xl:px-8 h-14 flex items-center justify-between">
                         {/* LOGO - Click to Toggle Chat */}
                         <button
-                            className="group cursor-pointer flex items-center gap-3 bg-transparent border-none p-0"
+                            className="group cursor-pointer flex shrink-0 items-center gap-1.5 lg:gap-2 xl:gap-3 bg-transparent border-none p-0"
                             onClick={onToggleChat}
                             aria-label={lang === 'zh' ? '打开 AI 助手' : 'Open AI Assistant'}
                             type="button"
@@ -174,7 +192,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </div>
                             <span
                                 className={clsx(
-                                    "text-xl font-extralight tracking-[0.15em] transition-all duration-300 relative",
+                                    "text-[clamp(16px,2vw,20px)] font-extralight tracking-[0.15em] transition-all duration-300 relative",
                                     isDark
                                         ? "text-white bg-gradient-to-r from-white via-white/90 to-white bg-clip-text"
                                         : "text-black bg-gradient-to-r from-black via-black/90 to-black bg-clip-text",
@@ -199,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </button>
 
                         {/* Global Search - Desktop with Dynamic Expand Animation */}
-                        <div className="flex-1 max-w-md mx-8">
+                        <div data-desktop-nav-search="" className="flex-1 min-w-0 max-w-md mx-2 lg:mx-4 xl:mx-8">
                             <form className="relative group" role="search" aria-label={lang === 'zh' ? '全站搜索' : 'Site search'} onSubmit={submitSearch}>
                                 <button type="submit" style={{ touchAction: 'manipulation' }} {...activateSearch} aria-label={lang === 'zh' ? '搜索全站' : 'Search site'} className={clsx(
                                     "absolute left-0 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center transition-all duration-300",
@@ -260,16 +278,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </div>
 
                         {/* Center Navigation with Light Effect Indicators */}
-                        <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-0.5 lg:gap-1 xl:gap-2">
                             {navItems.map(item => {
                                 const isActive = isCurrent(item.path);
                                 const Icon = item.icon;
                                 return (
                                     <Link
                                         key={item.id}
+                                        data-desktop-nav-link=""
                                         to={item.path}
                                         className={clsx(
-                                            "relative flex items-center gap-2 px-4 py-2 rounded-full text-base font-light transition-all duration-300 group",
+                                            "relative flex shrink-0 items-center gap-1 lg:gap-1.5 xl:gap-2 px-1.5 lg:px-2.5 xl:px-4 py-2 rounded-full whitespace-nowrap text-[clamp(11px,1.28vw,16px)] font-light transition-all duration-300 group",
                                             isActive
                                                 ? (isDark
                                                     ? "bg-white/15 text-white backdrop-blur-sm"
@@ -280,10 +299,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                                         )}
                                     >
                                         <Icon
-                                            size={18}
+                                            size={18} className="shrink-0 w-3.5 h-3.5 lg:w-4 lg:h-4 xl:w-[18px] xl:h-[18px]"
                                             strokeWidth={isActive ? 2.5 : 1.5}
                                         />
-                                        <span>{item.label}</span>
+                                        <span data-desktop-nav-label="">{item.label}</span>
 
                                         {/* Light effect indicator for active state */}
                                         {isActive && (
@@ -308,7 +327,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </div>
 
                         {/* Right Actions */}
-                        <div className="flex items-center gap-6">
+                        <div data-desktop-nav-actions="" className="flex shrink-0 items-center gap-1 lg:gap-3 xl:gap-6">
                             <button
                                 onClick={toggleTheme}
                                 className={clsx(
@@ -345,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 <button
                                     onClick={onLoginClick}
                                     className={clsx(
-                                        "px-3.5 py-2 rounded-full text-xs font-medium border transition-colors",
+                                        "px-2 xl:px-3.5 py-2 rounded-full whitespace-nowrap text-[clamp(11px,1.15vw,12px)] font-medium border transition-colors",
                                         isDark
                                             ? "border-white/40 text-white hover:bg-white/10"
                                             : "border-black/20 text-black hover:bg-black/5"
@@ -358,7 +377,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             <button
                                 onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
                                 className={clsx(
-                                    "text-sm font-light px-2 py-1.5 rounded-full transition-colors duration-300",
+                                    "text-xs xl:text-sm font-light whitespace-nowrap px-1.5 xl:px-2 py-1.5 rounded-full transition-colors duration-300",
                                     isDark ? "text-white/80 hover:text-white bg-white/5" : "text-black/80 hover:text-black bg-black/5"
                                 )}
                                 aria-label={lang === 'zh' ? 'Switch to English' : '切换到中文'}
