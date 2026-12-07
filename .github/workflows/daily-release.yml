@@ -3,6 +3,7 @@ name: daily-release
 # 每天北京时间 21:00 发布一次日批：主库与线上不一致就触发一次部署，一致就记「无变化」。
 # 一天最多触发一次；触发过就不再重复，只核对结果。
 # 回执写 data/review/daily/<日期>.json，提交消息带 [skip netlify]。
+# 触发顺序：先试 Netlify Build Hook；Hook 未配置或返回非 2xx，自动回退为一次不带 skip 的提交，保证当天一定发得出去。
 
 on:
   schedule:
@@ -57,29 +58,32 @@ jobs:
             echo "| 主库与线上一致 | $SAME |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 触发部署（Build Hook）
-        if: steps.plan.outputs.action == 'trigger' && steps.plan.outputs.method == 'hook'
+      - name: 触发部署（Hook 优先，失败回退提交）
+        id: fire
+        if: steps.plan.outputs.action == 'trigger'
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |
-          set -euo pipefail
-          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$NETLIFY_BUILD_HOOK")
-          echo "Hook 返回 HTTP $code"
-          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
-            echo "Hook 触发失败"
-            exit 1
+          set -uo pipefail
+          ok=no
+          if [ -n "${NETLIFY_BUILD_HOOK:-}" ]; then
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$NETLIFY_BUILD_HOOK" || echo 000)
+            echo "Hook 返回 HTTP $code"
+            if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then ok=yes; fi
+          fi
+          if [ "$ok" = no ]; then
+            echo "::warning::Hook 未生效，回退为提交推送触发"
+            git config user.name "aiva-bot"
+            git config user.email "aiva-bot@users.noreply.github.com"
+            git commit --allow-empty -m "release: 日批 $(TZ=Asia/Shanghai date +%F) [daily-release]"
+            git push
+            echo "trigger=push-fallback" >> "$GITHUB_OUTPUT"
+          else
+            echo "trigger=hook" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 触发部署（提交推送，Hook 未配置时）
-        if: steps.plan.outputs.action == 'trigger' && steps.plan.outputs.method == 'push'
-        run: |
-          set -euo pipefail
-          git config user.name "aiva-bot"
-          git config user.email "aiva-bot@users.noreply.github.com"
-          git commit --allow-empty -m "release: 日批 $(TZ=Asia/Shanghai date +%F) [daily-release]"
-          git push
-
       - name: 轮询线上
+        if: steps.plan.outputs.action == 'trigger'
         env:
           WAIT_MINUTES: '20'
         run: node scripts/daily-release.mjs --wait
