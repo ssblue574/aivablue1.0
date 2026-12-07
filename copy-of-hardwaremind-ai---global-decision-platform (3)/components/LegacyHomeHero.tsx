@@ -8,37 +8,11 @@ import { useTheme } from '../ThemeContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type HeroKey = keyof typeof import('../locales/zh').zh;
-type BackgroundMotion = 'system' | 'playing' | 'paused';
-const HERO_MOTION_KEY = 'aiva-home-radar-motion';
-
-function readBackgroundMotion(): BackgroundMotion {
-    if (typeof window === 'undefined') return 'system';
-    try {
-        const choice = window.localStorage.getItem(HERO_MOTION_KEY);
-        return choice === 'playing' || choice === 'paused' ? choice : 'system';
-    } catch {
-        return 'system';
-    }
-}
-
-
 export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; cardCount?: number }) {
     const navigate = useNavigate();
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const prefersReducedMotion = useReducedMotion();
-    const [backgroundMotion, setBackgroundMotion] = useState<BackgroundMotion>(readBackgroundMotion);
-    const backgroundPlaying = backgroundMotion === 'playing' || (backgroundMotion === 'system' && !prefersReducedMotion);
-    const isChinese = t('home_date_format') === 'zh-CN';
-    const toggleBackgroundMotion = () => {
-        const next = backgroundPlaying ? 'paused' : 'playing';
-        setBackgroundMotion(next);
-        try {
-            window.localStorage.setItem(HERO_MOTION_KEY, next);
-        } catch {
-            // The control still works for this visit when storage is unavailable.
-        }
-    };
     const [showCoreValues, setShowCoreValues] = useState(false);
     const [activeValuePillar, setActiveValuePillar] = useState(0);
     const cardTotal = cardCount?.toLocaleString(t('home_date_format')) ?? '—';
@@ -132,23 +106,13 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                 className="relative z-10 w-full min-h-[100vh] flex flex-col justify-center overflow-hidden bg-black"
             >
                 <div aria-hidden="true" className="absolute inset-0 pointer-events-none"
-                    data-hero-background="" data-hero-theme={theme} data-hero-motion={backgroundPlaying ? 'playing' : 'paused'}
-                    data-hero-motion-choice={backgroundMotion}>
+                    data-hero-background="">
                     {/* The radar artwork has its own contrast treatment, independent of page theme. */}
                     <EarthBackground />
                     <div className="aiva-desktop-hero-sweep" data-hero-sweep="">
                         <span className="aiva-desktop-hero-ray" />
                     </div>
                 </div>
-                <button type="button" data-hero-motion-toggle="" aria-pressed={backgroundPlaying}
-                    aria-label={isChinese ? '背景动效' : 'Background motion'}
-                    onClick={toggleBackgroundMotion}
-                    className={clsx("hidden md:inline-flex absolute right-5 top-20 z-30 rounded-full border px-3 py-2 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400",
-                        "border-white/25 bg-black/35 text-white/80 hover:text-white")}>
-                    {backgroundPlaying
-                        ? (isChinese ? '暂停动效' : 'Pause motion')
-                        : (isChinese ? '开启动效' : 'Play motion')}
-                </button>
                 <style>{`
                     .aiva-desktop-hero-sweep { display: none; }
                     @media (min-width: 768px) {
@@ -169,17 +133,14 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                     rgba(191, 221, 241, .52) 359deg, rgba(218, 235, 247, .68) 360deg);
                             opacity: .88;
                         }
-                        [data-hero-motion="paused"] .aiva-desktop-hero-sweep { display: none; }
-                        [data-hero-motion="paused"] * { animation-play-state: paused !important; }
                     }
                     @keyframes aiva-radar-scan {
                         from { transform: rotate(-120deg); }
                         to { transform: rotate(240deg); }
                     }
-                    @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
-                        [data-hero-motion-choice="playing"] .aiva-desktop-hero-sweep {
-                            animation-duration: 6s !important; animation-iteration-count: infinite !important;
-                        }
+                    @media (prefers-reduced-motion: reduce) {
+                        .aiva-desktop-hero-sweep { display: none; }
+                        [data-hero-background] * { animation-play-state: paused !important; }
                     }
                 `}</style>
 
