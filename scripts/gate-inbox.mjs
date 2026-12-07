@@ -5,8 +5,8 @@
  * 用法：node scripts/gate-inbox.mjs [--dry]
  *
  * 五关复用 scripts/verify-content.mjs 的判定，只有一处不同：
- *   B 关在「合并前」判——此时图还没下载，所以站内图要真实存在，外链图要求 imageSourceUrl 是 https。
- *   （合并后图会被下载成 /images/cards/{id}.webp，那一步由合并器自己保证）
+ *   B 关在「合并前」判——有 imageSourceUrl 就以合并时下载为准（站内图那时才生成），
+ *   没有下载地址才去验 /images/ 下的真实文件。
  *
  * 设计原则：闸门不代替人点头，也不改任何内容文件；它只决定这份稿子能不能进入合并。
  * 退出码永远是 0——单个稿子不合格不算流程失败，只有脚本自身出错才非 0。
@@ -43,13 +43,13 @@ async function publicRoot() {
   throw new Error('找不到 public/editorial-runtime.json');
 }
 
-/** 合并前的图检查：站内图要真的在，外链图要有下载地址 */
+/** 合并前的图检查：有下载地址就以合并时下载为准，否则只能验站内文件 */
 async function imageBeforeMerge(entry, root) {
   const value = entry.image;
   if (entry.imageStatus === 'fallback') return { pass: false, reason: 'imageStatus=fallback' };
-  if (text(value) && value.startsWith('/images/')) return image(entry, root);
   const src = entry.imageSourceUrl;
   if (text(src) && /^https:\/\//i.test(src)) return { pass: true, mode: 'download', source: src };
+  if (text(value) && value.startsWith('/images/')) return image(entry, root);
   return { pass: false, reason: '既没有站内图，也没有 imageSourceUrl（合并会因无图拒绝）' };
 }
 
@@ -118,13 +118,14 @@ async function main() {
       const target = targets.get(entry.id)?.entry;
       const effective = entry.channel === 'story' && target ? { ...target, ...entry } : entry;
       const type = schemaType(entry, target);
-      // 文章（情报/初创）允许无图：合并器也不强制；产品、经典、快讯必须有图。
-      const imageRequired = type !== 'article';
-      const [A, rawB] = await Promise.all([sources(effective, { cache }), imageBeforeMerge(effective, root)]);
-      const B = !imageRequired && !rawB.pass && /既没有站内图/.test(String(rawB.reason))
-        ? { pass: true, mode: 'none', note: '文章允许无图' }
-        : rawB;
-      const C = schema(effective, type);
+      // 所有类别都要有图：合并器 build() 对任何渠道都要求 imageSourceUrl，「无图不合并」
+      const [A, B] = await Promise.all([sources(effective, { cache }), imageBeforeMerge(effective, root)]);
+      // 经典卡在库里只有示意插图，正文补进来时图要靠 imageSourceUrl 下载；
+      // schema 只拦「连下载地址都没有」的情况，所以这里给一个站内占位路径让它过字段关。
+      const forSchema = type === 'classic' && !text(effective.image) && text(effective.imageSourceUrl)
+        ? { ...effective, image: `/images/cards/${effective.id}.webp` }
+        : effective;
+      const C = schema(forSchema, type);
       const D = dedupe(entry, targets, seen);
       const E = lengthGate(effective, type);
       if (text(entry.id)) seen.add(entry.id);
@@ -161,13 +162,15 @@ async function main() {
 
 /**
  * 正文长度：把合并器那边的门槛前移，避免稿子进去才被拒。
- * intel 合并器要求 700 字，闸门取 600 留一点余量；startup 合并器 400，闸门取 350。
+ * intel 合并器要求 700 字，闸门取 600；startup 400 → 350；
+ * 经典是短章体例（库里已上线 8 张都在 210–390 字），门槛按 150；产品卡仍 600。
  */
 function lengthGate(entry, type) {
   if (type === 'product' || type === 'classic') {
     const chapters = Array.isArray(entry.story?.chapters) ? entry.story.chapters : [];
     const chars = chapters.map((c) => String(c?.body ?? '')).join('').replace(/\s/gu, '').length;
-    return chars >= 600 ? { pass: true, chars } : { pass: false, chars, reason: `四章正文合计 ${chars} 字，少于 600` };
+    const needChars = type === 'classic' ? 150 : 600;
+    return chars >= needChars ? { pass: true, chars } : { pass: false, chars, reason: `四章正文合计 ${chars} 字，少于 ${needChars}` };
   }
   if (type === 'article') {
     const raw = String(entry.content ?? '').replace(/[#>*`\-\[\]()]/g, '').replace(/\s/gu, '');
