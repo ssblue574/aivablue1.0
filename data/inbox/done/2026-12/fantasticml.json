@@ -1,0 +1,20 @@
+{
+  "id": "berkeley-fantasticml-research-benchmark",
+  "channel": "intel",
+  "kind": "headline",
+  "title": "伯克利公开 FantasticML：用 48 道真实研究问题测试 AI",
+  "lead": "伯克利人工智能研究实验室等团队 12 月 5 日介绍 FantasticML。它用 48 道由领域专家核定的机器学习研究问题衡量 AI 编程代理能不能改进已发表的方法，而不仅是答对题目。",
+  "content": "01｜这次怎样测\n\n[伯克利实验室的说明](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/)和[原论文](https://arxiv.org/abs/2612.03329)区分了两个日期：论文 12 月 2 日提交，作者 12 月 5 日发布详细解读。这套评测包括语言模型训练、机器人、机器学习系统等方向。团队在统一条件下复跑已有方法，以此作对照，不直接拿不同论文条件下的分数混比。\n\n02｜做出更高分，不等于发明新方法\n\n研究团队按各题的实际实验结果给代理提交的方法打分。[项目榜单](https://fantastic-ml.com/)公开了各模型在这一设置下的表现。作者说，有少数方案带来新的思路，但很多表现好的做法是将现有技术组合在一起。榜单反映的是有明确目标、数据和预算的一组实验，不能代表一项开放研究从选题到验收的全程。\n\n03｜为什么这项评测值得看\n\n只会复现一段代码，和能在相同条件下把既有方法做得更好，是两个不同的能力。FantasticML 试着测后者。[外部评测媒体](https://www.trustthebench.com/news/fantasticml-benchmark-ai-agents-ml-research)核对了榜单和方法，也指出成绩仍由基准团队测得，没有看到外部复现实验。如果后续机构能在类似预算和更多任务上复验，结论才更有说服力。\n\n04｜还不能下什么结论\n\n不要用 48 道题的结果推断 AI 已能独立完成科研，更不能把模型均分当作它解决现实问题的概率。下一步看是否有不同团队复验、能否持续加入新任务，并区分结合现有办法和提出可重复的新发现。\n\n资料图：加州大学伯克利分校 Sather Tower 校园资料照（2012 年，非发布现场）。Carol M. Highsmith 摄，[美国国会图书馆馆藏](https://www.loc.gov/pictures/item/2013631784/)；馆藏标明无已知发表限制，已转为 WebP。",
+  "insight": "这项研究的意义不是排模型名次，而是把能力测试推进到同一个实验条件下能否改进已发表方法。",
+  "gap": "榜单成绩尚待外部复现，不能外推到独立完成真实科研或所有研究方向。",
+  "occurredAt": "2026-12-05",
+  "source": "伯克利人工智能研究实验室／论文作者／TrustTheBench",
+  "sourceUrl": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+  "verifiedSources": [
+    "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+    "https://arxiv.org/abs/2612.03329",
+    "https://www.trustthebench.com/news/fantasticml-benchmark-ai-agents-ml-research"
+  ],
+  "imageSourceUrl": "https://cdn.loc.gov/service/pnp/highsm/21300/21324v.jpg",
+  "image": "/images/cards/berkeley-fantasticml-research-benchmark.webp"
+}

@@ -4879,6 +4879,165 @@
   ],
   "articles": [
     {
+      "id": "berkeley-fantasticml-research-benchmark",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-05",
+      "displayDate": "2026-12-05",
+      "source": "伯克利人工智能研究实验室／论文作者／TrustTheBench",
+      "sourceUrl": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+      "locales": {
+        "zh": {
+          "title": "伯克利公开 FantasticML：用 48 道真实研究问题测试 AI",
+          "lead": "伯克利人工智能研究实验室等团队 12 月 5 日介绍 FantasticML。它用 48 道由领域专家核定的机器学习研究问题衡量 AI 编程代理能不能改进已发表的方法，而不仅是答对题目。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "01｜这次怎样测"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[伯克利实验室的说明](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/)和[原论文](https://arxiv.org/abs/2612.03329)区分了两个日期：论文 12 月 2 日提交，作者 12 月 5 日发布详细解读。这套评测包括语言模型训练、机器人、机器学习系统等方向。团队在统一条件下复跑已有方法，以此作对照，不直接拿不同论文条件下的分数混比。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜做出更高分，不等于发明新方法"
+            },
+            {
+              "kind": "paragraph",
+              "text": "研究团队按各题的实际实验结果给代理提交的方法打分。[项目榜单](https://fantastic-ml.com/)公开了各模型在这一设置下的表现。作者说，有少数方案带来新的思路，但很多表现好的做法是将现有技术组合在一起。榜单反映的是有明确目标、数据和预算的一组实验，不能代表一项开放研究从选题到验收的全程。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜为什么这项评测值得看"
+            },
+            {
+              "kind": "paragraph",
+              "text": "只会复现一段代码，和能在相同条件下把既有方法做得更好，是两个不同的能力。FantasticML 试着测后者。[外部评测媒体](https://www.trustthebench.com/news/fantasticml-benchmark-ai-agents-ml-research)核对了榜单和方法，也指出成绩仍由基准团队测得，没有看到外部复现实验。如果后续机构能在类似预算和更多任务上复验，结论才更有说服力。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "04｜还不能下什么结论"
+            },
+            {
+              "kind": "paragraph",
+              "text": "不要用 48 道题的结果推断 AI 已能独立完成科研，更不能把模型均分当作它解决现实问题的概率。下一步看是否有不同团队复验、能否持续加入新任务，并区分结合现有办法和提出可重复的新发现。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "资料图：加州大学伯克利分校 Sather Tower 校园资料照（2012 年，非发布现场）。Carol M. Highsmith 摄，[美国国会图书馆馆藏](https://www.loc.gov/pictures/item/2013631784/)；馆藏标明无已知发表限制，已转为 WebP。"
+            }
+          ],
+          "insight": "这项研究的意义不是排模型名次，而是把能力测试推进到同一个实验条件下能否改进已发表方法。"
+        }
+      },
+      "image": "/images/cards/berkeley-fantasticml-research-benchmark.webp",
+      "imageStatus": "real",
+      "gap": "榜单成绩尚待外部复现，不能外推到独立完成真实科研或所有研究方向。"
+    },
+    {
+      "id": "us-academies-goddard-research-capability-assessment",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-04",
+      "displayDate": "2026-12-04",
+      "source": "美国国家科学院／Eos／SpacePolicyOnline",
+      "sourceUrl": "https://www.nationalacademies.org/projects/CAST-PSSI-26-04/publication/29601",
+      "locales": {
+        "zh": {
+          "title": "美国国家科学院评估戈达德航天中心：人员流失和设施整合威胁科研能力",
+          "lead": "美国国家科学院、工程院及医学院的独立委员会在美东时间 12 月 4 日公开说明：NASA 戈达德航天中心的人员减少、场地整合与设施维护压力，给科研、任务支持和安全带来风险。评估针对马里兰州格林贝尔特园区，不代表某项任务已经失败。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "01｜这份评估查了什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[国家科学院完整报告](https://www.nationalacademies.org/projects/CAST-PSSI-26-04/publication/29601)是美国国会要求、NASA 资助的外部评估，对象是马里兰州格林贝尔特园区。委员会检查的是中心是否保有完成科研和航天任务需要的人员、设备及工作条件，不是宣布某个任务失败，也不是对 NASA 每个中心下结论。[发布机构的说明](https://www.nationalacademies.org/news/loss-of-workforce-rapid-campus-consolidation-at-goddard-space-flight-center-created-risks-to-mission-success-safety-says-new-report-that-offers-path-forward)将人员快速减少、场地整合和设施维护积压列为风险来源。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜为什么不只是少了几间实验室"
+            },
+            {
+              "kind": "paragraph",
+              "text": "航天仪器需要设计、组装和反复测试。可用的洁净室和试验设备，必须与会使用、维护和排查问题的工程团队配套。独立媒体 [Eos 的报道](https://eos.org/research-and-developments/cuts-and-closures-compromised-goddards-mission)将人员和设施分别梳理，表明即使某个房间暂时还在用，团队缩减和搬迁时间重叠也会增加后续工作难度。这里说的是委员会指出的风险，不是已确认的失效，也不推算具体工期。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜委员会要求怎样改"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[SpacePolicyOnline 的简报报道](https://spacepolicyonline.com/news/national-academies-nasa-goddard-needs-a-vision-trust-restored/)记录了研判和讨论。报告建议先定出中心的长期方向，持续支持内部科研开发，减少紧迫搬迁对在做项目的影响，并及时处理设施维修问题。对现有任务来说，要区分“研究能力还能维持”和“目前已按计划推进”：前者需要人员、预算和设备的长期证据，不能由一次简报下结论。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "04｜接下来要看什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "下一步可看 NASA 是否正式采纳建议，有没有列出需要保留或转移的能力、经费安排和完成日期。尚未看到足以据此宣称相关预算落实、项目延期或任务受损的决定。资料图：2025 年 6 月，罗曼望远镜组件在戈达德航天中心洁净室起吊，并非 12 月 4 日简报现场。[NASA 档案原图](https://images.nasa.gov/details/GSFC_20250612_RST_034435)，NASA Goddard／Michael Guinto 摄，已缩放并转为 WebP；按 [NASA 编辑使用指南](https://www.nasa.gov/nasa-brand-center/images-and-media/)注明来源。"
+            }
+          ],
+          "insight": "维持航天科研能力，不只看楼和仪器是否还在，还要看熟悉它们的人员、维护投入和可用的测试条件能否一起保住。"
+        }
+      },
+      "image": "/images/cards/us-academies-goddard-research-capability-assessment.webp",
+      "imageStatus": "real",
+      "gap": "NASA 是否采纳建议、拨款及实际执行时间尚待核实；不由评估推断单项任务已失败。"
+    },
+    {
+      "id": "mda-chorus-dec4-earth-observation-launch",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-04",
+      "displayDate": "2026-12-04",
+      "source": "MDA Space／ICEYE／SpaceX",
+      "sourceUrl": "https://mda.space/article/mda-space-successfully-launches-satellites-for-mda-chorus-constellation",
+      "locales": {
+        "zh": {
+          "title": "MDA CHORUS 两颗地球观测卫星升空，开始在轨调试",
+          "lead": "美东时间 12 月 4 日早上 7:55（北京时间当天 20:55），MDA CHORUS 的两颗地球观测卫星从佛罗里达州发射。MDA Space 已确认卫星分离并取得首次通信，正在调试，尚未开始商业运营。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "01｜这一场发生了什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "据[任务方 MDA Space](https://mda.space/article/mda-space-successfully-launches-satellites-for-mda-chorus-constellation)及[发射任务页](https://www.spacex.com/launches/mdachorus)，猎鹰 9 号从佛罗里达州卡纳维拉尔角发射，两颗卫星进入各自调试阶段。接下来的工作由蒙特利尔附近的控制中心负责。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜为什么会看到“发射两颗”和“发射三颗”"
+            },
+            {
+              "kind": "paragraph",
+              "text": "MDA 统计的是本次加入 CHORUS 的两颗卫星：一颗由 MDA 自研，另一颗由 ICEYE 提供。[ICEYE 公告](https://www.iceye.com/newsroom/press-releases/three-new-iceye-satellites-including-one-for-mda-chorus-successfully-launched)说的是同一航班上的三颗 ICEYE 卫星，其中只有一颗加入 CHORUS。这两个数字的统计对象不同。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜什么时候能开始使用"
+            },
+            {
+              "kind": "paragraph",
+              "text": "首次通信不代表已完成在轨验收。MDA 目前预计 2027 年开始商业运营，尚待公开调试结果和首批服务安排。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "现场照片：2026 年 12 月 4 日 MDA CHORUS 同场发射，Daryn Grace Hancock 摄／美国太空军，[DVIDS 原始记录与公有领域标记](https://www.dvidshub.net/image/10134351/falcon-9-mda-chorus-launches-cape-canaveral-space-force-station)。已缩放并转为 WebP。"
+            }
+          ],
+          "insight": "这是发射和首次通信节点，不是地球观测服务已经开通。"
+        }
+      },
+      "image": "/images/cards/mda-chorus-dec4-earth-observation-launch.webp",
+      "imageStatus": "real",
+      "gap": "商业运营日期尚待调试完成；本图文页面不提供已验证的站内回放。"
+    },
+    {
       "id": "esa-gaia-data-release-4-brief",
       "channel": "intel",
       "kind": "flash",
