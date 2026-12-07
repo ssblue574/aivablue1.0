@@ -106,23 +106,59 @@
       "match": true,
       "seconds": 0,
       "error": ""
+    },
+    {
+      "at": "2026-12-07T14:51:23.824+08:00",
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "触发 Netlify Build Hook",
+      "hookConfigured": true,
+      "live": {
+        "cards": 205,
+        "articles": 47,
+        "classics": 61
+      },
+      "liveFp": "6ddae1cbb638"
+    },
+    {
+      "at": "2026-12-07T14:51:54.342+08:00",
+      "stage": "verify",
+      "before": {
+        "cards": 205,
+        "articles": 47,
+        "classics": 61
+      },
+      "after": {
+        "cards": 205,
+        "articles": 48,
+        "classics": 61
+      },
+      "main": {
+        "cards": 205,
+        "articles": 48,
+        "classics": 61
+      },
+      "match": true,
+      "seconds": 30,
+      "error": ""
     }
   ],
   "main": {
     "counts": {
       "cards": 205,
-      "articles": 47,
+      "articles": 48,
       "classics": 61
     },
-    "fp": "6ddae1cbb638"
+    "fp": "2cf794f6d8fe"
   },
-  "mainSha": "d7f97e259a048ef7125a2bef65fa2e432c6ae0db",
+  "mainSha": "61c984db00d865396b9e43ec257785ddc5755a26",
   "lastRelease": {
-    "at": "2026-12-07T12:19:32.246+08:00",
-    "fp": "6ddae1cbb638",
+    "at": "2026-12-07T14:51:54.342+08:00",
+    "fp": "2cf794f6d8fe",
     "counts": {
       "cards": 205,
-      "articles": 47,
+      "articles": 48,
       "classics": 61
     }
   }
