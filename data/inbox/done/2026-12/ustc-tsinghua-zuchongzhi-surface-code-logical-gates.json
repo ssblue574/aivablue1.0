@@ -1,0 +1,20 @@
+{
+  "id": "ustc-tsinghua-zuchongzhi-surface-code-logical-gates",
+  "channel": "intel",
+  "kind": "headline",
+  "title": "中科大与清华演示：超导芯片在纠错保护下执行逻辑运算",
+  "occurredAt": "2026-12-04",
+  "lead": "中国科大与清华大学等团队用祖冲之 3.2 在受量子纠错保护的编码上执行了多种关键逻辑运算。成果于北京时间 12 月 4 日在《科学》发表；它证明部分运算可以做，不意味着通用容错量子计算机已经造出来。",
+  "content": "01｜从存住信息到用它运算\n\n[中国科大报告](https://news.ustc.edu.cn/info/1055/97167.htm)指出，量子纠错先把多个容易出错的物理量子比特组织起来，保护一个用于计算的逻辑比特。此次用到的芯片有 107 个物理比特，不是 107 个逻辑比特。研究的关键是操作逻辑信息时仍能保留这种纠错保护。\n\n02｜研究做了什么，没做什么\n\n[作者 7 月的预印本](https://arxiv.org/abs/2607.01473)和[新华社的报道](https://www.cas.cn/cm/202612/t20261205_5125718.shtml)描述了三类操作：受控非门、Hadamard 门和相位门。它们构成一套可复用的基本运算，但不足以单独实现任意算法。实验在码距 3 的小规模编码上完成，没有实验验证把编码做得更大就能让这些运算进一步减少错误。\n\n03｜下一关是怎样跑得更准、更大\n\n[韩国 DongA Science 采访](https://m.dongascience.com/en/news/81260)区分了实际演示和后续模拟。报道还引述未参与研究的伯克利物理学者指出，其他平台也做过类似运算，本结果不能决定哪条路线会领先。接下来应看放大编码之后的实际错误率、更多门操作以及能否复现，而不是只看芯片比特数。\n\n资料图：中国科学技术大学校园，2007 年上传，非芯片样机或实验现场。[Minbaili / 维基共享资源原图](https://commons.wikimedia.org/wiki/File:USTC.jpg)，已缩放转为 WebP，本图按 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 共享。",
+  "insight": "量子纠错的验证从保护静态信息向连贯的逻辑操作迈出一步，距离可扩展通用仍有差距。",
+  "gap": "未公开大码距下逻辑运算误差实际随规模下降的结果；不能外推到通用量子计算。",
+  "source": "中国科大／新华社／DongA Science",
+  "sourceUrl": "https://news.ustc.edu.cn/info/1055/97167.htm",
+  "verifiedSources": [
+    "https://news.ustc.edu.cn/info/1055/97167.htm",
+    "https://www.cas.cn/cm/202612/t20261205_5125718.shtml",
+    "https://m.dongascience.com/en/news/81260"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/USTC.jpg",
+  "image": "/images/cards/ustc-tsinghua-zuchongzhi-surface-code-logical-gates.webp"
+}

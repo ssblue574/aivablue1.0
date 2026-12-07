@@ -4879,6 +4879,153 @@
   ],
   "articles": [
     {
+      "id": "ustc-tsinghua-zuchongzhi-surface-code-logical-gates",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-04",
+      "displayDate": "2026-12-04",
+      "source": "中国科大／新华社／DongA Science",
+      "sourceUrl": "https://news.ustc.edu.cn/info/1055/97167.htm",
+      "locales": {
+        "zh": {
+          "title": "中科大与清华演示：超导芯片在纠错保护下执行逻辑运算",
+          "lead": "中国科大与清华大学等团队用祖冲之 3.2 在受量子纠错保护的编码上执行了多种关键逻辑运算。成果于北京时间 12 月 4 日在《科学》发表；它证明部分运算可以做，不意味着通用容错量子计算机已经造出来。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "01｜从存住信息到用它运算"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[中国科大报告](https://news.ustc.edu.cn/info/1055/97167.htm)指出，量子纠错先把多个容易出错的物理量子比特组织起来，保护一个用于计算的逻辑比特。此次用到的芯片有 107 个物理比特，不是 107 个逻辑比特。研究的关键是操作逻辑信息时仍能保留这种纠错保护。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜研究做了什么，没做什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[作者 7 月的预印本](https://arxiv.org/abs/2607.01473)和[新华社的报道](https://www.cas.cn/cm/202612/t20261205_5125718.shtml)描述了三类操作：受控非门、Hadamard 门和相位门。它们构成一套可复用的基本运算，但不足以单独实现任意算法。实验在码距 3 的小规模编码上完成，没有实验验证把编码做得更大就能让这些运算进一步减少错误。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜下一关是怎样跑得更准、更大"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[韩国 DongA Science 采访](https://m.dongascience.com/en/news/81260)区分了实际演示和后续模拟。报道还引述未参与研究的伯克利物理学者指出，其他平台也做过类似运算，本结果不能决定哪条路线会领先。接下来应看放大编码之后的实际错误率、更多门操作以及能否复现，而不是只看芯片比特数。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "资料图：中国科学技术大学校园，2007 年上传，非芯片样机或实验现场。[Minbaili / 维基共享资源原图](https://commons.wikimedia.org/wiki/File:USTC.jpg)，已缩放转为 WebP，本图按 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 共享。"
+            }
+          ],
+          "insight": "量子纠错的验证从保护静态信息向连贯的逻辑操作迈出一步，距离可扩展通用仍有差距。"
+        }
+      },
+      "image": "/images/cards/ustc-tsinghua-zuchongzhi-surface-code-logical-gates.webp",
+      "imageStatus": "real",
+      "gap": "未公开大码距下逻辑运算误差实际随规模下降的结果；不能外推到通用量子计算。"
+    },
+    {
+      "id": "vietnam-vfs-researcher-cofunding-agreement",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-04",
+      "displayDate": "2026-12-04",
+      "source": "越南科技部／VnExpress／SGGP",
+      "sourceUrl": "https://mst.gov.vn/ho-tro-toi-15-trieu-usd-cho-moi-nha-khoa-hoc-tre-viet-nam-xuat-sac-197261204211327306.htm",
+      "locales": {
+        "zh": {
+          "title": "越南试点联合资助青年科研人员，前三年最高 150 万美元",
+          "lead": "越南科技部与 Vingroup 在河内签署协议，计划支持越南青年科研人员回国或留在国内建立团队。150 万美元是三年上限，资金由接收机构管理，不是给个人的固定津贴。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "01｜这次签了什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[越南科技部公告](https://mst.gov.vn/ho-tro-toi-15-trieu-usd-cho-moi-nha-khoa-hoc-tre-viet-nam-xuat-sac-197261204211327306.htm)确认 12 月 4 日在河内签约；合作期为 2027 至 2035 年。[VnExpress 的报道](https://e.vnexpress.net/news/tech/vietnam-innovation/vietnamese-scientists-under-40-could-receive-up-to-1-5m-each-in-research-funding-5152640.html)区分了两类申请人：已在越南工作的青年研究者，以及需要承诺回国全职工作的旅外研究者。候选人在提交申请时须未满 40 岁，还要具备独立研究和带队潜力。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜为什么最高不等于实领"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[执行方 VinFuture](https://vinfutureprize.org/vi/tin-tuc/bo-khoa-hoc-va-cong-nghe-va-tap-doan-vingroup-tai-tro-15-trieu-usd-cho-moi-nha-khoa-hoc-tre-viet-nam-xuat-sac-toan-cau/)说明，双方所列各自上限为每位 75 万美元，资金用于研究、组建团队及其所需工作条件，由接收机构管理。实际金额要以研究需要和双方批准为准，不能写成已经拨给任何人。国家科技发展基金会与 VinFuture 基金会分别负责协调。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜什么时候能看到结果"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[SGGP 会后报道](https://en.sggp.org.vn/ministry-vingroup-launch-program-to-attract-global-vietnamese-scientists-post131462.html)核对了预计 2027 年 1 月 15 日开始接收申请，2027 至 2029 年为试点。接下来要看接收机构、入选名单和实际拨款。签约明确了由谁出资和谁负责接收，不代表已确认名额或已经有团队到岗。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "资料图：河内理工大学校园（2014 年，非签约现场，不代表该校已承接此计划）。[Daderot / Wikimedia Commons / CC0 1.0](https://commons.wikimedia.org/wiki/File:Hanoi_University_of_Science_and_Technology_-_DSC04501.JPG)；图片缩放并转为 WebP。"
+            }
+          ],
+          "insight": "这项试点把支持对象从单一课题扩展到科研人员能否持续建立团队，实际效果要看接收与拨款安排。"
+        }
+      },
+      "image": "/images/cards/vietnam-vfs-researcher-cofunding-agreement.webp",
+      "imageStatus": "real",
+      "gap": "尚未确认最终入选人数、接收单位名单、发放金额或已实际开通的申请入口。"
+    },
+    {
+      "id": "vinfuture-2026-prize-ceremony-ocean-science",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-04",
+      "displayDate": "2026-12-04",
+      "source": "VinFuture／越南电视台／《青年报》",
+      "sourceUrl": "https://vinfutureprize.org/news-insights/vinfuture-2026-vinh-danh-bon-cong-trinh-khoa-hoc-dot-pha-vi-tuong-lai-phon-vinh-cua-nhan-loai/",
+      "locales": {
+        "zh": {
+          "title": "VinFuture 在河内揭晓 2026 年奖项，海洋研究获主奖",
+          "lead": "12 月 4 日晚，VinFuture 在河内还剑歌剧院公布 2026 年奖项。六名科学家凭跨学科海洋研究共同获得 300 万美元主奖。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "01｜现场宣布了什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[主办方 VinFuture](https://vinfutureprize.org/news-insights/vinfuture-2026-vinh-danh-bon-cong-trinh-khoa-hoc-dot-pha-vi-tuong-lai-phon-vinh-cua-nhan-loai/)当天公布四项奖项，主奖授予 William W. L. Cheung、Sylvia A. Earle、Éric Karsenti、Daniel Pauly、Enric Sala 和 Ussif Rashid Sumaila。300 万美元是六人共同获奖的总额，不是每人 300 万美元。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜为什么是海洋研究"
+            },
+            {
+              "kind": "paragraph",
+              "text": "主办方表彰的是六人推进跨学科海洋研究的贡献。这些工作包括理解海洋生态、研究渔业及其管理，以及探索如何长期保护海洋。颁奖不是发表一项当天完成的新实验，也不是宣布某项保护措施已落地。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜这次颁奖和同日其他活动有何区别"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[越南电视台会后报道](https://vtv.vn/tong-bi-thu-chu-tich-nuoc-to-lam-du-le-trao-giai-thuong-vinfuture-nam-2026-100261204214009098.htm)与[《青年报》现场报道](https://tuoitre.vn/tong-bi-thu-chu-tich-nuoc-to-lam-du-le-trao-giai-thuong-vinfuture-2026-100261204164404509.htm)都把这一场核在河内还剑歌剧院的晚间颁奖礼。与同日发布的青年科研人员资助协议是两个独立事件，本页只报道奖项，不提供站内回放。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "会场资料图：河内还剑歌剧院外观（2023 年，非颁奖现场）。[Phạm Gia Anh 13 / Wikimedia Commons 原图](https://commons.wikimedia.org/wiki/File:Ho_Guom_Opera_House.jpg)，缩放并转为 WebP；此图继续按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享。"
+            }
+          ],
+          "insight": "主奖集中表彰理解与保护海洋的长期研究，不是新增科研资助或首次发表。"
+        }
+      },
+      "image": "/images/cards/vinfuture-2026-prize-ceremony-ocean-science.webp",
+      "imageStatus": "real",
+      "gap": "没有验证完整官方回放在 Aiva 内可播；图文版不挂播放器。"
+    },
+    {
       "id": "berkeley-fantasticml-research-benchmark",
       "channel": "intel",
       "kind": "headline",
