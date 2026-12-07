@@ -8,14 +8,37 @@ import { useTheme } from '../ThemeContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type HeroKey = keyof typeof import('../locales/zh').zh;
+type BackgroundMotion = 'system' | 'playing' | 'paused';
+const HERO_MOTION_KEY = 'aiva-home-radar-motion';
+
+function readBackgroundMotion(): BackgroundMotion {
+    if (typeof window === 'undefined') return 'system';
+    try {
+        const choice = window.localStorage.getItem(HERO_MOTION_KEY);
+        return choice === 'playing' || choice === 'paused' ? choice : 'system';
+    } catch {
+        return 'system';
+    }
+}
+
 
 export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; cardCount?: number }) {
     const navigate = useNavigate();
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const prefersReducedMotion = useReducedMotion();
-    const [backgroundMotion, setBackgroundMotion] = useState<'system' | 'playing' | 'paused'>('system');
+    const [backgroundMotion, setBackgroundMotion] = useState<BackgroundMotion>(readBackgroundMotion);
     const backgroundPlaying = backgroundMotion === 'playing' || (backgroundMotion === 'system' && !prefersReducedMotion);
+    const isChinese = t('home_date_format') === 'zh-CN';
+    const toggleBackgroundMotion = () => {
+        const next = backgroundPlaying ? 'paused' : 'playing';
+        setBackgroundMotion(next);
+        try {
+            window.localStorage.setItem(HERO_MOTION_KEY, next);
+        } catch {
+            // The control still works for this visit when storage is unavailable.
+        }
+    };
     const [showCoreValues, setShowCoreValues] = useState(false);
     const [activeValuePillar, setActiveValuePillar] = useState(0);
     const cardTotal = cardCount?.toLocaleString(t('home_date_format')) ?? '—';
@@ -106,51 +129,56 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
 
             {/* === HERO SECTION === */}
             <div data-home-masthead=""
-                className={clsx(
-                    "relative z-10 w-full min-h-[100vh] flex flex-col justify-center overflow-hidden",
-                    isDark ? "bg-transparent" : "hero-gradient-light"
-                )}
+                className="relative z-10 w-full min-h-[100vh] flex flex-col justify-center overflow-hidden bg-black"
             >
                 <div aria-hidden="true" className="absolute inset-0 pointer-events-none"
                     data-hero-background="" data-hero-theme={theme} data-hero-motion={backgroundPlaying ? 'playing' : 'paused'}
                     data-hero-motion-choice={backgroundMotion}>
-                    {isDark ? <EarthBackground /> : <div data-hero-day-art="" className="absolute inset-0" />}
-                    <div className="aiva-desktop-hero-sweep" data-hero-sweep="" />
+                    {/* The radar artwork has its own contrast treatment, independent of page theme. */}
+                    <EarthBackground />
+                    <div className="aiva-desktop-hero-sweep" data-hero-sweep="">
+                        <span className="aiva-desktop-hero-ray" />
+                    </div>
                 </div>
                 <button type="button" data-hero-motion-toggle="" aria-pressed={backgroundPlaying}
-                    onClick={() => setBackgroundMotion(backgroundPlaying ? 'paused' : 'playing')}
+                    aria-label={isChinese ? '背景动效' : 'Background motion'}
+                    onClick={toggleBackgroundMotion}
                     className={clsx("hidden md:inline-flex absolute right-5 top-20 z-30 rounded-full border px-3 py-2 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400",
-                        isDark ? "border-white/25 bg-black/35 text-white/80 hover:text-white" : "border-slate-300 bg-white/70 text-slate-700 hover:text-slate-950")}>
-                    {t('home_date_format') === 'zh-CN' ? '背景动效' : 'Background motion'}
+                        "border-white/25 bg-black/35 text-white/80 hover:text-white")}>
+                    {backgroundPlaying
+                        ? (isChinese ? '暂停动效' : 'Pause motion')
+                        : (isChinese ? '开启动效' : 'Play motion')}
                 </button>
                 <style>{`
-                    [data-hero-day-art] {
-                        background:
-                            repeating-radial-gradient(circle at 72% 48%, transparent 0 53px, rgba(67,103,137,.12) 54px, transparent 55px 76px),
-                            radial-gradient(ellipse at 72% 48%, #dcecf8 0%, #edf4f9 34%, transparent 62%),
-                            linear-gradient(130deg, #fefefe 2%, #f4f8fc 65%, #e9f0f7 100%);
-                    }
                     .aiva-desktop-hero-sweep { display: none; }
-                    [data-hero-theme="light"] .aiva-desktop-hero-sweep {
-                        background: radial-gradient(ellipse 15% 38% at 48% 54%, rgba(61,132,195,.27) 0%, rgba(90,151,207,.1) 44%, transparent 100%);
-                    }
                     @media (min-width: 768px) {
                         .aiva-desktop-hero-sweep {
-                            display: block; position: absolute; inset: 12% 0;
-                            background: radial-gradient(ellipse 12% 38% at 48% 54%, rgba(160,196,230,.16) 0%, rgba(157,185,213,.055) 44%, transparent 100%);
-                            opacity: .72; will-change: transform, opacity;
-                            animation: aiva-background-traverse 10s ease-in-out infinite alternate;
+                            --radar-size: min(62vw, 88vh, 740px);
+                            display: block; position: absolute; left: 50%; top: 50%;
+                            width: var(--radar-size); height: var(--radar-size);
+                            margin: calc(var(--radar-size) / -2);
+                            border-radius: 50%;
+                            mask-image: radial-gradient(circle, #000 0%, #000 41%, transparent 66%);
+                            animation: aiva-radar-scan 6s linear infinite;
+                        }
+                        .aiva-desktop-hero-ray {
+                            position: absolute; inset: 0; border-radius: 50%;
+                            background:
+                                conic-gradient(from 0deg, transparent 0deg 298deg,
+                                    rgba(109, 166, 210, .04) 319deg, rgba(146, 195, 230, .19) 357deg,
+                                    rgba(191, 221, 241, .52) 359deg, rgba(218, 235, 247, .68) 360deg);
+                            opacity: .88;
                         }
                         [data-hero-motion="paused"] .aiva-desktop-hero-sweep { display: none; }
                         [data-hero-motion="paused"] * { animation-play-state: paused !important; }
                     }
-                    @keyframes aiva-background-traverse {
-                        from { transform: translate3d(-27%, 7%, 0); opacity: .46; }
-                        to { transform: translate3d(28%, -7%, 0); opacity: .92; }
+                    @keyframes aiva-radar-scan {
+                        from { transform: rotate(-120deg); }
+                        to { transform: rotate(240deg); }
                     }
                     @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
                         [data-hero-motion-choice="playing"] .aiva-desktop-hero-sweep {
-                            animation-duration: 10s !important; animation-iteration-count: infinite !important;
+                            animation-duration: 6s !important; animation-iteration-count: infinite !important;
                         }
                     }
                 `}</style>
@@ -236,7 +264,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 <div className="flex items-center justify-start">
                                     <div className={clsx(
                                         "inline-flex items-center gap-3 px-4 py-2 rounded-full border backdrop-blur-md",
-                                        isDark ? "bg-white/10 border-white/20" : "bg-white/70 border-black/5"
+                                        "bg-white/10 border-white/20"
                                     )}>
                                         <span className="relative flex h-2 w-2">
                                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00FFC6] opacity-75"></span>
@@ -244,7 +272,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                         </span>
                                         <span className={clsx(
                                             "text-xs font-semibold uppercase tracking-[0.18em]",
-                                            isDark ? "text-white/80" : "text-black/70"
+                                            "text-white/80"
                                         )}>
                                             {t('hero_badge')}
                                         </span>
@@ -259,12 +287,12 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 duration={prefersReducedMotion ? 300 : 700}
                             >
                                 <h1
-                                    className={clsx("text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.1]", isDark ? "text-white" : "text-slate-950")}
+                                    className={clsx("text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.1]", "text-white")}
                                     style={{
                                         fontFamily: '"Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif',
                                         fontWeight: 300,
                                         letterSpacing: '0.02em',
-                                        textShadow: isDark ? '0 2px 8px rgba(0, 0, 0, 0.8), 0 4px 16px rgba(0, 0, 0, 0.6)' : undefined
+                                        textShadow: '0 2px 8px rgba(0, 0, 0, 0.8), 0 4px 16px rgba(0, 0, 0, 0.6)'
                                     }}
                                 >
                                     {t('hero_title')}
@@ -278,12 +306,12 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 duration={prefersReducedMotion ? 300 : 700}
                             >
                                 <p
-                                    className={clsx("text-lg md:text-xl leading-relaxed max-w-xl", isDark ? "text-white" : "text-slate-700")}
+                                    className={clsx("text-lg md:text-xl leading-relaxed max-w-xl", "text-white")}
                                     style={{
                                         fontFamily: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
                                         fontWeight: 300,
                                         letterSpacing: '0.04em',
-                                        textShadow: isDark ? '0 1px 4px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5)' : undefined
+                                        textShadow: '0 1px 4px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5)'
                                     }}
                                 >
                                     {t('hero_subtitle')}
@@ -304,7 +332,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                             "bg-gradient-to-r from-[#00c7b0] via-[#0f7bff] to-[#0044ff] text-white",
                                             "shadow-[0_0_32px_rgba(0,136,255,0.38)] hover:shadow-[0_14px_48px_rgba(0,136,255,0.45)]",
                                             "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00ffc6] focus-visible:ring-offset-2",
-                                            isDark ? "focus-visible:ring-offset-black" : "focus-visible:ring-offset-white"
+                                            "focus-visible:ring-offset-black"
                                         )}
                                     >
                                         <span className="flex items-center gap-2">
@@ -317,9 +345,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                         onClick={() => navigate('/keynote')}
                                         className={clsx(
                                             "px-8 py-4 font-semibold rounded-full text-sm sm:text-base transition-all neo-button",
-                                            isDark
-                                                ? "text-white border border-white/20"
-                                                : "text-black border border-black/10 bg-white/80"
+                                            "text-white border border-white/20"
                                         )}
                                     >
                                         <span className="flex items-center gap-2">
@@ -352,9 +378,9 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                             setShowCoreValues(false);
                                         }
                                     }}
-                                    className={clsx("group inline-flex items-center gap-2 transition-colors", isDark ? "text-white/50 hover:text-white/80" : "text-slate-600 hover:text-slate-950")}
+                                    className={clsx("group inline-flex items-center gap-2 transition-colors", "text-white/75 hover:text-white")}
                                 >
-                                    <Sparkles size={14} className={clsx("transition-colors", isDark ? "text-white/40 group-hover:text-[#00FFC6]" : "text-slate-600 group-hover:text-sky-700")} />
+                                    <Sparkles size={14} className={clsx("transition-colors", "text-white/40 group-hover:text-[#00FFC6]")} />
                                     <span className="text-sm">
                                         {t('core_values_badge')}
                                     </span>
@@ -373,27 +399,27 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 duration={prefersReducedMotion ? 300 : 800}
                             >
                                 <div className="grid grid-cols-2 gap-4 w-full max-w-md">
-                                    <div className={clsx("p-5 rounded-2xl", isDark ? "glass-card" : "glass-card-light")}>
-                                        <div className={clsx("text-3xl font-light mb-1", isDark ? "text-white" : "text-black")} style={{ fontFamily: '"Noto Serif SC", serif' }}>{cardTotal}</div>
-                                        <div className={clsx("text-xs uppercase tracking-wider", isDark ? "text-white/50" : "text-gray-600")}>
+                                    <div className={clsx("p-5 rounded-2xl", "glass-card")}>
+                                        <div className={clsx("text-3xl font-light mb-1", "text-white")} style={{ fontFamily: '"Noto Serif SC", serif' }}>{cardTotal}</div>
+                                        <div className={clsx("text-xs uppercase tracking-wider", "text-white/75")}>
                                             {t('stats_projects_tracked')}
                                         </div>
                                     </div>
-                                    <div className={clsx("p-5 rounded-2xl", isDark ? "glass-card" : "glass-card-light")}>
-                                        <div className={clsx("text-3xl font-light mb-1", isDark ? "text-white" : "text-black")} style={{ fontFamily: '"Noto Serif SC", serif' }}>150+</div>
-                                        <div className={clsx("text-xs uppercase tracking-wider", isDark ? "text-white/50" : "text-gray-600")}>
+                                    <div className={clsx("p-5 rounded-2xl", "glass-card")}>
+                                        <div className={clsx("text-3xl font-light mb-1", "text-white")} style={{ fontFamily: '"Noto Serif SC", serif' }}>150+</div>
+                                        <div className={clsx("text-xs uppercase tracking-wider", "text-white/75")}>
                                             {t('stats_global_channels')}
                                         </div>
                                     </div>
-                                    <div className={clsx("p-5 rounded-2xl", isDark ? "glass-card" : "glass-card-light")}>
-                                        <div className={clsx("text-3xl font-light mb-1", isDark ? "text-white" : "text-black")} style={{ fontFamily: '"Noto Serif SC", serif' }}>99%</div>
-                                        <div className={clsx("text-xs uppercase tracking-wider", isDark ? "text-white/50" : "text-gray-600")}>
+                                    <div className={clsx("p-5 rounded-2xl", "glass-card")}>
+                                        <div className={clsx("text-3xl font-light mb-1", "text-white")} style={{ fontFamily: '"Noto Serif SC", serif' }}>99%</div>
+                                        <div className={clsx("text-xs uppercase tracking-wider", "text-white/75")}>
                                             {t('stats_noise_reduction')}
                                         </div>
                                     </div>
-                                    <div className={clsx("p-5 rounded-2xl", isDark ? "glass-card" : "glass-card-light")}>
-                                        <div className={clsx("text-3xl font-light mb-1", isDark ? "text-white" : "text-black")} style={{ fontFamily: '"Noto Serif SC", serif' }}>24/7</div>
-                                        <div className={clsx("text-xs uppercase tracking-wider", isDark ? "text-white/50" : "text-gray-600")}>
+                                    <div className={clsx("p-5 rounded-2xl", "glass-card")}>
+                                        <div className={clsx("text-3xl font-light mb-1", "text-white")} style={{ fontFamily: '"Noto Serif SC", serif' }}>24/7</div>
+                                        <div className={clsx("text-xs uppercase tracking-wider", "text-white/75")}>
                                             {t('stats_realtime_monitor')}
                                         </div>
                                     </div>
@@ -406,7 +432,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 delay={prefersReducedMotion ? 0 : 700}
                                 duration={prefersReducedMotion ? 300 : 600}
                             >
-                                <p className={clsx("text-sm text-right max-w-xs", isDark ? "text-white/50" : "text-slate-600")} style={{ fontFamily: '"Noto Sans SC", sans-serif', letterSpacing: '0.05em' }}>
+                                <p className={clsx("text-sm text-right max-w-xs", "text-white/75")} style={{ fontFamily: '"Noto Sans SC", sans-serif', letterSpacing: '0.05em' }}>
                                     {t('stats_tagline')}
                                 </p>
                             </PageTransition>
@@ -414,13 +440,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                     </div>
                 </div>
 
-                {/* Smooth transition from dark hero to content area */}
-                <div className={clsx(
-                    "absolute bottom-0 left-0 right-0 h-16 z-20",
-                    isDark
-                        ? "bg-gradient-to-t from-black via-black/80 to-transparent"
-                        : "bg-gradient-to-t from-[#fafafa] via-[#fafafa]/80 to-transparent"
-                )} />
+                {/* End the artwork cleanly; the next section keeps the site's theme. */}
             </div>
 
             {/* === THREE CORE VALUE PILLARS === */}
