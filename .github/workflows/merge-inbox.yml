@@ -1,13 +1,17 @@
 name: merge-inbox
 
-# 有新的待审文件就合并；没文件时只做一次轻量检查，不装依赖、不提交。
-# 主要靠 push 触发（文件一提交就合），每 30 分钟跑一次做兜底。
+# data/inbox 一有新文件就先过验收闸门，再合并。
+# 闸门不过的稿子被挪到 data/inbox/rejected/ 并附 .reason.txt，不会阻断其它合格稿。
+# 没文件时只做一次轻量检查，不装依赖、不提交。
+# 合并提交固定带 [skip netlify]：入箱只改运行库，不烧发布额度。
 
 on:
   push:
     paths:
       - 'data/inbox/*.json'
+      - 'data/inbox/rejected/*'
       - '.github/workflows/merge-inbox.yml'
+      - 'scripts/gate-inbox.mjs'
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
@@ -42,18 +46,23 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install image tools
+      - name: 入库闸门（来源 / 图 / 字段 / 去重 / 正文长度）
+        id: gate
         if: steps.inbox.outputs.count != '0'
+        run: node scripts/gate-inbox.mjs
+
+      - name: Install image tools
+        if: steps.inbox.outputs.count != '0' && steps.gate.outputs.left != '0'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq imagemagick webp
 
       - name: Merge inbox
-        if: steps.inbox.outputs.count != '0'
+        if: steps.inbox.outputs.count != '0' && steps.gate.outputs.left != '0'
         run: node scripts/merge-inbox.mjs
 
       - name: Commit and push
-        if: steps.inbox.outputs.count != '0'
+        if: always()
         run: |
           git config user.name "aiva-bot"
           git config user.email "aiva-bot@users.noreply.github.com"
