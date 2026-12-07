@@ -82,6 +82,7 @@ async function plan() {
   const live = await readLive();
   const receipt = (await readReceipt(date)) || { date, runs: [] };
 
+  const hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK);
   const same = local.fp === live.fp;
   const triggeredToday = receipt.runs.some((r) => r.action === 'trigger');
 
@@ -109,6 +110,7 @@ async function plan() {
     action,
     method,
     reason,
+    hookConfigured,
     live: live.counts,
     liveFp: live.fp,
   });
@@ -116,8 +118,9 @@ async function plan() {
 
   console.log(`主库 ${JSON.stringify(local.counts)} fp=${local.fp}`);
   console.log(`线上 ${JSON.stringify(live.counts)} fp=${live.fp}`);
+  console.log(`Hook 已配置：${hookConfigured ? 'yes' : 'no'}`);
   console.log(`决定 ${action} / ${method} —— ${reason}`);
-  await emit({ action, method, same, date });
+  await emit({ action, method, same, date, hookConfigured });
 }
 
 async function waitForLive() {

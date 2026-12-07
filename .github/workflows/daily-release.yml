@@ -38,6 +38,19 @@ jobs:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: node scripts/daily-release.mjs --plan
 
+      - name: 写入运行摘要
+        if: always()
+        run: |
+          {
+            echo "### 日批发布 ${{" steps.plan.outputs.date }}"
+            echo ""
+            echo "| 项 | 值 |"
+            echo "| --- | --- |"
+            echo "| 决策 | ${{" steps.plan.outputs.action }} / ${{" steps.plan.outputs.method }} |"
+            echo "| Hook 已配置 | ${{" steps.plan.outputs.hookConfigured }} |"
+            echo "| 主库与线上一致 | ${{" steps.plan.outputs.same }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: 触发部署（Build Hook）
         if: steps.plan.outputs.action == 'trigger' && steps.plan.outputs.method == 'hook'
         env:
