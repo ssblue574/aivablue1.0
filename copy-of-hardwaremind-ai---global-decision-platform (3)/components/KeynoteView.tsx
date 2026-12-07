@@ -62,13 +62,13 @@ function VideoCollection({ items, zh }: { items: VerifiedReplay[]; zh: boolean }
         <button key={item.id} data-video-card={item.id} type="button" aria-haspopup="dialog" onClick={() => setSelected(item)}
             aria-label={`${zh ? '播放官方回放' : 'Play official replay'}：${item.title}`}
             className={`group flex h-full w-full flex-col text-left ${panel} ${focus}`}>
-            <div className={`relative w-full shrink-0 overflow-hidden bg-zinc-100 dark:bg-zinc-800 ${hero ? 'aspect-video' : 'aspect-[16/10]'}`}>
+            <div className={`relative w-full shrink-0 overflow-hidden bg-zinc-100 dark:bg-zinc-800 ${hero ? (preview.length > 1 ? 'aspect-video lg:aspect-auto lg:min-h-[260px] lg:flex-1' : 'aspect-video') : 'aspect-[16/10]'}`}>
                 {item.image?.startsWith('/images/') && <ImageWithFallback src={item.image} imageStatus="real" alt="" className="absolute inset-0 h-full w-full" />}
                 <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/75 text-white group-hover:bg-black sm:h-12 sm:w-12">
                     <Play size={hero ? 22 : 17} className="ml-0.5" aria-hidden="true" />
                 </span>
             </div>
-            <div className={`flex-1 p-3 sm:p-4 ${hero ? 'lg:p-5' : ''}`}>
+            <div className={`p-3 sm:p-4 ${hero ? 'lg:p-5' : 'flex-1'}`}>
                 <p className={`truncate text-xs ${faint}`}><time dateTime={item.occurredAt}>{item.occurredAt.slice(0, 10)}</time> · {item.organizer}</p>
                 <h3 className={`mt-1 line-clamp-2 font-semibold ${hero ? 'text-lg sm:text-xl' : 'text-sm sm:text-base'}`}>{item.title}</h3>
                 <p className={`mt-1 line-clamp-2 text-sm ${faint}`}>{item.description}</p>
