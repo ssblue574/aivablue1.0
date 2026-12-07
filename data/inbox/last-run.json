@@ -1,18 +1,19 @@
 {
-  "at": "2026-12-07T13:34:50+08:00",
-  "dry": false,
-  "total": 1,
-  "passed": 0,
-  "rejected": 1,
-  "note": "不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt",
-  "items": [
-    {
-      "file": "2026-12-07-probe-gate.json",
-      "PASS": false,
-      "reasons": [
-        "probe-gate-2026-12-07 A 来源只有 1 条可读（需 3 条）；不合格：无",
-        "probe-gate-2026-12-07 E 正文：正文 59 字，少于 600"
-      ]
-    }
-  ]
+  "at": "2026-12-07T14:48:13.439+08:00",
+  "accepted": 1,
+  "cards": 0,
+  "articles": 1,
+  "rejected": 0,
+  "skipped": 0,
+  "acceptedIds": [
+    "openai-anthropic-cryptography-disclosure-global"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
+  "rejectedDetail": [],
+  "totals": {
+    "cards": 205,
+    "articles": 48,
+    "classics": 61
+  }
 }

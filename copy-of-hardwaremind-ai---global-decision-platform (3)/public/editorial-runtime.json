@@ -4879,6 +4879,65 @@
   ],
   "articles": [
     {
+      "id": "openai-anthropic-cryptography-disclosure-global",
+      "channel": "intel",
+      "occurredAt": "2026-12-05",
+      "displayDate": "2026-12-05",
+      "source": "OpenAI 官方 / 澎湃新闻 / 腾讯新闻（环球网）",
+      "sourceUrl": "https://openai.com/zh-Hans-CN/news/security/",
+      "locales": {
+        "zh": {
+          "title": "OpenAI 与 Anthropic 联合披露：未发布模型发现互联网加密的底层数学弱点",
+          "lead": "发现本身不新鲜，新鲜的是发现成本塌了。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12 月 5 日（美国当地时间），OpenAI 与 Anthropic 罕见发布联合声明：两家研究人员在测试各自尚未发布的模型时，分别独立发现了保护互联网的部分密码技术存在弱点。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "声明的关键不在「发现漏洞」，而在三个限定词：这些弱点位于底层数学层面，且一直存在，不是新引入的漏洞；不影响 NIST 的后量子密码标准；不构成对公众的即时威胁。两家同时说明，这些发现与 Anthropic 此前公布的格密码研究无关。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "时间线值得注意。12 月 2 日，美国国家网络总监办公室、NSA 与 CISA 已联合发布声明，称有前沿 AI 企业披露了影响部分在用密码系统安全性的发现，评估结论是近期 AI 进展「不构成即时且广泛的威胁」，但政府与产业界须加快数字基础设施升级。OpenAI 与 Anthropic 在声明中确认，政府公告所指正是这两项发现，两家已及时上报，并就「披露什么、何时披露」与政府密切协商。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对使用者的直接后果是迁移时间表被提前。两家表示正把自身系统的后量子迁移从数年之后提前到 2027 年上半年，关键系统更早完成。NSA 同日单独敦促国家安全系统所有者与供应商立即加速向后量子密码迁移，理由是攻击者已在收集加密信息，等待能力具备时解密。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "外部判断谨慎但不轻描淡写。英国国家网络安全中心首席技术官 Ollie Whitehouse 对该发现的评价是「这是一项新的、有效的发现」，同时强调没有即时威胁。据媒体报道，NSA 数周前曾要求两家暂停密码学研究，把工作限制在少数与其协调的团队内；两家目前也限制了对发现细节的访问，不公布具体方法与时间表。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "02｜这件事改变了什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "过去找密码学弱点，靠的是数学家多年积累与定向攻击实验。现在前沿模型把「发现」这一步的成本压下来了：两家是在常规的模型能力测试中撞见的，不是专门立项去攻。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这意味着防守方的节奏必须跟着变。密码迁移从来不是发个补丁，而是固件、安全芯片、TLS 栈、证书链、设备生命周期管理一起换。对硬件侧，这是未来两年真实存在的需求：支持 PQC 的安全元件、能远程更新信任链的模组，以及把迁移窗口写进产品生命周期的能力。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "03｜还需要看什么"
+            },
+            {
+              "kind": "paragraph",
+              "text": "一是政府在限制研究与保持透明之间怎么划线，这会决定后续披露的颗粒度。二是 NIST 标准虽未受影响，但「标准没破」不等于「实现没问题」，各家的实现审计会陆续出来。三是迁移到 2027 上半年这个承诺，能不能落到具体产品与固件版本上，才是真正可验证的部分。"
+            }
+          ],
+          "insight": "真正的影响不是漏洞，而是迁移时间表被提前到 2027 年上半年，硬件侧的 PQC 换代会跟着加速。"
+        }
+      },
+      "image": "/images/cards/openai-anthropic-cryptography-disclosure-global.webp",
+      "imageStatus": "real"
+    },
+    {
       "id": "ustc-tsinghua-zuchongzhi-surface-code-logical-gates",
       "channel": "intel",
       "kind": "headline",
