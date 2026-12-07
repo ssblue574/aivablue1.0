@@ -333,7 +333,7 @@ const AppContent: React.FC = () => {
     favorites, toggleFavorite,
     isComparing, comparisonResult, runComparison,
     isChatOpen, setIsChatOpen, chatMessages, chatInput, setChatInput, isChatLoading, handleSendChat, chatEndRef,
-    keynoteItems, communityPosts, milestones,
+    communityPosts, milestones,
     handleAddPost, handleUpdatePost, handleDeletePost, syncStatus, lastSynced,
   } = useAppLogic(lang, t, toast);
   const { runtime: editorial, error: runtimeError } = useEditorialRuntime(
@@ -721,7 +721,7 @@ const AppContent: React.FC = () => {
               <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} t={t} />} />
               <Route path="/search" element={<SiteSearchView query={submittedDiscoveryQuery} runtime={editorial} error={runtimeError} lang={lang} legacyMilestoneIds={legacyMilestoneIds} />} />
               <Route path="/cards" element={<Navigate to="/products" replace />} />
-              <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} articles={editorial?.articles} />} />
+              <Route path="/keynote" element={<KeynoteView t={t} articles={editorial?.articles} />} />
               <Route path="/lab" element={<LabView t={t} lang={lang} />} />
               <Route path="/community" element={
                 <CommunityView t={t} posts={communityPosts} products={products}
