@@ -35,6 +35,9 @@ export const ThemeEngineProvider: React.FC<{ children: ReactNode }> = ({ childre
     
     // Update data-theme attribute
     root.setAttribute('data-theme', theme);
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+    document.body.style.backgroundColor = theme === 'dark' ? '#000000' : '#f5f5f7';
     
     // Apply CSS custom properties for current theme
     const colors = colorPalette[theme];
@@ -124,8 +127,10 @@ export const ThemeEngineProvider: React.FC<{ children: ReactNode }> = ({ childre
   );
 };
 
+export const useOptionalThemeEngine = () => useContext(ThemeEngineContext);
+
 export const useThemeEngine = () => {
-  const context = useContext(ThemeEngineContext);
+  const context = useOptionalThemeEngine();
   if (context === undefined) {
     throw new Error('useThemeEngine must be used within a ThemeEngineProvider');
   }

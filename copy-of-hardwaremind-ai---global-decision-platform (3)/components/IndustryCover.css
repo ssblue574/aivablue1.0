@@ -1,0 +1,82 @@
+.industry-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 77% 46%, color-mix(in srgb, var(--industry-accent) 34%, #10151d), #141820 68%);
+}
+
+.industry-cover__photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.industry-cover__drawing {
+  position: absolute;
+  inset: 17% 4% auto auto;
+  width: 56%;
+  height: 65%;
+}
+
+.industry-cover__object {
+  stroke: color-mix(in srgb, var(--industry-accent) 42%, white);
+}
+
+.industry-cover__guide {
+  stroke: color-mix(in srgb, var(--industry-accent) 32%, transparent);
+}
+
+.industry-cover__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #11151a 0%, rgba(17, 21, 26, .9) 26%, rgba(17, 21, 26, .30) 59%, transparent 82%),
+    linear-gradient(0deg, rgba(17, 21, 26, .96), transparent 58%),
+    linear-gradient(180deg, rgba(17, 21, 26, .55), transparent 32%);
+}
+
+.industry-cover[data-cover-kind="illustration"] .industry-cover__shade {
+  background: linear-gradient(90deg, #11151a 0%, rgba(17, 21, 26, .55) 36%, transparent 67%);
+}
+
+.industry-cover__label {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  color: #e3e7ee;
+  background: #171d25;
+  border-radius: 999px;
+  padding: 1px 5px;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.industry-tile[aria-pressed="true"] {
+  outline: 1px solid var(--industry-tile-accent);
+  outline-offset: -1px;
+}
+
+.industry-tile:focus-visible {
+  outline: 2px solid var(--industry-tile-accent);
+  outline-offset: 2px;
+}
+
+.industry-tile__count {
+  color: white;
+  background: rgba(12, 15, 20, .78);
+  padding: 2px 5px;
+  min-width: 20px;
+  line-height: 1.3;
+  text-align: center;
+  border-radius: 999px;
+}
+
+/* The articulated arm sits on the right in the official photo. */
+.industry-cover[data-industry-cover="robotics"] .industry-cover__photo {
+  object-position: right center;
+}

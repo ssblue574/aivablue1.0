@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Brain, ChevronDown, Play, Radar, ShoppingBag, Sparkles, Target } from 'lucide-react';
+import { ArrowUpRight, Brain, ChevronDown, ChevronUp, Play, Radar, ShoppingBag, Sparkles, Target } from 'lucide-react';
 import { clsx } from 'clsx';
 import { EarthBackground } from './EarthBackground';
 import { PageTransition } from './PageTransition';
@@ -14,6 +14,8 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const prefersReducedMotion = useReducedMotion();
+    const [backgroundMotion, setBackgroundMotion] = useState<'system' | 'playing' | 'paused'>('system');
+    const backgroundPlaying = backgroundMotion === 'playing' || (backgroundMotion === 'system' && !prefersReducedMotion);
     const [showCoreValues, setShowCoreValues] = useState(false);
     const [activeValuePillar, setActiveValuePillar] = useState(0);
     const cardTotal = cardCount?.toLocaleString(t('home_date_format')) ?? '—';
@@ -109,7 +111,49 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                     isDark ? "bg-transparent" : "hero-gradient-light"
                 )}
             >
-                <EarthBackground />
+                <div aria-hidden="true" className="absolute inset-0 pointer-events-none"
+                    data-hero-background="" data-hero-theme={theme} data-hero-motion={backgroundPlaying ? 'playing' : 'paused'}
+                    data-hero-motion-choice={backgroundMotion}>
+                    {isDark ? <EarthBackground /> : <div data-hero-day-art="" className="absolute inset-0" />}
+                    <div className="aiva-desktop-hero-sweep" data-hero-sweep="" />
+                </div>
+                <button type="button" data-hero-motion-toggle="" aria-pressed={backgroundPlaying}
+                    onClick={() => setBackgroundMotion(backgroundPlaying ? 'paused' : 'playing')}
+                    className={clsx("hidden md:inline-flex absolute right-5 top-20 z-30 rounded-full border px-3 py-2 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400",
+                        isDark ? "border-white/25 bg-black/35 text-white/80 hover:text-white" : "border-slate-300 bg-white/70 text-slate-700 hover:text-slate-950")}>
+                    {t('home_date_format') === 'zh-CN' ? '背景动效' : 'Background motion'}
+                </button>
+                <style>{`
+                    [data-hero-day-art] {
+                        background:
+                            repeating-radial-gradient(circle at 72% 48%, transparent 0 53px, rgba(67,103,137,.12) 54px, transparent 55px 76px),
+                            radial-gradient(ellipse at 72% 48%, #dcecf8 0%, #edf4f9 34%, transparent 62%),
+                            linear-gradient(130deg, #fefefe 2%, #f4f8fc 65%, #e9f0f7 100%);
+                    }
+                    .aiva-desktop-hero-sweep { display: none; }
+                    [data-hero-theme="light"] .aiva-desktop-hero-sweep {
+                        background: radial-gradient(ellipse 15% 38% at 48% 54%, rgba(61,132,195,.27) 0%, rgba(90,151,207,.1) 44%, transparent 100%);
+                    }
+                    @media (min-width: 768px) {
+                        .aiva-desktop-hero-sweep {
+                            display: block; position: absolute; inset: 12% 0;
+                            background: radial-gradient(ellipse 12% 38% at 48% 54%, rgba(160,196,230,.16) 0%, rgba(157,185,213,.055) 44%, transparent 100%);
+                            opacity: .72; will-change: transform, opacity;
+                            animation: aiva-background-traverse 10s ease-in-out infinite alternate;
+                        }
+                        [data-hero-motion="paused"] .aiva-desktop-hero-sweep { display: none; }
+                        [data-hero-motion="paused"] * { animation-play-state: paused !important; }
+                    }
+                    @keyframes aiva-background-traverse {
+                        from { transform: translate3d(-27%, 7%, 0); opacity: .46; }
+                        to { transform: translate3d(28%, -7%, 0); opacity: .92; }
+                    }
+                    @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+                        [data-hero-motion-choice="playing"] .aiva-desktop-hero-sweep {
+                            animation-duration: 10s !important; animation-iteration-count: infinite !important;
+                        }
+                    }
+                `}</style>
 
                 {/* CSS Animations */}
                 <style>{`
@@ -215,12 +259,12 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 duration={prefersReducedMotion ? 300 : 700}
                             >
                                 <h1
-                                    className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.1] text-white"
+                                    className={clsx("text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.1]", isDark ? "text-white" : "text-slate-950")}
                                     style={{
                                         fontFamily: '"Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif',
                                         fontWeight: 300,
                                         letterSpacing: '0.02em',
-                                        textShadow: '0 2px 8px rgba(0, 0, 0, 0.8), 0 4px 16px rgba(0, 0, 0, 0.6)'
+                                        textShadow: isDark ? '0 2px 8px rgba(0, 0, 0, 0.8), 0 4px 16px rgba(0, 0, 0, 0.6)' : undefined
                                     }}
                                 >
                                     {t('hero_title')}
@@ -234,12 +278,12 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 duration={prefersReducedMotion ? 300 : 700}
                             >
                                 <p
-                                    className="text-lg md:text-xl leading-relaxed max-w-xl text-white"
+                                    className={clsx("text-lg md:text-xl leading-relaxed max-w-xl", isDark ? "text-white" : "text-slate-700")}
                                     style={{
                                         fontFamily: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
                                         fontWeight: 300,
                                         letterSpacing: '0.04em',
-                                        textShadow: '0 1px 4px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5)'
+                                        textShadow: isDark ? '0 1px 4px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5)' : undefined
                                     }}
                                 >
                                     {t('hero_subtitle')}
@@ -294,6 +338,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                             >
                                 <button
                                     aria-expanded={showCoreValues}
+                                    aria-controls="core-values"
                                     onClick={() => {
                                         if (!showCoreValues) {
                                             setShowCoreValues(true);
@@ -307,20 +352,14 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                             setShowCoreValues(false);
                                         }
                                     }}
-                                    className="group inline-flex items-center gap-2 text-white/50 hover:text-white/80 transition-colors"
+                                    className={clsx("group inline-flex items-center gap-2 transition-colors", isDark ? "text-white/50 hover:text-white/80" : "text-slate-600 hover:text-slate-950")}
                                 >
-                                    <Sparkles size={14} className="text-white/40 group-hover:text-[#00FFC6] transition-colors" />
+                                    <Sparkles size={14} className={clsx("transition-colors", isDark ? "text-white/40 group-hover:text-[#00FFC6]" : "text-slate-600 group-hover:text-sky-700")} />
                                     <span className="text-sm">
                                         {t('core_values_badge')}
                                     </span>
-                                    <ChevronDown
-                                        size={14}
-                                        className={clsx(
-                                            "transition-transform duration-300",
-                                            showCoreValues ? "rotate-180" : ""
-                                        )}
-                                        strokeWidth={1.5}
-                                    />
+                                    {showCoreValues ? <ChevronUp size={14} strokeWidth={1.5} aria-hidden="true" data-chevron="up" />
+                                        : <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" data-chevron="down" />}
                                 </button>
                             </PageTransition>
                         </div>
@@ -352,9 +391,9 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                             {t('stats_noise_reduction')}
                                         </div>
                                     </div>
-                                    <div className="p-5 rounded-2xl backdrop-blur-md bg-white/5 border border-white/10">
-                                        <div className="text-3xl font-light text-white mb-1" style={{ fontFamily: '"Noto Serif SC", serif' }}>24/7</div>
-                                        <div className="text-xs text-white/40 uppercase tracking-wider">
+                                    <div className={clsx("p-5 rounded-2xl", isDark ? "glass-card" : "glass-card-light")}>
+                                        <div className={clsx("text-3xl font-light mb-1", isDark ? "text-white" : "text-black")} style={{ fontFamily: '"Noto Serif SC", serif' }}>24/7</div>
+                                        <div className={clsx("text-xs uppercase tracking-wider", isDark ? "text-white/50" : "text-gray-600")}>
                                             {t('stats_realtime_monitor')}
                                         </div>
                                     </div>
@@ -367,7 +406,7 @@ export function LegacyHomeHero({ t, cardCount }: { t: (key: HeroKey) => string; 
                                 delay={prefersReducedMotion ? 0 : 700}
                                 duration={prefersReducedMotion ? 300 : 600}
                             >
-                                <p className="text-sm text-white/30 text-right max-w-xs" style={{ fontFamily: '"Noto Sans SC", sans-serif', letterSpacing: '0.05em' }}>
+                                <p className={clsx("text-sm text-right max-w-xs", isDark ? "text-white/50" : "text-slate-600")} style={{ fontFamily: '"Noto Sans SC", sans-serif', letterSpacing: '0.05em' }}>
                                     {t('stats_tagline')}
                                 </p>
                             </PageTransition>

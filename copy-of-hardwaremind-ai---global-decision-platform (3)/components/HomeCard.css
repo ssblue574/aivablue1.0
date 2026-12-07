@@ -16,3 +16,16 @@
         min-height: clamp(176px, 50vw, 360px);
     }
 }
+
+/* Let a partial line fill the row without empty columns or artificial cards. */
+.aiva-fill-row { display: flex; flex-wrap: wrap; gap: var(--fill-gap, .75rem); }
+.aiva-fill-row > * { flex: 1 0 calc((100% - (var(--fill-columns, 2) - 1) * var(--fill-gap, .75rem)) / var(--fill-columns, 2)); min-width: 0; }
+[data-home-rail-single] [data-home-card-media] { height: clamp(112px, 24vw, 175px); aspect-ratio: auto; }
+@media (min-width: 640px) {
+    .aiva-fill-row { --fill-columns: 3; }
+    .aiva-fill-row-products { --fill-gap: 1rem; }
+}
+@media (min-width: 1024px) {
+    .aiva-fill-row-products { --fill-columns: 4; --fill-gap: 1.25rem; }
+    .aiva-fill-row-home-extra { --fill-columns: 5; }
+}

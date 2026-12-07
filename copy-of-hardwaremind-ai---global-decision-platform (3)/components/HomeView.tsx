@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { HomeCard, hasHomeVisual, homeSectionNames, type HomeItem, type HomeSection } from './HomeCard';
 import type { EditorialRuntime, RuntimeArticle, RuntimeCard } from '../data/editorialRuntime';
 import { articleList, classicCards, productCards } from '../hooks/useEditorialRuntime';
@@ -45,6 +46,7 @@ function mapClassic(card: RuntimeCard): HomeItem {
 
 function HomeCollection({ section, items }: { section: HomeSection; items: HomeItem[] }) {
     const [expanded, setExpanded] = useState(false);
+    const disclose = useDisclosureActivation(() => setExpanded(value => !value));
     const heading = `home-${section}`;
     const extra = `${heading}-extra`;
     const heroIndex = items.findIndex(hasHomeVisual);
@@ -64,8 +66,8 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
             <div id={extra}>
                 {initial.length === 0 ? <p className="text-sm text-zinc-600 dark:text-zinc-300">{section === 'intel' ? '暂无已核验的全球科技头条' : '暂无条目'}</p> : (
                     <div data-home-columns="" className="flex flex-col items-stretch gap-3 lg:flex-row">
-                        <div data-home-hero="" className="w-full shrink-0 lg:w-[40%]"><HomeCard item={initial[0]} variant="hero" /></div>
-                        {initial.length > 1 && <div data-home-grid="" className="grid min-w-0 flex-1 auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
+                        <div data-home-hero="" className={initial.length === 1 ? "w-full" : "w-full shrink-0 lg:w-[40%]"}><HomeCard item={initial[0]} variant="hero" /></div>
+                        {initial.length > 1 && <div data-home-grid="" className="aiva-fill-row aiva-fill-row-home min-w-0 flex-1">
                             {initial.slice(1).map((item, index) => (
                                 <div key={item.id} className={!expanded && index >= mobilePreviewLimit - 1 ? 'hidden sm:block' : undefined}>
                                     <HomeCard item={item} variant="compact" />
@@ -74,14 +76,14 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
                         </div>}
                     </div>
                 )}
-                {expanded && items.length > desktopPreviewLimit && <div className="mt-3 grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {expanded && items.length > desktopPreviewLimit && <div className="aiva-fill-row aiva-fill-row-home-extra mt-3">
                     {ordered.slice(desktopPreviewLimit).map(item => <HomeCard key={item.id} item={item} variant="compact" />)}
                 </div>}
             </div>
             {items.length > mobilePreviewLimit && <button type="button"
                 className={`mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 px-5 text-sm hover:bg-zinc-100 dark:border-white/20 dark:hover:bg-white/10${items.length <= desktopPreviewLimit ? ' sm:hidden' : ''}`}
-                aria-expanded={expanded} aria-controls={extra} onClick={() => setExpanded(value => !value)}>
-                {expanded ? '收起' : '展开更多'} <ChevronDown className={expanded ? 'rotate-180' : undefined} size={16} aria-hidden="true" />
+                aria-expanded={expanded} aria-controls={extra} style={{ touchAction: 'manipulation' }} {...disclose}>
+                {expanded ? '收起' : '展开更多'} {expanded ? <ChevronUp data-chevron="up" size={16} aria-hidden="true" /> : <ChevronDown data-chevron="down" size={16} aria-hidden="true" />}
             </button>}
         </section>
     );

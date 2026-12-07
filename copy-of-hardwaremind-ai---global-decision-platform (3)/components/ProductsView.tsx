@@ -1,12 +1,14 @@
+import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { displayPrice, marketDateLabel, newestFirst, sourceLink, verifiedMarketLabel, type RuntimeCard } from '../data/editorialRuntime';
 import { canSpotlightDiscovery, compareDiscoveryDates, discoveryEventDate } from '../data/discoveryCatalog';
 import './DetailLayout.css';
 import { ArrowLeft } from 'lucide-react';
 import './DiscoveryGrid.css';
+import { IndustryCover } from './IndustryCover';
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { Search, ChevronRight, X, ChevronDown, ChevronUp, ArrowUpDown, CheckSquare, Square, SlidersHorizontal, Cpu, Home, Gamepad2, Watch, HeartPulse, Speaker, Camera, LayoutGrid, Bot, Sprout, Sparkles, Car, Factory, Zap, GraduationCap, Store, Shield, Dumbbell, UtensilsCrossed, Briefcase, Leaf, PawPrint } from 'lucide-react';
 import { clsx } from 'clsx';
-import { Product, AivaRiskLevel, PRODUCT_TYPES, ProductTypeId, matchesProductType, countProductsByType, pickTypeCover } from '../data';
+import { Product, AivaRiskLevel, PRODUCT_TYPES, ProductTypeId, matchesProductType, countProductsByType } from '../data';
 import { ProductCard } from './ProductCard';
 import { GlassmorphicCard } from './GlassmorphicCard';
 import { useTheme } from '../ThemeContext';
@@ -24,6 +26,7 @@ interface ProductsViewProps {
     activeCategory: string;
     setActiveCategory: (category: string) => void;
     searchQuery: string;
+    submittedQuery?: string;
     setSearchQuery: (query: string) => void;
     handleSearch: (e?: React.FormEvent) => void;
     isSearching: boolean;
@@ -58,6 +61,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     activeCategory,
     setActiveCategory,
     searchQuery,
+    submittedQuery = '',
     setSearchQuery,
     handleSearch,
     isSearching,
@@ -92,7 +96,6 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
         stages: [],
         survivalRateRange: null
     });
-    const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
     const [showSortMenu, setShowSortMenu] = useState(false);
     const [batchMode, setBatchMode] = useState(false);
     const [productsLoaded, setProductsLoaded] = useState(false);
@@ -146,7 +149,6 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
             PRODUCT_TYPES.map((type) => ({
                 type,
                 count: countProductsByType(products, type),
-                cover: pickTypeCover(products, type),
             })),
         [products]
     );
@@ -220,35 +222,40 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                     return (b.survivalRate ?? 0) - (a.survivalRate ?? 0);
                 case 'latest':
                 default:
-                    return compareDiscoveryDates(a, b);
+                    return submittedQuery.trim() ? 0 : compareDiscoveryDates(a, b);
             }
         });
 
         return filtered;
-    }, [products, filters, sortBy, selectedType, activeCategory, categories]);
+    }, [products, filters, sortBy, selectedType, activeCategory, categories, submittedQuery]);
 
     useEffect(() => {
         setVisibleCount(12);
-    }, [selectedTypeId, sortBy, filters, searchQuery]);
+    }, [selectedTypeId, sortBy, filters, submittedQuery]);
 
     // Personalized recommendations
     const { recommendations } = usePersonalizedRecommendations(products, userPersona);
 
     // Spotlight remains the newest eligible card regardless of manual list sorting.
     const spotlightProduct = useMemo(() => {
-        if (searchQuery) return null;
+        if (submittedQuery.trim()) return null;
         return filteredAndSortedProducts.filter(canSpotlightDiscovery).sort(compareDiscoveryDates)[0] ?? null;
-    }, [filteredAndSortedProducts, searchQuery]);
+    }, [filteredAndSortedProducts, submittedQuery]);
     const spotlightDate = spotlightProduct ? discoveryEventDate(spotlightProduct) : undefined;
 
+    const pageSize = 12 + (spotlightProduct ? 1 : 0);
+    const expandedProducts = visibleCount > 12;
+    const toggleProductRows = useDisclosureActivation(() => setVisibleCount(count => count > 12 ? 12 : 24));
+    const toggleIndustry = useDisclosureActivation(() => setTypesExpanded(value => !value));
+    const shownProductCount = Math.min(filteredAndSortedProducts.length, visibleCount + (spotlightProduct ? 1 : 0));
     const gridProducts = useMemo(() => {
         const rest = spotlightProduct
             ? filteredAndSortedProducts.filter(p => p.id !== spotlightProduct.id)
             : filteredAndSortedProducts;
-        return rest.slice(0, Math.max(0, visibleCount - (spotlightProduct ? 1 : 0)));
+        return rest.slice(0, visibleCount);
     }, [filteredAndSortedProducts, spotlightProduct, visibleCount]);
 
-    const hasMoreProducts = filteredAndSortedProducts.length > visibleCount;
+    const hasMoreProducts = filteredAndSortedProducts.length > pageSize;
 
     const typeIconMap: Record<ProductTypeId, React.ReactNode> = {
         all: <LayoutGrid size={16} />,
@@ -305,11 +312,10 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     // 澶勭悊鎼滅储
     const handleSearchSubmit = useCallback((e?: React.FormEvent) => {
         if (e) e.preventDefault();
-        if (searchQuery.trim()) {
-            storageService.addSearchHistory(searchQuery.trim());
-            handleSearch(e);
-        }
+        if (searchQuery.trim()) storageService.addSearchHistory(searchQuery.trim());
+        handleSearch(e);
     }, [searchQuery, handleSearch]);
+    const activateProductSearch = useDisclosureActivation(() => handleSearchSubmit(), true);
 
     const clearAllFilters = () => {
         // 淇濆瓨褰撳墠绛涢€夌姸鎬佺敤浜庢挙閿€
@@ -400,7 +406,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     );
 
     const EmptyState = () => {
-        const hasSearchQuery = searchQuery.trim().length > 0;
+        const hasSearchQuery = submittedQuery.trim().length > 0;
         const suggestions = hasSearchQuery ? [
             isZh ? '尝试更通用的关键词' : 'Try more general keywords',
             isZh ? '检查拼写是否正确' : 'Check spelling',
@@ -552,6 +558,20 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                             : 'Pick a type first — digital, home, play — then browse what matters.'}
                     </p>
                 </div>
+
+                <form role="search" aria-label={isZh ? '新品搜索' : 'Product search'}
+                    onSubmit={handleSearchSubmit} className="mt-6 flex max-w-xl gap-2">
+                    <input type="search" enterKeyHint="search" value={searchQuery}
+                        aria-label={isZh ? '搜索新品名称或型号' : 'Search product names or models'}
+                        placeholder={isZh ? '输入品牌、产品名或型号' : 'Enter a brand, product or model'}
+                        onChange={event => setSearchQuery(event.target.value)}
+                        onKeyDown={event => { if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault(); }}
+                        className={clsx("h-11 min-w-0 flex-1 rounded-lg border px-3 text-sm", isDark ? "border-white/20 bg-zinc-900 text-white" : "border-zinc-300 bg-white text-zinc-900")} />
+                    <button type="submit" style={{ touchAction: 'manipulation' }} {...activateProductSearch} aria-label={isZh ? '搜索新品' : 'Search products'}
+                        className={clsx("grid h-11 w-11 shrink-0 place-items-center rounded-lg", isDark ? "bg-white text-black" : "bg-zinc-900 text-white")}><Search size={18} aria-hidden="true" /></button>
+                    {submittedQuery && <button type="button" onClick={() => { setSearchQuery(''); navigate('/products'); }}
+                        className={clsx("h-11 shrink-0 rounded-lg px-2 text-sm", isDark ? "text-white" : "text-zinc-900")}>{isZh ? '清除' : 'Clear'}</button>}
+                </form>
             </header>
 
             {/* Industry gallery — premium collapsible strip */}
@@ -606,7 +626,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                 </span>
                                 <button
                                     type="button"
-                                    onClick={() => setTypesExpanded((v) => !v)}
+                                    style={{ touchAction: 'manipulation' }} {...toggleIndustry}
                                     className={clsx(
                                         "group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-medium transition-all duration-300",
                                         isDark
@@ -619,8 +639,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                         ? (isZh ? '收起展廊' : 'Collapse')
                                         : (isZh ? '展开全部行业' : 'Expand industries')}
                                     {typesExpanded
-                                        ? <ChevronUp size={14} className="transition-transform group-hover:-translate-y-0.5" />
-                                        : <ChevronDown size={14} className="transition-transform group-hover:translate-y-0.5" />}
+                                        ? <ChevronUp size={14} aria-hidden="true" data-chevron="up" className="transition-transform group-hover:-translate-y-0.5" />
+                                        : <ChevronDown size={14} aria-hidden="true" data-chevron="down" className="transition-transform group-hover:translate-y-0.5" />}
                                 </button>
                             </div>
                         </div>
@@ -649,13 +669,13 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                     : "border-black/10 bg-gradient-to-b from-white/70 via-[#f5f5f7]/80 to-white/60"
                             )}>
                                 <div className={clsx(
-                                    "pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-20",
+                                    "pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-14 z-20",
                                     isDark
                                         ? "bg-gradient-to-r from-black via-black/80 to-transparent"
                                         : "bg-gradient-to-r from-[#f5f5f7] via-[#f5f5f7]/90 to-transparent"
                                 )} />
                                 <div className={clsx(
-                                    "pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-20",
+                                    "pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-14 z-20",
                                     isDark
                                         ? "bg-gradient-to-l from-black via-black/80 to-transparent"
                                         : "bg-gradient-to-l from-[#f5f5f7] via-[#f5f5f7]/90 to-transparent"
@@ -708,7 +728,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                             prefersReducedMotion && "overflow-x-auto hide-scrollbar"
                                         )}
                                     >
-                                        {(prefersReducedMotion ? typeStats : [...typeStats, ...typeStats]).map(({ type, count, cover }, idx) => {
+                                        {(prefersReducedMotion ? typeStats : [...typeStats, ...typeStats]).map(({ type, count }, idx) => {
                                             const active = selectedTypeId === type.id;
                                             const label = isZh ? type.labelZh : type.labelEn;
                                             return (
@@ -716,39 +736,22 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                     key={`a-${type.id}-${idx}`}
                                                     type="button"
                                                     onClick={() => setSelectedTypeId(type.id)}
+                                                    aria-pressed={active}
                                                     className={clsx(
-                                                        "group relative shrink-0 overflow-hidden text-left transition-all duration-500",
+                                                        "industry-tile group relative shrink-0 overflow-hidden text-left transition-all duration-500",
                                                         "w-[200px] sm:w-[240px] h-[128px] sm:h-[148px] rounded-[22px]",
                                                         active ? "scale-[1.02]" : "hover:scale-[1.015]"
                                                     )}
                                                     style={{
+                                                        '--industry-tile-accent': type.accent,
                                                         boxShadow: active
                                                             ? `0 18px 50px ${type.accent}35, inset 0 0 0 1px rgba(255,255,255,0.22)`
                                                             : (isDark
                                                                 ? 'inset 0 0 0 1px rgba(255,255,255,0.10)'
                                                                 : 'inset 0 0 0 1px rgba(0,0,0,0.08), 0 10px 30px rgba(0,0,0,0.06)'),
-                                                    }}
+                                                    } as React.CSSProperties}
                                                 >
-                                                    {cover ? (
-                                                        <img
-                                                            src={cover}
-                                                            alt=""
-                                                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-110"
-                                                        />
-                                                    ) : (
-                                                        <div
-                                                            className="absolute inset-0"
-                                                            style={{ background: `linear-gradient(145deg, ${type.accent}66, #111)` }}
-                                                        />
-                                                    )}
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
-                                                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
-                                                    {active && (
-                                                        <div
-                                                            className="absolute inset-0"
-                                                            style={{ background: `linear-gradient(145deg, ${type.accent}55, transparent 55%)` }}
-                                                        />
-                                                    )}
+                                                    <IndustryCover id={type.id} accent={type.accent} isZh={isZh} />
                                                     <div
                                                         className="absolute top-0 left-0 right-0 h-[2px]"
                                                         style={{ background: `linear-gradient(90deg, transparent, ${type.accent}, transparent)` }}
@@ -761,13 +764,13 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                             >
                                                                 {typeIconMap[type.id]}
                                                             </span>
-                                                            <span className="text-[10px] tracking-[0.16em] uppercase text-white/55 tabular-nums">
+                                                            <span className="industry-tile__count text-[10px] tabular-nums">
                                                                 {String(count).padStart(2, '0')}
                                                             </span>
                                                         </div>
                                                         <div>
                                                             <p className="text-[15px] sm:text-base font-semibold text-white tracking-tight">{label}</p>
-                                                            <p className="mt-1 text-[10px] tracking-[0.2em] uppercase text-white/45">
+                                                            <p className="mt-1 text-[10px] tracking-[0.14em] uppercase text-white/80">
                                                                 {active ? (isZh ? '当前选中' : 'Selected') : (isZh ? '点击筛选' : 'Select')}
                                                             </p>
                                                         </div>
@@ -786,7 +789,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                 marqueePaused && "is-paused"
                                             )}
                                         >
-                                            {[...typeStats].reverse().concat([...typeStats].reverse()).map(({ type, count, cover }, idx) => {
+                                            {[...typeStats].reverse().concat([...typeStats].reverse()).map(({ type, count }, idx) => {
                                                 const active = selectedTypeId === type.id;
                                                 const label = isZh ? type.labelZh : type.labelEn;
                                                 return (
@@ -794,30 +797,20 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                         key={`b-${type.id}-${idx}`}
                                                         type="button"
                                                         onClick={() => setSelectedTypeId(type.id)}
+                                                        aria-pressed={active}
                                                         className={clsx(
-                                                            "group relative shrink-0 overflow-hidden text-left transition-all duration-500",
+                                                            "industry-tile group relative shrink-0 overflow-hidden text-left transition-all duration-500",
                                                             "w-[180px] sm:w-[210px] h-[110px] sm:h-[124px] rounded-[20px]",
                                                             active ? "scale-[1.02]" : "hover:scale-[1.015]"
                                                         )}
                                                         style={{
+                                                            '--industry-tile-accent': type.accent,
                                                             boxShadow: active
                                                                 ? `0 14px 40px ${type.accent}30, inset 0 0 0 1px rgba(255,255,255,0.2)`
                                                                 : 'inset 0 0 0 1px rgba(255,255,255,0.08)',
-                                                        }}
+                                                        } as React.CSSProperties}
                                                     >
-                                                        {cover ? (
-                                                            <img
-                                                                src={cover}
-                                                                alt=""
-                                                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-110"
-                                                            />
-                                                        ) : (
-                                                            <div
-                                                                className="absolute inset-0"
-                                                                style={{ background: `linear-gradient(145deg, ${type.accent}55, #0a0a0a)` }}
-                                                            />
-                                                        )}
-                                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                                                        <IndustryCover id={type.id} accent={type.accent} isZh={isZh} />
                                                         <div className="relative z-10 h-full p-3.5 flex flex-col justify-between">
                                                             <div className="flex items-center justify-between">
                                                                 <span
@@ -826,7 +819,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                                 >
                                                                     {typeIconMap[type.id]}
                                                                 </span>
-                                                                <span className="text-[10px] text-white/50 tabular-nums">{count}</span>
+                                                                <span className="industry-tile__count text-[10px] tabular-nums">{count}</span>
                                                             </div>
                                                             <p className="text-sm font-medium text-white/95 tracking-tight">{label}</p>
                                                         </div>
@@ -856,7 +849,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                     : "border-black/10 bg-white/70"
                             )}>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2.5 sm:gap-3">
-                                    {typeStats.map(({ type, count, cover }, i) => {
+                                    {typeStats.map(({ type, count }, i) => {
                                         const active = selectedTypeId === type.id;
                                         const label = isZh ? type.labelZh : type.labelEn;
                                         const desc = isZh ? type.descZh : type.descEn;
@@ -865,8 +858,9 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                 key={type.id}
                                                 type="button"
                                                 onClick={() => setSelectedTypeId(type.id)}
+                                                aria-pressed={active}
                                                 className={clsx(
-                                                    "group relative overflow-hidden rounded-2xl text-left border transition-all duration-500",
+                                                    "industry-tile group relative overflow-hidden rounded-2xl text-left border transition-all duration-500",
                                                     "min-h-[118px] sm:min-h-[132px]",
                                                     active
                                                         ? "border-transparent scale-[1.02]"
@@ -875,31 +869,14 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                             : "border-black/10 hover:border-black/18")
                                                 )}
                                                 style={{
+                                                    '--industry-tile-accent': type.accent,
                                                     animationDelay: `${Math.min(i, 18) * 30}ms`,
                                                     boxShadow: active
                                                         ? `0 16px 40px ${type.accent}30`
                                                         : undefined,
-                                                }}
+                                                } as React.CSSProperties}
                                             >
-                                                {cover ? (
-                                                    <img
-                                                        src={cover}
-                                                        alt=""
-                                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                                    />
-                                                ) : (
-                                                    <div
-                                                        className="absolute inset-0"
-                                                        style={{ background: `linear-gradient(145deg, ${type.accent}60, #111)` }}
-                                                    />
-                                                )}
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/15" />
-                                                {active && (
-                                                    <div
-                                                        className="absolute inset-0"
-                                                        style={{ background: `linear-gradient(145deg, ${type.accent}50, transparent 60%)` }}
-                                                    />
-                                                )}
+                                                <IndustryCover id={type.id} accent={type.accent} isZh={isZh} />
                                                 <div
                                                     className="absolute top-0 inset-x-0 h-px"
                                                     style={{ background: `linear-gradient(90deg, transparent, ${type.accent}, transparent)` }}
@@ -912,13 +889,13 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                         >
                                                             {typeIconMap[type.id]}
                                                         </span>
-                                                        <span className="text-[10px] tracking-[0.14em] uppercase text-white/55 tabular-nums">
+                                                        <span className="industry-tile__count text-[10px] tabular-nums">
                                                             {String(count).padStart(2, '0')}
                                                         </span>
                                                     </div>
                                                     <div>
                                                         <p className="text-base font-semibold text-white tracking-tight">{label}</p>
-                                                        <p className="text-[11px] text-white/60 font-light mt-0.5 line-clamp-1">{desc}</p>
+                                                        <p className="text-[11px] text-white/85 mt-0.5 line-clamp-1 max-w-[80%]">{desc}</p>
                                                     </div>
                                                 </div>
                                             </button>
@@ -1020,6 +997,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                     key={type.id}
                                                     type="button"
                                                     onClick={() => setSelectedTypeId(type.id)}
+                                                    aria-pressed={active}
                                                     className={clsx(
                                                         "px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all border inline-flex items-center gap-1.5",
                                                         active
@@ -1071,6 +1049,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                 setShowSortMenu(!showSortMenu);
                                                 setShowFilters(false);
                                             }}
+                                            aria-expanded={showSortMenu}
                                             onBlur={() => setTimeout(() => setShowSortMenu(false), 200)}
                                             className={clsx(
                                                 "px-3 py-2 rounded-full text-xs font-medium transition-all border inline-flex items-center gap-2",
@@ -1088,7 +1067,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                  sortBy === 'survival-high' ? (isZh ? '本土化' : 'Localization') :
                                                  sortBy === 'name-asc' ? 'A-Z' : 'Z-A'}
                                             </span>
-                                            <ChevronDown size={12} className={clsx("transition-transform", showSortMenu && "rotate-180")} />
+                                            {showSortMenu ? <ChevronUp size={12} aria-hidden="true" data-chevron="up" /> : <ChevronDown size={12} aria-hidden="true" data-chevron="down" />}
                                         </button>
                                         {showSortMenu && (
                                             <div className={clsx(
@@ -1122,28 +1101,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                         )}
                                     </div>
 
-                                    <div className="relative w-full sm:w-56">
-                                        <form onSubmit={handleSearchSubmit}>
-                                            <input
-                                                type="text"
-                                                value={searchQuery}
-                                                onChange={(e) => {
-                                                    setSearchQuery(e.target.value);
-                                                    setShowSearchSuggestions(true);
-                                                }}
-                                                onFocus={() => setShowSearchSuggestions(true)}
-                                                onBlur={() => setTimeout(() => setShowSearchSuggestions(false), 200)}
-                                                placeholder={t('search_placeholder')}
-                                                className={clsx(
-                                                    "w-full border rounded-full py-2 pl-9 pr-4 text-xs focus:outline-none transition-all",
-                                                    isDark
-                                                        ? "bg-white/5 border-white/10 text-white focus:border-white/30"
-                                                        : "bg-white border-black/10 text-black focus:border-black/30"
-                                                )}
-                                            />
-                                            <Search size={14} className={clsx("absolute left-3 top-2.5", isDark ? "text-white/35" : "text-black/35")} />
-                                        </form>
-                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -1384,15 +1342,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                     </div>
                 ) : gridProducts.length === 0 && !spotlightProduct ? (
                     <EmptyState />
-                ) : gridProducts.length === 0 ? (
-                    <div className={clsx(
-                        "py-16 text-center text-sm font-light",
-                        isDark ? "text-white/40" : "text-black/40"
-                    )}>
-                        {isZh ? '当前筛选下暂无更多产品' : 'No more products for this filter'}
-                    </div>
-                ) : (
-                    <div className="aiva-discovery-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+                ) : gridProducts.length === 0 ? null : (
+                    <div id="discovery-product-cards" data-fill-grid="" className="aiva-discovery-grid aiva-fill-row aiva-fill-row-products">
                         {gridProducts.map((product) => {
                             const isFavoriteItem = favorites.some(p => p.id === product.id);
                             const isSelectedItem = selectedProducts.some(p => p.id === product.id);
@@ -1422,21 +1373,30 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                 )}
 
                 {hasMoreProducts && !isSearching && (
-                    <div className="flex justify-center pt-4 pb-8">
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-4 pb-8">
                         <button
                             type="button"
-                            onClick={() => setVisibleCount((n) => n + 12)}
+                            aria-expanded={expandedProducts}
+                            aria-controls="discovery-product-cards"
+                            style={{ touchAction: 'manipulation' }} {...toggleProductRows}
                             className={clsx(
-                                "px-6 py-2.5 rounded-full text-sm font-medium border transition-all",
+                                "inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium border transition-all",
                                 isDark
                                     ? "border-white/15 text-white/80 hover:bg-white/5 hover:text-white"
                                     : "border-black/15 text-black/80 hover:bg-black/5 hover:text-black"
                             )}
                         >
-                            {isZh
-                                ? `继续浏览（还有 ${filteredAndSortedProducts.length - visibleCount} 款）`
-                                : `Show more (${filteredAndSortedProducts.length - visibleCount} left)`}
+                            {expandedProducts ? (isZh ? '收起' : 'Show less') : isZh
+                                ? `展开更多（还有 ${filteredAndSortedProducts.length - pageSize} 款）`
+                                : `Show more (${filteredAndSortedProducts.length - pageSize} left)`}
+                            {expandedProducts ? <ChevronUp size={16} aria-hidden="true" data-chevron="up" /> : <ChevronDown size={16} aria-hidden="true" data-chevron="down" />}
                         </button>
+                        {expandedProducts && shownProductCount < filteredAndSortedProducts.length && <button
+                            type="button" className={clsx("inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm",
+                              isDark ? "border-white/15 text-white" : "border-black/15 text-black")}
+                            onClick={() => setVisibleCount(count => count + 12)}>
+                            {isZh ? '再看更多' : 'Show next'} <ChevronDown size={16} aria-hidden="true" data-chevron="down" />
+                        </button>}
                     </div>
                 )}
             </div>

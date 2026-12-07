@@ -257,8 +257,3 @@ export const matchesProductType = (product: Product, type: ProductTypeDef): bool
 
 export const countProductsByType = (products: Product[], type: ProductTypeDef): number =>
   products.filter((p) => matchesProductType(p, type)).length;
-
-export const pickTypeCover = (products: Product[], type: ProductTypeDef): string | null => {
-  const match = products.find((p) => matchesProductType(p, type) && p.imageUrl);
-  return match?.imageUrl || products[0]?.imageUrl || null;
-};
