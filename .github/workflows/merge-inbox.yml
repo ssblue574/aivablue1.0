@@ -4,6 +4,7 @@ name: merge-inbox
 # 闸门不过的稿子被挪到 data/inbox/rejected/ 并附 .reason.txt，不会阻断其它合格稿。
 # 没文件时只做一次轻量检查，不装依赖、不提交。
 # 合并提交固定带 [skip netlify]：入箱只改运行库，不烧发布额度。
+# push 带重试：与 apply-patch 等其它工作流同时写 main 时，后到者 rebase 后再推，避免一次失手就丢一整天。
 
 on:
   push:
@@ -64,12 +65,20 @@ jobs:
       - name: Commit and push
         if: always()
         run: |
+          set -uo pipefail
           git config user.name "aiva-bot"
           git config user.email "aiva-bot@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "没有变更，跳过提交"
-          else
-            git commit -m "content: 自动合并 data/inbox 待审内容 [skip netlify]"
-            git push
+            exit 0
           fi
+          git commit -m "content: 自动合并 data/inbox 待审内容 [skip netlify]"
+          for attempt in 1 2 3; do
+            if git push; then echo "push ok (attempt $attempt)"; exit 0; fi
+            echo "push 被拒（第 $attempt 次），rebase 后重试"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            sleep 5
+          done
+          echo "::error::push 连续失败，本次合并未入库"
+          exit 1
