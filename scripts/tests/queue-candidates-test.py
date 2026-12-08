@@ -87,6 +87,33 @@ class QueueCandidates(unittest.TestCase):
             with self.subTest(doc=doc), self.assertRaises(ValueError):
                 mod.collect_xml(doc, SITE, DAY)
 
+    def test_classic_uses_explicit_event_date_on_the_same_calendar_anniversary(self):
+        classic = {**SITE, "channel": "classic", "accept": r"\b(?:invented|launched)\b"}
+        doc = rss(
+            item("Archive: a device launched on December 8, 1985", "https://official.example/archive"),
+            item("Archive: Lab invented a device", "https://official.example/no-historic-date"),
+            item("Archive: a device launched on 7 December 1985", "https://official.example/not-today"),
+            item("Archive: a device launched on 8 December 1985 and 8 December 1986",
+                 "https://official.example/ambiguous"),
+            item("Archive: a device launched on 2026-12-08", "https://official.example/not-historic"),
+            item("Archive: a device launched on 1981-12-08?", "https://official.example/question"),
+        )
+        [row] = mod.collect_xml(doc, classic, DAY)
+        self.assertEqual(row["occurredAt"], "1985-12-08")
+        self.assertEqual(row["eventType"], "archival-reference")
+        self.assertEqual(row["sourceUrl"], "https://official.example/archive")
+
+    def test_classic_accepts_full_temporal_metadata_not_feed_dates(self):
+        classic = {**SITE, "channel": "classic", "accept": r"\b(?:invented|launched)\b"}
+        feed = rss(
+            item("Archive: Lab invented a device", "https://official.example/dated").replace(
+                "</item>", '<dcterms:temporal xmlns:dcterms="http://purl.org/dc/terms/">'
+                '1968-12-08</dcterms:temporal></item>'),
+            item("Archive: Lab launched a device", "https://official.example/updated-only"),
+        )
+        [row] = mod.collect_xml(feed, classic, DAY)
+        self.assertEqual(row["occurredAt"], "1968-12-08")
+
     def test_dedup_atomic_rerun_and_partial_source_failure(self):
         doc = rss(
             item("Lab launches a tool", "https://official.example/tool?utm_source=new"),

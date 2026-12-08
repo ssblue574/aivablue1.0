@@ -77,6 +77,15 @@ function judge(item, { config, known, today, seen }) {
   if (!item.occurredAt || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.occurredAt))) return { ok: false, reason: '缺 occurredAt' };
   const age = daysBetween(item.occurredAt, today);
   const maxAge = config.limits.maxAgeDays[channel] ?? 7;
+  // Dated snapshots are retained. Only an explicit archive candidate whose
+  // historical anniversary matches today belongs to the "on this day" queue.
+  if (channel === 'classic' && item.eventType === 'archival-reference') {
+    const event = String(item.occurredAt);
+    if (!Number.isFinite(age) || new Date(event).toISOString().slice(0, 10) !== event
+        || event.slice(0, 4) >= today.slice(0, 4) || event.slice(5) !== today.slice(5)) {
+      return { ok: false, reason: '档案史实日期不对应今日' };
+    }
+  }
   if (channel !== 'classic' && (age < 0 || age > maxAge)) return { ok: false, reason: `超出时间窗（${age} 天，上限 ${maxAge}）` };
 
   const sources = Array.isArray(item.sources) ? item.sources.filter((s) => typeof s === 'string' && /^https?:\/\//.test(s)) : [];

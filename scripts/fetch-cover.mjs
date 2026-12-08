@@ -198,7 +198,7 @@ const possibleGeneric = u => {
   catch { return true; }
 };
 
-export async function probeCover(entry, { request=requestPublic }={}) {
+export async function probeCover(entry, { request=requestPublic, acceptCandidate=()=>true }={}) {
   const attempts=[], handled=new Set(), homes=new Map();
   const signal=AbortSignal.timeout(60_000);
   const sourceUrls=[entry.sourceUrl,...asArray(entry.verifiedSources).map(v => typeof v==='string'?v:v?.url)];
@@ -238,8 +238,10 @@ export async function probeCover(entry, { request=requestPublic }={}) {
       if (!candidates.length) attempts.push({source,reason:'未找到 OG/Twitter 图片'});
       for (const candidate of candidates) {
         try {
+          if (!acceptCandidate(candidate)) throw new Error('候选图不是指定的档案实物');
           if (possibleGeneric(candidate)) throw new Error('疑似默认分享图或占位图');
           const image=await get(candidate,'image');
+          if (!acceptCandidate(image.url)) throw new Error('重定向后的图片不是指定的档案实物');
           if (possibleGeneric(image.url)) throw new Error('最终链接疑似默认分享图');
           if (!mime(image,/^(image\/(?:jpeg|jpg|png|webp|gif)|application\/octet-stream)$/i)) throw new Error('响应不是支持的图片格式');
           const size=dimensions(image.bytes);

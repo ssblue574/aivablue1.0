@@ -79,3 +79,10 @@ startup 额外必填：`founded`、`location`、`customerType`、`stage`；核�
 ## 入箱与发布分开
 
 合并器的每次实际提交均带 `[skip netlify]`；没有变更就不提交。入库成功不表示已经上线，正式站目前只在批准后通过手动 Netlify Hook 发布，21:00 发布排程未开启。测试样本不得进入真实入箱。
+
+
+# 封面预检与送审
+
+`node scripts/stage-draft.mjs <候选稿.json> [--dry-run]` 接受单个对象或非空数组。经典候选提供 `sourceUrl`（史实）、`coverArchiveUrl`（档案文件页）、预选的 `imageSourceUrl`（同一档案实物图）、`reviewVersion`，另附图注、作者及使用依据。只从指定档案页查 OG/Twitter 图；接受对应 Commons 原图或同一文件的缩图，但不会用旁边其他图片替换。候选未获合格封面时保留原始内容，写 `imageStatus: "needs-image"`、退出码 2、整批不进入待审。可用结果写进 `data/inbox/pending-review/`，给出每张稿的 SHA-256；同 ID/版本内容不覆盖。
+
+`pending-review/` 是人工待审，不会被根目录自动校验或合并。脚本不写审批、运行库或任何图片，只保存审核所需的经过验证的图来源。图片可下载不等于已授权，剪裁、重新编码、自托管与页面校验属正式验收。未准备同款站内 WebP 或未验收时不要推进正式入口。审核人同意准确版本后，从仓库根运行 `node scripts/approve-classic.mjs data/inbox/pending-review/<ID>-<版本>.json --sha <回执哈希>`。这一步由人亲自执行；之后再把同一份原样稿移动至 `data/inbox/` 根目录提交，走既有校验/合并。不用 `stage-draft` 替代审批，不自动发布。
