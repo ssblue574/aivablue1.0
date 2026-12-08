@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-08",
+  "runs": [
+    {
+      "at": "2026-12-08T10:49:02.359+08:00",
+      "stage": "plan",
+      "action": "no-change",
+      "method": "none",
+      "reason": "线上与主库一致，今天不需要发布",
+      "hookConfigured": true,
+      "live": {
+        "cards": 205,
+        "articles": 48,
+        "classics": 61
+      },
+      "liveFp": "2cf794f6d8fe"
+    }
+  ],
+  "main": {
+    "counts": {
+      "cards": 205,
+      "articles": 48,
+      "classics": 61
+    },
+    "fp": "2cf794f6d8fe"
+  },
+  "mainSha": "6084d8a26884ea8640958209063a6568c890355a"
+}
