@@ -83,7 +83,11 @@ def article_url(entry, hosts):
 
 
 def collect_xml(xml, source, day):
-    if re.search(br"<!\s*(?:DOCTYPE|ENTITY)\b", xml, flags=re.I):
+    # A feed may include a literal HTML document in CDATA (for example NASA Science).
+    # Ignore comments/CDATA only for the declaration check; parse the original XML.
+    # Reject NUL-encoded XML rather than letting an alternate encoding hide a DTD.
+    markup = re.sub(br"<!--.*?-->|<!\[CDATA\[.*?\]\]>", b"", xml, flags=re.S)
+    if b"\0" in xml or re.search(br"<!\s*(?:DOCTYPE|ENTITY)\b", markup, flags=re.I):
         raise ValueError("DTD/entity declarations are not allowed")
     root = ET.fromstring(xml)
     root_type = local_name(root.tag).lower()

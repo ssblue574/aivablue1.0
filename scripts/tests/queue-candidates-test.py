@@ -65,6 +65,15 @@ class QueueCandidates(unittest.TestCase):
         [row] = mod.collect_xml(doc, SITE, DAY)
         self.assertEqual(row["sourceUrl"], "https://official.example/actual?id=3")
 
+    def test_literal_html_in_cdata_is_ignored_but_xml_dtd_is_rejected(self):
+        item_xml = item("Lab publishes results", "https://official.example/results")
+        item_xml = item_xml.replace("THIS BODY MUST NEVER BE STORED, including predictions.",
+                                  "<![CDATA[<!DOCTYPE html><p>Do not store HTML.</p>]]>")
+        feed = rss(item_xml)
+        self.assertEqual(len(mod.collect_xml(feed, SITE, DAY)), 1)
+        with self.assertRaises(ValueError):
+            mod.collect_xml(b"<!DOCTYPE rss>" + feed, SITE, DAY)
+
     def test_untrusted_markup_not_a_feed(self):
         for doc in (b"<html />", b"<rss />", b"<!DOCTYPE rss><rss />"):
             with self.subTest(doc=doc), self.assertRaises(ValueError):
