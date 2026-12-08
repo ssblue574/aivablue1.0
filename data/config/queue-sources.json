@@ -36,5 +36,78 @@
       "science.nasa.gov"
     ],
     "accept": "\\b(?:publish\\w*|first images|announc\\w*|launch\\w*|complet\\w*|arriv\\w*|releas\\w*)\\b"
+  },
+  {
+    "name": "Microsoft Research",
+    "channel": "intel",
+    "feed": "https://www.microsoft.com/en-us/research/feed/",
+    "hosts": [
+      "www.microsoft.com"
+    ],
+    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b"
+  },
+  {
+    "name": "Mozilla Hacks",
+    "channel": "intel",
+    "feed": "https://hacks.mozilla.org/feed/",
+    "hosts": [
+      "hacks.mozilla.org"
+    ],
+    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b"
+  },
+  {
+    "name": "Samsung Global Newsroom",
+    "channel": "product",
+    "feed": "https://news.samsung.com/global/category/press-resources/press-release/feed",
+    "hosts": [
+      "news.samsung.com"
+    ],
+    "accept": "\\b(?:introduces|introducing|unveils|releases|launches|now available|begins shipping)\\b"
+  },
+  {
+    "name": "Raspberry Pi News",
+    "channel": "product",
+    "feed": "https://www.raspberrypi.com/feed/",
+    "hosts": [
+      "www.raspberrypi.com"
+    ],
+    "accept": "\\b(?:introduces|introducing|unveils|releases|launches|now available|begins shipping)\\b"
+  },
+  {
+    "name": "Y Combinator",
+    "channel": "startup",
+    "feed": "https://www.ycombinator.com/blog/rss.xml",
+    "hosts": [
+      "www.ycombinator.com"
+    ],
+    "accept": "\\b(?:raises|raised|funding round|seed round|series [a-e] funding|acquires|acquired|announces (?:a )?(?:partnership|pilot|investment)|deploys)\\b"
+  },
+  {
+    "name": "Microsoft for Startups",
+    "channel": "startup",
+    "feed": "https://www.microsoft.com/en-us/startups/blog/feed/",
+    "hosts": [
+      "www.microsoft.com"
+    ],
+    "accept": "\\b(?:raises|raised|funding round|seed round|series [a-e] funding|acquires|acquired|announces (?:a )?(?:partnership|pilot|investment)|deploys)\\b"
+  },
+  {
+    "name": "Computer History Museum Archive",
+    "channel": "classic",
+    "feed": "https://computerhistory.org/feed/",
+    "hosts": [
+      "computerhistory.org",
+      "www.computerhistory.org"
+    ],
+    "accept": "\\b(?:history|archive|collection|exhibit|invent(?:ed|ion)|first|built|launch(?:ed)?|found(?:ed|ing)|unveil(?:ed)?|patent(?:ed)?|introduc(?:ed|tion)|publishe?d|open(?:ed)?)\\b"
+  },
+  {
+    "name": "Science Museum Collections and Objects",
+    "channel": "classic",
+    "feed": "https://blog.sciencemuseum.org.uk/category/collections-and-objects/feed/",
+    "hosts": [
+      "blog.sciencemuseum.org.uk"
+    ],
+    "accept": "\\b(?:history|archive|collection|exhibit|invent(?:ed|ion)|first|built|launch(?:ed)?|found(?:ed|ing)|unveil(?:ed)?|patent(?:ed)?|introduc(?:ed|tion)|publishe?d|open(?:ed)?)\\b"
   }
 ]

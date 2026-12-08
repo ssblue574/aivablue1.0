@@ -1,184 +1,213 @@
 #!/usr/bin/env node
 /**
- * 日批发布：比对主库与线上，决定是否触发一次部署，并轮询确认线上已跟上。
- *
- * 只在 GitHub Actions 里跑。两种模式：
- *   --plan  出决策：no-change / wait-only / trigger（method = hook | push）
- *   --wait  轮询线上直到与主库一致，或超时；并把回执写进 data/review/daily/<日期>.json
- *
- * 规矩：
- *   一天最多触发一次。当天已触发过就只等待，不再触发（防止失败反复重试把额度烧完）。
- *   回执的提交消息带 [skip netlify]；触发部署的那次提交不带。
+ * 日批发布：在北京时间当天按回执保留唯一的一次发布机会。
+ * --plan  写决策；--wait  检查读者实际看到的版本；--check-receipt  缺回执时失败。
+ * action: trigger 必须由工作流先持久化再发请求，未知结果不重复触发。
  */
-
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
-const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
+export const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
 const LIVE = 'https://aivablue.netlify.app/editorial-runtime.json';
 const RECEIPT_DIR = 'data/review/daily';
+const SLOTS = { '0 3 * * *': 'cron-03', '0 13 * * *': 'cron-13', '0 19 * * *': 'cron-19' };
 
-const mode = process.argv[2] || '--plan';
-
-function beijingNow() {
-  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00');
-}
-function beijingDate() {
-  return beijingNow().slice(0, 10);
+export function beijingNow(now = Date.now()) {
+  return new Date(now + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00');
 }
 
-/** 只比对「读者能看到什么」：卡、文章、经典的 id 集合与正文有无 */
-function summarize(rt) {
-  const idsOf = (arr) => (Array.isArray(arr) ? arr : []).map((x) => (x && x.id) || '').filter(Boolean).sort();
-  const classics = (Array.isArray(rt.classics) ? rt.classics : [])
-    .filter((c) => c && c.id)
-    .map((c) => `${c.id}:${c.story ? 's' : ''}${Array.isArray(c.specs) && c.specs.length ? 'p' : ''}`)
-    .sort();
-  const body = { cards: idsOf(rt.cards), articles: idsOf(rt.articles), classics };
+export function runContext(env = process.env, now = Date.now()) {
+  const date = env.RELEASE_DATE || beijingNow(now).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+      new Date(date).toISOString().slice(0, 10) !== date) throw new Error('非法的北京时间日期');
+  const schedule = (env.RELEASE_SCHEDULE || '').trim().replace(/\s+/g, ' ');
+  if (schedule && !Object.hasOwn(SLOTS, schedule)) throw new Error('未知日批时段');
   return {
-    counts: { cards: body.cards.length, articles: body.articles.length, classics: body.classics.length },
-    fp: createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12),
+    date, slot: schedule ? SLOTS[schedule] : 'manual',
+    runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
+    mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
+    verifyOnly: env.RELEASE_VERIFY_ONLY === 'true',
   };
 }
 
-async function readLocal() {
-  return summarize(JSON.parse(await fsp.readFile(RUNTIME, 'utf8')));
+/** 保留既有发布比对规则。 */
+export function summarize(rt) {
+  if (!rt || !['cards', 'articles', 'classics'].every((key) => Array.isArray(rt[key]))) {
+    throw new Error('运行库缺少 cards、articles 或 classics');
+  }
+  const idsOf = (arr) => arr.map((x) => (x && x.id) || '').filter(Boolean).sort();
+  const classics = rt.classics.filter((c) => c && c.id)
+    .map((c) => c.id + ':' + (c.story ? 's' : '') + (Array.isArray(c.specs) && c.specs.length ? 'p' : '')).sort();
+  const body = { cards: idsOf(rt.cards), articles: idsOf(rt.articles), classics };
+  return { counts: { cards: body.cards.length, articles: body.articles.length, classics: body.classics.length },
+    fp: createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12) };
+}
+function receiptPath(date) {
+  return path.join(RECEIPT_DIR, date + '.json');
+}
+export function hasPlanningReceipt(receipt, context = {}) {
+  if (!receipt?.runs?.some((r) => r.stage === 'plan')) return false;
+  if (!context.runId) return true;
+  return receipt.runs.some((r) => r.runId === context.runId && r.attempt === context.attempt &&
+    (r.stage === 'plan' || (r.stage === 'verify' && r.action === 'already-ran')));
 }
 
+async function readLocal() { return summarize(JSON.parse(await fsp.readFile(RUNTIME, 'utf8'))); }
+
 async function readLive() {
-  const res = await fetch(`${LIVE}?t=${Date.now()}`, {
-    headers: { 'cache-control': 'no-cache', pragma: 'no-cache' },
+  const res = await fetch(LIVE + '?t=' + Date.now(), {
+    headers: { 'cache-control': 'no-cache', pragma: 'no-cache' }, signal: AbortSignal.timeout(20000),
   });
-  if (!res.ok) throw new Error(`线上运行库 HTTP ${res.status}`);
+  if (!res.ok) throw new Error('线上运行库 HTTP ' + res.status);
   return summarize(await res.json());
 }
 
 async function readReceipt(date) {
-  try {
-    return JSON.parse(await fsp.readFile(path.join(RECEIPT_DIR, `${date}.json`), 'utf8'));
-  } catch {
-    return null;
+  let data;
+  try { data = await fsp.readFile(receiptPath(date), 'utf8'); }
+  catch (err) { if (err.code === 'ENOENT') return null; throw err; }
+  const receipt = JSON.parse(data);
+  if (!receipt || receipt.date !== date || !Array.isArray(receipt.runs)) {
+    throw new Error('回执日期或 runs 格式不正确：' + receiptPath(date));
   }
+  return receipt;
 }
 
 async function writeReceipt(date, data) {
   await fsp.mkdir(RECEIPT_DIR, { recursive: true });
-  await fsp.writeFile(path.join(RECEIPT_DIR, `${date}.json`), JSON.stringify(data, null, 2) + '\n');
-}
-
-function emit(kv) {
-  const lines = Object.entries(kv).map(([k, v]) => `${k}=${v}`).join('\n');
-  process.stdout.write(lines + '\n');
-  if (process.env.GITHUB_OUTPUT) {
-    return fsp.appendFile(process.env.GITHUB_OUTPUT, lines + '\n');
+  const filename = receiptPath(date);
+  const tmp = filename + '.' + process.pid + '.tmp';
+  try {
+    await fsp.writeFile(tmp, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
+    await fsp.rename(tmp, filename);
+  } catch (err) {
+    await fsp.unlink(tmp).catch(() => {});
+    throw err;
   }
 }
 
-async function plan() {
-  const date = beijingDate();
-  const local = await readLocal();
-  const live = await readLive();
-  const receipt = (await readReceipt(date)) || { date, runs: [] };
+async function emit(kv) {
+  const lines = Object.entries(kv).map(([k, v]) => k + '=' + v).join('\n') + '\n';
+  process.stdout.write(lines);
+  if (process.env.GITHUB_OUTPUT) await fsp.appendFile(process.env.GITHUB_OUTPUT, lines);
+}
+function stamp(ctx) {
+  return { at: beijingNow(), slot: ctx.slot, runId: ctx.runId, attempt: ctx.attempt };
+}
 
-  const hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK);
-  const same = local.fp === live.fp;
-  const triggeredToday = receipt.runs.some((r) => r.action === 'trigger');
-
-  let action = 'skip';
-  let method = 'none';
-  let reason = '';
-  if (same) {
-    action = 'no-change';
-    reason = '线上与主库一致，今天不需要发布';
-  } else if (triggeredToday) {
-    action = 'wait-only';
-    reason = '今天已经触发过一次部署，本轮只核对结果，不再触发';
+export async function plan({
+  ctx = runContext(), getLocal = readLocal, getLive = readLive,
+  getReceipt = readReceipt, save = writeReceipt, output = emit,
+  hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK),
+} = {}) {
+  const receipt = (await getReceipt(ctx.date)) || { date: ctx.date, runs: [] };
+  // 优先识别终态：即使线上现在一致、不可读或主库又变了，也不发第二次。
+  const already = receipt.runs.some((r) => r.action === 'trigger');
+  let local, live, err;
+  if (already) {
+    const [loc, remote] = await Promise.allSettled([getLocal(), getLive()]);
+    if (loc.status === 'fulfilled') local = loc.value;
+    if (remote.status === 'fulfilled') live = remote.value;
+    err = [loc, remote].filter((r) => r.status === 'rejected')
+      .map((r) => String(r.reason?.message || r.reason)).join('; ');
   } else {
-    action = 'trigger';
-    method = process.env.NETLIFY_BUILD_HOOK ? 'hook' : 'push';
-    reason = method === 'hook' ? '触发 Netlify Build Hook' : '未配置 Hook，用一次不带 skip 的提交触发部署';
+    [local, live] = await Promise.all([getLocal(), getLive()]);
+  }
+  const same = local && live ? local.fp === live.fp : null;
+  let action, method = 'none', reason;
+  if (already) {
+    action = 'already-ran'; reason = '当天已有 trigger，只核对，不重复部署';
+  } else if (same === true) {
+    action = 'no-change'; reason = '线上与主库一致；后续槽位仍可重新判断';
+  } else if (ctx.verifyOnly) {
+    action = 'verify-only'; reason = '手动只核对模式：发现差异但不部署';
+  } else {
+    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
+    reason = '主库与线上不一致；持久化 trigger 后执行一次';
   }
 
-  receipt.main = { counts: local.counts, fp: local.fp };
-  receipt.mainSha = process.env.GITHUB_SHA || receipt.mainSha || '';
-  receipt.runs = receipt.runs || [];
+  if (local) receipt.main = { counts: local.counts, fp: local.fp };
+  if (ctx.mainSha) receipt.mainSha = ctx.mainSha;
   receipt.runs.push({
-    at: beijingNow(),
-    stage: 'plan',
-    action,
-    method,
-    reason,
-    hookConfigured,
-    live: live.counts,
-    liveFp: live.fp,
+    ...stamp(ctx), stage: already ? 'verify' : 'plan', action, method, reason, hookConfigured,
+    live: live?.counts ?? null, liveFp: live?.fp ?? null, ...(err ? { error: err } : {}),
   });
-  await writeReceipt(date, receipt);
+  await save(ctx.date, receipt);
+  console.log('决定 ' + action + ' / ' + method + ' / ' + ctx.slot + '：' + reason);
+  const result = { action, method, same: same ?? 'unknown', date: ctx.date, slot: ctx.slot, hookConfigured,
+    mainCounts: JSON.stringify(local?.counts ?? null), liveCounts: JSON.stringify(live?.counts ?? null) };
+  await output(result);
+  return result;
+}
 
-  console.log(`主库 ${JSON.stringify(local.counts)} fp=${local.fp}`);
-  console.log(`线上 ${JSON.stringify(live.counts)} fp=${live.fp}`);
-  console.log(`Hook 已配置：${hookConfigured ? 'yes' : 'no'}`);
-  console.log(`决定 ${action} / ${method} —— ${reason}`);
-  await emit({ action, method, same, date, hookConfigured });
+export async function checkReceipt({
+  ctx = runContext(), getReceipt = readReceipt, baseOnly = false,
+} = {}) {
+  const receipt = await getReceipt(ctx.date);
+  if (!hasPlanningReceipt(receipt, baseOnly ? {} : ctx)) {
+    throw new Error('缺少当日有效 plan 或本次运行回执：' + receiptPath(ctx.date));
+  }
+  console.log('当日规划回执存在：' + receiptPath(ctx.date));
+}
+
+async function recordFire(action) {
+  const ctx = runContext();
+  if (!['hook', 'push-fallback', 'dispatch-unknown'].includes(action)) throw new Error('非法触发结果');
+  const receipt = await readReceipt(ctx.date);
+  if (!hasPlanningReceipt(receipt, ctx)) throw new Error('未记规划回执，禁止写触发结果');
+  receipt.runs.push({ ...stamp(ctx), stage: 'fire', action });
+  await writeReceipt(ctx.date, receipt);
 }
 
 async function waitForLive() {
-  const date = beijingDate();
+  const ctx = runContext();
   const local = await readLocal();
-  const before = await readLive();
   const started = Date.now();
   const limitMs = Number(process.env.WAIT_MINUTES || 20) * 60 * 1000;
+  let before, after, ok = false, lastErr = '';
 
-  let after = before;
-  let ok = before.fp === local.fp;
-  let lastErr = '';
-
-  while (!ok && Date.now() - started < limitMs) {
-    await new Promise((r) => setTimeout(r, 30000));
+  do {
     try {
       after = await readLive();
+      before ||= after;
       ok = after.fp === local.fp;
-      console.log(`${beijingNow()} 线上 ${JSON.stringify(after.counts)} fp=${after.fp}${ok ? ' ← 一致' : ''}`);
+      console.log(beijingNow() + ' 线上 ' + JSON.stringify(after.counts) + (ok ? '，已一致' : '，未一致'));
     } catch (e) {
       lastErr = String(e.message || e);
-      console.log(`${beijingNow()} 读取失败：${lastErr}`);
+      console.log(beijingNow() + ' 读取失败：' + lastErr);
     }
-  }
+    if (ok || Date.now() - started >= limitMs) break;
+    await new Promise((resolve) => setTimeout(resolve, Math.min(30000, limitMs - (Date.now() - started))));
+  } while (Date.now() - started < limitMs);
 
   const seconds = Math.round((Date.now() - started) / 1000);
-  const receipt = (await readReceipt(date)) || { date, runs: [] };
+  const receipt = await readReceipt(ctx.date);
+  if (!hasPlanningReceipt(receipt, ctx)) throw new Error('缺少本轮规划回执，不能写发布核对结果');
   receipt.runs.push({
-    at: beijingNow(),
-    stage: 'verify',
-    before: before.counts,
-    after: after.counts,
-    main: local.counts,
-    match: ok,
-    seconds,
-    error: ok ? '' : lastErr,
+    ...stamp(ctx), stage: 'verify', action: ok ? 'live-confirmed' : 'live-unconfirmed',
+    before: before?.counts ?? null, after: after?.counts ?? null, main: local.counts,
+    match: ok, seconds, error: ok ? '' : (lastErr || '线上版本不一致'),
   });
-  if (ok) {
-    receipt.lastRelease = { at: beijingNow(), fp: local.fp, counts: local.counts };
-  }
-  await writeReceipt(date, receipt);
-
-  console.log('');
-  console.log(`结果 ${ok ? '线上已跟上主库' : '超时，线上还没跟上'}（${seconds}s）`);
-  console.log(`  主库 ${JSON.stringify(local.counts)}`);
-  console.log(`  线上 ${JSON.stringify(after.counts)}`);
+  if (ok) receipt.lastRelease = { at: beijingNow(), fp: local.fp, counts: local.counts };
+  await writeReceipt(ctx.date, receipt);
   await emit({ match: ok, seconds });
   if (!ok) process.exitCode = 1;
 }
 
 async function main() {
+  const mode = process.argv[2] || '--plan';
   if (mode === '--plan') return plan();
   if (mode === '--wait') return waitForLive();
-  console.error('用法：node scripts/daily-release.mjs --plan | --wait');
-  process.exit(2);
+  if (mode === '--check-receipt') return checkReceipt();
+  if (mode === '--check-existing') return checkReceipt({ baseOnly: true });
+  if (mode === '--record-fire') return recordFire(process.argv[3]);
+  console.error('用法：node scripts/daily-release.mjs --plan | --wait | --check-receipt | --check-existing | --record-fire');
+  process.exitCode = 2;
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  main().catch((e) => { console.error(e); process.exitCode = 1; });
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect only publication metadata from allow-listed first-party RSS/Atom feeds."""
+"""Collect factual metadata from allow-listed first-party RSS/Atom feeds."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BEIJING = timezone(timedelta(hours=8))
 MAX_BYTES = 3_000_000
+FETCH_TIMEOUT_SECONDS = 30
 MAX_AGE_DAYS = 3
 TRACKERS = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref"}
 # Avoid even retaining publishers' overt forecasts, questions, or editorial judgements.
@@ -82,6 +83,53 @@ def article_url(entry, hosts):
     return None
 
 
+# Only complete dates on official archive records are eligible. The publication
+# timestamp of a museum post is never its historical event date.
+ARCHIVE_TEMPORAL = "{http://purl.org/dc/terms/}temporal"
+MONTHS = {
+    name: i for i, name in enumerate(
+        ("January", "February", "March", "April", "May", "June", "July",
+         "August", "September", "October", "November", "December"), 1
+    )
+}
+MONTH = "|".join(MONTHS)
+MONTH_FIRST = re.compile(
+    rf"\b(?P<month>{MONTH})\s+(?P<day>\d{{1,2}}),\s+(?P<year>\d{{4}})\b", re.I)
+DAY_FIRST = re.compile(
+    rf"\b(?P<day>\d{{1,2}})\s+(?P<month>{MONTH})\s+(?P<year>\d{{4}})\b", re.I)
+ISO_HISTORY_DATE = re.compile(r"(?<![\d/-])\d{4}-\d{2}-\d{2}(?![\d/-])")
+
+
+def archive_event_date(entry, title, day):
+    dates = set()
+    # The temporal-coverage field is not dc:date/Atom published, and must
+    # contain a single exact ISO calendar date to be considered.
+    explicit = [field(entry, "eventDate")] + [
+        "".join(child.itertext()).strip() for child in entry if child.tag == ARCHIVE_TEMPORAL
+    ]
+    for value in explicit:
+        if ISO_HISTORY_DATE.fullmatch(value):
+            historical = bez_date(value)
+            if historical is not None:
+                dates.add(historical)
+    for match in ISO_HISTORY_DATE.finditer(title):
+        historical = bez_date(match[0])
+        if historical is not None:
+            dates.add(historical)
+    for pattern in (MONTH_FIRST, DAY_FIRST):
+        for match in pattern.finditer(title):
+            try:
+                dates.add(date(int(match["year"]), MONTHS[match["month"].title()], int(match["day"])))
+            except ValueError:
+                return None
+    if len(dates) != 1:
+        return None  # Skip ambiguous dates instead of picking one.
+    event = next(iter(dates))
+    if event.year >= day.year or (event.month, event.day) != (day.month, day.day):
+        return None
+    return event
+
+
 def collect_xml(xml, source, day):
     # A feed may include a literal HTML document in CDATA (for example NASA Science).
     # Ignore comments/CDATA only for the declaration check; parse the original XML.
@@ -114,19 +162,26 @@ def collect_xml(xml, source, day):
             continue
         if re.search(r"[<>\x00-\x1f\x7f]", title):
             continue
-        published = bez_date(field(entry, "pubDate", "published", "date"))
-        if published is None or not (0 <= (day - published).days <= MAX_AGE_DAYS):
-            continue
+        if source["channel"] == "classic":
+            occurred = archive_event_date(entry, title, day)
+            if occurred is None:
+                continue
+            event_type = "archival-reference"
+        else:
+            # Publication is the observable fact, not a delivery or event date.
+            occurred = bez_date(field(entry, "pubDate", "published", "date"))
+            if occurred is None or not (0 <= (day - occurred).days <= MAX_AGE_DAYS):
+                continue
+            event_type = "official-publication"
         url = article_url(entry, source["hosts"])
         if url is None:
             continue
-        # Publication is the observable fact; it is not a sale, delivery or event date.
         output.append({
             "id": "feed-" + hashlib.sha256(url.encode("utf-8")).hexdigest()[:24],
             "channel": source["channel"],
             "title": title,
-            "occurredAt": published.isoformat(),
-            "eventType": "official-publication",
+            "occurredAt": occurred.isoformat(),
+            "eventType": event_type,
             "sourceName": source["name"],
             "sourceUrl": url,
             "sources": [url],
@@ -152,7 +207,7 @@ def download(source):
         "User-Agent": "AivaEditorialQueue/1.0",
         "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml",
     })
-    with build_opener(SourceRedirects(hosts)).open(request, timeout=12) as response:
+    with build_opener(SourceRedirects(hosts)).open(request, timeout=FETCH_TIMEOUT_SECONDS) as response:
         if response.status != 200:
             raise ValueError(f"unexpected HTTP {response.status}")
         body = response.read(MAX_BYTES + 1)

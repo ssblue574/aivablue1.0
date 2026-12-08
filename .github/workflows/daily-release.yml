@@ -1,37 +1,70 @@
 name: daily-release
 
-# 每天北京时间 21:00 发布一次日批：主库与线上不一致就触发一次部署，一致就记「无变化」。
-# 一天最多触发一次；触发过就不再重复，只核对结果。
-# 回执写 data/review/daily/<日期>.json，提交消息带 [skip netlify]。
-# 触发顺序：先试 Netlify Build Hook；Hook 未配置或返回非 2xx，自动回退为一次不带 skip 的提交，保证当天一定发得出去。
-
+# 三个北京时间时段共用一个串行组。安装或修改工作流不会触发发布。
+# 先把 trigger 回执写进主库再触发；未知结果不重复请求。
 on:
   schedule:
-    - cron: '0 13 * * *' # 13:00 UTC = 21:00 北京时间
+    - cron: '0 3 * * *'   # 北京 11:00
+    - cron: '0 13 * * *'  # 北京 21:00
+    - cron: '0 19 * * *'  # 北京次日 03:00
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/daily-release.yml'
-
-permissions:
-  contents: write
+    inputs:
+      verify_only:
+        description: '只核对已有当日回执，不触发部署'
+        type: boolean
+        required: false
+        default: true
 
 concurrency:
   group: daily-release
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      RELEASE_SCHEDULE: ${{ github.event.schedule }}
+      RELEASE_VERIFY_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_only }}
+    outputs:
+      date: ${{ steps.pin.outputs.date }}
+      main_counts: ${{ steps.plan.outputs.mainCounts }}
+      live_counts: ${{ steps.plan.outputs.liveCounts }}
+      failed_steps: ${{ steps.diagnostics.outputs.failed_steps }}
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 固定北京时间日期及最新主库
+        id: pin
+        run: |
+          set -euo pipefail
+          git pull --ff-only origin main
+          day=$(TZ=Asia/Shanghai date +%F)
+          echo "date=$day" >> "$GITHUB_OUTPUT"
+          echo "RELEASE_DATE=$day" >> "$GITHUB_ENV"
+          echo "RELEASE_MAIN_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Setup Node
+        id: node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: 手动只核对时检查已有回执
+        id: manual_receipt
+        if: env.RELEASE_VERIFY_ONLY == 'true'
+        run: node scripts/daily-release.mjs --check-existing
 
       - name: 决策（比对主库与线上）
         id: plan
@@ -39,10 +72,15 @@ jobs:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: node scripts/daily-release.mjs --plan
 
+      - name: 核对本轮已生成回执
+        id: receipt_before
+        run: node scripts/daily-release.mjs --check-receipt
+
       - name: 写入运行摘要
         if: always()
         env:
-          DAY: ${{ steps.plan.outputs.date }}
+          DAY: ${{ steps.pin.outputs.date }}
+          SLOT: ${{ steps.plan.outputs.slot }}
           ACTION: ${{ steps.plan.outputs.action }}
           METHOD: ${{ steps.plan.outputs.method }}
           HOOK: ${{ steps.plan.outputs.hookConfigured }}
@@ -53,51 +91,182 @@ jobs:
             echo ""
             echo "| 项 | 值 |"
             echo "| --- | --- |"
+            echo "| 槽位 | $SLOT |"
             echo "| 决策 | $ACTION / $METHOD |"
             echo "| Hook 已配置 | $HOOK |"
             echo "| 主库与线上一致 | $SAME |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 触发部署（Hook 优先，失败回退提交）
+      - name: 触发部署（保留唯一触发机会）
         id: fire
         if: steps.plan.outputs.action == 'trigger'
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |
-          set -uo pipefail
-          ok=no
-          if [ -n "${NETLIFY_BUILD_HOOK:-}" ]; then
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$NETLIFY_BUILD_HOOK" || echo 000)
-            echo "Hook 返回 HTTP $code"
-            if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then ok=yes; fi
+          set -euo pipefail
+          source scripts/daily-release-push.sh
+          node scripts/daily-release.mjs --check-receipt
+          # 记录必须先持久化：即使部署后等不到响应或 runner 中断，后续槽位也会止住。
+          commit_release_receipt "chore: 日批触发回执 $RELEASE_DATE [skip netlify]"
+          push_main_with_retry
+          if [[ $(TZ=Asia/Shanghai date +%F) != "$RELEASE_DATE" ]]; then
+            echo "::error::当天已结束，不跨日触发"
+            exit 1
           fi
-          if [ "$ok" = no ]; then
-            echo "::warning::Hook 未生效，回退为提交推送触发"
-            git config user.name "aiva-bot"
-            git config user.email "aiva-bot@users.noreply.github.com"
-            git commit --allow-empty -m "release: 日批 $(TZ=Asia/Shanghai date +%F) [daily-release]"
-            git push
-            echo "trigger=push-fallback" >> "$GITHUB_OUTPUT"
-          else
-            echo "trigger=hook" >> "$GITHUB_OUTPUT"
+          if [[ -n "$NETLIFY_BUILD_HOOK" ]]; then
+            if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+                --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
+              case "$code" in
+                2[0-9][0-9])
+                  node scripts/daily-release.mjs --record-fire hook
+                  exit 0 ;;
+                401|403|404|405|410)
+                  echo "::warning::Hook 明确未接受（HTTP $code），回退一次提交" ;;
+                *)
+                  node scripts/daily-release.mjs --record-fire dispatch-unknown
+                  echo "::error::Hook 未确认接受（HTTP $code），防止重复部署，不再回退"
+                  exit 1 ;;
+              esac
+            else
+              node scripts/daily-release.mjs --record-fire dispatch-unknown
+              echo "::error::Hook 请求结果未知，防止重复部署，不再回退"
+              exit 1
+            fi
           fi
+          git commit --allow-empty -m "release: 日批 $RELEASE_DATE [daily-release]"
+          push_main_with_retry
+          node scripts/daily-release.mjs --record-fire push-fallback
 
       - name: 轮询线上
+        id: wait
         if: steps.plan.outputs.action == 'trigger'
         env:
           WAIT_MINUTES: '20'
         run: node scripts/daily-release.mjs --wait
 
       - name: 回执入库
-        if: always()
+        id: persist
+        if: always() && steps.receipt_before.outcome == 'success'
         run: |
           set -euo pipefail
-          git config user.name "aiva-bot"
-          git config user.email "aiva-bot@users.noreply.github.com"
-          git add data/review/daily
-          if git diff --cached --quiet; then
+          source scripts/daily-release-push.sh
+          node scripts/daily-release.mjs --check-receipt
+          if git diff --quiet -- "data/review/daily/$RELEASE_DATE.json" &&
+              [[ -z $(git ls-files --others --exclude-standard -- "data/review/daily/$RELEASE_DATE.json") ]]; then
             echo "没有回执变更"
           else
-            git commit -m "chore: 日批回执 $(TZ=Asia/Shanghai date +%F) [skip netlify]"
-            git push
+            commit_release_receipt "chore: 日批回执 $RELEASE_DATE [skip netlify]"
+            push_main_with_retry
           fi
+
+      - name: 回执缺失检查
+        id: receipt_after
+        if: always()
+        run: node scripts/daily-release.mjs --check-receipt
+
+      - name: 整理失败步骤
+        id: diagnostics
+        if: always()
+        env:
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          PIN: ${{ steps.pin.outcome }}
+          NODE: ${{ steps.node.outcome }}
+          MANUAL_RECEIPT: ${{ steps.manual_receipt.outcome }}
+          PLAN: ${{ steps.plan.outcome }}
+          RECEIPT_BEFORE: ${{ steps.receipt_before.outcome }}
+          FIRE: ${{ steps.fire.outcome }}
+          WAIT: ${{ steps.wait.outcome }}
+          PERSIST: ${{ steps.persist.outcome }}
+          RECEIPT_AFTER: ${{ steps.receipt_after.outcome }}
+        run: |
+          failed=()
+          for name in CHECKOUT PIN NODE MANUAL_RECEIPT PLAN RECEIPT_BEFORE FIRE WAIT PERSIST RECEIPT_AFTER; do
+            if [[ "${!name}" == "failure" ]]; then failed+=("$name"); fi
+          done
+          echo "failed_steps=${failed[*]}" >> "$GITHUB_OUTPUT"
+
+  alert:
+    needs: release
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - name: 开启或更新当日日批失败 Issue
+        uses: actions/github-script@v7
+        env:
+          RELEASE_DATE: ${{ needs.release.outputs.date }}
+          RELEASE_FAILED_STEPS: ${{ needs.release.outputs.failed_steps }}
+          RELEASE_MAIN_COUNTS: ${{ needs.release.outputs.main_counts }}
+          RELEASE_LIVE_COUNTS: ${{ needs.release.outputs.live_counts }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const date = process.env.RELEASE_DATE ||
+              new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+            const title = '[日批失败] ' + date;
+            const runtime = 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json';
+            const counts = data => Object.fromEntries(['cards', 'articles', 'classics']
+              .map(key => [key, Array.isArray(data?.[key]) ? data[key].length : null]));
+            const readJSON = async path => {
+              const { data } = await github.rest.repos.getContent({
+                owner, repo, ref: 'main', path,
+                mediaType: { format: 'raw' },
+              });
+              return typeof data === 'string' ? JSON.parse(data) :
+                JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
+            };
+            const query = { owner, repo, run_id: context.runId,
+              attempt_number: Number(process.env.GITHUB_RUN_ATTEMPT || 1) };
+            let failed = process.env.RELEASE_FAILED_STEPS || '未取得步骤状态';
+            try {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, query);
+              const steps = jobs.find(j => j.name === 'release')?.steps || [];
+              const names = steps.filter(s => s.conclusion === 'failure').map(s => s.name);
+              if (names.length) failed = names.join('、');
+            } catch (error) {
+              core.warning('读取失败步骤列表未成功，保留 release job 输出');
+            }
+            const repoRead = async path => {
+              try { return { data: await readJSON(path) }; }
+              catch (err) { return { error: err.status === 404 ? '文件不存在' : '读取失败' }; }
+            };
+            const [receipt, main, live] = await Promise.all([
+              repoRead('data/review/daily/' + date + '.json'),
+              repoRead(runtime),
+              (async () => {
+                try {
+                  const response = await fetch('https://aivablue.netlify.app/editorial-runtime.json?t=' + Date.now(),
+                    { signal: AbortSignal.timeout(12000), headers: { 'cache-control': 'no-cache' } });
+                  if (!response.ok) return { error: 'HTTP ' + response.status };
+                  return { data: await response.json() };
+                } catch (error) { return { error: '读取失败' }; }
+              })(),
+            ]);
+            const receiptState = receipt.data && Array.isArray(receipt.data.runs)
+              ? '已存在；记录 ' + receipt.data.runs.length + ' 条；plan ' +
+                receipt.data.runs.filter(r => r.stage === 'plan').length + ' 条'
+              : (receipt.error || '格式不正确');
+            const format = (result, fallback) => result.data
+              ? JSON.stringify(counts(result.data))
+              : (fallback && fallback !== 'null' ? fallback + '（最近规划）' : result.error);
+            const link = context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId;
+            const body = [
+              '北京时间日期：' + date,
+              '失败步骤：' + failed,
+              '回执 data/review/daily/' + date + '.json：' + receiptState,
+              '线上 counts：' + format(live, process.env.RELEASE_LIVE_COUNTS),
+              '主库 counts：' + format(main, process.env.RELEASE_MAIN_COUNTS),
+              '运行：' + link,
+            ].join('\n');
+            const issues = await github.paginate(github.rest.issues.listForRepo,
+              { owner, repo, state: 'open', per_page: 100 });
+            const existing = issues.find(issue => !issue.pull_request && issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body });
+            }
