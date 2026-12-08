@@ -1,7 +1,11 @@
 export type Paragraph = { kind: 'paragraph'; text: string };
 export type Figure = { kind: 'figure'; svg: string; caption: string };
 
-export type CardImageStatus = 'real' | 'fallback';
+export type CardImageStatus = 'real' | 'official-render' | 'fallback';
+
+export function hasPublishedImage(status?: CardImageStatus) {
+    return status === 'real' || status === 'official-render';
+}
 
 export type RuntimeArticle = {
     id: string;
@@ -11,6 +15,7 @@ export type RuntimeArticle = {
     displayDate: string;
     image: string;
     imageStatus: CardImageStatus;
+    imageCredit?: string;
     source: string;
     sourceUrl: string | null;
     locales: { zh: { title: string; lead: string; body: (Paragraph | Figure)[]; insight: string } };
@@ -83,6 +88,7 @@ export type RuntimeCard = {
     category: string | null;
     image: string;
     imageStatus: CardImageStatus;
+    imageCredit?: string;
     market: string | null;
     marketDate?: MarketDate;
     price: { value: number; currency: string | null; type: string | null } | null;

@@ -198,9 +198,36 @@ const possibleGeneric = u => {
   catch { return true; }
 };
 
+// The label is supplied by the editorial source for an exact page/image pair.
+ // Dimensions verify that it is a usable image; they do not prove it is a photograph.
+function productEvidence(entry) {
+  if (entry.channel !== 'product' && entry.kind !== 'product') return null;
+  const out=new Map();
+  const primary=(()=>{ try { return urlFor(entry.sourceUrl).href; } catch { return ''; } })();
+  const direct = {sourceUrl:entry.sourceUrl,imageSourceUrl:entry.imageSourceUrl,
+    imageStatus:entry.imageStatus,imageCredit:entry.imageCredit};
+  for (const ev of [direct,...asArray(entry.coverEvidence)]) {
+    if (!isObject(ev) || !['real','official-render'].includes(ev.imageStatus) ||
+        typeof ev.imageCredit !== 'string' || !ev.imageCredit.trim()) continue;
+    try {
+      const source=urlFor(ev.sourceUrl).href, image=urlFor(ev.imageSourceUrl).href;
+      // The sourceUrl on a rendered product must remain the exact manufacturer page.
+      if (ev.imageStatus === 'official-render' && source!==primary) continue;
+      const key=source+'\n'+image;
+      const current=out.get(key);
+      if (out.has(key) && (!current || current.imageStatus!==ev.imageStatus ||
+          current.imageCredit!==ev.imageCredit.trim())) out.set(key,null);
+      else out.set(key,{imageStatus:ev.imageStatus,imageCredit:ev.imageCredit.trim()});
+    } catch { /* no evidence for an invalid URL */ }
+  }
+  return out;
+}
+
 export async function probeCover(entry, { request=requestPublic, acceptCandidate=()=>true }={}) {
   const attempts=[], handled=new Set(), homes=new Map();
   const signal=AbortSignal.timeout(60_000);
+  const product=productEvidence(entry);
+  let eligibleRender=null;
   const sourceUrls=[entry.sourceUrl,...asArray(entry.verifiedSources).map(v => typeof v==='string'?v:v?.url)];
   const get = async (url, kind) => {
     signal.throwIfAborted();
@@ -239,6 +266,11 @@ export async function probeCover(entry, { request=requestPublic, acceptCandidate
       for (const candidate of candidates) {
         try {
           if (!acceptCandidate(candidate)) throw new Error('候选图不是指定的档案实物');
+          const provenance=product?.get(source+'\n'+candidate);
+          if (product && !provenance) throw new Error('产品图缺少这张图的实拍/渲染出处及署名');
+          if (provenance?.imageStatus==='official-render' && url.href!==source) {
+            throw new Error('官方渲染出处与稿件 sourceUrl 不一致');
+          }
           if (possibleGeneric(candidate)) throw new Error('疑似默认分享图或占位图');
           const image=await get(candidate,'image');
           if (!acceptCandidate(image.url)) throw new Error('重定向后的图片不是指定的档案实物');
@@ -258,12 +290,18 @@ export async function probeCover(entry, { request=requestPublic, acceptCandidate
           if (home.urls.includes(candidate) || home.urls.includes(image.url) || home.fingerprints.has(hash(image.bytes))) {
             throw new Error('与站点首页通用分享图相同');
           }
-          return { status:'found', imageSourceUrl:image.url, source, ...size, siteDefaultCheck:'compared', attempts };
+          const result={ status:'found', imageSourceUrl:image.url, source, ...size,
+            ...(provenance || {}), siteDefaultCheck:'compared', attempts };
+          if (provenance?.imageStatus==='official-render') {
+            eligibleRender ||= result;
+            continue; // A verified real photo on any eligible source wins.
+          }
+          return result;
         } catch (error) { attempts.push({source, candidate, reason:error.message}); }
       }
     } catch (error) { attempts.push({source,reason:error.message}); }
   }
-  return { status:'needs-image', imageSourceUrl:null, attempts };
+  return eligibleRender || { status:'needs-image', imageSourceUrl:null, attempts };
 }
 
 export async function main(args, lab={}) {
@@ -280,7 +318,10 @@ export async function main(args, lab={}) {
   const result=await probeCover(entry,lab);
   const updated={...entry, imageSourceUrl:result.imageSourceUrl};
   if (result.status==='needs-image') updated.imageStatus='needs-image';
-  else if (updated.imageStatus==='needs-image' || updated.imageStatus==='fallback') delete updated.imageStatus;
+  else if (result.imageStatus) {
+    updated.imageStatus=result.imageStatus;
+    updated.imageCredit=result.imageCredit;
+  } else if (updated.imageStatus==='needs-image' || updated.imageStatus==='fallback') delete updated.imageStatus;
   if (!args.includes('--dry-run')) {
     const temp=file+'.'+randomUUID()+'.tmp';
     try {

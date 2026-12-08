@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { newestFirst, sourceLink, type EditorialRuntime, type RuntimeArticle } from '../data/editorialRuntime';
+import { hasPublishedImage, newestFirst, sourceLink, type EditorialRuntime, type RuntimeArticle } from '../data/editorialRuntime';
+import { ImageCreditLine, OfficialRenderBadge } from './OfficialRenderImage';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import './DetailLayout.css';
 
@@ -70,7 +71,7 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
     const publisher = usable(article.source) ?? usable(card?.source);
     const source = sourceLink(article.sourceUrl) ?? sourceLink(card?.sourceUrl ?? null);
     const date = usable(article.displayDate);
-    const cover = article.imageStatus === 'real' && article.image?.startsWith('/images/') ? article.image : undefined;
+    const cover = hasPublishedImage(article.imageStatus) && article.image?.startsWith('/images/') ? article.image : undefined;
     const foundingLine = startup ? paragraphs.find(text => /公司于.*(?:设立|成立)于/.test(text)) : undefined;
     const founding = foundingLine?.match(/公司于\s*(\d{4}\s*年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)\s*(?:设立|成立)于([^，。；]+)/);
     const customers = foundingLine?.match(/主要为([^。；]+?)做营销/)?.[1];
@@ -108,7 +109,15 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
         <article className="aiva-detail" lang="zh" data-news-layout={article.channel}>
             {back}
             <header className="detail-heading">
-                {cover && <img src={cover} alt="" className="detail-cover" />}
+                {cover && (article.imageStatus === 'official-render' || article.imageCredit?.trim()
+                    ? <figure className="credited-image detail-cover-figure">
+                        <div className="detail-cover-figure-media">
+                            <img src={cover} alt="" className="detail-cover" />
+                            {article.imageStatus === 'official-render' && <OfficialRenderBadge />}
+                        </div>
+                        <ImageCreditLine status={article.imageStatus} credit={article.imageCredit} />
+                    </figure>
+                    : <img src={cover} alt="" className="detail-cover" />)}
                 {(publisher || date) && <div className="detail-kicker">{publisher && <span>{publisher}</span>}{date && <time dateTime={article.occurredAt}>{date}</time>}</div>}
                 <h1>{title}</h1>
                 {conclusion.trim() && <p className="detail-lead">{articleLinks(conclusion)}</p>}

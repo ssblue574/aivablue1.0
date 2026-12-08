@@ -128,6 +128,10 @@ export async function main(args, { cwd = process.cwd(), now = new Date(), probe 
       return { ...item, imageStatus: 'needs-image' };
     }
     const updated = { ...item, imageSourceUrl: cover.imageSourceUrl };
+    if (item.channel === 'product' && cover.imageStatus) {
+      updated.imageStatus = cover.imageStatus;
+      updated.imageCredit = cover.imageCredit;
+    }
     // A fetched photo is not evidence of any previously provided local artwork.
     if (['needs-image', 'fallback'].includes(updated.imageStatus)) delete updated.imageStatus;
     return updated;

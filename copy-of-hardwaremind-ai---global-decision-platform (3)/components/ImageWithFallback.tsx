@@ -1,3 +1,4 @@
+import { OfficialRenderBadge } from './OfficialRenderImage';
 import { useState } from 'react';
 import { Aperture, Bot, Camera, Car, Gamepad2, Headphones, House, Monitor, Package, Router, Smartphone, Telescope, Watch } from 'lucide-react';
 import { clsx } from 'clsx';
@@ -35,16 +36,19 @@ export function ImageWithFallback({ src, alt, className, imageClassName, categor
     const image = src?.trim();
     if (imageStatus) {
         const validLocalImage = image?.startsWith('/images/') && image !== failedSrc;
-        const illustrated = imageStatus === 'fallback' || !validLocalImage;
+        const illustrated = imageStatus === 'fallback' || (imageStatus === 'real' && !validLocalImage);
         const Icon = getFallbackIcon(category, alt);
         return (
-            <div data-image-status={illustrated ? 'fallback' : 'real'} className={clsx(className, 'bg-[#f1f2f5] dark:bg-[#202126]')}>
+            <div data-image-status={illustrated ? 'fallback' : validLocalImage ? imageStatus : undefined} className={clsx(className, 'bg-[#f1f2f5] dark:bg-[#202126]')}>
                 {validLocalImage ? (
                     <img src={image} alt={illustrated ? '' : alt} loading={loading} decoding="async"
                         className="absolute inset-0 h-full w-full object-contain" onError={() => setFailedSrc(image)} />
+                ) : imageStatus === 'official-render' ? (
+                    <div data-image-unavailable="" className="absolute inset-0 grid place-items-center text-xs text-zinc-500 dark:text-zinc-400">图片暂不可用</div>
                 ) : (
                     <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-zinc-500"><Icon size={48} strokeWidth={1.25} /></div>
                 )}
+                {validLocalImage && imageStatus === 'official-render' && <OfficialRenderBadge />}
                 {illustrated && <span data-illustration-note="" style={{ fontSize: 10, color: '#6b7280', backgroundColor: '#f1f2f5' }}
                     className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded px-1.5 py-0.5">示意图</span>}
             </div>

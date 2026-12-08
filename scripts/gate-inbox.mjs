@@ -14,6 +14,7 @@
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { imagePolicyIssue, productImageIndex } from './product-image-policy.mjs';
 import { sources, image, schema, dedupe } from './verify-content.mjs';
 import { FLASH_MIN_CHARS, flashTextLength, mdToBody } from './inbox-validation.mjs';
 
@@ -46,6 +47,8 @@ async function publicRoot() {
 /** 合并前的图检查：有下载地址就以合并时下载为准，否则只能验站内文件 */
 async function imageBeforeMerge(entry, root) {
   const value = entry.image;
+  const issue = imagePolicyIssue(entry);
+  if (issue) return { pass: false, reason: issue };
   if (entry.imageStatus === 'fallback') return { pass: false, reason: 'imageStatus=fallback' };
   const src = entry.imageSourceUrl;
   if (text(src) && /^https:\/\//i.test(src)) return { pass: true, mode: 'download', source: src };
@@ -76,7 +79,7 @@ function explain(gates) {
   const out = [];
   if (!gates.A.pass) {
     const bad = (gates.A.urls || []).filter((u) => u.result !== 'pass');
-    out.push(`A 来源只有 ${gates.A.distinctReadable ?? 0} 条可读（需 3 条）；不合格：${bad.map((u) => `${u.input} → ${u.result}${u.reason ? '（' + u.reason + '）' : ''}`).join('；') || '无'}`);
+    out.push(gates.A.reason ?? `A 来源只有 ${gates.A.distinctReadable ?? 0} 条可读（需 3 条）；不合格：${bad.map((u) => `${u.input} → ${u.result}${u.reason ? '（' + u.reason + '）' : ''}`).join('；') || '无'}`);
   }
   if (!gates.B.pass) out.push(`B 图：${gates.B.reason}`);
   if (!gates.C.pass) out.push(`C 字段：${gates.C.issues.join('；')}`);
@@ -96,6 +99,7 @@ async function main() {
 
   const files = await listInbox();
   const seen = new Set();
+  const productImages = await productImageIndex(root, runtime.cards);
   const cache = new Map();
   const items = [];
 
@@ -120,7 +124,9 @@ async function main() {
       const type = schemaType(entry, target);
       // 所有类别都要有图：合并器 build() 对任何渠道都要求 imageSourceUrl，「无图不合并」
       const [A, B] = await Promise.all([sources(effective, { cache }),
-        type === 'flash' ? image(effective, root) : imageBeforeMerge(effective, root)]);
+        entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
+          ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
+          : imageBeforeMerge(effective, root)]);
       // 经典卡在库里只有示意插图，正文补进来时图要靠 imageSourceUrl 下载；
       // schema 只拦「连下载地址都没有」的情况，所以这里给一个站内占位路径让它过字段关。
       const forSchema = type === 'classic' && !text(effective.image) && text(effective.imageSourceUrl)
@@ -131,6 +137,7 @@ async function main() {
       const E = lengthGate(effective, type);
       if (text(entry.id)) seen.add(entry.id);
       const gates = { A, B, C, D, E };
+      if (Object.values(gates).every(g => g.pass) && B.sha256 && !productImages.has(B.sha256)) productImages.set(B.sha256, entry.id);
       if (!Object.values(gates).every((g) => g.pass)) reasons.push(...explain(gates).map((r) => `${entry.id || '(无 id)'} ${r}`));
     }
 
