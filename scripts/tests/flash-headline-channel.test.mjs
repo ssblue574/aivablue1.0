@@ -4,6 +4,8 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { schema } from '../verify-content.mjs';
+import { flashTextLength, mdToBody } from '../inbox-validation.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
 test('flash and explicit headline are distinct; regular intel and real-image gates still apply', () => {
@@ -14,7 +16,7 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     mkdirSync(path.join(tmp, APP, 'public/images/cards'), { recursive: true });
     mkdirSync(path.join(tmp, 'scripts'));
     mkdirSync(inbox, { recursive: true });
-    for (const file of ['merge-inbox.mjs', 'inbox-validation.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
+    for (const file of ['merge-inbox.mjs', 'inbox-validation.mjs', 'gate-inbox.mjs', 'verify-content.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     const fixture = { cards: [], articles: [], classics: [] };
     writeFileSync(rt, JSON.stringify(fixture));
     const make = (id, overrides = {}) => {
@@ -24,7 +26,8 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
       writeFileSync(path.join(tmp, APP, 'public', image.slice(1)), Buffer.from('UklGRiIAAABXRUJQVlA4TBYAAAAvAAAAAAcQ/f//AwAAAAAAAAD60gAA', 'base64'));
       return { channel:'flash', id, title:id, lead:'Lead', content:'Text', insight:'Insight', occurredAt:'2026-11-12', source:'Host', sourceUrl, verifiedSources:[sourceUrl], image, imageSourceUrl:`${sourceUrl}/image`, ...overrides };
     };
-    const flash = make('sample-flash');
+    const flash = make('sample-flash', { content: '# ' + '实'.repeat(40) + '\n\n' + '据'.repeat(40) });
+    const tooShortFlash = make('short-flash', { content: '# ' + '实'.repeat(40) + '\n\n' + '据'.repeat(39) });
     const headline = make('sample-headline', { channel:'intel', kind:'headline', content:'事实'.repeat(360),
       verifiedSources:['https://example.org/sample-headline/event','https://example.net/news','https://example.com/analysis'] });
     const tooFew = make('bad-short-intel', { channel:'intel', kind:'headline' });
@@ -33,13 +36,18 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     const badImage = make('bad-flash-image'); delete badImage.image;
     const future = make('bad-future-flash', {occurredAt:'9999-12-30'});
     const badSource = make('bad-flash-source', {verifiedSources:[]});
-    const rows = [flash, headline, tooFew, badKind, badFlashKind, badImage, future, badSource];
+    assert.equal(schema(flash, 'flash').pass, true);
+    const { content, ...withoutContent } = flash;
+    assert.equal(schema({ ...withoutContent, event: content }, 'flash').pass, false);
+    assert.equal(schema(badSource, 'flash').pass, false);
+    const rows = [flash, headline, tooFew, badKind, badFlashKind, badImage, future, badSource, tooShortFlash];
     for (const [i, row] of rows.entries()) writeFileSync(path.join(inbox, `0${i}-${row.id}.json`), JSON.stringify(row));
     const run = () => execFileSync('node', ['scripts/merge-inbox.mjs'], { cwd:tmp, encoding:'utf8' });
     run();
     const report = JSON.parse(readFileSync(path.join(inbox,'last-run.json')));
     assert.equal(report.accepted, 2);
-    assert.equal(report.rejected, 6);
+    assert.equal(report.rejected, 7);
+    assert.match(report.rejectedDetail.find(x => x.id === tooShortFlash.id).reason, /79 字，少于 80/);
     assert.match(report.rejectedDetail.find(x => x.id === tooFew.id).reason,/至少 3 条/);
     assert.match(report.rejectedDetail.find(x => x.id === badKind.id).reason,/kind 与频道不匹配/);
     assert.match(report.rejectedDetail.find(x => x.id === badFlashKind.id).reason,/kind 与频道不匹配/);
@@ -50,7 +58,105 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     assert.deepEqual(state.articles.map(({id,channel,kind})=>[id,channel,kind]).sort(), [
       [flash.id,'intel','flash'],[headline.id,'intel','headline'],
     ]);
+    const duplicate = make('same-source-flash', { sourceUrl: flash.sourceUrl, verifiedSources: [flash.sourceUrl], content: flash.content });
+    writeFileSync(path.join(inbox, 'duplicate.json'), JSON.stringify(duplicate));
     run();
     assert.deepEqual(JSON.parse(readFileSync(rt)), state);
+    const rerun = JSON.parse(readFileSync(path.join(inbox,'last-run.json')));
+    assert.match(rerun.rejectedDetail.find(x => x.id === duplicate.id).reason, /sourceUrl 已绑定/);
   } finally { rmSync(tmp, {recursive:true, force:true}); }
+});
+
+test('the actual content gate measures 79 and 80 after paragraph rendering, not markdown or spaces', () => {
+  const tmp = mkdtempSync(path.join(tmpdir(), 'aiva-flash-gate-length-'));
+  const publicDir = path.join(tmp, APP, 'public');
+  const inbox = path.join(tmp, 'data/inbox');
+  try {
+    mkdirSync(path.join(publicDir, 'images/cards'), { recursive: true });
+    mkdirSync(path.join(tmp, 'scripts'));
+    mkdirSync(inbox, { recursive: true });
+    for (const file of ['gate-inbox.mjs', 'verify-content.mjs', 'inbox-validation.mjs']) {
+      cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
+    }
+    writeFileSync(path.join(publicDir, 'editorial-runtime.json'), JSON.stringify({ cards: [], articles: [], classics: [] }));
+    for (const n of [79, 80]) {
+      const id = `gate-flash-${n}`;
+      // A deliberately non-public test URL exercises Gate A independently without any network.
+      const sourceUrl = `https://127.0.0.1/${id}`;
+      const image = `/images/cards/${id}.webp`;
+      writeFileSync(path.join(publicDir, image.slice(1)), Buffer.from('UklGRiIAAABXRUJQVlA4TBYAAAAvAAAAAAcQ/f//AwAAAAAAAAD60gAA', 'base64'));
+      writeFileSync(path.join(inbox, `${id}.json`), JSON.stringify({
+        id, channel: 'flash', title: '测试活动', lead: '摘要不计字数', insight: '结论不计字数',
+        content: '# ' + ' 字 '.repeat(n), occurredAt: '2026-11-12',
+        source: '测试来源', sourceUrl, verifiedSources: [sourceUrl], image, imageSourceUrl: sourceUrl,
+      }));
+    }
+    const out = execFileSync('node', ['scripts/gate-inbox.mjs'], { cwd: tmp, encoding: 'utf8' });
+    assert.match(out, /0 通过 \/ 2 退回/);
+    const receipt = JSON.parse(readFileSync(path.join(inbox, 'last-run.json')));
+    assert.match(receipt.items[0].reasons.join(' '), /E 正文.*79 字，少于 80/);
+    assert.doesNotMatch(receipt.items[1].reasons.join(' '), /E 正文/);
+    assert.ok(receipt.items.every(item => item.reasons.some(reason => reason.includes('A 来源'))));
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('one 80-character flash passes the full gate and merge with three distinct fixture sources', () => {
+  const tmp = mkdtempSync(path.join(tmpdir(), 'aiva-flash-full-'));
+  const publicDir = path.join(tmp, APP, 'public');
+  const inbox = path.join(tmp, 'data/inbox');
+  const sourceNames = ['organizer.alpha-fixture.com', 'desk.beta-fixture.net', 'journal.gamma-fixture.org'];
+  try {
+    mkdirSync(path.join(publicDir, 'images/cards'), { recursive: true });
+    mkdirSync(path.join(tmp, 'scripts'));
+    mkdirSync(inbox, { recursive: true });
+    for (const file of ['gate-inbox.mjs', 'verify-content.mjs', 'inbox-validation.mjs', 'merge-inbox.mjs']) {
+      cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
+    }
+    writeFileSync(path.join(publicDir, 'editorial-runtime.json'), '{"cards":[],"articles":[],"classics":[]}');
+    writeFileSync(path.join(tmp, 'fixture-net.cjs'), [
+      "const dns = require('node:dns/promises'), https = require('node:https');",
+      "const {EventEmitter} = require('node:events'), {Readable} = require('node:stream');",
+      "const {syncBuiltinESMExports} = require('node:module');",
+      "const hosts = " + JSON.stringify(sourceNames) + ";",
+      "const stories = [",
+      "'主办运营团队登记会场议程展示专题公开日程工作记录详细内容和参与者安排',",
+      "'报道编辑实地观察新的测试设备结构标签启动流程登记处和场内使用情况',",
+      "'独立期刊围绕标准演进梳理工业协议测量方法历史来源验证限制条件以及兼容范围'",
+      "];",
+      "dns.lookup = async host => { if (!hosts.includes(host)) throw Error('unexpected fixture host'); return [{address:'8.8.8.8',family:4}]; };",
+      "https.get = (url, options, callback) => {",
+      "  const i = hosts.indexOf(url.hostname); if (i < 0) throw Error('unexpected request');",
+      "  const res = Readable.from([Buffer.from('<article>' + stories[i].repeat(10) + '</article>')]);",
+      "  res.statusCode = 200; res.headers = {'content-type':'text/html; charset=utf-8'};",
+      "  callback(res); return new EventEmitter();",
+      "};",
+      "syncBuiltinESMExports();",
+    ].join('\n'));
+    const urls = sourceNames.map(host => 'https://' + host + '/actual-event');
+    const id = 'flash-end-to-end';
+    const image = '/images/cards/' + id + '.webp';
+    writeFileSync(path.join(publicDir, image.slice(1)), Buffer.from('UklGRiIAAABXRUJQVlA4TBYAAAAvAAAAAAcQ/f//AwAAAAAAAAD60gAA', 'base64'));
+    const body = '场内公开展出第一批试用设备并介绍了标准接口与演示安排，相关说明由组织团队发布。'.repeat(3).slice(0, 80);
+    const draft = {
+      channel:'flash', id, title:'模拟活动样稿', lead:'这是用于回归测试的摘要', insight:'仅作测试，不代表实际新闻',
+      occurredAt:'2026-11-12', source:'模拟主办方', sourceUrl:urls[0], verifiedSources:urls, content:body,
+      image, imageSourceUrl:urls[0] + '/cover.webp',
+    };
+    writeFileSync(path.join(inbox, id+'.json'), JSON.stringify(draft));
+    const gate = execFileSync(process.execPath, ['--require', './fixture-net.cjs', 'scripts/gate-inbox.mjs'], {cwd:tmp,encoding:'utf8'});
+    assert.match(gate, /1 通过 \/ 0 退回/);
+    execFileSync(process.execPath, ['scripts/merge-inbox.mjs'], {cwd:tmp,encoding:'utf8'});
+    const receipt = JSON.parse(readFileSync(path.join(inbox, 'last-run.json')));
+    assert.equal(receipt.accepted, 1);
+    const runtime = JSON.parse(readFileSync(path.join(publicDir, 'editorial-runtime.json')));
+    assert.equal(runtime.cards.length, 0);
+    assert.deepEqual(runtime.articles.map(a => [a.id,a.kind,a.locales.zh.body[0].text]), [[id,'flash',body]]);
+  } finally { rmSync(tmp, { recursive:true, force:true }); }
+});
+
+test('flash length excludes the conclusion, numbered heading and a link URL that the page does not display', () => {
+  const lead = '摘要';
+  const content = lead + '被提到结论位' + '\n\n' + '01｜标题' + '\n\n'
+    + '文'.repeat(78) + '[出处](https://example.org/name-not-shown-in-the-article)';
+  assert.equal(flashTextLength(mdToBody(content), lead), 80);
 });

@@ -20,13 +20,18 @@ data/queue/
   "occurredAt": "2026-12-07",
   "market": "中国大陆 | 美国 | 全球 …",
   "sources": ["https://…", "https://…", "https://…"],
-  "imageSourceUrl": "https://… 或省略",
-  "note": "为什么值得写，一句话"
+  "imageSourceUrl": "https://… 或省略"
 }
 ```
 
 一份文件可以是单条，也可以是数组，文件名建议 `2026-12-07-intel-01.json`。
-采集线每轮结束写一份，轮次号递增；同一轮里没东西就写空数组并注明扇描入口数。
+采集线每轮结束写一份，轮次号递增；同一轮里没东西就写空数组并注明扫描入口数。
+
+### 每日官方来源任务
+- `queue-tick.yml` 以 UTC 22:00（北京时间次日 06:00）安排，GitHub Actions 可能排队，不承诺恰好到秒。每个北京日创建一份 `candidates/日期.json`，同日重跑复用快照。然后调用 `plan-queue.mjs --date 日期`。
+- `data/config/queue-sources.json` 维护允许的官方 newsroom RSS/Atom 地址。采集只读标题、原文 HTTPS 链接、发布日和来源标识；不抓导语、正文、评论，不采明显预测、问题式标题或评述。采集项的 `eventType=official-publication` 表示“官方发布这则公告”，`occurredAt` 是这项公布行为的日期，不能当作商品实际发货、活动举行或签约日期。标题需在写作前用原文核实。
+- 采集每篇只记真实原文一次，单源不会被写成多源。默认订阅目前只写情报／产品候选，不自动判为已举行的快讯、初创或经典；可与其他采集线的事实型候选由规划器一起处理。原有多源、配额不改，因缺独立资料而计划为空是可见的拒绝结果，不凑选题。
+- 部分订阅失败时记日志；全部失败则不写空候选、不重算 plan。手动试跑仅生成 Actions 的下载产物；只有默认分支的定时运行记录两份队列 JSON，提交带 `[skip netlify]`，不触发入箱、上线或其他业务修改。
 
 ## plan/ 一份的样子
 
@@ -53,3 +58,8 @@ data/queue/
 - 队列文件只增不改：同一 id 有更新就写新文件，批次号加一
 - 任何一层都不写 `editorial-runtime.json`
 - 每个文件都必须带 `occurredAt`；没有日期的候选不进 plan
+
+### 封面预检
+- 对单份草稿运行 `node scripts/fetch-cover.mjs data/queue/drafts/稿件.json --dry-run` 可看结果而不改文件；确认后去掉 `--dry-run`，写回 `imageSourceUrl`。
+- 找不到合格图时，脚本将 `imageSourceUrl` 置空并标 `imageStatus: "needs-image"`，退出码为 2；不要把这份稿件移入正式 inbox。脚本不会生成图、使用占位图或部署。
+- 通过预检不等于获准使用。编辑须核对配图确实对应稿件及复用许可，并按入库规则准备站内 WebP 后才可验收快讯。

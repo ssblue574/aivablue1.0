@@ -43,7 +43,7 @@
 
 ### 频道 channel = flash（发布快讯）
 
-使用单条已举行的活动，写实测可打开的主办方或发布方正式原文。必填 `id`、`title`、`lead`、`content`、`insight`、`source`、`sourceUrl`、`verifiedSources`、`occurredAt`（活动日期，不能是未来日期）、`imageSourceUrl` 与已核相符授权的现存站内 `image`。合并后写为 `channel: intel, kind: flash`，只进「发布快讯」而不串入前沿情报。没有可验证的完整官方回放，保留图文，不增加播放按钮。
+使用单条已举行的活动，写实测可打开的主办方或发布方正式原文。必填 `id`、`title`、`lead`、`content`、`insight`、`source`、`sourceUrl`、`verifiedSources`、`occurredAt`（活动日期，不能是未来日期）、`imageSourceUrl` 与已核相符授权的现存站内 `image`。快讯正文 `content` 至少 80 个去空白的实际渲染字符，不把标题简介、与正文分隔开的 Markdown 标记、空白计入；闸门、直接合并和双端页面验收都用同一下限。合并后写为 `channel: intel, kind: flash`，只进「发布快讯」而不串入前沿情报。没有可验证的完整官方回放，保留图文，不增加播放按钮。
 
 ### 频道 channel = intel | startup
 

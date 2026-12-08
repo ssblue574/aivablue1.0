@@ -9,6 +9,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { brotliDecompressSync, gunzipSync, inflateSync } from 'node:zlib';
 
+import { flashIntakeIssues } from './inbox-validation.mjs';
+
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const exists = async p => lstat(p).then(() => true, error => {
   if (error.code === 'ENOENT') return false;
@@ -317,8 +319,9 @@ export async function image(entry, root) {
 }
 
 export function category(entry, target) {
+  if (entry.channel === 'flash') return 'flash';
   if (entry.kind === 'classic' || entry.channel === 'classic') return 'classic';
-  if (entry.kind === 'flash' || entry.channel === 'flash') return 'flash';
+  if (entry.kind === 'flash') return 'flash';
   if (entry.channel === 'story' && target) return target.kind === 'classic' ? 'classic' : 'product';
   if (entry.kind === 'product' || entry.kind === 'catalog' || entry.channel === 'product' || entry.channel === 'story') return 'product';
   if (['intel', 'startup', 'headline'].includes(entry.channel) || entry.kind === 'headline') {
@@ -352,6 +355,8 @@ export function schema(entry, type) {
     if (!hasChapters(entry) && !hasSpecs(entry)) missing.push('story：四章齐全，或 specs：4–8 条（至少满足一项）');
     if (!text(entry.image)) missing.push('缺少 image');
     if (!normalizeUrl(entry.sourceUrl)) missing.push('缺少有效 sourceUrl');
+  } else if (type === 'flash' && entry.channel === 'flash') {
+    missing.push(...flashIntakeIssues(entry));
   } else if (type === 'flash' || type === 'article') {
     const locale = entry.locales?.zh ?? entry.locales?.en;
     const event = text(entry.content) || text(entry.event) || (Array.isArray(locale?.body) && locale.body.some(block => text(block?.text)));

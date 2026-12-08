@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Apple Newsroom",
+    "channel": "product",
+    "feed": "https://www.apple.com/newsroom/rss-feed.rss",
+    "hosts": [
+      "www.apple.com"
+    ],
+    "accept": "\\b(?:introduces|unveils|releases|launches|now available|begins shipping)\\b"
+  },
+  {
+    "name": "Google AI",
+    "channel": "intel",
+    "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+    "hosts": [
+      "blog.google",
+      "www.blog.google"
+    ],
+    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b"
+  },
+  {
+    "name": "Arduino Blog",
+    "channel": "product",
+    "feed": "https://blog.arduino.cc/feed/",
+    "hosts": [
+      "blog.arduino.cc"
+    ],
+    "accept": "\\b(?:introducing|unveils|releases|launches|now available|begins shipping)\\b"
+  },
+  {
+    "name": "NASA Science",
+    "channel": "intel",
+    "feed": "https://science.nasa.gov/feed/",
+    "hosts": [
+      "www.nasa.gov",
+      "science.nasa.gov"
+    ],
+    "accept": "\\b(?:publish\\w*|first images|announc\\w*|launch\\w*|complet\\w*|arriv\\w*|releas\\w*)\\b"
+  }
+]

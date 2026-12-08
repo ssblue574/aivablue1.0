@@ -1,0 +1,69 @@
+name: queue-tick
+
+on:
+  schedule:
+    - cron: '0 22 * * *' # 每天北京时间 06:00（前一日 UTC 22:00）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: queue-tick-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ github.event_name == 'schedule' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Collect official feeds, then plan
+        id: queue
+        run: |
+          set -euo pipefail
+          day=$(date +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          python3 scripts/collect-queue.py --date "$day"
+          node scripts/plan-queue.mjs --date "$day"
+      - name: Preserve output files for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: queue-${{ steps.queue.outputs.day }}
+          if-no-files-found: error
+          path: |
+            data/queue/candidates/${{ steps.queue.outputs.day }}.json
+            data/queue/plan/${{ steps.queue.outputs.day }}-plan.json
+      - name: Save scheduled queue files (no deploy)
+        if: github.event_name == 'schedule' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        env:
+          DAY: ${{ steps.queue.outputs.day }}
+        run: |
+          set -euo pipefail
+          git config user.name "aiva-bot"
+          git config user.email "aiva-bot@users.noreply.github.com"
+          git add -- "data/queue/candidates/$DAY.json" "data/queue/plan/$DAY-plan.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 选题队列 $DAY [skip netlify]"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$GITHUB_REF"; then exit 0; fi
+              if [[ "$attempt" == 3 ]]; then break; fi
+              if ! git pull --rebase origin "$GITHUB_REF_NAME"; then
+                git rebase --abort || true
+                echo "::error::Queue changes conflict; nothing was overwritten."
+                exit 1
+              fi
+              sleep "$attempt"
+            done
+            echo "::error::Queue output not pushed; the run artifact is available for review."
+            exit 1
+          fi
