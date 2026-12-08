@@ -14,7 +14,7 @@ type Kind = 'product' | 'classic' | 'flash' | 'intel' | 'startup';
 const kinds = new Set<string>(['product', 'classic', 'flash', 'intel', 'startup']);
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 // 正文字数下限按内容类别：与合并器门槛对齐（情报 700 字 markdown ≈ 渲染后 600 字）
-const minimums: Record<Kind, number> = { product: 600, classic: 600, flash: 150, intel: 600, startup: 300 };
+const minimums: Record<Kind, number> = { product: 600, classic: 600, flash: 80, intel: 600, startup: 300 };
 const paths = { product: 'products', classic: 'products', flash: 'news', intel: 'news', startup: 'news' } as const;
 const date = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
 const input = [...new Set((process.env.AIVA_VERIFY_IDS ?? '').split(/[,\s]+/).filter(Boolean))];

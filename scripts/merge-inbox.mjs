@@ -17,7 +17,7 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { validateInbox, runtimeState, urlKey } from './inbox-validation.mjs';
+import { validateInbox, runtimeState, urlKey, mdToBody, flashTextLength, FLASH_MIN_CHARS } from './inbox-validation.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
 const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
@@ -48,31 +48,6 @@ function nowISO() {
 
 const missing = (o, keys) =>
   keys.filter((k) => o[k] === undefined || o[k] === null || String(o[k]).trim() === '');
-
-/** Markdown 正文 → runtime 的 body 块数组（只产出 paragraph，与现有 schema 保持一致） */
-function mdToBody(md) {
-  const blocks = [];
-  const buf = [];
-  const flush = () => {
-    if (!buf.length) return;
-    const text = buf.join(' ').replace(/\s+/g, ' ').trim();
-    if (text) blocks.push({ kind: 'paragraph', text });
-    buf.length = 0;
-  };
-  for (const raw of String(md).replace(/\r\n/g, '\n').split('\n')) {
-    const line = raw.trim();
-    if (!line) { flush(); continue; }
-    if (/^#{1,6}\s+/.test(line)) {
-      flush();
-      blocks.push({ kind: 'paragraph', text: line.replace(/^#{1,6}\s+/, '') });
-      continue;
-    }
-    if (/^[-*]\s+/.test(line)) { buf.push('· ' + line.replace(/^[-*]\s+/, '')); continue; }
-    buf.push(line);
-  }
-  flush();
-  return blocks;
-}
 
 /** 抓真实图 → 转 webp → 落 public/images/cards/{id}.webp */
 async function localizeImage(url, id) {
@@ -168,7 +143,10 @@ async function build(entry) {
     const vs = Array.isArray(entry.verifiedSources) ? entry.verifiedSources.filter(Boolean) : [];
     const plainLen = body.map((b) => b.text).join('').length;
 
-    if (ch === 'intel') {
+    if (ch === 'flash') {
+      const chars = flashTextLength(body, entry.lead);
+      if (chars < FLASH_MIN_CHARS) throw new Error(`快讯正文 ${chars} 字，少于 ${FLASH_MIN_CHARS}`);
+    } else if (ch === 'intel') {
       const sourceCount = new Set(vs.map(url => urlKey(url))).size;
       if (sourceCount < 3) throw new Error(`情报独立链接仅 ${sourceCount} 条，要求至少 3 条`);
       if (plainLen < 600) throw new Error(`正文仅 ${plainLen} 字，不足 700 字门槛`);

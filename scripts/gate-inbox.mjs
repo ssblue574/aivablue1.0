@@ -4,9 +4,8 @@
  *
  * 用法：node scripts/gate-inbox.mjs [--dry]
  *
- * 五关复用 scripts/verify-content.mjs 的判定，只有一处不同：
- *   B 关在「合并前」判——有 imageSourceUrl 就以合并时下载为准（站内图那时才生成），
- *   没有下载地址才去验 /images/ 下的真实文件。
+ * 五关复用 scripts/verify-content.mjs 的判定。
+ *   快讯要求站内图片已准备；其他内容照原有 B 关规则，合并前可先检查 imageSourceUrl。
  *
  * 设计原则：闸门不代替人点头，也不改任何内容文件；它只决定这份稿子能不能进入合并。
  * 退出码永远是 0——单个稿子不合格不算流程失败，只有脚本自身出错才非 0。
@@ -16,6 +15,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sources, image, schema, dedupe } from './verify-content.mjs';
+import { FLASH_MIN_CHARS, flashTextLength, mdToBody } from './inbox-validation.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const INBOX = path.join(repo, 'data', 'inbox');
@@ -119,7 +119,8 @@ async function main() {
       const effective = entry.channel === 'story' && target ? { ...target, ...entry } : entry;
       const type = schemaType(entry, target);
       // 所有类别都要有图：合并器 build() 对任何渠道都要求 imageSourceUrl，「无图不合并」
-      const [A, B] = await Promise.all([sources(effective, { cache }), imageBeforeMerge(effective, root)]);
+      const [A, B] = await Promise.all([sources(effective, { cache }),
+        type === 'flash' ? image(effective, root) : imageBeforeMerge(effective, root)]);
       // 经典卡在库里只有示意插图，正文补进来时图要靠 imageSourceUrl 下载；
       // schema 只拦「连下载地址都没有」的情况，所以这里给一个站内占位路径让它过字段关。
       const forSchema = type === 'classic' && !text(effective.image) && text(effective.imageSourceUrl)
@@ -178,16 +179,18 @@ function lengthGate(entry, type) {
     return raw.length >= pick ? { pass: true, chars: raw.length } : { pass: false, chars: raw.length, reason: `正文 ${raw.length} 字，少于 ${pick}` };
   }
   if (type === 'flash') {
-    const raw = String(entry.content ?? entry.event ?? '').replace(/\s/gu, '');
-    return raw.length >= 80 ? { pass: true, chars: raw.length } : { pass: false, chars: raw.length, reason: `快讯正文 ${raw.length} 字，少于 80` };
+    const chars = flashTextLength(mdToBody(entry.content ?? ''), entry.lead);
+    return chars >= FLASH_MIN_CHARS ? { pass: true, chars }
+      : { pass: false, chars, reason: `快讯正文 ${chars} 字，少于 ${FLASH_MIN_CHARS}` };
   }
   return { pass: true, chars: null };
 }
 
 /** 与 verify-content 的 category 保持一致的最小实现（避免重复 import 内部函数） */
 function schemaType(entry, target) {
+  if (entry.channel === 'flash') return 'flash';
   if (entry.kind === 'classic' || entry.channel === 'classic') return 'classic';
-  if (entry.kind === 'flash' || entry.channel === 'flash') return 'flash';
+  if (entry.kind === 'flash') return 'flash';
   if (entry.channel === 'story' && target) return target.kind === 'classic' ? 'classic' : 'product';
   if (entry.kind === 'product' || entry.kind === 'catalog' || entry.channel === 'product' || entry.channel === 'story') return 'product';
   if (['intel', 'startup', 'headline'].includes(entry.channel) || entry.kind === 'headline') {

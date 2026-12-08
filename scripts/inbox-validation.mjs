@@ -32,6 +32,85 @@ export function urlKey(value, label = 'URL') {
   return url.href;
 }
 
+
+export const FLASH_MIN_CHARS = 80;
+
+/** Markdown 正文 → runtime 的 body 块数组（只产出 paragraph，与现有 schema 保持一致） */
+export function mdToBody(md) {
+  const blocks = [];
+  const buf = [];
+  const flush = () => {
+    if (!buf.length) return;
+    const text = buf.join(' ').replace(/\s+/g, ' ').trim();
+    if (text) blocks.push({ kind: 'paragraph', text });
+    buf.length = 0;
+  };
+  for (const raw of String(md).replace(/\r\n/g, '\n').split('\n')) {
+    const line = raw.trim();
+    if (!line) { flush(); continue; }
+    if (/^#{1,6}\s+/.test(line)) {
+      flush();
+      blocks.push({ kind: 'paragraph', text: line.replace(/^#{1,6}\s+/, '') });
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) { buf.push('· ' + line.replace(/^[-*]\s+/, '')); continue; }
+    buf.push(line);
+  }
+  flush();
+  return blocks;
+}
+
+/** Count paragraph text visible in NewsDetailView (the browser check measures the same .detail-story > p nodes). */
+export function flashTextLength(body, lead) {
+  const first = body[0]?.text?.trim() ?? '';
+  const summary = typeof lead === 'string' ? lead.trim() : '';
+  const firstIsSummary = Boolean(summary) && first.startsWith(summary) && first.length <= 360;
+  const plainLinks = value => value.replace(
+    /\[([^\[\]\r\n]+)\]\(((?:[^()\s<>]|\([^()\s<>]*\))+)\)/gu,
+    (match, label, href, index, whole) => {
+      if (whole[index - 1] === '!' || whole[index - 1] === '\\' || !/^https?:\/\//i.test(href) ||
+          /[\\\u0000-\u0020\u007f]/u.test(href)) return match;
+      try {
+        urlKey(href);
+        return label;
+      } catch { return match; }
+    },
+  );
+  const paragraphs = body.flatMap(({ text }, index) => {
+    const trimmed = text.trim();
+    return !trimmed || (index === 0 && firstIsSummary) || /^\d{2}｜\s*.+$/u.test(trimmed)
+      ? [] : [plainLinks(text)];
+  });
+  return Array.from(paragraphs.join('').replace(/\s/gu, '')).length;
+}
+
+/** Shared field contract for raw inbox flash entries, not legacy runtime entries. */
+export function flashIntakeIssues(entry, now = Date.now()) {
+  const issues = [];
+  if (!idPattern.test(typeof entry.id === 'string' ? entry.id : '')) issues.push('id 须为小写连字符分段');
+  if (entry.kind !== undefined && entry.kind !== 'flash') issues.push('kind 与频道不匹配：flash');
+  for (const key of ['title', 'lead', 'content', 'insight', 'source']) {
+    if (!nonempty(entry[key])) issues.push(`缺少非空 ${key}`);
+  }
+  const today = new Date(now + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  if (!strictDate(entry.occurredAt) || entry.occurredAt > today) {
+    issues.push('快讯 occurredAt 必须是已举行活动的有效日期 YYYY-MM-DD');
+  }
+  let source;
+  try { source = urlKey(entry.sourceUrl, 'sourceUrl'); } catch (error) { issues.push(error.message); }
+  try { urlKey(entry.imageSourceUrl, 'imageSourceUrl'); } catch (error) { issues.push(error.message); }
+  try {
+    if (!Array.isArray(entry.verifiedSources) || !entry.verifiedSources.length ||
+        !entry.verifiedSources.map(url => urlKey(url, 'verifiedSources')).includes(source)) {
+      issues.push('sourceUrl 未出现在该 id 的 verifiedSources 中');
+    }
+  } catch (error) { issues.push(error.message); }
+  if (entry.image !== `/images/cards/${entry.id}.webp` || entry.imageStatus === 'fallback') {
+    issues.push('快讯 image 必须是该 id 的站内图，不能是示意图');
+  }
+  return issues;
+}
+
 async function checkImage(value, id, publicDir) {
   if (value !== `/images/cards/${id}.webp`) {
     throw new Error(`image 必须是该 id 的站内图 /images/cards/${id}.webp`);
@@ -108,15 +187,12 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     urlKey(entry.imageSourceUrl, 'imageSourceUrl');
   }
 
-  if ((channel === 'flash' || channel === 'intel') && Object.hasOwn(entry, 'kind') &&
-      entry.kind !== (channel === 'flash' ? 'flash' : 'headline')) {
+  if (channel === 'intel' && Object.hasOwn(entry, 'kind') && entry.kind !== 'headline') {
     throw new Error(`kind 与频道不匹配：${channel}`);
   }
   if (channel === 'flash') {
-    const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-    if (!strictDate(entry.occurredAt) || entry.occurredAt > today) {
-      throw new Error('快讯 occurredAt 必须是已举行活动的有效日期 YYYY-MM-DD');
-    }
+    const issues = flashIntakeIssues(entry);
+    if (issues.length) throw new Error(issues.join('；'));
   }
   if (Object.hasOwn(entry, 'launchDate') && !strictDate(entry.launchDate)) {
     throw new Error('launchDate 必须为真实日期 YYYY-MM-DD');
