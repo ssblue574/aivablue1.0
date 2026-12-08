@@ -142,6 +142,39 @@ function stripHtml(html) {
     .replace(/[\s\u200b-\u200d\ufeff]+/gu, ' ').trim();
 }
 
+function decodeJsonString(raw) {
+  try { return JSON.parse(`"${raw}"`); } catch { return ''; }
+}
+
+/**
+ * 现代站点常把正文塞进 JSON-LD 或内嵌 JSON，纯 HTML 抽取只剩标题壳。
+ * 内容在、但机器读不到时不该判成「不可读」，所以补一层结构化正文提取。
+ */
+function embeddedArticle(html) {
+  const pools = [];
+  for (const m of html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) pools.push(m[1]);
+  for (const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    if (m[1].length > 2000 && /articleBody|"text"\s*:/.test(m[1])) pools.push(m[1]);
+  }
+  let best = '';
+  // ARC XP（Arc Publishing）一类站点把正文放在 content_elements 里：{"type":"text","content":"..."}
+  const parts = [];
+  for (const m of html.matchAll(/"type"\s*:\s*"text"/g)) {
+    const found = html.slice(m.index).match(/"content"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    if (found) parts.push(decodeJsonString(found[1]));
+  }
+  if (parts.length) best = parts.join(' ');
+  for (const pool of pools) {
+    for (const key of ['articleBody', 'text']) {
+      for (const m of pool.matchAll(new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`, 'g'))) {
+        const value = decodeJsonString(m[1]);
+        if (value.length > best.length) best = value;
+      }
+    }
+  }
+  return best;
+}
+
 function canonicalFrom(html, url) {
   for (const tag of html.match(/<link\b[^>]*>/gi) ?? []) {
     const rel = tag.match(/\brel\s*=\s*["']canonical["']/i);
@@ -181,8 +214,13 @@ async function probe(input) {
       }
       const charset = (ct.match(/charset\s*=\s*["']?([\w-]+)/i) ?? bytes.toString('latin1', 0, 8192).match(/<meta\b[^>]*charset\s*=\s*["']?([\w-]+)/i))?.[1] ?? 'utf-8';
       const html = new TextDecoder(charset).decode(bytes);
-      const plain = /^text\/plain/i.test(ct) ? html.trim() : stripHtml(html);
-      const chars = [...plain.replace(/\s+/gu, '')].length;
+      let plain = /^text\/plain/i.test(ct) ? html.trim() : stripHtml(html);
+      let chars = [...plain.replace(/\s+/gu, '')].length;
+      if (chars < 200) {
+        const embedded = embeddedArticle(html);
+        const embeddedChars = [...embedded.replace(/\s+/gu, '')].length;
+        if (embeddedChars > chars) { plain = embedded; chars = embeddedChars; }
+      }
       const title = (html.match(/<title\b[^>]*>([^<]*)<\/title>/i) ?? [])[1] ?? '';
       if (/just a moment|attention required|access denied|verify.*human|captcha|robot or human/i.test(title)) {
         return failed('blocked', status, '页面返回拦截或验证界面，不计为正文');
