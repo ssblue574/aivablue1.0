@@ -19,15 +19,6 @@
     "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b"
   },
   {
-    "name": "AWS What's New",
-    "channel": "intel",
-    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
-    "hosts": [
-      "aws.amazon.com"
-    ],
-    "accept": "\\b(?:AI|Bedrock|Trainium|Inferentia)\\b.*\\b(?:launch\\w*|support\\w*|availab\\w*|introduc\\w*|releas\\w*)\\b"
-  },
-  {
     "name": "Arduino Blog",
     "channel": "product",
     "feed": "https://blog.arduino.cc/feed/",
@@ -37,9 +28,9 @@
     "accept": "\\b(?:introducing|unveils|releases|launches|now available|begins shipping)\\b"
   },
   {
-    "name": "NASA News Releases",
+    "name": "NASA Science",
     "channel": "intel",
-    "feed": "https://www.nasa.gov/news-release/feed/",
+    "feed": "https://science.nasa.gov/feed/",
     "hosts": [
       "www.nasa.gov",
       "science.nasa.gov"

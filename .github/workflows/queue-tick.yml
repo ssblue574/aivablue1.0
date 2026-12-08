@@ -54,5 +54,16 @@ jobs:
           git add -- "data/queue/candidates/$DAY.json" "data/queue/plan/$DAY-plan.json"
           if ! git diff --cached --quiet; then
             git commit -m "chore: 选题队列 $DAY [skip netlify]"
-            git push origin "HEAD:$GITHUB_REF"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$GITHUB_REF"; then exit 0; fi
+              if [[ "$attempt" == 3 ]]; then break; fi
+              if ! git pull --rebase origin "$GITHUB_REF_NAME"; then
+                git rebase --abort || true
+                echo "::error::Queue changes conflict; nothing was overwritten."
+                exit 1
+              fi
+              sleep "$attempt"
+            done
+            echo "::error::Queue output not pushed; the run artifact is available for review."
+            exit 1
           fi
