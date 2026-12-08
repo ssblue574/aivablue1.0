@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { lstat, readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
+import { imagePolicyIssue, imageDigest, duplicateProductImage } from './product-image-policy.mjs';
 
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // 经典回顾沿用历史 id（如 milestone_1972_0），允许下划线分段
@@ -143,10 +144,17 @@ async function checkClassicImage(value, id, publicDir) {
   }
 }
 
-export async function validateInbox(entry, { raw, publicDir, approvals, seenIds, seenUrls, target }) {
+export async function validateInbox(entry, { raw, publicDir, approvals, seenIds, seenUrls, target, productImages }) {
   if (!record(entry)) throw new Error('JSON 顶层必须是单个对象');
   const { id, channel } = entry;
   if (!['product', 'intel', 'startup', 'story', 'classic', 'flash'].includes(channel)) throw new Error(`未知 channel：${channel}`);
+  const issue = imagePolicyIssue(entry, { product: channel === 'product' });
+  if (issue) throw new Error(issue);
+  if (channel === 'product' && entry.imageStatus === 'fallback') throw new Error('产品入库不允许 imageStatus=fallback');
+  if (channel === 'story' && target?.imageStatus === 'official-render') {
+    const inheritedIssue = imagePolicyIssue({ ...target, ...entry, imageStatus: target.imageStatus }, { product: true });
+    if (inheritedIssue) throw new Error(inheritedIssue);
+  }
   if (typeof id !== 'string' || !(channel === 'classic' ? classicIdPattern : idPattern).test(id)) {
     throw new Error(channel === 'classic'
       ? 'id 必须为小写字母数字，可用连字符或下划线分段（经典回顾沿用历史 id）'
@@ -244,6 +252,12 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     await checkClassicImage(entry.image, id, publicDir);
   } else if (channel !== 'classic' && (channel === 'product' || channel === 'flash' || Object.hasOwn(entry, 'image'))) {
     await checkImage(entry.image, id, publicDir);
+    if (channel === 'product') {
+      const digest = await imageDigest(publicDir, entry.image);
+      if (!digest) throw new Error('产品站内图无法计算指纹');
+      const duplicate = duplicateProductImage(digest, entry, productImages);
+      if (duplicate) throw new Error(duplicate);
+    }
   }
   if (channel === 'product' || channel === 'story' || channel === 'classic') {
     const hash = createHash('sha256').update(raw).digest('hex');

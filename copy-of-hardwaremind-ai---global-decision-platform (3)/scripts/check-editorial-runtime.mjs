@@ -9,12 +9,17 @@ const ids = list => new Set(list.map(x => x.id));
 const approvedId = /^[A-Za-z0-9_-]+$/;
 function checkImage(record) {
     assert.ok(approvedId.test(record.id), record.id);
-    const isReal = record.imageStatus === 'real';
-    assert.ok(isReal || record.imageStatus === 'fallback', record.id);
-    assert.ok(isReal ? record.image === `/images/cards/${record.id}.webp`
+    const render = record.imageStatus === 'official-render';
+    const hasPhoto = render || record.imageStatus === 'real';
+    assert.ok(hasPhoto || record.imageStatus === 'fallback', record.id);
+    if (render) assert.ok(record.kind === 'product' && hasText(record.imageCredit) && record.imageCredit.trim()
+        && hasText(record.imageSourceUrl) && /^https:\/\//i.test(record.imageSourceUrl), record.id);
+    if (Object.hasOwn(record, 'imageCredit')) assert.ok(hasText(record.imageCredit) && record.imageCredit.trim(), record.id);
+    if (Object.hasOwn(record, 'imageSourceUrl')) assert.ok(hasText(record.imageSourceUrl) && /^https?:\/\//i.test(record.imageSourceUrl), record.id);
+    assert.ok(hasPhoto ? record.image === `/images/cards/${record.id}.webp`
         : /^\/images\/card-illustrations\/[a-z]+\.svg$/.test(record.image), record.id);
     const image = readFileSync(new URL(`../public${record.image}`, import.meta.url));
-    if (isReal) assert.ok(image.subarray(0, 4).toString() === 'RIFF' && image.subarray(8, 12).toString() === 'WEBP', record.id);
+    if (hasPhoto) assert.ok(image.subarray(0, 4).toString() === 'RIFF' && image.subarray(8, 12).toString() === 'WEBP', record.id);
     else assert.ok(image.toString().startsWith('<svg '), record.id);
 }
 
@@ -25,7 +30,7 @@ assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story'].filter(key => Object.hasOwn(card, key));
+    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl'].filter(key => Object.hasOwn(card, key));
     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
         'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
     if (Object.hasOwn(card, 'specs')) {
@@ -87,7 +92,7 @@ for (const article of articles) {
         assert.ok(['flash', 'headline'].includes(article.kind) && article.channel === 'intel', `${article.id}: unexpected article kind/channel`);
     }
     for (const key of optional) assert.ok(hasText(article[key]) && article[key].trim(), `${article.id} 的 ${key} 为空`);
-    keys(article, ['id', 'channel', 'occurredAt', 'displayDate', 'source', 'sourceUrl', 'locales', 'image', 'imageStatus', ...optional, ...(Object.hasOwn(article, 'kind') ? ['kind'] : [])].join(' '), article.id);
+    keys(article, ['id', 'channel', 'occurredAt', 'displayDate', 'source', 'sourceUrl', 'locales', 'image', 'imageStatus', ...optional, ...['imageCredit', 'imageSourceUrl'].filter(key => Object.hasOwn(article, key)), ...(Object.hasOwn(article, 'kind') ? ['kind'] : [])].join(' '), article.id);
     checkImage(article);
     assert.ok(article.id && ['startup', 'intel'].includes(article.channel), article.id);
     assert.ok([article.occurredAt, article.displayDate, article.source].every(hasText) && nullableText(article.sourceUrl), article.id);

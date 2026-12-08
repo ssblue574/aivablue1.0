@@ -1,0 +1,38 @@
+.official-render-badge, .detail-related a .official-render-badge {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 8px;
+  inset-block-end: 8px;
+  padding: 3px 8px;
+  border: 1px solid #b7dcfa;
+  border-radius: 999px;
+  background: #eaf6ff;
+  color: #15527e;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.image-credit-line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.dark .image-credit-line, .story-hero .image-credit-line { color: #a7b5c8; }
+.image-credit-disclaimer { flex: none; }
+.image-credit-attribution { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.credited-image { min-width: 0; margin: 0; }
+.detail-cover-figure { margin: 0 0 28px; }
+.detail-cover-figure .detail-cover { margin-bottom: 0; }
+.detail-cover-figure-media { position: relative; }
+@media (max-width: 767px) {
+  .detail-cover-figure { margin-bottom: 20px; }
+}

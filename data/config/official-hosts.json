@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Apple",
+    "aliases": ["Apple", "苹果"],
+    "hosts": ["www.apple.com"],
+    "sourcePathPattern": "^/(?:[a-z]{2}(?:-[a-z]{2})?/)?newsroom/[0-9]{4}/(?:0[1-9]|1[0-2])/[a-z0-9][a-z0-9-]+/?$",
+    "imageHosts": ["www.apple.com"]
+  },
+  {
+    "name": "Apple",
+    "aliases": ["Apple", "苹果"],
+    "hosts": ["www.apple.com"],
+    "sourcePathPattern": "^/(?:[a-z]{2}(?:-[a-z]{2})?/)?shop/(?:buy-[a-z0-9-]+|product)/[^/].*$",
+    "imageHosts": ["www.apple.com", "store.storeimages.cdn-apple.com"]
+  },
+  {
+    "name": "Samsung",
+    "aliases": ["Samsung", "三星"],
+    "hosts": ["news.samsung.com"],
+    "sourcePathPattern": "^/[a-z]{2,10}/[a-z0-9][a-z0-9-]+/?$",
+    "imageHosts": ["news.samsung.com", "img.global.news.samsung.com", "images.samsung.com"]
+  },
+  {
+    "name": "Atari",
+    "aliases": ["Atari", "雅达利"],
+    "hosts": ["atari.com"],
+    "sourcePathPattern": "^/(?:blogs/news|products)/[a-z0-9][a-z0-9-]+/?$",
+    "imageHosts": ["atari.com"]
+  }
+]

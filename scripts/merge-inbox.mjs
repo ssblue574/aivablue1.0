@@ -17,6 +17,7 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { productImageIndex } from './product-image-policy.mjs';
 import { validateInbox, runtimeState, urlKey, mdToBody, flashTextLength, FLASH_MIN_CHARS } from './inbox-validation.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
@@ -126,7 +127,9 @@ async function build(entry) {
       state: runtimeState.get(entry.state),
       risk: entry.risk,
       gap: entry.gap,
-      imageStatus: 'real',
+      imageStatus: entry.imageStatus ?? 'real',
+      imageSourceUrl: entry.imageSourceUrl,
+      ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
       ...(entry.story ? { story: entry.story } : {}),
       ...(entry.specs ? { specs: entry.specs } : {}),
       ...(entry.channels ? { channels: entry.channels } : {}),
@@ -171,7 +174,9 @@ async function build(entry) {
         zh: { title: entry.title, lead: entry.lead, body, insight: entry.insight },
       },
       image,
-      imageStatus: 'real',
+      imageStatus: entry.imageStatus ?? 'real',
+      imageSourceUrl: entry.imageSourceUrl,
+      ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
     };
     if (ch === 'startup') {
       item.founded = entry.founded;
@@ -219,6 +224,7 @@ async function main() {
   const seenUrls = new Set([...rt.cards, ...rt.articles].flatMap(x => {
     try { return [urlKey(x?.sourceUrl)]; } catch { return []; }
   }));
+  const productImages = await productImageIndex(PUBLIC_DIR, rt.cards);
   const approvals = await fsp.readFile(APPROVALS, 'utf8').then(JSON.parse).catch(() => []);
 
   for (const file of files.sort()) {
@@ -240,7 +246,7 @@ async function main() {
 
     try {
       await validateInbox(entry, { raw: payload, publicDir: PUBLIC_DIR,
-        approvals: Array.isArray(approvals) ? approvals : [], seenIds, seenUrls,
+        approvals: Array.isArray(approvals) ? approvals : [], seenIds, seenUrls, productImages,
         target: entry?.channel === 'story' ? rt.cards.find(c => c?.id === entry.id)
           : entry?.channel === 'classic' ? (rt.classics.find(c => c?.id === entry.id) ||
             rt.cards.find(c => c?.id === entry.id && c?.kind === 'classic') || null)
@@ -296,6 +302,7 @@ async function main() {
 
     try {
       const item = await build(entry);
+      if (entry.channel === 'product') await productImageIndex(PUBLIC_DIR, [item], productImages);
       accepted.push({ file, item });
       seenIds.add(item.id);
       if (item.sourceUrl) seenUrls.add(urlKey(item.sourceUrl));

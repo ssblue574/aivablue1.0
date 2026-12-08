@@ -13,6 +13,7 @@ import { ProductCard } from './ProductCard';
 import { GlassmorphicCard } from './GlassmorphicCard';
 import { useTheme } from '../ThemeContext';
 import { ImageWithFallback } from './ImageWithFallback';
+import { ImageCreditLine, OfficialRenderBadge } from './OfficialRenderImage';
 import { storageService } from '../services/storageService';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { detectPerformance } from '../utils/performance';
@@ -1477,13 +1478,17 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                     <span>{story?.brandLine ?? ([publisher, productFact(card.category)].filter(Boolean).join(' · ') || 'AIVA')}</span>
                 </div>
                 <div className="story-hero-grid">
+                    <figure className="credited-image">
                     <div className="story-shot">
                         {physicalImage
                             ? <img src={physicalImage} alt={card.imageStatus === 'fallback' ? '' : card.name}
                                 onError={() => setFailedImages(images => [...images, physicalImage])} />
                             : <span className="story-shot-empty">主图待补</span>}
                         {card.imageStatus === 'fallback' && <span className="story-shot-label">示意图</span>}
+                        {physicalImage && card.imageStatus === 'official-render' && <OfficialRenderBadge />}
                     </div>
+                    {physicalImage && <ImageCreditLine status={card.imageStatus} credit={card.imageCredit} />}
+                    </figure>
                     <div className="story-intro">
                         <h1>{card.name}</h1>
                         <p className="story-opening">{story?.opening ?? card.gist}</p>
@@ -1548,8 +1553,16 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
             {related.length > 0 && <section className="detail-related" aria-label="同类可对比">
                 <h2>同类可对比</h2>
                 <ul>{related.map(item => <li key={item.id}><Link to={`/products/${encodeURIComponent(item.id)}`}>
-                    {item.image?.startsWith('/images/') && !failedImages.includes(item.image) && <img src={item.image} alt="" loading="lazy"
-                        onError={() => setFailedImages(images => [...images, item.image])} />}
+                    {item.image?.startsWith('/images/') && !failedImages.includes(item.image) && (
+                        item.imageStatus === 'official-render'
+                            ? <div className="relative">
+                                <img src={item.image} alt="" loading="lazy"
+                                    onError={() => setFailedImages(images => [...images, item.image])} />
+                                <OfficialRenderBadge />
+                            </div>
+                            : <img src={item.image} alt="" loading="lazy"
+                                onError={() => setFailedImages(images => [...images, item.image])} />
+                    )}
                     <span>{item.name}</span>
                 </Link></li>)}</ul>
             </section>}

@@ -3,7 +3,8 @@ import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { ArrowUpRight, ChevronDown, ChevronUp, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { classicHasDetail, displayPrice, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
+import { classicHasDetail, displayPrice, hasPublishedImage, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
+import { OfficialRenderBadge } from './OfficialRenderImage';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import './HomeCard.css';
 
@@ -55,7 +56,7 @@ function localImage(value: HomeItem['image']) {
 }
 
 export function hasHomeVisual(item: HomeItem) {
-    return item.imageStatus ? item.imageStatus === 'real' && Boolean(localImage(item.image))
+    return item.imageStatus ? hasPublishedImage(item.imageStatus) && Boolean(localImage(item.image))
         : Boolean(localImage(item.image) || item.figure?.svg);
 }
 
@@ -106,8 +107,13 @@ export function HomeCard(props: HomeCardProps) {
         </div>
     ) : null;
     const media = imageAvailable ? (
-        (!rail || props.loadImage) && <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
+        (!rail || props.loadImage) && <>
+            <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
             className={clsx('absolute inset-0 h-full w-full', item.imageStatus ? 'object-contain bg-[#f1f2f5] dark:bg-[#202126]' : 'object-cover')} onError={() => setFailedImage(image)} />
+            {item.imageStatus === 'official-render' && <OfficialRenderBadge />}
+        </>
+    ) : item.imageStatus === 'official-render' ? (
+        <div data-media="unavailable" className="absolute inset-0 grid place-items-center bg-zinc-100 text-xs text-zinc-500 dark:bg-[#202126] dark:text-zinc-400">图片暂不可用</div>
     ) : item.imageStatus ? (
         <div aria-hidden="true" data-media="illustration" className="absolute inset-0 grid place-items-center bg-zinc-100 text-zinc-500 dark:bg-[#202126] dark:text-zinc-400">
             <Icon size={48} strokeWidth={1.25} />
@@ -158,7 +164,7 @@ export function HomeCard(props: HomeCardProps) {
     if (variant === 'row') {
         const card = item.card;
         return (
-            <Link data-home-card="row" data-card-id={card.id} to={`/products/${encodeURIComponent(card.id)}`}
+            <Link data-home-card="row" data-card-id={card.id} data-image-status={illustration ? 'fallback' : item.imageStatus} to={`/products/${encodeURIComponent(card.id)}`}
                 aria-label={item.title} onClick={props.onOpen} state={props.listKey ? { productListKey: props.listKey } : undefined}
                 className="group flex min-w-0 items-center gap-2.5 rounded-xl border border-black/10 bg-white p-2 text-zinc-900 hover:border-violet-400 focus-visible:outline focus-visible:outline-2 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 sm:gap-4 sm:p-3">
                 <div data-home-card-media="" className="relative flex h-[120px] w-[160px] shrink-0 items-center overflow-hidden rounded-lg bg-zinc-100 dark:bg-white/5" aria-hidden="true">

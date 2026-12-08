@@ -9,6 +9,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { brotliDecompressSync, gunzipSync, inflateSync } from 'node:zlib';
 
+import { metadata as coverMetadata } from './fetch-cover.mjs';
+import { imagePolicyIssue, imageDigest, duplicateProductImage, productImageIndex } from './product-image-policy.mjs';
 import { flashIntakeIssues } from './inbox-validation.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -229,7 +231,7 @@ async function probe(input) {
       }
       const normalized = plain.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
       return { result: chars >= 200 ? 'pass' : 'too-short', status, chars, finalUrl: url.href,
-        canonical: canonicalFrom(html, url), hash: createHash('sha256').update(normalized).digest('hex'), normalized };
+        assetLinks: coverMetadata(html, url.href), canonical: canonicalFrom(html, url), hash: createHash('sha256').update(normalized).digest('hex'), normalized };
     }
     return failed('redirect-error', null, '重定向过多');
   } catch (error) {
@@ -284,22 +286,37 @@ export async function sources(entry, { probeSource = probe, cache = new Map() } 
       return cache.get(url.href);
     }));
     for (let i = 0; i < checked.length; i++) {
-      const { normalized, hash, ...details } = checked[i];
+      const { normalized, hash, assetLinks, ...details } = checked[i];
       const input = group[i].href;
       let duplicateOf;
       if (details.result === 'pass') {
         duplicateOf = accepted.find(a => a.finalUrl === details.finalUrl || (a.canonical ?? a.finalUrl) === (details.canonical ?? details.finalUrl) ||
           a.hash === hash || (sameSite(a.finalUrl, details.finalUrl) && nearCopy(a.normalized, normalized)))?.input;
-        if (!duplicateOf) accepted.push({ ...details, input, normalized, hash });
+        if (!duplicateOf) accepted.push({ ...details, input, normalized, hash, assetLinks });
       }
       results.push({ input, ...details, ...(duplicateOf ? { result: 'same-article', duplicateOf } : {}) });
+    }
+  }
+  if (entry.imageStatus === 'official-render') {
+    const primary = normalizeUrl(entry.sourceUrl)?.href;
+    const verified = accepted.find(result => result.input === primary);
+    if (!verified || imagePolicyIssue({ ...entry, sourceUrl: verified.finalUrl }, { product: true })) {
+      return { pass: false, distinctReadable: accepted.length, required: 3, urls: results,
+        reason: '官方渲染图的厂商原页未实际读到，或跳转离开了合规厂商原页' };
+    }
+    const expectedImage = normalizeUrl(entry.imageSourceUrl)?.href;
+    if (!expectedImage || !verified.assetLinks?.some(asset => normalizeUrl(asset)?.href === expectedImage)) {
+      return { pass: false, distinctReadable: accepted.length, required: 3, urls: results,
+        reason: '官方渲染图未与厂商原页公开的分享图匹配' };
     }
   }
   return { pass: accepted.length >= 3, distinctReadable: accepted.length, required: 3, urls: results };
 }
 
-export async function image(entry, root) {
+export async function image(entry, root, { product = category(entry) === 'product', productImages } = {}) {
   const value = entry.image;
+  const issue = imagePolicyIssue(entry, { product });
+  if (issue) return { pass: false, path: value ?? null, reason: issue };
   if (entry.imageStatus === 'fallback') return { pass: false, path: value ?? null, reason: 'imageStatus=fallback' };
   if (!text(value) || !/^\/images\/(?:[^/?#\\:]+\/)*[^/?#\\:]+$/u.test(value) || /%(?:2e|2f|5c)/i.test(value) ||
     value.split('/').some(segment => segment === '.' || segment === '..')) {
@@ -312,7 +329,11 @@ export async function image(entry, root) {
     if (!imageRoot.startsWith(home + path.sep) || !actual.startsWith(imageRoot + path.sep) || !status.isFile() || status.size === 0) {
       return { pass: false, path: value, reason: '不是 public/images/ 内的非空文件' };
     }
-    return { pass: true, path: value, bytes: status.size };
+    const digest = product && productImages ? await imageDigest(root, value) : null;
+    if (product && productImages && !digest) return { pass: false, path: value, reason: '产品站内图无法计算指纹' };
+    const duplicate = duplicateProductImage(digest, entry, productImages);
+    if (duplicate) return { pass: false, path: value, reason: duplicate };
+    return { pass: true, path: value, bytes: status.size, ...(digest ? { sha256: digest } : {}) };
   } catch {
     return { pass: false, path: value, reason: '站内图片文件不存在或不可读' };
   }
@@ -389,6 +410,7 @@ async function main() {
   const targets = new Map(fields.flatMap(group => (runtime[group] ?? []).filter(x => text(x?.id))
     .map(entry => [entry.id, { entry, card: group !== 'articles' }])));
   const seen = new Set();
+  const productImages = await productImageIndex(root, runtime.cards);
   const cache = new Map();
   const items = [];
   async function verify(entry, sourceFile, index) {
@@ -397,11 +419,15 @@ async function main() {
     // A story is a patch against an existing card. Evaluate its effective fields, but never
     // copy a reviewVersion (or extra sources) from another file or approval.
     const effective = entry.channel === 'story' && target ? { ...target, ...entry } : entry;
-    const [A, B] = await Promise.all([sources(effective, { cache }), image(effective, root)]);
-    const C = schema(effective, category(entry, target));
+    const type = category(entry, target);
+    const product = type === 'product' && (entry.channel === 'product' || target?.kind === 'product' ||
+      (entry.channel === 'intel' && entry.kind === 'product' && !entry.title && !entry.content));
+    const [A, B] = await Promise.all([sources(effective, { cache }), image(effective, root, { product, productImages })]);
+    const C = schema(effective, type);
     const D = dedupe(entry, targets, seen);
     if (text(entry.id)) seen.add(entry.id);
     const gates = { A, B, C, D };
+    if (Object.values(gates).every(gate => gate.pass) && B.sha256 && !productImages.has(B.sha256)) productImages.set(B.sha256, entry.id);
     items.push({ sourceFile, index, id: entry.id ?? null, PASS: Object.values(gates).every(gate => gate.pass), gates });
   }
   for (const file of files) {

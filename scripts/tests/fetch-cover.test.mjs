@@ -108,3 +108,33 @@ test('CLI stages one draft in place, can dry-run, and exits 2 on no image',async
   assert.deepEqual(JSON.parse(child.stdout),{status:'needs-image',imageSourceUrl:null,attempts:[]});
   assert.deepEqual(JSON.parse(await readFile(file,'utf8')),{id:draft.id,imageSourceUrl:null,imageStatus:'needs-image'});
 });
+
+test('for product cover, exact sourced photo outranks an earlier qualifying official render', async()=>{
+  const evidence=[
+    {sourceUrl:one,imageSourceUrl:j,imageStatus:'official-render',imageCredit:'Acme official'},
+    {sourceUrl:two,imageSourceUrl:k,imageStatus:'real',imageCredit:'Acme archive photo'},
+  ];
+  const site=replay(new Map([
+    [one,html(one,og(j))],[j,image(j,png())],[home1,html(home1)],
+    [two,html(two,og(k))],[k,image(k,png(800,500))],[home2,html(home2)],
+  ]));
+  const actual=await probeCover({channel:'product',sourceUrl:one,verifiedSources:[two],coverEvidence:evidence}, {request:site});
+  assert.equal(actual.status,'found');
+  assert.equal(actual.imageSourceUrl,k);
+  assert.equal(actual.imageStatus,'real');
+  assert.equal(actual.imageCredit,'Acme archive photo');
+});
+
+test('for product cover, size or name alone never passes a photo classification; keep labeled render fallback', async()=>{
+  const render={sourceUrl:one,imageSourceUrl:j,imageStatus:'official-render',imageCredit:'Acme official'};
+  const site=replay(new Map([
+    [one,html(one,og(j))],[j,image(j,png())],[home1,html(home1)],
+    [two,html(two,og(k))],[k,image(k,png(900,600))],[home2,html(home2)],
+  ]));
+  const actual=await probeCover({channel:'product',...render,verifiedSources:[two]}, {request:site});
+  assert.equal(actual.imageSourceUrl,j);
+  assert.equal(actual.imageStatus,'official-render');
+  assert.match(actual.attempts.at(-1).reason,/缺少这张图/);
+  const unknown=await probeCover({channel:'product',sourceUrl:one,verifiedSources:[two]}, {request:site});
+  assert.equal(unknown.status,'needs-image');
+});

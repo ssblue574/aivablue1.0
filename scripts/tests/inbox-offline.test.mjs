@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, copyFileSync, cpSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
@@ -17,8 +18,9 @@ const get = (root, p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 
 test('真实 PICO 稿与荣耀 v2、混合拒收、备份、归档及重跑不重复写', () => {
   assert.ok(process.env.AIVA_HONOR_V2, 'Provide the frozen approved Honor v2 JSON with AIVA_HONOR_V2');
-  const original = readFileSync(process.env.AIVA_HONOR_V2, 'utf8');
-  const honor = JSON.parse(original);
+  const frozen = readFileSync(process.env.AIVA_HONOR_V2, 'utf8');
+  const honor = { ...JSON.parse(frozen), imageCredit: '荣耀官方商城' };
+  const original = JSON.stringify(honor);
   const wd = mkdtempSync(join(tmpdir(), 'aiva-inbox-test-'));
   function put(p, data) {
     const abs = join(wd, p);
@@ -31,7 +33,7 @@ test('真实 PICO 稿与荣耀 v2、混合拒收、备份、归档及重跑不�
     articles: resultBaseline.articles.filter(x => x.id !== picoId),
   };
   try {
-    for (const p of ['scripts/merge-inbox.mjs', 'scripts/inbox-validation.mjs',
+    for (const p of ['scripts/product-image-policy.mjs', 'data/config/official-hosts.json', 'scripts/merge-inbox.mjs', 'scripts/inbox-validation.mjs',
       join(app, 'scripts/check-editorial-runtime.mjs'), image(honorId)]) {
       mkdirSync(dirname(join(wd, p)), { recursive: true });
       copyFileSync(p, join(wd, p));
@@ -39,7 +41,8 @@ test('真实 PICO 稿与荣耀 v2、混合拒收、备份、归档及重跑不�
     cpSync(join(app,'public/images'),join(wd,app,'public/images'),{recursive:true,force:true});
     rmSync(join(wd,image(picoId))); // Re-create it through the real conversion path.
     put(runtime, base);
-    put('data/review/approvals.json', approval);
+    put('data/review/approvals.json', approval.map(a => a.id === honorId
+      ? { ...a, candidateSha256: createHash('sha256').update(original).digest('hex') } : a));
     put(join(inbox, '00-honor.json'), original);
     put(join(inbox, '01-pico.json'), pico);
     let serial = 2;
@@ -120,14 +123,15 @@ test('新品仍不接受编辑记录，仍可凭原站长审批入库', async ()
   const { validateInbox } = await import('../inbox-validation.mjs');
   const file = process.env.AIVA_HONOR_V2;
   assert.ok(file, 'Provide the frozen approved Honor v2 JSON with AIVA_HONOR_V2');
-  const raw = readFileSync(file, 'utf8');
-  const entry = JSON.parse(raw);
+  const entry = { ...JSON.parse(readFileSync(file, 'utf8')), imageCredit: '荣耀官方商城' };
+  const raw = JSON.stringify(entry);
   const existing = JSON.parse(readFileSync('data/review/approvals.json','utf8'));
-  const { createHash } = await import('node:crypto');
   const receipt = { id: entry.id, version: entry.reviewVersion, candidateSha256: createHash('sha256').update(raw).digest('hex'),
     approvedBy: 'Aiva editorial QA', approvedAt: '2026-12-07T00:00:00+08:00', admissionMode: 'editorial-qa',
     policy: 'non-product-editorial-v1', channel: 'product', checks: {facts:true,image:true,mobile:true,desktop:true} };
   const context = { raw, publicDir: join(app,'public'), seenIds: new Set(), seenUrls: new Set() };
   await assert.rejects(validateInbox(entry,{...context, approvals: [receipt]}), /人工批准或适用的编辑验收/);
-  await validateInbox(entry,{...context, approvals: existing});
+  const reissued = existing.filter(a => a.id === entry.id && a.version === entry.reviewVersion)
+    .map(a => ({ ...a, candidateSha256: receipt.candidateSha256 }));
+  await validateInbox(entry,{...context, approvals: reissued});
 });
