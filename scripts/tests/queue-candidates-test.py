@@ -65,6 +65,14 @@ class QueueCandidates(unittest.TestCase):
         [row] = mod.collect_xml(doc, SITE, DAY)
         self.assertEqual(row["sourceUrl"], "https://official.example/actual?id=3")
 
+    def test_only_nasa_root_gets_known_namespace_spacing_repair(self):
+        feed = rss(item("NASA releases results", "https://science.nasa.gov/results"))
+        feed = feed.replace(b"version='2.0'", b'version="2.0" xmlns:apod="https://science.nasa.gov/apod/"xmlns:media="http://search.yahoo.com/mrss/"')
+        nasa = {**SITE, "feed":"https://science.nasa.gov/feed/", "hosts":["science.nasa.gov"]}
+        self.assertEqual(len(mod.collect_xml(feed, nasa, DAY)), 1)
+        with self.assertRaises(mod.ET.ParseError):
+            mod.collect_xml(feed, SITE, DAY)
+
     def test_literal_html_in_cdata_is_ignored_but_xml_dtd_is_rejected(self):
         item_xml = item("Lab publishes results", "https://official.example/results")
         item_xml = item_xml.replace("THIS BODY MUST NEVER BE STORED, including predictions.",

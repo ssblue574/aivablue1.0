@@ -89,6 +89,14 @@ def collect_xml(xml, source, day):
     markup = re.sub(br"<!--.*?-->|<!\[CDATA\[.*?\]\]>", b"", xml, flags=re.S)
     if b"\0" in xml or re.search(br"<!\s*(?:DOCTYPE|ENTITY)\b", markup, flags=re.I):
         raise ValueError("DTD/entity declarations are not allowed")
+    if source.get("feed") == "https://science.nasa.gov/feed/":
+        # NASA's root sometimes joins these two namespace attributes without a space.
+        # Correct only that exact root token; leave all item text and XML checks intact.
+        root_tag = re.search(br"<rss\b[^>]*>", xml[:4096])
+        if root_tag:
+            a, b = root_tag.span()
+            fixed = root_tag[0].replace(b'apod/"xmlns:media=', b'apod/" xmlns:media=', 1)
+            xml = xml[:a] + fixed + xml[b:]
     root = ET.fromstring(xml)
     root_type = local_name(root.tag).lower()
     if root_type not in {"rss", "feed", "rdf"}:
