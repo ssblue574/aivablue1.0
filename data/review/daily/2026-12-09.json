@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09",
+  "runs": [
+    {
+      "at": "2026-12-09T07:56:05.884+08:00",
+      "slot": "cron-13",
+      "runId": "48191327597",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "no-change",
+      "method": "none",
+      "reason": "线上与主库一致；后续槽位仍可重新判断",
+      "hookConfigured": true,
+      "live": {
+        "cards": 205,
+        "articles": 51,
+        "classics": 61
+      },
+      "liveFp": "4d835caeb654"
+    }
+  ],
+  "main": {
+    "counts": {
+      "cards": 205,
+      "articles": 51,
+      "classics": 61
+    },
+    "fp": "4d835caeb654"
+  },
+  "mainSha": "d2715b1013b49134e683c15aeb504d67ffe6e4bc"
+}
