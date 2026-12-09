@@ -1,0 +1,129 @@
+{
+  "channel": "product",
+  "line": "科技",
+  "id": "id-robots-clawbox-orin-nano-8gb-512gb-eu",
+  "name": "ID Robots ClawBox 8 GB / 512 GB 本地边缘 AI 盒",
+  "brand": "ClawBox / ID Robots",
+  "model": "ClawBox — Jetson Orin Nano 8 GB / 512 GB（非 Workstation）",
+  "gist": "不是 GPU 或软件版本更新：把可在本地执行适配推理的 Jetson、存储和主动散热封成独立长开助手硬件；不称厂商自研芯片也不把峰值算力充作实测。独立实测指出端口受限，旧介绍页和实物端口表述冲突，卡上不列端口。",
+  "category": "数码与计算",
+  "market": "欧盟",
+  "state": "在售",
+  "price": {
+    "value": 749,
+    "currency": "EUR",
+    "type": "官方售价"
+  },
+  "priceSourceUrl": "https://clawbox.com/clawbox-price",
+  "reviewVersion": "v1",
+  "source": "ClawBox / ID Robots",
+  "sourceUrl": "https://clawbox.com/clawbox-price",
+  "verifiedSources": [
+    "https://clawbox.com/clawbox-price",
+    "https://www.kevsrobots.com/blog/clawbox-review.html",
+    "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/",
+    "https://smolbest.com/blog/clawbox-review"
+  ],
+  "risk": "商城当前型号页为 €749 单次购买；ID Robots 旧介绍页 €549 不当作当前报价，税费和到货以结算页为准，不推断中国可购。",
+  "gap": "仅保留核实的市场或询价信息，不推断实际交付和其他地区可购。",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/ClawBox_AI_assistant_device_(2026)_-_front.jpg/960px-ClawBox_AI_assistant_device_(2026)_-_front.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:ClawBox_AI_assistant_device_(2026)_-_front.jpg",
+  "imageCredit": "Kkralev / Wikimedia Commons · CC BY-SA 4.0",
+  "imageCaption": "设备正面实拍，作者公开注明与项目存在关联；不是独立评测用机。",
+  "functions": [
+    "小型端侧设备能作为全天候助手网关，不依赖电脑持续开机。",
+    "在设备本地运行适配大小的语言模型，将本地配置与模型存入自带 NVMe；高算力选项可另接云端，不宣称所有工具都离线。",
+    "以预装系统和浏览器管理页进行设备设置和管理，与可选聊天入口配合；启用外部服务前仍需用户配置账号权限。"
+  ],
+  "specs": [
+    {
+      "label": "计算平台",
+      "value": "NVIDIA Jetson Orin Nano 8 GB"
+    },
+    {
+      "label": "AI 算力",
+      "value": "厂商标称 67 TOPS（芯片峰值，不等于模型速度）"
+    },
+    {
+      "label": "运行内存",
+      "value": "8 GB LPDDR5"
+    },
+    {
+      "label": "存储",
+      "value": "512 GB NVMe SSD"
+    },
+    {
+      "label": "供电",
+      "value": "19 V 圆口电源，欧盟插头"
+    },
+    {
+      "label": "结构",
+      "value": "带主动冷却与侧面开孔的独立机箱"
+    }
+  ],
+  "checkedAt": "2026-12-09",
+  "story": {
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "新的是设备形态，不是软件版本",
+        "body": "ClawBox 把本地推理板、NVMe 存储、主动散热和管理软件做进一个独立盒子。它适合想让一台专用设备持续提供助手功能、而不愿让工作电脑长时间开机的人。与只在网页上打开聊天窗口不同，本机可以放在现有桌面网络里，承担实际的计算和储存。厂商对数据的承诺仍须区分功能：完全本地运行的任务与交给外部服务的任务不是一回事。",
+        "facts": [
+          {
+            "label": "计算平台",
+            "value": "NVIDIA Jetson Orin Nano 8 GB"
+          },
+          {
+            "label": "AI 算力",
+            "value": "厂商标称 67 TOPS（芯片峰值，不等于模型速度）"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "Jetson 规格要怎么理解",
+        "body": "本配置使用 8 GB Jetson Orin Nano 和 512 GB NVMe。芯片峰值 67 TOPS 所指的是特定算力口径，不是某个模型每秒输出的字数。内存由系统和应用共用；较大的模型或多个同时运行的任务可能更适合另一台设备，并不是买了这款就能让所有工作长期离线。具体能装什么要用兼容表和实际内存占用核对，而不是只比峰值数字。",
+        "facts": [
+          {
+            "label": "运行内存",
+            "value": "8 GB LPDDR5"
+          },
+          {
+            "label": "存储",
+            "value": "512 GB NVMe SSD"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "本地和外部服务的差别",
+        "body": "装机后可用浏览器管理配置；部分可兼容的小模型、已有索引和本机存储可用作本地处理。若选用云端计算、绑定聊天或其他第三方服务，至少要检查该功能的网络与账号依赖。独立试用的价值在于揭示实际配置和端口取舍，但某位使用者的体验不是对全部应用、吞吐或功耗的保证。选型时最好把本机、云端和联网后的工作分别列出来，再看需要额外付费的项目。",
+        "facts": [
+          {
+            "label": "供电",
+            "value": "19 V 圆口电源，欧盟插头"
+          },
+          {
+            "label": "结构",
+            "value": "带主动冷却与侧面开孔的独立机箱"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "欧盟基础款报价",
+        "body": "官方价格页展示的这一个 8 GB／512 GB 配置价为 749 欧元；旧材料中的不同金额不能当作当前结算价，也不适用于高配工作站。适配器等标配与运费、税费应分别看，未下单不预测送达时间或对中国大陆开售。图片记录的是机身外观，存储容量由购买页证明，不能靠外壳辨认。企业试用如需集中采购，先把售后与设备配置的实际负责方核清，再与其他地区的报价做比较。",
+        "facts": [
+          {
+            "label": "市场",
+            "value": "欧盟"
+          },
+          {
+            "label": "价格",
+            "value": "EUR 749"
+          }
+        ]
+      }
+    ]
+  }
+}
