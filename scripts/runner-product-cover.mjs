@@ -1,0 +1,103 @@
+import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { promisify } from 'node:util';
+import { mkdir, mkdtemp, link, lstat, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { dimensions, requestPublic } from './fetch-cover.mjs';
+import { duplicateProductImage } from './product-image-policy.mjs';
+
+const exec = promisify(execFile);
+const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const privatePort = u => u.port || u.username || u.password;
+const generic = /(?:^|[/._-])(?:logo|favicon|placeholder|generic|fallback|banner|default|share-image|social-share)(?:$|[/._-])/i;
+const min = 3 * 1024, max = 300 * 1024;
+
+export function usesRunnerProductCover(entry) {
+  return entry?.channel === 'product' && (entry.image == null ||
+    (typeof entry.image === 'string' && !entry.image.trim()));
+}
+
+const https = value => {
+  try { const u = new URL(value); return u.protocol === 'https:' && !privatePort(u) && u.hostname.includes('.') ? u : null; }
+  catch { return null; }
+};
+
+export function runnerProductCoverIssue(entry) {
+  if (!usesRunnerProductCover(entry)) return null;
+  const source = https(entry.imageSourceUrl);
+  if (!source || generic.test(source.pathname)) return '合并器抓图要求具体产品的 HTTPS imageSourceUrl，禁止默认图或 logo';
+  if (entry.imageStatus != null && entry.imageStatus !== 'real') return '合并器抓图不接收示意图或官方渲染图';
+  if (!https(entry.imageLicenseUrl)) return '合并器抓图要求 HTTPS imageLicenseUrl 和可核实使用依据';
+  if (typeof entry.imageCredit !== 'string' || !entry.imageCredit.trim()) return '合并器抓图要求可显示的 imageCredit';
+  return null;
+}
+
+const usableDimensions = d => d && ['png', 'jpeg', 'webp'].includes(d.format) &&
+  d.width >= 320 && d.height >= 180 && d.width <= 10000 && d.height <= 10000 &&
+  d.width * d.height <= 40_000_000 && d.width / d.height >= 0.45 && d.width / d.height <= 4.5;
+
+async function encodeWebp(input, output) {
+  const args = ['-limit','memory','96MiB','-limit','map','128MiB','-limit','disk','64MiB',
+    input + '[0]', '-auto-orient', '-strip', '-resize', '1200x1200>', '-quality', '82', output];
+  try { await exec('magick', args, { timeout: 16000 }); }
+  catch (e) {
+    if (e.code !== 'ENOENT') throw new Error('WebP 转码失败或超过时间上限');
+    try { await exec('convert', args, { timeout: 16000 }); }
+    catch { throw new Error('WebP 转码失败或超过时间上限'); }
+  }
+}
+
+export async function prepareRunnerProductCover(entry, index, { request = requestPublic } = {}) {
+  const issue = runnerProductCoverIssue(entry);
+  if (!usesRunnerProductCover(entry) || issue || !idPattern.test(entry.id)) throw new Error(issue ?? '无效产品抓图任务');
+  const signal = AbortSignal.timeout(12000);
+  const head = await request(entry.imageSourceUrl, 'image', { method:'HEAD', signal });
+  if (head.status !== 200) throw new Error('图片源 HEAD HTTP ' + head.status);
+  const headDestination = https(head.url);
+  if (!headDestination || generic.test(headDestination.pathname)) throw new Error('图片重定向到非 HTTPS 或通用素材');
+  const response = await request(entry.imageSourceUrl, 'image', { signal });
+  if (response.status !== 200) throw new Error('图片源 GET HTTP ' + response.status);
+  const destination = https(response.url);
+  if (!destination || headDestination.href !== destination.href) throw new Error('图片 HEAD 与 GET 的最终地址不一致');
+  const source = response.bytes;
+  const media = String(response.headers?.['content-type'] ?? '').split(';', 1)[0].trim().toLowerCase();
+  const d = dimensions(source);
+  if (!usableDimensions(d) || !['image/'+d.format,'application/octet-stream'].includes(media) ||
+      source.length < min || source.length > 12 * 1024 * 1024) {
+    throw new Error('图源实际响应不是合规静态照片（文件格式、大小、MIME 或尺寸不符）');
+  }
+  const work = await mkdtemp(path.join(os.tmpdir(), 'aiva-product-cover-'));
+  try {
+    const input = path.join(work,'source.' + d.format), output = path.join(work,'result.webp');
+    await writeFile(input, source, { flag:'wx' });
+    await encodeWebp(input, output);
+    const bytes = await readFile(output);
+    const result = dimensions(bytes);
+    if (!usableDimensions(result) || result.format !== 'webp' || bytes.length < min || bytes.length > max)
+      throw new Error('转码后 WebP 格式或尺寸不合规');
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    const duplicate = duplicateProductImage(digest,entry,index);
+    if (duplicate) throw new Error(duplicate);
+    return { bytes, digest, image: '/images/cards/' + entry.id + '.webp' };
+  } finally { await rm(work,{recursive:true,force:true}); }
+}
+
+export async function storeRunnerProductCover(publicDir, image, bytes) {
+  if (!/^\/images\/cards\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(image)) throw new Error('站内图文件名非法');
+  const root = await realpath(publicDir);
+  const images = path.join(root, 'images');
+  await mkdir(images,{recursive:true});
+  if (await realpath(images) !== images) throw new Error('站内图片目录不安全');
+  const dir = path.join(images,'cards');
+  await mkdir(dir,{recursive:true});
+  if (await realpath(dir) !== dir || !(await lstat(dir)).isDirectory()) throw new Error('站内图片目录不安全');
+  const dest = path.join(root,image.slice(1));
+  const work = await mkdtemp(path.join(dir,'.aiva-cover-'));
+  try {
+    const tmp = path.join(work,'image.webp');
+    await writeFile(tmp,bytes,{flag:'wx'});
+    await link(tmp,dest); // no replacement; previous or untracked images remain intact
+    return dest;
+  } finally { await rm(work,{recursive:true,force:true}); }
+}

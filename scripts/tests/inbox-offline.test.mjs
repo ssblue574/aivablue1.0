@@ -33,7 +33,7 @@ test('真实 PICO 稿与荣耀 v2、混合拒收、备份、归档及重跑不�
     articles: resultBaseline.articles.filter(x => x.id !== picoId),
   };
   try {
-    for (const p of ['scripts/product-image-policy.mjs', 'data/config/official-hosts.json', 'scripts/merge-inbox.mjs', 'scripts/inbox-validation.mjs',
+    for (const p of ['scripts/product-image-policy.mjs', 'data/config/official-hosts.json', 'scripts/merge-inbox.mjs', 'scripts/inbox-validation.mjs', 'scripts/runner-product-cover.mjs', 'scripts/fetch-cover.mjs',
       join(app, 'scripts/check-editorial-runtime.mjs'), image(honorId)]) {
       mkdirSync(dirname(join(wd, p)), { recursive: true });
       copyFileSync(p, join(wd, p));

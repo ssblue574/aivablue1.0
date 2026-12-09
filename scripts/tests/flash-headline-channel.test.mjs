@@ -18,7 +18,7 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['product-image-policy.mjs', 'merge-inbox.mjs', 'inbox-validation.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
+    for (const file of ['product-image-policy.mjs', 'runner-product-cover.mjs', 'merge-inbox.mjs', 'inbox-validation.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     const fixture = { cards: [], articles: [], classics: [] };
     writeFileSync(rt, JSON.stringify(fixture));
     const make = (id, overrides = {}) => {
@@ -81,7 +81,7 @@ test('the actual content gate measures 79 and 80 after paragraph rendering, not 
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['product-image-policy.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs']) {
+    for (const file of ['product-image-policy.mjs', 'runner-product-cover.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs']) {
       cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     }
     writeFileSync(path.join(publicDir, 'editorial-runtime.json'), JSON.stringify({ cards: [], articles: [], classics: [] }));
@@ -117,7 +117,7 @@ test('one 80-character flash passes the full gate and merge with three distinct 
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['product-image-policy.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs', 'merge-inbox.mjs']) {
+    for (const file of ['product-image-policy.mjs', 'runner-product-cover.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs', 'merge-inbox.mjs']) {
       cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     }
     writeFileSync(path.join(publicDir, 'editorial-runtime.json'), '{"cards":[],"articles":[],"classics":[]}');

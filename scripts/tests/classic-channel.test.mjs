@@ -32,7 +32,7 @@ function world() {
   mkdirSync(join(wd, 'data/review'), { recursive: true });
   mkdirSync(join(wd, 'data/config'), { recursive: true });
   copyFileSync('data/config/official-hosts.json', join(wd, 'data/config/official-hosts.json'));
-  for (const f of ['product-image-policy.mjs', 'merge-inbox.mjs', 'inbox-validation.mjs']) copyFileSync(join('scripts', f), join(wd, 'scripts', f));
+  for (const f of ['product-image-policy.mjs', 'merge-inbox.mjs', 'inbox-validation.mjs', 'runner-product-cover.mjs', 'fetch-cover.mjs']) copyFileSync(join('scripts', f), join(wd, 'scripts', f));
   cpSync(join(app, 'public/images/card-illustrations'), join(wd, app, 'public/images/card-illustrations'), { recursive: true });
   writeFileSync(join(wd, rt), readFileSync(rt, 'utf8'));
   writeFileSync(join(wd, 'data/review/approvals.json'), '[]');

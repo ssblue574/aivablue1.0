@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { productImageIndex } from './product-image-policy.mjs';
+import { usesRunnerProductCover, prepareRunnerProductCover, storeRunnerProductCover } from './runner-product-cover.mjs';
 import { validateInbox, runtimeState, urlKey, mdToBody, flashTextLength, FLASH_MIN_CHARS } from './inbox-validation.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
@@ -206,6 +207,7 @@ async function build(entry) {
 
 async function main() {
   const rejected = [];
+  const pendingCovers = [];
   const accepted = [];
   const skipped = [];
 
@@ -313,39 +315,38 @@ async function main() {
     }
 
     try {
-      const item = await build(entry);
-      if (entry.channel === 'product') await productImageIndex(PUBLIC_DIR, [item], productImages);
-      accepted.push({ file, item });
+      // Do not alter the exact approved draft bytes. Only derive the runtime image path after validation.
+      const cover = usesRunnerProductCover(entry)
+        ? await prepareRunnerProductCover(entry, productImages).catch(e => { throw new Error('合并运行器抓图失败：' + e.message); })
+        : null;
+      const item = await build(cover ? { ...entry, image: cover.image, imageStatus: 'real' } : entry);
+      if (cover) {
+        cover.dest = await storeRunnerProductCover(PUBLIC_DIR, cover.image, cover.bytes)
+          .catch(e => { throw new Error('合并运行器保存图片失败：' + e.message); });
+        productImages.set(cover.digest, entry.id);
+      } else if (entry.channel === 'product') await productImageIndex(PUBLIC_DIR, [item], productImages);
+      accepted.push({ file, item, runnerCover: cover?.dest });
       seenIds.add(item.id);
       if (item.sourceUrl) seenUrls.add(urlKey(item.sourceUrl));
       console.log(`OK   ${file} -> ${item.id}`);
     } catch (e) {
-      rejected.push({ file, id: entry.id, reason: e.message });
-      console.log(`REJ  ${file} :: ${e.message}`);
+      const deferred = usesRunnerProductCover(entry) && /^合并运行器(?:抓图|保存图片)失败：/.test(e.message);
+      (deferred ? pendingCovers : rejected).push({ file, id: entry.id, reason: e.message });
+      console.log(`${deferred ? 'WAIT' : 'REJ '} ${file} :: ${e.message}`);
     }
   }
 
   if (!accepted.length) {
     console.log('本轮 0 条通过，不写库');
-    if (!rejected.length) return;
+    if (!rejected.length && !pendingCovers.length) return;
     const previous = await fsp.readFile(REPORT, 'utf8').then(JSON.parse).catch(() => null);
-    if (previous?.accepted === 0 && JSON.stringify(previous.rejectedDetail) === JSON.stringify(rejected)) return;
+    if (previous?.accepted === 0 && JSON.stringify(previous.rejectedDetail) === JSON.stringify(rejected) &&
+      JSON.stringify(previous.pendingCoverDetail ?? []) === JSON.stringify(pendingCovers)) return;
     await fsp.writeFile(
       REPORT,
-      JSON.stringify({ at: nowISO(), accepted: 0, rejected: rejected.length, skipped: skipped.length, rejectedDetail: rejected }, null, 2),
+      JSON.stringify({ at: nowISO(), accepted: 0, rejected: rejected.length, skipped: skipped.length, rejectedDetail: rejected, pendingCovers: pendingCovers.length, pendingCoverDetail: pendingCovers }, null, 2),
     );
     return;
-  }
-
-  // 备份
-  await fsp.mkdir(BACKUP_DIR, { recursive: true });
-  const backup = path.join(BACKUP_DIR, `${today()}-editorial-runtime.json`);
-  try {
-    await fsp.copyFile(RUNTIME, backup, fs.constants.COPYFILE_EXCL);
-  } catch (error) {
-    if (error.code !== 'EEXIST') throw error;
-    const timestamp = nowISO().slice(11, 23).replace(/[:.]/g, '');
-    await fsp.copyFile(RUNTIME, path.join(BACKUP_DIR, `${today()}-${timestamp}-editorial-runtime.json`), fs.constants.COPYFILE_EXCL);
   }
 
   // 先给已有卡打 story / specs / price 补丁，再前置新卡
@@ -374,12 +375,32 @@ async function main() {
   rt.cards = [...newCards, ...rt.cards];
   rt.articles = [...newArticles, ...rt.articles];
 
-  const out = JSON.stringify(rt, null, 2);
-  JSON.parse(out); // 自校验：解析不过就不写盘
+  // Roll back only our new product binaries if the runtime write aborts.
+  let runtimeWritten = false;
+  try {
+    // 备份
+    await fsp.mkdir(BACKUP_DIR, { recursive: true });
+    const backup = path.join(BACKUP_DIR, `${today()}-editorial-runtime.json`);
+    try {
+      await fsp.copyFile(RUNTIME, backup, fs.constants.COPYFILE_EXCL);
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      const timestamp = nowISO().slice(11, 23).replace(/[:.]/g, '');
+      await fsp.copyFile(RUNTIME, path.join(BACKUP_DIR, `${today()}-${timestamp}-editorial-runtime.json`), fs.constants.COPYFILE_EXCL);
+    }
 
-  const tmpOut = `${RUNTIME}.tmp`;
-  await fsp.writeFile(tmpOut, out, 'utf8');
-  await fsp.rename(tmpOut, RUNTIME);
+    const out = JSON.stringify(rt, null, 2);
+    JSON.parse(out); // 自校验：解析不过就不写盘
+
+    const tmpOut = `${RUNTIME}.tmp`;
+    await fsp.writeFile(tmpOut, out, 'utf8');
+    await fsp.rename(tmpOut, RUNTIME);
+    runtimeWritten = true;
+  } finally {
+    if (!runtimeWritten) {
+      await Promise.all(accepted.filter(a => a.runnerCover).map(a => fsp.unlink(a.runnerCover)));
+    }
+  }
 
   // 归档已处理的 inbox 文件
   const doneDir = path.join(DONE_DIR, today().slice(0, 7));
@@ -399,12 +420,14 @@ async function main() {
     storyPatches: storyPatches.length,
     classicPatches: classicPatches.length,
     rejectedDetail: rejected,
+    pendingCovers: pendingCovers.length,
+    pendingCoverDetail: pendingCovers,
     totals: { cards: rt.cards.length, articles: rt.articles.length, classics: (rt.classics || []).length },
   };
   await fsp.writeFile(REPORT, JSON.stringify(report, null, 2));
 
   console.log(
-    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 故事补丁 ${storyPatches.length} 条 / 经典补丁 ${classicPatches.length} 条 / 拒绝 ${rejected.length} 条 / 探针跳过 ${skipped.length} 条` +
+    `\n合并完成：产品 ${newCards.length} 条 / 文章 ${newArticles.length} 条 / 故事补丁 ${storyPatches.length} 条 / 经典补丁 ${classicPatches.length} 条 / 拒绝 ${rejected.length} 条 / 图片流水线待重试 ${pendingCovers.length} 条 / 探针跳过 ${skipped.length} 条` +
       `\n入库后总量：cards ${rt.cards.length}，articles ${rt.articles.length}`,
   );
   if (rejected.length) {
