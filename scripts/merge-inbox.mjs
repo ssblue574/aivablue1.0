@@ -162,6 +162,7 @@ async function build(entry) {
       ...(entry.story ? { story: entry.story } : {}),
       ...(entry.specs ? { specs: entry.specs } : {}),
       ...(entry.channels ? { channels: normalizeProductChannels(entry.channels) } : {}),
+      ...(entry.line ? { line: entry.line } : {}),
     };
   }
 

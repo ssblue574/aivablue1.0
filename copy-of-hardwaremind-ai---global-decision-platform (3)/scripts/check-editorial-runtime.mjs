@@ -36,7 +36,7 @@ assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
     // imageRights / imageCaption：经典卡与产品卡都要能挂图权与图注，否则合并进来的署名在构建时被拦。
-    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl', 'imageRights', 'imageCaption'].filter(key => Object.hasOwn(card, key));
+    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl', 'imageRights', 'imageCaption', 'line'].filter(key => Object.hasOwn(card, key));
     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
         'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
     if (Object.hasOwn(card, 'specs')) {
