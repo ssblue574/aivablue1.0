@@ -1,0 +1,115 @@
+{
+  "id": "milestone_1975_1",
+  "line": "精选",
+  "channel": "classic",
+  "name": "MITS Altair 8800",
+  "gist": "磁带和屏幕并非起点，早期 Altair 用开关和指示灯让用户直接操控程序。",
+  "occurredAt": "1975",
+  "source": "MITS 操作手册 / Computer History Museum / Smithsonian",
+  "sourceUrl": "https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1975",
+  "verifiedSources": [
+    "https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1975",
+    "https://www.computerhistory.org/revolution/microcomputers/17/312",
+    "https://museum.cbmo.net/catalog/altair-8800.html",
+    "https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf",
+    "https://www.worldradiohistory.com/Archive-Poptronics/70s/1975/Poptronics-1975-01.pdf#page=31"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/MITS_Altair_8800_Computer_%281975%29.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:MITS_Altair_8800_Computer_(1975).jpg",
+  "imageCredit": "Cromemco / Wikimedia Commons · CC BY-SA 4.0",
+  "imageCaption": "1975 型 Altair 8800 的后摄实物照片，不是杂志发布现场。",
+  "category": "数码与计算",
+  "reviewVersion": "v1",
+  "story": {
+    "brandLine": "MITS Altair 8800",
+    "opening": "从电子爱好者的套件，走到能够扩展硬件和软件的个人计算平台。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "一台以套件形式出售的电脑",
+        "body": "Altair 8800 是 MITS 为爱好者推出的组装电脑。1975 年 1 月刊的《Popular Electronics》用它作封面，并刊出 MITS 的设计介绍。同期价格有板件、带外壳等不同口径，不能把不同供货形式当作统一价格。",
+        "facts": [
+          {
+            "label": "封面",
+            "value": "1975 年 1 月刊"
+          },
+          {
+            "label": "方式",
+            "value": "套件组装"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "没有键盘，也能让程序运行",
+        "body": "面板成排的开关和指示灯不是装饰。基本机可用开关输入地址和数据，读回状态，从而直接与 Intel 8080 交互。部分馆藏带键盘或显示器，那是外接配置，不是所有套件的标配。",
+        "facts": [
+          {
+            "label": "处理器",
+            "value": "Intel 8080"
+          },
+          {
+            "label": "操作",
+            "value": "面板开关与 LED"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "基础内存小，预留扩展",
+        "body": "初期基础内存只有 256 字节。100 线背板让使用者继续插接内存或外设，后来衍生的 S-100 生态让同一台机器不必用到报废才能增添功能。历史上可扩展的最大容量不等同原装配置。",
+        "facts": [
+          {
+            "label": "基础内存",
+            "value": "256 字节"
+          },
+          {
+            "label": "背板",
+            "value": "100 线"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "从硬件套件到软件生态",
+        "body": "盖茨与艾伦为 Altair 提供 BASIC，扩大了不用逐条手输机器指令就能写程序的可能。Altair 的地位在于普及和软件生态，不是说此前没有过个人计算机或微机套件。",
+        "facts": [
+          {
+            "label": "代表软件",
+            "value": "MITS BASIC"
+          },
+          {
+            "label": "档案边界",
+            "value": "初版 8800，不混 8800a/b"
+          }
+        ]
+      }
+    ]
+  },
+  "specs": [
+    {
+      "label": "型号",
+      "value": "Altair 8800"
+    },
+    {
+      "label": "处理器",
+      "value": "Intel 8080"
+    },
+    {
+      "label": "数据／地址",
+      "value": "8 位／16 位"
+    },
+    {
+      "label": "基础内存",
+      "value": "256 字节"
+    },
+    {
+      "label": "交互",
+      "value": "开关和 LED"
+    },
+    {
+      "label": "扩展",
+      "value": "100 线背板"
+    }
+  ]
+}
