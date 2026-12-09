@@ -130,7 +130,6 @@ async function build(entry) {
       imageStatus: entry.imageStatus ?? 'real',
       imageSourceUrl: entry.imageSourceUrl,
       ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
-      ...(ch === 'flash' && entry.imageLicenseUrl ? { imageLicenseUrl: entry.imageLicenseUrl } : {}),
       ...(entry.story ? { story: entry.story } : {}),
       ...(entry.specs ? { specs: entry.specs } : {}),
       ...(entry.channels ? { channels: entry.channels } : {}),
@@ -178,6 +177,7 @@ async function build(entry) {
       imageStatus: entry.imageStatus ?? 'real',
       imageSourceUrl: entry.imageSourceUrl,
       ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
+      ...(ch === 'flash' && entry.imageLicenseUrl ? { imageLicenseUrl: entry.imageLicenseUrl } : {}),
     };
     if (ch === 'startup') {
       item.founded = entry.founded;
