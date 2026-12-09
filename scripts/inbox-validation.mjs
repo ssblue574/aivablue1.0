@@ -175,7 +175,11 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
   } else if (channel === 'classic') {
     // 经典回顾只允许更新已存在条目：不新建卡、不占新产品位
     if (entry.sourceUrl !== undefined && entry.sourceUrl !== null) urlKey(entry.sourceUrl, 'sourceUrl');
-    if (entry.imageSourceUrl !== undefined && entry.imageSourceUrl !== null) urlKey(entry.imageSourceUrl, 'imageSourceUrl');
+    if (entry.imageSourceUrl != null) urlKey(entry.imageSourceUrl, 'imageSourceUrl');
+    if (entry.imageLicenseUrl != null) urlKey(entry.imageLicenseUrl, 'imageLicenseUrl');
+    if (entry.imageCredit != null && (!nonempty(entry.imageCredit) || /[\p{C}<>]/u.test(entry.imageCredit))) {
+      throw new Error('imageCredit 若提供须为非空纯文本');
+    }
     const evidence = new Set((Array.isArray(entry.verifiedSources) ? entry.verifiedSources : [])
       .map(url => urlKey(url, 'verifiedSources')));
     if (nonempty(entry.sourceUrl) && evidence.size && !evidence.has(urlKey(entry.sourceUrl))) {

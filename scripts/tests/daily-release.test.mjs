@@ -134,3 +134,82 @@ test('缺回执告警演练：模拟无回执时创建 issue，同日已经有�
   assert.match(actions[0][1].body, /失败步骤：回执缺失检查[\s\S]*文件不存在[\s\S]*线上 counts：[^\n]+[\s\S]*主库 counts：[^\n]+/);
   assert.equal(actions[1][1].issue_number, 121);
 });
+
+test('完整运行库比对识别同 ID 的正文、图片、价格与署名更新', () => {
+  const base = {
+    cards: [{ id: 'same-card', price: { value: 7 }, story: { chapters: [{ body: 'original' }] } }],
+    articles: [{ id: 'same-article', image: '/old.webp', locales: { zh: { summary: 'before' } } }],
+    classics: [{ id: 'same-classic', story: { body: 'original' }, specs: [{ value: 'before' }] }],
+  };
+  const expected = summarize(base);
+  for (const change of [
+    rt => { rt.cards[0].price.value = 8; },
+    rt => { rt.cards[0].story.chapters[0].body = 'edited'; },
+    rt => { rt.articles[0].image = '/new.webp'; },
+    rt => { rt.articles[0].locales.zh.summary = 'edited'; },
+    rt => { rt.classics[0].imageCredit = 'Author'; },
+    rt => { rt.classics[0].story.body = 'edited'; },
+    rt => { rt.classics[0].specs[0].value = 'after'; },
+  ]) {
+    const updated = structuredClone(base);
+    change(updated);
+    const actual = summarize(updated);
+    assert.deepEqual(actual.counts, expected.counts);
+    assert.notEqual(actual.fp, expected.fp);
+  }
+});
+
+test('JSON 字段顺序和空白不会误触发；内容数组顺序变化会计入', () => {
+  const before = { cards: [{ id: 'a', story: { title: 't', body: 'b' } }, { id: 'b' }], articles: [], classics: [] };
+  const after = JSON.parse(' { "classics": [], "articles": [], "cards": [{"story": {"body":"b", "title":"t"}, "id":"a"}, {"id":"b"}]} ');
+  assert.equal(summarize(before).fp, summarize(after).fp);
+  after.cards.reverse();
+  assert.notEqual(summarize(before).fp, summarize(after).fp);
+});
+
+test('日批对同一 ID 的实质变更触发，完全相同无动作，已有触发不重复', async () => {
+  const local = summarize({ cards: [{ id: 'same', image: '/new.webp' }], articles: [], classics: [] });
+  const changed = summarize({ cards: [{ id: 'same', image: '/old.webp' }], articles: [], classics: [] });
+  for (const [live, runs, expected] of [
+    [changed, [], 'trigger'], [local, [], 'no-change'],
+    [changed, [{ ...previous, action: 'trigger' }], 'already-ran'],
+  ]) {
+    const decision = await plan({
+      ctx: baseContext, getLocal: async () => local, getLive: async () => live,
+      getReceipt: async () => ({ date: day, runs: [...runs] }), save: async () => {},
+      output: async () => {}, hookConfigured: true,
+    });
+    assert.equal(decision.action, expected);
+  }
+});
+
+test('候选队列保留 06:00，06:37 只补缺，手动保存需显式选择', async () => {
+  const queueYaml = await readFile(new URL('.github/workflows/queue-tick.yml', repo), 'utf8');
+  assert.match(queueYaml, /0 22 \* \* \*[\s\S]*37 22 \* \* \*/);
+  assert.match(queueYaml, /persist_today:[\s\S]*type: boolean\n        default: false/);
+  assert.match(queueYaml, /PERSIST_QUEUE: \$\{\{ github\.event_name == 'schedule' \|\| inputs\.persist_today \}\}/);
+  assert.match(queueYaml, /Save queue files \(no deploy\)\n        if: steps\.queue\.outputs\.needed == 'true' && env\.PERSIST_QUEUE == 'true' && github\.ref == format\('refs\/heads\/\{0\}', github\.event\.repository\.default_branch\)/);
+  assert.match(queueYaml, /git add -- "data\/queue\/candidates\/\$DAY\.json" "data\/queue\/plan\/\$DAY-plan\.json"/);
+  assert.match(queueYaml, /git commit -m ".+\[skip netlify\]"/);
+  assert.doesNotMatch(queueYaml, /--force|NETLIFY_BUILD_HOOK/);
+});
+
+test('候选预检：两份文件齐全跳过；单份缺失补写；已有损坏拒绝覆盖', async () => {
+  const queueYaml = await readFile(new URL('.github/workflows/queue-tick.yml', repo), 'utf8');
+  const source = queueYaml.split(" <<'JS'\n")[1].split('\n          JS\n')[0].replace(/^ {10}/gm, '');
+  const evaluate = new Function('existsSync', 'readFileSync', 'appendFileSync', 'process', source.replace(/^import .*\n/, ''));
+  const candidates = 'data/queue/candidates/' + day + '.json';
+  const plan = 'data/queue/plan/' + day + '-plan.json';
+  const execute = (entries) => {
+    const calls = [];
+    evaluate(file => Object.hasOwn(entries, file), file => entries[file],
+      (file, content) => calls.push([file, content]), { argv: ['', '', day], env: { GITHUB_OUTPUT: 'out' } });
+    return calls;
+  };
+  assert.deepEqual(execute({ [candidates]: '[]', [plan]: JSON.stringify({ date: day }) }), [['out', 'needed=false\n']]);
+  assert.deepEqual(execute({ [candidates]: '[]' }), [['out', 'needed=true\n']]);
+  assert.deepEqual(execute({ [plan]: JSON.stringify({ date: day }) }), [['out', 'needed=true\n']]);
+  assert.deepEqual(execute({}), [['out', 'needed=true\n']]);
+  assert.throws(() => execute({ [candidates]: '{}' }), /not overwriting/);
+  assert.throws(() => execute({ [plan]: '{"date":"1970-01-01"}' }), /not overwriting/);
+});

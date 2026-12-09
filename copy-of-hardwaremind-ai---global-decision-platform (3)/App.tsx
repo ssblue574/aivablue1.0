@@ -139,6 +139,21 @@ const ProductDetailRoute: React.FC<ProductDetailRouteProps> = ({
   );
 };
 
+// One confirmed old public slug maps to the stable runtime product ID.
+const LegacyCardDetailRoute: React.FC<{ lang: Language }> = ({ lang }) => {
+  const { slug } = useParams();
+  const { search, hash } = useLocation();
+  if (slug === 'ifi-idsd-gr-2') {
+    return <Navigate to={{ pathname: '/products/68815059aec5163c', search, hash }} replace />;
+  }
+  return (
+    <div className="mx-auto max-w-xl px-6 py-24 text-center">
+      <h1 className="mb-4 text-2xl font-bold">{lang === 'zh' ? '未找到产品详情' : 'Product Not Found'}</h1>
+      <a href="/products" className="underline">{lang === 'zh' ? '查看发现新品' : 'Browse products'}</a>
+    </div>
+  );
+};
+
 const AppContent: React.FC = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -721,6 +736,7 @@ const AppContent: React.FC = () => {
               <Route path="/" element={<HomeView runtime={editorial} error={runtimeError} t={t} />} />
               <Route path="/search" element={<SiteSearchView query={submittedDiscoveryQuery} runtime={editorial} error={runtimeError} lang={lang} legacyMilestoneIds={legacyMilestoneIds} />} />
               <Route path="/cards" element={<Navigate to="/products" replace />} />
+              <Route path="/cards/:slug" element={<LegacyCardDetailRoute lang={lang} />} />
               <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} articles={editorial?.articles} />} />
               <Route path="/lab" element={<LabView t={t} lang={lang} />} />
               <Route path="/community" element={

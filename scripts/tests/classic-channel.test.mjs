@@ -129,3 +129,47 @@ test('编辑记录只供非商业补齐；缺验收、改价、错版本均拒�
     if (!accepted) assert.match(report.rejectedDetail[0].reason, /人工批准或适用的编辑验收/);
   }
 });
+
+const hp35Attribution = {
+  imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Hp-35_1972.jpg',
+  imageCredit: 'Holger Weihe',
+  imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+};
+
+test('classic 原图、署名、许可同步回填两处，未提供时保留', () => {
+  const wd = world();
+  const image = `/images/cards/${hp}.webp`;
+  copyFileSync(join(app, 'public', image), join(wd, app, 'public', image));
+  const runtimePath = join(wd, rt);
+  const entry = { ...draft, image, ...hp35Attribution };
+  put(wd, entry);
+  merge(wd);
+  const first = JSON.parse(readFileSync(runtimePath, 'utf8'));
+  for (const list of [first.cards, first.classics]) {
+    const item = list.find(c => c.id === hp);
+    for (const [key, value] of Object.entries(hp35Attribution)) assert.equal(item[key], value, key);
+    assert.equal(item.image, image);
+    assert.equal(item.imageStatus, 'real');
+  }
+  const { image: _unused, ...withoutImage } = draft;
+  put(wd, { ...withoutImage, imageCredit: null }, '01-classic-without-metadata.json');
+  merge(wd);
+  assert.deepEqual(JSON.parse(readFileSync(runtimePath, 'utf8')), first, '旧稿省略字段时不能覆写已有署名');
+});
+
+test('classic 拒收无效图源、非 http(s) 许可和无效署名，不改库', () => {
+  for (const [key, value] of [
+    ['imageSourceUrl', 'not-a-url'], ['imageLicenseUrl', 'javascript:alert(1)'],
+    ['imageCredit', 42], ['imageCredit', '  '], ['imageCredit', '<b>name</b>'],
+  ]) {
+    const wd = world();
+    const runtimePath = join(wd, rt);
+    const before = readFileSync(runtimePath, 'utf8');
+    put(wd, { ...draft, ...hp35Attribution, [key]: value });
+    try { merge(wd); } catch {}
+    const report = JSON.parse(readFileSync(join(wd, 'data/inbox/last-run.json'), 'utf8'));
+    assert.equal(report.accepted, 0);
+    assert.match(report.rejectedDetail[0].reason, new RegExp(key));
+    assert.equal(readFileSync(runtimePath, 'utf8'), before);
+  }
+});

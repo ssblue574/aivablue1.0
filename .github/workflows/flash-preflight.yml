@@ -1,0 +1,88 @@
+name: Aiva flash preflight (read only)
+on:
+  push:
+    branches:
+      - 'review/flash-preflight-*'
+      - 'review/aiva-delivery-root-20261209'
+    paths:
+      - '.github/workflows/flash-preflight.yml'
+      - 'scripts/flash-preflight.mjs'
+      - 'e2e/flash-preflight.spec.ts'
+      - 'data/review/flash-preflight/**'
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Optional exact candidate ID (otherwise up to three packages)'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: flash-preflight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHECKOUT: ${{ runner.temp }}/aiva-flash-preflight-worktree
+      AIVA_FLASH_PREFLIGHT_REPORT: ${{ runner.temp }}/aiva-flash-preflight-report
+      AIVA_FLASH_PREFLIGHT_COPY: '1'
+      APP: 'copy-of-hardwaremind-ai---global-decision-platform (3)'
+      CANDIDATE_ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Prepare an isolated copy and exact flash inputs
+        run: |
+          set -euo pipefail
+          mkdir -p "$CHECKOUT" "$AIVA_FLASH_PREFLIGHT_REPORT"
+          git archive HEAD | tar -x -C "$CHECKOUT"
+          cd "$CHECKOUT"
+          command -v identify >/dev/null || sudo apt-get update -qq
+          command -v identify >/dev/null || sudo apt-get install -y -qq imagemagick
+          node --test scripts/tests/flash-headline-channel.test.mjs
+          node scripts/flash-preflight.mjs prepare "$CANDIDATE_ID"
+          test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
+      - name: Read public sources, then run the real acceptance gate and merger
+        run: |
+          set -euo pipefail
+          cd "$CHECKOUT"
+          { node scripts/verify-content.mjs --dir data/inbox; } 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/verify.log"
+          export GITHUB_OUTPUT="$RUNNER_TEMP/flash-gate-output"
+          { node scripts/gate-inbox.mjs; } 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/gate.log"
+          { node scripts/merge-inbox.mjs; } 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/merge.log"
+          AIVA_VERIFY_IDS="$(node scripts/flash-preflight.mjs assert-merge)"
+          printf 'AIVA_VERIFY_IDS=%s\n' "$AIVA_VERIFY_IDS" >> "$GITHUB_ENV"
+      - name: Build, open the actual list, and check real detail on both screen sizes
+        run: |
+          set -euo pipefail
+          cd "$CHECKOUT"
+          npm --prefix "$APP" ci
+          npm --prefix "$APP" run build
+          "$APP/node_modules/.bin/playwright" install --with-deps chromium
+          npm --prefix "$APP" run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$AIVA_FLASH_PREFLIGHT_REPORT/preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in {1..30}; do
+            if curl --silent --fail http://localhost:4173/ >/dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          [[ "$ready" == true ]]
+          "$APP/node_modules/.bin/playwright" test e2e/verify-content.spec.ts e2e/flash-preflight.spec.ts --output "$AIVA_FLASH_PREFLIGHT_REPORT/browser-results" 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/browser.log"
+          test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
+          printf '%s\n' 'PREFLIGHT_PASS only (not admitted or deployed)' > "$AIVA_FLASH_PREFLIGHT_REPORT/outcome.txt"
+      - name: Preserve readable receipts, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aiva-flash-preflight
+          path: |
+            ${{ env.AIVA_FLASH_PREFLIGHT_REPORT }}
+            ${{ env.CHECKOUT }}/artifacts/verify
+          retention-days: 7

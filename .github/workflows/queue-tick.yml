@@ -3,7 +3,13 @@ name: queue-tick
 on:
   schedule:
     - cron: '0 22 * * *' # 每天北京时间 06:00（前一日 UTC 22:00）
+    - cron: '37 22 * * *' # 06:37 补班；只补缺，不刷新已经完成的同日快照
   workflow_dispatch:
+    inputs:
+      persist_today:
+        description: '补写今天缺失的候选和计划（仅默认分支，不部署）'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,22 +26,46 @@ jobs:
       contents: write
     env:
       TZ: Asia/Shanghai
+      PERSIST_QUEUE: ${{ github.event_name == 'schedule' || inputs.persist_today }}
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: ${{ github.event_name == 'schedule' }}
+          persist-credentials: ${{ env.PERSIST_QUEUE == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Collect official feeds, then plan
+      - name: Check today's queue
         id: queue
         run: |
           set -euo pipefail
           day=$(date +%F)
           echo "day=$day" >> "$GITHUB_OUTPUT"
-          python3 scripts/collect-queue.py --date "$day"
-          node scripts/plan-queue.mjs --date "$day"
+          node --input-type=module - "$day" <<'JS'
+          import { existsSync, readFileSync, appendFileSync } from 'node:fs';
+          const day = process.argv[2];
+          const candidates = `data/queue/candidates/${day}.json`;
+          const plan = `data/queue/plan/${day}-plan.json`;
+          function valid(file, check) {
+            if (!existsSync(file)) return false;
+            if (!check(JSON.parse(readFileSync(file, 'utf8')))) {
+              throw new Error(`Existing queue output is invalid; not overwriting: ${file}`);
+            }
+            return true;
+          }
+          const captured = valid(candidates, Array.isArray);
+          const planned = valid(plan, x => x && x.date === day);
+          appendFileSync(process.env.GITHUB_OUTPUT, `needed=${!(captured && planned)}\n`);
+          JS
+      - name: Collect official feeds, then plan
+        if: steps.queue.outputs.needed == 'true'
+        env:
+          DAY: ${{ steps.queue.outputs.day }}
+        run: |
+          set -euo pipefail
+          python3 scripts/collect-queue.py --date "$DAY"
+          node scripts/plan-queue.mjs --date "$DAY"
       - name: Preserve output files for review
+        if: steps.queue.outputs.needed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: queue-${{ steps.queue.outputs.day }}
@@ -43,8 +73,8 @@ jobs:
           path: |
             data/queue/candidates/${{ steps.queue.outputs.day }}.json
             data/queue/plan/${{ steps.queue.outputs.day }}-plan.json
-      - name: Save scheduled queue files (no deploy)
-        if: github.event_name == 'schedule' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      - name: Save queue files (no deploy)
+        if: steps.queue.outputs.needed == 'true' && env.PERSIST_QUEUE == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
           DAY: ${{ steps.queue.outputs.day }}
         run: |
@@ -67,3 +97,19 @@ jobs:
             echo "::error::Queue output not pushed; the run artifact is available for review."
             exit 1
           fi
+      - name: Record queue outcome
+        if: always()
+        env:
+          DAY: ${{ steps.queue.outputs.day }}
+          NEEDED: ${{ steps.queue.outputs.needed }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [[ "$JOB_STATUS" != success ]]; then
+            outcome='failed; inspect workflow steps and artifacts'
+          elif [[ "$NEEDED" == false ]]; then
+            outcome='already complete; no files rewritten'
+          else
+            outcome='collected and planned; see artifact and save step'
+          fi
+          printf 'queue-tick | Beijing %s | run %s | %s\n' "${DAY:-unknown}" "$RUN_ID" "$outcome" >> "$GITHUB_STEP_SUMMARY"

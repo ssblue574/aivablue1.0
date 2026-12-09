@@ -33,17 +33,24 @@ export function runContext(env = process.env, now = Date.now()) {
   };
 }
 
-/** 保留既有发布比对规则。 */
+/** Sort object keys only; array order can change what readers see. */
+function canonicalJson(value) {
+  if (Array.isArray(value)) return value.map(canonicalJson);
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalJson(value[key])]));
+  }
+  return value;
+}
+
+/** Compare complete reader-facing records, including updates which keep the same IDs. */
 export function summarize(rt) {
-  if (!rt || !['cards', 'articles', 'classics'].every((key) => Array.isArray(rt[key]))) {
+  const collections = ['cards', 'articles', 'classics'];
+  if (!rt || !collections.every((key) => Array.isArray(rt[key]))) {
     throw new Error('运行库缺少 cards、articles 或 classics');
   }
-  const idsOf = (arr) => arr.map((x) => (x && x.id) || '').filter(Boolean).sort();
-  const classics = rt.classics.filter((c) => c && c.id)
-    .map((c) => c.id + ':' + (c.story ? 's' : '') + (Array.isArray(c.specs) && c.specs.length ? 'p' : '')).sort();
-  const body = { cards: idsOf(rt.cards), articles: idsOf(rt.articles), classics };
-  return { counts: { cards: body.cards.length, articles: body.articles.length, classics: body.classics.length },
-    fp: createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12) };
+  const body = Object.fromEntries(collections.map((key) => [key, rt[key]]));
+  return { counts: Object.fromEntries(collections.map((key) => [key, body[key].length])),
+    fp: createHash('sha256').update(JSON.stringify(canonicalJson(body))).digest('hex').slice(0, 16) };
 }
 function receiptPath(date) {
   return path.join(RECEIPT_DIR, date + '.json');
