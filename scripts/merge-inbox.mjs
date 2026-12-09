@@ -92,6 +92,15 @@ async function localizeImage(url, id) {
   }
 }
 
+// Purchase notes may be supplied as separate factual bullets; the product
+// detail reads display strings. Normalize at admission to keep draft hashes intact.
+function normalizeProductChannels(channels) {
+  const note = (value) => Array.isArray(value)
+    ? value.filter(item => typeof item === 'string' && item.trim()).map(item => item.trim()).join('；')
+    : typeof value === 'string' ? value : undefined;
+  return channels.map(offer => ({ ...offer, pros: note(offer.pros), cons: note(offer.cons) }));
+}
+
 /** 单条 inbox 记录 → runtime 条目 */
 async function build(entry) {
   const id = String(entry.id || '').trim();
@@ -130,9 +139,10 @@ async function build(entry) {
       imageStatus: entry.imageStatus ?? 'real',
       imageSourceUrl: entry.imageSourceUrl,
       ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
+      ...(entry.imageLicenseUrl ? { imageLicenseUrl: entry.imageLicenseUrl.trim() } : {}),
       ...(entry.story ? { story: entry.story } : {}),
       ...(entry.specs ? { specs: entry.specs } : {}),
-      ...(entry.channels ? { channels: entry.channels } : {}),
+      ...(entry.channels ? { channels: normalizeProductChannels(entry.channels) } : {}),
     };
   }
 
