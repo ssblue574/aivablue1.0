@@ -3,7 +3,7 @@ name: merge-inbox
 # data/inbox 一有新文件就先过验收闸门，再合并。
 # 闸门不过的稿子被挪到 data/inbox/rejected/ 并附 .reason.txt，不会阻断其它合格稿。
 # 没文件时只做一次轻量检查，不装依赖、不提交。
-# 合并提交固定带 [skip netlify]：入箱只改运行库，不烧发布额度。
+# 合并提交不再带 [skip netlify]：入库即部署，发布不再依赖日批的定时队列。
 # push 带重试：与 apply-patch 等其它工作流同时写 main 时，后到者 rebase 后再推，避免一次失手就丢一整天。
 
 on:
@@ -13,6 +13,7 @@ on:
       - 'data/inbox/rejected/*'
       - '.github/workflows/merge-inbox.yml'
       - 'scripts/gate-inbox.mjs'
+      - 'data/review/approvals.json'
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
@@ -33,6 +34,36 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: 应用仓库补丁
+        run: |
+          set -uo pipefail
+          for p in scripts/patches/*.patch; do
+            [ -e "$p" ] || continue
+            if git apply --check "$p" 2>/dev/null; then
+              git apply "$p"
+              echo "applied: $p"
+            else
+              echo "skip: $p"
+            fi
+          done
+
+      - name: 已批待审稿入箱
+        run: |
+          set -uo pipefail
+          shopt -s nullglob
+          for f in data/inbox/pending-review/*.json; do
+            id=$(node -e "console.log(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).id)" "$f")
+            ver=$(node -e "console.log(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).reviewVersion||'v1')" "$f")
+            if node -e "const a=JSON.parse(require('fs').readFileSync('data/review/approvals.json','utf8'));process.exit(a.some(x=>x.id===process.argv[1]&&x.version===process.argv[2])?0:1)" "$id" "$ver"; then
+              sed -i 's|https://thumb.wikimedia.org/|https://upload.wikimedia.org/|g' "$f"
+              d=$(date -u -d '+8 hours' +%F)
+              mv "$f" "data/inbox/${d}-${id}.json"
+              echo "入箱: $id"
+            else
+              echo "跳过未批: $id"
+            fi
+          done
 
       - name: Check inbox
         id: inbox
@@ -73,10 +104,10 @@ jobs:
             echo "没有变更，跳过提交"
             exit 0
           fi
-          git commit -m "content: 自动合并 data/inbox 待审内容 [skip netlify]"
+          git commit -m "content: 自动合并 data/inbox 待审内容（入库即部署）"
           for attempt in 1 2 3; do
             if git push; then echo "push ok (attempt $attempt)"; exit 0; fi
-            echo "push 被拒（第 $attempt 次），rebase 后重试"
+            echo "push 被拒，rebase 后重试"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
             sleep 5
           done
