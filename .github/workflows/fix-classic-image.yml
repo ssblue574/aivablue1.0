@@ -1,0 +1,49 @@
+name: fix-classic-image
+
+# 一次性补齐：两张已入库经典卡的图权四件套与实拍图。
+# 提交不带 [skip netlify]，改完直接部署，不等日批队列。
+
+on:
+  push:
+    paths:
+      - 'scripts/fill-classic-image-credit.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-classic-image
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 安装图像工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick webp
+
+      - name: 补图权与实拍图
+        run: node scripts/fill-classic-image-credit.mjs --apply
+
+      - name: 提交并部署
+        run: |
+          set -euo pipefail
+          git config user.name aiva-bot
+          git config user.email aiva-bot@users.noreply.github.com
+          if git status --porcelain | grep -q .; then
+            git add -A
+            git commit -m "content: 两张经典卡补图权与实拍图（入库即部署）"
+            git push
+          else
+            echo "没有变更，跳过"
+          fi
