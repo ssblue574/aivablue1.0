@@ -89,6 +89,7 @@ export type RuntimeCard = {
     image: string;
     imageStatus: CardImageStatus;
     imageCredit?: string;
+    imageLicenseUrl?: string;
     market: string | null;
     marketDate?: MarketDate;
     price: { value: number; currency: string | null; type: string | null } | null;

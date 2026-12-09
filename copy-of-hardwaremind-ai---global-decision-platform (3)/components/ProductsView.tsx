@@ -1487,7 +1487,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                         {card.imageStatus === 'fallback' && <span className="story-shot-label">示意图</span>}
                         {physicalImage && card.imageStatus === 'official-render' && <OfficialRenderBadge />}
                     </div>
-                    {physicalImage && <ImageCreditLine status={card.imageStatus} credit={card.imageCredit} />}
+                    {physicalImage && <ImageCreditLine status={card.imageStatus} credit={card.imageCredit} licenseUrl={card.imageLicenseUrl} />}
                     </figure>
                     <div className="story-intro">
                         <h1>{card.name}</h1>

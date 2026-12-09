@@ -197,6 +197,7 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     if (!evidence.has(source)) throw new Error('sourceUrl 未出现在该 id 的 verifiedSources 中');
     if (seenUrls.has(source)) throw new Error(`sourceUrl 已绑定其他条目：${entry.sourceUrl}`);
     urlKey(entry.imageSourceUrl, 'imageSourceUrl');
+    if (channel === 'product' && entry.imageLicenseUrl != null) urlKey(entry.imageLicenseUrl, 'imageLicenseUrl');
   }
 
   if (channel === 'intel' && Object.hasOwn(entry, 'kind') && entry.kind !== 'headline') {
