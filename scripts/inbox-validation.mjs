@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { lstat, readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { imagePolicyIssue, imageDigest, duplicateProductImage } from './product-image-policy.mjs';
+import { usesRunnerProductCover, runnerProductCoverIssue } from './runner-product-cover.mjs';
 
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // 经典回顾沿用历史 id（如 milestone_1972_0），允许下划线分段
@@ -150,6 +151,8 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
   if (!['product', 'intel', 'startup', 'story', 'classic', 'flash'].includes(channel)) throw new Error(`未知 channel：${channel}`);
   const issue = imagePolicyIssue(entry, { product: channel === 'product' });
   if (issue) throw new Error(issue);
+  const deferredCoverIssue = runnerProductCoverIssue(entry);
+  if (deferredCoverIssue) throw new Error(deferredCoverIssue);
   if (channel === 'product' && entry.imageStatus === 'fallback') throw new Error('产品入库不允许 imageStatus=fallback');
   if (channel === 'story' && target?.imageStatus === 'official-render') {
     const inheritedIssue = imagePolicyIssue({ ...target, ...entry, imageStatus: target.imageStatus }, { product: true });
@@ -259,7 +262,8 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
   }
   if (channel === 'classic' && Object.hasOwn(entry, 'image') && entry.image !== null) {
     await checkClassicImage(entry.image, id, publicDir);
-  } else if (channel !== 'classic' && (channel === 'product' || channel === 'flash' || Object.hasOwn(entry, 'image'))) {
+  } else if (!usesRunnerProductCover(entry) && channel !== 'classic' &&
+      (channel === 'product' || channel === 'flash' || Object.hasOwn(entry, 'image'))) {
     await checkImage(entry.image, id, publicDir);
     if (channel === 'product') {
       const digest = await imageDigest(publicDir, entry.image);

@@ -47,7 +47,8 @@ async function publicAddress(url, signal) {
   return addresses.find(a => a.family === 4) ?? addresses[0];
 }
 
-export async function requestPublic(value, kind, { signal: runSignal }={}) {
+export async function requestPublic(value, kind, { signal: runSignal, method = 'GET' }={}) {
+  if (!['GET','HEAD'].includes(method)) throw new Error('只支持 GET 或 HEAD');
   let url = urlFor(value);
   const localSignal = AbortSignal.timeout(8000);
   const signal = runSignal ? AbortSignal.any([runSignal,localSignal]) : localSignal;
@@ -57,7 +58,7 @@ export async function requestPublic(value, kind, { signal: runSignal }={}) {
     const response = await new Promise((resolve, reject) => {
       const get = url.protocol === 'https:' ? httpsGet : httpGet;
       const request = get(url, {
-        signal, agent: false, family, autoSelectFamily: false,
+        method, signal, agent: false, family, autoSelectFamily: false,
         lookup: (_hostname, _options, cb) => cb(null, address, family),
         headers: {
           'User-Agent': 'AivaCoverVerifier/1.0',

@@ -15,6 +15,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imagePolicyIssue, productImageIndex } from './product-image-policy.mjs';
+import { usesRunnerProductCover, runnerProductCoverIssue } from './runner-product-cover.mjs';
 import { sources, image, schema, dedupe } from './verify-content.mjs';
 import { FLASH_MIN_CHARS, flashTextLength, mdToBody } from './inbox-validation.mjs';
 
@@ -123,10 +124,15 @@ async function main() {
       const effective = entry.channel === 'story' && target ? { ...target, ...entry } : entry;
       const type = schemaType(entry, target);
       // 所有类别都要有图：合并器 build() 对任何渠道都要求 imageSourceUrl，「无图不合并」
+      const deferredCoverIssue = runnerProductCoverIssue(entry);
+      const deferredCover = usesRunnerProductCover(entry)
+        ? deferredCoverIssue ? {pass:false,reason:deferredCoverIssue}
+          : {pass:true,mode:'runner-fetch-pending'}
+        : null;
       const [A, B] = await Promise.all([sources(effective, { cache }),
-        entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
+        deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
           ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
-          : imageBeforeMerge(effective, root)]);
+          : imageBeforeMerge(effective, root))]);
       // 经典卡在库里只有示意插图，正文补进来时图要靠 imageSourceUrl 下载；
       // schema 只拦「连下载地址都没有」的情况，所以这里给一个站内占位路径让它过字段关。
       const forSchema = type === 'classic' && !text(effective.image) && text(effective.imageSourceUrl)
@@ -147,8 +153,10 @@ async function main() {
       for (const r of reasons) console.log(`    ${r}`);
       items.push({ file: path.basename(file), PASS: false, reasons });
     } else {
-      console.log(`PASS ${path.basename(file)}`);
-      items.push({ file: path.basename(file), PASS: true, reasons: [] });
+      const imagePending = list.some(usesRunnerProductCover);
+      console.log(`PASS ${path.basename(file)}${imagePending ? ' :: 图源资料合格，尚待合并运行器实取 WebP' : ''}`);
+      items.push({ file: path.basename(file), PASS: true, reasons: [],
+        ...(imagePending ? { imageVerification: 'runner-fetch-pending' } : {}) });
     }
   }
 
@@ -160,7 +168,9 @@ async function main() {
     total: items.length,
     passed,
     rejected,
-    note: rejected ? '不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt' : '全部通过，可以合并',
+    note: rejected ? '不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt'
+      : items.some(item => item.imageVerification === 'runner-fetch-pending')
+        ? '编辑闸门通过；个别商品图尚待合并运行器实取，不代表已入库或已上线' : '全部通过，可以合并',
     items,
   };
   if (!dry) await fsp.writeFile(RECEIPT, JSON.stringify(receipt, null, 2) + '\n');
