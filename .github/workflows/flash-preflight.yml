@@ -33,8 +33,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      CHECKOUT: ${{ runner.temp }}/aiva-flash-preflight-worktree
-      AIVA_FLASH_PREFLIGHT_REPORT: ${{ runner.temp }}/aiva-flash-preflight-report
       AIVA_FLASH_PREFLIGHT_COPY: '1'
       APP: 'copy-of-hardwaremind-ai---global-decision-platform (3)'
       CANDIDATE_ID: ${{ inputs.id }}
@@ -45,6 +43,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Set runner-local working paths
+        run: |
+          echo "CHECKOUT=$RUNNER_TEMP/aiva-flash-preflight-worktree" >> "$GITHUB_ENV"
+          echo "AIVA_FLASH_PREFLIGHT_REPORT=$RUNNER_TEMP/aiva-flash-preflight-report" >> "$GITHUB_ENV"
       - name: Prepare an isolated copy and exact flash inputs
         run: |
           set -euo pipefail
@@ -91,6 +93,6 @@ jobs:
         with:
           name: aiva-flash-preflight
           path: |
-            ${{ env.AIVA_FLASH_PREFLIGHT_REPORT }}
-            ${{ env.CHECKOUT }}/artifacts/verify
+            ${{ runner.temp }}/aiva-flash-preflight-report
+            ${{ runner.temp }}/aiva-flash-preflight-worktree/artifacts/verify
           retention-days: 7
