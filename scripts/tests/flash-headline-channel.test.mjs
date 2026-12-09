@@ -28,7 +28,7 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
       writeFileSync(path.join(tmp, APP, 'public', image.slice(1)), Buffer.from('UklGRiIAAABXRUJQVlA4TBYAAAAvAAAAAAcQ/f//AwAAAAAAAAD60gAA', 'base64'));
       return { channel:'flash', id, title:id, lead:'Lead', content:'Text', insight:'Insight', occurredAt:'2026-11-12', source:'Host', sourceUrl, verifiedSources:[sourceUrl], image, imageSourceUrl:`${sourceUrl}/image`, ...overrides };
     };
-    const flash = make('sample-flash', { content: '# ' + '实'.repeat(40) + '\n\n' + '据'.repeat(40) });
+    const flash = make('sample-flash', { imageLicenseUrl: 'https://example.org/license#image', imageCredit: 'Evidence Photographer', content: '# ' + '实'.repeat(40) + '\n\n' + '据'.repeat(40) });
     const tooShortFlash = make('short-flash', { content: '# ' + '实'.repeat(40) + '\n\n' + '据'.repeat(39) });
     const headline = make('sample-headline', { channel:'intel', kind:'headline', content:'事实'.repeat(360),
       verifiedSources:['https://example.org/sample-headline/event','https://example.net/news','https://example.com/analysis'] });
@@ -57,6 +57,8 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     assert.match(report.rejectedDetail.find(x => x.id === future.id).reason,/occurredAt/);
     assert.match(report.rejectedDetail.find(x => x.id === badSource.id).reason,/verifiedSources/);
     const state = JSON.parse(readFileSync(rt));
+    assert.equal(state.articles.find(x => x.id === flash.id).imageLicenseUrl, flash.imageLicenseUrl);
+    assert.equal(state.articles.find(x => x.id === flash.id).imageCredit, flash.imageCredit);
     assert.deepEqual(state.articles.map(({id,channel,kind})=>[id,channel,kind]).sort(), [
       [flash.id,'intel','flash'],[headline.id,'intel','headline'],
     ]);
