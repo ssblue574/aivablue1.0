@@ -51,7 +51,7 @@ if (step === 'prepare') {
     const imageInfo=execFileSync('identify',['-quiet','-ping','-format','%m %w %h',cover],{encoding:'utf8',timeout:3000,maxBuffer:1024}).trim();
     const m=/^WEBP (\d+) (\d+)$/.exec(imageInfo);
     if(!m || Number(m[1])<320 || Number(m[2])<180 || Number(m[1])*Number(m[2])>24000000) throw Error(id+': 图尺寸或格式不合格');
-    items.push({ id,rawSha256:sha(raw),imageSha256:sha(imageBytes),image:x.image,cover,input });
+    items.push({ id,rawSha256:sha(raw),imageSha256:sha(imageBytes),image:x.image,imageLicenseUrl:x.imageLicenseUrl,cover,input });
   }
   // Empty pending inputs only inside the disposable GitHub archive. Never touch real inbox.
   for(const item of await readdir(inbox,{withFileTypes:true})) {
@@ -71,8 +71,8 @@ if (step === 'prepare') {
   if (received.rejected || (received.acceptedIds??[]).length!==ids.length || !ids.every(id=>received.acceptedIds.includes(id))) throw Error('正式合并器未接收全部待验稿');
   for(const expected of expectedItems) {
     const article=live.articles.find(x=>x.id===expected.id);
-    if(article?.kind!=='flash' || article.image!==expected.image || !article.imageSourceUrl || !article.imageCredit)
-      throw Error(expected.id+': 合并后的快讯封面/出处/署名不完整');
+    if(article?.kind!=='flash' || article.image!==expected.image || !article.imageSourceUrl || !article.imageCredit || article.imageLicenseUrl !== expected.imageLicenseUrl)
+      throw Error(expected.id+': 合并后的快讯封面/出处/署名/许可不完整');
     if(sha(await readFile(path.join(publicDir, expected.image.slice(1))))!==expected.imageSha256)
       throw Error(expected.id+': 合并器改变了待验图片字节');
   }

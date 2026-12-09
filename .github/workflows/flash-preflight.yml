@@ -9,6 +9,13 @@ on:
       - 'scripts/flash-preflight.mjs'
       - 'e2e/flash-preflight.spec.ts'
       - 'data/review/flash-preflight/**'
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/flash-preflight.yml'
+      - 'scripts/flash-preflight.mjs'
+      - 'data/review/flash-preflight/**'
   workflow_dispatch:
     inputs:
       id:
@@ -22,6 +29,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   preflight:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'review/aiva-delivery-root-20261209')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -45,7 +53,7 @@ jobs:
           cd "$CHECKOUT"
           command -v identify >/dev/null || sudo apt-get update -qq
           command -v identify >/dev/null || sudo apt-get install -y -qq imagemagick
-          node --test scripts/tests/flash-headline-channel.test.mjs
+          node --test scripts/tests/flash-headline-channel.test.mjs scripts/tests/classic-channel.test.mjs scripts/tests/daily-release.test.mjs
           node scripts/flash-preflight.mjs prepare "$CANDIDATE_ID"
           test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
       - name: Read public sources, then run the real acceptance gate and merger
@@ -74,7 +82,7 @@ jobs:
             sleep 1
           done
           [[ "$ready" == true ]]
-          "$APP/node_modules/.bin/playwright" test e2e/verify-content.spec.ts e2e/flash-preflight.spec.ts --output "$AIVA_FLASH_PREFLIGHT_REPORT/browser-results" 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/browser.log"
+          "$APP/node_modules/.bin/playwright" test e2e/verify-content.spec.ts e2e/flash-preflight.spec.ts e2e/legacy-card-routes.spec.ts --output "$AIVA_FLASH_PREFLIGHT_REPORT/browser-results" 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/browser.log"
           test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
           printf '%s\n' 'PREFLIGHT_PASS only (not admitted or deployed)' > "$AIVA_FLASH_PREFLIGHT_REPORT/outcome.txt"
       - name: Preserve readable receipts, including failures

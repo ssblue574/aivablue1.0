@@ -203,6 +203,10 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     throw new Error(`kind 与频道不匹配：${channel}`);
   }
   if (channel === 'flash') {
+    if (entry.imageLicenseUrl != null) urlKey(entry.imageLicenseUrl, 'imageLicenseUrl');
+    if (entry.imageCredit != null && (!nonempty(entry.imageCredit) || /[\p{C}<>]/u.test(entry.imageCredit))) {
+      throw new Error('imageCredit 若提供须为非空纯文本');
+    }
     const issues = flashIntakeIssues(entry);
     if (issues.length) throw new Error(issues.join('；'));
   }

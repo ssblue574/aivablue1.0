@@ -130,6 +130,7 @@ async function build(entry) {
       imageStatus: entry.imageStatus ?? 'real',
       imageSourceUrl: entry.imageSourceUrl,
       ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
+      ...(entry.imageLicenseUrl ? { imageLicenseUrl: urlKey(entry.imageLicenseUrl, 'imageLicenseUrl') } : {}),
       ...(entry.story ? { story: entry.story } : {}),
       ...(entry.specs ? { specs: entry.specs } : {}),
       ...(entry.channels ? { channels: entry.channels } : {}),
