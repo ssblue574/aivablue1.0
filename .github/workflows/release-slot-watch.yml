@@ -1,0 +1,37 @@
+name: release-slot-watch
+
+# 给日批多准备几次“机会”，并把“入库合并完成”直接变成当天那一次发布。
+# 额度不变：真正构建仍由 daily-release 决定，它自己判 already-ran，一天最多一次。
+# 不碰 merge-inbox 的 [skip netlify]，也不改 daily-release 本体。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/inbox/*.json'
+  schedule:
+    - cron: '0 23 * * *'  # 北京次日 07:00
+    - cron: '0 7 * * *'   # 北京 15:00
+    - cron: '0 15 * * *'  # 北京 23:00
+  workflow_dispatch:
+
+concurrency:
+  group: release-slot-watch
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # 只在“入库合并完成”的提交上即时补发；机器人自己的回执不触发，避免自咬
+    if: "github.event_name != 'push' || (startsWith(github.event.head_commit.message, 'content: 自动合并') && github.actor != 'aiva-bot')"
+    steps:
+      - name: 触发日批（当天已发布会自动判 already-ran 跳过）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run daily-release.yml --ref main -f verify_only=false
