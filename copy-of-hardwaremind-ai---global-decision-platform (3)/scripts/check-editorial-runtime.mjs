@@ -35,7 +35,8 @@ assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl'].filter(key => Object.hasOwn(card, key));
+    // imageRights / imageCaption：经典卡与产品卡都要能挂图权与图注，否则合并进来的署名在构建时被拦。
+    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl', 'imageRights', 'imageCaption'].filter(key => Object.hasOwn(card, key));
     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
         'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
     if (Object.hasOwn(card, 'specs')) {
@@ -91,7 +92,6 @@ for (const card of cards) {
     }
 }
 for (const article of articles) {
-    // 情报稿可带可选的 gap（待核说明）；初创档案可带四格事实。存在即校验非空，不强制全带。
     const optional = ['gap', 'founded', 'location', 'customerType', 'stage'].filter(key => Object.hasOwn(article, key));
     if (Object.hasOwn(article, 'kind')) {
         assert.ok(['flash', 'headline'].includes(article.kind) && article.channel === 'intel', `${article.id}: unexpected article kind/channel`);
