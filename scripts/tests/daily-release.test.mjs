@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { plan, runContext, checkReceipt, summarize } from '../daily-release.mjs';
+import { plan, runContext, checkReceipt, summarize, observedProductionDeploys } from '../daily-release.mjs';
 
 const day = '2026-12-09';
 const baseContext = { date: day, slot: 'cron-03', runId: '100', attempt: '1' };
@@ -12,8 +12,8 @@ const push = await readFile(new URL('scripts/daily-release-push.sh', repo), 'utf
 const snapshot = ids => summarize({ cards: ids.map(id => ({ id })), articles: [], classics: [] });
 const previous = { stage: 'plan', action: 'no-change', slot: 'cron-19', runId: '99', attempt: '1' };
 
-async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext } = {}) {
-  const receipt = { date: day, runs: [...runs] };
+async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext, observedProduction = [] } = {}) {
+  const receipt = { date: day, runs: [...runs], observedProduction };
   const local = snapshot(['x', 'y']);
   const live = same ? local : snapshot(['x']);
   const decision = await plan({
@@ -212,4 +212,33 @@ test('候选预检：两份文件齐全跳过；单份缺失补写；已有损�
   assert.deepEqual(execute({}), [['out', 'needed=true\n']]);
   assert.throws(() => execute({ [candidates]: '{}' }), /not overwriting/);
   assert.throws(() => execute({ [plan]: '{"date":"1970-01-01"}' }), /not overwriting/);
+});
+
+const observed = { provider: 'netlify', deployId: 'a'.repeat(24), siteId: 'a8ccd269-2e61-4be2-8a8d-3de338985b56', commitRef: 'b'.repeat(40), context: 'production', state: 'ready', publishedAt: '2026-12-09T06:03:34.654Z' };
+
+test('存在真实当日线上部署：不生成 trigger，且首次只核对也有有效回执', async () => {
+  for (const liveFails of [false, true]) {
+    const { decision, receipt } = await runPlan({ observedProduction: [observed], liveFails });
+    assert.equal(decision.action, 'already-ran');
+    assert.equal(decision.method, 'none');
+    assert.deepEqual(receipt.runs.at(-1).observedDeployIds, [observed.deployId]);
+    assert.ok(!receipt.runs.some((r) => r.action === 'trigger'));
+    await checkReceipt({ ctx: baseContext, getReceipt: async () => receipt });
+  }
+});
+
+test('昨天、预览、失败、其他站和伪造格式均不消费当日额度', async () => {
+  for (const change of [{ publishedAt: '2026-12-08T15:59:59Z' }, { context: 'deploy-preview' }, { state: 'error' }, { siteId: 'other' }, { deployId: 'fake' }, { publishedAt: 'invalidZ' }]) {
+    const { decision, receipt } = await runPlan({ observedProduction: [{ ...observed, ...change }] });
+    assert.equal(decision.action, 'trigger');
+    assert.equal(observedProductionDeploys(receipt, day).length, 0);
+  }
+});
+
+test('经典配图工作流提交自托管图和运行库，不触发 Netlify', async () => {
+  const classic = await readFile(new URL('.github/workflows/fix-classic-image.yml', repo), 'utf8');
+  assert.match(classic, /if: github.ref == 'refs\/heads\/main'/);
+  assert.doesNotMatch(classic, /git add -A|\bNETLIFY_BUILD_HOOK\b|入库即部署/);
+  assert.match(classic, /git commit -m "[^\n]+\[skip netlify\]"/);
+  assert.match(classic, /public\/editorial-runtime\.json/);
 });

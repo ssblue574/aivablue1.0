@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
 export const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
 const LIVE = 'https://aivablue.netlify.app/editorial-runtime.json';
+const NETLIFY_SITE_ID = 'a8ccd269-2e61-4be2-8a8d-3de338985b56';
 const RECEIPT_DIR = 'data/review/daily';
 const SLOTS = { '0 3 * * *': 'cron-03', '0 13 * * *': 'cron-13', '0 19 * * *': 'cron-19' };
 
@@ -55,8 +56,20 @@ export function summarize(rt) {
 function receiptPath(date) {
   return path.join(RECEIPT_DIR, date + '.json');
 }
+/** Only provider-verified production publications, recorded separately from triggers. */
+export function observedProductionDeploys(receipt, date) {
+  if (receipt?.date !== date || !Array.isArray(receipt.observedProduction)) return [];
+  return receipt.observedProduction.filter((r) => {
+    if (r?.provider !== 'netlify' || r.siteId !== NETLIFY_SITE_ID || r.context !== 'production' ||
+        r.state !== 'ready' || !/^[0-9a-f]{24}$/.test(r.deployId) || !/^[0-9a-f]{40}$/.test(r.commitRef) ||
+        typeof r.publishedAt !== 'string' || !r.publishedAt.endsWith('Z')) return false;
+    const at = Date.parse(r.publishedAt);
+    return Number.isFinite(at) && beijingNow(at).slice(0, 10) === date;
+  });
+}
 export function hasPlanningReceipt(receipt, context = {}) {
-  if (!receipt?.runs?.some((r) => r.stage === 'plan')) return false;
+  if (!Array.isArray(receipt?.runs) || !(receipt.runs.some((r) => r.stage === 'plan') ||
+      observedProductionDeploys(receipt, receipt.date).length)) return false;
   if (!context.runId) return true;
   return receipt.runs.some((r) => r.runId === context.runId && r.attempt === context.attempt &&
     (r.stage === 'plan' || (r.stage === 'verify' && r.action === 'already-ran')));
@@ -112,7 +125,8 @@ export async function plan({
 } = {}) {
   const receipt = (await getReceipt(ctx.date)) || { date: ctx.date, runs: [] };
   // 优先识别终态：即使线上现在一致、不可读或主库又变了，也不发第二次。
-  const already = receipt.runs.some((r) => r.action === 'trigger');
+  const observed = observedProductionDeploys(receipt, ctx.date);
+  const already = receipt.runs.some((r) => r.action === 'trigger') || observed.length > 0;
   let local, live, err;
   if (already) {
     const [loc, remote] = await Promise.allSettled([getLocal(), getLive()]);
@@ -126,7 +140,9 @@ export async function plan({
   const same = local && live ? local.fp === live.fp : null;
   let action, method = 'none', reason;
   if (already) {
-    action = 'already-ran'; reason = '当天已有 trigger，只核对，不重复部署';
+    action = 'already-ran'; reason = observed.length
+      ? 'Netlify 已有当日正式发布，只核对，不重复部署'
+      : '当天已有 trigger，只核对，不重复部署';
   } else if (same === true) {
     action = 'no-change'; reason = '线上与主库一致；后续槽位仍可重新判断';
   } else if (ctx.verifyOnly) {
@@ -141,6 +157,7 @@ export async function plan({
   receipt.runs.push({
     ...stamp(ctx), stage: already ? 'verify' : 'plan', action, method, reason, hookConfigured,
     live: live?.counts ?? null, liveFp: live?.fp ?? null, ...(err ? { error: err } : {}),
+    ...(observed.length ? { observedDeployIds: observed.map(({ deployId }) => deployId) } : {}),
   });
   await save(ctx.date, receipt);
   console.log('决定 ' + action + ' / ' + method + ' / ' + ctx.slot + '：' + reason);
