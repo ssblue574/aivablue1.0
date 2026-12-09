@@ -1,17 +1,13 @@
 {
-  "at": "2026-12-09T13:47:09+08:00",
-  "dry": false,
-  "total": 1,
-  "passed": 0,
+  "at": "2026-12-09T13:51:41.948+08:00",
+  "accepted": 0,
   "rejected": 1,
-  "note": "不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt",
-  "items": [
+  "skipped": 0,
+  "rejectedDetail": [
     {
       "file": "2026-12-09-milestone_1977_4.json",
-      "PASS": false,
-      "reasons": [
-        "milestone_1977_4 A 来源只有 2 条可读（需 3 条）；不合格：https://atari.com/pages/history → blocked（来源访问受限）；https://web.archive.org/web/2024/https://atari.com/pages/history → timeout（The operation was aborted）"
-      ]
+      "id": "milestone_1977_4",
+      "reason": "没有此 id、版本和文件内容的明确人工批准或适用的编辑验收记录"
     }
   ]
 }
