@@ -34,17 +34,39 @@
         "classics": 61
       },
       "liveFp": "4d835caeb654"
+    },
+    {
+      "at": "2026-12-09T23:50:50.269+08:00",
+      "slot": "cron-03",
+      "runId": "48341426621",
+      "attempt": "1",
+      "stage": "verify",
+      "action": "already-ran",
+      "method": "none",
+      "reason": "Netlify 已有当日正式发布，只核对，不重复部署",
+      "hookConfigured": true,
+      "live": {
+        "cards": 222,
+        "articles": 52,
+        "classics": 61
+      },
+      "liveFp": "93ec6051524646be",
+      "observedDeployIds": [
+        "6b18e0c7c03b4dafa9159878",
+        "6b18e1844f4cee44f4f30a99",
+        "6b18ef24e0188eb2967a0dd9"
+      ]
     }
   ],
   "main": {
     "counts": {
-      "cards": 205,
-      "articles": 51,
+      "cards": 222,
+      "articles": 52,
       "classics": 61
     },
-    "fp": "4d835caeb654"
+    "fp": "93ec6051524646be"
   },
-  "mainSha": "d373cdc8b17b122f75d5dacb2e3911d778d09372",
+  "mainSha": "d23d9c4a0b6371012622a7d873cbb06bef9761e0",
   "observedProduction": [
     {
       "provider": "netlify",
