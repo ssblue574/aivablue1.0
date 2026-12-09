@@ -30,6 +30,24 @@ const DONE_DIR = path.join(INBOX, 'done');
 const REPORT = path.join(INBOX, 'last-run.json');
 const PUBLIC_DIR = path.join(APP, 'public');
 const APPROVALS = 'data/review/approvals.json';
+const APPROVALS_DIR = 'data/review/approvals.d';
+
+/** 审批记录 = 主文件 + approvals.d/*.json 追加分片；主文件只许追加，分片用来避免整份覆盖 */
+async function readApprovals() {
+  const base = await fsp.readFile(APPROVALS, 'utf8').then(JSON.parse).catch(() => []);
+  if (!Array.isArray(base)) throw new Error('approvals.json 必须是数组');
+  const names = await fsp.readdir(APPROVALS_DIR).catch((e) => { if (e.code === 'ENOENT') return []; throw e; });
+  const extra = [];
+  for (const name of names.filter((n) => n.endsWith('.json')).sort()) {
+    const parsed = JSON.parse(await fsp.readFile(path.join(APPROVALS_DIR, name), 'utf8'));
+    const records = Array.isArray(parsed) ? parsed : [parsed];
+    for (const record of records) {
+      if (!record || typeof record !== 'object' || Array.isArray(record)) throw new Error(`approvals.d/${name} 必须是审批对象或其数组`);
+      extra.push(record);
+    }
+  }
+  return [...base, ...extra];
+}
 
 const MAX_IMG_BYTES = 300 * 1024;
 const MIN_IMG_BYTES = 3 * 1024;
@@ -238,7 +256,7 @@ async function main() {
     try { return [urlKey(x?.sourceUrl)]; } catch { return []; }
   }));
   const productImages = await productImageIndex(PUBLIC_DIR, rt.cards);
-  const approvals = await fsp.readFile(APPROVALS, 'utf8').then(JSON.parse).catch(() => []);
+  const approvals = await readApprovals();
 
   for (const file of files.sort()) {
     const p = path.join(INBOX, file);
