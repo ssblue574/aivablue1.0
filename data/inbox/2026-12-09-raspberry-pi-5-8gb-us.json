@@ -1,0 +1,125 @@
+{
+  "channel": "product",
+  "line": "海外品牌",
+  "id": "raspberry-pi-5-8gb-us",
+  "name": "Raspberry Pi 5 8GB 单板电脑",
+  "gist": "通过 GPIO 接入传感器和兼容扩展板；通过双 HDMI 搭建双屏开发环境；通过 PCIe 接口和合适扩展板使用可选 NVMe 存储。",
+  "category": "数码与计算",
+  "market": "美国",
+  "state": "在售",
+  "price": {
+    "value": 200,
+    "currency": "USD",
+    "type": "商城价"
+  },
+  "priceSourceUrl": "https://www.adafruit.com/product/5813",
+  "reviewVersion": "v1",
+  "occurredAt": "2026-12-09",
+  "source": "Raspberry Pi",
+  "sourceUrl": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
+  "verifiedSources": [
+    "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
+    "https://www.raspberrypi.com/products/raspberry-pi-5/",
+    "https://www.adafruit.com/product/5813",
+    "https://www.tomshardware.com/raspberry-pi/raspberry-pi-5-4gb-versus-8gb",
+    "https://www.sparkfun.com/raspberry-pi-5-8gb.html?src=raspberrypi",
+    "https://www.jeffgeerling.com/blog/2023/testing-pcie-on-raspberry-pi-5/"
+  ],
+  "risk": "Adafruit 8GB 型号 $200 且显示 In stock；不使用旧的首发 $80；到货按收货地址",
+  "gap": "适用市场以卡片为准；本文没有代替线下或结账实测。",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Raspberry_Pi5_8GB_Top_View_%281%29.jpg/960px-Raspberry_Pi5_8GB_Top_View_%281%29.jpg",
+  "imageCredit": "Suyash Dwivedi / Wikimedia Commons · CC BY-SA 4.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Top_View_(1).jpg",
+  "specs": [
+    {
+      "label": "处理器",
+      "value": "BCM2712 四核 Cortex-A76 2.4 GHz"
+    },
+    {
+      "label": "内存",
+      "value": "8 GB LPDDR4X-4267"
+    },
+    {
+      "label": "视频",
+      "value": "2 × 4K60 micro HDMI"
+    },
+    {
+      "label": "扩展",
+      "value": "40 针 GPIO 与 PCIe"
+    },
+    {
+      "label": "网络",
+      "value": "千兆以太网、双频 Wi-Fi、BLE"
+    },
+    {
+      "label": "电源",
+      "value": "USB-C 5 V 最高 5 A（视外围设备负载）"
+    }
+  ],
+  "story": {
+    "brandLine": "Raspberry Pi 5 8GB 单板电脑",
+    "opening": "通过 GPIO 接入传感器和兼容扩展板；通过双 HDMI 搭建双屏开发环境；通过 PCIe 接口和合适扩展板使用可选 NVMe 存储。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "能做什么",
+        "body": "通过 GPIO 接入传感器和兼容扩展板。此外，通过双 HDMI 搭建双屏开发环境，并且通过 PCIe 接口和合适扩展板使用可选 NVMe 存储。这三项是当前同型号资料所述的用途；仅凭公开参数不能推定每个地区、每种设备组合都支持相同项目，使用前按下面标注的具体配置和官方资料确认。",
+        "facts": [
+          {
+            "label": "功能",
+            "value": "通过 GPIO 接入传感器和兼容扩展板"
+          },
+          {
+            "label": "处理器",
+            "value": "BCM2712 四核 Cortex-A76 2.4 GHz"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "此型号有什么不同",
+        "body": "美国 Adafruit 5813 是 8GB 裸板，不含机箱电源；有高耗电外设时须按官方 USB-C 供电建议选美国适用的适配器，不能把键盘整机 Pi 500 当此货号。。这张卡记录 Raspberry Pi 5 8GB 单板电脑，用途、价格和规格以对应市场的同型号资料为准。若活动演示、选配和默认功能不一致，先弄清产品基础配置交付了什么，再评估能否完成自己的场景；不把展示或第三方测试当成品牌对所有场景的承诺。",
+        "facts": [
+          {
+            "label": "功能",
+            "value": "通过双 HDMI 搭建双屏开发环境"
+          },
+          {
+            "label": "内存",
+            "value": "8 GB LPDDR4X-4267"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "需要核对的参数",
+        "body": "处理器：BCM2712 四核 Cortex-A76 2.4 GHz；内存：8 GB LPDDR4X-4267；视频：2 × 4K60 micro HDMI；扩展：40 针 GPIO 与 PCIe；网络：千兆以太网、双频 Wi-Fi、BLE；电源：USB-C 5 V 最高 5 A（视外围设备负载）。这些是同型号公开资料列出的项目，不是 Aiva 的独立实测。比较时应先区分机身本身、随附配件与可选套件，尤其不要沿用别的市场或更新一代的配置；来源段保留原文供逐项比对。",
+        "facts": [
+          {
+            "label": "功能",
+            "value": "通过 PCIe 接口和合适扩展板使用可选 NVMe 存储"
+          },
+          {
+            "label": "视频",
+            "value": "2 × 4K60 micro HDMI"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "本市场的价格与使用条件",
+        "body": "美国的本卡价格口径是USD 200（商城价）。Adafruit 8GB 型号 $200 且显示 In stock；不使用旧的首发 $80；到货按收货地址  不同市场的配件、库存和售后均需另外核对；本卡未替用户下单，不以平台内容确认到货。",
+        "facts": [
+          {
+            "label": "市场",
+            "value": "美国"
+          },
+          {
+            "label": "价格",
+            "value": "USD 200（商城价）"
+          }
+        ]
+      }
+    ]
+  }
+}
