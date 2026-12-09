@@ -1,0 +1,24 @@
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/scripts/check-editorial-runtime.mjs b/copy-of-hardwaremind-ai---global-decision-platform (3)/scripts/check-editorial-runtime.mjs
+index 3a64df5..9d437bc 100644
+--- a/copy-of-hardwaremind-ai---global-decision-platform (3)/scripts/check-editorial-runtime.mjs	
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/scripts/check-editorial-runtime.mjs	
+@@ -36,7 +36,7 @@ assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
+ 
+ for (const card of cards) {
+     // imageRights / imageCaption：经典卡与产品卡都要能挂图权与图注，否则合并进来的署名在构建时被拦。
+-    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl', 'imageRights', 'imageCaption'].filter(key => Object.hasOwn(card, key));
++    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl', 'imageRights', 'imageCaption', 'line'].filter(key => Object.hasOwn(card, key));
+     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
+         'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
+     if (Object.hasOwn(card, 'specs')) {
+diff --git a/scripts/merge-inbox.mjs b/scripts/merge-inbox.mjs
+index 10bcd5b..9565899 100644
+--- a/scripts/merge-inbox.mjs
++++ b/scripts/merge-inbox.mjs
+@@ -162,6 +162,7 @@ async function build(entry) {
+       ...(entry.story ? { story: entry.story } : {}),
+       ...(entry.specs ? { specs: entry.specs } : {}),
+       ...(entry.channels ? { channels: normalizeProductChannels(entry.channels) } : {}),
++      ...(entry.line ? { line: entry.line } : {}),
+     };
+   }
