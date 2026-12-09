@@ -1,0 +1,24 @@
+{
+  "id": "anthropic-claude-tess-dwarf-candidate-beijing-2026-12-09",
+  "title": "研究者公开Claude参与的天体档案搜索：辨出矮行星候选，不是第九行星",
+  "occurredAt": "2026-12-09",
+  "sourceUrl": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+  "verifiedSources": [
+    "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "https://tech.yahoo.com/ai/claude/articles/claude-helped-dwarf-planet-candidate-040849017.html",
+    "https://indianexpress.com/article/technology/science/phd-student-anthropic-claude-ai-dwarf-planet-discovery-10998167/lite/",
+    "https://science.nasa.gov/svs/tess-spacecraft-beauty-shots/"
+  ],
+  "line": "资讯",
+  "kind": "headline",
+  "channel": "intel",
+  "lead": "Anthropic 公开了用 Claude 重查 TESS 历史数据的方法；目标仍是矮行星候选体。",
+  "content": "多伦多大学天体物理博士生诺兰·科布利奇克在Anthropic发布的研究文章中，详细介绍了他怎样使用Claude Fable 5.2从公开的旧望远镜档案中重查一个矮行星候选体。机构文章按当地时间注明12月8日，而同时段的正式发布帖对应北京时间12月9日凌晨3点15分。路透社和《印度快报》分别报道了这次公开演示。新消息是这次人机协作的搜索方法和结果公开，不是太阳系今天多了一颗已被确认的矮行星。\n\n研究者最初想用模型检查假说中的第九行星，未能找到它。让模型继续寻找其他较亮的远距离物体后，模型编写了用来对齐、叠加和检查不同时刻影像的程序，在不到五小时的一轮搜索中，找到了一个在多张影像里沿合理路径移动的信号。多张相隔时间的影像能降低把随机噪声当成物体的概率，但并不能取代人对轨道和历史观测的复查。研究者报告的这段耗时是该搜索案例的记录，不是整项天文学研究从构想到确认的耗时，也不是所有数据集都能达到的速度。\n\n候选体最早出现在这次流程所用的2019年12月TESS图像上，研究者随后在2022年和2023年的TESS档案中再次找到同一目标。他给出的直径约700到900公里，是依据亮度、距离及表面反射率作出的估算，并非直接测量出的实体边界。独立的麻省理工学院团队也用自己的搜索在较早的报告中辨认出同一物体。因此，这次不能写成AI独家新发现，更不能说它找到了第九行星。\n\n接下来要分两件事核查：一是有无新增望远镜测量能够继续缩小轨道误差，二是正式分类是否得到确认。本报道只记录研究者公开的搜索做法、候选结果和验证边界。配图是本次档案数据所用的NASA TESS望远镜发射前实拍，不是该候选天体的照片或合成示意图。",
+  "insight": "Anthropic作者文章标当地12/8，官方X帖ID2130380794904317956推得12/8 19:15:36 UTC＝北京时间12/9 03:15:36。不到五小时是一轮搜索口径，700–900公里按反照率估，候选已被另一支团队辨认过。",
+  "source": "Anthropic / Reuters / The Indian Express / NASA",
+  "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012700/a012782/TESS_alone_high_res_print.jpg",
+  "imageCredit": "NASA Scientific Visualization Studio / NASA Goddard（制作者 Claire Saravia） · NASA editorial media reuse; image not marked as third-party material",
+  "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "imageCaption": "档案数据的仪器NASA TESS整星在发射前的实拍，不是候选天体本身。",
+  "imageProofUrl": "https://science.nasa.gov/svs/tess-spacecraft-beauty-shots/"
+}
