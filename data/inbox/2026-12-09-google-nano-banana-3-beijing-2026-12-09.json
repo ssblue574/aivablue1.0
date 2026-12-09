@@ -1,0 +1,23 @@
+{
+  "id": "google-nano-banana-3-beijing-2026-12-09",
+  "title": "谷歌发布Nano Banana 3，把图像编辑细化到单个对象",
+  "occurredAt": "2026-12-09",
+  "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+  "verifiedSources": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "https://deepmind.google/models/model-cards/nano-banana-3/",
+    "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+    "https://9to5google.com/2026/12/08/nano-banana-3-launch/?extended-comments=1"
+  ],
+  "line": "资讯",
+  "kind": "headline",
+  "channel": "intel",
+  "lead": "谷歌推出新一代图像模型Nano Banana 3，重点从一次生成整张画面转向对已有图片进行细部编辑。",
+  "content": "谷歌推出新一代图像模型Nano Banana 3，重点从一次生成整张画面转向对已有图片进行细部编辑。谷歌主公告按美国时间标12月8日；The Verge和9to5Google的同步报道均在美国东部当天中午12点，也就是北京时间12月9日凌晨1点。可追溯的谷歌DeepMind发布帖也在北京时间凌晨1点02分之后。两种日历日期指的是同一轮发布，不能据此说谷歌又在9日当地时间发布了第二次。\n\n这次最具体的变化是可以选中画面里的一个物体进行修改，并尽量保持背景和其他对象不动。创作者可以用文字、手绘标记或选区告诉模型希望改哪一部分；常见用途包括改变商品颜色、移除背景或调整图片里的文字。官方还说，在指定工具或接口中可获得分层结果或包含可编辑文字的SVG，方便继续修改。它并不意味着任何复杂图像都可以无损拆成原始图层，也不保证改动区域之外永远完全没有变化。\n\n清晰度同样要看输出方式。9to5Google根据谷歌说明写道，原生输出口径包括1K和2K，可以进一步升采样到8K；8K不能理解成模型总是直接生成同样细节的原生8K图像。The Verge则强调对单个物体与颜色、字体、透明背景的控制。官方称生成或编辑的内容含SynthID隐形水印及C2PA内容凭证；水印用于辨识来源，不是对成图描述或其中事实真假的认证。\n\n发布当日谷歌开始按产品渠道提供新能力，消费者应用、开发接口和专业工具的功能、配额和可用区域不一定相同。下一步应在实际编辑中看多次改动是否保持主体一致，以及编辑工具能否保留文件的可编辑性。当前能确认的是模型发布和官方公布的工作方式，不意味着每个账户都已经拿到相同的能力。配图是研发组织所在地的建筑实拍，不是模型生成示例，也不是发布活动现场。",
+  "insight": "谷歌官文地域日期12/8；两家独立媒体同时12/8 12:00 ET（17:00 UTC＝北京时间12/9 01:00），DeepMind官X帖子ID 2130347348953845824 对应17:02:42 UTC＝北京时间01:02:42；原生1K/2K与升采样8K分开。",
+  "source": "Google / The Verge / 9to5Google",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Google-Deep_Mind_headquarters_in_London%2C_6_Pancras_Square.jpg",
+  "imageCredit": "Gciriani / Wikimedia Commons · CC BY-SA 4.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Google-Deep_Mind_headquarters_in_London,_6_Pancras_Square.jpg",
+  "imageCaption": "谷歌和DeepMind在伦敦6 Pancras Square办公地点的档案实拍，不是发布现场或AI生成图。"
+}
