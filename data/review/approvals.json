@@ -26,7 +26,6 @@
     "candidatePath": "data/inbox/2026-12-06-7b65d71207c9b203.json",
     "candidateSha256": "bfc067aad55940cd1d85aeefb7bf37c1a65c9e87030edb708fcee87fba371b1a",
     "approvalSource": "Owner confirmation in Aiva Dot chat",
-    "approvalMessageId": "Sentinel_0c5dd46840a081919922c24c17d20333",
     "admissionMode": "manual-story-patch",
     "scope": "Existing Sony FE card story and specs only; preserve image and commercial fields; no production deploy"
   },
@@ -39,12 +38,7 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_1972_0.json"
   },
   {
@@ -56,12 +50,7 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_2017_55.json"
   },
   {
@@ -73,12 +62,7 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_2016_53.json"
   },
   {
@@ -90,12 +74,7 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_2017_56.json"
   },
   {
@@ -107,12 +86,7 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_1977_3.json"
   },
   {
@@ -124,12 +98,7 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_1986_14.json"
   },
   {
@@ -141,12 +110,7 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_1987_15.json"
   },
   {
@@ -158,12 +122,33 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {
-      "facts": true,
-      "image": true,
-      "mobile": true,
-      "desktop": true
-    },
+    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
     "approvedFile": "data/inbox/2026-12-07-milestone_2010_45.json"
+  },
+  {
+    "id": "milestone_1981_7",
+    "version": "v1",
+    "candidateSha256": "1dbd72be9d5712c0145f21dfde60599a7bce1a25dc58d5e6df707321c8a4d45c",
+    "approvedAt": "2026-12-09T13:10:00+08:00",
+    "approvedBy": "ssblue574（授权 Dot 代批）",
+    "admissionMode": "manual-classic",
+    "policy": "non-product-editorial-v1",
+    "channel": "classic",
+    "checks": {"facts": true, "image": false, "mobile": false, "desktop": false},
+    "note": "许可页未逐张核对；CC BY-SA 3.0 需保留署名与相同方式共享，署名已随合并入纳。撤销时删除本条并回滚。",
+    "approvedFile": "data/inbox/2026-12-09-milestone_1981_7.json"
+  },
+  {
+    "id": "milestone_1985_12",
+    "version": "v1",
+    "candidateSha256": "518591e0e875bbe1a63f50987893cfdcc50ff813ca55aef3e7e6ff7804c5259e",
+    "approvedAt": "2026-12-09T13:10:00+08:00",
+    "approvedBy": "ssblue574（授权 Dot 代批）",
+    "admissionMode": "manual-classic",
+    "policy": "non-product-editorial-v1",
+    "channel": "classic",
+    "checks": {"facts": true, "image": false, "mobile": false, "desktop": false},
+    "note": "缩略图域名已由 thumb.wikimedia.org 修正为 upload.wikimedia.org，哈希为此版；许可页未逐张核对。撤销时删除本条并回滚。",
+    "approvedFile": "data/inbox/2026-12-09-milestone_1985_12.json"
   }
 ]

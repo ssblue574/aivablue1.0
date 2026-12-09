@@ -115,6 +115,8 @@ test('编辑记录只供非商业补齐；缺验收、改价、错版本均拒�
   const cases = [
     [draft, {}, 1],
     [draft, { checks: { facts: true, image: true, mobile: true } }, 0],
+    [draft, { admissionMode: 'manual-classic', checks: { facts: true, image: false, mobile: false, desktop: false } }, 0],
+    [draft, { admissionMode: 'manual-classic' }, 1],
     [draft, { candidateSha256: '0'.repeat(64) }, 0],
     [{ ...draft, price: null }, {}, 0],
     [draft, { channel: 'product' }, 0],

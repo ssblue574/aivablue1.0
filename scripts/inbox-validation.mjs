@@ -274,7 +274,8 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     const validReceipt = approvals.some(a => {
       if (!a || a.id !== id || a.version !== entry.reviewVersion || a.candidateSha256 !== hash ||
         !nonempty(a.approvedBy) || !nonempty(a.approvedAt)) return false;
-      if (a.admissionMode !== 'editorial-qa') return true;
+      if (a.admissionMode !== 'editorial-qa' && a.admissionMode !== 'manual-classic' && a.policy !== 'non-product-editorial-v1') return true;
+      if (a.admissionMode === 'manual-classic' && channel !== 'classic') return false;
       return eligibleForEditorialIntake && a.policy === 'non-product-editorial-v1' &&
         a.channel === channel && a.checks?.facts === true && a.checks?.image === true &&
         a.checks?.mobile === true && a.checks?.desktop === true;

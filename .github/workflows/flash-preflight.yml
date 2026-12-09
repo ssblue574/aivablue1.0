@@ -55,7 +55,7 @@ jobs:
           cd "$CHECKOUT"
           command -v identify >/dev/null || sudo apt-get update -qq
           command -v identify >/dev/null || sudo apt-get install -y -qq imagemagick
-          node --test scripts/tests/flash-headline-channel.test.mjs scripts/tests/classic-channel.test.mjs scripts/tests/daily-release.test.mjs
+          node --test scripts/tests/flash-headline-channel.test.mjs scripts/tests/classic-channel.test.mjs scripts/tests/daily-release.test.mjs scripts/tests/stage-approved-inbox.test.mjs
           node scripts/flash-preflight.mjs prepare "$CANDIDATE_ID"
           test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
       - name: Read public sources, then run the real acceptance gate and merger
