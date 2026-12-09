@@ -1,0 +1,61 @@
+diff --git a/scripts/daily-release.mjs b/scripts/daily-release.mjs
+index c88568d..7f2c361 100644
+--- a/scripts/daily-release.mjs
++++ b/scripts/daily-release.mjs
+@@ -33,15 +33,38 @@ export function runContext(env = process.env, now = Date.now()) {
+   };
+ }
+ 
+-/** 保留既有发布比对规则。 */
++/** 富文本块压平成纯文本，用于指纹。 */
++function flattenText(blocks) {
++  if (typeof blocks === 'string') return blocks;
++  if (!Array.isArray(blocks)) return '';
++  return blocks.map((b) => (typeof b === 'string' ? b : (b && (b.text || b.content || '')) || '')).join('\n');
++}
++
++/**
++ * 发布比对：条目集合 + 每条读者可见内容（标题、正文、来源、图、署名）。
++ * 只算 id 集合时，改已有条目的正文或来源指纹不变，日批会误判 no-change，改了也永远推不上去。
++ */
+ export function summarize(rt) {
+   if (!rt || !['cards', 'articles', 'classics'].every((key) => Array.isArray(rt[key]))) {
+     throw new Error('运行库缺少 cards、articles 或 classics');
+   }
+-  const idsOf = (arr) => arr.map((x) => (x && x.id) || '').filter(Boolean).sort();
++  const U = '\u0001';
++  const cards = rt.cards.filter((c) => c && c.id)
++    .map((c) => [c.id, c.name || '', c.gist || '', c.image || '', c.imageStatus || '',
++      c.sourceUrl || '', c.imageCredit || ''].join(U)).sort();
++  const articles = rt.articles.filter((a) => a && a.id)
++    .map((a) => {
++      const locales = Object.keys(a.locales || {}).sort().map((k) => {
++        const l = (a.locales || {})[k] || {};
++        return [k, l.title || '', l.lead || '', flattenText(l.body)].join(U);
++      }).join('\u0002');
++      return [a.id, a.sourceUrl || '', a.image || '', a.imageStatus || '', locales].join(U);
++    }).sort();
+   const classics = rt.classics.filter((c) => c && c.id)
+-    .map((c) => c.id + ':' + (c.story ? 's' : '') + (Array.isArray(c.specs) && c.specs.length ? 'p' : '')).sort();
+-  const body = { cards: idsOf(rt.cards), articles: idsOf(rt.articles), classics };
++    .map((c) => [c.id, c.name || '', c.gist || '', c.image || '', c.imageStatus || '', c.imageCredit || '',
++      c.story ? JSON.stringify(c.story) : '',
++      Array.isArray(c.specs) ? JSON.stringify(c.specs) : ''].join(U)).sort();
++  const body = { cards, articles, classics };
+   return { counts: { cards: body.cards.length, articles: body.articles.length, classics: body.classics.length },
+     fp: createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 12) };
+ }
+diff --git a/scripts/merge-inbox.mjs b/scripts/merge-inbox.mjs
+index a06de0e..f855c09 100644
+--- a/scripts/merge-inbox.mjs
++++ b/scripts/merge-inbox.mjs
+@@ -282,7 +282,9 @@ async function main() {
+     if (entry.channel === 'classic') {
+       const allowed = ['name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'image', 'imageStatus',
+-        'category', 'price', 'risk', 'gap', 'story', 'specs', 'channels'];
++        'category', 'price', 'risk', 'gap', 'story', 'specs', 'channels',
++        // 图权四件套原样进库：合并时丢掉署名与许可，页面就再也拿不到出处
++        'imageCredit', 'imageRights', 'imageSourceUrl', 'imageCaption'];
+       const patch = {};
+       for (const key of allowed) {
+         if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];
