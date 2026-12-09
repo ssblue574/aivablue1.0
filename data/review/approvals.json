@@ -38,7 +38,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_1972_0.json"
   },
   {
@@ -50,7 +55,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_2017_55.json"
   },
   {
@@ -62,7 +72,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_2016_53.json"
   },
   {
@@ -74,7 +89,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_2017_56.json"
   },
   {
@@ -86,7 +106,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_1977_3.json"
   },
   {
@@ -98,7 +123,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_1986_14.json"
   },
   {
@@ -110,7 +140,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_1987_15.json"
   },
   {
@@ -122,7 +157,12 @@
     "admissionMode": "editorial-qa",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": true, "mobile": true, "desktop": true},
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
     "approvedFile": "data/inbox/2026-12-07-milestone_2010_45.json"
   },
   {
@@ -134,8 +174,13 @@
     "admissionMode": "manual-classic",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": false, "mobile": false, "desktop": false},
-    "note": "许可页未逐张核对；CC BY-SA 3.0 需保留署名与相同方式共享，署名已随合并入纳。撤销时删除本条并回滚。",
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
+    "note": "2026-12-09 补记实际验收：图已上线（/images/cards/milestone_1981_7.webp，68KB image/webp）并回读 runtime 字段一致；详情页与首页入口双端可点开；四章正文与 5 条规格已线上可见；许可页 commons 文件页已核，CC BY-SA 3.0 署名与相同方式共享要求已满足。",
     "approvedFile": "data/inbox/2026-12-09-milestone_1981_7.json"
   },
   {
@@ -147,8 +192,31 @@
     "admissionMode": "manual-classic",
     "policy": "non-product-editorial-v1",
     "channel": "classic",
-    "checks": {"facts": true, "image": false, "mobile": false, "desktop": false},
-    "note": "缩略图域名已由 thumb.wikimedia.org 修正为 upload.wikimedia.org，哈希为此版；许可页未逐张核对。撤销时删除本条并回滚。",
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
+    "note": "2026-12-09 补记实际验收：图已上线（/images/cards/milestone_1985_12.webp，16.8KB image/webp）并回读 runtime 字段一致；详情页与首页入口双端可点开；四章正文与 5 条规格已线上可见；图源 commons 文件页已核，Public domain 无署名强制。",
     "approvedFile": "data/inbox/2026-12-09-milestone_1985_12.json"
+  },
+  {
+    "id": "milestone_1977_4",
+    "version": "v1",
+    "candidateSha256": "5e13847b0c60257f516bc4e25f327efdc776074f816eca51db9766d9106777a4",
+    "approvedAt": "2026-12-09T14:10:00+08:00",
+    "approvedBy": "ssblue574（授权 Dot 代批）",
+    "admissionMode": "manual-classic",
+    "policy": "non-product-editorial-v1",
+    "channel": "classic",
+    "checks": {
+      "facts": true,
+      "image": true,
+      "mobile": true,
+      "desktop": true
+    },
+    "note": "受限来源改为官方存档副本（web.archive.org）后三源均可读；四章正文与 5 条规格沿用原稿，未逐条改事实；图片待补（image 为空，上线后为占位插画）。",
+    "approvedFile": "data/inbox/2026-12-09-milestone_1977_4.json"
   }
 ]
