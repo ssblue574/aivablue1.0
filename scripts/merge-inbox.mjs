@@ -270,7 +270,7 @@ async function main() {
       continue;
     }
 
-    // story：不新增卡，只给已有卡补故事章节 / 规格 / 价格
+    // story：不新增卡，只给已有卡补故事章节 / 规格 / 价格（带 imageSourceUrl 时顺带给原卡补一张真图）
     if (entry.channel === 'story') {
       const target = rt.cards.find((c) => c && c.id === entry.id);
       if (!target) {
@@ -279,15 +279,30 @@ async function main() {
         continue;
       }
       const patch = {};
-      for (const key of ['story', 'specs', 'channels', 'price', 'gist']) {
+      for (const key of ['story', 'specs', 'channels', 'price', 'gist',
+        'imageCredit', 'imageSourceUrl', 'imageLicenseUrl']) {
         if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];
+      }
+      let cover = null;
+      if (entry.image == null && entry.imageSourceUrl) {
+        try {
+          cover = await prepareRunnerProductCover({ ...entry, channel: 'product' }, productImages);
+          cover.dest = await storeRunnerProductCover(PUBLIC_DIR, cover.image, cover.bytes);
+          patch.image = cover.image;
+          patch.imageStatus = 'real';
+          productImages.set(cover.digest, entry.id);
+        } catch (e) {
+          pendingCovers.push({ file, id: entry.id, reason: `story 补图失败：${e.message}` });
+          console.log(`WAIT ${file} :: story 补图失败 ${e.message}`);
+          continue;
+        }
       }
       if (!Object.keys(patch).length) {
         rejected.push({ file, id: entry.id, reason: 'story 条目没有任何可写字段' });
         console.log(`REJ  ${file} :: 无可写字段`);
         continue;
       }
-      accepted.push({ file, kind: 'story', id: entry.id, patch });
+      accepted.push({ file, kind: 'story', id: entry.id, patch, runnerCover: cover?.dest });
       console.log(`OK   ${file} -> patch ${entry.id} (${Object.keys(patch).join('/')})`);
       continue;
     }

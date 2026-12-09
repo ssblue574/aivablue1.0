@@ -172,6 +172,10 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
       throw new Error('story 的 sourceUrl 与该 id 在库来源不一致');
     }
     if (Object.hasOwn(entry, 'imageSourceUrl')) urlKey(entry.imageSourceUrl, 'imageSourceUrl');
+    if (entry.image == null && Object.hasOwn(entry, 'imageSourceUrl')) {
+      const coverIssue = runnerProductCoverIssue({ ...entry, channel: 'product' });
+      if (coverIssue) throw new Error(`story 补图：${coverIssue}`);
+    }
     if (Object.hasOwn(entry, 'gist') && !nonempty(entry.gist)) throw new Error('gist 必须为非空文字');
     if (Object.hasOwn(entry, 'channels') && !(Array.isArray(entry.channels) && entry.channels.length &&
       entry.channels.every(c => record(c) && nonempty(c.name)))) throw new Error('channels 必须含非空渠道名');
