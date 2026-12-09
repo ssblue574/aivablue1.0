@@ -14,7 +14,7 @@ index 31f66bf..393cbbb 100644
      if (Object.hasOwn(entry, 'channels') && !(Array.isArray(entry.channels) && entry.channels.length &&
        entry.channels.every(c => record(c) && nonempty(c.name)))) throw new Error('channels 必须含非空渠道名');
 diff --git a/scripts/merge-inbox.mjs b/scripts/merge-inbox.mjs
-index 5783528..ff1a0c5 100644
+index 5783528..5071697 100644
 --- a/scripts/merge-inbox.mjs
 +++ b/scripts/merge-inbox.mjs
 @@ -270,7 +270,7 @@ async function main() {
@@ -26,7 +26,8 @@ index 5783528..ff1a0c5 100644
      if (entry.channel === 'story') {
        const target = rt.cards.find((c) => c && c.id === entry.id);
        if (!target) {
-@@ -281,13 +281,33 @@ async function main() {
+@@ -279,15 +279,30 @@ async function main() {
+         continue;
        }
        const patch = {};
 -      for (const key of ['story', 'specs', 'channels', 'price', 'gist']) {
