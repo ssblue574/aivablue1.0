@@ -1,0 +1,63 @@
+# Aiva 内容产出与验收口径（本文件优先级最高，开工必读）
+
+这份文件只回答一个问题：一张卡怎么算做成、怎么算没做成。与其它说明冲突时，以本文件为准。
+
+## 1. 每日目标
+
+五条线各 10 张合格卡，共 50 张：科技、海外品牌、国货自有、资讯、精选。
+
+达标数只算「可入库」的卡。按「盘点」「待核」「先看一遍再说」交的东西一律计 0。
+
+## 2. 一张卡合格需同时满足 6 项（缺任一项即不合格，不计入 10 张）
+
+1. 名称 + 一句话卖点（gist）
+2. 功能说明 ≥ 3 条
+3. 核心参数 specs 4–8 条，每条 label / value 都非空
+4. 价格：value + currency，且 priceSourceUrl 是官方渠道可读页
+5. 可读来源 ≥ 3 条，其中至少 1 条官方或权威
+6. 图片三件套：imageSourceUrl（图片直链）+ imageCredit（作者 / 来源 / 许可）+ imageLicenseUrl（许可页可读）
+
+## 3. 图片：本机不下载，交流水线
+
+- 稿子里 `image` 字段留空，只写 `imageSourceUrl`、`imageCredit`、`imageLicenseUrl`。
+- 图片二进制由合库流水线在 GitHub Actions runner 上抓取、转 1200px webp、落盘到 `public/images/cards/<id>.webp`。
+- 本地只验两件：`imageSourceUrl` HEAD 200 且 content-type 是图片；`imageLicenseUrl` 可读并写明许可与作者。
+- 抓图失败属流水线问题，不算卡片不合格。只有「许可页读不到」或「直链不是图片」才算卡失败。
+
+原因：`scripts/merge-inbox.mjs` 第 164 行 `entry.image ?? await localizeImage(entry.imageSourceUrl, id)` 已内置 runner 取图。本机强行下载会造成假失败——2026-12-09 有 27 张就是这样被误判的。
+
+## 4. 稿子要落成文件，不是聊天附件
+
+- 成稿 = `data/inbox/<YYYY-MM-DD>-<id>.json`，一条一个文件。
+- 审批记录追加到 `data/review/approvals.json`（当前 18 条）。只能追加，不许整份覆盖，否则会抹掉历史审批。
+- 必填字段：`id` / `version` / `candidateSha256` / `approvedAt` / `approvedBy` / `admissionMode` / `channel` / `approvedFile`。产品卡用 `admissionMode: manual-pilot`，`channel: product`。
+- `candidateSha256` 必须用文件原始字节算：先把稿推到分支，再 `git show <sha>:<path> > /tmp/x && sha256sum /tmp/x`。不要自己重新序列化再算，差一个换行字节就会被拒（2026-12-09 Atari 卡因此被拒过一次）。
+
+## 5. 提交与发布
+
+- 合库提交信息用 `content: 自动合并 ...`，不要加 `[skip netlify]`。
+- 发布由日批统一管：一天最多构建一次。
+- 补充时机来自 `.github/workflows/release-slot-watch.yml`：北京 15:00 / 23:00 / 次日 07:00，以及入库合并完成即补发。当天已发布过的，新入库的卡自动排到下一次槽位，不要为它单独触发构建。
+
+## 6. 禁止项
+
+- 禁止把 md / json 清单当产出交付。
+- 禁止用「盘点、待核、换线、下一轮再看」代替交付。
+- 禁止改写 `approvals.json` 里的既有记录。
+- 禁止本机下载图片，禁止提交 webp 二进制。
+- 禁止未经审批记录就入库或上线。
+- 禁止自行给任务降标（例如「本轮先盘点」）。
+
+## 7. 回执格式
+
+五条线各 10 行，每行 7 列：
+
+`id | 名称 | 图直链(有/无) | 许可页(有/无) | 参数条数 | 价格 | pass/fail`
+
+末尾附：commit sha、新增 inbox 文件数、主库 cards / articles 数。
+
+## 8. 当日基线（2026-12-09 收工时）
+
+- 线上：205 张卡 / 52 篇文章
+- 主库：210 张卡 / 52 篇文章（差的 5 张是首批许可产品卡，待次日 07:00 槽位上线）
+- 审批记录：18 条
