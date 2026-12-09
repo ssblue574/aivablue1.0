@@ -1,13 +1,19 @@
 {
-  "at": "2026-12-09T13:51:41.948+08:00",
-  "accepted": 0,
-  "rejected": 1,
+  "at": "2026-12-09T13:55:31.243+08:00",
+  "accepted": 1,
+  "cards": 0,
+  "articles": 0,
+  "rejected": 0,
   "skipped": 0,
-  "rejectedDetail": [
-    {
-      "file": "2026-12-09-milestone_1977_4.json",
-      "id": "milestone_1977_4",
-      "reason": "没有此 id、版本和文件内容的明确人工批准或适用的编辑验收记录"
-    }
-  ]
+  "acceptedIds": [
+    "milestone_1977_4"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 1,
+  "rejectedDetail": [],
+  "totals": {
+    "cards": 205,
+    "articles": 51,
+    "classics": 61
+  }
 }
