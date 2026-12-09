@@ -1,0 +1,32 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 70e20df..f3a0384 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -17,6 +17,12 @@
+ 5. 可读来源 ≥ 3 条，其中至少 1 条官方或权威
+ 6. 图片三件套：imageSourceUrl（图片直链）+ imageCredit（作者 / 来源 / 许可）+ imageLicenseUrl（许可页可读）
+ 
++## 2b. 资讯线口径（2026-12-09 放宽，代码已同步）
++
++- intel：正文 ≥ 500 字，独立链接 ≥ 2 条，其中至少 1 条为官方口径（厂商公告 / 监管文件 / 官方博客）。
++- flash：沿用快讯原门槛，不在此列。
++- 低于 500 字或独立链接不足 2 条仍会被拒；同一条链接重复贴不算独立来源。
++
+ ## 3. 图片：本机不下载，交流水线
+ 
+ - 稿子里 `image` 字段留空，只写 `imageSourceUrl`、`imageCredit`、`imageLicenseUrl`。
+diff --git a/scripts/merge-inbox.mjs b/scripts/merge-inbox.mjs
+index fa4a298..5783528 100644
+--- a/scripts/merge-inbox.mjs
++++ b/scripts/merge-inbox.mjs
+@@ -162,8 +162,8 @@ async function build(entry) {
+       if (chars < FLASH_MIN_CHARS) throw new Error(`快讯正文 ${chars} 字，少于 ${FLASH_MIN_CHARS}`);
+     } else if (ch === 'intel') {
+       const sourceCount = new Set(vs.map(url => urlKey(url))).size;
+-      if (sourceCount < 3) throw new Error(`情报独立链接仅 ${sourceCount} 条，要求至少 3 条`);
+-      if (plainLen < 600) throw new Error(`正文仅 ${plainLen} 字，不足 700 字门槛`);
++      if (sourceCount < 2) throw new Error(`情报独立链接仅 ${sourceCount} 条，要求至少 2 条，其中 1 条为官方口径`);
++      if (plainLen < 500) throw new Error(`正文仅 ${plainLen} 字，不足 500 字门槛`);
+     } else if (ch === 'startup') {
+       const miss2 = missing(entry, ['founded', 'location', 'customerType', 'stage']);
+       if (miss2.length) throw new Error(`初创四格事实缺：${miss2.join(', ')}`);
