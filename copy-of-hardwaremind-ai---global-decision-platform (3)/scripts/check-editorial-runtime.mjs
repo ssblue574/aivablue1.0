@@ -8,6 +8,11 @@ const nullableText = value => value === null || hasText(value);
 const ids = list => new Set(list.map(x => x.id));
 const approvedId = /^[A-Za-z0-9_-]+$/;
 function checkImage(record) {
+    if (Object.hasOwn(record, 'imageLicenseUrl')) {
+        assert.ok(typeof record.imageLicenseUrl === 'string' && record.imageLicenseUrl.trim(), record.id);
+        const license = new URL(record.imageLicenseUrl);
+        assert.ok(['https:', 'http:'].includes(license.protocol) && !license.username && !license.password, record.id);
+    }
     assert.ok(approvedId.test(record.id), record.id);
     const render = record.imageStatus === 'official-render';
     const hasPhoto = render || record.imageStatus === 'real';
@@ -30,7 +35,7 @@ assert.equal(ids(cards).size, cards.length, 'Duplicate card IDs');
 assert.equal(ids(articles).size, articles.length, 'Duplicate article IDs');
 
 for (const card of cards) {
-    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl'].filter(key => Object.hasOwn(card, key));
+    const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl'].filter(key => Object.hasOwn(card, key));
     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
         'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
     if (Object.hasOwn(card, 'specs')) {
@@ -92,7 +97,7 @@ for (const article of articles) {
         assert.ok(['flash', 'headline'].includes(article.kind) && article.channel === 'intel', `${article.id}: unexpected article kind/channel`);
     }
     for (const key of optional) assert.ok(hasText(article[key]) && article[key].trim(), `${article.id} 的 ${key} 为空`);
-    keys(article, ['id', 'channel', 'occurredAt', 'displayDate', 'source', 'sourceUrl', 'locales', 'image', 'imageStatus', ...optional, ...['imageCredit', 'imageSourceUrl'].filter(key => Object.hasOwn(article, key)), ...(Object.hasOwn(article, 'kind') ? ['kind'] : [])].join(' '), article.id);
+    keys(article, ['id', 'channel', 'occurredAt', 'displayDate', 'source', 'sourceUrl', 'locales', 'image', 'imageStatus', ...optional, ...['imageCredit', 'imageSourceUrl', 'imageLicenseUrl'].filter(key => Object.hasOwn(article, key)), ...(Object.hasOwn(article, 'kind') ? ['kind'] : [])].join(' '), article.id);
     checkImage(article);
     assert.ok(article.id && ['startup', 'intel'].includes(article.channel), article.id);
     assert.ok([article.occurredAt, article.displayDate, article.source].every(hasText) && nullableText(article.sourceUrl), article.id);

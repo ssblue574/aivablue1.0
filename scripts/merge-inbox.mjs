@@ -177,6 +177,7 @@ async function build(entry) {
       imageStatus: entry.imageStatus ?? 'real',
       imageSourceUrl: entry.imageSourceUrl,
       ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
+      ...(ch === 'flash' && entry.imageLicenseUrl ? { imageLicenseUrl: entry.imageLicenseUrl } : {}),
     };
     if (ch === 'startup') {
       item.founded = entry.founded;
@@ -282,7 +283,8 @@ async function main() {
     // classic：只更新已存在的经典回顾，两处记录（cards 内 kind=classic 与顶层 classics）同步打补丁
     if (entry.channel === 'classic') {
       const allowed = ['name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'image', 'imageStatus',
-        'category', 'price', 'risk', 'gap', 'story', 'specs', 'channels'];
+        'category', 'price', 'risk', 'gap', 'story', 'specs', 'channels',
+        'imageSourceUrl', 'imageCredit', 'imageLicenseUrl'];
       const patch = {};
       for (const key of allowed) {
         if (entry[key] !== undefined && entry[key] !== null) patch[key] = entry[key];

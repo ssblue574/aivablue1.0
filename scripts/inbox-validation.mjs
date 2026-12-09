@@ -175,7 +175,11 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
   } else if (channel === 'classic') {
     // 经典回顾只允许更新已存在条目：不新建卡、不占新产品位
     if (entry.sourceUrl !== undefined && entry.sourceUrl !== null) urlKey(entry.sourceUrl, 'sourceUrl');
-    if (entry.imageSourceUrl !== undefined && entry.imageSourceUrl !== null) urlKey(entry.imageSourceUrl, 'imageSourceUrl');
+    if (entry.imageSourceUrl != null) urlKey(entry.imageSourceUrl, 'imageSourceUrl');
+    if (entry.imageLicenseUrl != null) urlKey(entry.imageLicenseUrl, 'imageLicenseUrl');
+    if (entry.imageCredit != null && (!nonempty(entry.imageCredit) || /[\p{C}<>]/u.test(entry.imageCredit))) {
+      throw new Error('imageCredit 若提供须为非空纯文本');
+    }
     const evidence = new Set((Array.isArray(entry.verifiedSources) ? entry.verifiedSources : [])
       .map(url => urlKey(url, 'verifiedSources')));
     if (nonempty(entry.sourceUrl) && evidence.size && !evidence.has(urlKey(entry.sourceUrl))) {
@@ -199,6 +203,10 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     throw new Error(`kind 与频道不匹配：${channel}`);
   }
   if (channel === 'flash') {
+    if (entry.imageLicenseUrl != null) urlKey(entry.imageLicenseUrl, 'imageLicenseUrl');
+    if (entry.imageCredit != null && (!nonempty(entry.imageCredit) || /[\p{C}<>]/u.test(entry.imageCredit))) {
+      throw new Error('imageCredit 若提供须为非空纯文本');
+    }
     const issues = flashIntakeIssues(entry);
     if (issues.length) throw new Error(issues.join('；'));
   }
@@ -266,7 +274,8 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     const validReceipt = approvals.some(a => {
       if (!a || a.id !== id || a.version !== entry.reviewVersion || a.candidateSha256 !== hash ||
         !nonempty(a.approvedBy) || !nonempty(a.approvedAt)) return false;
-      if (a.admissionMode !== 'editorial-qa') return true;
+      if (a.admissionMode !== 'editorial-qa' && a.admissionMode !== 'manual-classic' && a.policy !== 'non-product-editorial-v1') return true;
+      if (a.admissionMode === 'manual-classic' && channel !== 'classic') return false;
       return eligibleForEditorialIntake && a.policy === 'non-product-editorial-v1' &&
         a.channel === channel && a.checks?.facts === true && a.checks?.image === true &&
         a.checks?.mobile === true && a.checks?.desktop === true;
