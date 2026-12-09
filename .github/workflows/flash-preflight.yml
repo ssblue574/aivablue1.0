@@ -1,14 +1,10 @@
 name: Aiva flash preflight (read only)
+
+# 只做验收预演，不写库、不部署。
+# 不在分支 push 时自动跑：预检会自己给自己发失败邮件，把真正的故障埋在噪音里。
+# 需要时手动触发，或在同仓库 PR 上自动跑一次。
+
 on:
-  push:
-    branches:
-      - 'review/flash-preflight-*'
-      - 'review/aiva-delivery-root-20261209'
-    paths:
-      - '.github/workflows/flash-preflight.yml'
-      - 'scripts/flash-preflight.mjs'
-      - 'e2e/flash-preflight.spec.ts'
-      - 'data/review/flash-preflight/**'
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
@@ -22,14 +18,18 @@ on:
         description: 'Optional exact candidate ID (otherwise up to three packages)'
         required: false
         type: string
+
 permissions:
   contents: read
+
 concurrency:
   group: flash-preflight-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   preflight:
-    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'review/aiva-delivery-root-20261209')
+    # 同仓库 PR 与手动触发都会跑；fork PR 没有写权，不跑。
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -40,13 +40,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - name: Set runner-local working paths
         run: |
           echo "CHECKOUT=$RUNNER_TEMP/aiva-flash-preflight-worktree" >> "$GITHUB_ENV"
           echo "AIVA_FLASH_PREFLIGHT_REPORT=$RUNNER_TEMP/aiva-flash-preflight-report" >> "$GITHUB_ENV"
+
       - name: Prepare an isolated copy and exact flash inputs
         run: |
           set -euo pipefail
@@ -58,6 +61,7 @@ jobs:
           node --test scripts/tests/flash-headline-channel.test.mjs scripts/tests/classic-channel.test.mjs scripts/tests/daily-release.test.mjs scripts/tests/stage-approved-inbox.test.mjs
           node scripts/flash-preflight.mjs prepare "$CANDIDATE_ID"
           test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
+
       - name: Read public sources, then run the real acceptance gate and merger
         run: |
           set -euo pipefail
@@ -68,6 +72,7 @@ jobs:
           { node scripts/merge-inbox.mjs; } 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/merge.log"
           AIVA_VERIFY_IDS="$(node scripts/flash-preflight.mjs assert-merge)"
           printf 'AIVA_VERIFY_IDS=%s\n' "$AIVA_VERIFY_IDS" >> "$GITHUB_ENV"
+
       - name: Build, open the actual list, and check real detail on both screen sizes
         run: |
           set -euo pipefail
@@ -87,6 +92,7 @@ jobs:
           "$APP/node_modules/.bin/playwright" test e2e/verify-content.spec.ts e2e/flash-preflight.spec.ts e2e/legacy-card-routes.spec.ts --output "$AIVA_FLASH_PREFLIGHT_REPORT/browser-results" 2>&1 | tee "$AIVA_FLASH_PREFLIGHT_REPORT/browser.log"
           test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain)"
           printf '%s\n' 'PREFLIGHT_PASS only (not admitted or deployed)' > "$AIVA_FLASH_PREFLIGHT_REPORT/outcome.txt"
+
       - name: Preserve readable receipts, including failures
         if: always()
         uses: actions/upload-artifact@v4
