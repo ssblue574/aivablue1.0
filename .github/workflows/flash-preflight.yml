@@ -30,7 +30,7 @@ jobs:
   preflight:
     # 同仓库 PR 与手动触发都会跑；fork PR 没有写权，不跑。
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       AIVA_FLASH_PREFLIGHT_COPY: '1'
@@ -43,7 +43,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Set runner-local working paths
         run: |
