@@ -242,3 +242,13 @@ test('经典配图工作流提交自托管图和运行库，不触发 Netlify', 
   assert.match(classic, /git commit -m "[^\n]+\[skip netlify\]"/);
   assert.match(classic, /public\/editorial-runtime\.json/);
 });
+
+
+test('常规入箱只合并不直发，连拒收回执也不触发 Netlify', async () => {
+  const inbox = await readFile(new URL('.github/workflows/merge-inbox.yml', repo), 'utf8');
+  assert.doesNotMatch(inbox, /入库即部署|NETLIFY_BUILD_HOOK/);
+  const commits = inbox.match(/^\s*git commit -m .*$/gm) ?? [];
+  assert.equal(commits.length, 1);
+  assert.match(commits[0], /\[skip netlify\]/);
+  assert.match(inbox, /github.ref == 'refs\/heads\/main'/);
+});

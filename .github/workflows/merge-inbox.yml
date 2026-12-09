@@ -3,7 +3,7 @@ name: merge-inbox
 # data/inbox 一有新文件就先过验收闸门，再合并。
 # 闸门不过的稿子被挪到 data/inbox/rejected/ 并附 .reason.txt，不会阻断其它合格稿。
 # 没文件时只做一次轻量检查，不装依赖、不提交。
-# 合并提交不带 [skip netlify]：入库即部署，批准后的稿子不再等日批的定时队列（实测延迟 8–11 小时）。
+# 合并提交固定带 [skip netlify]；只有 daily-release 可以在核出真实差异后按日额度发布。
 # push 带重试：与 apply-patch 等其它工作流同时写 main 时，后到者 rebase 后再推，避免一次失手就丢一整天。
 
 on:
@@ -81,7 +81,7 @@ jobs:
             echo "没有变更，跳过提交"
             exit 0
           fi
-          git commit -m "content: 自动合并 data/inbox 待审内容"
+          git commit -m "content: 自动合并 data/inbox 待审内容 [skip netlify]"
           for attempt in 1 2 3; do
             if git push; then echo "push ok (attempt $attempt)"; exit 0; fi
             echo "push 被拒，rebase 后重试"
