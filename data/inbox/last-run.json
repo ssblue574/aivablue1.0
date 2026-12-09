@@ -1,19 +1,18 @@
 {
-  "at": "2026-12-08T20:00:11.438+08:00",
-  "accepted": 1,
-  "cards": 0,
-  "articles": 1,
-  "rejected": 0,
+  "at": "2026-12-09T13:01:57.229+08:00",
+  "accepted": 0,
+  "rejected": 2,
   "skipped": 0,
-  "acceptedIds": [
-    "fujisoft-schmalz-robot-gripping-collaboration"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
-  "rejectedDetail": [],
-  "totals": {
-    "cards": 205,
-    "articles": 51,
-    "classics": 61
-  }
+  "rejectedDetail": [
+    {
+      "file": "2026-12-09-milestone_1981_7.json",
+      "id": "milestone_1981_7",
+      "reason": "没有此 id、版本和文件内容的明确人工批准或适用的编辑验收记录"
+    },
+    {
+      "file": "2026-12-09-milestone_1985_12.json",
+      "id": "milestone_1985_12",
+      "reason": "没有此 id、版本和文件内容的明确人工批准或适用的编辑验收记录"
+    }
+  ]
 }
