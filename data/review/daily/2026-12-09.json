@@ -17,6 +17,23 @@
         "classics": 61
       },
       "liveFp": "4d835caeb654"
+    },
+    {
+      "at": "2026-12-09T11:58:53.855+08:00",
+      "slot": "cron-19",
+      "runId": "48224922953",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "no-change",
+      "method": "none",
+      "reason": "线上与主库一致；后续槽位仍可重新判断",
+      "hookConfigured": true,
+      "live": {
+        "cards": 205,
+        "articles": 51,
+        "classics": 61
+      },
+      "liveFp": "4d835caeb654"
     }
   ],
   "main": {
@@ -27,5 +44,5 @@
     },
     "fp": "4d835caeb654"
   },
-  "mainSha": "d2715b1013b49134e683c15aeb504d67ffe6e4bc"
+  "mainSha": "d373cdc8b17b122f75d5dacb2e3911d778d09372"
 }
