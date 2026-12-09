@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 一次性补齐：给两张已入库的经典卡写回图权四件套，并把 imageSourceUrl 下载成本站图。
- * 只动这两个 id，不动别的卡；--apply 才写文件和运行库，否则只打印计划。
+ * 一次性补齐：给已入库的经典卡写回图权四件套，并把 imageSourceUrl 下载成本站图。
+ * 只动下面三个 id，不动别的卡；--apply 才写文件和运行库，否则只打印计划。
  */
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -32,6 +32,16 @@ const TARGETS = [
       imageRights: 'Public domain',
       imageLicenseUrl: 'https://commons.wikimedia.org/wiki/File:NES-Console-Set.png',
       imageCaption: '北美版 NES 前置卡带主机与有线手柄实物，Evan-Amos 档案照；不是日本 Famicom。',
+    },
+  },
+  {
+    id: 'milestone_1977_4',
+    source: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Atari-2600-Six-Switch-Console-01.jpg/1280px-Atari-2600-Six-Switch-Console-01.jpg',
+    fields: {
+      imageCredit: 'Evan-Amos / Wikimedia Commons',
+      imageRights: 'Public domain',
+      imageLicenseUrl: 'https://commons.wikimedia.org/wiki/File:Atari-2600-Six-Switch-Console-01.jpg',
+      imageCaption: '六拨键版 Atari 2600 主机与手柄实物，Evan-Amos 档案照；不代表 1977 年首售当天批次。',
     },
   },
 ];
