@@ -1,0 +1,128 @@
+{
+  "channel": "product",
+  "id": "nvidia-dgx-spark-founders-us",
+  "reviewVersion": "v1",
+  "name": "NVIDIA DGX Spark Founders Edition",
+  "brand": "NVIDIA",
+  "model": "DGX Spark Founders Edition 128 GB／4 TB",
+  "gist": "面向 AI 工程师和研究人员，可在桌面做本地模型推理、轻量微调和代理应用验证；可用两台设备和高速网络分布计算。",
+  "category": "数码与计算",
+  "market": "美国",
+  "state": "已发布",
+  "price": {
+    "value": 4699,
+    "currency": "USD",
+    "type": "建议零售"
+  },
+  "priceSourceUrl": "https://forums.developer.nvidia.com/t/2-23-2026-price-change-announcement/361713",
+  "source": "NVIDIA",
+  "sourceUrl": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+  "verifiedSources": [
+    "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+    "https://nvidianews.nvidia.com/news/nvidia-dgx-spark-arrives-for-worlds-ai-developers",
+    "https://www.servethehome.com/nvidia-dgx-spark-review-the-gb10-machine-is-so-freaking-cool/",
+    "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review",
+    "https://forums.developer.nvidia.com/t/dgx-spark-available-october-15/347371",
+    "https://forums.developer.nvidia.com/t/2-23-2026-price-change-announcement/361713",
+    "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/"
+  ],
+  "risk": "已上市的 Founders Edition，非新发布；NVIDIA 官方公告建议零售价上调至 $4,699。无实时库存担保。",
+  "gap": "未实测具体地址库存、配送与本地售后；不同市场不互推。",
+  "story": {
+    "brandLine": "NVIDIA · DGX Spark Founders Edition 128 GB／4 TB",
+    "opening": "面向 AI 工程师和研究人员，可在桌面做本地模型推理、轻量微调和代理应用验证；可用两台设备和高速网络分布计算。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "适合谁，用来做什么",
+        "body": "面向 AI 工程师和研究人员，可在桌面做本地模型推理、轻量微调和代理应用验证；可用两台设备和高速网络分布计算。在桌面试本地模型前，先核模型、精度、上下文和软件支持，再决定统一内存是否能容纳计划中的工作。轻量微调与推理的资源需求不同，不能把同规模模型的推理成功等同于可以训练。",
+        "facts": [
+          {
+            "label": "平台",
+            "value": "NVIDIA GB10 Grace Blackwell"
+          },
+          {
+            "label": "CPU",
+            "value": "20 核 Arm（10 Cortex-X925 + 10 Cortex-A725）"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "技术出处",
+        "body": "Grace CPU 与 Blackwell GPU 共享内存，设备互联能力来自独立高速网络接口；厂商 1 PFLOP 宣称是特定 FP4 峰值，不作为软件实测。双机互联需要适用网络、框架和实际拆分方法，不能从两台的总内存直接推出任意模型一定能运行。FP4 峰值仅代表厂商给的特定精度条件，不替代你的端到端速度和稳定性测试。",
+        "facts": [
+          {
+            "label": "内存",
+            "value": "128 GB LPDDR5X 统一内存（此 SKU）"
+          },
+          {
+            "label": "存储",
+            "value": "4 TB NVMe M.2，支持自加密"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "关键规格与使用边界",
+        "body": "平台：NVIDIA GB10 Grace Blackwell；CPU：20 核 Arm（10 Cortex-X925 + 10 Cortex-A725）；内存：128 GB LPDDR5X 统一内存（此 SKU）；存储：4 TB NVMe M.2，支持自加密；网络：10 GbE；ConnectX-7 支持高速互联；GPU加速：Blackwell，第五代 Tensor Core，支持 FP4。上面的配置按本卡所列型号记载。可选配置、选购附件和测试条件只在原厂明确列出时适用；这些是公开规格，不是本平台在所有工作模式下的实测。想确认设备适不适合自己，宜用计划中的软件、配件和使用环境核对原厂列出的条件。",
+        "facts": [
+          {
+            "label": "网络",
+            "value": "10 GbE；ConnectX-7 支持高速互联"
+          },
+          {
+            "label": "GPU加速",
+            "value": "Blackwell，第五代 Tensor Core，支持 FP4"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "价格口径与购买前核对",
+        "body": "NVIDIA DGX Spark Founders Edition在美国的本卡价格记录为 USD 4,699（建议零售）。已上市的 Founders Edition，非新发布；NVIDIA 官方公告建议零售价上调至 $4,699。无实时库存担保。挂牌价、建议零售价和实际订单金额不一定相同，尤其不要把不同套装、配色或其他市场的价格拿来作同配置比较。需要下单时，先核当期同型号的实际结账金额、所含配件、库存和售后覆盖；本卡不承诺跨境保修或具体地址履约。",
+        "facts": [
+          {
+            "label": "核价市场",
+            "value": "美国"
+          },
+          {
+            "label": "建议零售",
+            "value": "USD 4,699"
+          }
+        ]
+      }
+    ]
+  },
+  "specs": [
+    {
+      "label": "平台",
+      "value": "NVIDIA GB10 Grace Blackwell"
+    },
+    {
+      "label": "CPU",
+      "value": "20 核 Arm（10 Cortex-X925 + 10 Cortex-A725）"
+    },
+    {
+      "label": "内存",
+      "value": "128 GB LPDDR5X 统一内存（此 SKU）"
+    },
+    {
+      "label": "存储",
+      "value": "4 TB NVMe M.2，支持自加密"
+    },
+    {
+      "label": "网络",
+      "value": "10 GbE；ConnectX-7 支持高速互联"
+    },
+    {
+      "label": "GPU加速",
+      "value": "Blackwell，第五代 Tensor Core，支持 FP4"
+    }
+  ],
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Nvidia_DGX_Spark_oblique_view_dllu.jpg/1280px-Nvidia_DGX_Spark_oblique_view_dllu.jpg",
+  "imageCredit": "Daniel Lu（dllu） / Wikimedia Commons · CC BY-SA 4.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX_Spark_oblique_view_dllu.jpg",
+  "launchDate": "2025-10-15",
+  "occurredAt": "2025-10-13"
+}
