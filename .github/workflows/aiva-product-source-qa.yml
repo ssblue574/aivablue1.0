@@ -1,0 +1,24 @@
+name: Aiva product source QA (read only)
+on:
+  push:
+    branches: [qa/aiva-five-source-check-20261209]
+permissions:
+  contents: read
+jobs:
+  public-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate the five pending drafts without moving files
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/gate-inbox.mjs --dry | tee /tmp/aiva-product-readonly.log
+          test "$(grep -c '^PASS 2026-12-09-' /tmp/aiva-product-readonly.log || true)" -eq 5
+          test -z "$(git status --porcelain)"
