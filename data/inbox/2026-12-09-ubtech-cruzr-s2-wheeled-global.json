@@ -1,0 +1,128 @@
+{
+  "channel": "product",
+  "line": "科技",
+  "id": "ubtech-cruzr-s2-wheeled-global",
+  "name": "优必选 Cruzr S2 可双向弯折升降轮式人形工业机器人",
+  "brand": "UBTECH 优必选",
+  "model": "Cruzr S2（全尺寸轮式工业型号，非一代迎宾 Cruzr）",
+  "gist": "将轮式底盘与可双向弯折、独立升降、近半圈转体的人形上身结合，瞄准窄货架通道，非把迎宾机器人换软件重新命名。仅确认实机展示和可询价，不能对外称部署或性能已独立验证。",
+  "category": "机器人",
+  "market": "全球",
+  "state": "已发布",
+  "price": null,
+  "priceSourceUrl": "https://www.humatrix.tech/en/p/cruzrs2/",
+  "reviewVersion": "v1",
+  "source": "UBTECH 优必选",
+  "sourceUrl": "https://www.ubtrobot.com/en/humanoid/products/cruzr-s2",
+  "verifiedSources": [
+    "https://www.ubtrobot.com/en/humanoid/products/cruzr-s2",
+    "https://www.humatrix.tech/en/p/cruzrs2/",
+    "https://merarobotics.com/en-us/humanoids/ubtech-cruzr-s2/"
+  ],
+  "risk": "公开集成方案用于可行性评估和商务报价；未见统一公开售价，不当现货或已交付。",
+  "gap": "收件地到手价格、当地适用性或实际交付未确认；仅记录可核证的市场状态。",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Cruzr_S2_of_UBTech_at_2026_Web_Summit.jpg/960px-Cruzr_S2_of_UBTech_at_2026_Web_Summit.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Cruzr_S2_of_UBTech_at_2026_Web_Summit.jpg",
+  "imageCredit": "Runawaymo / WikiPortraits · CC BY-SA 4.0",
+  "imageCaption": "Web Summit 展台上的 Cruzr S2 实拍；不是客户交付证据。",
+  "functions": [
+    "依双目视觉和多传感器融合定位，以轮式底盘向多个工位通行。",
+    "躯干双向弯折与升降，让手臂货架位置可从地面覆盖至约 1.8 m 作业高度。",
+    "在窄通道旋转躯干，对容器及工件进行移动、拾取、分拣或上下料；各工位需单独测验。"
+  ],
+  "specs": [
+    {
+      "label": "机械结构",
+      "value": "轮式底盘与对称双向可弯折的躯干"
+    },
+    {
+      "label": "垂直升降行程",
+      "value": "0–40 cm"
+    },
+    {
+      "label": "负载能力",
+      "value": "上限 15 kg（厂商申明，不视为单手或全速额定）"
+    },
+    {
+      "label": "作业高度",
+      "value": "0–1.8 m"
+    },
+    {
+      "label": "转体",
+      "value": "0.8 m 通道内 ±170°（厂商）"
+    },
+    {
+      "label": "行驶速度",
+      "value": "最高 2 m/s（厂商）"
+    },
+    {
+      "label": "深度感知",
+      "value": "头部纯 RGB 双目立体视觉，实时估测深度"
+    }
+  ],
+  "checkedAt": "2026-12-09",
+  "story": {
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "为什么用轮式而非双足",
+        "body": "Cruzr S2 面向工件搬运、拣选与上下料的重复工位，以轮式底盘行走，保留可弯折、升降的拟人上身。它不是要复刻人的行走姿态，而是试图用一套机构覆盖不同取放高度。对称双向弯折是这款型号与固定躯干轮式平台的区别：厂商给出的作业高度从接近地面到约 1.8 米。参数说明了机构的工作范围，不等同于所有高度都能使用同一载荷与速度。这种机构在现有货架中能否使用，仍取决于工装、障碍及现场精度要求。",
+        "facts": [
+          {
+            "label": "机械结构",
+            "value": "轮式底盘与对称双向可弯折的躯干"
+          },
+          {
+            "label": "垂直升降行程",
+            "value": "0–40 cm"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "在狭窄工位如何工作",
+        "body": "厂商列出 0.8 米通道内可转体约 ±170 度，并列出 0 至 40 厘米的升降范围。对比固定机器人时，关键是实际工作面是否分布在通道两边，以及末端是否有足够回旋空间。机头以双目彩色成像估计深度，配合底盘感知移动。反光工件、低照度和堆放遮挡可能与展台条件不同；应由工位实际可行性试验确认，不把厂商演示当成误差指标。至少要在实际灯光和典型对象条件下验一次重定位，不宜只看展台视频。",
+        "facts": [
+          {
+            "label": "负载能力",
+            "value": "上限 15 kg（厂商申明，不视为单手或全速额定）"
+          },
+          {
+            "label": "作业高度",
+            "value": "0–1.8 m"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "集成方要先核什么",
+        "body": "集成评估应优先看工件尺寸重量、目标节拍、通道最窄处和可用取放高度。厂商所列 15 千克上限与每秒 2 米的行进最高速度属于不同参数，不能直接合并成长期工作能力。供应与集成页面介绍适合评估的流程，并不是规模化投产的第三方验证。遇到多人通行、托盘高度变化或需要重复定位的现场，应另行核对该工况，而不是从宣传图推断。还应为操作员保留异常件的处理流程，不把作业稳定性视为产品照片已证明。",
+        "facts": [
+          {
+            "label": "转体",
+            "value": "0.8 m 通道内 ±170°（厂商）"
+          },
+          {
+            "label": "行驶速度",
+            "value": "最高 2 m/s（厂商）"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "公开报价和照片边界",
+        "body": "本卡未查到统一公开售价；集成商页面有咨询入口，所以价格字段不填数字，内容明确为询价，不标现货、开卖或已经交付。如果客户需要做预算，应把机器人、工装和集成服务分开问。作为实物证据，图片来源是 Web Summit 现场照片，可确认 Cruzr S2 机器外观，但不能说明拍摄地点就是某客户的产线，或照片中的人认可这款产品。出处与许可分别列明。采购比较也应保留维护、培训和配件项目，以免把集成报价和裸机混比。",
+        "facts": [
+          {
+            "label": "市场",
+            "value": "全球"
+          },
+          {
+            "label": "价格",
+            "value": "未公开（集成商可询价）"
+          }
+        ]
+      }
+    ]
+  }
+}
