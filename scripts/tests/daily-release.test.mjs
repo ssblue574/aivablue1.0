@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { plan, runContext, checkReceipt, summarize, observedProductionDeploys } from '../daily-release.mjs';
 
 const day = '2026-12-09';
-const baseContext = { date: day, slot: 'cron-03', runId: '100', attempt: '1' };
+const baseContext = { date: day, slot: 'cron-13', runId: '100', attempt: '1' };
 const repo = new URL('../../', import.meta.url);
 const yaml = await readFile(new URL('.github/workflows/daily-release.yml', repo), 'utf8');
 const push = await readFile(new URL('scripts/daily-release-push.sh', repo), 'utf8');
@@ -36,11 +36,11 @@ test('北京跨日按 +08；三个 cron 和手动态正确落 slot', () => {
   assert.throws(() => runContext({ RELEASE_DATE: '2026-02-30' }, now), /非法/);
 });
 
-test('早间 no-change 不关当天额度，发现差异时要 trigger', async () => {
+test('历史 no-change 不关当天额度，21 点发现差异时要 trigger', async () => {
   const { decision, receipt } = await runPlan({ runs: [previous] });
   assert.equal(decision.action, 'trigger');
   assert.equal(receipt.runs.at(-1).stage, 'plan');
-  assert.equal(receipt.runs.at(-1).slot, 'cron-03');
+  assert.equal(receipt.runs.at(-1).slot, 'cron-13');
   assert.deepEqual(receipt.runs.at(-1).live, { cards: 1, articles: 0, classics: 0 });
 });
 
@@ -64,6 +64,25 @@ test('默认人工核对不会在差异时消费发布额度', async () => {
   assert.ok(!receipt.runs.some(r => r.action === 'trigger'));
 });
 
+test('人工传 false 或废弃时段有差异时也不读写发布回执或请求钩子', async () => {
+  const manual = runContext({ RELEASE_DATE: day, RELEASE_VERIFY_ONLY: 'false' });
+  assert.equal(manual.verifyOnly, true);
+  for (const slot of ['manual', 'cron-03', 'cron-19']) {
+    const result = await plan({
+      ctx: { ...baseContext, slot, verifyOnly: false },
+      getLocal: async () => snapshot(['new']), getLive: async () => snapshot(['old']),
+      getReceipt: async () => assert.fail('不可读取或改写生产回执'),
+      save: async () => assert.fail('不可读取或改写生产回执'),
+      output: async () => {}, hookConfigured: true,
+    });
+    assert.equal(result.action, 'verify-only');
+    assert.equal(result.method, 'none');
+    assert.equal(result.same, false);
+  }
+  assert.doesNotMatch(yaml, /inputs\.verify_only/);
+  assert.match(yaml, /id: fire\n\s+if: github.event_name == 'schedule' && steps.plan.outputs.action == 'trigger'/);
+});
+
 test('末尾检查拒绝回执不存在、没 plan、仅旧运行；接受当前 already-ran', async () => {
   for (const invalid of [null, { runs: [{ stage: 'verify' }] }, { runs: [previous] }]) {
     await assert.rejects(checkReceipt({ ctx: baseContext, getReceipt: async () => invalid }), /缺少/);
@@ -78,8 +97,8 @@ test('工作流无 push 触发，先入库触发回执，末尾 always 缺失检
   assert.doesNotMatch(triggers, /^  push:/m);
   assert.deepEqual([...triggers.matchAll(/cron: '([^']+)'/g)].map(m => m[1]), ['0 13 * * *']);
   assert.match(yaml, /commit_release_receipt "chore: 日批触发回执 [^\n]+\n\s*push_main_with_retry[\s\S]*curl --silent/);
-  assert.match(yaml, /id: receipt_after\n\s+if: always\(\)\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
-  assert.match(yaml, /alert:\n\s+needs: release\n\s+if: failure\(\)/);
+  assert.match(yaml, /id: receipt_after\n\s+if: always\(\) && github.event_name == 'schedule'\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
+  assert.match(yaml, /alert:\n\s+needs: release\n\s+if: failure\(\) && github.event_name == 'schedule'/);
 });
 
 test('git push helper 第三次成功、三次失败；冲突会 abort，不强推', () => {

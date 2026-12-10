@@ -30,7 +30,7 @@ export function runContext(env = process.env, now = Date.now()) {
     date, slot: schedule ? SLOTS[schedule] : 'manual',
     runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
     mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
-    verifyOnly: env.RELEASE_VERIFY_ONLY === 'true',
+    verifyOnly: schedule !== '0 13 * * *' || env.RELEASE_VERIFY_ONLY === 'true',
   };
 }
 
@@ -123,6 +123,18 @@ export async function plan({
   getReceipt = readReceipt, save = writeReceipt, output = emit,
   hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK),
 } = {}) {
+  if (ctx.slot !== 'cron-13' || ctx.verifyOnly) {
+    const [local, live] = await Promise.allSettled([getLocal(), getLive()]);
+    const main = local.status === 'fulfilled' ? local.value : null;
+    const remote = live.status === 'fulfilled' ? live.value : null;
+    const same = main && remote ? main.fp === remote.fp : 'unknown';
+    const result = { action: 'verify-only', method: 'none', same, date: ctx.date, slot: ctx.slot,
+      hookConfigured: false, mainCounts: JSON.stringify(main?.counts ?? null), liveCounts: JSON.stringify(remote?.counts ?? null) };
+    console.log('只读核对，未写回执、未请求部署；线上一致：' + same);
+    for (const read of [local, live]) if (read.status === 'rejected') console.log(String(read.reason?.message || read.reason));
+    await output(result);
+    return result;
+  }
   const receipt = (await getReceipt(ctx.date)) || { date: ctx.date, runs: [] };
   // 优先识别终态：即使线上现在一致、不可读或主库又变了，也不发第二次。
   const observed = observedProductionDeploys(receipt, ctx.date);
@@ -144,9 +156,7 @@ export async function plan({
       ? 'Netlify 已有当日正式发布，只核对，不重复部署'
       : '当天已有 trigger，只核对，不重复部署';
   } else if (same === true) {
-    action = 'no-change'; reason = '线上与主库一致；后续槽位仍可重新判断';
-  } else if (ctx.verifyOnly) {
-    action = 'verify-only'; reason = '手动只核对模式：发现差异但不部署';
+    action = 'no-change'; reason = '线上与主库一致；本次不部署';
   } else if (!hookConfigured) {
     action = 'hook-missing'; reason = '缺生产发布钩子；不借普通提交触发，不占用当天发布机会';
   } else {

@@ -1,17 +1,11 @@
 name: daily-release
 
-# 北京时间 21:00 是唯一的定时发布机会；手动检查默认不发布。
+# 北京时间 21:00 是唯一的定时发布机会；手动运行只核对，不写发布回执，也不触发部署。
 # 先把 trigger 回执写进主库再触发；未知结果不重复请求。
 on:
   schedule:
     - cron: '0 13 * * *'  # 北京 21:00
   workflow_dispatch:
-    inputs:
-      verify_only:
-        description: '只核对已有当日回执，不触发部署'
-        type: boolean
-        required: false
-        default: true
 
 concurrency:
   group: daily-release
@@ -29,7 +23,7 @@ jobs:
       contents: write
     env:
       RELEASE_SCHEDULE: ${{ github.event.schedule }}
-      RELEASE_VERIFY_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_only }}
+      RELEASE_VERIFY_ONLY: ${{ github.event_name != 'schedule' }}
     outputs:
       date: ${{ steps.pin.outputs.date }}
       main_counts: ${{ steps.plan.outputs.mainCounts }}
@@ -59,19 +53,15 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 手动只核对时检查已有回执
-        id: manual_receipt
-        if: env.RELEASE_VERIFY_ONLY == 'true'
-        run: node scripts/daily-release.mjs --check-existing
-
-      - name: 决策（比对主库与线上）
+      - name: 决策（比对主库与线上；人工只读）
         id: plan
         env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          NETLIFY_BUILD_HOOK: ${{ github.event_name == 'schedule' && secrets.NETLIFY_BUILD_HOOK || '' }}
         run: node scripts/daily-release.mjs --plan
 
       - name: 核对本轮已生成回执
         id: receipt_before
+        if: github.event_name == 'schedule'
         run: node scripts/daily-release.mjs --check-receipt
 
       - name: 写入运行摘要
@@ -103,9 +93,9 @@ jobs:
 
       - name: 触发部署（保留唯一触发机会）
         id: fire
-        if: steps.plan.outputs.action == 'trigger'
+        if: github.event_name == 'schedule' && steps.plan.outputs.action == 'trigger'
         env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          NETLIFY_BUILD_HOOK: ${{ github.event_name == 'schedule' && secrets.NETLIFY_BUILD_HOOK || '' }}
         run: |
           set -euo pipefail
           source scripts/daily-release-push.sh
@@ -166,7 +156,7 @@ jobs:
 
       - name: 回执缺失检查
         id: receipt_after
-        if: always()
+        if: always() && github.event_name == 'schedule'
         run: node scripts/daily-release.mjs --check-receipt
 
       - name: 整理失败步骤
@@ -176,7 +166,6 @@ jobs:
           CHECKOUT: ${{ steps.checkout.outcome }}
           PIN: ${{ steps.pin.outcome }}
           NODE: ${{ steps.node.outcome }}
-          MANUAL_RECEIPT: ${{ steps.manual_receipt.outcome }}
           PLAN: ${{ steps.plan.outcome }}
           RECEIPT_BEFORE: ${{ steps.receipt_before.outcome }}
           FIRE: ${{ steps.fire.outcome }}
@@ -185,14 +174,14 @@ jobs:
           RECEIPT_AFTER: ${{ steps.receipt_after.outcome }}
         run: |
           failed=()
-          for name in CHECKOUT PIN NODE MANUAL_RECEIPT PLAN RECEIPT_BEFORE FIRE WAIT PERSIST RECEIPT_AFTER; do
+          for name in CHECKOUT PIN NODE PLAN RECEIPT_BEFORE FIRE WAIT PERSIST RECEIPT_AFTER; do
             if [[ "${!name}" == "failure" ]]; then failed+=("$name"); fi
           done
           echo "failed_steps=${failed[*]}" >> "$GITHUB_OUTPUT"
 
   alert:
     needs: release
-    if: failure()
+    if: failure() && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
