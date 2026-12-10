@@ -68,6 +68,20 @@
       "match": true,
       "seconds": 30,
       "error": ""
+    },
+    {
+      "at": "2026-12-10T16:00:32.456+08:00",
+      "slot": "cron-19",
+      "runId": "48500560210",
+      "attempt": "1",
+      "stage": "verify",
+      "action": "already-ran",
+      "method": "none",
+      "reason": "当天已有 trigger，只核对，不重复部署",
+      "hookConfigured": true,
+      "live": null,
+      "liveFp": null,
+      "error": "线上运行库 HTTP 503"
     }
   ],
   "main": {
@@ -76,9 +90,9 @@
       "articles": 57,
       "classics": 61
     },
-    "fp": "88e87cf67bf9dd43"
+    "fp": "ae40ea701d99a808"
   },
-  "mainSha": "40901eb6b0db35161eed2a361553490c1fa74a3d",
+  "mainSha": "9f98342c26b03e427144011b40cde5a147a45ecf",
   "lastRelease": {
     "at": "2026-12-10T13:28:53.618+08:00",
     "fp": "88e87cf67bf9dd43",
