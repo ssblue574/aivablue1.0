@@ -34,6 +34,40 @@
         "classics": 61
       },
       "liveFp": "2154d2f2cdad425b"
+    },
+    {
+      "at": "2026-12-10T13:28:23.277+08:00",
+      "slot": "manual",
+      "runId": "48479755566",
+      "attempt": "1",
+      "stage": "fire",
+      "action": "hook"
+    },
+    {
+      "at": "2026-12-10T13:28:53.618+08:00",
+      "slot": "manual",
+      "runId": "48479755566",
+      "attempt": "1",
+      "stage": "verify",
+      "action": "live-confirmed",
+      "before": {
+        "cards": 222,
+        "articles": 57,
+        "classics": 61
+      },
+      "after": {
+        "cards": 222,
+        "articles": 57,
+        "classics": 61
+      },
+      "main": {
+        "cards": 222,
+        "articles": 57,
+        "classics": 61
+      },
+      "match": true,
+      "seconds": 30,
+      "error": ""
     }
   ],
   "main": {
@@ -44,5 +78,14 @@
     },
     "fp": "88e87cf67bf9dd43"
   },
-  "mainSha": "40901eb6b0db35161eed2a361553490c1fa74a3d"
+  "mainSha": "40901eb6b0db35161eed2a361553490c1fa74a3d",
+  "lastRelease": {
+    "at": "2026-12-10T13:28:53.618+08:00",
+    "fp": "88e87cf67bf9dd43",
+    "counts": {
+      "cards": 222,
+      "articles": 57,
+      "classics": 61
+    }
+  }
 }
