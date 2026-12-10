@@ -1,12 +1,10 @@
 name: daily-release
 
-# 三个北京时间时段共用一个串行组。安装或修改工作流不会触发发布。
+# 北京时间 21:00 是唯一的定时发布机会；手动检查默认不发布。
 # 先把 trigger 回执写进主库再触发；未知结果不重复请求。
 on:
   schedule:
-    - cron: '0 3 * * *'   # 北京 11:00
     - cron: '0 13 * * *'  # 北京 21:00
-    - cron: '0 19 * * *'  # 北京次日 03:00
   workflow_dispatch:
     inputs:
       verify_only:
@@ -97,6 +95,12 @@ jobs:
             echo "| 主库与线上一致 | $SAME |"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 缺少发布钩子时停止，不走 Git 推送回退
+        if: steps.plan.outputs.action == 'hook-missing'
+        run: |
+          echo "::error::未配置 Netlify 生产构建钩子；没有触发发布。"
+          exit 1
+
       - name: 触发部署（保留唯一触发机会）
         id: fire
         if: steps.plan.outputs.action == 'trigger'
@@ -106,36 +110,37 @@ jobs:
           set -euo pipefail
           source scripts/daily-release-push.sh
           node scripts/daily-release.mjs --check-receipt
-          # 记录必须先持久化：即使部署后等不到响应或 runner 中断，后续槽位也会止住。
+          if [[ -z "$NETLIFY_BUILD_HOOK" ]]; then
+            echo "::error::未配置生产发布钩子；没有触发发布。"
+            exit 1
+          fi
+          # 先持久化唯一机会，再请求；请求结果不明或被拒绝，均不走第二条发布路径。
           commit_release_receipt "chore: 日批触发回执 $RELEASE_DATE [skip netlify]"
           push_main_with_retry
           if [[ $(TZ=Asia/Shanghai date +%F) != "$RELEASE_DATE" ]]; then
             echo "::error::当天已结束，不跨日触发"
             exit 1
           fi
-          if [[ -n "$NETLIFY_BUILD_HOOK" ]]; then
-            if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
-                --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
-              case "$code" in
-                2[0-9][0-9])
-                  node scripts/daily-release.mjs --record-fire hook
-                  exit 0 ;;
-                401|403|404|405|410)
-                  echo "::warning::Hook 明确未接受（HTTP $code），回退一次提交" ;;
-                *)
-                  node scripts/daily-release.mjs --record-fire dispatch-unknown
-                  echo "::error::Hook 未确认接受（HTTP $code），防止重复部署，不再回退"
-                  exit 1 ;;
-              esac
-            else
-              node scripts/daily-release.mjs --record-fire dispatch-unknown
-              echo "::error::Hook 请求结果未知，防止重复部署，不再回退"
-              exit 1
-            fi
+          if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
+            case "$code" in
+              2[0-9][0-9])
+                node scripts/daily-release.mjs --record-fire hook
+                exit 0 ;;
+              401|403|404|405|410)
+                node scripts/daily-release.mjs --record-fire hook-rejected
+                echo "::error::发布钩子拒绝请求（HTTP $code）；不回退、不重复部署"
+                exit 1 ;;
+              *)
+                node scripts/daily-release.mjs --record-fire dispatch-unknown
+                echo "::error::未确认请求结果（HTTP $code）；不回退、不重复部署"
+                exit 1 ;;
+            esac
+          else
+            node scripts/daily-release.mjs --record-fire dispatch-unknown
+            echo "::error::发布请求结果不明；不回退、不重复部署"
+            exit 1
           fi
-          git commit --allow-empty -m "release: 日批 $RELEASE_DATE [daily-release]"
-          push_main_with_retry
-          node scripts/daily-release.mjs --record-fire push-fallback
 
       - name: 轮询线上
         id: wait

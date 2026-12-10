@@ -12,7 +12,7 @@ const push = await readFile(new URL('scripts/daily-release-push.sh', repo), 'utf
 const snapshot = ids => summarize({ cards: ids.map(id => ({ id })), articles: [], classics: [] });
 const previous = { stage: 'plan', action: 'no-change', slot: 'cron-19', runId: '99', attempt: '1' };
 
-async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext, observedProduction = [] } = {}) {
+async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext, observedProduction = [], hookConfigured = true } = {}) {
   const receipt = { date: day, runs: [...runs], observedProduction };
   const local = snapshot(['x', 'y']);
   const live = same ? local : snapshot(['x']);
@@ -21,7 +21,7 @@ async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseC
     getLive: async () => { if (liveFails) throw new Error('offline'); return live; },
     getReceipt: async () => receipt,
     save: async (date, actual) => { assert.equal(date, day); assert.equal(actual, receipt); },
-    output: async () => {}, hookConfigured: true,
+    output: async () => {}, hookConfigured,
   });
   return { decision, receipt };
 }
@@ -76,7 +76,7 @@ test('末尾检查拒绝回执不存在、没 plan、仅旧运行；接受当前
 test('工作流无 push 触发，先入库触发回执，末尾 always 缺失检查和告警', () => {
   const [triggers] = yaml.split('\nconcurrency:');
   assert.doesNotMatch(triggers, /^  push:/m);
-  assert.match(triggers, /0 3 \* \* \*[\s\S]*0 13 \* \* \*[\s\S]*0 19 \* \* \*/);
+  assert.deepEqual([...triggers.matchAll(/cron: '([^']+)'/g)].map(m => m[1]), ['0 13 * * *']);
   assert.match(yaml, /commit_release_receipt "chore: 日批触发回执 [^\n]+\n\s*push_main_with_retry[\s\S]*curl --silent/);
   assert.match(yaml, /id: receipt_after\n\s+if: always\(\)\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
   assert.match(yaml, /alert:\n\s+needs: release\n\s+if: failure\(\)/);
@@ -251,4 +251,22 @@ test('常规入箱只合并不直发，连拒收回执也不触发 Netlify', asy
   assert.equal(commits.length, 1);
   assert.match(commits[0], /\[skip netlify\]/);
   assert.match(inbox, /github.ref == 'refs\/heads\/main'/);
+});
+
+
+test('缺发布钩子且有变更时，缺失回执不占用每日发布机会', async () => {
+  const { decision, receipt } = await runPlan({ hookConfigured: false });
+  assert.equal(decision.action, 'hook-missing');
+  assert.equal(decision.method, 'none');
+  assert.equal(receipt.runs.filter(r => r.action === 'trigger').length, 0);
+  const next = await runPlan({ runs: receipt.runs });
+  assert.equal(next.decision.method, 'hook');
+});
+
+test('生产普通推送忽略构建，发布钩子拒绝时没有 Git 触发回退', async () => {
+  const toml = await readFile(new URL('netlify.toml', repo), 'utf8');
+  assert.match(toml, /^\[context\.production\]\s*\nignore\s*=\s*"exit 0"/m);
+  assert.doesNotMatch(yaml, /push-fallback|git commit --allow-empty|curl[^\n]*--retry/);
+  assert.match(yaml, /--record-fire hook-rejected[\s\S]*exit 1/);
+  assert.match(yaml, /--record-fire dispatch-unknown[\s\S]*exit 1/);
 });

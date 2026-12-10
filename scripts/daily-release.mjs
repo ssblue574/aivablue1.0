@@ -147,8 +147,10 @@ export async function plan({
     action = 'no-change'; reason = '线上与主库一致；后续槽位仍可重新判断';
   } else if (ctx.verifyOnly) {
     action = 'verify-only'; reason = '手动只核对模式：发现差异但不部署';
+  } else if (!hookConfigured) {
+    action = 'hook-missing'; reason = '缺生产发布钩子；不借普通提交触发，不占用当天发布机会';
   } else {
-    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
+    action = 'trigger'; method = 'hook';
     reason = '主库与线上不一致；持久化 trigger 后执行一次';
   }
 
@@ -179,7 +181,7 @@ export async function checkReceipt({
 
 async function recordFire(action) {
   const ctx = runContext();
-  if (!['hook', 'push-fallback', 'dispatch-unknown'].includes(action)) throw new Error('非法触发结果');
+  if (!['hook', 'hook-rejected', 'dispatch-unknown'].includes(action)) throw new Error('非法触发结果');
   const receipt = await readReceipt(ctx.date);
   if (!hasPlanningReceipt(receipt, ctx)) throw new Error('未记规划回执，禁止写触发结果');
   receipt.runs.push({ ...stamp(ctx), stage: 'fire', action });
