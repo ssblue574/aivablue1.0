@@ -5,6 +5,7 @@ import path from 'node:path';
 const officialHosts = JSON.parse(await readFile(new URL('../data/config/official-hosts.json', import.meta.url), 'utf8'))
   .map(vendor => ({ ...vendor, sourcePath: new RegExp(vendor.sourcePathPattern, 'u') }));
 const statuses = new Set(['real', 'official-render', 'fallback']);
+const INFORMAL_PHOTO = /(?:^|\.)(?:wikimedia\.org|wikipedia\.org)|commons\.wikimedia|upload\.wikimedia|Wikimedia Commons|维基共享/i;
 const creditText = value => typeof value === 'string' && /[\p{L}\p{N}]/u.test(value) && !/[\p{C}<&>]/u.test(value) && value.trim().length <= 120;
 const https = value => {
   try {
@@ -39,6 +40,9 @@ export function imagePolicyIssue(entry, { product = false, newProduct = entry.ch
     return 'imageStatus 只能为 real、official-render 或 fallback';
   }
   if (newProduct && !creditText(entry.imageCredit)) return '产品稿必须有可显示的 imageCredit';
+  if (newProduct && INFORMAL_PHOTO.test(`${entry.imageSourceUrl ?? ''} ${entry.imageCredit ?? ''}`)) {
+    return '产品卡不得使用维基共享等民间实拍图；请换厂商官方渲染图或官方新闻稿图，没有就留分类示意图';
+  }
   if (entry.imageStatus !== 'official-render') return null;
   if (!product) return 'official-render 只允许产品卡使用';
   if (!creditText(entry.imageCredit)) return 'official-render 必须有可显示的 imageCredit';
