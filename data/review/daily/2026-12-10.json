@@ -17,15 +17,32 @@
         "classics": 61
       },
       "liveFp": "93ec6051524646be"
+    },
+    {
+      "at": "2026-12-10T13:28:21.603+08:00",
+      "slot": "manual",
+      "runId": "48479755566",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "主库与线上不一致；持久化 trigger 后执行一次",
+      "hookConfigured": true,
+      "live": {
+        "cards": 222,
+        "articles": 57,
+        "classics": 61
+      },
+      "liveFp": "2154d2f2cdad425b"
     }
   ],
   "main": {
     "counts": {
       "cards": 222,
-      "articles": 52,
+      "articles": 57,
       "classics": 61
     },
-    "fp": "93ec6051524646be"
+    "fp": "88e87cf67bf9dd43"
   },
-  "mainSha": "33cb3be1b4dee5e56fc4031ae5fc280887341678"
+  "mainSha": "40901eb6b0db35161eed2a361553490c1fa74a3d"
 }
