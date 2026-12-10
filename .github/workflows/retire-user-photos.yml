@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: 撤下产品卡上的民间实拍图
+      - name: 撤下卡片上的民间实拍图
         run: node scripts/retire-user-photos.mjs
       - name: 运行库校验
         run: node 'copy-of-hardwaremind-ai---global-decision-platform (3)/scripts/check-editorial-runtime.mjs'
@@ -33,5 +33,5 @@ jobs:
           git config user.email 'aiva-bot@users.noreply.github.com'
           git add -A
           if git diff --cached --quiet; then echo '无变更'; exit 0; fi
-          git commit -m 'content: 撤下非官方产品实拍图，产品卡改回分类示意图 [skip netlify]'
+          git commit -m 'content: 撤下卡片上的非官方实拍图，改回分类示意图 [skip netlify]'
           git push
