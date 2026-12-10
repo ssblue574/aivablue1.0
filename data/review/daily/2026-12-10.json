@@ -82,17 +82,31 @@
       "live": null,
       "liveFp": null,
       "error": "线上运行库 HTTP 503"
+    },
+    {
+      "at": "2026-12-10T19:12:06.600+08:00",
+      "slot": "manual",
+      "runId": "48532922355",
+      "attempt": "1",
+      "stage": "verify",
+      "action": "already-ran",
+      "method": "none",
+      "reason": "当天已有 trigger，只核对，不重复部署",
+      "hookConfigured": true,
+      "live": null,
+      "liveFp": null,
+      "error": "线上运行库 HTTP 503"
     }
   ],
   "main": {
     "counts": {
       "cards": 222,
-      "articles": 57,
+      "articles": 59,
       "classics": 61
     },
-    "fp": "ae40ea701d99a808"
+    "fp": "6bd81b3c5eb9298d"
   },
-  "mainSha": "9f98342c26b03e427144011b40cde5a147a45ecf",
+  "mainSha": "f606e9725a5738562ecb71081f4ec09bb05e65a3",
   "lastRelease": {
     "at": "2026-12-10T13:28:53.618+08:00",
     "fp": "88e87cf67bf9dd43",
