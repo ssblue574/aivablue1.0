@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 撤下产品卡上的民间实拍图（维基共享、店内展台、手持照等），改回分类示意图。
- * 只有官方渲染图/官方新闻稿图才允许出现在产品卡上；没有官方图就显示示意图。
+ * 撤下产品卡与经典卡上的民间实拍图（维基共享、店内展台、手持照等），改回分类示意图。
+ * 只有官方渲染图/官方新闻稿图才允许出现；没有官方图就显示示意图。
  * 幂等：没有命中就什么都不改。
  */
 import fs from 'node:fs/promises';
@@ -41,8 +41,8 @@ const source = await fs.readFile(RUNTIME, 'utf8');
 const rt = JSON.parse(source);
 const hits = [];
 
-for (const card of rt.cards ?? []) {
-  if (!card || card.kind === 'classic') continue;
+for (const card of [...(rt.cards ?? []), ...(rt.classics ?? [])]) {
+  if (!card) continue;
   const informal = INFORMAL.test(String(card.imageSourceUrl ?? '')) ||
     /Wikimedia Commons|维基共享/i.test(String(card.imageCredit ?? ''));
   if (!informal) continue;
@@ -58,11 +58,11 @@ for (const card of rt.cards ?? []) {
 }
 
 if (!hits.length) {
-  console.log('没有需要撤下的非官方产品图');
+  console.log('没有需要撤下的非官方图');
 } else {
   await fs.writeFile(RUNTIME, `${JSON.stringify(rt, null, 2)}\n`, 'utf8');
   for (const id of hits) {
     await fs.rm(path.join(CARDS, `${id}.webp`), { force: true });
   }
-  console.log(`已撤下 ${hits.length} 张非官方产品图：${hits.join('、')}`);
+  console.log(`已撤下 ${new Set(hits).size} 张非官方图：${[...new Set(hits)].join('、')}`);
 }
