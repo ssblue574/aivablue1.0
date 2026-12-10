@@ -1,9 +1,31 @@
 {
-  "at": "2026-12-10T05:28:17.019+08:00",
-  "accepted": 0,
-  "rejected": 0,
+  "at": "2026-12-10T13:15:51.360+08:00",
+  "accepted": 5,
+  "cards": 0,
+  "articles": 5,
+  "rejected": 2,
   "skipped": 0,
-  "rejectedDetail": [],
+  "acceptedIds": [
+    "anthropic-claude-tess-dwarf-candidate-beijing-2026-12-09",
+    "china-hiaf-acceptance-2026-12-09",
+    "google-nano-banana-3-beijing-2026-12-09",
+    "korea-6g-vision-fest-three-city-demo-2026-12-09",
+    "l1544-benzonitrile-green-bank-2026-12-09"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
+  "rejectedDetail": [
+    {
+      "file": "2026-12-09-rapidus-dream-digital-twin-2026-12-09.json",
+      "id": "rapidus-dream-digital-twin-2026-12-09",
+      "reason": "图片源 HTTP 429"
+    },
+    {
+      "file": "2026-12-09-semi-equipment-forecast-tokyo-2026-12-09.json",
+      "id": "semi-equipment-forecast-tokyo-2026-12-09",
+      "reason": "图片源 HTTP 429"
+    }
+  ],
   "pendingCovers": 5,
   "pendingCoverDetail": [
     {
@@ -31,5 +53,10 @@
       "id": "panasonic-lumix-gh7-body-us",
       "reason": "合并运行器抓图失败：图片源 HEAD HTTP 429"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 222,
+    "articles": 57,
+    "classics": 61
+  }
 }
