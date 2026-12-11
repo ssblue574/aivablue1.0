@@ -120,9 +120,9 @@ function stamp(ctx) {
 }
 
 /** 每天最多上线两次；额度按北京时间当日回执计，不跨日结转。 */
-export const MAX_PUBLISHES_PER_DAY = 2;
+export const MAX_PUBLISHES_PER_DAY = 6;
 /** 「大量内容待上线」门槛：净新增读者可见件数（卡 + 文 + 经典）。 */
-export const MIN_PENDING_ITEMS = 6;
+export const MIN_PENDING_ITEMS = 2;
 
 const PUBLISH_FIRE_ACTIONS = ['hook', 'push-fallback', 'dispatch-unknown'];
 
