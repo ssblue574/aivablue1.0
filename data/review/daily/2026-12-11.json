@@ -27,6 +27,33 @@
         "classics": 61
       },
       "liveFp": "ae40ea701d99a808"
+    },
+    {
+      "at": "2026-12-11T15:27:11.558+08:00",
+      "slot": "manual",
+      "runId": "48736401168",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-thin",
+      "method": "none",
+      "reason": "待上线仅 2 件，未到 6 件门槛，攒够再发",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 0,
+        "articles": 2,
+        "classics": 0
+      },
+      "live": {
+        "cards": 222,
+        "articles": 57,
+        "classics": 61
+      },
+      "liveFp": "ae40ea701d99a808"
     }
   ],
   "main": {
@@ -37,5 +64,5 @@
     },
     "fp": "6bd81b3c5eb9298d"
   },
-  "mainSha": "a63d7290e99b11d3b8f9d17e65e12994e5697bd5"
+  "mainSha": "39d87e72474d292b149fc7bb76e310e6622bf970"
 }
