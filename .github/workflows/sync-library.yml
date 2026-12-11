@@ -1,0 +1,44 @@
+name: sync-library
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-library.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-library
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 拉取稿库脚本并自测
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://aka.doubaocdn.com/s/62YQrt4VlU -o scripts/library.mjs
+          sha256sum scripts/library.mjs
+          node --check scripts/library.mjs
+          mkdir -p data/library
+          printf '%s' '{"id":"demo-x","title":"demo","channel":"intel","line":"科技","sources":[],"imageSourceUrl":""}' > /tmp/b.json
+          node scripts/library.mjs --add /tmp/b.json
+          node scripts/library.mjs --list | head -5
+          rm -rf data/library
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
+          git config user.name 'aiva-bot'
+          git config user.email 'aiva-bot@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo '无变更'; exit 0; fi
+          git commit -m 'feat: 三级稿库（草稿先入库，A 级才移交审批） [skip netlify]'
+          git push
