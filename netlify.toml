@@ -1,0 +1,3 @@
+# Production is built only by the daily release hook. Netlify bypasses ignore for build hooks.
+[context.production]
+ignore = "exit 0"

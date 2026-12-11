@@ -1,19 +1,12 @@
 name: daily-release
 
-# 三个北京时间时段共用一个串行组。安装或修改工作流不会触发发布。
+# 北京时间 09:00 和 21:00 是唯二定时发布窗口；手动运行只核对，不写发布回执，也不触发部署。
 # 先把 trigger 回执写进主库再触发；未知结果不重复请求。
 on:
   schedule:
-    - cron: '0 3 * * *'   # 北京 11:00
+    - cron: '0 1 * * *'   # 北京 09:00
     - cron: '0 13 * * *'  # 北京 21:00
-    - cron: '0 19 * * *'  # 北京次日 03:00
   workflow_dispatch:
-    inputs:
-      verify_only:
-        description: '只核对已有当日回执，不触发部署'
-        type: boolean
-        required: false
-        default: true
 
 concurrency:
   group: daily-release
@@ -31,7 +24,7 @@ jobs:
       contents: write
     env:
       RELEASE_SCHEDULE: ${{ github.event.schedule }}
-      RELEASE_VERIFY_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_only }}
+      RELEASE_VERIFY_ONLY: ${{ github.event_name != 'schedule' }}
     outputs:
       date: ${{ steps.pin.outputs.date }}
       main_counts: ${{ steps.plan.outputs.mainCounts }}
@@ -61,19 +54,15 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 手动只核对时检查已有回执
-        id: manual_receipt
-        if: env.RELEASE_VERIFY_ONLY == 'true'
-        run: node scripts/daily-release.mjs --check-existing
-
-      - name: 决策（比对主库与线上）
+      - name: 决策（比对主库与线上；人工只读）
         id: plan
         env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          NETLIFY_BUILD_HOOK: ${{ github.event_name == 'schedule' && secrets.NETLIFY_BUILD_HOOK || '' }}
         run: node scripts/daily-release.mjs --plan
 
       - name: 核对本轮已生成回执
         id: receipt_before
+        if: github.event_name == 'schedule'
         run: node scripts/daily-release.mjs --check-receipt
 
       - name: 写入运行摘要
@@ -84,6 +73,7 @@ jobs:
           ACTION: ${{ steps.plan.outputs.action }}
           METHOD: ${{ steps.plan.outputs.method }}
           HOOK: ${{ steps.plan.outputs.hookConfigured }}
+          PENDING: ${{ steps.plan.outputs.pending }}
           SAME: ${{ steps.plan.outputs.same }}
         run: |
           {
@@ -94,48 +84,62 @@ jobs:
             echo "| 槽位 | $SLOT |"
             echo "| 决策 | $ACTION / $METHOD |"
             echo "| Hook 已配置 | $HOOK |"
+            echo "| 待上线（去重） | $PENDING |"
             echo "| 主库与线上一致 | $SAME |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 触发部署（保留唯一触发机会）
+      - name: 缺少发布钩子时停止，不走 Git 推送回退
+        if: steps.plan.outputs.action == 'hook-missing'
+        run: |
+          echo "::error::未配置 Netlify 生产构建钩子；没有触发发布。"
+          exit 1
+
+      - name: 触发部署（本时段最多一次）
         id: fire
-        if: steps.plan.outputs.action == 'trigger'
+        if: github.event_name == 'schedule' && steps.plan.outputs.action == 'trigger'
         env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          NETLIFY_BUILD_HOOK: ${{ github.event_name == 'schedule' && secrets.NETLIFY_BUILD_HOOK || '' }}
         run: |
           set -euo pipefail
           source scripts/daily-release-push.sh
           node scripts/daily-release.mjs --check-receipt
-          # 记录必须先持久化：即使部署后等不到响应或 runner 中断，后续槽位也会止住。
-          commit_release_receipt "chore: 日批触发回执 $RELEASE_DATE [skip netlify]"
-          push_main_with_retry
-          if [[ $(TZ=Asia/Shanghai date +%F) != "$RELEASE_DATE" ]]; then
-            echo "::error::当天已结束，不跨日触发"
+          if [[ -z "$NETLIFY_BUILD_HOOK" ]]; then
+            echo "::error::未配置生产发布钩子；没有触发发布。"
             exit 1
           fi
-          if [[ -n "$NETLIFY_BUILD_HOOK" ]]; then
-            if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
-                --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
-              case "$code" in
-                2[0-9][0-9])
-                  node scripts/daily-release.mjs --record-fire hook
-                  exit 0 ;;
-                401|403|404|405|410)
-                  echo "::warning::Hook 明确未接受（HTTP $code），回退一次提交" ;;
-                *)
-                  node scripts/daily-release.mjs --record-fire dispatch-unknown
-                  echo "::error::Hook 未确认接受（HTTP $code），防止重复部署，不再回退"
-                  exit 1 ;;
-              esac
-            else
-              node scripts/daily-release.mjs --record-fire dispatch-unknown
-              echo "::error::Hook 请求结果未知，防止重复部署，不再回退"
-              exit 1
-            fi
+          expected_hour=21
+          if [[ "$RELEASE_SCHEDULE" == '0 1 * * *' ]]; then expected_hour=09; fi
+          if [[ $(TZ=Asia/Shanghai date +%H) != "$expected_hour" ]]; then
+            echo "::error::已错过本时段，不补触发生产发布"
+            exit 1
           fi
-          git commit --allow-empty -m "release: 日批 $RELEASE_DATE [daily-release]"
+          # 先持久化本时段机会，再请求；请求结果不明或被拒绝，均不走第二条发布路径。
+          commit_release_receipt "chore: 日批触发回执 $RELEASE_DATE [skip netlify]"
           push_main_with_retry
-          node scripts/daily-release.mjs --record-fire push-fallback
+          if [[ $(TZ=Asia/Shanghai date +'%F %H') != "$RELEASE_DATE $expected_hour" ]]; then
+            echo "::error::已超出发布窗口，不补触发"
+            exit 1
+          fi
+          if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
+            case "$code" in
+              2[0-9][0-9])
+                node scripts/daily-release.mjs --record-fire hook
+                exit 0 ;;
+              401|403|404|405|410)
+                node scripts/daily-release.mjs --record-fire hook-rejected
+                echo "::error::发布钩子拒绝请求（HTTP $code）；不回退、不重复部署"
+                exit 1 ;;
+              *)
+                node scripts/daily-release.mjs --record-fire dispatch-unknown
+                echo "::error::未确认请求结果（HTTP $code）；不回退、不重复部署"
+                exit 1 ;;
+            esac
+          else
+            node scripts/daily-release.mjs --record-fire dispatch-unknown
+            echo "::error::发布请求结果不明；不回退、不重复部署"
+            exit 1
+          fi
 
       - name: 轮询线上
         id: wait
@@ -161,7 +165,7 @@ jobs:
 
       - name: 回执缺失检查
         id: receipt_after
-        if: always()
+        if: always() && github.event_name == 'schedule'
         run: node scripts/daily-release.mjs --check-receipt
 
       - name: 整理失败步骤
@@ -171,7 +175,6 @@ jobs:
           CHECKOUT: ${{ steps.checkout.outcome }}
           PIN: ${{ steps.pin.outcome }}
           NODE: ${{ steps.node.outcome }}
-          MANUAL_RECEIPT: ${{ steps.manual_receipt.outcome }}
           PLAN: ${{ steps.plan.outcome }}
           RECEIPT_BEFORE: ${{ steps.receipt_before.outcome }}
           FIRE: ${{ steps.fire.outcome }}
@@ -180,14 +183,14 @@ jobs:
           RECEIPT_AFTER: ${{ steps.receipt_after.outcome }}
         run: |
           failed=()
-          for name in CHECKOUT PIN NODE MANUAL_RECEIPT PLAN RECEIPT_BEFORE FIRE WAIT PERSIST RECEIPT_AFTER; do
+          for name in CHECKOUT PIN NODE PLAN RECEIPT_BEFORE FIRE WAIT PERSIST RECEIPT_AFTER; do
             if [[ "${!name}" == "failure" ]]; then failed+=("$name"); fi
           done
           echo "failed_steps=${failed[*]}" >> "$GITHUB_OUTPUT"
 
   alert:
     needs: release
-    if: failure()
+    if: failure() && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

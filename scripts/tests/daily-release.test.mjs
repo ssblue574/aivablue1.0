@@ -2,45 +2,47 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { plan, runContext, checkReceipt, summarize, observedProductionDeploys } from '../daily-release.mjs';
+import { plan, runContext, checkReceipt, summarize, observedProductionDeploys, pendingContent, MIN_PENDING } from '../daily-release.mjs';
 
 const day = '2026-12-09';
-const baseContext = { date: day, slot: 'cron-03', runId: '100', attempt: '1' };
+const baseContext = { date: day, slot: 'cron-13', runId: '100', attempt: '1' };
 const repo = new URL('../../', import.meta.url);
 const yaml = await readFile(new URL('.github/workflows/daily-release.yml', repo), 'utf8');
 const push = await readFile(new URL('scripts/daily-release-push.sh', repo), 'utf8');
 const snapshot = ids => summarize({ cards: ids.map(id => ({ id })), articles: [], classics: [] });
 const previous = { stage: 'plan', action: 'no-change', slot: 'cron-19', runId: '99', attempt: '1' };
 
-async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext, observedProduction = [] } = {}) {
+async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext, observedProduction = [], hookConfigured = true } = {}) {
   const receipt = { date: day, runs: [...runs], observedProduction };
-  const local = snapshot(['x', 'y']);
+  const localIds = ['x', ...Array.from({ length: MIN_PENDING }, (_, i) => `new-${i}`)];
+  const local = snapshot(localIds);
   const live = same ? local : snapshot(['x']);
   const decision = await plan({
     ctx, getLocal: async () => local,
     getLive: async () => { if (liveFails) throw new Error('offline'); return live; },
     getReceipt: async () => receipt,
     save: async (date, actual) => { assert.equal(date, day); assert.equal(actual, receipt); },
-    output: async () => {}, hookConfigured: true,
+    output: async () => {}, hookConfigured,
   });
   return { decision, receipt };
 }
 
-test('北京跨日按 +08；三个 cron 和手动态正确落 slot', () => {
+test('北京跨日按 +08；各 cron 和手动态正确落 slot', () => {
   const now = Date.parse('2026-12-08T19:00:00Z');
-  const inputs = ['0 3 * * *', '0 13 * * *', '0 19 * * *', ''];
+  const inputs = ['0 1 * * *', '0 3 * * *', '0 13 * * *', '0 19 * * *', ''];
   const got = inputs.map(RELEASE_SCHEDULE => runContext({ RELEASE_SCHEDULE }, now));
-  assert.deepEqual(got.map(r => r.slot), ['cron-03', 'cron-13', 'cron-19', 'manual']);
+  assert.deepEqual(got.map(r => r.slot), ['cron-01', 'cron-03', 'cron-13', 'cron-19', 'manual']);
+  assert.deepEqual(got.map(r => r.verifyOnly), [false, true, false, true, true]);
   assert.ok(got.every(r => r.date === day));
   assert.equal(runContext({ RELEASE_DATE: '2026-12-08' }, now).date, '2026-12-08');
   assert.throws(() => runContext({ RELEASE_DATE: '2026-02-30' }, now), /非法/);
 });
 
-test('早间 no-change 不关当天额度，发现差异时要 trigger', async () => {
+test('历史 no-change 不关当天额度，21 点发现差异时要 trigger', async () => {
   const { decision, receipt } = await runPlan({ runs: [previous] });
   assert.equal(decision.action, 'trigger');
   assert.equal(receipt.runs.at(-1).stage, 'plan');
-  assert.equal(receipt.runs.at(-1).slot, 'cron-03');
+  assert.equal(receipt.runs.at(-1).slot, 'cron-13');
   assert.deepEqual(receipt.runs.at(-1).live, { cards: 1, articles: 0, classics: 0 });
 });
 
@@ -64,6 +66,25 @@ test('默认人工核对不会在差异时消费发布额度', async () => {
   assert.ok(!receipt.runs.some(r => r.action === 'trigger'));
 });
 
+test('人工传 false 或废弃时段有差异时也不读写发布回执或请求钩子', async () => {
+  const manual = runContext({ RELEASE_DATE: day, RELEASE_VERIFY_ONLY: 'false' });
+  assert.equal(manual.verifyOnly, true);
+  for (const slot of ['manual', 'cron-03', 'cron-19']) {
+    const result = await plan({
+      ctx: { ...baseContext, slot, verifyOnly: false },
+      getLocal: async () => snapshot(['new']), getLive: async () => snapshot(['old']),
+      getReceipt: async () => assert.fail('不可读取或改写生产回执'),
+      save: async () => assert.fail('不可读取或改写生产回执'),
+      output: async () => {}, hookConfigured: true,
+    });
+    assert.equal(result.action, 'verify-only');
+    assert.equal(result.method, 'none');
+    assert.equal(result.same, false);
+  }
+  assert.doesNotMatch(yaml, /inputs\.verify_only/);
+  assert.match(yaml, /id: fire\n\s+if: github.event_name == 'schedule' && steps.plan.outputs.action == 'trigger'/);
+});
+
 test('末尾检查拒绝回执不存在、没 plan、仅旧运行；接受当前 already-ran', async () => {
   for (const invalid of [null, { runs: [{ stage: 'verify' }] }, { runs: [previous] }]) {
     await assert.rejects(checkReceipt({ ctx: baseContext, getReceipt: async () => invalid }), /缺少/);
@@ -76,10 +97,10 @@ test('末尾检查拒绝回执不存在、没 plan、仅旧运行；接受当前
 test('工作流无 push 触发，先入库触发回执，末尾 always 缺失检查和告警', () => {
   const [triggers] = yaml.split('\nconcurrency:');
   assert.doesNotMatch(triggers, /^  push:/m);
-  assert.match(triggers, /0 3 \* \* \*[\s\S]*0 13 \* \* \*[\s\S]*0 19 \* \* \*/);
+  assert.deepEqual([...triggers.matchAll(/cron: '([^']+)'/g)].map(m => m[1]), ['0 1 * * *', '0 13 * * *']);
   assert.match(yaml, /commit_release_receipt "chore: 日批触发回执 [^\n]+\n\s*push_main_with_retry[\s\S]*curl --silent/);
-  assert.match(yaml, /id: receipt_after\n\s+if: always\(\)\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
-  assert.match(yaml, /alert:\n\s+needs: release\n\s+if: failure\(\)/);
+  assert.match(yaml, /id: receipt_after\n\s+if: always\(\) && github.event_name == 'schedule'\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
+  assert.match(yaml, /alert:\n\s+needs: release\n\s+if: failure\(\) && github.event_name == 'schedule'/);
 });
 
 test('git push helper 第三次成功、三次失败；冲突会 abort，不强推', () => {
@@ -167,11 +188,11 @@ test('JSON 字段顺序和空白不会误触发；内容数组顺序变化会计
   assert.notEqual(summarize(before).fp, summarize(after).fp);
 });
 
-test('日批对同一 ID 的实质变更触发，完全相同无动作，已有触发不重复', async () => {
+test('日批对同一 ID 的实质变更贡献 1 条但不足门槛，完全相同无动作，已有触发不重复', async () => {
   const local = summarize({ cards: [{ id: 'same', image: '/new.webp' }], articles: [], classics: [] });
   const changed = summarize({ cards: [{ id: 'same', image: '/old.webp' }], articles: [], classics: [] });
   for (const [live, runs, expected] of [
-    [changed, [], 'trigger'], [local, [], 'no-change'],
+    [changed, [], 'below-threshold'], [local, [], 'no-change'],
     [changed, [{ ...previous, action: 'trigger' }], 'already-ran'],
   ]) {
     const decision = await plan({
@@ -251,4 +272,51 @@ test('常规入箱只合并不直发，连拒收回执也不触发 Netlify', asy
   assert.equal(commits.length, 1);
   assert.match(commits[0], /\[skip netlify\]/);
   assert.match(inbox, /github.ref == 'refs\/heads\/main'/);
+});
+
+
+test('缺发布钩子且有变更时，缺失回执不占用每日发布机会', async () => {
+  const { decision, receipt } = await runPlan({ hookConfigured: false });
+  assert.equal(decision.action, 'hook-missing');
+  assert.equal(decision.method, 'none');
+  assert.equal(receipt.runs.filter(r => r.action === 'trigger').length, 0);
+  const next = await runPlan({ runs: receipt.runs });
+  assert.equal(next.decision.method, 'hook');
+});
+
+test('生产普通推送忽略构建，发布钩子拒绝时没有 Git 触发回退', async () => {
+  const toml = await readFile(new URL('netlify.toml', repo), 'utf8');
+  assert.match(toml, /^\[context\.production\]\s*\nignore\s*=\s*"exit 0"/m);
+  assert.doesNotMatch(yaml, /push-fallback|git commit --allow-empty|curl[^\n]*--retry/);
+  assert.match(yaml, /--record-fire hook-rejected[\s\S]*exit 1/);
+  assert.match(yaml, /--record-fire dispatch-unknown[\s\S]*exit 1/);
+});
+
+test('待上线按记录实质变动去重：同一经典两份镜像只算一次，删除或排序不凑数', () => {
+  const live = summarize({ cards: [{ id: 'z' }, { id: 'a' }, { id: 'c', story: 'old' }, { id: 'removed' }], articles: [], classics: [{ id: 'c', story: 'old' }] });
+  const main = summarize({ cards: [{ id: 'a' }, { id: 'z' }, { id: 'c', story: 'new' }], articles: [{ id: 'n' }], classics: [{ id: 'c', story: 'new' }] });
+  assert.equal(pendingContent(main, live), 2);
+});
+
+test('少于十条不占额度，十条才触发一次', async () => {
+  for (const n of [MIN_PENDING - 1, MIN_PENDING, MIN_PENDING + 1]) {
+    const receipt = { date: day, runs: [] };
+    const result = await plan({ ctx: baseContext, getReceipt: async () => receipt,
+      getLocal: async () => snapshot(Array.from({length: n}, (_, i) => 'id-' + i)),
+      getLive: async () => snapshot([]), save: async () => {}, output: async () => {}, hookConfigured: true });
+    assert.equal(result.pending, n);
+    assert.equal(result.action, n < MIN_PENDING ? 'below-threshold' : 'trigger');
+  }
+});
+
+test('09:00 确认上线后，21:00 可以发新的一批；同窗重跑或前次未确认则跳过', async () => {
+  const trigger = { at: day + 'T09:02:00+08:00', slot: 'cron-01', runId: '99', attempt: '1', stage: 'plan', action: 'trigger' };
+  const confirmation = { ...trigger, at: day + 'T09:05:00+08:00', stage: 'verify', action: 'live-confirmed', match: true };
+  assert.equal((await runPlan({ runs: [trigger] })).decision.action, 'already-ran');
+  assert.equal((await runPlan({ runs: [trigger, confirmation], ctx: { ...baseContext, slot: 'cron-01' } })).decision.action, 'already-ran');
+  const deploy = { ...observed, publishedAt: day + 'T01:04:00Z' };
+  assert.equal((await runPlan({ runs: [trigger, confirmation], observedProduction: [deploy] })).decision.action, 'trigger');
+  const evening = { ...trigger, slot: 'cron-13', runId: '100' };
+  assert.equal((await runPlan({ runs: [trigger, confirmation, evening] })).decision.action, 'already-ran');
+  assert.equal((await runPlan({ runs: [trigger, confirmation], observedProduction: [deploy, { ...deploy, deployId: 'd'.repeat(24) }] })).decision.action, 'already-ran');
 });
