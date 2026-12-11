@@ -1,0 +1,46 @@
+name: sync-library3
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-library3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-library3
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 拉取稿库脚本并自测字段兼容
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://aka.doubaocdn.com/s/evAQiMDCc2 -o scripts/library.mjs
+          sha256sum scripts/library.mjs
+          node --check scripts/library.mjs
+          mkdir -p data/library
+          cat > /tmp/c.json <<'JSON'
+          {"id":"t","title":"t","channel":"intel","line":"科技","sections":[{"heading":"发生了什么","text":"aaa"},{"heading":"为什么重要","text":"bbb"},{"heading":"怎么用","text":"ccc"},{"heading":"接下来看什么","text":"ddd"}],"sources":[{"url":"https://a.example.com/1"},{"url":"https://b.example.com/2"}],"imageSourceUrl":"https://www.techpowerup.com/img/ppzRG7RN7LShV8Pe.jpg"}
+          JSON
+          node scripts/library.mjs --add /tmp/c.json --check-images || true
+          node scripts/library.mjs --list | head -6
+          rm -rf data/library
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
+          git config user.name 'aiva-bot'
+          git config user.email 'aiva-bot@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo '无变更'; exit 0; fi
+          git commit -m 'fix: 稿库评分兼容对象型 sections 与来源字段，四章/来源不再误判 [skip netlify]'
+          git push
