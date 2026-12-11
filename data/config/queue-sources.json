@@ -3,111 +3,208 @@
     "name": "Apple Newsroom",
     "channel": "product",
     "feed": "https://www.apple.com/newsroom/rss-feed.rss",
-    "hosts": [
-      "www.apple.com"
-    ],
-    "accept": "\\b(?:introduces|unveils|releases|launches|now available|begins shipping)\\b"
+    "hosts": ["www.apple.com"],
+    "accept": "\\b(?:introduces|unveils|releases|launches|now available|begins shipping)\\b",
+    "role": "official"
   },
   {
     "name": "Google AI",
     "channel": "intel",
     "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/",
-    "hosts": [
-      "blog.google",
-      "www.blog.google"
-    ],
-    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b"
+    "hosts": ["blog.google", "www.blog.google"],
+    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b",
+    "role": "official"
   },
   {
     "name": "Arduino Blog",
     "channel": "product",
     "feed": "https://blog.arduino.cc/feed/",
-    "hosts": [
-      "blog.arduino.cc"
-    ],
-    "accept": "\\b(?:introducing|unveils|releases|launches|now available|begins shipping)\\b"
+    "hosts": ["blog.arduino.cc"],
+    "accept": "\\b(?:introducing|unveils|releases|launches|now available|begins shipping)\\b",
+    "role": "official"
   },
   {
     "name": "NASA Science",
     "channel": "intel",
     "feed": "https://science.nasa.gov/feed/",
-    "hosts": [
-      "www.nasa.gov",
-      "science.nasa.gov"
-    ],
-    "accept": "\\b(?:publish\\w*|first images|announc\\w*|launch\\w*|complet\\w*|arriv\\w*|releas\\w*)\\b"
+    "hosts": ["www.nasa.gov", "science.nasa.gov"],
+    "accept": "\\b(?:publish\\w*|first images|announc\\w*|launch\\w*|complet\\w*|arriv\\w*|releas\\w*)\\b",
+    "role": "official"
   },
   {
     "name": "Microsoft Research",
     "channel": "intel",
     "feed": "https://www.microsoft.com/en-us/research/feed/",
-    "hosts": [
-      "www.microsoft.com"
-    ],
-    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b"
+    "hosts": ["www.microsoft.com"],
+    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b",
+    "role": "official"
   },
   {
     "name": "Mozilla Hacks",
     "channel": "intel",
     "feed": "https://hacks.mozilla.org/feed/",
-    "hosts": [
-      "hacks.mozilla.org"
-    ],
-    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b"
+    "hosts": ["hacks.mozilla.org"],
+    "accept": "\\b(?:announc\\w*|releas\\w*|launch\\w*|publish\\w*|open.sourc\\w*|introduc\\w*|now available)\\b",
+    "role": "official"
   },
   {
     "name": "Samsung Global Newsroom",
     "channel": "product",
     "feed": "https://news.samsung.com/global/category/press-resources/press-release/feed",
-    "hosts": [
-      "news.samsung.com"
-    ],
-    "accept": "\\b(?:introduces|introducing|unveils|releases|launches|now available|begins shipping)\\b"
+    "hosts": ["news.samsung.com"],
+    "accept": "\\b(?:introduces|introducing|unveils|releases|launches|now available|begins shipping)\\b",
+    "role": "official"
   },
   {
     "name": "Raspberry Pi News",
     "channel": "product",
     "feed": "https://www.raspberrypi.com/feed/",
-    "hosts": [
-      "www.raspberrypi.com"
-    ],
-    "accept": "\\b(?:introduces|introducing|unveils|releases|launches|now available|begins shipping)\\b"
+    "hosts": ["www.raspberrypi.com"],
+    "accept": "\\b(?:introduces|introducing|unveils|releases|launches|now available|begins shipping)\\b",
+    "role": "official"
   },
   {
     "name": "Y Combinator",
     "channel": "startup",
     "feed": "https://www.ycombinator.com/blog/rss.xml",
-    "hosts": [
-      "www.ycombinator.com"
-    ],
-    "accept": "\\b(?:raises|raised|funding round|seed round|series [a-e] funding|acquires|acquired|announces (?:a )?(?:partnership|pilot|investment)|deploys)\\b"
+    "hosts": ["www.ycombinator.com"],
+    "accept": "\\b(?:raises|raised|funding round|seed round|series [a-e] funding|acquires|acquired|announces (?:a )?(?:partnership|pilot|investment)|deploys)\\b",
+    "role": "official"
   },
   {
     "name": "Microsoft for Startups",
     "channel": "startup",
     "feed": "https://www.microsoft.com/en-us/startups/blog/feed/",
-    "hosts": [
-      "www.microsoft.com"
-    ],
-    "accept": "\\b(?:raises|raised|funding round|seed round|series [a-e] funding|acquires|acquired|announces (?:a )?(?:partnership|pilot|investment)|deploys)\\b"
+    "hosts": ["www.microsoft.com"],
+    "accept": "\\b(?:raises|raised|funding round|seed round|series [a-e] funding|acquires|acquired|announces (?:a )?(?:partnership|pilot|investment)|deploys)\\b",
+    "role": "official"
   },
   {
     "name": "Computer History Museum Archive",
     "channel": "classic",
     "feed": "https://computerhistory.org/feed/",
-    "hosts": [
-      "computerhistory.org",
-      "www.computerhistory.org"
-    ],
-    "accept": "\\b(?:history|archive|collection|exhibit|invent(?:ed|ion)|first|built|launch(?:ed)?|found(?:ed|ing)|unveil(?:ed)?|patent(?:ed)?|introduc(?:ed|tion)|publishe?d|open(?:ed)?)\\b"
+    "hosts": ["computerhistory.org", "www.computerhistory.org"],
+    "accept": "\\b(?:history|archive|collection|exhibit|invent(?:ed|ion)|first|built|launch(?:ed)?|found(?:ed|ing)|unveil(?:ed)?|patent(?:ed)?|introduc(?:ed|tion)|publishe?d|open(?:ed)?)\\b",
+    "role": "official"
   },
   {
     "name": "Science Museum Collections and Objects",
     "channel": "classic",
     "feed": "https://blog.sciencemuseum.org.uk/category/collections-and-objects/feed/",
-    "hosts": [
-      "blog.sciencemuseum.org.uk"
-    ],
-    "accept": "\\b(?:history|archive|collection|exhibit|invent(?:ed|ion)|first|built|launch(?:ed)?|found(?:ed|ing)|unveil(?:ed)?|patent(?:ed)?|introduc(?:ed|tion)|publishe?d|open(?:ed)?)\\b"
+    "hosts": ["blog.sciencemuseum.org.uk"],
+    "accept": "\\b(?:history|archive|collection|exhibit|invent(?:ed|ion)|first|built|launch(?:ed)?|found(?:ed|ing)|unveil(?:ed)?|patent(?:ed)?|introduc(?:ed|tion)|publishe?d|open(?:ed)?)\\b",
+    "role": "official"
+  },
+  {
+    "name": "The Verge",
+    "channel": "product",
+    "feed": "https://www.theverge.com/rss/index.xml",
+    "hosts": ["www.theverge.com", "theverge.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "9to5Mac",
+    "channel": "product",
+    "feed": "https://9to5mac.com/feed/",
+    "hosts": ["9to5mac.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "Ars Technica",
+    "channel": "intel",
+    "feed": "https://feeds.arstechnica.com/arstechnica/index",
+    "hosts": ["feeds.arstechnica.com", "arstechnica.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "TechCrunch",
+    "channel": "startup",
+    "feed": "https://techcrunch.com/feed/",
+    "hosts": ["techcrunch.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "Tom's Hardware",
+    "channel": "product",
+    "feed": "https://www.tomshardware.com/feeds/all",
+    "hosts": ["www.tomshardware.com", "tomshardware.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "Hackaday",
+    "channel": "product",
+    "feed": "https://hackaday.com/blog/feed/",
+    "hosts": ["hackaday.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "Android Authority",
+    "channel": "product",
+    "feed": "https://www.androidauthority.com/feed/",
+    "hosts": ["www.androidauthority.com", "androidauthority.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "CNET",
+    "channel": "product",
+    "feed": "https://www.cnet.com/rss/news/",
+    "hosts": ["www.cnet.com", "cnet.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "The Register",
+    "channel": "intel",
+    "feed": "https://www.theregister.com/headlines.atom",
+    "hosts": ["www.theregister.com", "theregister.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
+    "role": "media"
+  },
+  {
+    "name": "MacRumors",
+    "channel": "product",
+    "feed": "https://www.macrumors.com/macrumors.xml",
+    "hosts": ["www.macrumors.com", "macrumors.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?|leak\\w*|rumor\\w*|hands-on)\\b",
+    "role": "media"
+  },
+  {
+    "name": "PetaPixel",
+    "channel": "product",
+    "feed": "https://petapixel.com/feed/",
+    "hosts": ["petapixel.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?|leak\\w*|rumor\\w*|hands-on)\\b",
+    "role": "media"
+  },
+  {
+    "name": "TechRadar",
+    "channel": "product",
+    "feed": "https://www.techradar.com/rss",
+    "hosts": ["www.techradar.com", "techradar.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?|leak\\w*|rumor\\w*|hands-on)\\b",
+    "role": "media"
+  },
+  {
+    "name": "Windows Central",
+    "channel": "product",
+    "feed": "https://www.windowscentral.com/rss",
+    "hosts": ["www.windowscentral.com", "windowscentral.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?|leak\\w*|rumor\\w*|hands-on)\\b",
+    "role": "media"
+  },
+  {
+    "name": "Digital Trends",
+    "channel": "product",
+    "feed": "https://www.digitaltrends.com/feed/",
+    "hosts": ["www.digitaltrends.com", "digitaltrends.com"],
+    "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?|leak\\w*|rumor\\w*|hands-on)\\b",
+    "role": "media"
   }
 ]
