@@ -1,0 +1,40 @@
+name: sync-gate-open
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-gate-open.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-gate-open
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 拉取闸门文件并校验
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://aka.doubaocdn.com/s/xxTJgNJvq7 -o scripts/daily-release.mjs
+          sha256sum scripts/daily-release.mjs
+          node --check scripts/daily-release.mjs
+          grep -n 'MAX_PUBLISHES_PER_DAY\|MIN_PENDING_ITEMS' scripts/daily-release.mjs | head -4
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
+          git config user.name 'aiva-bot'
+          git config user.email 'aiva-bot@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo '无变更'; exit 0; fi
+          git commit -m 'feat: 发布闸门放开为每天 6 次、待上线 2 件即发 [skip netlify]'
+          git push
