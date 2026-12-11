@@ -56,14 +56,21 @@ jobs:
           const planned = valid(plan, x => x && x.date === day);
           appendFileSync(process.env.GITHUB_OUTPUT, `needed=${!(captured && planned)}\n`);
           JS
-      - name: Collect official feeds, then plan
+      - name: Collect feeds, then plan
         if: steps.queue.outputs.needed == 'true'
         env:
           DAY: ${{ steps.queue.outputs.day }}
         run: |
           set -euo pipefail
-          python3 scripts/collect-queue.py --date "$DAY"
+          # 多源聚类采集：同一事件的多家报道合成一条候选，才可能过 minSources 门槛。
+          # 旧版 collect-queue.py 按单源出候选，来源数恒为 1，几乎全部被 plan-queue 打回，故改用本脚本。
+          node scripts/fetch-candidates.mjs --date "$DAY"
           node scripts/plan-queue.mjs --date "$DAY"
+          n=$(node -e "const d=require('./data/queue/candidates/'+process.argv[1]+'.json');console.log(Array.isArray(d)?d.length:0)" "$DAY")
+          echo "- 候选 $n 条（$DAY）" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$n" -lt 40 ]; then
+            echo "::warning::候选 $n 条，低于 40 条目标；先看是不是源失效或当日新品少"
+          fi
       - name: Preserve output files for review
         if: steps.queue.outputs.needed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
