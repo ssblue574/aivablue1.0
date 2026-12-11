@@ -1,0 +1,45 @@
+name: sync-queue-fix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-queue-fix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-queue-fix
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 拉取文件并校验
+        run: |
+          set -euo pipefail
+          fetch() { curl -fsSL --retry 3 "$1" -o "$2"; echo "$(sha256sum "$2" | cut -d' ' -f1)  $2"; }
+          fetch https://aka.doubaocdn.com/s/JSzENZ1MC0 scripts/fetch-candidates.mjs
+          fetch https://aka.doubaocdn.com/s/LJCJFOJDD7 scripts/plan-queue.mjs
+          fetch https://aka.doubaocdn.com/s/HzzN4XyxC0 data/config/queue-sources.json
+          fetch https://aka.doubaocdn.com/s/at57QLak0q data/queue/candidates/2026-12-11.json
+          fetch https://aka.doubaocdn.com/s/FgNUyE3Udh data/queue/plan/2026-12-11-plan.json
+          node --check scripts/fetch-candidates.mjs
+          node --check scripts/plan-queue.mjs
+          node -e "JSON.parse(require('fs').readFileSync('data/config/queue-sources.json','utf8'));JSON.parse(require('fs').readFileSync('data/queue/candidates/2026-12-11.json','utf8'));console.log('json ok')"
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
+          git config user.name 'aiva-bot'
+          git config user.email 'aiva-bot@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo '无变更'; exit 0; fi
+          git commit -m 'fix: 采集器收紧为官方图+同事件校验，源 26→40（补中文与国货），重算今日队列 [skip netlify]'
+          git push
