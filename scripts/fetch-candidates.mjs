@@ -71,6 +71,14 @@ function decodeEntities(text) {
     .replace(/&([a-z]+);/gi, (m, n) => named[n] ?? m);
 }
 
+function stripCdata(s) {
+  const open = '<![CDATA[';
+  const i = s.indexOf(open);
+  if (i < 0) return s;
+  const j = s.indexOf(']]>', i);
+  return s.slice(i + open.length, j < 0 ? s.length : j);
+}
+
 function parseFeed(xml, feedUrl) {
   const items = [];
   const blocks = xml.split(/<item[\s>]/i).slice(1).concat(xml.split(/<entry[\s>]/i).slice(1));
@@ -79,7 +87,7 @@ function parseFeed(xml, feedUrl) {
       const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i'));
       return m ? m[1] : '';
     };
-    const cdata = (s) => s.replace(/<![CDATA[[\s\S]*?]]>/g, (m) => m.slice(9, -3)).trim();
+    const cdata = (s) => stripCdata(s).trim();
     const title = decodeEntities(cdata(pick('title')).replace(/<[^>]+>/g, '')).trim();
     let link = cdata(pick('link'));
     if (!link) {
