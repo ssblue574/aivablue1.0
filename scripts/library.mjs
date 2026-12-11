@@ -36,17 +36,33 @@ function flatten(v, out = []) {
   return out;
 }
 
+const BODY_KEYS = ['content', 'body', 'story', 'article', 'text', '四章', '正文', 'chapters', 'sections'];
+const SOURCE_KEYS = ['sources', 'sourceLinks', 'citedSources', 'verifiedSources', 'sourceUrls', 'links', 'references', '来源', '来源链接'];
+
+/** 正文：先认常见字段，认不到就退回整张卡的文字（URL 会被剔掉） */
 function bodyText(card) {
-  const raw = card.content ?? card.body ?? card.story ?? card.article ?? '';
-  return flatten(raw).join('\n');
+  const hit = BODY_KEYS.map((k) => card[k]).find((v) => v != null);
+  const raw = flatten(hit ?? card).filter((s) => !/^https:\/\//.test(s.trim()));
+  return raw.join('\n');
+}
+
+/** 来源：认常见字段；都认不到就在整张卡里扫 https 链接（排除图片本身） */
+function sourceUrls(card) {
+  const hit = SOURCE_KEYS.map((k) => card[k]).find((v) => v != null);
+  const urls = flatten(hit ?? []).flatMap((s) => s.match(/https:\/\/[^\s"'<>）)]+/g) ?? []);
+  const img = card.imageSourceUrl ?? card.image ?? '';
+  const scan = urls.length ? urls : (flatten(card).join(' ').match(/https:\/\/[^\s"'<>）)]+/g) ?? []);
+  return [...new Set(scan.map((u) => u.replace(/[.,]$/, '')).filter((u) => u !== img && isHttps(u)))];
 }
 
 function sections(card) {
   const text = bodyText(card);
-  const heads = text.split('\n').filter((l) => /^\s*(#{1,4}\s+|第[一二三四五六七八九十]章|\d{2}｜)/u.test(l));
-  const keys = ['what', 'why', 'how', 'watch', '背景', '变化', '影响', '看点']
-    .filter((k) => Object.hasOwn(card, k) && card[k]);
-  return Math.max(heads.length, keys.length);
+  const md = text.split('\n').filter((l) => /^\s*(#{1,4}\s+|第[一二三四五六七八九十]章|\s*[一二三四五六七八九十]、|\d{2}｜)/u.test(l)).length;
+  // 四章语义兜底：标题写法各不相同，但四件事跑不出这四个意思
+  const motifs = [/发生了什么|起因|事件|背景/u, /为什么重要|为何重要|意义|影响/u, /怎么用|如何使用|适用|参数|配置/u, /接下来|看点|关注|下一步|前瞻/u];
+  const sem = motifs.filter((re) => re.test(text)).length;
+  const keys = ['what', 'why', 'how', 'watch', '背景', '变化', '影响', '看点'].filter((k) => Object.hasOwn(card, k) && card[k]).length;
+  return Math.max(md, sem, keys);
 }
 
 /** 打分：A 可交接，B 补一补，C 退回重写或其重要性不够 */
@@ -54,8 +70,8 @@ export function grade(card) {
   const issues = [];
   const chars = bodyText(card).replace(/\s+/g, '').length;
   const sec = sections(card);
-  const sources = Array.isArray(card.sources) ? card.sources.filter(isHttps) : [];
-  const verified = Array.isArray(card.verifiedSources) ? card.verifiedSources.filter(isHttps) : [];
+  const urls = sourceUrls(card);
+  const hosts = [...new Set(urls.map((u) => { try { return new URL(u).hostname; } catch { return ''; } }).filter(Boolean))];
   const official = card.official === true || card.singleSourceOk === true;
 
   if (!idOk(card.id)) issues.push('id 不合规（小写连字符）');
@@ -64,12 +80,13 @@ export function grade(card) {
   if (chars < 300) issues.push(`正文字数 ${chars}（需 ≥300）`);
   if (sec < 4) issues.push(`四章结构只有 ${sec} 段`);
   if (!isHttps(card.imageSourceUrl ?? card.image)) issues.push('缺 https 图');
-  if (!sources.length && !verified.length) issues.push('缺来源链接');
-  if (sources.length < 2 && !official && card.channel !== 'classic') issues.push(`独立来源 ${sources.length} 家（非官方稿需 2 家）`);
+  if (!urls.length) issues.push('缺来源链接');
+  if (hosts.length < 2 && !official && card.channel !== 'classic') issues.push(`独立来源 ${hosts.length} 家（非官方稿需 2 家）`);
 
   const hard = issues.filter((x) => /id 不合规|缺标题|缺频道|缺 https 图|缺来源链接/.test(x));
   const tier = hard.length ? 'C' : issues.length ? 'B' : 'A';
-  return { tier, chars, sections: sec, sources: sources.length, issues };
+  return { tier, chars, sections: sec, sources: hosts.length, issues };
+
 }
 
 /** 图片到底取不取得到：GET 一次只看响应类型，不落盘。返回空串表示可用。 */
