@@ -1,9 +1,10 @@
 name: daily-release
 
-# 北京时间 21:00 是唯一的定时发布机会；手动运行只核对，不写发布回执，也不触发部署。
+# 北京时间 09:00 和 21:00 是唯二定时发布窗口；手动运行只核对，不写发布回执，也不触发部署。
 # 先把 trigger 回执写进主库再触发；未知结果不重复请求。
 on:
   schedule:
+    - cron: '0 1 * * *'   # 北京 09:00
     - cron: '0 13 * * *'  # 北京 21:00
   workflow_dispatch:
 
@@ -72,6 +73,7 @@ jobs:
           ACTION: ${{ steps.plan.outputs.action }}
           METHOD: ${{ steps.plan.outputs.method }}
           HOOK: ${{ steps.plan.outputs.hookConfigured }}
+          PENDING: ${{ steps.plan.outputs.pending }}
           SAME: ${{ steps.plan.outputs.same }}
         run: |
           {
@@ -82,6 +84,7 @@ jobs:
             echo "| 槽位 | $SLOT |"
             echo "| 决策 | $ACTION / $METHOD |"
             echo "| Hook 已配置 | $HOOK |"
+            echo "| 待上线（去重） | $PENDING |"
             echo "| 主库与线上一致 | $SAME |"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -91,7 +94,7 @@ jobs:
           echo "::error::未配置 Netlify 生产构建钩子；没有触发发布。"
           exit 1
 
-      - name: 触发部署（保留唯一触发机会）
+      - name: 触发部署（本时段最多一次）
         id: fire
         if: github.event_name == 'schedule' && steps.plan.outputs.action == 'trigger'
         env:
@@ -104,11 +107,17 @@ jobs:
             echo "::error::未配置生产发布钩子；没有触发发布。"
             exit 1
           fi
-          # 先持久化唯一机会，再请求；请求结果不明或被拒绝，均不走第二条发布路径。
+          expected_hour=21
+          if [[ "$RELEASE_SCHEDULE" == '0 1 * * *' ]]; then expected_hour=09; fi
+          if [[ $(TZ=Asia/Shanghai date +%H) != "$expected_hour" ]]; then
+            echo "::error::已错过本时段，不补触发生产发布"
+            exit 1
+          fi
+          # 先持久化本时段机会，再请求；请求结果不明或被拒绝，均不走第二条发布路径。
           commit_release_receipt "chore: 日批触发回执 $RELEASE_DATE [skip netlify]"
           push_main_with_retry
-          if [[ $(TZ=Asia/Shanghai date +%F) != "$RELEASE_DATE" ]]; then
-            echo "::error::当天已结束，不跨日触发"
+          if [[ $(TZ=Asia/Shanghai date +'%F %H') != "$RELEASE_DATE $expected_hour" ]]; then
+            echo "::error::已超出发布窗口，不补触发"
             exit 1
           fi
           if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
