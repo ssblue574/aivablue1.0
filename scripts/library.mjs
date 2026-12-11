@@ -59,17 +59,19 @@ function sections(card) {
   const text = bodyText(card);
   const md = text.split('\n').filter((l) => /^\s*(#{1,4}\s+|第[一二三四五六七八九十]章|\s*[一二三四五六七八九十]、|\d{2}｜)/u.test(l)).length;
   // 四章语义兜底：标题写法各不相同，但四件事跑不出这四个意思
-  const motifs = [/发生了什么|起因|事件|背景/u, /为什么重要|为何重要|意义|影响/u, /怎么用|如何使用|适用|参数|配置/u, /接下来|看点|关注|下一步|前瞻/u];
-  const sem = motifs.filter((re) => re.test(text)).length;
+  const motifs = [[/发生了什么|起因|事件|背景/u, '发生了什么'], [/为什么重要|为何重要|意义|影响|意味着/u, '为什么重要'], [/怎么用|如何使用|适用|参数|配置|怎么选/u, '怎么用'], [/接下来|看点|关注|下一步|前瞻|观察|走向|后续|风险|局限|结语|小结/u, '接下来看什么']];
+  const hits = motifs.filter(([re]) => re.test(text)).map(([, n]) => n);
+  const sem = hits.length;
   const keys = ['what', 'why', 'how', 'watch', '背景', '变化', '影响', '看点'].filter((k) => Object.hasOwn(card, k) && card[k]).length;
-  return Math.max(md, sem, keys);
+  return { n: Math.max(md, sem, keys), hits };
 }
 
 /** 打分：A 可交接，B 补一补，C 退回重写或其重要性不够 */
 export function grade(card) {
   const issues = [];
   const chars = bodyText(card).replace(/\s+/g, '').length;
-  const sec = sections(card);
+  const secInfo = sections(card);
+  const sec = secInfo.n;
   const urls = sourceUrls(card);
   const hosts = [...new Set(urls.map((u) => { try { return new URL(u).hostname; } catch { return ''; } }).filter(Boolean))];
   const official = card.official === true || card.singleSourceOk === true;
@@ -78,7 +80,7 @@ export function grade(card) {
   if (!card.title) issues.push('缺标题');
   if (!card.channel) issues.push('缺频道');
   if (chars < 300) issues.push(`正文字数 ${chars}（需 ≥300）`);
-  if (sec < 4) issues.push(`四章结构只有 ${sec} 段`);
+  if (sec < 4) issues.push(`四章结构只有 ${sec} 段（已识别：${(secInfo.hits ?? []).join('、') || '无'}）`);
   if (!isHttps(card.imageSourceUrl ?? card.image)) issues.push('缺 https 图');
   if (!urls.length) issues.push('缺来源链接');
   if (hosts.length < 2 && !official && card.channel !== 'classic') issues.push(`独立来源 ${hosts.length} 家（非官方稿需 2 家）`);
