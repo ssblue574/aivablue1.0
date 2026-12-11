@@ -91,12 +91,13 @@ function judge(item, { config, known, today, seen }) {
   const sources = Array.isArray(item.sources) ? item.sources.filter((s) => typeof s === 'string' && /^https?:\/\//.test(s)) : [];
   const uniq = [...new Set(sources.map((s) => s.replace(/[#?].*$/, '')))];
   const need = config.limits.minSources[channel] ?? 2;
-  const officialSingle = item.official === true && uniq.length >= 1;
+  const officialSingle = (item.official === true || item.singleSourceOk === true) && uniq.length >= 1;
   if (uniq.length < need && !officialSingle) return { ok: false, reason: `来源 ${uniq.length} 条（需 ${need}）` };
 
   const hasImage = typeof item.imageSourceUrl === 'string' && /^https:\/\//.test(item.imageSourceUrl);
   const freshness = channel === 'classic' ? 1 : Math.max(0, 2 - age);
-  const score = uniq.length * 2 + (hasImage ? 1 : 0) + freshness;
+  const launch = /\b(?:launch|introduc|unveil|announc|debut|now available|releas)/i.test(String(item.title ?? '')) ? 1 : 0;
+  const score = uniq.length * 2 + (hasImage ? 1 : 0) + freshness + launch;
   const why = `${uniq.length} 源可读${hasImage ? '、有官方图' : '、无图' }、${age} 天前`;
   return { ok: true, channel, score, why, sources: uniq.length, hasImage, china: CHINA.test(String(item.market ?? '')) };
 }
@@ -116,7 +117,7 @@ async function main() {
     const verdict = judge(item, { config, known, today, seen });
     if (verdict.ok) {
       seen.add(item.id);
-      pass.push({ ...item, ...verdict });
+      pass.push({ ...item, ...verdict, sourceUrls: item.sources });
     } else {
       rejected.push({ id: item.id ?? item.file, channel: item.channel ?? null, reason: verdict.reason });
     }
@@ -124,14 +125,20 @@ async function main() {
 
   const quota = { ...config.daily };
   const selected = [];
+  const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '?'; }; };
   for (const channel of CHANNELS) {
     const room = Math.max(0, Math.floor(quota[channel] ?? 0));
     if (!room) continue;
-    pass
-      .filter((x) => x.channel === channel)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, room)
-      .forEach((x) => selected.push(x));
+    // 同一家源最多占 3 条，避免一个站把整条线包了
+    const perHost = {};
+    for (const x of pass.filter((y) => y.channel === channel).sort((a, b) => b.score - a.score)) {
+      if (perHost._n >= room) break;
+      const h = hostOf(x.sourceUrls?.[0] ?? '');
+      if ((perHost[h] ?? 0) >= 3) continue;
+      perHost[h] = (perHost[h] ?? 0) + 1;
+      perHost._n = (perHost._n ?? 0) + 1;
+      selected.push(x);
+    }
   }
 
   // 中国占比：超了就按分数从低砍

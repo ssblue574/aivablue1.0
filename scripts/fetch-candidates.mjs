@@ -75,6 +75,12 @@ function hostIn(host, list) {
 /** 交易帖、传闻、教程、合集、模组这类“非新品”标题，product 线一律不收。 */
 const NOISE = /\b(?:deals?|discount|price (?:drop|cut|slash)|save\s+\$|how to|modder|modding|trailer|rumou?r|leak(?:ed)?|concept|mock ?up|game awards|best (?:buy|deals)|podcast|opinion|why i|i tested|hands-?on|review:)\b/i;
 
+/** 财报、人事、法务、游戏内容这类不进科技/资讯线。 */
+const INTEL_NOISE = /\b(?:revenue|yoy|mom|profit|earnings|shareholders?|stock|price target|acquire[sd]?|acquisition|lawsuit|sues|tariffs?|sanctions?|ceo|cfo|appoints?|resign\w*|open-world|racing game|esports|dlc|patch notes|season pass|remaster|sequel|franchise)\b|\bgames? announced\b/i;
+
+/** 促销帖、预测、传闻、改装作业：科技线也不要。 */
+const INTEL_NOISE2 = /\b(?:discount|cyber week|black friday|sale|forecast|reportedly|rumou?r|mod|subscription plan|free trial|giveaway|shipments?|market|slump|demand|outlook|industry|sees)\b/i;
+
 /** 极简 RSS/Atom 解析：够用即可，不引第三方依赖。 */
 function decodeEntities(text) {
   const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', hellip: '...' };
@@ -297,7 +303,10 @@ async function main() {
     const official = members.find((i) => i.source.role === 'official' && i.img && /^https:\/\//.test(i.img) && hostIn(hostOf(i.img), i.source.hosts));
     // 官方新闻稿单源放行：厂商自己发的就是一手来源，不必等第二家媒体转
     const officialSingle = !!official && channel !== 'classic';
-    const need = officialSingle ? 1 : needBase;
+    // 专业站单源放行：TechPowerUp/DigiTimes/Ars 这类跑一线的专业站，一家就够；聚合号、门户号不算
+    const profHost = members.some((i) => i.source.professional && hosts.includes(i.host)) ? [...hosts].find((h) => members.some((i) => i.host === h && i.source.professional)) : null;
+    const singleSourceOk = channel !== 'product' && hosts.length === 1 && !!profHost;
+    const need = (officialSingle || singleSourceOk) ? 1 : needBase;
 
     if (ageDays < 0) { rejected.push({ title: repTitle, reason: '发布日期在未来' }); continue; }
     if (channel !== 'classic' && ageDays > window) { rejected.push({ title: repTitle, reason: `超时间窗 ${ageDays} 天 > ${window}` }); continue; }
@@ -305,6 +314,8 @@ async function main() {
     if (channel === 'product' && ageDays > 7) { rejected.push({ title: repTitle, reason: `产品超出上新窗口 ${ageDays} 天 > 7` }); continue; }
     if (hosts.length < need) { rejected.push({ title: repTitle, reason: `来源 ${hosts.length} 个独立域名 < ${need}` }); continue; }
     if (channel === 'product' && NOISE.test(repTitle)) { rejected.push({ title: repTitle, reason: '交易/传闻/教程类噪声' }); continue; }
+    if (channel === 'intel' && INTEL_NOISE.test(repTitle)) { rejected.push({ title: repTitle, reason: '财报/人事/游戏类噪声' }); continue; }
+    if (channel === 'intel' && INTEL_NOISE2.test(repTitle)) { rejected.push({ title: repTitle, reason: '促销/预测/传闻类噪声' }); continue; }
     if (channel === 'product' && !official) { rejected.push({ title: repTitle, reason: '无厂商官方图（产品卡必须带官方图）' }); continue; }
 
     const anyImg = members.find((i) => i.img && /^https:\/\//.test(i.img));
@@ -328,6 +339,7 @@ async function main() {
       imageSourceUrl: img,
       imageHost: img ? hostOf(img) : '',
       official: officialSingle,
+      singleSourceOk,
       market: CN_BRANDS.has(vendor) ? '中国大陆' : '',
       vendor,
       scoreHint: { hosts: hosts.length, titles: members.length },

@@ -154,7 +154,8 @@
       "arstechnica.com"
     ],
     "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
-    "role": "media"
+    "role": "media",
+    "professional": true
   },
   {
     "name": "TechCrunch",
@@ -175,7 +176,8 @@
       "tomshardware.com"
     ],
     "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
-    "role": "media"
+    "role": "media",
+    "professional": true
   },
   {
     "name": "Hackaday",
@@ -185,7 +187,8 @@
       "hackaday.com"
     ],
     "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
-    "role": "media"
+    "role": "media",
+    "professional": true
   },
   {
     "name": "Android Authority",
@@ -218,7 +221,8 @@
       "theregister.com"
     ],
     "accept": "\\b(?:introduc\\w*|unveil\\w*|launch\\w*|announc\\w*|release\\w*|debut\\w*|now available|begin\\w* shipping|ships?|preorder|pre-order|opens? orders?)\\b",
-    "role": "media"
+    "role": "media",
+    "professional": true
   },
   {
     "name": "MacRumors",
@@ -357,7 +361,8 @@
     "hosts": [
       "gsmarena.com"
     ],
-    "role": "media"
+    "role": "media",
+    "professional": true
   },
   {
     "name": "PhoneArena",
@@ -366,7 +371,8 @@
     "hosts": [
       "phonearena.com"
     ],
-    "role": "media"
+    "role": "media",
+    "professional": true
   },
   {
     "name": "Gizmochina",
@@ -385,7 +391,8 @@
       "techpowerup.com"
     ],
     "role": "media",
-    "line": "科技"
+    "line": "科技",
+    "professional": true
   },
   {
     "name": "DigiTimes",
@@ -395,7 +402,8 @@
       "digitimes.com"
     ],
     "role": "media",
-    "line": "科技"
+    "line": "科技",
+    "professional": true
   },
   {
     "name": "Tom's Guide",
