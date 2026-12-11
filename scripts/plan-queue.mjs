@@ -91,7 +91,8 @@ function judge(item, { config, known, today, seen }) {
   const sources = Array.isArray(item.sources) ? item.sources.filter((s) => typeof s === 'string' && /^https?:\/\//.test(s)) : [];
   const uniq = [...new Set(sources.map((s) => s.replace(/[#?].*$/, '')))];
   const need = config.limits.minSources[channel] ?? 2;
-  if (uniq.length < need) return { ok: false, reason: `来源 ${uniq.length} 条（需 ${need}）` };
+  const officialSingle = item.official === true && uniq.length >= 1;
+  if (uniq.length < need && !officialSingle) return { ok: false, reason: `来源 ${uniq.length} 条（需 ${need}）` };
 
   const hasImage = typeof item.imageSourceUrl === 'string' && /^https:\/\//.test(item.imageSourceUrl);
   const freshness = channel === 'classic' ? 1 : Math.max(0, 2 - age);

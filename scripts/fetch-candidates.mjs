@@ -62,6 +62,19 @@ function hostOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
 
+/** 图片来源域名是否属于该源白名单域名的同一主域（允许 img./cdn. 子域）。 */
+function hostIn(host, list) {
+  if (!host) return false;
+  const root = (h) => h.replace(/^www\./, '').split('.').slice(-2).join('.');
+  return (list ?? []).some((h) => {
+    const w = h.replace(/^www\./, '');
+    return host === w || host.endsWith(`.${w}`) || root(host) === root(w);
+  });
+}
+
+/** 交易帖、传闻、教程、合集、模组这类“非新品”标题，product 线一律不收。 */
+const NOISE = /\b(?:deals?|discount|price (?:drop|cut|slash)|save\s+\$|how to|modder|modding|trailer|rumou?r|leak(?:ed)?|concept|mock ?up|game awards|best (?:buy|deals)|podcast|opinion|why i|i tested|hands-?on|review:)\b/i;
+
 /** 极简 RSS/Atom 解析：够用即可，不引第三方依赖。 */
 function decodeEntities(text) {
   const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', hellip: '...' };
@@ -98,9 +111,14 @@ function parseFeed(xml, feedUrl) {
     const dateRaw = cdata(pick('pubDate')) || cdata(pick('published')) || cdata(pick('updated')) || '';
     const at = Date.parse(dateRaw);
     const body = `${cdata(pick('description'))} ${cdata(pick('content:encoded'))} ${cdata(pick('content'))}`;
-    const img = (body.match(/<img[^>]+src="([^"]+)"/i) || [])[1] ||
+    // 图片优先取订阅源自带的官方配图：Atom 的 <link rel="enclosure">、RSS 的 <enclosure>、media:content/thumbnail。
+    const atomEnclosure = block.match(/<link[^>]+rel="enclosure"[^>]+href="([^"]+)"/i)
+      || block.match(/<link[^>]+href="([^"]+)"[^>]+rel="enclosure"/i);
+    const img = (atomEnclosure || [])[1] ||
+      (block.match(/<enclosure[^>]+url="([^"]+)"/i) || [])[1] ||
       (block.match(/<media:content[^>]+url="([^"]+)"/i) || [])[1] ||
-      (block.match(/<enclosure[^>]+url="([^"]+)"/i) || [])[1] || '';
+      (block.match(/<media:thumbnail[^>]+url="([^"]+)"/i) || [])[1] ||
+      (body.match(/<img[^>]+src="([^"]+)"/i) || [])[1] || '';
     if (!title || !/^https?:/.test(link)) continue;
     items.push({ title, link, at: Number.isFinite(at) ? at : Date.now(), img: img.replace(/&amp;/g, '') });
   }
@@ -158,6 +176,20 @@ function slugify(tokensList) {
   return tokensList.join('-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 }
 
+/** 图片能不能直接取到：GET 一次只看响应头，不落盘。返回空串表示可用。 */
+async function checkImage(url) {
+  try {
+    const res = await fetch(url, { headers: { accept: 'image/*,*/*;q=0.8' }, signal: AbortSignal.timeout(15000), redirect: 'follow' });
+    const ct = res.headers.get('content-type') ?? '';
+    try { await res.body?.cancel(); } catch { /* ignore */ }
+    if (!res.ok) return `HTTP ${res.status}`;
+    if (!/^image\//i.test(ct)) return `非图片 ${ct || '-'}`;
+    return '';
+  } catch (e) {
+    return String(e?.message || e).slice(0, 40);
+  }
+}
+
 async function fetchOne(source) {
   const res = await fetch(source.feed, {
     headers: {
@@ -195,9 +227,13 @@ async function main() {
     for (const it of r.value) {
       const accept = source.accept ? new RegExp(source.accept, 'i') : null;
       const isMedia = source.role === 'media';
-      const gate = isMedia ? (PRODUCT_HINT.test(it.title) || LAUNCH.test(it.title) || anchors(it.title).models.size > 0)
-        : (accept ? accept.test(it.title) || PRODUCT_HINT.test(it.title) : true);
-      if (!gate) continue;
+      const isProduct = source.channel === 'product';
+      const launch = LAUNCH.test(it.title);
+      const gate = isMedia
+        ? (PRODUCT_HINT.test(it.title) || launch || anchors(it.title).models.size > 0)
+        : ((accept ? accept.test(it.title) : true) || PRODUCT_HINT.test(it.title));
+      // 产品线只收“真的上新/发布”，博客随笔、研究公告、教程都不算
+      if (!gate || (isProduct && !launch)) continue;
       if (!it.title || it.title.length < 12) continue;
       raw.push({ ...it, source, host: hostOf(it.link) || hostOf(source.feed) });
       n += 1;
@@ -206,7 +242,7 @@ async function main() {
   });
 
   // 聚类：同一事件的多家报道合成一条候选，来源数就是不同域名数。
-  // 判同的锚点有三级：同型号码 > 标题词重合 > 同品牌 + 部分词重合。
+  // 判同只跟「簇代表标题」比，不允许链式漂移（否则会像 CarPlay 簇里混进 GTA6 模组帖）。
   const clusters = [];
   for (const item of raw) {
     const tk = new Set(tokens(item.title));
@@ -215,68 +251,99 @@ async function main() {
     let best = null;
     let bestScore = 0;
     for (const c of clusters) {
-      let sameModel = false;
-      for (const m of an.models) if (c.models.has(m)) { sameModel = true; break; }
-      let sharedBrand = false;
-      for (const b of an.brands) if (c.brands.has(b)) { sharedBrand = true; break; }
-      const sim = similar(c.tokens, tk);
-      const score = sameModel ? 1 : (sim >= 0.55 ? sim : (sharedBrand && sim >= 0.3 ? sim : 0));
+      const sameModel = [...an.models].some((m) => c.models.has(m));
+      const simRep = similar(c.rep, tk);
+      let score = 0;
+      if (sameModel && simRep >= 0.25) score = 1;
+      else if (simRep >= 0.6) score = 0.6 + simRep;
+      else if (simRep >= 0.5 && [...an.brands].some((b) => c.brands.has(b))) score = 0.5;
       if (score > bestScore) { bestScore = score; best = c; }
     }
     if (best && bestScore > 0) {
       best.items.push(item);
-      best.tokens = new Set([...best.tokens, ...tk]);
       best.models = new Set([...best.models, ...an.models]);
       best.brands = new Set([...best.brands, ...an.brands]);
     } else {
-      clusters.push({ tokens: tk, models: an.models, brands: an.brands, items: [item] });
+      clusters.push({ rep: tk, models: an.models, brands: an.brands, items: [item] });
     }
   }
 
   const candidates = [];
   const rejected = [];
   for (const cluster of clusters) {
-    const hosts = [...new Set(cluster.items.map((i) => i.host))];
-    const channels = cluster.items.map((i) => i.source.channel).filter(Boolean);
-    const body = cluster.items.map((i) => i.title).join(' ');
+    // 只保留跟代表标题确实同一事件的成员，标题和来源才不会对不上。
+    const memberOk = (i) => {
+      if (i === cluster.items[0]) return true;
+      if (similar(new Set(tokens(i.title)), cluster.rep) >= 0.35) return true;
+      return [...anchors(i.title).models].some((m) => cluster.models.has(m));
+    };
+    const members = cluster.items.filter(memberOk);
+    const head = members.slice().sort((a, b) => b.at - a.at)[0];
+    const repTitle = head.title.trim();
+    const hosts = [...new Set(members.map((i) => i.host))];
+    const channels = members.map((i) => i.source.channel).filter(Boolean);
+    const body = members.map((i) => i.title).join(' ');
     let channel = channels[0] ?? 'intel';
     if (channel === 'product' && !PRODUCT_HINT.test(body) && !LAUNCH.test(body)) channel = 'intel';
     if (channel === 'intel' && PRODUCT_HINT.test(body) && LAUNCH.test(body)) channel = 'product';
 
-    const at = Math.max(...cluster.items.map((i) => i.at));
+    const at = Math.max(...members.map((i) => i.at));
     const occurredAt = beijingDate(at);
     const ageDays = Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${occurredAt}T00:00:00Z`)) / 86400000);
-    const need = Number.isFinite(minSources[channel]) ? minSources[channel] : 2;
     const window = Number.isFinite(maxAge[channel]) ? maxAge[channel] : 7;
+    const needBase = Number.isFinite(minSources[channel]) ? minSources[channel] : 2;
 
-    if (ageDays < 0) { rejected.push({ title: cluster.items[0].title, reason: '发布日期在未来' }); continue; }
-    if (channel !== 'classic' && ageDays > window) { rejected.push({ title: cluster.items[0].title, reason: `超时间窗 ${ageDays} 天 > ${window}` }); continue; }
-    if (hosts.length < need) { rejected.push({ title: cluster.items[0].title, reason: `来源 ${hosts.length} 域名 < ${need}` }); continue; }
+    // 官方图：只认官方源里、图片来源域名属于该源白名单主域的图（含 img./cdn. 子域）
+    const official = members.find((i) => i.source.role === 'official' && i.img && /^https:\/\//.test(i.img) && hostIn(hostOf(i.img), i.source.hosts));
+    // 官方新闻稿单源放行：厂商自己发的就是一手来源，不必等第二家媒体转
+    const officialSingle = !!official && channel !== 'classic';
+    const need = officialSingle ? 1 : needBase;
 
-    // 官方图：只认官方源里、host 在该源白名单的图
-    const official = cluster.items.find((i) => i.img && /^https:\/\//.test(i.img) &&
-      (i.source.hosts ?? []).some((h) => hostOf(i.img) === h.replace(/^www\./, '')));
-    const slug = slugify([...cluster.tokens].slice(0, 4)) || 'story';
+    if (ageDays < 0) { rejected.push({ title: repTitle, reason: '发布日期在未来' }); continue; }
+    if (channel !== 'classic' && ageDays > window) { rejected.push({ title: repTitle, reason: `超时间窗 ${ageDays} 天 > ${window}` }); continue; }
+    // 产品卡是“今天有什么新货”，不是补历史，超过一周就不当新品发
+    if (channel === 'product' && ageDays > 7) { rejected.push({ title: repTitle, reason: `产品超出上新窗口 ${ageDays} 天 > 7` }); continue; }
+    if (hosts.length < need) { rejected.push({ title: repTitle, reason: `来源 ${hosts.length} 个独立域名 < ${need}` }); continue; }
+    if (channel === 'product' && NOISE.test(repTitle)) { rejected.push({ title: repTitle, reason: '交易/传闻/教程类噪声' }); continue; }
+    if (channel === 'product' && !official) { rejected.push({ title: repTitle, reason: '无厂商官方图（产品卡必须带官方图）' }); continue; }
+
+    const anyImg = members.find((i) => i.img && /^https:\/\//.test(i.img));
+    const img = channel === 'product' ? official.img : (official?.img ?? anyImg?.img ?? '');
+    const slug = slugify([...cluster.rep].slice(0, 4)) || 'story';
     const id = `${channel}-${slug}-${occurredAt.replace(/-/g, '')}`;
 
     const vendor = [...anchors(body).brands].sort((a, b) => body.toLowerCase().indexOf(a.toLowerCase()) - body.toLowerCase().indexOf(b.toLowerCase()))[0]
       ?? [...cluster.brands][0] ?? '';
-    const line = channel === 'product' ? (CN_BRANDS.has(vendor) ? '国货自有' : '海外品牌') : '资讯';
+    const srcLine = members.map((i) => i.source.line).find(Boolean);
+    const line = srcLine ?? (channel === 'product' ? (CN_BRANDS.has(vendor) ? '国货自有' : '海外品牌')
+      : channel === 'classic' ? '精选' : '资讯');
 
     candidates.push({
       id,
       channel,
       line,
-      title: cluster.items.slice().sort((a, b) => b.at - a.at)[0].title.trim(),
+      title: official ? official.title.trim() : repTitle,
       occurredAt,
-      sources: [...new Set(cluster.items.map((i) => i.link))].slice(0, 4),
-      imageSourceUrl: official?.img ?? '',
-      imageHost: official ? hostOf(official.img) : '',
+      sources: [...new Set(members.map((i) => i.link))].slice(0, 4),
+      imageSourceUrl: img,
+      imageHost: img ? hostOf(img) : '',
+      official: officialSingle,
       market: CN_BRANDS.has(vendor) ? '中国大陆' : '',
       vendor,
-      scoreHint: { hosts: hosts.length, titles: cluster.items.length },
+      scoreHint: { hosts: hosts.length, titles: members.length },
     });
   }
+
+  // 图片可达性校验：图打不开的候选直接打回，不留给发稿时才发现 404/403。
+  const checked = [];
+  await Promise.all(candidates.map(async (c) => {
+    if (!c.imageSourceUrl) { rejected.push({ title: c.title, reason: '无图' }); return; }
+    const err = await checkImage(c.imageSourceUrl);
+    if (err) { rejected.push({ title: c.title, reason: `图片不可取（${err}）` }); return; }
+    checked.push(c);
+  }));
+  candidates.length = 0;
+  for (const c of checked) candidates.push(c);
 
   const outPath = path.join(QUEUE_CANDS, `${date}.json`);
   const payload = candidates.map(({ scoreHint, ...rest }) => rest);
@@ -291,6 +358,12 @@ async function main() {
   console.log('按线：' + JSON.stringify(lines));
   console.log('失败源：' + (failed.length ? failed.join('; ') : '无'));
   console.log('被丢弃原因（前 5）：' + JSON.stringify(rejected.slice(0, 5)));
+  const reasonHist = {};
+  for (const r of rejected) {
+    const k = r.reason.replace(/\s*\d+.*$/, '').trim();
+    reasonHist[k] = (reasonHist[k] ?? 0) + 1;
+  }
+  console.log('丢弃原因分布：' + JSON.stringify(reasonHist));
   if (process.env.GITHUB_OUTPUT) {
     const kv = `candidates=${candidates.length}\nfailedSources=${failed.length}\nrawItems=${raw.length}\nclusters=${clusters.length}\n`;
     await fsp.appendFile(process.env.GITHUB_OUTPUT, kv);
