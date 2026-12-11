@@ -1,0 +1,394 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index ff8777f..65fef2c 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -41,9 +41,11 @@
+ 
+ ## 5. 提交与发布
+ 
+-- 合库提交信息用 `content: 自动合并 ...`，不要加 `[skip netlify]`。
+-- 发布由日批统一管：一天最多构建一次。
+-- 补充时机来自 `.github/workflows/release-slot-watch.yml`：北京 15:00 / 23:00 / 次日 07:00，以及入库合并完成即补发。当天已发布过的，新入库的卡自动排到下一次槽位，不要为它单独触发构建。
++- 合库提交信息用 `content: 自动合并 ...`，并带 `[skip netlify]`。
++- 发布由日批统一管：**每天最多上线两次**，且待上线件数达到门槛（净新增卡+文+经典 ≥ 6 件）才发；件数不够就攒着，等下一个槽位重新判断。
++- 真正能让 Netlify 构建的只有两条路：build hook 触发，或提交说明里带 `[publish]` 标记。其余 push 一律被根目录与站点目录的 `netlify.toml` 的 `ignore` 跳过，不消耗额度。
++- 要马上上线：手动跑 daily-release 并勾 `force_publish`（跳过件数门槛，仍然占当天两次之一）。
++- 三个检查时段：北京 11:00 / 21:00 / 次日 03:00。检查不花额度，只有发布花。
+ 
+ ## 6. 禁止项
+ 
+@@ -73,5 +75,5 @@
+ 
+ - 任何推到 main 的提交，只要不打算当天上线，标题必须带 `[skip netlify]`；工作流自动提交同样要带。
+ - 合并 PR 时，merge commit 标题必须带 `[skip netlify]`。2026-12-09 20:56 那次事故就是合并提交没带，Netlify 自动构建把当天第二次部署额度烧掉，构建的还是合并前那版 210 张，12 张入库卡一张没上线。
+-- 真正上线只走 daily-release 的构建钩子，一天最多一次；部署后回执必须先落 main，后续槽位才会止步。
++- 真正上线只走 daily-release 的构建钩子（或 `[publish]` 兜底提交），一天最多两次；部署后回执必须先落 main，额度按回执里的 fire 记录与实际发布取大值计算。
+ - 一轮里要合并的内容，等当轮全部入库完成再合并，别让 PR 合并提交和合库提交前后脚各触发一次。
+diff --git a/copy-of-hardwaremind-ai---global-decision-platform (3)/netlify.toml b/copy-of-hardwaremind-ai---global-decision-platform (3)/netlify.toml
+new file mode 100644
+index 0000000..6bca6f5
+--- /dev/null
++++ b/copy-of-hardwaremind-ai---global-decision-platform (3)/netlify.toml	
+@@ -0,0 +1,12 @@
++# Aiva 上线闸门：只有被批准的那一次才构建，其余 push 一律跳过（跳过不消耗额度）。
++#
++# 允许构建的两种情形：
++#   1) Build Hook 触发 —— INCOMING_HOOK_TITLE 有值。这是 daily-release 唯一正式通道。
++#   2) 提交说明里带 [publish] —— Hook 被拒时的兜底提交，由 daily-release 自己写。
++#
++# 其余任何 push（机器人自动合库、补丁应用、回执提交、人工改文档）都会退出 0 = 跳过。
++# 注意 Netlify 的退出码是反直觉的：exit 0 = 跳过，exit 1 = 继续构建。
++# 同一份内容也放在站点目录，避免 base 设成站点目录时读不到。
++
++[build]
++ignore = 'if [ -n "$INCOMING_HOOK_TITLE" ]; then exit 1; fi; if git log -1 --pretty=%B | grep -qF "[publish]"; then exit 1; fi; exit 0'
+diff --git a/data/review/notes/2026-12-11-deploy-budget.md b/data/review/notes/2026-12-11-deploy-budget.md
+new file mode 100644
+index 0000000..30f546e
+--- /dev/null
++++ b/data/review/notes/2026-12-11-deploy-budget.md
+@@ -0,0 +1,39 @@
++# 上线额度闸门（2026-12-11）
++
++## 一句话规则
++
++一天最多上线**两次**，而且只有**待上线件数 ≥ 6**（卡片+文章+经典净新增）时才用掉一次；件数不够就攒着，等下一个检查时段重新判断。检查本身不花 Netlify 额度，只有构建花。
++
++## 三种检查时段
++
++北京 11:00 / 21:00 / 次日 03:00（cron `0 3,13,19 * * *`）。三个时段共用同一份当日回执，额度不跨日结转。
++
++## 什么能让 Netlify 真的构建
++
++只有两条：
++
++1. **Build Hook**（`NETLIFY_BUILD_HOOK`）——日批发布唯一正式通道，hook 构建不受 ignore 约束。
++2. **提交说明里带 `[publish]`**——兜底。只有 hook 被明确拒绝（HTTP 401/403/404/405/410）时，日批才会推这种提交。
++
++其余一切 push（机器人自动合库、补丁应用、回执、文档、选题队列）都会被 `netlify.toml` 的 `ignore` 跳过，**不消耗额度**。退出码是反的：`exit 0` = 跳过，`exit 1` = 继续构建。
++
++同一份 `netlify.toml` 放在仓库根和站点目录两处，base 设在哪边都能生效。
++
++## 想立刻上线
++
++跑 `daily-release` 工作流，把 `verify_only` 取消、把 `force_publish` 勾上。它跳过件数门槛，但**仍然占当天两次之一**；当天已发满两次就不发了。
++
++## 回执里怎么核对
++
++`data/review/daily/<北京日期>.json`：
++
++- `runs[].stage = fire` + `action ∈ {hook, push-fallback, dispatch-unknown}` 记一次已用
++- `runs[].observedProduction`（真实观测到的正式部署）与 fire 次数取**大值**，不重复计
++- `runs[].budget = { used, limit, left }`
++- `runs[].pending = { cards, articles, classics }`
++
++决策值：`trigger`（发）、`no-change`（线上已一致）、`hold-thin`（件数不够，攒着）、`budget-exhausted`（今天两次用完了）、`hold-unreadable`（线上读不到且今天已发过，不重复发）、`verify-only`（手动只核对）。
++
++## 事故对照
++
++2026-12-09 / 12-10 两次额度被烧，都是**非日批的 push 触发了自动构建**（合并提交没带 `[skip netlify]`、撤图脚本推送漏带标记）。闸门上线后这类 push 一律跳过；`[skip netlify]` 继续作为双保险保留。
+diff --git a/netlify.toml b/netlify.toml
+new file mode 100644
+index 0000000..6bca6f5
+--- /dev/null
++++ b/netlify.toml
+@@ -0,0 +1,12 @@
++# Aiva 上线闸门：只有被批准的那一次才构建，其余 push 一律跳过（跳过不消耗额度）。
++#
++# 允许构建的两种情形：
++#   1) Build Hook 触发 —— INCOMING_HOOK_TITLE 有值。这是 daily-release 唯一正式通道。
++#   2) 提交说明里带 [publish] —— Hook 被拒时的兜底提交，由 daily-release 自己写。
++#
++# 其余任何 push（机器人自动合库、补丁应用、回执提交、人工改文档）都会退出 0 = 跳过。
++# 注意 Netlify 的退出码是反直觉的：exit 0 = 跳过，exit 1 = 继续构建。
++# 同一份内容也放在站点目录，避免 base 设成站点目录时读不到。
++
++[build]
++ignore = 'if [ -n "$INCOMING_HOOK_TITLE" ]; then exit 1; fi; if git log -1 --pretty=%B | grep -qF "[publish]"; then exit 1; fi; exit 0'
+diff --git a/scripts/daily-release.mjs b/scripts/daily-release.mjs
+index b91b898..255e23e 100644
+--- a/scripts/daily-release.mjs
++++ b/scripts/daily-release.mjs
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env node
+ /**
+- * 日批发布：在北京时间当天按回执保留唯一的一次发布机会。
++ * 日批发布：北京时间当天最多两次上线，且待上线件数需达到门槛（默认 6 件）。
+  * --plan  写决策；--wait  检查读者实际看到的版本；--check-receipt  缺回执时失败。
+  * action: trigger 必须由工作流先持久化再发请求，未知结果不重复触发。
++ * 额度按当日回执里的 fire 记录和观测到的正式部署取大值；检查本身不花额度。
+  */
+ import fsp from 'node:fs/promises';
+ import path from 'node:path';
+@@ -31,6 +32,7 @@ export function runContext(env = process.env, now = Date.now()) {
+     runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
+     mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
+     verifyOnly: env.RELEASE_VERIFY_ONLY === 'true',
++    forcePublish: env.RELEASE_FORCE_PUBLISH === 'true',
+   };
+ }
+ 
+@@ -71,8 +73,7 @@ export function hasPlanningReceipt(receipt, context = {}) {
+   if (!Array.isArray(receipt?.runs) || !(receipt.runs.some((r) => r.stage === 'plan') ||
+       observedProductionDeploys(receipt, receipt.date).length)) return false;
+   if (!context.runId) return true;
+-  return receipt.runs.some((r) => r.runId === context.runId && r.attempt === context.attempt &&
+-    (r.stage === 'plan' || (r.stage === 'verify' && r.action === 'already-ran')));
++  return receipt.runs.some((r) => r.runId === context.runId && r.attempt === context.attempt);
+ }
+ 
+ async function readLocal() { return summarize(JSON.parse(await fsp.readFile(RUNTIME, 'utf8'))); }
+@@ -118,51 +119,99 @@ function stamp(ctx) {
+   return { at: beijingNow(), slot: ctx.slot, runId: ctx.runId, attempt: ctx.attempt };
+ }
+ 
++/** 每天最多上线两次；额度按北京时间当日回执计，不跨日结转。 */
++export const MAX_PUBLISHES_PER_DAY = 2;
++/** 「大量内容待上线」门槛：净新增读者可见件数（卡 + 文 + 经典）。 */
++export const MIN_PENDING_ITEMS = 6;
++
++const PUBLISH_FIRE_ACTIONS = ['hook', 'push-fallback', 'dispatch-unknown'];
++
++/** 当日已用掉几次发布额度：钩子触发记录与实际观测到的正式部署取大值，不重复计。 */
++export function publishBudget(receipt, date) {
++  const observed = observedProductionDeploys(receipt, date).length;
++  const fires = (Array.isArray(receipt?.runs) ? receipt.runs : [])
++    .filter((r) => r?.stage === 'fire' && PUBLISH_FIRE_ACTIONS.includes(r.action)).length;
++  const used = Math.max(observed, fires);
++  return { used, limit: MAX_PUBLISHES_PER_DAY, left: Math.max(0, MAX_PUBLISHES_PER_DAY - used) };
++}
++
++/** 主库相对线上净新增的读者可见件数；线上少于多的差额不计负。 */
++export function pendingDelta(main, live) {
++  const collections = ['cards', 'articles', 'classics'];
++  const per = {};
++  let total = 0;
++  for (const key of collections) {
++    const a = main?.[key];
++    const b = live?.[key];
++    per[key] = Number.isFinite(a) && Number.isFinite(b) ? a - b : null;
++    if (per[key] > 0) total += per[key];
++  }
++  return { per, total };
++}
++
+ export async function plan({
+   ctx = runContext(), getLocal = readLocal, getLive = readLive,
+   getReceipt = readReceipt, save = writeReceipt, output = emit,
+   hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK),
+ } = {}) {
+   const receipt = (await getReceipt(ctx.date)) || { date: ctx.date, runs: [] };
+-  // 优先识别终态：即使线上现在一致、不可读或主库又变了，也不发第二次。
++  const budget = publishBudget(receipt, ctx.date);
+   const observed = observedProductionDeploys(receipt, ctx.date);
+-  const already = receipt.runs.some((r) => r.action === 'trigger') || observed.length > 0;
+-  let local, live, err;
+-  if (already) {
+-    const [loc, remote] = await Promise.allSettled([getLocal(), getLive()]);
+-    if (loc.status === 'fulfilled') local = loc.value;
+-    if (remote.status === 'fulfilled') live = remote.value;
+-    err = [loc, remote].filter((r) => r.status === 'rejected')
+-      .map((r) => String(r.reason?.message || r.reason)).join('; ');
+-  } else {
+-    [local, live] = await Promise.all([getLocal(), getLive()]);
+-  }
+-  const same = local && live ? local.fp === live.fp : null;
++  // 线上读不到不再算致命错误：能读就比对，读不到就按额度与已用次数判断。
++  const [loc, remote] = await Promise.allSettled([getLocal(), getLive()]);
++  if (loc.status === 'rejected') throw loc.reason;
++  const local = loc.value;
++  const live = remote.status === 'fulfilled' ? remote.value : null;
++  const err = remote.status === 'rejected' ? String(remote.reason?.message || remote.reason) : '';
++  const same = live ? local.fp === live.fp : null;
++  const pending = live ? pendingDelta(local.counts, live.counts) : null;
++
+   let action, method = 'none', reason;
+-  if (already) {
+-    action = 'already-ran'; reason = observed.length
+-      ? 'Netlify 已有当日正式发布，只核对，不重复部署'
+-      : '当天已有 trigger，只核对，不重复部署';
++  if (budget.left <= 0) {
++    action = 'budget-exhausted';
++    reason = `当日已发布 ${budget.used} 次，达到上限 ${budget.limit}，剩余时段只核对`;
++  } else if (!live) {
++    if (budget.used > 0) {
++      action = 'hold-unreadable';
++      reason = '线上运行库读不到，且当天已发过，先等下一个时段，避免重复消耗额度';
++    } else if (ctx.verifyOnly) {
++      action = 'verify-only'; reason = '手动只核对模式：线上不可读，不部署';
++    } else {
++      action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
++      reason = '线上运行库不可读（站点停摆或未发布），先发一次恢复可见性';
++    }
+   } else if (same === true) {
+-    action = 'no-change'; reason = '线上与主库一致；后续槽位仍可重新判断';
+-  } else if (ctx.verifyOnly) {
++    action = 'no-change'; reason = '线上与主库一致，不消耗额度；后续槽位仍可重新判断';
++  } else if (ctx.verifyOnly && !ctx.forcePublish) {
+     action = 'verify-only'; reason = '手动只核对模式：发现差异但不部署';
+-  } else {
++  } else if (ctx.forcePublish) {
++    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
++    reason = '手动强制发布：跳过件数门槛，但仍受每日 ' + budget.limit + ' 次上限约束';
++  } else if (pending && pending.total >= MIN_PENDING_ITEMS) {
+     action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
+-    reason = '主库与线上不一致；持久化 trigger 后执行一次';
++    reason = `待上线 ${pending.total} 件，达到门槛 ${MIN_PENDING_ITEMS} 件`;
++  } else if (pending && pending.total === 0) {
++    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
++    reason = '件数未变但已有正文/图片修订，发一次让线上跟上';
++  } else {
++    action = 'hold-thin';
++    reason = `待上线仅 ${pending?.total ?? 0} 件，未到 ${MIN_PENDING_ITEMS} 件门槛，攒够再发`;
+   }
+ 
+-  if (local) receipt.main = { counts: local.counts, fp: local.fp };
++  receipt.main = { counts: local.counts, fp: local.fp };
+   if (ctx.mainSha) receipt.mainSha = ctx.mainSha;
+   receipt.runs.push({
+-    ...stamp(ctx), stage: already ? 'verify' : 'plan', action, method, reason, hookConfigured,
++    ...stamp(ctx), stage: action === 'verify-only' ? 'verify' : 'plan', action, method, reason,
++    hookConfigured, budget, pending: pending?.per ?? null,
+     live: live?.counts ?? null, liveFp: live?.fp ?? null, ...(err ? { error: err } : {}),
+     ...(observed.length ? { observedDeployIds: observed.map(({ deployId }) => deployId) } : {}),
+   });
+   await save(ctx.date, receipt);
+   console.log('决定 ' + action + ' / ' + method + ' / ' + ctx.slot + '：' + reason);
+   const result = { action, method, same: same ?? 'unknown', date: ctx.date, slot: ctx.slot, hookConfigured,
+-    mainCounts: JSON.stringify(local?.counts ?? null), liveCounts: JSON.stringify(live?.counts ?? null) };
++    mainCounts: JSON.stringify(local?.counts ?? null), liveCounts: JSON.stringify(live?.counts ?? null),
++    publishedToday: budget.used, publishLimit: budget.limit,
++    pendingItems: pending ? pending.total : 'unknown' };
+   await output(result);
+   return result;
+ }
+diff --git a/scripts/tests/daily-release.test.mjs b/scripts/tests/daily-release.test.mjs
+index 51f5001..29270f9 100644
+--- a/scripts/tests/daily-release.test.mjs
++++ b/scripts/tests/daily-release.test.mjs
+@@ -12,10 +12,13 @@ const push = await readFile(new URL('scripts/daily-release-push.sh', repo), 'utf
+ const snapshot = ids => summarize({ cards: ids.map(id => ({ id })), articles: [], classics: [] });
+ const previous = { stage: 'plan', action: 'no-change', slot: 'cron-19', runId: '99', attempt: '1' };
+ 
+-async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext, observedProduction = [] } = {}) {
++const fired = (extra = {}) => ({ ...previous, stage: 'fire', action: 'hook', ...extra });
++
++async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext,
++  observedProduction = [], items = 2 } = {}) {
+   const receipt = { date: day, runs: [...runs], observedProduction };
+-  const local = snapshot(['x', 'y']);
+-  const live = same ? local : snapshot(['x']);
++  const local = snapshot(Array.from({ length: items }, (_, i) => 'c' + i));
++  const live = same ? local : snapshot(['c0']);
+   const decision = await plan({
+     ctx, getLocal: async () => local,
+     getLive: async () => { if (liveFails) throw new Error('offline'); return live; },
+@@ -36,24 +39,40 @@ test('北京跨日按 +08；三个 cron 和手动态正确落 slot', () => {
+   assert.throws(() => runContext({ RELEASE_DATE: '2026-02-30' }, now), /非法/);
+ });
+ 
+-test('早间 no-change 不关当天额度，发现差异时要 trigger', async () => {
+-  const { decision, receipt } = await runPlan({ runs: [previous] });
++test('攒够 6 件才发；差一件就 hold-thin，不关当天额度', async () => {
++  const { decision, receipt } = await runPlan({ runs: [previous], items: 7 });
+   assert.equal(decision.action, 'trigger');
++  assert.equal(decision.publishedToday, 0);
++  assert.equal(decision.pendingItems, 6);
+   assert.equal(receipt.runs.at(-1).stage, 'plan');
+   assert.equal(receipt.runs.at(-1).slot, 'cron-03');
++  assert.deepEqual(receipt.runs.at(-1).pending, { cards: 6, articles: 0, classics: 0 });
+   assert.deepEqual(receipt.runs.at(-1).live, { cards: 1, articles: 0, classics: 0 });
++  const thin = await runPlan({ runs: [previous], items: 6 });
++  assert.equal(thin.decision.action, 'hold-thin');
++  assert.equal(thin.decision.method, 'none');
++  assert.equal(thin.decision.pendingItems, 5);
+ });
+ 
+-test('已有 trigger 时新差异、相同、或者线上临时不可达都只记 already-ran', async () => {
+-  const runs = [{ ...previous, action: 'trigger' }];
+-  for (const extra of [{}, { same: true }, { liveFails: true }]) {
+-    const { decision, receipt } = await runPlan({ runs, ...extra });
+-    assert.equal(decision.action, 'already-ran');
++test('当天发过一次后仍可发第二次；发满两次或发过但线上读不到都不再发', async () => {
++  const once = [{ ...previous, action: 'trigger' }, fired()];
++  const second = await runPlan({ runs: once, items: 7 });
++  assert.equal(second.decision.action, 'trigger');
++  assert.equal(second.decision.publishedToday, 1);
++  assert.equal(second.decision.publishLimit, 2);
++
++  const twice = [...once, { ...previous, action: 'trigger' }, fired({ runId: '101' })];
++  for (const extra of [{ items: 7 }, { same: true }, { liveFails: true }]) {
++    const { decision, receipt } = await runPlan({ runs: twice, ...extra });
++    assert.equal(decision.action, 'budget-exhausted');
+     assert.equal(decision.method, 'none');
+-    assert.equal(receipt.runs.at(-1).stage, 'verify');
+-    assert.equal(receipt.runs.at(-1).action, 'already-ran');
+-    assert.equal(receipt.runs.filter(r => r.action === 'trigger').length, 1);
++    assert.equal(receipt.runs.at(-1).action, 'budget-exhausted');
++    assert.equal(receipt.runs.filter(r => r.action === 'trigger').length, 2);
+   }
++
++  const blind = await runPlan({ runs: once, liveFails: true, items: 9 });
++  assert.equal(blind.decision.action, 'hold-unreadable');
++  assert.equal(blind.decision.method, 'none');
+ });
+ 
+ test('默认人工核对不会在差异时消费发布额度', async () => {
+@@ -167,12 +186,12 @@ test('JSON 字段顺序和空白不会误触发；内容数组顺序变化会计
+   assert.notEqual(summarize(before).fp, summarize(after).fp);
+ });
+ 
+-test('日批对同一 ID 的实质变更触发，完全相同无动作，已有触发不重复', async () => {
++test('件数不变但正文/图片修订要发一次，完全相同不发，额度用完不发', async () => {
+   const local = summarize({ cards: [{ id: 'same', image: '/new.webp' }], articles: [], classics: [] });
+   const changed = summarize({ cards: [{ id: 'same', image: '/old.webp' }], articles: [], classics: [] });
+   for (const [live, runs, expected] of [
+     [changed, [], 'trigger'], [local, [], 'no-change'],
+-    [changed, [{ ...previous, action: 'trigger' }], 'already-ran'],
++    [changed, [{ ...previous, action: 'trigger' }, fired(), fired({ runId: '101' })], 'budget-exhausted'],
+   ]) {
+     const decision = await plan({
+       ctx: baseContext, getLocal: async () => local, getLive: async () => live,
+@@ -216,10 +235,11 @@ test('候选预检：两份文件齐全跳过；单份缺失补写；已有损
+ 
+ const observed = { provider: 'netlify', deployId: 'a'.repeat(24), siteId: 'a8ccd269-2e61-4be2-8a8d-3de338985b56', commitRef: 'b'.repeat(40), context: 'production', state: 'ready', publishedAt: '2026-12-09T06:03:34.654Z' };
+ 
+-test('存在真实当日线上部署：不生成 trigger，且首次只核对也有有效回执', async () => {
++test('真实当日线上部署计入当日额度，只核对也有有效回执', async () => {
+   for (const liveFails of [false, true]) {
+     const { decision, receipt } = await runPlan({ observedProduction: [observed], liveFails });
+-    assert.equal(decision.action, 'already-ran');
++    assert.equal(decision.publishedToday, 1);
++    assert.equal(decision.publishLimit, 2);
+     assert.equal(decision.method, 'none');
+     assert.deepEqual(receipt.runs.at(-1).observedDeployIds, [observed.deployId]);
+     assert.ok(!receipt.runs.some((r) => r.action === 'trigger'));
+@@ -229,12 +249,27 @@ test('存在真实当日线上部署：不生成 trigger，且首次只核对也
+ 
+ test('昨天、预览、失败、其他站和伪造格式均不消费当日额度', async () => {
+   for (const change of [{ publishedAt: '2026-12-08T15:59:59Z' }, { context: 'deploy-preview' }, { state: 'error' }, { siteId: 'other' }, { deployId: 'fake' }, { publishedAt: 'invalidZ' }]) {
+-    const { decision, receipt } = await runPlan({ observedProduction: [{ ...observed, ...change }] });
++    const { decision, receipt } = await runPlan({ observedProduction: [{ ...observed, ...change }], items: 8 });
+     assert.equal(decision.action, 'trigger');
++    assert.equal(decision.publishedToday, 0);
+     assert.equal(observedProductionDeploys(receipt, day).length, 0);
+   }
+ });
+ 
++test('上线闸门：push 被 netlify ignore 跳过，只有 hook 与 [publish] 能构建', async () => {
++  const tomls = ['netlify.toml', 'copy-of-hardwaremind-ai---global-decision-platform (3)/netlify.toml'];
++  for (const file of tomls) {
++    const toml = await readFile(new URL(file, repo), 'utf8');
++    assert.match(toml, /INCOMING_HOOK_TITLE/);
++    assert.match(toml, /\[publish\]/);
++    assert.match(toml, /exit 0/);
++  }
++  assert.doesNotMatch(yaml, /\[daily-release\]/);
++  assert.match(yaml, /--allow-empty -m "release: 日批 \$RELEASE_DATE \[publish\]"/);
++  assert.match(yaml, /force_publish:/);
++  assert.match(yaml, /RELEASE_FORCE_PUBLISH:/);
++});
++
+ test('经典配图工作流提交自托管图和运行库，不触发 Netlify', async () => {
+   const classic = await readFile(new URL('.github/workflows/fix-classic-image.yml', repo), 'utf8');
+   assert.match(classic, /if: github.ref == 'refs\/heads\/main'/);
