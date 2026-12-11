@@ -1,7 +1,7 @@
 name: daily-release
 
 # 三个北京时间时段共用一个串行组。安装或修改工作流不会触发发布。
-# 先把 trigger 回执写进主库再触发；未知结果不重复请求。
+# 预算：每天最多两次上线，且待上线件数达到门槛才发；先把 trigger 回执写进主库再触发。
 on:
   schedule:
     - cron: '0 3 * * *'   # 北京 11:00
@@ -14,6 +14,11 @@ on:
         type: boolean
         required: false
         default: true
+      force_publish:
+        description: '立刻上线一次：跳过件数门槛，仍受每日两次上限约束'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: daily-release
@@ -32,6 +37,7 @@ jobs:
     env:
       RELEASE_SCHEDULE: ${{ github.event.schedule }}
       RELEASE_VERIFY_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_only }}
+      RELEASE_FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.force_publish }}
     outputs:
       date: ${{ steps.pin.outputs.date }}
       main_counts: ${{ steps.plan.outputs.mainCounts }}
@@ -85,6 +91,10 @@ jobs:
           METHOD: ${{ steps.plan.outputs.method }}
           HOOK: ${{ steps.plan.outputs.hookConfigured }}
           SAME: ${{ steps.plan.outputs.same }}
+          PUBLISHED: ${{ steps.plan.outputs.publishedToday }}
+          LIMIT: ${{ steps.plan.outputs.publishLimit }}
+          PENDING: ${{ steps.plan.outputs.pendingItems }}
+          MIN_PENDING: 6
         run: |
           {
             echo "### 日批发布 $DAY"
@@ -95,9 +105,11 @@ jobs:
             echo "| 决策 | $ACTION / $METHOD |"
             echo "| Hook 已配置 | $HOOK |"
             echo "| 主库与线上一致 | $SAME |"
+            echo "| 当日已发次数 / 上限 | $PUBLISHED / $LIMIT |"
+            echo "| 待上线件数（门槛 ${MIN_PENDING}） | $PENDING |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 触发部署（保留唯一触发机会）
+      - name: 触发部署（计入当日发布预算）
         id: fire
         if: steps.plan.outputs.action == 'trigger'
         env:
@@ -121,7 +133,7 @@ jobs:
                   node scripts/daily-release.mjs --record-fire hook
                   exit 0 ;;
                 401|403|404|405|410)
-                  echo "::warning::Hook 明确未接受（HTTP $code），回退一次提交" ;;
+                  echo "::warning::Hook 明确未接受（HTTP $code），回退一次带 [publish] 标记的提交（这是唯一能穿透 ignore 的 push）" ;;
                 *)
                   node scripts/daily-release.mjs --record-fire dispatch-unknown
                   echo "::error::Hook 未确认接受（HTTP $code），防止重复部署，不再回退"
@@ -133,7 +145,7 @@ jobs:
               exit 1
             fi
           fi
-          git commit --allow-empty -m "release: 日批 $RELEASE_DATE [daily-release]"
+          git commit --allow-empty -m "release: 日批 $RELEASE_DATE [publish]"
           push_main_with_retry
           node scripts/daily-release.mjs --record-fire push-fallback
 
