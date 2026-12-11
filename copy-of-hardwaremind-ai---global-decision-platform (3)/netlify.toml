@@ -1,0 +1,12 @@
+# Aiva 上线闸门：只有被批准的那一次才构建，其余 push 一律跳过（跳过不消耗额度）。
+#
+# 允许构建的两种情形：
+#   1) Build Hook 触发 —— INCOMING_HOOK_TITLE 有值。这是 daily-release 唯一正式通道。
+#   2) 提交说明里带 [publish] —— Hook 被拒时的兜底提交，由 daily-release 自己写。
+#
+# 其余任何 push（机器人自动合库、补丁应用、回执提交、人工改文档）都会退出 0 = 跳过。
+# 注意 Netlify 的退出码是反直觉的：exit 0 = 跳过，exit 1 = 继续构建。
+# 同一份内容也放在站点目录，避免 base 设成站点目录时读不到。
+
+[build]
+ignore = 'if [ -n "$INCOMING_HOOK_TITLE" ]; then exit 1; fi; if git log -1 --pretty=%B | grep -qF "[publish]"; then exit 1; fi; exit 0'

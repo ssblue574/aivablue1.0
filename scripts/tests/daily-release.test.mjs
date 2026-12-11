@@ -12,10 +12,13 @@ const push = await readFile(new URL('scripts/daily-release-push.sh', repo), 'utf
 const snapshot = ids => summarize({ cards: ids.map(id => ({ id })), articles: [], classics: [] });
 const previous = { stage: 'plan', action: 'no-change', slot: 'cron-19', runId: '99', attempt: '1' };
 
-async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext, observedProduction = [] } = {}) {
+const fired = (extra = {}) => ({ ...previous, stage: 'fire', action: 'hook', ...extra });
+
+async function runPlan({ runs = [], liveFails = false, same = false, ctx = baseContext,
+  observedProduction = [], items = 2 } = {}) {
   const receipt = { date: day, runs: [...runs], observedProduction };
-  const local = snapshot(['x', 'y']);
-  const live = same ? local : snapshot(['x']);
+  const local = snapshot(Array.from({ length: items }, (_, i) => 'c' + i));
+  const live = same ? local : snapshot(['c0']);
   const decision = await plan({
     ctx, getLocal: async () => local,
     getLive: async () => { if (liveFails) throw new Error('offline'); return live; },
@@ -36,24 +39,40 @@ test('北京跨日按 +08；三个 cron 和手动态正确落 slot', () => {
   assert.throws(() => runContext({ RELEASE_DATE: '2026-02-30' }, now), /非法/);
 });
 
-test('早间 no-change 不关当天额度，发现差异时要 trigger', async () => {
-  const { decision, receipt } = await runPlan({ runs: [previous] });
+test('攒够 6 件才发；差一件就 hold-thin，不关当天额度', async () => {
+  const { decision, receipt } = await runPlan({ runs: [previous], items: 7 });
   assert.equal(decision.action, 'trigger');
+  assert.equal(decision.publishedToday, 0);
+  assert.equal(decision.pendingItems, 6);
   assert.equal(receipt.runs.at(-1).stage, 'plan');
   assert.equal(receipt.runs.at(-1).slot, 'cron-03');
+  assert.deepEqual(receipt.runs.at(-1).pending, { cards: 6, articles: 0, classics: 0 });
   assert.deepEqual(receipt.runs.at(-1).live, { cards: 1, articles: 0, classics: 0 });
+  const thin = await runPlan({ runs: [previous], items: 6 });
+  assert.equal(thin.decision.action, 'hold-thin');
+  assert.equal(thin.decision.method, 'none');
+  assert.equal(thin.decision.pendingItems, 5);
 });
 
-test('已有 trigger 时新差异、相同、或者线上临时不可达都只记 already-ran', async () => {
-  const runs = [{ ...previous, action: 'trigger' }];
-  for (const extra of [{}, { same: true }, { liveFails: true }]) {
-    const { decision, receipt } = await runPlan({ runs, ...extra });
-    assert.equal(decision.action, 'already-ran');
+test('当天发过一次后仍可发第二次；发满两次或发过但线上读不到都不再发', async () => {
+  const once = [{ ...previous, action: 'trigger' }, fired()];
+  const second = await runPlan({ runs: once, items: 7 });
+  assert.equal(second.decision.action, 'trigger');
+  assert.equal(second.decision.publishedToday, 1);
+  assert.equal(second.decision.publishLimit, 2);
+
+  const twice = [...once, { ...previous, action: 'trigger' }, fired({ runId: '101' })];
+  for (const extra of [{ items: 7 }, { same: true }, { liveFails: true }]) {
+    const { decision, receipt } = await runPlan({ runs: twice, ...extra });
+    assert.equal(decision.action, 'budget-exhausted');
     assert.equal(decision.method, 'none');
-    assert.equal(receipt.runs.at(-1).stage, 'verify');
-    assert.equal(receipt.runs.at(-1).action, 'already-ran');
-    assert.equal(receipt.runs.filter(r => r.action === 'trigger').length, 1);
+    assert.equal(receipt.runs.at(-1).action, 'budget-exhausted');
+    assert.equal(receipt.runs.filter(r => r.action === 'trigger').length, 2);
   }
+
+  const blind = await runPlan({ runs: once, liveFails: true, items: 9 });
+  assert.equal(blind.decision.action, 'hold-unreadable');
+  assert.equal(blind.decision.method, 'none');
 });
 
 test('默认人工核对不会在差异时消费发布额度', async () => {
@@ -167,12 +186,12 @@ test('JSON 字段顺序和空白不会误触发；内容数组顺序变化会计
   assert.notEqual(summarize(before).fp, summarize(after).fp);
 });
 
-test('日批对同一 ID 的实质变更触发，完全相同无动作，已有触发不重复', async () => {
+test('件数不变但正文/图片修订要发一次，完全相同不发，额度用完不发', async () => {
   const local = summarize({ cards: [{ id: 'same', image: '/new.webp' }], articles: [], classics: [] });
   const changed = summarize({ cards: [{ id: 'same', image: '/old.webp' }], articles: [], classics: [] });
   for (const [live, runs, expected] of [
     [changed, [], 'trigger'], [local, [], 'no-change'],
-    [changed, [{ ...previous, action: 'trigger' }], 'already-ran'],
+    [changed, [{ ...previous, action: 'trigger' }, fired(), fired({ runId: '101' })], 'budget-exhausted'],
   ]) {
     const decision = await plan({
       ctx: baseContext, getLocal: async () => local, getLive: async () => live,
@@ -216,10 +235,11 @@ test('候选预检：两份文件齐全跳过；单份缺失补写；已有损�
 
 const observed = { provider: 'netlify', deployId: 'a'.repeat(24), siteId: 'a8ccd269-2e61-4be2-8a8d-3de338985b56', commitRef: 'b'.repeat(40), context: 'production', state: 'ready', publishedAt: '2026-12-09T06:03:34.654Z' };
 
-test('存在真实当日线上部署：不生成 trigger，且首次只核对也有有效回执', async () => {
+test('真实当日线上部署计入当日额度，只核对也有有效回执', async () => {
   for (const liveFails of [false, true]) {
     const { decision, receipt } = await runPlan({ observedProduction: [observed], liveFails });
-    assert.equal(decision.action, 'already-ran');
+    assert.equal(decision.publishedToday, 1);
+    assert.equal(decision.publishLimit, 2);
     assert.equal(decision.method, 'none');
     assert.deepEqual(receipt.runs.at(-1).observedDeployIds, [observed.deployId]);
     assert.ok(!receipt.runs.some((r) => r.action === 'trigger'));
@@ -229,10 +249,25 @@ test('存在真实当日线上部署：不生成 trigger，且首次只核对也
 
 test('昨天、预览、失败、其他站和伪造格式均不消费当日额度', async () => {
   for (const change of [{ publishedAt: '2026-12-08T15:59:59Z' }, { context: 'deploy-preview' }, { state: 'error' }, { siteId: 'other' }, { deployId: 'fake' }, { publishedAt: 'invalidZ' }]) {
-    const { decision, receipt } = await runPlan({ observedProduction: [{ ...observed, ...change }] });
+    const { decision, receipt } = await runPlan({ observedProduction: [{ ...observed, ...change }], items: 8 });
     assert.equal(decision.action, 'trigger');
+    assert.equal(decision.publishedToday, 0);
     assert.equal(observedProductionDeploys(receipt, day).length, 0);
   }
+});
+
+test('上线闸门：push 被 netlify ignore 跳过，只有 hook 与 [publish] 能构建', async () => {
+  const tomls = ['netlify.toml', 'copy-of-hardwaremind-ai---global-decision-platform (3)/netlify.toml'];
+  for (const file of tomls) {
+    const toml = await readFile(new URL(file, repo), 'utf8');
+    assert.match(toml, /INCOMING_HOOK_TITLE/);
+    assert.match(toml, /\[publish\]/);
+    assert.match(toml, /exit 0/);
+  }
+  assert.doesNotMatch(yaml, /\[daily-release\]/);
+  assert.match(yaml, /--allow-empty -m "release: 日批 \$RELEASE_DATE \[publish\]"/);
+  assert.match(yaml, /force_publish:/);
+  assert.match(yaml, /RELEASE_FORCE_PUBLISH:/);
 });
 
 test('经典配图工作流提交自托管图和运行库，不触发 Netlify', async () => {

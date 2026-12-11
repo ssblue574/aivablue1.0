@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * 日批发布：在北京时间当天按回执保留唯一的一次发布机会。
+ * 日批发布：北京时间当天最多两次上线，且待上线件数需达到门槛（默认 6 件）。
  * --plan  写决策；--wait  检查读者实际看到的版本；--check-receipt  缺回执时失败。
  * action: trigger 必须由工作流先持久化再发请求，未知结果不重复触发。
+ * 额度按当日回执里的 fire 记录和观测到的正式部署取大值；检查本身不花额度。
  */
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -31,6 +32,7 @@ export function runContext(env = process.env, now = Date.now()) {
     runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
     mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
     verifyOnly: env.RELEASE_VERIFY_ONLY === 'true',
+    forcePublish: env.RELEASE_FORCE_PUBLISH === 'true',
   };
 }
 
@@ -71,8 +73,7 @@ export function hasPlanningReceipt(receipt, context = {}) {
   if (!Array.isArray(receipt?.runs) || !(receipt.runs.some((r) => r.stage === 'plan') ||
       observedProductionDeploys(receipt, receipt.date).length)) return false;
   if (!context.runId) return true;
-  return receipt.runs.some((r) => r.runId === context.runId && r.attempt === context.attempt &&
-    (r.stage === 'plan' || (r.stage === 'verify' && r.action === 'already-ran')));
+  return receipt.runs.some((r) => r.runId === context.runId && r.attempt === context.attempt);
 }
 
 async function readLocal() { return summarize(JSON.parse(await fsp.readFile(RUNTIME, 'utf8'))); }
@@ -118,51 +119,99 @@ function stamp(ctx) {
   return { at: beijingNow(), slot: ctx.slot, runId: ctx.runId, attempt: ctx.attempt };
 }
 
+/** 每天最多上线两次；额度按北京时间当日回执计，不跨日结转。 */
+export const MAX_PUBLISHES_PER_DAY = 2;
+/** 「大量内容待上线」门槛：净新增读者可见件数（卡 + 文 + 经典）。 */
+export const MIN_PENDING_ITEMS = 6;
+
+const PUBLISH_FIRE_ACTIONS = ['hook', 'push-fallback', 'dispatch-unknown'];
+
+/** 当日已用掉几次发布额度：钩子触发记录与实际观测到的正式部署取大值，不重复计。 */
+export function publishBudget(receipt, date) {
+  const observed = observedProductionDeploys(receipt, date).length;
+  const fires = (Array.isArray(receipt?.runs) ? receipt.runs : [])
+    .filter((r) => r?.stage === 'fire' && PUBLISH_FIRE_ACTIONS.includes(r.action)).length;
+  const used = Math.max(observed, fires);
+  return { used, limit: MAX_PUBLISHES_PER_DAY, left: Math.max(0, MAX_PUBLISHES_PER_DAY - used) };
+}
+
+/** 主库相对线上净新增的读者可见件数；线上少于多的差额不计负。 */
+export function pendingDelta(main, live) {
+  const collections = ['cards', 'articles', 'classics'];
+  const per = {};
+  let total = 0;
+  for (const key of collections) {
+    const a = main?.[key];
+    const b = live?.[key];
+    per[key] = Number.isFinite(a) && Number.isFinite(b) ? a - b : null;
+    if (per[key] > 0) total += per[key];
+  }
+  return { per, total };
+}
+
 export async function plan({
   ctx = runContext(), getLocal = readLocal, getLive = readLive,
   getReceipt = readReceipt, save = writeReceipt, output = emit,
   hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK),
 } = {}) {
   const receipt = (await getReceipt(ctx.date)) || { date: ctx.date, runs: [] };
-  // 优先识别终态：即使线上现在一致、不可读或主库又变了，也不发第二次。
+  const budget = publishBudget(receipt, ctx.date);
   const observed = observedProductionDeploys(receipt, ctx.date);
-  const already = receipt.runs.some((r) => r.action === 'trigger') || observed.length > 0;
-  let local, live, err;
-  if (already) {
-    const [loc, remote] = await Promise.allSettled([getLocal(), getLive()]);
-    if (loc.status === 'fulfilled') local = loc.value;
-    if (remote.status === 'fulfilled') live = remote.value;
-    err = [loc, remote].filter((r) => r.status === 'rejected')
-      .map((r) => String(r.reason?.message || r.reason)).join('; ');
-  } else {
-    [local, live] = await Promise.all([getLocal(), getLive()]);
-  }
-  const same = local && live ? local.fp === live.fp : null;
+  // 线上读不到不再算致命错误：能读就比对，读不到就按额度与已用次数判断。
+  const [loc, remote] = await Promise.allSettled([getLocal(), getLive()]);
+  if (loc.status === 'rejected') throw loc.reason;
+  const local = loc.value;
+  const live = remote.status === 'fulfilled' ? remote.value : null;
+  const err = remote.status === 'rejected' ? String(remote.reason?.message || remote.reason) : '';
+  const same = live ? local.fp === live.fp : null;
+  const pending = live ? pendingDelta(local.counts, live.counts) : null;
+
   let action, method = 'none', reason;
-  if (already) {
-    action = 'already-ran'; reason = observed.length
-      ? 'Netlify 已有当日正式发布，只核对，不重复部署'
-      : '当天已有 trigger，只核对，不重复部署';
+  if (budget.left <= 0) {
+    action = 'budget-exhausted';
+    reason = `当日已发布 ${budget.used} 次，达到上限 ${budget.limit}，剩余时段只核对`;
+  } else if (!live) {
+    if (budget.used > 0) {
+      action = 'hold-unreadable';
+      reason = '线上运行库读不到，且当天已发过，先等下一个时段，避免重复消耗额度';
+    } else if (ctx.verifyOnly) {
+      action = 'verify-only'; reason = '手动只核对模式：线上不可读，不部署';
+    } else {
+      action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
+      reason = '线上运行库不可读（站点停摆或未发布），先发一次恢复可见性';
+    }
   } else if (same === true) {
-    action = 'no-change'; reason = '线上与主库一致；后续槽位仍可重新判断';
-  } else if (ctx.verifyOnly) {
+    action = 'no-change'; reason = '线上与主库一致，不消耗额度；后续槽位仍可重新判断';
+  } else if (ctx.verifyOnly && !ctx.forcePublish) {
     action = 'verify-only'; reason = '手动只核对模式：发现差异但不部署';
-  } else {
+  } else if (ctx.forcePublish) {
     action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
-    reason = '主库与线上不一致；持久化 trigger 后执行一次';
+    reason = '手动强制发布：跳过件数门槛，但仍受每日 ' + budget.limit + ' 次上限约束';
+  } else if (pending && pending.total >= MIN_PENDING_ITEMS) {
+    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
+    reason = `待上线 ${pending.total} 件，达到门槛 ${MIN_PENDING_ITEMS} 件`;
+  } else if (pending && pending.total === 0) {
+    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
+    reason = '件数未变但已有正文/图片修订，发一次让线上跟上';
+  } else {
+    action = 'hold-thin';
+    reason = `待上线仅 ${pending?.total ?? 0} 件，未到 ${MIN_PENDING_ITEMS} 件门槛，攒够再发`;
   }
 
-  if (local) receipt.main = { counts: local.counts, fp: local.fp };
+  receipt.main = { counts: local.counts, fp: local.fp };
   if (ctx.mainSha) receipt.mainSha = ctx.mainSha;
   receipt.runs.push({
-    ...stamp(ctx), stage: already ? 'verify' : 'plan', action, method, reason, hookConfigured,
+    ...stamp(ctx), stage: action === 'verify-only' ? 'verify' : 'plan', action, method, reason,
+    hookConfigured, budget, pending: pending?.per ?? null,
     live: live?.counts ?? null, liveFp: live?.fp ?? null, ...(err ? { error: err } : {}),
     ...(observed.length ? { observedDeployIds: observed.map(({ deployId }) => deployId) } : {}),
   });
   await save(ctx.date, receipt);
   console.log('决定 ' + action + ' / ' + method + ' / ' + ctx.slot + '：' + reason);
   const result = { action, method, same: same ?? 'unknown', date: ctx.date, slot: ctx.slot, hookConfigured,
-    mainCounts: JSON.stringify(local?.counts ?? null), liveCounts: JSON.stringify(live?.counts ?? null) };
+    mainCounts: JSON.stringify(local?.counts ?? null), liveCounts: JSON.stringify(live?.counts ?? null),
+    publishedToday: budget.used, publishLimit: budget.limit,
+    pendingItems: pending ? pending.total : 'unknown' };
   await output(result);
   return result;
 }
