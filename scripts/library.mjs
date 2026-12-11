@@ -22,6 +22,7 @@ const INBOX = path.join(repo, 'data', 'inbox');
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
+const CHECK_IMG = args.includes('--check-images');
 const val = (n) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : undefined; };
 const beijingToday = () => new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 const isHttps = (v) => typeof v === 'string' && /^https:\/\/[^\s]+$/.test(v);
@@ -71,6 +72,25 @@ export function grade(card) {
   return { tier, chars, sections: sec, sources: sources.length, issues };
 }
 
+/** 图片到底取不取得到：GET 一次只看响应类型，不落盘。返回空串表示可用。 */
+const imgCache = new Map();
+async function imageIssue(url) {
+  if (!isHttps(url)) return '';
+  if (imgCache.has(url)) return imgCache.get(url);
+  let out = '';
+  try {
+    const res = await fetch(url, { headers: { accept: 'image/*,*/*;q=0.8' }, signal: AbortSignal.timeout(15000), redirect: 'follow' });
+    const ct = res.headers.get('content-type') ?? '';
+    try { await res.body?.cancel(); } catch { /* ignore */ }
+    if (!res.ok) out = `图不可取（HTTP ${res.status}）`;
+    else if (!/^image\//i.test(ct)) out = `图不可取（非图片 ${ct || '-'}）`;
+  } catch (e) {
+    out = `图不可取（${String(e?.message || e).slice(0, 30)}）`;
+  }
+  imgCache.set(url, out);
+  return out;
+}
+
 async function loadAll() {
   let names = [];
   try { names = (await fsp.readdir(LIB)).filter((n) => n.endsWith('.json')); } catch { return []; }
@@ -88,6 +108,7 @@ async function add() {
   if (!src) throw new Error('需要 --add <card.json>');
   const card = JSON.parse(await fsp.readFile(path.resolve(src), 'utf8'));
   const g = grade(card);
+  if (CHECK_IMG) { const e = await imageIssue(card.imageSourceUrl ?? card.image); if (e) { g.issues.push(e); if (g.tier === 'A') g.tier = 'B'; } }
   await fsp.mkdir(LIB, { recursive: true });
   const out = path.join(LIB, `${card.id ?? 'unnamed'}.json`);
   const payload = { ...card, _library: { tier: g.tier, chars: g.chars, sections: g.sections, sources: g.sources, issues: g.issues, addedAt: new Date().toISOString() } };
@@ -100,6 +121,7 @@ async function gradeAll() {
   const counts = { A: 0, B: 0, C: 0 };
   for (const { file, card } of all) {
     const g = grade(card);
+    if (CHECK_IMG) { const e = await imageIssue(card.imageSourceUrl ?? card.image); if (e) { g.issues.push(e); if (g.tier === 'A') g.tier = 'B'; } }
     counts[g.tier] += 1;
     await fsp.writeFile(file, JSON.stringify({ ...card, _library: { tier: g.tier, chars: g.chars, sections: g.sections, sources: g.sources, issues: g.issues, gradedAt: new Date().toISOString() } }, null, 2) + '\n');
   }
