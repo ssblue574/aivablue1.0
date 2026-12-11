@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-11",
+  "runs": [
+    {
+      "at": "2026-12-11T14:26:32.143+08:00",
+      "slot": "cron-13",
+      "runId": "48728293874",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-thin",
+      "method": "none",
+      "reason": "待上线仅 2 件，未到 6 件门槛，攒够再发",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 0,
+        "articles": 2,
+        "classics": 0
+      },
+      "live": {
+        "cards": 222,
+        "articles": 57,
+        "classics": 61
+      },
+      "liveFp": "ae40ea701d99a808"
+    }
+  ],
+  "main": {
+    "counts": {
+      "cards": 222,
+      "articles": 59,
+      "classics": 61
+    },
+    "fp": "6bd81b3c5eb9298d"
+  },
+  "mainSha": "a63d7290e99b11d3b8f9d17e65e12994e5697bd5"
+}
