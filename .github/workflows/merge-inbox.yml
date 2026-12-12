@@ -5,6 +5,9 @@ name: merge-inbox
 # 没文件时只做一次轻量检查，不装依赖、不提交。
 # 合并提交固定带 [skip netlify]；只有 daily-release 可以在核出真实差异后按日额度发布。
 # push 带重试：与 apply-patch 等其它工作流同时写 main 时，后到者 rebase 后再推，避免一次失手就丢一整天。
+# 来源条数不再写在本文件里：统一读 data/config/capacity.json 的 limits.minSources
+# （资讯 2 / 产品 2 / 经典 1 / 其它 3；改数字只改 capacity.json）。
+# 注意：本仓的推送提交不要带 [skip ci]，否则 GitHub Actions 直接跳过这些工作流。
 
 on:
   push:
