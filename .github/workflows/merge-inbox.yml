@@ -1,6 +1,6 @@
 name: merge-inbox
 
-# data/inbox 一有新文件就先过验收闸门，再合并。
+# data/inbox 一有新文件就先过验收闸门，再合并；data/library 里 A 级的稿子自动转成待审稿。
 # 闸门不过的稿子被挪到 data/inbox/rejected/ 并附 .reason.txt，不会阻断其它合格稿。
 # 没文件时只做一次轻量检查，不装依赖、不提交。
 # 合并提交固定带 [skip netlify]；只有 daily-release 可以在核出真实差异后按日额度发布。
@@ -11,9 +11,11 @@ on:
     paths:
       - 'data/inbox/*.json'
       - 'data/inbox/rejected/*'
+      - 'data/library/*.json'
       - '.github/workflows/merge-inbox.yml'
       - 'scripts/gate-inbox.mjs'
       - 'scripts/stage-approved-inbox.mjs'
+      - 'scripts/library-to-inbox.mjs'
       - 'data/review/approvals.json'
   schedule:
     - cron: '*/30 * * * *'
@@ -40,6 +42,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: 稿库 A 级自动转待审稿（四章→正文四段）
+        run: node scripts/library-to-inbox.mjs || true
 
       - name: 仅把有完整验收凭据的原稿入箱
         run: node scripts/stage-approved-inbox.mjs
@@ -76,12 +81,12 @@ jobs:
           set -euo pipefail
           git config user.name "aiva-bot"
           git config user.email "aiva-bot@users.noreply.github.com"
-          git add -A -- data/inbox data/backup 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json' 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/images/cards'
+          git add -A -- data/inbox data/backup data/library 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json' 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/images/cards'
           if git diff --cached --quiet; then
             echo "没有变更，跳过提交"
             exit 0
           fi
-          git commit -m "content: 自动合并 data/inbox 待审内容 [skip netlify]"
+          git commit -m "content: 稿库A级自动入箱并合并 [skip netlify]"
           for attempt in 1 2 3; do
             if git push; then echo "push ok (attempt $attempt)"; exit 0; fi
             echo "push 被拒，rebase 后重试"
