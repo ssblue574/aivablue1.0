@@ -135,6 +135,33 @@
         "classics": 61
       },
       "liveFp": "dd5afa00beaa0024"
+    },
+    {
+      "at": "2026-12-12T20:16:11.932+08:00",
+      "slot": "manual",
+      "runId": "48973080922",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "no-change",
+      "method": "none",
+      "reason": "线上与主库一致，不消耗额度；后续槽位仍可重新判断",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 6,
+        "left": 6
+      },
+      "pending": {
+        "cards": 0,
+        "articles": 0,
+        "classics": 0
+      },
+      "live": {
+        "cards": 222,
+        "articles": 62,
+        "classics": 61
+      },
+      "liveFp": "dd5afa00beaa0024"
     }
   ],
   "main": {
@@ -145,5 +172,5 @@
     },
     "fp": "dd5afa00beaa0024"
   },
-  "mainSha": "31767b452be3d116857f4f736e4c42d7bf42bd44"
+  "mainSha": "4027e5c479253c2da3772b90d4cdbae5a6cf2ae1"
 }
