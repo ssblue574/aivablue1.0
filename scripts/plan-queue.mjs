@@ -8,8 +8,8 @@
  *   - 时间窗（config.limits.maxAgeDays）
  *   - 来源条数（config.limits.minSources）
  *   - 是否已在运行库（按 id）
- *   - 中国占比不超 config.limits.maxChinaShare
- *   - 同源最多占 config.limits.perHostMax 条
+ *   - 非产品线中国占比不超 config.limits.maxChinaShare（产品线就是国货自有目录，不参与）
+ *   - 同源上限 config.limits.perHostMax（产品线不适用：一家官网几十个机型）
  *   - 按配额取分数最高的若干条
  *
  * 产出 data/queue/plan/<日期>-plan.json；写作线只认里面的 selected。
@@ -133,6 +133,8 @@ async function main() {
     const room = Math.max(0, Math.floor(quota[channel] ?? 0));
     if (!room) continue;
     // 同一家源最多占 perHostMax 条：上限太小时，整条线会被锁死在「来源家数 × 上限」
+    // 产品线例外：一家官网几十个机型，按配额放行
+    const hostCap = channel === 'product' ? room : perHostMax;
     const perHost = {};
     for (const x of pass.filter((y) => y.channel === channel).sort((a, b) => b.score - a.score)) {
       if (perHost._n >= room) {
@@ -140,8 +142,8 @@ async function main() {
         continue;
       }
       const h = hostOf(x.sourceUrls?.[0] ?? '');
-      if ((perHost[h] ?? 0) >= perHostMax) {
-        dropped.push({ id: x.id, channel, reason: `同源上限（${h} 已占 ${perHostMax} 条）` });
+      if ((perHost[h] ?? 0) >= hostCap) {
+        dropped.push({ id: x.id, channel, reason: `同源上限（${h} 已占 ${hostCap} 条）` });
         continue;
       }
       perHost[h] = (perHost[h] ?? 0) + 1;
@@ -150,13 +152,15 @@ async function main() {
     }
   }
 
-  // 中国占比：超了就按分数从低砍
+  // 非产品线的中国占比：超了就按分数从低砍。产品线本身就是国货自有目录，不参与
   const cap = Number(config.limits.maxChinaShare ?? 0.4);
-  let china = selected.filter((x) => x.china).length;
-  while (selected.length && china / selected.length > cap) {
-    const victim = selected.filter((x) => x.china).sort((a, b) => a.score - b.score)[0];
+  const editorial = selected.filter((x) => x.channel !== 'product');
+  let china = editorial.filter((x) => x.china).length;
+  while (editorial.length && china / editorial.length > cap) {
+    const victim = editorial.filter((x) => x.china).sort((a, b) => a.score - b.score)[0];
     if (!victim) break;
     selected.splice(selected.indexOf(victim), 1);
+    editorial.splice(editorial.indexOf(victim), 1);
     rejected.push({ id: victim.id, channel: victim.channel, reason: `中国占比超过 ${Math.round(cap * 100)}%，让位` });
     china -= 1;
   }
