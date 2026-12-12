@@ -267,7 +267,7 @@ function nearCopy(left, right) {
 const stringsFrom = value => Array.isArray(value)
   ? value.map(item => text(item) ? item : object(item) ? item.url : null).filter(text) : [];
 
-export async function sources(entry, { probeSource = probe, cache = new Map() } = {}) {
+export async function sources(entry, { probeSource = probe, cache = new Map(), min = 3 } = {}) {
   const candidates = [entry.sourceUrl, entry.primaryUrl, ...stringsFrom(entry.verifiedSources),
     ...stringsFrom(entry.sourceUrls), ...stringsFrom(entry.sources)].filter(text);
   const unique = new Map();
@@ -301,16 +301,16 @@ export async function sources(entry, { probeSource = probe, cache = new Map() } 
     const primary = normalizeUrl(entry.sourceUrl)?.href;
     const verified = accepted.find(result => result.input === primary);
     if (!verified || imagePolicyIssue({ ...entry, sourceUrl: verified.finalUrl }, { product: true })) {
-      return { pass: false, distinctReadable: accepted.length, required: 3, urls: results,
+      return { pass: false, distinctReadable: accepted.length, required: min, urls: results,
         reason: '官方渲染图的厂商原页未实际读到，或跳转离开了合规厂商原页' };
     }
     const expectedImage = normalizeUrl(entry.imageSourceUrl)?.href;
     if (!expectedImage || !verified.assetLinks?.some(asset => normalizeUrl(asset)?.href === expectedImage)) {
-      return { pass: false, distinctReadable: accepted.length, required: 3, urls: results,
+      return { pass: false, distinctReadable: accepted.length, required: min, urls: results,
         reason: '官方渲染图未与厂商原页公开的分享图匹配' };
     }
   }
-  return { pass: accepted.length >= 3, distinctReadable: accepted.length, required: 3, urls: results };
+  return { pass: accepted.length >= min, distinctReadable: accepted.length, required: min, urls: results };
 }
 
 export async function image(entry, root, { product = category(entry) === 'product', productImages } = {}) {
@@ -422,7 +422,9 @@ async function main() {
     const type = category(entry, target);
     const product = type === 'product' && (entry.channel === 'product' || target?.kind === 'product' ||
       (entry.channel === 'intel' && entry.kind === 'product' && !entry.title && !entry.content));
-    const [A, B] = await Promise.all([sources(effective, { cache }), image(effective, root, { product, productImages })]);
+    // 资讯稿统一按 2 条独立可读来源判定（官方稿本身就是一手的，稿库 A 级也是这个口径）
+    const minSources = effective.channel === 'intel' ? 2 : 3;
+    const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }), image(effective, root, { product, productImages })]);
     const C = schema(effective, type);
     const D = dedupe(entry, targets, seen);
     if (text(entry.id)) seen.add(entry.id);

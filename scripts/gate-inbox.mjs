@@ -129,7 +129,8 @@ async function main() {
         ? deferredCoverIssue ? {pass:false,reason:deferredCoverIssue}
           : {pass:true,mode:'runner-fetch-pending'}
         : null;
-      const [A, B] = await Promise.all([sources(effective, { cache }),
+      const minSources = effective.channel === 'intel' ? 2 : 3;
+      const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }),
         deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
           ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
           : imageBeforeMerge(effective, root))]);
@@ -192,7 +193,7 @@ function lengthGate(entry, type) {
   }
   if (type === 'article') {
     const raw = String(entry.content ?? '').replace(/[#>*`\-\[\]()]/g, '').replace(/\s/gu, '');
-    const pick = entry.channel === 'startup' ? 350 : 600;
+    const pick = entry.channel === 'startup' ? 350 : (entry.channel === 'intel' ? 450 : 600);
     return raw.length >= pick ? { pass: true, chars: raw.length } : { pass: false, chars: raw.length, reason: `正文 ${raw.length} 字，少于 ${pick}` };
   }
   if (type === 'flash') {

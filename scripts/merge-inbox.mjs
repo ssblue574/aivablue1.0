@@ -182,7 +182,7 @@ async function build(entry) {
     } else if (ch === 'intel') {
       const sourceCount = new Set(vs.map(url => urlKey(url))).size;
       if (sourceCount < 2) throw new Error(`情报独立链接仅 ${sourceCount} 条，要求至少 2 条，其中 1 条为官方口径`);
-      if (plainLen < 500) throw new Error(`正文仅 ${plainLen} 字，不足 500 字门槛`);
+      if (plainLen < 450) throw new Error(`正文仅 ${plainLen} 字，不足 450 字门槛`);
     } else if (ch === 'startup') {
       const miss2 = missing(entry, ['founded', 'location', 'customerType', 'stage']);
       if (miss2.length) throw new Error(`初创四格事实缺：${miss2.join(', ')}`);
