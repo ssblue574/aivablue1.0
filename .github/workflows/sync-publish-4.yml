@@ -1,0 +1,48 @@
+name: sync-publish-4
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-publish-4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-publish-4
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 拉取并校验（日志落盘）
+        run: |
+          exec 2>&1
+          set -x
+          P="copy-of-hardwaremind-ai---global-decision-platform (3)"
+          mkdir -p data/review/tmp
+          dl() { curl -fsSL --retry 3 -m 90 "$1" -o "$2" && echo "OK $2 $(sha256sum "$2" | cut -c1-12)" || echo "FAIL $1"; }
+          dl https://aka.doubaocdn.com/s/wUf5YPR8MB "$P/public/editorial-runtime.json"
+          dl https://aka.doubaocdn.com/s/xl5xS6tTkN "$P/public/images/cards/intel-jginyue-launches-b850i-night-20261211.webp"
+          dl https://aka.doubaocdn.com/s/3AxQVZsc7y "$P/public/images/cards/intel-spyro-realm-beyond-release-20261210.webp"
+          dl https://aka.doubaocdn.com/s/UW8EZBAh5j "$P/public/images/cards/intel-amigo-technology-moves-ai-20261211.webp"
+          dl https://aka.doubaocdn.com/s/wYysiKgM5S scripts/merge-inbox.mjs
+          dl https://aka.doubaocdn.com/s/JOynKD4UvX scripts/verify-content.mjs
+          dl https://aka.doubaocdn.com/s/2vzq5g14V1 scripts/gate-inbox.mjs
+          dl https://aka.doubaocdn.com/s/F5EsRmQ5qo scripts/library-to-inbox.mjs
+          for f in scripts/merge-inbox.mjs scripts/verify-content.mjs scripts/gate-inbox.mjs scripts/library-to-inbox.mjs; do node --check "$f" && echo "SYNTAX-OK $f" || echo "SYNTAX-FAIL $f"; done
+          node -e "const d=require('./copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json');console.log('COUNTS cards',d.cards.length,'articles',d.articles.length);for(const id of ['intel-jginyue-launches-b850i-night-20261211','intel-spyro-realm-beyond-release-20261210','intel-amigo-technology-moves-ai-20261211']){const a=d.articles.find(x=>x.id===id);console.log('HAS',id,!!a,a? a.locales.zh.body.length:0)}" || echo NODE-READ-FAIL
+          git status --short | head -20
+          git config user.name 'aiva-bot'
+          git config user.email 'aiva-bot@users.noreply.github.com'
+          echo "LOGEND $(date -u +%FT%TZ)" > data/review/tmp/run.log
+          git add -A
+          git commit -m 'debug: 上线同步回执 [skip netlify]' || echo NOTHING-TO-COMMIT
+          git push || echo PUSH-FAIL
