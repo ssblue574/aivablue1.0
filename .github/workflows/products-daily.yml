@@ -3,6 +3,7 @@ name: products-daily
 # 国货自有线的产品卡候选供给：每天 05:50（北京时间）先拓一遍厂商官网目录，
 # 让 06:00 的 queue-tick 在生成计划时已经有产品候选可选。
 # 只写 data/queue/candidates/<日期>-products.json，不碰运行库、不发稿。
+# 注：本仓的推送提交里不要带 [skip ci]，否则 GitHub Actions 不跑。
 
 on:
   push:
