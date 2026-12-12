@@ -9,6 +9,7 @@
  *   - 来源条数（config.limits.minSources）
  *   - 是否已在运行库（按 id）
  *   - 中国占比不超 config.limits.maxChinaShare
+ *   - 同源最多占 config.limits.perHostMax 条
  *   - 按配额取分数最高的若干条
  *
  * 产出 data/queue/plan/<日期>-plan.json；写作线只认里面的 selected。
@@ -125,16 +126,24 @@ async function main() {
 
   const quota = { ...config.daily };
   const selected = [];
+  const dropped = [];
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '?'; }; };
+  const perHostMax = Math.max(1, Number(config.limits.perHostMax ?? 5));
   for (const channel of CHANNELS) {
     const room = Math.max(0, Math.floor(quota[channel] ?? 0));
     if (!room) continue;
-    // 同一家源最多占 3 条，避免一个站把整条线包了
+    // 同一家源最多占 perHostMax 条：上限太小时，整条线会被锁死在「来源家数 × 上限」
     const perHost = {};
     for (const x of pass.filter((y) => y.channel === channel).sort((a, b) => b.score - a.score)) {
-      if (perHost._n >= room) break;
+      if (perHost._n >= room) {
+        dropped.push({ id: x.id, channel, reason: `${channel} 线当日配额 ${room} 条已满` });
+        continue;
+      }
       const h = hostOf(x.sourceUrls?.[0] ?? '');
-      if ((perHost[h] ?? 0) >= 3) continue;
+      if ((perHost[h] ?? 0) >= perHostMax) {
+        dropped.push({ id: x.id, channel, reason: `同源上限（${h} 已占 ${perHostMax} 条）` });
+        continue;
+      }
       perHost[h] = (perHost[h] ?? 0) + 1;
       perHost._n = (perHost._n ?? 0) + 1;
       selected.push(x);
@@ -150,6 +159,12 @@ async function main() {
     selected.splice(selected.indexOf(victim), 1);
     rejected.push({ id: victim.id, channel: victim.channel, reason: `中国占比超过 ${Math.round(cap * 100)}%，让位` });
     china -= 1;
+  }
+
+  // 被配额/同源上限挡下的候选如实记账：以前这些条目在计划里不留痕，
+  // 只剩同日重复副本被标成「本批重复」，看起来像池子里全是重复稿。
+  for (const d of dropped) {
+    if (!rejected.some((r) => r.id === d.id && r.reason === d.reason)) rejected.push(d);
   }
 
   const plan = {
