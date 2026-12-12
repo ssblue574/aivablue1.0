@@ -1,6 +1,6 @@
 {
-  "_note": "想提速只改这里的数字，不要改流程。daily 是每天目标条数，weekly 是周目标。",
-  "updatedAt": "2026-12-09",
+  "_note": "想提速只改这里的数字，不要改流程。daily 是每天目标条数，weekly 是周目标。perHostMax 是同一家源每天最多占几条（原来硬编码 3，会把整条线锁死在 来源家数×3）。",
+  "updatedAt": "2026-12-12",
   "daily": {
     "intel": 10,
     "flash": 4,
@@ -13,6 +13,7 @@
   },
   "limits": {
     "maxChinaShare": 0.4,
+    "perHostMax": 5,
     "maxAgeDays": {
       "intel": 3,
       "flash": 2,
