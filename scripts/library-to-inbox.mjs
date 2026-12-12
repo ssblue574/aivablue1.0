@@ -91,7 +91,13 @@ async function main() {
         imageSourceUrl: String(doc.imageSourceUrl ?? ''),
         imageCredit: String(doc.imageCredit ?? `${hostLabel(sourceUrl0)} 档案图`).trim(),
         verifiedSources: [...new Set([sourceUrl0, ...refs0].filter((u) => /^https?:\/\//.test(String(u))))],
-        story: doc.story,
+        // 平台经典卡的 story 必须有 brandLine 与 opening（合并器硬校验）。
+        // 交付方常只给四章，这里按来源与 gist 补齐这两行，不改四章正文。
+        story: {
+          brandLine: String(doc.story?.brandLine ?? `${hostLabel(sourceUrl0)} 档案`).trim(),
+          opening: String(doc.story?.opening ?? doc.gist ?? chapters[0]?.body ?? '').trim().slice(0, 120),
+          chapters: doc.story.chapters,
+        },
         ...(doc.specs ? { specs: doc.specs } : {}),
         status: 'editorial-draft',
       };
