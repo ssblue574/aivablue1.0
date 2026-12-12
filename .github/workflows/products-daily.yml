@@ -1,0 +1,42 @@
+name: products-daily
+
+# 国货自有线的产品卡候选供给：每天 05:50（北京时间）先拓一遍厂商官网目录，
+# 让 06:00 的 queue-tick 在生成计划时已经有产品候选可选。
+# 只写 data/queue/candidates/<日期>-products.json，不碰运行库、不发稿。
+
+on:
+  push:
+    paths:
+      - '.github/workflows/products-daily.yml'
+  schedule:
+    - cron: '50 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 抓产品候选
+        run: |
+          set -uo pipefail
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          node scripts/fetch-products.mjs --limit 30 --date "$DAY" || echo "采集失败，本轮产品候选为空"
+      - name: 提交候选
+        run: |
+          set -uo pipefail
+          git config user.name "aiva-bot"
+          git config user.email "bot@aiva.local"
+          git add "data/queue/candidates/${DAY}-products.json" 2>/dev/null || echo "没有候选文件"
+          git commit -m "queue: 产品候选 ${DAY} [skip ci] [skip netlify]" || echo "无变化，不提交"
+          git push origin HEAD:main || echo "推送失败"
