@@ -1,0 +1,44 @@
+name: plan-daily
+
+# 每天 05:55（北京时间）生成当天计划：先拓情报候选，再定 10 情报 + 30 产品。
+# 05:50 的 products-daily 已经写好产品候选，这里只负责「定稿当天选哪些」。
+# 只写 data/queue/candidates 与 data/queue/plan，不碰运行库、不发稿。
+
+on:
+  push:
+    paths:
+      - '.github/workflows/plan-daily.yml'
+  schedule:
+    - cron: '55 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 拓候选 + 定计划
+        run: |
+          set -uo pipefail
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          node scripts/fetch-candidates.mjs --date "$DAY" || echo "情报候选采集失败"
+          node scripts/fetch-products.mjs --limit 30 --date "$DAY" || echo "产品候选采集失败"
+          node scripts/plan-queue.mjs --date "$DAY" || echo "计划生成失败"
+      - name: 提交
+        run: |
+          set -uo pipefail
+          git config user.name "aiva-bot"
+          git config user.email "bot@aiva.local"
+          git add "data/queue/candidates" "data/queue/plan" 2>/dev/null || echo "没有新文件"
+          git commit -m "queue: ${DAY} 候选与计划" || echo "无变化，不提交"
+          git push origin HEAD:main || echo "推送失败"
