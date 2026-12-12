@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { createHash, randomUUID } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
+import { readFileSync } from 'node:fs';
 import { lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { get as httpGet } from 'node:http';
 import { get as httpsGet } from 'node:https';
@@ -21,6 +22,19 @@ const exists = async p => lstat(p).then(() => true, error => {
 const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const text = v => typeof v === 'string' && Boolean(v.trim());
 const fields = ['cards', 'articles', 'classics'];
+
+// 门槛条数统一从 data/config/capacity.json 取（只影响「要几条来源」，不放开其它校验）
+const capacityLimits = (() => {
+  try {
+    return JSON.parse(readFileSync(path.join(repo, 'data', 'config', 'capacity.json'), 'utf8'))?.limits ?? {};
+  } catch { return {}; }
+})();
+export const minSourcesFor = (channel) => {
+  if (channel === 'classic') return 1;
+  if (channel === 'flash') return 1;
+  const n = capacityLimits?.minSources?.[channel];
+  return Number.isFinite(n) && n > 0 ? n : 3;
+};
 
 const markets = new Map([
   ['中国大陆', 'cn'], ['中国台湾', 'tw'], ['中国香港', 'hk'], ['美国', 'us'], ['英国', 'uk'],
@@ -423,7 +437,9 @@ async function main() {
     const product = type === 'product' && (entry.channel === 'product' || target?.kind === 'product' ||
       (entry.channel === 'intel' && entry.kind === 'product' && !entry.title && !entry.content));
     // 资讯稿统一按 2 条独立可读来源判定（官方稿本身就是一手的，稿库 A 级也是这个口径）
-    const minSources = effective.channel === 'intel' ? 2 : effective.channel === 'classic' ? 1 : 3;
+    // 其余频道按 capacity.json 的 minSources 来：产品卡 2 条（官方页 + 1 条媒体/零售页）就够，
+    // 原来这里硬写 3 条，等于所有产品卡必被退回。
+    const minSources = effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
     const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }), image(effective, root, { product, productImages })]);
     const C = schema(effective, type);
     const D = dedupe(entry, targets, seen);

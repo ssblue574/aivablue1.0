@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imagePolicyIssue, productImageIndex } from './product-image-policy.mjs';
 import { usesRunnerProductCover, runnerProductCoverIssue } from './runner-product-cover.mjs';
-import { sources, image, schema, dedupe } from './verify-content.mjs';
+import { sources, image, schema, dedupe, minSourcesFor } from './verify-content.mjs';
 import { FLASH_MIN_CHARS, flashTextLength, mdToBody } from './inbox-validation.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -130,9 +130,9 @@ async function main() {
           : {pass:true,mode:'runner-fetch-pending'}
         : null;
       // 情报/快讯要 2 条独立可读来源；经典卡是档案体例，机构档案页通常只有 1 条，
-      // 按 1 条放行（与 capacity.json 的 minSources.classic=1 一致）；其余仍要 3 条。
-      const minSources = effective.channel === 'intel' ? 2
-        : effective.channel === 'classic' ? 1 : 3;
+      // 按 1 条放行（与 capacity.json 的 minSources.classic=1 一致）；其余按 capacity.json 取
+      // （产品卡 2 条：官方页 + 1 条媒体/零售页。原来这里硬写 3 条，产品卡必被退）。
+      const minSources = effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
       const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }),
         deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
           ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
