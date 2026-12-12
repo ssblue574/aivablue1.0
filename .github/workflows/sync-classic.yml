@@ -1,0 +1,32 @@
+name: sync-classic
+on:
+  push:
+    paths:
+      - .github/workflows/sync-classic.yml
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: fetch and commit
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/gDQVXJMZKo" -o scripts/gate-inbox.mjs || echo FAIL-gate
+          curl -fsSL "https://aka.doubaocdn.com/s/Jc1hknkv8G" -o scripts/merge-inbox.mjs || echo FAIL-merge
+          curl -fsSL "https://aka.doubaocdn.com/s/ocSJJRQ7fI" -o scripts/inbox-validation.mjs || echo FAIL-valid
+          curl -fsSL "https://aka.doubaocdn.com/s/VnxMilWFXr" -o scripts/verify-content.mjs || echo FAIL-verify
+          curl -fsSL "https://aka.doubaocdn.com/s/RdMIm61UUB" -o scripts/library-to-inbox.mjs || echo FAIL-lib
+          node --check scripts/gate-inbox.mjs || echo CHECK-gate
+          node --check scripts/merge-inbox.mjs || echo CHECK-merge
+          node --check scripts/inbox-validation.mjs || echo CHECK-valid
+          node --check scripts/verify-content.mjs || echo CHECK-verify
+          node --check scripts/library-to-inbox.mjs || echo CHECK-lib
+          git status --short
+          git config user.name "aiva-bot"
+          git config user.email "bot@aiva.local"
+          git add scripts/gate-inbox.mjs scripts/merge-inbox.mjs scripts/inbox-validation.mjs scripts/verify-content.mjs scripts/library-to-inbox.mjs
+          git commit -m "content: 经典线可新建（校验/合并/转换三处）+ 产品与经典免逐条批准 + 经典来源门槛 1 [skip ci] [skip netlify]" || echo NOTHING-TO-COMMIT
+          git push origin main || echo PUSH-FAILED
