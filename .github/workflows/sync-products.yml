@@ -14,16 +14,16 @@ jobs:
           fetch-depth: 0
       - name: fetch and commit
         run: |
-          curl -fsSL "https://aka.doubaocdn.com/s/YkWHrl5N9G" -o scripts/fetch-products.mjs || echo FAIL-fp
-          curl -fsSL "https://aka.doubaocdn.com/s/EcD8IdT9pH" -o scripts/plan-queue.mjs || echo FAIL-pq
-          curl -fsSL "https://aka.doubaocdn.com/s/bb9XmqBRuE" -o .github/workflows/queue-tick.yml || echo FAIL-qt
-          mkdir -p data/queue/candidates
-          curl -fsSL "https://aka.doubaocdn.com/s/Q34rp6U8jw" -o data/queue/candidates/2026-12-12-products.json || echo FAIL-cd
-          node --check scripts/fetch-products.mjs || echo CHECK-fp
-          node --check scripts/plan-queue.mjs || echo CHECK-pq
-          node -e "JSON.parse(require('fs').readFileSync('data/queue/candidates/2026-12-12-products.json','utf8')).length" || echo CHECK-cd
+          set -x
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/YkWHrl5N9G" -o scripts/fetch-products.mjs
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/EcD8IdT9pH" -o scripts/plan-queue.mjs
+          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/bb9XmqBRuE" -o .github/workflows/queue-tick.yml
+          wc -c scripts/fetch-products.mjs scripts/plan-queue.mjs .github/workflows/queue-tick.yml
+          node --check scripts/fetch-products.mjs
+          node --check scripts/plan-queue.mjs
+          git status --short
           git config user.name "aiva-bot"
           git config user.email "bot@aiva.local"
-          git add scripts/fetch-products.mjs scripts/plan-queue.mjs .github/workflows/queue-tick.yml data/queue/candidates/2026-12-12-products.json
-          git commit -m "feat: 产品卡候选采集（荣耀官网目录 30 条）+ 产品线不受同源/中国占比限制 + 接入每日 queue-tick [skip ci] [skip netlify]" || echo NOTHING-TO-COMMIT
-          git push origin main || echo PUSH-FAILED
+          git add -A scripts .github/workflows/queue-tick.yml
+          git commit -m "feat: 产品卡候选采集 + 产品线不受同源/中国占比限制 + 接入 queue-tick [skip ci] [skip netlify]"
+          git push origin main
