@@ -1,5 +1,24 @@
 [
   {
+    "name": "荣耀新闻中心",
+    "channel": "intel",
+    "feed": "https://www.honor.com/cn/news/",
+    "kind": "html",
+    "html": {
+      "linkPattern": "/cn/news/[a-z0-9-]+/",
+      "imgBase": "https://www-file.honor.com"
+    },
+    "hosts": [
+      "honor.com",
+      "www.honor.com",
+      "www-file.honor.com"
+    ],
+    "role": "official",
+    "line": "国货自有",
+    "maxAgeDays": 60,
+    "accept": "发布|上市|开售|首销|推出|亮相|首发|上新|揭晓|量产"
+  },
+  {
     "name": "Apple Newsroom",
     "channel": "product",
     "feed": "https://www.apple.com/newsroom/rss-feed.rss",

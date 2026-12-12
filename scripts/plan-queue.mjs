@@ -76,7 +76,7 @@ function judge(item, { config, known, today, seen }) {
   if (seen.has(item.id)) return { ok: false, reason: '本批重复' };
   if (!item.occurredAt || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.occurredAt))) return { ok: false, reason: '缺 occurredAt' };
   const age = daysBetween(item.occurredAt, today);
-  const maxAge = config.limits.maxAgeDays[channel] ?? 7;
+  const maxAge = Number.isFinite(item.sourceMaxAgeDays) ? item.sourceMaxAgeDays : (config.limits.maxAgeDays[channel] ?? 7);
   // Dated snapshots are retained. Only an explicit archive candidate whose
   // historical anniversary matches today belongs to the "on this day" queue.
   if (channel === 'classic' && item.eventType === 'archival-reference') {

@@ -140,6 +140,39 @@ function parseFeed(xml, feedUrl) {
   return items.map((it) => ({ ...it, feedUrl }));
 }
 
+/** 中文厂商官网多数没有 RSS，只能扒新闻列表页。用站点配置里的 linkPattern 圈出条目，再在相邻区块里取标题/图/日期。 */
+function parseHtmlList(html, source) {
+  const items = [];
+  const cfg = source.html ?? {};
+  const linkRe = new RegExp(`<a[^>]+href="(${cfg.linkPattern || '[^"]+'})"`, 'gi');
+  const hits = [...html.matchAll(linkRe)];
+  for (let i = 0; i < hits.length; i += 1) {
+    const start = hits[i].index;
+    const end = i + 1 < hits.length ? hits[i + 1].index : Math.min(html.length, start + 4000);
+    const block = html.slice(start, end);
+    let href = hits[i][1];
+    if (!/^https?:/.test(href)) href = new URL(href, source.feed).toString();
+    const rawTitle = (block.match(/<h[1-4][^>]*class="[^"]*(slogan_)?title[^"]*"[^>]*>([\s\S]*?)<\/h[1-4]>/i) || [])[2]
+      || (block.match(/<h[1-4][^>]*>([\s\S]{12,}?)<\/h[1-4]>/i) || [])[1]
+      || (block.match(/alt="([^"]{12,})"/i) || [])[1]
+      || '';
+    const title = decodeEntities(rawTitle.replace(/<[^>]+>/g, '')).trim();
+    // 懒加载占位图不能当封面：优先 data-src / data-pc，其次不含 lazyload 字样的 src
+    let img = (block.match(/data-src="([^"]+)"/i) || [])[1]
+      || (block.match(/data-pc="([^"]+)"/i) || [])[1]
+      || (block.match(/src="([^"]+\.(?:jpe?g|png|webp)[^"]*)"/i) || [])[1] || '';
+    if (img && !/^https?:/.test(img)) img = new URL(img, cfg.imgBase || source.feed).toString();
+    const dateText = (block.match(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/) || []);
+    const at = dateText.length
+      ? Date.UTC(Number(dateText[1]), Number(dateText[2]) - 1, Number(dateText[3]))
+      : Date.now();
+    if (!title || title.length < 12) continue;
+    if (items.some((x) => x.link === href)) continue;
+    items.push({ title, link: href, at, img: img.replace(/&amp;/g, '') });
+  }
+  return items.map((it) => ({ ...it, feedUrl: source.feed }));
+}
+
 /** 标题 → 判别 token（型号、品牌、名词），用于把同一事件的不同报道聚到一起。 */
 function tokens(title) {
   const out = new Set();
@@ -206,6 +239,10 @@ async function fetchOne(source) {
     signal: AbortSignal.timeout(20000), redirect: 'follow',
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (source.kind === 'html') {
+    const html = await res.text();
+    return parseHtmlList(html, source);
+  }
   const xml = await res.text();
   return parseFeed(xml, source.feed);
 }
@@ -296,7 +333,8 @@ async function main() {
     const at = Math.max(...members.map((i) => i.at));
     const occurredAt = beijingDate(at);
     const ageDays = Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${occurredAt}T00:00:00Z`)) / 86400000);
-    const window = Number.isFinite(maxAge[channel]) ? maxAge[channel] : 7;
+    const srcWindow = members.reduce((m, i) => (Number.isFinite(i.source.maxAgeDays) ? Math.max(m, i.source.maxAgeDays) : m), 0);
+    const window = srcWindow || (Number.isFinite(maxAge[channel]) ? maxAge[channel] : 7);
     const needBase = Number.isFinite(minSources[channel]) ? minSources[channel] : 2;
 
     // 官方图：只认官方源里、图片来源域名属于该源白名单主域的图（含 img./cdn. 子域）
@@ -339,6 +377,8 @@ async function main() {
       imageSourceUrl: img,
       imageHost: img ? hostOf(img) : '',
       official: officialSingle,
+      // 官方稿放宽时间窗（如荣耀 60 天），随候选下发，计划脚本按此判定
+      ...(srcWindow ? { sourceMaxAgeDays: srcWindow } : {}),
       singleSourceOk,
       market: CN_BRANDS.has(vendor) ? '中国大陆' : '',
       vendor,
