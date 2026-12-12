@@ -164,7 +164,15 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
       : 'id 必须为小写字母数字、以单个连字符分段');
   }
   if (channel === 'story' && !target) throw new Error(`story 目标卡不存在：${id}`);
-  if (channel === 'classic' && !target) throw new Error(`经典回顾目标不存在：${id}`);
+  // 经典回顾：有目标就是补丁；没有目标则按「新建经典」处理，要求四章齐全并给出来源与图。
+  if (channel === 'classic' && !target) {
+    const chapters = Array.isArray(entry.story?.chapters) ? entry.story.chapters : [];
+    if (chapters.length !== 4) throw new Error(`新建经典必须带完整四章 story（现有 ${chapters.length} 章）：${id}`);
+    if (!nonempty(entry.sourceUrl)) throw new Error(`新建经典必须给 sourceUrl：${id}`);
+    if (!nonempty(entry.image) && !nonempty(entry.imageSourceUrl)) throw new Error(`新建经典必须给 image 或 imageSourceUrl：${id}`);
+    if (seenIds.has(id)) throw new Error(`id 重复：${id}`);
+    if (seenUrls.has(urlKey(entry.sourceUrl, 'sourceUrl'))) throw new Error(`sourceUrl 已绑定其他条目：${entry.sourceUrl}`);
+  }
   if (channel !== 'story' && channel !== 'classic' && seenIds.has(id)) throw new Error(`id 重复：${id}`);
 
   if (channel === 'story') {
@@ -276,7 +284,9 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
       if (duplicate) throw new Error(duplicate);
     }
   }
-  if (channel === 'product' || channel === 'story' || channel === 'classic') {
+  // 审批口径（2026-12-12 用户决定）：产品卡与经典卡走「自动入箱 + 抽样复核」，
+  // 不再要求逐条人工批准；story 补丁仍必须有人工批准记录。
+  if (channel === 'story') {
     const hash = createHash('sha256').update(raw).digest('hex');
     const eligibleForEditorialIntake = (channel === 'classic' || channel === 'story') &&
       !['price', 'market', 'state', 'launchDate', 'marketDate', 'channels'].some(key => Object.hasOwn(entry, key));

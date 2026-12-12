@@ -326,8 +326,48 @@ async function main() {
       continue;
     }
 
-    // classic：只更新已存在的经典回顾，两处记录（cards 内 kind=classic 与顶层 classics）同步打补丁
+    // classic：有目标 → 两处记录（cards 内 kind=classic 与顶层 classics）同步打补丁；
+    // 没有目标 → 新建一张经典卡（2026-12-12 起允许，图由本机转 webp 自托管）
     if (entry.channel === 'classic') {
+      const targetClassic = rt.classics.find((c) => c && c.id === entry.id);
+      const targetCard = rt.cards.find((c) => c && c.id === entry.id && c.kind === 'classic');
+      if (!targetClassic && !targetCard) {
+        let image = entry.image ?? null;
+        if (!image) {
+          try {
+            image = await localizeImage(entry.imageSourceUrl, entry.id);
+          } catch (e) {
+            rejected.push({ file, id: entry.id, reason: `经典新建取图失败：${e.message}` });
+            console.log(`REJ  ${file} :: 经典新建取图失败 ${e.message}`);
+            continue;
+          }
+        }
+        const item = {
+          id: entry.id,
+          name: entry.name,
+          gist: entry.gist,
+          source: entry.source,
+          sourceUrl: entry.sourceUrl,
+          occurredAt: String(entry.occurredAt),
+          image,
+          market: null,
+          price: entry.price ?? null,
+          channel: 'intel',
+          kind: 'classic',
+          category: entry.category ?? '历史硬件',
+          state: null,
+          risk: entry.risk ?? '历史回顾；不提供当前购买指导。',
+          gap: entry.gap ?? '部分细节不在本文断定范围。',
+          imageStatus: /^\/images\/cards\//.test(image) ? 'real' : 'fallback',
+          ...(entry.imageSourceUrl ? { imageSourceUrl: entry.imageSourceUrl } : {}),
+          ...(entry.imageCredit ? { imageCredit: entry.imageCredit } : {}),
+          ...(entry.story ? { story: entry.story } : {}),
+          ...(entry.specs ? { specs: entry.specs } : {}),
+        };
+        accepted.push({ file, kind: 'classic-new', id: entry.id, item });
+        console.log(`OK   ${file} -> new classic ${entry.id}`);
+        continue;
+      }
       const allowed = ['name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'image', 'imageStatus',
         'category', 'price', 'risk', 'gap', 'story', 'specs', 'channels',
         'imageSourceUrl', 'imageCredit', 'imageLicenseUrl'];
@@ -404,10 +444,12 @@ async function main() {
   }
 
   const newCards = accepted.filter((a) => a.item && a.item.kind === 'product').map((a) => a.item);
-  const newArticles = accepted.filter((a) => a.item && a.item.kind !== 'product').map((a) => a.item);
+  const newArticles = accepted.filter((a) => a.item && a.kind !== 'classic-new' && a.item.kind !== 'product').map((a) => a.item);
+  const newClassics = accepted.filter((a) => a.kind === 'classic-new').map((a) => a.item);
 
-  rt.cards = [...newCards, ...rt.cards];
+  rt.cards = [...newCards, ...newClassics, ...rt.cards];
   rt.articles = [...newArticles, ...rt.articles];
+  if (newClassics.length) rt.classics = [...newClassics, ...rt.classics];
 
   // Roll back only our new product binaries if the runtime write aborts.
   let runtimeWritten = false;

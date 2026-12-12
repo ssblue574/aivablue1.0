@@ -423,7 +423,7 @@ async function main() {
     const product = type === 'product' && (entry.channel === 'product' || target?.kind === 'product' ||
       (entry.channel === 'intel' && entry.kind === 'product' && !entry.title && !entry.content));
     // 资讯稿统一按 2 条独立可读来源判定（官方稿本身就是一手的，稿库 A 级也是这个口径）
-    const minSources = effective.channel === 'intel' ? 2 : 3;
+    const minSources = effective.channel === 'intel' ? 2 : effective.channel === 'classic' ? 1 : 3;
     const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }), image(effective, root, { product, productImages })]);
     const C = schema(effective, type);
     const D = dedupe(entry, targets, seen);

@@ -56,6 +56,41 @@ async function main() {
     if (onlyId && id !== onlyId) continue;
     const grade = doc._library?.tier ?? doc.grade;
     if (grade !== 'A') { out.push({ id, skipped: `库内等级 ${grade ?? '未评分'}` }); continue; }
+
+    // 经典线：稿库四章 story 原样带过去，平台按经典卡入库（2026-12-12 起支持新建）
+    if (doc.channel === 'classic' || doc.kind === 'classic') {
+      const chapters = Array.isArray(doc.story?.chapters) ? doc.story.chapters : [];
+      if (chapters.length !== 4) { out.push({ id, skipped: `经典稿 ${chapters.length} 章（需 4 章）` }); continue; }
+      const sourceUrl0 = String(doc.sourceUrl ?? '');
+      const refs0 = Array.isArray(doc.referenceUrls) ? doc.referenceUrls : [];
+      const occurred0 = String(doc.occurredAt ?? '').slice(0, 10);
+      const classic = {
+        id,
+        channel: 'classic',
+        kind: 'classic',
+        name: String(doc.name ?? doc.title ?? '').trim(),
+        gist: String(doc.gist ?? doc.lead ?? chapters[0]?.body ?? '').trim().slice(0, 60),
+        source: hostLabel(sourceUrl0),
+        sourceUrl: sourceUrl0,
+        occurredAt: occurred0,
+        category: String(doc.category ?? '历史硬件').trim(),
+        risk: String(doc.risk ?? '历史回顾；不提供当前购买指导。').trim(),
+        gap: String(doc.gap ?? '部分细节不在本文断定范围。').trim(),
+        image: doc.image ?? null,
+        imageSourceUrl: String(doc.imageSourceUrl ?? ''),
+        imageCredit: String(doc.imageCredit ?? `${hostLabel(sourceUrl0)} 档案图`).trim(),
+        verifiedSources: [...new Set([sourceUrl0, ...refs0].filter((u) => /^https?:\/\//.test(String(u))))],
+        story: doc.story,
+        ...(doc.specs ? { specs: doc.specs } : {}),
+        status: 'editorial-draft',
+      };
+      const target0 = path.join(INBOX, `${occurred0}-${id}.json`);
+      if (!dry) await fsp.writeFile(target0, `${JSON.stringify(classic, null, 2)}\n`);
+      const chars0 = chapters.map((c) => String(c?.body ?? '')).join('').replace(/\s/gu, '').length;
+      out.push({ id, wrote: dry ? '(dry)' : path.relative(ROOT, target0), chars: chars0, kind: 'classic' });
+      continue;
+    }
+
     const body = chaptersOf(doc);
     if (body.length < 3) { out.push({ id, skipped: `只有 ${body.length} 段` }); continue; }
     const sourceUrl = String(doc.sourceUrl ?? '');
