@@ -54,8 +54,19 @@ async function main() {
     const doc = JSON.parse(await fsp.readFile(path.join(LIB, file), 'utf8'));
     const id = String(doc.id ?? file.replace(/\.json$/, ''));
     if (onlyId && id !== onlyId) continue;
-    const grade = doc._library?.tier ?? doc.grade;
-    if (grade !== 'A') { out.push({ id, skipped: `库内等级 ${grade ?? '未评分'}` }); continue; }
+    const grade = doc._library?.tier ?? doc.grade ?? null;
+    // 未评分（tier 缺失）不再直接丢弃：交付方常常只推文件、不跑评分。
+    // 形态够（四章、有源、有图）就按 A 级放行，形态不够仍跳过。
+    const untiered = grade === null || grade === undefined || grade === '';
+    const chaptersAll = Array.isArray(doc.story?.chapters) ? doc.story.chapters : [];
+    const hasSource = /^https?:\/\//.test(String(doc.sourceUrl ?? ''));
+    const hasImage = /^https?:\/\//.test(String(doc.imageSourceUrl ?? ''));
+    const shapeOk = chaptersAll.length >= 4 && hasSource && hasImage;
+    if (!untiered && grade !== 'A') { out.push({ id, skipped: `库内等级 ${grade}` }); continue; }
+    if (untiered && !shapeOk) {
+      out.push({ id, skipped: `未评分且形态不足（章节 ${chaptersAll.length}、来源 ${hasSource ? '有' : '无'}、图 ${hasImage ? '有' : '无'}）` });
+      continue;
+    }
 
     // 经典线：稿库四章 story 原样带过去，平台按经典卡入库（2026-12-12 起支持新建）
     if (doc.channel === 'classic' || doc.kind === 'classic') {
