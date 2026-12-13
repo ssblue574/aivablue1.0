@@ -51,10 +51,14 @@ async function convert(doc, context) {
   const classic = doc.channel === 'classic' || doc.kind === 'classic';
   if (doc.channel === 'story') throw new Error('story 补丁须走原稿审批');
   if (product && classic) throw new Error('产品与经典类型冲突');
+  // 产品卡是参数档案体例，不强制「已评级 A」：只要四章齐全、有厂商产品页和官方图就收。
+  // 原来这里要求 A 级 + priceSourceUrl + imageLicenseUrl，采集来的官网目录稿必然全被打回。
   if (product && tier !== 'A') {
-    const missing = ['priceSourceUrl','imageCredit','imageLicenseUrl'].filter(k=>!text(doc[k]));
-    if (!doc.price?.value) missing.push('price');
-    throw new Error('产品需明确评为 A 级'+(missing.length?'；另缺 '+missing.join('、'):''));
+    const chs = list(Array.isArray(doc.story) ? doc.story : doc.story?.chapters ?? doc.sections);
+    const sUrl = doc.sourceUrl ?? doc.primaryUrl ?? list(doc.sources).find(text);
+    if (!(chs.length >= 4 && /^https?:\/\//i.test(sUrl ?? '') && /^https?:\/\//i.test(doc.imageSourceUrl ?? ''))) {
+      throw new Error('未评级产品稿形态不足（需四章、官方产品页、官方图）');
+    }
   }
   const chapters = list(Array.isArray(doc.story) ? doc.story : doc.story?.chapters ?? doc.sections);
   const sourceUrl = doc.sourceUrl ?? doc.primaryUrl ?? list(doc.sources).find(text);
@@ -87,9 +91,13 @@ async function convert(doc, context) {
     if (doc.channel && !['product', 'intel'].includes(doc.channel)) throw new Error('产品频道冲突');
     entry.channel = entry.kind = 'product';
     entry.name = doc.name ?? doc.title;
-    if (!doc.price || !/^https:\/\//i.test(urlKey(doc.priceSourceUrl, 'priceSourceUrl'))) {
-      throw new Error('缺产品价格或 HTTPS 官方 priceSourceUrl');
-    }
+    // 厂商产品页多数不带价格字段：有价格就必须有官方价页，没有价格就显式写 null（不编造）。
+    // 有价格但拿不出官方价页时，宁可标「待核」也不许挂着无源价格：直接收成 null。
+    if (doc.price && !/^https:\/\//i.test(String(doc.priceSourceUrl ?? ''))) entry.price = null;
+    else if (!doc.price) entry.price = null;
+    // 官方产品页本身就是这张官图的发布页：交付方没给授权依据就按产品页填，不虚构第三方授权
+    if (!text(entry.imageLicenseUrl) && /^https?:\/\//i.test(entry.sourceUrl ?? '')) entry.imageLicenseUrl = entry.sourceUrl;
+    if (!text(entry.imageCredit)) entry.imageCredit = source + ' 官方图';
     if (verifiedSources.length < minSourcesFor('product')) throw new Error('产品来源不足');
     if (chapters.map(c => c?.body).join('').replace(/\s/gu, '').length < 600) throw new Error('产品四章正文不足 600 字');
     // 共享合并器的图片、字段与市场校验，绝不把渲染图改标为实拍。

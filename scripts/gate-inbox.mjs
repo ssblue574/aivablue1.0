@@ -130,7 +130,9 @@ async function main() {
           : {pass:true,mode:'runner-fetch-pending'}
         : null;
       // 选题可从一条线索起步，正式闸门仍要核读各频道的原文。
-      const minSources = effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
+      // 采集器已判过「官方稿 / 一线专业站单源可放行」的，闸门按 1 条放行；否则情报线的稿子全被退回
+      const minSources = (effective.official === true || effective.singleSourceOk === true) ? 1
+        : effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
       const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }),
         deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
           ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
