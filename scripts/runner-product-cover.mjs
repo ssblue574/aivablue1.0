@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, link, lstat, readFile, realpath, rm, writeFile } from '
 import os from 'node:os';
 import path from 'node:path';
 import { dimensions, requestPublic } from './fetch-cover.mjs';
-import { duplicateProductImage } from './product-image-policy.mjs';
+import { duplicateProductImage, imagePolicyIssue } from './product-image-policy.mjs';
 
 const exec = promisify(execFile);
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -14,7 +14,7 @@ const generic = /(?:^|[/._-])(?:logo|favicon|placeholder|generic|fallback|banner
 const min = 3 * 1024, max = 300 * 1024;
 
 export function usesRunnerProductCover(entry) {
-  return entry?.channel === 'product' && (entry.image == null ||
+  return (entry?.channel === 'product' || (entry?.channel === 'flash' && entry.coverMode === 'runner')) && (entry.image == null ||
     (typeof entry.image === 'string' && !entry.image.trim()));
 }
 
@@ -27,7 +27,11 @@ export function runnerProductCoverIssue(entry) {
   if (!usesRunnerProductCover(entry)) return null;
   const source = https(entry.imageSourceUrl);
   if (!source || generic.test(source.pathname)) return '合并器抓图要求具体产品的 HTTPS imageSourceUrl，禁止默认图或 logo';
-  if (entry.imageStatus != null && entry.imageStatus !== 'real') return '合并器抓图不接收示意图或官方渲染图';
+  if (entry.imageStatus === 'official-render' && entry.channel === 'product' && entry.coverMode === 'runner') {
+    // The source gate also checks that the verified manufacturer page actually links this asset.
+    const issue = imagePolicyIssue(entry,{product:true});
+    if (issue) return issue;
+  } else if (entry.imageStatus != null && entry.imageStatus !== 'real') return '合并器抓图不接收示意图或未验证的官方渲染图';
   if (!https(entry.imageLicenseUrl)) return '合并器抓图要求 HTTPS imageLicenseUrl 和可核实使用依据';
   if (typeof entry.imageCredit !== 'string' || !entry.imageCredit.trim()) return '合并器抓图要求可显示的 imageCredit';
   return null;

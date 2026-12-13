@@ -33,7 +33,8 @@ const lineOf = (entry) => {
   return { line: '科技', sure: false };
 };
 
-const day = process.argv[2] ?? today();
+const day = process.argv.slice(2).find(x=>!x.startsWith('--')) ?? today();
+if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || new Date(day).toISOString().slice(0,10)!==day) throw Error('日期无效');
 const cfg = JSON.parse(await fs.readFile(CONFIG, 'utf8'));
 const rt = JSON.parse(await fs.readFile(RUNTIME, 'utf8'));
 const targets = Object.entries(cfg.lines ?? {});
@@ -50,18 +51,23 @@ const ls = async (dir) => {
   }
 };
 
-const doneDir = path.join(INBOX, 'done', day.slice(0, 7));
-for (const name of await ls(doneDir)) {
-  const entry = JSON.parse(await fs.readFile(path.join(doneDir, name), 'utf8').catch(() => '{}'));
-  const card = { ...entry, ...(rt.cards ?? []).find((c) => c?.id === entry.id) };
-  const { line, sure } = lineOf(card);
-  if (!seen[line]) continue;
-  seen[line].in += 1;
-  if (!sure) guess.push(`${line}←${name}`);
+// The filename can be a historical event date. Count only newly admitted ids,
+// never updates, submissions, the second copy in classics or old undated records.
+const counted = new Set();
+const supplementary = { flash:0, startup:0 };
+for (const card of [...rt.cards,...rt.articles,...(rt.classics??[])]) {
+  if (!card.id || counted.has(card.id) || card.admittedOn!==day) continue;
+  counted.add(card.id);
+  if (card.kind==='flash') { supplementary.flash++; continue; }
+  if (card.channel==='startup') { supplementary.startup++; continue; }
+  const line = card.kind==='classic' ? '精选' : card.kind==='product' ? card.line : '资讯';
+  if (!Object.hasOwn(seen,line)) { guess.push(card.id); continue; }
+  seen[line].in++;
 }
 
 for (const name of await ls(INBOX)) {
   const entry = JSON.parse(await fs.readFile(path.join(INBOX, name), 'utf8').catch(() => '{}'));
+  if (['story','flash','startup'].includes(entry.channel) || counted.has(entry.id)) continue;
   const { line, sure } = lineOf(entry);
   if (!seen[line]) continue;
   seen[line].inbox += 1;
@@ -70,13 +76,19 @@ for (const name of await ls(INBOX)) {
 
 for (const name of await ls(path.join(INBOX, 'rejected'))) {
   const entry = JSON.parse(await fs.readFile(path.join(INBOX, 'rejected', name), 'utf8').catch(() => '{}'));
+  if (['story','flash','startup'].includes(entry.channel) || counted.has(entry.id)) continue;
   const { line, sure } = lineOf(entry);
   if (!seen[line]) continue;
   seen[line].rejected += 1;
   if (!sure) guess.push(`${line}←rejected/${name}`);
 }
 
-console.log(`五条线 ${day}（每线目标 ${targets.map(([, v]) => v).join('/')} 张）`);
+for (const [line,target] of targets) seen[line].gap = Math.max(0,target-seen[line].in);
+if (process.argv.includes('--json')) {
+  console.log(JSON.stringify({day,lines:seen,supplementary,review:guess,ids:[...counted],basis:'admittedOn'}));
+  process.exit(0);
+}
+console.log(`五条线 ${day}（按 admittedOn 统计，改版前无入库日期的条目不计；快讯 ${supplementary.flash}、初创 ${supplementary.startup} 另计）`);
 for (const [line, target] of targets) {
   const s = seen[line];
   const gap = Math.max(0, target - s.in);
@@ -84,4 +96,4 @@ for (const [line, target] of targets) {
 }
 const total = Object.values(seen).reduce((a, s) => a + s.in, 0);
 console.log(`合计入库 ${total} 张（目标 ${targets.reduce((a, [, v]) => a + v, 0)}）`);
-if (guess.length) console.log(`按市场兜底归类的 ${guess.length} 条：${guess.slice(0, 20).join('、')}${guess.length > 20 ? ' …' : ''}`);
+if (guess.length) console.log('归属需核对：'+guess.join('、'));

@@ -71,7 +71,10 @@ export function grade(card) {
   const issues = [];
   const chars = bodyText(card).replace(/\s+/g, '').length;
   const secInfo = sections(card);
-  const sec = secInfo.n;
+  const structured = Array.isArray(card.story) ? card.story : card.story?.chapters;
+  const sec = Array.isArray(structured) && structured.length === 4 &&
+    structured.every(ch=>typeof ch?.body==='string' && ch.body.trim() && typeof ch?.title==='string' && ch.title.trim())
+    ? 4 : secInfo.n;
   const urls = sourceUrls(card);
   const hosts = [...new Set(urls.map((u) => { try { return new URL(u).hostname; } catch { return ''; } }).filter(Boolean))];
   const official = card.official === true || card.singleSourceOk === true;

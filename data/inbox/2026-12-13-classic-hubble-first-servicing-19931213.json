@@ -1,0 +1,92 @@
+{
+  "id": "classic-hubble-first-servicing-19931213",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "哈勃空间望远镜没换主镜，为什么能看清了？",
+  "gist": "主镜无法更换，工程师把矫正光学装进了相机。",
+  "source": "NASA Science",
+  "sourceUrl": "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+  "verifiedSources": [
+    "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/",
+    "https://science.nasa.gov/mission/hubble/overview/hubble-timeline/hubble-history-timeline-full-text/",
+    "https://science.nasa.gov/mission/hubble/overview/the-history-of-hubble/",
+    "https://science.nasa.gov/missions/hubble/the-camera-that-saved-hubble/",
+    "https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/deployment/"
+  ],
+  "occurredAt": "1993-12-13",
+  "category": "空间望远镜",
+  "risk": "主镜的磨制误差仍然存在，后续观测仪器也需要相应的光学校正。",
+  "gap": "图为 1990 年发现号部署哈勃。文中日期取首次维修任务结束日。",
+  "image": null,
+  "imageSourceUrl": "https://science.nasa.gov/wp-content/uploads/2023/05/deployment-of-the-hubble-space-telescope-28331247955-o-jpg.webp",
+  "imageCredit": "NASA / STS-31 机组，1990 年 4 月 25 日。依据 NASA 媒体使用指南作历史报道。",
+  "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "NASA · 哈勃空间望远镜",
+    "opening": "假如望远镜的主镜磨错了，偏偏又换不下来，还能在哪里动手？哈勃的工程师把目光移到光线抵达相机之前的最后一段路。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "星星周围多了一圈光",
+        "body": "1990 年 4 月 25 日，发现号航天飞机的机械臂把哈勃送出货舱。一个月后，天文学家已经可以用它拍到星星，却发现本该聚成一个亮点的星光，外面还围着一圈模糊的光晕。把望远镜送到大气层之外，仍没能得到预期的清晰度。",
+        "facts": [
+          {
+            "label": "部署任务",
+            "value": "STS-31"
+          },
+          {
+            "label": "首张影像",
+            "value": "1990 年 5 月 20 日"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "光滑的镜面也会失焦",
+        "body": "哈勃的主镜直径有 2.4 米。镜面很光滑，边缘却比设计要求平了约 2.2 微米。光照到主镜的不同位置，反射后就不能会聚在同一点。工程师原先为在轨维护留了不少可替换部件，可这块决定成像质量的主镜恰好不在其中。",
+        "facts": [
+          {
+            "label": "光学问题",
+            "value": "球面像差"
+          },
+          {
+            "label": "主镜直径",
+            "value": "2.4 米"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "一台相机和五对小镜子",
+        "body": "地面团队手里有一台正在组装的备用相机。工程师改造它的内部光路，让主镜造成的偏差在光线抵达探测器前得到补偿。这台相机叫 WFPC2。其余仪器用不上相机里面的光学部件，团队又造了一套叫 COSTAR 的装置，用伸展臂把五对小镜子送到所需的位置。",
+        "facts": [
+          {
+            "label": "新相机",
+            "value": "第二代广域与行星相机"
+          },
+          {
+            "label": "COSTAR 矫正镜",
+            "value": "5 对"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "修好望远镜的装置后来也能拆掉",
+        "body": "奋进号机组完成五次太空行走，首次维修任务于 1993 年 12 月 13 日结束。次年 1 月，NASA 公布了矫正成功的结果。后来换上的观测仪器各自带有矫正光学系统。到了 2009 年，航天员把 COSTAR 带回地球，给新的光谱仪腾出了位置。",
+        "facts": [
+          {
+            "label": "首次维修任务",
+            "value": "STS-61"
+          },
+          {
+            "label": "结果公布",
+            "value": "1994 年 1 月 13 日"
+          }
+        ]
+      }
+    ]
+  }
+}

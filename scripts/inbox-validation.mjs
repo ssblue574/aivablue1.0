@@ -107,7 +107,10 @@ export function flashIntakeIssues(entry, now = Date.now()) {
       issues.push('sourceUrl 未出现在该 id 的 verifiedSources 中');
     }
   } catch (error) { issues.push(error.message); }
-  if (entry.image !== `/images/cards/${entry.id}.webp` || entry.imageStatus === 'fallback') {
+  if (usesRunnerProductCover(entry) && entry.channel === 'flash') {
+    const issue = runnerProductCoverIssue(entry);
+    if (issue) issues.push(issue);
+  } else if (entry.image !== `/images/cards/${entry.id}.webp` || entry.imageStatus === 'fallback') {
     issues.push('快讯 image 必须是该 id 的站内图，不能是示意图');
   }
   return issues;
@@ -243,6 +246,15 @@ export async function validateInbox(entry, { raw, publicDir, approvals, seenIds,
     throw new Error('channels 必须含非空渠道名');
   }
   if (channel === 'product') {
+    if (entry.marketDate != null) {
+      const d = entry.marketDate;
+      if (!['firstSaleDate','announcedDate'].includes(d.field) || !strictDate(d.value) ||
+          d.value > new Date(Date.now()+8*3600000).toISOString().slice(0,10) ||
+          !entry.verifiedSources.some(x=>urlKey(x)===urlKey(d.sourceUrl,'marketDate.sourceUrl'))) {
+        throw new Error('marketDate 需要已发生的真实开售或公告日期和对应的已核来源');
+      }
+    }
+    if (entry.priceSourceUrl != null) urlKey(entry.priceSourceUrl,'priceSourceUrl');
     const suffix = markets.get(entry.market);
     if (!suffix || !id.endsWith('-' + suffix)) throw new Error(`id 地区后缀与 market 不一致：${entry.market ?? '缺失'}`);
     if (!runtimeState.has(entry.state)) throw new Error('state 必须是：在售 / 已发布 / 预售 / 众筹 / 停产 / 未核实');

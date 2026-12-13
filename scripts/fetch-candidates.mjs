@@ -256,6 +256,12 @@ async function main() {
   ]);
   const minSources = capacity.limits?.minSources ?? {};
   const maxAge = capacity.limits?.maxAgeDays ?? {};
+  // Both scheduled workflows already persist this day's combined file.
+  // A failed feed does not discard today's successful collections.
+  const extra = Promise.allSettled([
+    import('./fetch-extra-products.mjs').then(m => m.run({ day:date, dry:true })),
+    import('./fetch-extra-editorial.mjs').then(m => m.collect(date, maxAge)),
+  ]);
 
   const results = await Promise.allSettled(sources.map((s) => fetchOne(s)));
   const failed = [];
@@ -398,16 +404,27 @@ async function main() {
   for (const c of checked) candidates.push(c);
 
   const outPath = path.join(QUEUE_CANDS, `${date}.json`);
-  const payload = candidates.map(({ scoreHint, ...rest }) => rest);
+  const previous = await fsp.readFile(outPath,'utf8').then(JSON.parse).catch(e=>{
+    if (e.code==='ENOENT') return [];
+    throw e;
+  });
+  if (!Array.isArray(previous)) throw Error('当天候选格式异常，保留原件');
+  const merged = new Map(previous.map(x=>[x.id,x]));
+  for (const {scoreHint,...item} of candidates) merged.set(item.id,item);
+  for (const [i,batch] of (await extra).entries()) {
+    if (batch.status==='rejected') { failed.push(['补充产品','补充编辑'][i]+': '+batch.reason.message); continue; }
+    for (const item of batch.value) if (!merged.has(item.id)) merged.set(item.id,item);
+  }
+  const payload = [...merged.values()];
   if (!DRY) {
     await fsp.mkdir(QUEUE_CANDS, { recursive: true });
     await fsp.writeFile(outPath, JSON.stringify(payload, null, 2) + '\n');
   }
 
   const lines = {};
-  for (const c of candidates) lines[c.line] = (lines[c.line] ?? 0) + 1;
+  for (const c of payload) lines[c.line] = (lines[c.line] ?? 0) + 1;
   console.log(`候选采集 ${date}：${raw.length} 条原始条目 → ${clusters.length} 个事件簇 → ${candidates.length} 条达标候选${DRY ? '（dry，未写盘）' : ''}`);
-  console.log('按线：' + JSON.stringify(lines));
+  console.log('合计研究线索（不含独立产品目录，非入库数）：' + JSON.stringify(lines));
   console.log('失败源：' + (failed.length ? failed.join('; ') : '无'));
   console.log('被丢弃原因（前 5）：' + JSON.stringify(rejected.slice(0, 5)));
   const reasonHist = {};
@@ -417,7 +434,7 @@ async function main() {
   }
   console.log('丢弃原因分布：' + JSON.stringify(reasonHist));
   if (process.env.GITHUB_OUTPUT) {
-    const kv = `candidates=${candidates.length}\nfailedSources=${failed.length}\nrawItems=${raw.length}\nclusters=${clusters.length}\n`;
+    const kv = `candidates=${payload.length}\nfailedSources=${failed.length}\nrawItems=${raw.length}\nclusters=${clusters.length}\n`;
     await fsp.appendFile(process.env.GITHUB_OUTPUT, kv);
   }
   if (!candidates.length) process.exitCode = 0;

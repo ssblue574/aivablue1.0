@@ -145,6 +145,8 @@ async function build(entry) {
       source: entry.source,
       sourceUrl: entry.sourceUrl,
       occurredAt: entry.occurredAt || entry.launchDate || today(),
+      ...(entry.marketDate ? { marketDate: entry.marketDate } : {}),
+      ...(entry.priceSourceUrl ? { priceSourceUrl: entry.priceSourceUrl } : {}),
       image,
       market: entry.market,
       price,
@@ -198,6 +200,7 @@ async function build(entry) {
       ...(ch === 'flash' ? { kind: 'flash' } : ch === 'intel' && entry.kind === 'headline' ? { kind: 'headline' } : {}),
       occurredAt,
       displayDate: String(occurredAt).slice(0, 10),
+      ...(entry.line ? { line: entry.line } : {}),
       source: entry.source,
       sourceUrl: entry.sourceUrl,
       locales: {
@@ -207,7 +210,7 @@ async function build(entry) {
       imageStatus: entry.imageStatus ?? 'real',
       imageSourceUrl: entry.imageSourceUrl,
       ...(entry.imageCredit ? { imageCredit: entry.imageCredit.trim() } : {}),
-      ...(ch === 'flash' && entry.imageLicenseUrl ? { imageLicenseUrl: entry.imageLicenseUrl } : {}),
+      ...(entry.imageLicenseUrl ? { imageLicenseUrl: entry.imageLicenseUrl } : {}),
     };
     if (ch === 'startup') {
       item.founded = entry.founded;
@@ -361,10 +364,14 @@ async function main() {
           imageStatus: /^\/images\/cards\//.test(image) ? 'real' : 'fallback',
           ...(entry.imageSourceUrl ? { imageSourceUrl: entry.imageSourceUrl } : {}),
           ...(entry.imageCredit ? { imageCredit: entry.imageCredit } : {}),
+          ...(entry.imageLicenseUrl ? { imageLicenseUrl: entry.imageLicenseUrl } : {}),
+          line: '精选',
           ...(entry.story ? { story: entry.story } : {}),
           ...(entry.specs ? { specs: entry.specs } : {}),
         };
         accepted.push({ file, kind: 'classic-new', id: entry.id, item });
+        seenIds.add(entry.id);
+        seenUrls.add(urlKey(entry.sourceUrl));
         console.log(`OK   ${file} -> new classic ${entry.id}`);
         continue;
       }
@@ -393,7 +400,7 @@ async function main() {
       const cover = usesRunnerProductCover(entry)
         ? await prepareRunnerProductCover(entry, productImages).catch(e => { throw new Error('合并运行器抓图失败：' + e.message); })
         : null;
-      const item = await build(cover ? { ...entry, image: cover.image, imageStatus: 'real' } : entry);
+      const item = await build(cover ? { ...entry, image: cover.image, imageStatus: entry.imageStatus ?? 'real' } : entry);
       if (cover) {
         cover.dest = await storeRunnerProductCover(PUBLIC_DIR, cover.image, cover.bytes)
           .catch(e => { throw new Error('合并运行器保存图片失败：' + e.message); });
@@ -447,6 +454,9 @@ async function main() {
   const newArticles = accepted.filter((a) => a.item && a.kind !== 'classic-new' && a.item.kind !== 'product').map((a) => a.item);
   const newClassics = accepted.filter((a) => a.kind === 'classic-new').map((a) => a.item);
 
+  // Keep the original event date. Count new records once on the actual Beijing admission day.
+  const admittedOn=today();
+  for (const item of [...newCards,...newArticles,...newClassics]) item.admittedOn=admittedOn;
   rt.cards = [...newCards, ...newClassics, ...rt.cards];
   rt.articles = [...newArticles, ...rt.articles];
   if (newClassics.length) rt.classics = [...newClassics, ...rt.classics];
