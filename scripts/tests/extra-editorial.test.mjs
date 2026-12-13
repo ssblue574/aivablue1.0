@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { archiveRows, collect, flashRows, historyRows, isPublicIPv4, startupLead, startupRows, validDay } from '../fetch-extra-editorial.mjs';
+import { archiveRows, collect, flashRows, historyRows, isPublicIPv4, pressPublication, startupLead, startupRows, validDay } from '../fetch-extra-editorial.mjs';
 
 const day = '2024-12-13';
 const feed = ['Example Press', 'https://press.example/rss', 'media.example'];
@@ -149,6 +149,13 @@ test('YC reads at most three pages, once per company, and checks only same-site 
   assert.ok(rows.every(x=>!x.official && !x.independentConfirmation && !x.imageLicenseUrl && !x.imageCredit));
 });
 
+test('PR TIMES rejects missing, stale and invalid first publication dates even when edited today', () => {
+  for (const s of ['', '"dateModified":"2024-12-13 12:00:00"', '"datePublished":"2024-12-10 13:00:00"', '"datePublished":"2024-12-11 25:30:00"'])
+    assert.equal(pressPublication(s, day, 2), undefined);
+  assert.equal(pressPublication('<time dateTime="2024-12-13 00:45:03">',day,2),'2024-12-12');
+  assert.equal(pressPublication('"datePublished":"2024-12-11T18:00:00Z"',day,2),'2024-12-12');
+});
+
 test('PR TIMES uses publisher identity and Beijing publication time, excluding previews and promos', async () => {
   const rdf=(id,corp,title='生成AIを活用した翻訳機能を公開',date='2024-12-14T00:15:00+09:00')=>{
     const link='https://prtimes.jp/main/html/rd/p/000000040.00012649'+id+'.html';
@@ -165,11 +172,12 @@ test('PR TIMES uses publisher identity and Beijing publication time, excluding p
     if(type==='feed')return url==='https://prtimes.jp/index.rdf'?xml:'';
     if(type==='json')return url.endsWith('launches')?'{"hits":[]}':'[]';
     if(type==='image'){ images.push(url); return true; }
-    return '<meta property="og:image" content="'+cdn+'"><main>'+'content'.repeat(100)+'</main>';
+    return '<script>{"datePublished":"2024-12-11 16:00:00","dateModified":"2024-12-14 00:15:00"}</script>'+
+      '<meta property="og:image" content="'+cdn+'"><main>'+'content'.repeat(100)+'</main>';
   });
   assert.equal(rows.length,2);
   assert.deepEqual(images,[cdn]);
-  assert.equal(rows[0].occurredAt,day);
+  assert.equal(rows[0].occurredAt,'2024-12-11');
   assert.equal(rows[0].dateBasis,'company-press-release-publication');
   assert.equal(rows[0].vendor,'MetAI');
   assert.ok(!rows[0].independentConfirmation && !rows[0].imageLicenseUrl);

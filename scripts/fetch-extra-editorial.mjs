@@ -173,6 +173,16 @@ export function archiveRows(posts, target, [publisher, host]) {
   return result;
 }
 
+// The PR TIMES RDF timestamp can be the last edit. Confirm the first publication
+// on the article page. Japanese timestamps without an offset are local to Tokyo.
+export function pressPublication(html, day, age) {
+  const stamp = html.match(/"datePublished"\s*:\s*"([^"]+)"/i)?.[1]
+    ?? html.match(/<time\b[^>]*\bdatetime=["']([^"']+)["']/i)?.[1];
+  if (!stamp || !/^\d{4}-\d\d-\d\d[ T](?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d\d:?\d\d)?$/.test(stamp)) return;
+  const iso = stamp.replace(' ', 'T');
+  return publication(/(?:Z|[+-]\d\d:?\d\d)$/.test(iso) ? iso : iso + '+09:00', day, age);
+}
+
 function pressRows(xml, day, age) {
   const companies = new Set(), rows = [];
   for (const [, about, item] of xml.matchAll(/<item\b[^>]*\brdf:about=["']([^"']+)["'][^>]*>([\s\S]*?)<\/item>/gi)) {
@@ -337,6 +347,10 @@ export async function collect(day, limits, get = read) {
     const urls = new Set([row.imageSourceUrl]);
     const press = row.sourceUrl.match(/^https:\/\/prtimes\.jp\/main\/html\/rd\/p\/(\d+)\.(\d+)\.html$/);
     if (press) {
+      const firstPublished = pressPublication(html, day, limits.flash);
+      if (!firstPublished) return;
+      row.occurredAt = firstPublished;
+      row.occurredAtBasis = 'PR TIMES article publication, Beijing date';
       const path = 'prcdn.freetls.fastly.net/release_image/' + Number(press[2]) + '/' + Number(press[1]) + '/';
       if (allowed(og, [path])) urls.add(og);
     } else if (row.dateBasis !== 'museum-event' && allowed(og, [
