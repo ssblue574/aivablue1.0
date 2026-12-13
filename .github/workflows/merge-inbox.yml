@@ -20,6 +20,7 @@ on:
       - 'scripts/stage-approved-inbox.mjs'
       - 'scripts/library-to-inbox.mjs'
       - 'scripts/supply-report.mjs'
+      - 'scripts/stage-reserve.mjs'
       - 'data/review/approvals.json'
   schedule:
     - cron: '*/30 * * * *'
@@ -53,7 +54,7 @@ jobs:
       - name: 仅把有完整验收凭据的原稿入箱
         run: node scripts/stage-approved-inbox.mjs
 
-      - name: 按北京当日缺口取完整备稿，仍需逐条过闸
+      - name: 按北京日期轮换取稿，优先更新少的栏目，逐条审核
         run: node scripts/stage-reserve.mjs
 
       - name: Check inbox
@@ -82,7 +83,7 @@ jobs:
         if: steps.inbox.outputs.count != '0' && steps.gate.outputs.left != '0'
         run: node scripts/merge-inbox.mjs
 
-      - name: 逐线核对主库与待补项
+      - name: 逐线核对实际入库与正式站可见数
         if: always()
         run: node scripts/supply-report.mjs --write
 

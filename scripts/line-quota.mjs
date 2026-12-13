@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 五条线日报：每条线每天该出 10 张，现在入库几张、待审几张、被退几张。
+ * 五条线日报按真实新增计数，参考数量只用于选题排序。
  * 用法：node scripts/line-quota.mjs [YYYY-MM-DD]（默认北京今天）
  */
 import fs from 'node:fs/promises';
@@ -97,11 +97,10 @@ if (process.argv.includes('--json')) {
   process.exit(0);
 }
 console.log(`五条线 ${day}（按入库日和有据可查的改版前新增统计，快讯 ${supplementary.flash}、初创 ${supplementary.startup} 另计）`);
-for (const [line, target] of targets) {
+for (const [line] of targets) {
   const s = seen[line];
-  const gap = Math.max(0, target - s.in);
-  console.log(`${line.padEnd(4, '　')} 目标 ${String(target).padStart(2)} | 入库 ${String(s.in).padStart(2)} | 待审 ${String(s.inbox).padStart(2)} | 已退 ${String(s.rejected).padStart(2)} | 缺口 ${String(gap).padStart(2)}`);
+  console.log(`${line.padEnd(4, '　')} 入库 ${String(s.in).padStart(2)} | 待审 ${String(s.inbox).padStart(2)} | 已退 ${String(s.rejected).padStart(2)}`);
 }
 const total = Object.values(seen).reduce((a, s) => a + s.in, 0);
-console.log(`合计入库 ${total} 张（目标 ${targets.reduce((a, [, v]) => a + v, 0)}）`);
+console.log(`五线合计入库 ${total} 条`);
 if (guess.length) console.log('归属需核对：'+guess.join('、'));

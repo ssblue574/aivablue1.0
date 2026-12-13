@@ -42,6 +42,8 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   }
   if(plan?.date===day&&Array.isArray(plan.selected))versions.push({version:'current',rows:plan.selected});
   const selected=versions.length?unique(versions.flatMap(p=>p.rows.map(x=>x.id)).filter(Boolean)):null;
+  const alternates=plan?.date===day&&Array.isArray(plan.alternates)
+    ?unique(plan.alternates.map(x=>x.id).filter(id=>id&&!selected?.includes(id))):[];
   const candidates=new Set();
   let present=false;
   for(const p of await files(path.join(data,'queue/candidates'))){
@@ -62,11 +64,11 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     for(const x of Array.isArray(doc)?doc:[doc])if(x?.id&&!all.has(x.id)&&x.channel!=='probe')inFlight.push(x.id);
   }
   const lines={};
-  let fulfilled=0,target=0;
+  let totalAdmitted=0;
   for(const [line,goal] of Object.entries(cfg.lines)){
     const s=q.lines[line];
-    lines[line]={target:goal,admitted:s.in,waiting:s.inbox,gap:s.gap};
-    fulfilled+=Math.min(goal,s.in);target+=goal;
+    lines[line]={admitted:s.in,waiting:s.inbox,reference:goal};
+    totalAdmitted+=s.in;
   }
   const z=new Date(day+'T00:00Z');
   z.setUTCDate(z.getUTCDate()-(z.getUTCDay()+6)%7);
@@ -80,16 +82,17 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
       admitted:matches(actual),waiting:matches(inFlight),held:matches(held),
       live:live?batch.filter(id=>actual.includes(id)&&live.has(id)).length:null};
   });
-  return {day,target,fulfilled,missing:target-fulfilled,lines,
+  return {day,policy:'quality-first',totalAdmitted,lines,
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash},
     startup:{since:monday,admitted:startups.length,target:cfg.weekly.startup},
     candidateIdsToday:present?candidates.size:null,selectedIds:plan?.selected?.length??null,
     assignedDistinct:selected?.length??null,batches,
+    alternates:{available:alternates.length,admitted:alternates.filter(id=>actual.includes(id)).length},
     plannedInLibrary:selected?unique(lib).length:null,plannedExplicitA:selected?unique(tierA).length:null,
     admittedIds:actual,liveIds:live?actual.filter(id=>live.has(id)):null,
     awaitingReleaseIds:live?actual.filter(id=>!live.has(id)):null,
     waitingIds:unique(inFlight),heldProducts:unique(held),
-    note:'稿库与显式 A 级按当日各版计划的唯一 ID 核对，各版有重叠时不相加。入库含计划外补稿。正式站读取失败为 null。'};
+    note:'五线按实计数，不设最低量或上限。reference 仅用于安排采编次序。快讯和初创另计。各版计划有重叠时不相加，备选与派稿分列。入库含计划外补稿。正式站读取失败为 null。'};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   const report=await supply();
@@ -104,8 +107,8 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
   }
   console.log(raw);
   if(process.env.GITHUB_STEP_SUMMARY){
-    const msg=['### '+report.day+' 五线 '+report.fulfilled+' / '+report.target,
-      ...Object.entries(report.lines).map(([line,n])=>'- '+line+' 入库 '+n.admitted+'，目标 '+n.target+'，缺 '+n.gap),
+    const msg=['### '+report.day+' 五线实际入库 '+report.totalAdmitted+' 条',
+      ...Object.entries(report.lines).map(([line,n])=>'- '+line+' 入库 '+n.admitted+'，待审 '+n.waiting),
       '- 另计快讯 '+report.flash.admitted+'，初创本周 '+report.startup.admitted,
       '- 运行库当日新增 '+report.admittedIds.length+'，线上可读 '+(report.liveIds?.length??'未核实')+'，产品待补证 '+report.heldProducts.length];
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,msg.join('\n')+'\n');

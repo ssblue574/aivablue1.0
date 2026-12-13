@@ -47,11 +47,13 @@ async function fixture(t,{quota=10,flash=1,cards=[],articles=[]}={}) {
 test('overproduction cannot fill another line and unreadable live data remains unknown',async t=>{
   const {root,write}=await fixture(t,{quota:2,cards:[1,2,3].map(i=>({id:'tech-'+i,kind:'product',line:'科技',admittedOn:day}))});
   await write('data/review/holds/batch.json',{items:[{id:'held'},{id:'tech-1'}]});
-  await write('data/queue/plan/'+day+'-plan.json',{date:day,selected:[{id:'tech-2'}]});
+  await write('data/queue/plan/'+day+'-plan.json',{date:day,selected:[{id:'tech-2'}],alternates:[{id:'tech-3'},{id:'tech-1'}]});
   await write('data/queue/plan/history/'+day+'/earlier.json',{date:day,selected:[{id:'tech-1'},{id:'tech-2'}]});
   await write('data/library/tech-1.json',{id:'tech-1',grade:'A'});
   const r=await supply({day,root,getLive:async()=>{throw Error('offline')}});
-  assert.equal(r.fulfilled,1);assert.equal(r.missing,3);assert.equal(r.liveIds,null);
+  assert.equal(r.totalAdmitted,3);assert.equal(r.policy,'quality-first');assert.equal(r.liveIds,null);
+  assert.deepEqual(r.alternates,{available:1,admitted:1});
+  assert.equal(r.lines['科技'].admitted,3);assert.equal(r.lines['资讯'].admitted,0);
   assert.deepEqual(r.heldProducts,['held']);
   assert.deepEqual([r.selectedIds,r.assignedDistinct,r.plannedInLibrary,r.plannedExplicitA],[1,2,1,1]);
   assert.deepEqual(r.batches.map(b=>b.admitted),[2,1]);
@@ -71,14 +73,44 @@ test('today only, dry run and exact bytes, idempotent, all supported channels',a
   assert.equal(await fs.readFile(path.join(inbox,day+'-a.json'),'utf8'),raw);
   assert.deepEqual((await run()).staged,[]);
 });
-test('admitted and in-flight records consume distinct quota slots including flash',async t=>{
+test('admitted and in-flight records affect priority, while flash stays capped',async t=>{
   const {put,run,write}=await fixture(t,{quota:4,flash:2,articles:[
     {...draft('old'),admittedOn:day},{...draft('oldflash','flash'),admittedOn:day}]});
   await write('data/inbox/'+day+'-sent.json',draft('sent'));
   await write('data/inbox/pending-review/'+day+'-pending.json',draft('pending'));
   await write('data/inbox/'+day+'-sentflash.json',draft('sentflash','flash'));
   await put(draft('flash','flash'));await put(draft('one'));await put(draft('two'));
-  assert.deepEqual((await run()).staged,['one']);
+  assert.deepEqual((await run()).staged,['one','two']);
+  assert.deepEqual((await run()).staged,[]);
+});
+test('after ten admissions qualified drafts still enter and quality gates still apply',async t=>{
+  const articles=Array.from({length:10},(_,i)=>({...draft('prior-'+i),admittedOn:day}));
+  const {put,run}=await fixture(t,{articles});
+  await put({...draft('bad'),content:'文'.repeat(499)});
+  await put(draft('extra-1')); await put(draft('extra-2'));
+  assert.deepEqual((await run()).staged,['extra-1','extra-2']);
+  assert.deepEqual((await run()).staged,[]);
+});
+test('rotate through short lines before taking extras even when filenames sort first',async t=>{
+  const {put,run,write}=await fixture(t);
+  await write('data/inbox/pending-review/'+day+'-held.json',draft('held','classic'));
+  await put(draft('a-extra','classic'));
+  for(let i=0;i<6;i++) await put(draft('b-'+i));
+  await put(draft('z-us','product'));
+  assert.deepEqual((await run()).staged,['b-0','z-us','b-1','b-2','b-3']);
+  assert.deepEqual((await run()).staged,['b-4','b-5','a-extra']);
+});
+test('higher priority gets a shared cover and a duplicate does not waste a slot',async t=>{
+  const {put,run}=await fixture(t,{quota:0});
+  const short=draft('z-us','product');
+  await put({...draft('a'),imageSourceUrl:short.imageSourceUrl});
+  await put(draft('b')); await put(short);
+  assert.deepEqual((await run()).staged,['z-us','b']);
+});
+test('only four flash items a day even with spare batch capacity',async t=>{
+  const {put,run}=await fixture(t,{flash:4});
+  for(let i=0;i<6;i++) await put(draft('flash-'+i,'flash'));
+  assert.equal((await run()).staged.length,4);
   assert.deepEqual((await run()).staged,[]);
 });
 test('runtime, rejected, library and within-batch duplicate evidence cannot re-enter',async t=>{

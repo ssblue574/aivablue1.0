@@ -417,6 +417,8 @@ export const intelLength = content => charCount(String(content ?? '').replace(/[
 export function productEvidenceIssues(entry) {
   if (!object(entry)) return ['产品稿必须为对象'];
   const issues = [];
+  if (entry.line === '国货自有' && entry.market !== '中国大陆')
+    issues.push('国货自有须核实同款中国大陆在售，国际站价格不能代替大陆在售证据');
   for (const field of ['name', 'gist', 'source', 'imageCredit']) {
     if (!text(entry[field])) issues.push('缺少 ' + field);
   }

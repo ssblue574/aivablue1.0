@@ -34,7 +34,7 @@ test('distribute products by line and brand, skip duplicate article URLs, recove
   put('data/inbox/other.json',{id:'other',sourceUrl:'https://brand.example/item-0-0?utm_source=test'});
   put(app+'/public/editorial-runtime.json',{cards:[],articles:[{channel:'startup',admittedOn:day}]});
   run('plan-queue','--date',day);
-  const {selected}=JSON.parse(readFileSync(join(root,'data/queue/plan/'+day+'-plan.json')));
+  const {selected,alternates}=JSON.parse(readFileSync(join(root,'data/queue/plan/'+day+'-plan.json')));
   const products=selected.filter(x=>x.channel==='product');
   assert.equal(products.length,6);
   assert.equal(selected.length,8);
@@ -42,6 +42,10 @@ test('distribute products by line and brand, skip duplicate article URLs, recove
   assert.ok(!products.find(x=>x.id==='item-0-0'));
   assert.ok(products.every(x=>x.sourceCount===1&&x.requiredSources===3));
   assert.ok(products.every(x=>x.title===null && x.sources.length===1 && x.priceSourceUrl===null));
+  assert.equal(alternates.filter(x=>x.channel==='product').length,5);
+  assert.equal(alternates.filter(x=>x.channel==='startup').length,2);
+  assert.equal(new Set([...selected,...alternates].map(x=>x.id)).size,15);
+  assert.ok(alternates.every(x=>x.id!=='item-0-0'));
   put('data/inbox/already-submitted.json',{id:products[0].id});
   run('plan-queue','--date',day);
   const dir=join(root,'data/queue/plan/history',day);
@@ -49,6 +53,53 @@ test('distribute products by line and brand, skip duplicate article URLs, recove
   assert.equal(snapshots.length,1);
   const old=JSON.parse(readFileSync(join(dir,snapshots[0])));
   assert.deepEqual(old.selected.map(x=>x.id),selected.map(x=>x.id));
+  assert.ok(!old.selected.some(x=>alternates.some(a=>a.id===x.id)));
+});
+
+test('overflow is research only, with unchanged evidence, date, diversity, and URL safeguards',t=>{
+  const {root,put,run}=fixture(t);
+  put(app+'/public/editorial-runtime.json',{cards:[],articles:[]});
+  put('data/config/capacity.json',{lines:{'科技':1,'资讯':1},daily:{product:1,intel:1},
+    limits:{minSources:{product:2,intel:3},maxAgeDays:{product:30,intel:3},perHostMax:2,maxChinaShare:0.4}});
+  const article=(id,host='news',extra={})=>({id,channel:'intel',title:id,occurredAt:day,
+    sources:['https://'+host+'.example/'+id],official:true,...extra});
+  const product=(id,extra={})=>article(id,'vendor',{channel:'product',line:'科技',source:'Vendor',...extra});
+  const rows=[
+    article('a'),article('b'),article('c'),article('d','china',{market:'中国大陆'}),
+    article('e','china',{market:'中国大陆'}),article('f','press',{occurredAt:'2026-11-30'}),
+    article('g','press',{occurredAt:'2026-12-14'}),article('h','press',{official:false}),
+    article('i','press',{sources:['https://vendor.example/p1?utm_source=duplicate']}),
+    // The earlier overflow article must not displace the next channel's priority product.
+    product('p1',{imageSourceUrl:'https://vendor.example/p1.jpg'}),
+    product('p2',{imageSourceUrl:'https://vendor.example/p2.jpg',
+      imageCredit:'Vendor',imageLicenseUrl:'https://vendor.example/terms',priceSourceUrl:'https://vendor.example/store'}),
+    product('p2'),product('p3',{line:'未归类'}),product('p4',{sources:['https://vendor.example/p2#dup']}),
+    product('p5'),product('p6')
+  ];
+  put('data/inbox/pending.json',[{id:'p5'},{id:'existing',sourceUrl:'https://vendor.example/p6?ref=feed'}]);
+  put('data/queue/candidates/day.json',rows);
+  const read=()=>JSON.parse(readFileSync(join(root,'data/queue/plan/'+day+'-plan.json')));
+  run('plan-queue','--date',day);
+  const plan=read();
+  assert.deepEqual(plan.selected.map(x=>x.id),['a','p1']);
+  assert.deepEqual(plan.alternates.map(x=>x.id),['b','e','p2']);
+  assert.equal(plan.pool,plan.selected.length+plan.alternates.length+plan.rejected.length);
+  const extra=plan.alternates.at(-1);
+  assert.deepEqual(Object.keys(extra),Object.keys(plan.selected.at(-1)));
+  assert.equal(extra.sourceCount,1);
+  assert.equal(extra.requiredSources,3);
+  assert.equal(extra.imageLicenseUrl,'https://vendor.example/terms');
+  assert.equal(extra.priceSourceUrl,'https://vendor.example/store');
+  assert.equal(plan.alternates[0].requiredSources,2);
+  assert.ok(plan.rejected.some(x=>x.id==='c' && /同源/.test(x.reason)));
+  assert.ok(plan.rejected.some(x=>x.id==='d' && /占比/.test(x.reason)));
+  assert.ok(plan.rejected.some(x=>x.id==='i' && /主来源/.test(x.reason)));
+  // Changing only the optional pool is not a new assignment.
+  put('data/queue/candidates/bonus.json',[product('p7')]);
+  run('plan-queue','--date',day);
+  assert.deepEqual(read().selected,plan.selected);
+  assert.ok(read().alternates.some(x=>x.id==='p7'));
+  assert.deepEqual(readdirSync(join(root,'data/queue/plan')),[day+'-plan.json']);
 });
 
 test('use date of admission, not archival date, and keep extra channels separate',t=>{

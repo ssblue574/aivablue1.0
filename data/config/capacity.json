@@ -1,6 +1,6 @@
 {
-  "_note": "想提速只改这里的数字，不要改流程。daily 是每天目标条数，weekly 是周目标。perHostMax 是同一家源每天最多占几条（原来硬编码 3，会把整条线锁死在 来源家数×3）。",
-  "updatedAt": "2026-12-12",
+  "_note": "lines 和 daily 中的五线数量用于选题排序。严格审核，优质稿多做，不凑数、不封顶。快讯和初创单独核算。perHostMax 控制选题来源集中度，minSources 用于选题初筛，入库另执行严格审核。发布批量由 daily-release 单独控制。",
+  "updatedAt": "2026-12-13",
   "daily": {
     "intel": 10,
     "flash": 4,

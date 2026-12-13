@@ -98,8 +98,11 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
   const {stdout} = await promisify(execFile)(process.execPath,[quotaScript,day,'--json'],{cwd:root,windowsHide:true});
   const report = JSON.parse(stdout);
   if (report.day !== day) throw Error('配额日期不一致');
-  const room = new Map(Object.entries(report.lines).map(([line,s])=>[line,s.gap-s.inbox]));
-  room.set('flash',cfg.daily.flash-report.supplementary.flash);
+  // A positive balance is a scheduling preference, never a reason to discard
+  // additional reporting. Only supplementary flash has a hard daily limit.
+  const room = new Map(Object.entries(report.lines).map(([line,s])=>[line,
+    s.gap-s.inbox-Math.max(0,s.in-cfg.lines[line])]));
+  room.set('flash',Math.min(4,cfg.daily.flash)-report.supplementary.flash);
   const admitted = new Set(report.ids);
   const seenIds = new Set(), seenUrls = new Set(), images = new Set();
   function remember(x) {
@@ -137,8 +140,8 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
   }
   await index(inbox,'inbox');
   await index(path.join(data,'library'),'library');
+  const queues = new Map();
   for (const f of files) {
-    if (staged.length >= 5) break;
     const bytes = await fs.readFile(path.join(reserve,f.name));
     let draft, line;
     try {
@@ -146,25 +149,48 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
       draft = JSON.parse(raw);
       if (!text(draft?.id) || f.name !== draft.id+'.json') throw Error('文件名与 id 不一致');
       line = draft.channel === 'flash' ? 'flash' : draft.line;
-      if (!(room.get(line) > 0)) throw Error('无剩余缺口');
+      if (!room.has(line)) throw Error('未配置的产线');
+      if (line === 'flash' && !(room.get(line) > 0)) throw Error('快讯已达当日上限');
       await validateInbox(draft,{raw,publicDir,seenIds,seenUrls,approvals:[]});
       checkDraft(draft,day,cfg);
       if (seenUrls.has(key(draft.sourceUrl)) || images.has(key(draft.imageSourceUrl,true))) throw Error('来源或图源已被使用');
     } catch (e) {
       skipped.push({file:f.name,reason:e.message}); continue;
     }
-    const dest = path.join(inbox,day+'-'+f.name);
+    if (!queues.has(line)) queues.set(line,{line,turns:0,items:[],cursor:0});
+    queues.get(line).items.push({draft,bytes,file:f.name});
+  }
+  // Rotate among lines that are still short. Once none of those have stock,
+  // rotate through eligible extra drafts until the five-file batch is full.
+  while (staged.length < 5 && queues.size) {
+    const [queue] = [...queues.values()].sort((a,b) => {
+      const left = room.get(a.line), right = room.get(b.line);
+      return Number(right > 0)-Number(left > 0) || a.turns-b.turns || right-left;
+    });
+    const {line,items} = queue;
+    const {draft,bytes,file} = items[queue.cursor++];
+    if (queue.cursor === items.length) queues.delete(line);
+    // Earlier winners may have used this source or image since validation.
+    if (seenIds.has(draft.id) || seenUrls.has(key(draft.sourceUrl)) || images.has(key(draft.imageSourceUrl,true))) {
+      skipped.push({file,reason:'同批 id、来源或图源重复'}); continue;
+    }
+    const dest = path.join(inbox,day+'-'+file);
     if (!dry) {
       await fs.mkdir(inbox,{recursive:true});
       try { await fs.writeFile(dest,bytes,{flag:'wx'}); }
       catch (e) {
         if (e.code !== 'EEXIST') throw e;
-        skipped.push({file:f.name,reason:'目标已存在'}); continue;
+        skipped.push({file,reason:'目标已存在'}); continue;
       }
     }
     staged.push(draft.id);
     remember(draft);
+    queue.turns++;
     room.set(line,room.get(line)-1);
+    if (line === 'flash' && room.get(line) <= 0) {
+      queues.delete(line);
+      for (const rest of items.slice(queue.cursor)) skipped.push({file:rest.file,reason:'快讯已达当日上限'});
+    }
   }
   return result;
 }

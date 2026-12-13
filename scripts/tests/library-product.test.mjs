@@ -27,6 +27,12 @@ const product = {
   imageSourceUrl: 'https://vendor.example/camera.jpg', imageCredit: '品牌官网',
   imageLicenseUrl: 'https://vendor.example/terms', image: null,
 };
+test('国货自有需明确大陆市场，不能用全球在售价代替', () => {
+  const global = {...product, id:'camera-global',market:'全球',price:{value:59.9,currency:'USD'}};
+  assert.ok(productEvidenceIssues(global).some(x => x.includes('中国大陆在售')));
+  assert.ok(!productEvidenceIssues(product).some(x => x.includes('中国大陆在售')));
+  assert.ok(!productEvidenceIssues({...global,line:'海外品牌'}).some(x => x.includes('中国大陆在售')));
+});
 const article = {
   id: 'report', channel: 'intel', line: '资讯', title: '报道', lead: '导语',
   sourceUrl, source: '媒体署名', imageSourceUrl: product.imageSourceUrl,
