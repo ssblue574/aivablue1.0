@@ -1,0 +1,94 @@
+{
+  "id": "classic-seiko-astron-35a-19691225",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "石英表的秒针，为什么走一步停一下？",
+  "gist": "从第一代精工 Astron 看振动怎样变成指针的一跳。",
+  "source": "精工博物馆、精工、Hodinkee、IEEE 历史中心",
+  "sourceUrl": "https://museum.seiko.co.jp/en/collections/watch_latestage/collect020/",
+  "verifiedSources": [
+    "https://museum.seiko.co.jp/en/collections/watch_latestage/collect020/",
+    "https://www.hodinkee.com/articles/four-revolutions-quartz-revolution",
+    "https://www.seikowatches.com/my-en/products/astron/special/astron_story_evolution2022",
+    "https://ethw.org/w/images/0/0b/Issue_65_-_July2004.pdf"
+  ],
+  "occurredAt": "1969-12-25",
+  "category": "计时仪器",
+  "risk": "每秒跳一次不能单独证明一只表的走时精度。",
+  "gap": "月误差取自精工馆藏说明，未对照片中的藏品做当下实测。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Seiko_Astron.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Seiko_Astron.jpg",
+  "imageCredit": "Deutsches-uhrenmuseum / Wikimedia Commons，Seiko Astron，德国钟表博物馆藏品 2012-047，CC BY-SA 4.0，转码沿用同一许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Seiko_Astron.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "Seiko Quartz Astron · 35A",
+    "opening": "把两只表的秒针对齐，过一个月再看，它们还会同时指向十二点吗？答案藏在表盘背后，肉眼能看见的那一跳只是最后一步。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先找一个稳定的节拍",
+        "body": "1969 年 12 月 25 日，精工在东京推出 Astron 石英腕表。想让人少拧几次表冠校时，工程师得先在手腕上安放一个足够稳定的振动源。他们把石英谐振器做成音叉形，利用它有规律的振动给电路提供时间基准。",
+        "facts": [
+          {
+            "label": "发售地",
+            "value": "日本东京"
+          },
+          {
+            "label": "振动源",
+            "value": "音叉形石英谐振器"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "从振动到刻度",
+        "body": "石英振得再稳，也不能直接拖着一根秒针转圈。机芯里的电路负责把密集的节拍分成较慢的电脉冲，再由微型步进电机把电信号变成转动。盯着秒针看，它停在一道刻线上，过一秒才跳到下一道。人眼看见的是电机执行指令的节奏。",
+        "facts": [
+          {
+            "label": "机芯",
+            "value": "35A"
+          },
+          {
+            "label": "驱动方式",
+            "value": "开放式步进电机"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "一只表卖到四十五万日元",
+        "body": "精工博物馆给出的月误差在正负五秒以内。换成日常经验，月初按报时信号对准，到月底也只差几秒。但第一批只有一百只，配的是金表壳，标价四十五万日元。即便解决了准不准的问题，离普通人都能买得起还隔着一段距离。",
+        "facts": [
+          {
+            "label": "月误差",
+            "value": "±5 秒以内"
+          },
+          {
+            "label": "首批数量",
+            "value": "100 只"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "把两件事分开看",
+        "body": "今天挑指针表，有人喜欢秒针平滑扫过表盘，也有人喜欢它一下落在整秒刻度上。初代 Astron 留下的启发是把走时与显示分开判断。看一眼就能知道指针怎么动，要判断它准不准，得隔一段时间再和同一个时间基准比较。",
+        "facts": [
+          {
+            "label": "计时环节",
+            "value": "石英振动提供基准"
+          },
+          {
+            "label": "显示环节",
+            "value": "初代秒针每秒步进一次"
+          }
+        ]
+      }
+    ]
+  }
+}
