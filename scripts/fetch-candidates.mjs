@@ -445,7 +445,12 @@ async function main() {
   for (const {scoreHint,...item} of candidates) merged.set(item.id,item);
   for (const [i,batch] of (await extra).entries()) {
     if (batch.status==='rejected') { failed.push(['补充产品','补充编辑'][i]+': '+batch.reason.message); continue; }
-    for (const item of batch.value) if (!merged.has(item.id)) merged.set(item.id,item);
+    for (const item of batch.value) {
+      const old = merged.get(item.id);
+      // A first publication read from the release itself supersedes a feed update.
+      if (!old || (item.channel === 'flash' && item.publicationChecked === true &&
+          old.channel === 'flash' && old.sourceUrl === item.sourceUrl)) merged.set(item.id,item);
+    }
   }
   // Keep old snapshots intact. Apply the same product-only policy to the combined
   // new RSS + catalogue batch before writing any new product candidates.

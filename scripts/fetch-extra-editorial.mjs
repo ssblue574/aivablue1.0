@@ -350,6 +350,7 @@ export async function collect(day, limits, get = read) {
       const firstPublished = pressPublication(html, day, limits.flash);
       if (!firstPublished) return;
       row.occurredAt = firstPublished;
+      row.publicationChecked = true;
       row.occurredAtBasis = 'PR TIMES article publication, Beijing date';
       const path = 'prcdn.freetls.fastly.net/release_image/' + Number(press[2]) + '/' + Number(press[1]) + '/';
       if (allowed(og, [path])) urls.add(og);

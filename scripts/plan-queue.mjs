@@ -79,6 +79,10 @@ function judge(item, { config, known, today, seen }) {
   if (typeof primary !== 'string' || !keyOf(primary)) return { ok: false, reason: '无效主来源' };
   if (known.has(item.id)) return { ok: false, reason: '运行库已有该 id（补内容请带 reviewVersion 走 inbox）' };
   if (seen.has(item.id)) return { ok: false, reason: '本批重复' };
+  // Historical RDF snapshots can reflect an edit rather than a new release.
+  if (channel === 'flash' && /^https:\/\/prtimes\.jp\/main\/html\/rd\/p\//i.test(primary) &&
+      item.publicationChecked !== true)
+    return { ok: false, reason: 'PR TIMES 旧候选尚未核对原文首发时间' };
   if (!item.occurredAt || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.occurredAt))) return { ok: false, reason: '缺 occurredAt' };
   const age = daysBetween(item.occurredAt, today);
   if (!Number.isFinite(age) || new Date(item.occurredAt).toISOString().slice(0,10) !== item.occurredAt || age < 0)
