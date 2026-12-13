@@ -80,7 +80,7 @@ function explain(gates) {
   const out = [];
   if (!gates.A.pass) {
     const bad = (gates.A.urls || []).filter((u) => u.result !== 'pass');
-    out.push(gates.A.reason ?? `A 来源只有 ${gates.A.distinctReadable ?? 0} 条可读（需 ${gates.A.required ?? 3} 条）；不合格：${bad.map((u) => `${u.input} → ${u.result}${u.reason ? '（' + u.reason + '）' : ''}`).join('；') || '无'}`);
+    out.push(gates.A.reason ?? `A 来源只有 ${gates.A.distinctReadable ?? 0} 条可读（需 ${gates.A.required} 条）；不合格：${bad.map((u) => `${u.input} → ${u.result}${u.reason ? '（' + u.reason + '）' : ''}`).join('；') || '无'}`);
   }
   if (!gates.B.pass) out.push(`B 图：${gates.B.reason}`);
   if (!gates.C.pass) out.push(`C 字段：${gates.C.issues.join('；')}`);
@@ -124,7 +124,7 @@ async function main() {
       const effective = entry.channel === 'story' && target ? { ...target, ...entry } : entry;
       const type = schemaType(entry, target);
       // 所有类别都要有图：合并器 build() 对任何渠道都要求 imageSourceUrl，「无图不合并」
-      const deferredCoverIssue = runnerProductCoverIssue(entry);
+      const deferredCoverIssue = imagePolicyIssue(entry,{product:entry.channel==='product'}) || runnerProductCoverIssue(entry);
       const deferredCover = usesRunnerProductCover(entry)
         ? deferredCoverIssue ? {pass:false,reason:deferredCoverIssue}
           : {pass:true,mode:'runner-fetch-pending'}
@@ -132,10 +132,7 @@ async function main() {
       // 情报/快讯要 2 条独立可读来源；经典卡是档案体例，机构档案页通常只有 1 条，
       // 按 1 条放行（与 capacity.json 的 minSources.classic=1 一致）；其余按 capacity.json 取
       // （产品卡 2 条：官方页 + 1 条媒体/零售页。原来这里硬写 3 条，产品卡必被退）。
-      // 采集器已经判定「官方稿 / 一线专业站单源可放行」的（official / singleSourceOk），闸门按 1 条放行；
-      // 原来闸门不认这两个标记，采集器自己筛过的稿子到闸门必被退，情报线整条堵死。
-      const minSources = (effective.official === true || effective.singleSourceOk === true) ? 1
-        : effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
+      const minSources = effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
       const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }),
         deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
           ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
@@ -199,7 +196,7 @@ function lengthGate(entry, type) {
   }
   if (type === 'article') {
     const raw = String(entry.content ?? '').replace(/[#>*`\-\[\]()]/g, '').replace(/\s/gu, '');
-    const pick = entry.channel === 'startup' ? 350 : (entry.channel === 'intel' ? 450 : 600);
+    const pick = entry.channel === 'startup' ? 400 : (entry.channel === 'intel' ? 450 : 600);
     return raw.length >= pick ? { pass: true, chars: raw.length } : { pass: false, chars: raw.length, reason: `正文 ${raw.length} 字，少于 ${pick}` };
   }
   if (type === 'flash') {

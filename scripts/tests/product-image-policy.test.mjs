@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { imagePolicyIssue, productImageIndex } from '../product-image-policy.mjs';
+import { imagePolicyIssue, productImageIndex, publishedRender } from '../product-image-policy.mjs';
 import { image, sources } from '../verify-content.mjs';
 import { validateInbox } from '../inbox-validation.mjs';
 
@@ -52,6 +52,16 @@ test('the image gate rejects a new and byte-identical image of a pre-existing of
   assert.match((await image({ ...draft, imageStatus: 'real' }, root, { productImages })).reason, /指纹重复/);
   assert.equal((await image({ ...draft, imageStatus: 'fallback' }, root)).pass, false);
   await assert.rejects(validateInbox({ ...draft, channel: 'flash' }, {}), /只允许产品卡/);
+});
+
+test('timestamp pinning downloads the publisher link, never a different asset or query',()=>{
+  const base='https://www.apple.com/newsroom/images/2026/11/product/tile/hero.jpg.og.jpg';
+  const input={...draft,coverMode:'runner',coverVersion:'publisher-timestamp',image:null,imageSourceUrl:base+'?202611301800'};
+  const canonical=base+'?202612010930';
+  assert.equal(publishedRender(input,[canonical]),canonical);
+  assert.equal(publishedRender({...input,coverVersion:null},[canonical]),null);
+  for(const invalid of [base+'?url=other',base+'?202612010930&v=2',base.replace('hero','different'),base.replace('www.apple.com','example.com')])
+    assert.equal(publishedRender(input,[invalid]),null);
 });
 
 test('gate requires the exact render asset to be declared on the approved first-party page', async () => {

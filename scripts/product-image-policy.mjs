@@ -60,6 +60,24 @@ export function imagePolicyIssue(entry, { product = false, newProduct = entry.ch
   return null;
 }
 
+// Apple Newsroom can publish a different bare YYYYMMDDHHmm cache key per edge.
+// Only the URL actually named by the first-party page is eligible for download.
+export function publishedRender(entry, links) {
+  if (entry?.channel !== 'product' || entry.imageStatus !== 'official-render' ||
+      entry.coverMode !== 'runner' || entry.coverVersion !== 'publisher-timestamp' ||
+      imagePolicyIssue(entry, {product:true})) return null;
+  const expected=https(entry.imageSourceUrl);
+  const apple = u => u && u.hostname === 'www.apple.com' &&
+    /^\/newsroom\/images\/[^?#]+\.og\.jpg$/i.test(u.pathname) &&
+    !u.hash && (!u.search || /^\?\d{12}$/.test(u.search));
+  if (!apple(expected)) return null;
+  for (const raw of links ?? []) {
+    const url=https(raw);
+    if (apple(url) && url.pathname===expected.pathname) return url.href;
+  }
+  return null;
+}
+
 // Compare file contents, not filenames or CDN URLs. Include previously ingested cards
 // so a candidate cannot reuse an existing product image under a different name.
 export async function imageDigest(root, image) {

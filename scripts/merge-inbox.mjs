@@ -400,7 +400,8 @@ async function main() {
       const cover = usesRunnerProductCover(entry)
         ? await prepareRunnerProductCover(entry, productImages).catch(e => { throw new Error('合并运行器抓图失败：' + e.message); })
         : null;
-      const item = await build(cover ? { ...entry, image: cover.image, imageStatus: entry.imageStatus ?? 'real' } : entry);
+      const item = await build(cover ? { ...entry, image: cover.image, imageSourceUrl:cover.imageSourceUrl,
+        imageStatus: entry.imageStatus ?? 'real' } : entry);
       if (cover) {
         cover.dest = await storeRunnerProductCover(PUBLIC_DIR, cover.image, cover.bytes)
           .catch(e => { throw new Error('合并运行器保存图片失败：' + e.message); });

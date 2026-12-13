@@ -4,8 +4,8 @@ import { promisify } from 'node:util';
 import { mkdir, mkdtemp, link, lstat, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { dimensions, requestPublic } from './fetch-cover.mjs';
-import { duplicateProductImage } from './product-image-policy.mjs';
+import { dimensions, requestPublic, metadata } from './fetch-cover.mjs';
+import { duplicateProductImage, imagePolicyIssue, publishedRender } from './product-image-policy.mjs';
 
 const exec = promisify(execFile);
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -14,7 +14,7 @@ const generic = /(?:^|[/._-])(?:logo|favicon|placeholder|generic|fallback|banner
 const min = 3 * 1024, max = 300 * 1024;
 
 export function usesRunnerProductCover(entry) {
-  return entry?.channel === 'product' && (entry.image == null ||
+  return (entry?.channel === 'product' || (entry?.channel === 'flash' && entry.coverMode === 'runner')) && (entry.image == null ||
     (typeof entry.image === 'string' && !entry.image.trim()));
 }
 
@@ -27,14 +27,17 @@ export function runnerProductCoverIssue(entry) {
   if (!usesRunnerProductCover(entry)) return null;
   const source = https(entry.imageSourceUrl);
   if (!source || generic.test(source.pathname)) return '合并器抓图要求具体产品的 HTTPS imageSourceUrl，禁止默认图或 logo';
-  if (entry.imageStatus != null && entry.imageStatus !== 'real') return '合并器抓图不接收示意图或官方渲染图';
+  if (entry.imageStatus === 'official-render' && entry.channel === 'product' && entry.coverMode === 'runner') {
+    // The source gate also checks that the verified manufacturer page actually links this asset.
+    const issue = imagePolicyIssue(entry,{product:true});
+    if (issue) return issue;
+  } else if (entry.imageStatus != null && entry.imageStatus !== 'real') return '合并器抓图不接收示意图或未验证的官方渲染图';
   if (!https(entry.imageLicenseUrl)) return '合并器抓图要求 HTTPS imageLicenseUrl 和可核实使用依据';
   if (typeof entry.imageCredit !== 'string' || !entry.imageCredit.trim()) return '合并器抓图要求可显示的 imageCredit';
   return null;
 }
 
 const usableDimensions = d => d && ['png', 'jpeg', 'webp'].includes(d.format) &&
-  // 厂商产品页的竖版手机渲染图常是 256–260 宽 × 532 高；320 的门槛会把它们全挡在门外
   d.width >= 240 && d.height >= 180 && d.width <= 10000 && d.height <= 10000 &&
   d.width * d.height <= 40_000_000 && d.width / d.height >= 0.45 && d.width / d.height <= 4.5;
 
@@ -52,12 +55,22 @@ async function encodeWebp(input, output) {
 export async function prepareRunnerProductCover(entry, index, { request = requestPublic } = {}) {
   const issue = runnerProductCoverIssue(entry);
   if (!usesRunnerProductCover(entry) || issue || !idPattern.test(entry.id)) throw new Error(issue ?? '无效产品抓图任务');
+  let asset=entry.imageSourceUrl;
+  if (entry.imageStatus==='official-render') {
+    const page=await request(entry.sourceUrl,'page');
+    if (page.status!==200 || new URL(page.url).href!==new URL(entry.sourceUrl).href)
+      throw Error('合并时未能确认原厂新闻稿地址');
+    const declared=metadata(page.bytes.toString('utf8'),page.url);
+    asset=entry.coverVersion==='publisher-timestamp' ? publishedRender(entry,declared) :
+      declared.find(u=>u===entry.imageSourceUrl);
+    if (!asset) throw Error('原厂页面没有声明同一张分享图');
+  }
   const signal = AbortSignal.timeout(12000);
-  const head = await request(entry.imageSourceUrl, 'image', { method:'HEAD', signal });
+  const head = await request(asset, 'image', { method:'HEAD', signal });
   if (head.status !== 200) throw new Error('图片源 HEAD HTTP ' + head.status);
   const headDestination = https(head.url);
   if (!headDestination || generic.test(headDestination.pathname)) throw new Error('图片重定向到非 HTTPS 或通用素材');
-  const response = await request(entry.imageSourceUrl, 'image', { signal });
+  const response = await request(asset, 'image', { signal });
   if (response.status !== 200) throw new Error('图片源 GET HTTP ' + response.status);
   const destination = https(response.url);
   if (!destination || headDestination.href !== destination.href) throw new Error('图片 HEAD 与 GET 的最终地址不一致');
@@ -80,7 +93,7 @@ export async function prepareRunnerProductCover(entry, index, { request = reques
     const digest = createHash('sha256').update(bytes).digest('hex');
     const duplicate = duplicateProductImage(digest,entry,index);
     if (duplicate) throw new Error(duplicate);
-    return { bytes, digest, image: '/images/cards/' + entry.id + '.webp' };
+    return { bytes, digest, imageSourceUrl:asset, image: '/images/cards/' + entry.id + '.webp' };
   } finally { await rm(work,{recursive:true,force:true}); }
 }
 

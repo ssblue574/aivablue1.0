@@ -16,6 +16,7 @@
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { requestPublic } from './fetch-cover.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const SOURCES = path.join(repo, 'data', 'config', 'queue-sources.json');
@@ -256,6 +257,12 @@ async function main() {
   ]);
   const minSources = capacity.limits?.minSources ?? {};
   const maxAge = capacity.limits?.maxAgeDays ?? {};
+  // Both scheduled workflows already persist this day's combined file.
+  // A failed feed does not discard today's successful collections.
+  const extra = Promise.allSettled([
+    import('./fetch-extra-products.mjs').then(m => m.run({ day:date, dry:true })),
+    import('./fetch-extra-editorial.mjs').then(m => m.collect(date, maxAge)),
+  ]);
 
   const results = await Promise.allSettled(sources.map((s) => fetchOne(s)));
   const failed = [];
@@ -373,10 +380,8 @@ async function main() {
       line,
       title: official ? official.title.trim() : repTitle,
       occurredAt,
+      sourceUrl: members[0]?.link ?? '',
       sources: [...new Set(members.map((i) => i.link))].slice(0, 4),
-      // 写稿方（另一个 AI）常常打不开 TechPowerUp/Ars 这类站（403/Cloudflare）。
-      // 候选直接把首源正文摘出来一起下发，写稿方不必自己抓页面。
-      sourceUrl: [...new Set(members.map((i) => i.link))][0] ?? '',
       imageSourceUrl: img,
       imageHost: img ? hostOf(img) : '',
       official: officialSingle,
@@ -401,13 +406,13 @@ async function main() {
   for (const c of checked) candidates.push(c);
 
   // 首源正文摘要（最多 2600 字），给写稿方当素材；抓不到就留空，不影响候选成立
-  const UA_EXCERPT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+  const deadline = AbortSignal.timeout(60000);
   const excerptOf = async (url) => {
     if (!url) return '';
     try {
-      const res = await fetch(url, { headers: { 'user-agent': UA_EXCERPT, 'accept-language': 'en-US,en;q=0.9,zh-CN;q=0.8' }, signal: AbortSignal.timeout(15000) });
-      if (!res.ok) return '';
-      const html = await res.text();
+      const res = await requestPublic(url, 'page', { signal: deadline });
+      if (res.status !== 200 || !/text\/html/i.test(res.headers?.['content-type'] ?? '')) return '';
+      const html = res.bytes.toString('utf8');
       const body = html
         .replace(/<script[\s\S]*?<\/script>/gi, ' ')
         .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -421,7 +426,7 @@ async function main() {
   };
   let cursor = 0;
   const workers = Array.from({ length: 6 }, async () => {
-    while (cursor < candidates.length) {
+    while (cursor < candidates.length && !deadline.aborted) {
       const c = candidates[cursor];
       cursor += 1;
       c.excerpt = await excerptOf(c.sourceUrl);
@@ -430,16 +435,27 @@ async function main() {
   await Promise.all(workers);
 
   const outPath = path.join(QUEUE_CANDS, `${date}.json`);
-  const payload = candidates.map(({ scoreHint, ...rest }) => rest);
+  const previous = await fsp.readFile(outPath,'utf8').then(JSON.parse).catch(e=>{
+    if (e.code==='ENOENT') return [];
+    throw e;
+  });
+  if (!Array.isArray(previous)) throw Error('当天候选格式异常，保留原件');
+  const merged = new Map(previous.map(x=>[x.id,x]));
+  for (const {scoreHint,...item} of candidates) merged.set(item.id,item);
+  for (const [i,batch] of (await extra).entries()) {
+    if (batch.status==='rejected') { failed.push(['补充产品','补充编辑'][i]+': '+batch.reason.message); continue; }
+    for (const item of batch.value) if (!merged.has(item.id)) merged.set(item.id,item);
+  }
+  const payload = [...merged.values()];
   if (!DRY) {
     await fsp.mkdir(QUEUE_CANDS, { recursive: true });
     await fsp.writeFile(outPath, JSON.stringify(payload, null, 2) + '\n');
   }
 
   const lines = {};
-  for (const c of candidates) lines[c.line] = (lines[c.line] ?? 0) + 1;
+  for (const c of payload) lines[c.line] = (lines[c.line] ?? 0) + 1;
   console.log(`候选采集 ${date}：${raw.length} 条原始条目 → ${clusters.length} 个事件簇 → ${candidates.length} 条达标候选${DRY ? '（dry，未写盘）' : ''}`);
-  console.log('按线：' + JSON.stringify(lines));
+  console.log('合计研究线索（不含独立产品目录，非入库数）：' + JSON.stringify(lines));
   console.log('失败源：' + (failed.length ? failed.join('; ') : '无'));
   console.log('被丢弃原因（前 5）：' + JSON.stringify(rejected.slice(0, 5)));
   const reasonHist = {};
@@ -449,7 +465,7 @@ async function main() {
   }
   console.log('丢弃原因分布：' + JSON.stringify(reasonHist));
   if (process.env.GITHUB_OUTPUT) {
-    const kv = `candidates=${candidates.length}\nfailedSources=${failed.length}\nrawItems=${raw.length}\nclusters=${clusters.length}\n`;
+    const kv = `candidates=${payload.length}\nfailedSources=${failed.length}\nrawItems=${raw.length}\nclusters=${clusters.length}\n`;
     await fsp.appendFile(process.env.GITHUB_OUTPUT, kv);
   }
   if (!candidates.length) process.exitCode = 0;

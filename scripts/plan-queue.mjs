@@ -8,7 +8,8 @@
  *   - 时间窗（config.limits.maxAgeDays）
  *   - 来源条数（config.limits.minSources）
  *   - 是否已在运行库（按 id）
- *   - 中国占比不超 config.limits.maxChinaShare
+ *   - 产品按三条线分配；非产品线中国占比不超 config.limits.maxChinaShare
+ *   - 同源上限 config.limits.perHostMax（产品线不适用：一家官网几十个机型）
  *   - 按配额取分数最高的若干条
  *
  * 产出 data/queue/plan/<日期>-plan.json；写作线只认里面的 selected。
@@ -51,7 +52,7 @@ async function publicRoot() {
 async function loadCandidates() {
   const files = await fsp.readdir(CANDS).catch(() => []);
   const out = [];
-  for (const name of files.filter((n) => n.endsWith('.json')).sort()) {
+  for (const name of files.filter((n) => n.endsWith('.json')).sort().reverse()) {
     let data;
     try {
       data = JSON.parse(await fsp.readFile(path.join(CANDS, name), 'utf8'));
@@ -76,6 +77,8 @@ function judge(item, { config, known, today, seen }) {
   if (seen.has(item.id)) return { ok: false, reason: '本批重复' };
   if (!item.occurredAt || !/^\d{4}-\d{2}-\d{2}$/.test(String(item.occurredAt))) return { ok: false, reason: '缺 occurredAt' };
   const age = daysBetween(item.occurredAt, today);
+  if (!Number.isFinite(age) || new Date(item.occurredAt).toISOString().slice(0,10) !== item.occurredAt || age < 0)
+    return { ok: false, reason: '无效日期或尚未发生' };
   const maxAge = Number.isFinite(item.sourceMaxAgeDays) ? item.sourceMaxAgeDays : (config.limits.maxAgeDays[channel] ?? 7);
   // Dated snapshots are retained. Only an explicit archive candidate whose
   // historical anniversary matches today belongs to the "on this day" queue.
@@ -98,8 +101,43 @@ function judge(item, { config, known, today, seen }) {
   const freshness = channel === 'classic' ? 1 : Math.max(0, 2 - age);
   const launch = /\b(?:launch|introduc|unveil|announc|debut|now available|releas)/i.test(String(item.title ?? '')) ? 1 : 0;
   const score = uniq.length * 2 + (hasImage ? 1 : 0) + freshness + launch;
-  const why = `${uniq.length} 源可读${hasImage ? '、有官方图' : '、无图' }、${age} 天前`;
+  const why = `${uniq.length} 条候选链接${hasImage ? '、有图链' : '、无图' }、${age} 天前`;
   return { ok: true, channel, score, why, sources: uniq.length, hasImage, china: CHINA.test(String(item.market ?? '')) };
+}
+
+const productLines = ['科技','海外品牌','国货自有'];
+const lineOf = x => x.channel === 'product' ? x.line : x.channel === 'classic' ? '精选' : '资讯';
+const keyOf = raw => {
+  try {
+    const url = new URL(raw);
+    url.hash = '';
+    for (const k of [...url.searchParams.keys()]) if (/^(utm_|ref$|fbclid$)/i.test(k)) url.searchParams.delete(k);
+    return url.href.replace(/\/$/, '');
+  } catch { return ''; }
+};
+// One weekly assignment on each due date, with catch-up only for missed slots.
+function startupRoom(today, config, runtime) {
+  if (!config.weekly?.startup) return Math.floor(config.daily.startup || 0);
+  const weekday = (new Date(today).getUTCDay()+6)%7;
+  const monday = new Date(Date.parse(today)-weekday*86400000).toISOString().slice(0,10);
+  const done = (runtime.articles ?? []).filter(x=> x.channel==='startup' &&
+    x.admittedOn >= monday && x.admittedOn <= today).length;
+  return Math.max(0,Math.ceil((weekday+1)*config.weekly.startup/7)-done);
+}
+
+// At the same evidence score rotate across manufacturers before filling
+// another slot from the same catalogue. The line limits remain independent.
+function ordered(items,channel) {
+  const rounds=new Map();
+  const sorted=items.filter(x=>x.channel===channel).sort((a,b)=>
+    b.score-a.score || b.occurredAt.localeCompare(a.occurredAt) || a.id.localeCompare(b.id));
+  if (channel!=='product') return sorted;
+  for (const x of sorted) {
+    const key = JSON.stringify([x.line,x.score,x.source || x.vendor || x.primary]);
+    x.turn = rounds.get(key) ?? 0;
+    rounds.set(key,x.turn+1);
+  }
+  return sorted.sort((a,b)=>b.score-a.score || a.turn-b.turn);
 }
 
 async function main() {
@@ -108,63 +146,92 @@ async function main() {
   const config = JSON.parse(await fsp.readFile(CONFIG, 'utf8'));
   const runtime = JSON.parse(await fsp.readFile(path.join(await publicRoot(), 'editorial-runtime.json'), 'utf8'));
   const known = new Set(['cards', 'articles', 'classics'].flatMap((g) => (runtime[g] ?? []).map((x) => x?.id)).filter(Boolean));
+  const urls = new Set(['cards','articles','classics'].flatMap(g => (runtime[g] ?? []).map(x=>keyOf(x?.sourceUrl))).filter(Boolean));
+  for (const dir of ['inbox','library']) {
+    const base = path.join(repo,'data',dir);
+    const names = await fsp.readdir(base).catch(e=>{if(e.code==='ENOENT')return []; throw e;});
+    for (const f of names.filter(f=>f.endsWith('.json') && f!=='last-run.json')) {
+      const raw = await fsp.readFile(path.join(base,f),'utf8');
+      let item;
+      try { item = JSON.parse(raw); } catch { console.warn('待修复 JSON：'+dir+'/'+f); continue; }
+      if (!item || typeof item !== 'object') continue;
+      if (item.id) known.add(item.id);
+      if (keyOf(item.sourceUrl)) urls.add(keyOf(item.sourceUrl));
+    }
+  }
 
   const pool = await loadCandidates();
   const seen = new Set();
   const pass = [];
   const rejected = [];
   for (const item of pool) {
-    const verdict = judge(item, { config, known, today, seen });
+    const primary = keyOf(item.sourceUrl || (item.channel==='classic' ? '' : item.sources?.[0]));
+    const verdict = primary && urls.has(primary)
+      ? {ok:false,reason:'主来源已在库或已交稿'}
+      : judge(item, { config, known, today, seen });
     if (verdict.ok) {
       seen.add(item.id);
-      pass.push({ ...item, ...verdict, sourceUrls: item.sources });
+      pass.push({ ...item, ...verdict, sourceUrls: item.sources, primary });
     } else {
       rejected.push({ id: item.id ?? item.file, channel: item.channel ?? null, reason: verdict.reason });
     }
   }
 
   const quota = { ...config.daily };
+  quota.startup = startupRoom(today,config,runtime);
+  const byLine = Object.fromEntries(Object.keys(config.lines ?? {}).map(line=>[line,0]));
+  const assigned = new Set();
   const selected = [];
   const dropped = [];
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '?'; }; };
   const perHostMax = Math.max(1, Number(config.limits.perHostMax ?? 5));
   for (const channel of CHANNELS) {
     const room = Math.max(0, Math.floor(quota[channel] ?? 0));
-    if (!room) continue;
-    // 同一家源最多占 perHostMax 条，避免一个站把整条线包了（太小会把整条线锁死在 来源家数×上限）
+    // 同一家源最多占 perHostMax 条：上限太小时，整条线会被锁死在「来源家数 × 上限」
+    // 产品线例外：一家官网几十个机型，按配额放行
+    const hostCap = channel === 'product' ? room : perHostMax;
     const perHost = {};
-    for (const x of pass.filter((y) => y.channel === channel).sort((a, b) => b.score - a.score)) {
-      if (perHost._n >= room) {
+    for (const x of ordered(pass,channel)) {
+      const line = lineOf(x);
+      if (channel === 'product' && config.lines && (!productLines.includes(line) || byLine[line] >= config.lines[line])) {
+        dropped.push({id:x.id,channel,reason:productLines.includes(line) ? line+' 计划已满' : '产品缺明确归属线'});
+        continue;
+      }
+      if (x.primary && assigned.has(x.primary)) {
+        dropped.push({id:x.id,channel,reason:'本批主来源已使用'});
+        continue;
+      }
+      if ((perHost._n ?? 0) >= room) {
         dropped.push({ id: x.id, channel, reason: `${channel} 线当日配额 ${room} 条已满` });
         continue;
       }
       const h = hostOf(x.sourceUrls?.[0] ?? '');
-      // 产品线本质是单一厂商目录（一家官网几十个机型），同源上限对它不适用
-      const hostCap = channel === 'product' ? room : perHostMax;
       if ((perHost[h] ?? 0) >= hostCap) {
-        dropped.push({ id: x.id, channel, reason: `同源上限（${h} 已占 ${perHostMax} 条）` });
+        dropped.push({ id: x.id, channel, reason: `同源上限（${h} 已占 ${hostCap} 条）` });
         continue;
       }
       perHost[h] = (perHost[h] ?? 0) + 1;
       perHost._n = (perHost._n ?? 0) + 1;
       selected.push(x);
+      if (x.primary) assigned.add(x.primary);
+      if (channel === 'product') byLine[line]=(byLine[line]??0)+1;
     }
   }
 
-  // 中国占比：超了就按分数从低砍
+  // 非产品线的中国占比：超了就按分数从低砍。产品线本身就是国货自有目录，不参与
   const cap = Number(config.limits.maxChinaShare ?? 0.4);
-  // 产品线就是国货自有目录，不参与「中国占比」配额（否则 30 张产品会被 40% 上限砍到个位数）
-  let china = selected.filter((x) => x.china && x.channel !== 'product').length;
-  const chinaDenom = selected.filter((x) => x.channel !== 'product').length;
-  while (chinaDenom && china / chinaDenom > cap) {
-    const victim = selected.filter((x) => x.china && x.channel !== 'product').sort((a, b) => a.score - b.score)[0];
+  const editorial = selected.filter((x) => x.channel !== 'product');
+  let china = editorial.filter((x) => x.china).length;
+  while (editorial.length && china / editorial.length > cap) {
+    const victim = editorial.filter((x) => x.china).sort((a, b) => a.score - b.score)[0];
     if (!victim) break;
     selected.splice(selected.indexOf(victim), 1);
+    editorial.splice(editorial.indexOf(victim), 1);
     rejected.push({ id: victim.id, channel: victim.channel, reason: `中国占比超过 ${Math.round(cap * 100)}%，让位` });
     china -= 1;
   }
 
-  // 被配额/同源上限挡下的候选，如实记账：以前这些条目在计划里没有痕迹，
+  // 被配额/同源上限挡下的候选如实记账：以前这些条目在计划里不留痕，
   // 只剩同日重复副本被标成「本批重复」，看起来像池子里全是重复稿。
   for (const d of dropped) {
     if (!rejected.some((r) => r.id === d.id && r.reason === d.reason)) rejected.push(d);
@@ -175,15 +242,18 @@ async function main() {
     generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00'),
     quota,
     pool: pool.length,
-    selected: selected.map((x) => ({
-      id: x.id, channel: x.channel, score: x.score, why: x.why, market: x.market ?? null, file: x.file,
-      // 写稿方直接按计划写，不用再回候选文件里翻：标题、首源链接、单源放行标记、首源正文摘要都给到
-      title: x.title ?? null,
-      sourceUrl: x.sourceUrl ?? (Array.isArray(x.sources) ? x.sources[0] : null),
-      official: x.official === true,
-      singleSourceOk: x.singleSourceOk === true,
-      excerpt: typeof x.excerpt === 'string' && x.excerpt ? x.excerpt.slice(0, 1200) : null,
+    selected: selected.map(x => ({
+      id:x.id, channel:x.channel, line:lineOf(x), score:x.score, why:x.why,
+      sourceCount:x.sources, requiredSources:x.channel==='intel' ? 2 : config.limits.minSources[x.channel] ?? 2,
+      market:x.market ?? null, file:x.file, title:x.title ?? null,
+      sourceUrl:x.sourceUrl || x.sourceUrls?.[0] || null,
+      official:x.official === true, singleSourceOk:x.singleSourceOk === true,
+      excerpt:typeof x.excerpt === 'string' && x.excerpt ? x.excerpt.slice(0,1200) : null
     })),
+    // A plan is a research assignment, never an admission receipt.
+    gaps: Object.fromEntries(Object.entries(config.lines ?? {}).map(([line,n])=>[line,
+      Math.max(0,n-selected.filter(x=>lineOf(x)===line && ['product','intel','classic'].includes(x.channel)).length)
+    ])),
     rejected,
   };
 

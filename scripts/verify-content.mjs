@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { brotliDecompressSync, gunzipSync, inflateSync } from 'node:zlib';
 
 import { metadata as coverMetadata } from './fetch-cover.mjs';
-import { imagePolicyIssue, imageDigest, duplicateProductImage, productImageIndex } from './product-image-policy.mjs';
+import { imagePolicyIssue, imageDigest, duplicateProductImage, productImageIndex, publishedRender } from './product-image-policy.mjs';
 import { flashIntakeIssues } from './inbox-validation.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -319,9 +319,15 @@ export async function sources(entry, { probeSource = probe, cache = new Map(), m
         reason: '官方渲染图的厂商原页未实际读到，或跳转离开了合规厂商原页' };
     }
     const expectedImage = normalizeUrl(entry.imageSourceUrl)?.href;
-    if (!expectedImage || !verified.assetLinks?.some(asset => normalizeUrl(asset)?.href === expectedImage)) {
+    const selected = entry.coverVersion === 'publisher-timestamp'
+      ? publishedRender(entry, verified.assetLinks) : entry.imageSourceUrl;
+    if (!expectedImage || !selected || !verified.assetLinks?.some(asset => normalizeUrl(asset)?.href === normalizeUrl(selected)?.href)) {
+      const observed = (verified.assetLinks ?? []).slice(0,3).map(link => {
+        const u=normalizeUrl(link);
+        return u ? u.hostname + u.pathname : '无效网址';
+      });
       return { pass: false, distinctReadable: accepted.length, required: min, urls: results,
-        reason: '官方渲染图未与厂商原页公开的分享图匹配' };
+        reason: '官方渲染图未与厂商原页公开的分享图匹配。原页资源：'+(observed.join('、')||'无') };
     }
   }
   return { pass: accepted.length >= min, distinctReadable: accepted.length, required: min, urls: results };
@@ -439,8 +445,7 @@ async function main() {
     // 资讯稿统一按 2 条独立可读来源判定（官方稿本身就是一手的，稿库 A 级也是这个口径）
     // 其余频道按 capacity.json 的 minSources 来：产品卡 2 条（官方页 + 1 条媒体/零售页）就够，
     // 原来这里硬写 3 条，等于所有产品卡必被退回。
-    const minSources = (effective.official === true || effective.singleSourceOk === true) ? 1
-      : effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
+    const minSources = effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
     const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }), image(effective, root, { product, productImages })]);
     const C = schema(effective, type);
     const D = dedupe(entry, targets, seen);
