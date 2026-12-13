@@ -1,6 +1,141 @@
 {
   "cards": [
     {
+      "id": "sanwa-supply-sw-kvm22hccdk-jp",
+      "name": "山业 SW-KVM22HCCDK 双屏电脑切换器",
+      "gist": "在桌边按一次键，把两块显示器和键鼠从一台电脑交给另一台，并尽量保住原来的窗口排列。",
+      "source": "山业日本官网",
+      "sourceUrl": "https://www.sanwa.co.jp/product/syohin?code=SW-KVM22HCCDK",
+      "occurredAt": "2026-12-11",
+      "marketDate": {
+        "field": "announcedDate",
+        "value": "2026-12-11",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000006244.000011495.html"
+      },
+      "priceSourceUrl": "https://www.sanwa.co.jp/product/syohin?code=SW-KVM22HCCDK",
+      "brand": "Sanwa Supply",
+      "brandCountry": "JP",
+      "brandOriginUrl": "https://www.sanwa.co.jp/company/",
+      "model": "SW-KVM22HCCDK",
+      "features": [
+        "两台电脑轮流使用同一组 HDMI 屏幕和 USB 外设",
+        "用桌边开关切换，主机盒可以留在显示器后方",
+        "保留显示器识别信息，减少断开重连时的窗口重排",
+        "两侧分别接入适配的 PD 充电器后，可同时给电脑供电"
+      ],
+      "image": "/images/cards/sanwa-supply-sw-kvm22hccdk-jp.webp",
+      "market": "日本",
+      "price": {
+        "currency": "JPY",
+        "value": 38280,
+        "type": "日本厂商含税标准价，非中国大陆成交价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "多机工作台",
+      "state": "在售",
+      "risk": "电脑的 USB-C 接口需要支持视频输出。双屏能否独立显示、能跑多高的刷新率，还取决于主机和显示器。",
+      "gap": "未实测不同电脑休眠唤醒后的窗口位置。未确认国内同型号售后与保修。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/11495/6244/11495-6244-a9742e6adfedf15a8cdaf5eac15ae1e1-1600x1600.jpg",
+      "imageCredit": "サンワサプライ株式会社，经 PR TIMES 发布的 SW-KVM22HCCDK 新闻图片，限本次无偿新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "story": {
+        "brandLine": "山业 · 双机工作台",
+        "opening": "把左屏的表格和右屏的图纸排好，切去另一台电脑开个会。等切回来，所有窗口挤进一块屏幕。这个小麻烦值多少钱，取决于你一天要重复几回。",
+        "chapters": [
+          {
+            "title": "留给电脑的一张名片",
+            "kicker": "01",
+            "body": "在家用一台电脑做设计，另一台连着单位的办公环境。两台电脑之间来回切换时，有些显示器会像刚被拔掉一样，从系统的设备清单里消失。电脑随后就可能把窗口搬到还在的屏幕上。山业这款切换器把显示器的识别信息读出来，切走时继续提供给电脑。对已经排好几组对照窗口的人来说，省下来的时间，可能比少插拔两次线更有用。它能帮忙维持显示器连接状态，应用程序自己记不记得窗口位置，还得看各自的行为。",
+            "facts": [
+              {
+                "label": "显示识别",
+                "value": "读取 EDID 信息"
+              },
+              {
+                "label": "切换方式",
+                "value": "机身按键或有线桌边开关"
+              }
+            ]
+          },
+          {
+            "title": "两块屏幕先试出两幅画",
+            "kicker": "02",
+            "body": "看见电脑侧面的椭圆插孔，暂时还不能判断它能带动几块屏幕。先在电脑规格里找 USB-C 接口的视频输出能力，再查这台机器同时支持几块独立外接屏。尤其是希望一边显示时间线、一边全屏预览的剪辑师，可以带着自己的电脑试一遍，让两块外屏各打开不同的窗口，然后让电脑休眠、唤醒，观察桌面能不能恢复。厂商列出了 Windows 和 macOS 系统，具体机型的外接屏上限仍然有效。",
+            "facts": [
+              {
+                "label": "视频要求",
+                "value": "DisplayPort 交替模式"
+              },
+              {
+                "label": "输出接口",
+                "value": "双 HDMI"
+              }
+            ]
+          },
+          {
+            "title": "开会时记住摄像头跟谁走",
+            "kicker": "03",
+            "body": "假设视频会议正在办公电脑上进行，摄像头和麦克风也接在切换器上。此时想去另一台电脑找一张照片，按下按钮后，正在开会的电脑就可能失去这些设备。键盘和鼠标跟着画面走很方便，会议设备却未必适合一起走。整理桌面前，不妨把外设分两组，一组需要跟着操作者换机，一组要留在原电脑上。还在写入文件的移动硬盘也应该单独处理，等文件保存完、系统完成弹出后再换连接。",
+            "facts": [
+              {
+                "label": "共享外设口",
+                "value": "4 个"
+              },
+              {
+                "label": "数据接口",
+                "value": "USB-A 与 USB-C"
+              }
+            ]
+          },
+          {
+            "title": "给两台电脑分别算账",
+            "kicker": "04",
+            "body": "切换工作画面时，另一台笔记本也可以继续充电。要用到这个功能，两边各自需要配套的供电设备。桌上原本只有一个充电器的用户，做预算时就得把这一项补进去。山业在十二月十一日发布的日本新闻稿中给出含税标准价三万八千二百八十日元。对于只在晚上换一次电脑、外设很少的人，先看看手边显示器有没有输入切换功能，或许已经足够。频繁在两套环境间来回的人，更值得带着平日的双屏布局去试。",
+            "facts": [
+              {
+                "label": "供电条件",
+                "value": "另配兼容的 PD 充电器"
+              },
+              {
+                "label": "计价范围",
+                "value": "日本厂商标准价"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "电脑端",
+          "value": "2 台，USB-C 连接"
+        },
+        {
+          "label": "显示输出",
+          "value": "2 个 HDMI"
+        },
+        {
+          "label": "标称显示能力",
+          "value": "最高 4K、60 Hz，视连接条件而定"
+        },
+        {
+          "label": "外设接口",
+          "value": "3 个 USB-A 和 1 个 USB-C"
+        },
+        {
+          "label": "USB 标称速率",
+          "value": "5 Gbps"
+        },
+        {
+          "label": "供电输入",
+          "value": "每侧支持最高 100 W USB PD"
+        }
+      ],
+      "line": "海外品牌",
+      "admittedOn": "2026-12-13"
+    },
+    {
       "id": "leica-m-ev1-prime-kit-35-uk",
       "name": "徕卡 M EV1 Prime Kit 35 纪实摄影套装",
       "gist": "用电子取景器放大检查焦点，再用 35 毫米定焦镜头把人物和环境一起留在画面里。",
@@ -9366,6 +9501,182 @@
     }
   ],
   "articles": [
+    {
+      "id": "aeronext-shinshiro-local-delivery-jp-20261118",
+      "channel": "startup",
+      "occurredAt": "2026-11-18",
+      "displayDate": "2026-11-18",
+      "line": "资讯",
+      "source": "Aeronext 株式会社（PR TIMES）",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000181.000032193.html",
+      "locales": {
+        "zh": {
+          "title": "山里送货，Aeronext 先把无人机交给当地配送商",
+          "lead": "日本爱知县新城市的一次山区配送试验中，药品到了养老院，管运输的仍是当地物流公司。技术团队退到培训环节后，一条固定线路能否继续运转，成了这轮试验的重点。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一箱货送到山里的养老院，如果每次都要从外地请来一支技术队伍，运费该怎么算？11 月 18 日，在日本爱知县新城市，参与试验的无人机将货箱放在翠华之里养老院的院子里，随后返回。负责远程运营的是当地配送企业 Green Service，工作人员当时在爱知县津岛市。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这条线路背后的技术公司 Aeronext 于 2017 年 4 月成立，总部位于东京涩谷区。它经营一项面向物流从业者的培训业务。去年，Green Service 已参与当地食品和日用品配送试验。今年，这家原本就靠车辆配送药品的企业派员工完成了地面作业及远程运营课程，开始自己承担试验期间的无人机运营工作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "换了运营团队，货从哪里来同样重要。爱知县在此前的山区配送测试中发现，要维持经营，需要能稳定发货的客户。于是新一轮测试把时间定在 11 月 2 日至 20 日的工作日，围绕药房和养老机构的定期需求展开。其中一条线路把原有汽车运输中的一段改为空运，货物送到集会所后，由附近药房的员工取回。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这样的交接安排给国内县域物流企业提了个醒。原来司机把货送进门，现在收货方需要抽人走去取件。要判断线路是否划算，得把取件人的往返时间、配送员能少跑的里程和仍需保留的车次一起算。当地已经展示了从接单到收货的完整过程，能否靠稳定的订单摊薄培训和日常运营费用，还有待更长周期的账单回答。"
+            }
+          ],
+          "insight": "考察一条山区线路，先看固定客户能否让配送商真正少派一趟车，再核对收件人额外承担的接驳时间。"
+        }
+      },
+      "image": "/images/cards/aeronext-shinshiro-local-delivery-jp-20261118.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://aeronext.co.jp/wp-content/uploads/2026/11/翠華の里に置き配-1024x683.jpg",
+      "imageCredit": "Aeronext 株式会社供图，11 月 18 日在翠华之里养老院交货后返航的无人机。PR TIMES 新闻稿图 2，限报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2017 年 4 月",
+      "location": "日本东京都涩谷区",
+      "customerType": "承接山区配送的地方物流企业和组织公共服务的地方政府",
+      "stage": "已在爱知县新城市完成一轮由当地配送商承担运营的定期运输试验",
+      "gap": "本轮未披露扣除培训、现场交接及补充车运后的单件成本，也未公布常态商业运营合同。",
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "flash-nasa-citizen-science-publication-count-20261211",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-11",
+      "displayDate": "2026-12-11",
+      "line": "资讯",
+      "source": "NASA 科学编辑团队",
+      "sourceUrl": "https://science.nasa.gov/get-involved/citizen-science/1000-nasa-volunteers-have-co-authored-scientific-papers/",
+      "locales": {
+        "zh": {
+          "title": "从拍摄高空闪光到分析望远镜数据，逾千名 NASA 科研志愿者已署名论文",
+          "lead": "北京时间 12 月 11 日，NASA 公布公众科学项目统计。超过 1000 名志愿者与项目科学家共同署名发表过同行评审论文，其中有 30 篇由志愿者担任第一作者。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "参与者用的设备差别很大。有人用自家的望远镜观测系外行星，有人借助业余无线电研究电离层，还有人直接在空间望远镜的既有数据里寻找彗星。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "如果手头只有相机，可以从辨认雷暴上空一闪而过的光开始。NASA 的 Spritacular 项目接受公众拍摄的高空发光现象照片。配图左边的巨大喷流从雷暴云顶向上延伸，右边的红色精灵则出现在远高于云顶的位置。两种现象在照片里看起来相似，区分它们要留意闪光与云顶的相对位置。"
+            }
+          ],
+          "insight": "对想进一步参与研究的人，NASA 建议先看看哪些项目已有志愿者共同署名的论文，再找能与科研人员直接讨论观测结果的团队。"
+        }
+      },
+      "image": "/images/cards/flash-nasa-citizen-science-publication-count-20261211.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/citizen-science/highlights/2025/gigantic-jet-event.png",
+      "imageCredit": "NASA / Nichole Ayers（左）与国际空间站第 44 次远征乘组（右）。空间站观测对照图，非志愿者投稿。按 NASA 媒体使用指南用于新闻报道。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "startup-fusionality-venture-kick-20261209",
+      "channel": "startup",
+      "occurredAt": "2026-12-09",
+      "displayDate": "2026-12-09",
+      "line": "资讯",
+      "source": "Venture Kick",
+      "sourceUrl": "https://www.venturekick.ch/Fusionality-receives-CHF-150000-from-Venture-Kick-to-advance-integrated-control-systems-for-fusion-energy",
+      "locales": {
+        "zh": {
+          "title": "聚变实验室也需要外部供应商，Fusionality 获瑞士创业计划累计 15 万瑞郎支持",
+          "lead": "12 月 9 日，Venture Kick 公布对洛桑初创公司 Fusionality 的支持结果。两位前 Google DeepMind 研究人员把聚变实验用的测量、控制和数据管理工具做成了一门生意。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "建一台聚变实验装置，基础设施清单上除了用来容纳等离子体的设备，还有一整套仪器和软件。实验结束后，研究人员想知道某个时刻发生了什么，得能调出那一刻不同仪器的读数，弄清控制系统做过哪些调整，再把这次结果和上一次放在一起比较。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这些工作在各家实验室里反复出现。每支团队从头开发一遍，就要分别找懂实验物理、硬件、控制和数据工程的人。瑞士初创公司 Fusionality 想把不同装置都用得上的部分做成可以交付给客户的产品，同时保留针对不同设备调整的余地。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两位创始人 Federico Felici 和 Jonas Buchli 的合作始于洛桑联邦理工学院和 Google DeepMind 的研究项目。配图里的 TCV 位于该校瑞士等离子体中心，是他们早年参与研究的实验装置。两人在 2026 年创立公司，开始向其他聚变研发团队提供测量、控制、数据处理及模拟工具。按 Venture Kick 的介绍，公司正在与首批客户开展试点。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次公布的 15 万瑞士法郎要分开看。创业计划分三阶段提供支持，第一笔 1 万瑞郎是资助，后两笔分别为 4 万和 10 万瑞郎，采用可转换贷款形式。公司在 9 月披露的 300 万瑞郎则来自另一次种子前轮融资。两次披露对应不同安排。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司打算借助这次支持参加国际行业会议和展会，争取接触潜在客户。对供应商而言，从第一家实验室走到第二家才是关键的商业检验。如果每接一台新装置，工程师都得把大部分软件和硬件重新做一遍，订单增长也会带来相近幅度的人力开销。下一批试点中有多少工作能沿用已有成果，值得继续关注。"
+            }
+          ],
+          "insight": "这家公司面向聚变研发团队销售实验工具。衡量业务进展时，试点转成订单的比例和第二次部署所需的工时，能直接反映产品可否重复销售。"
+        }
+      },
+      "image": "/images/cards/startup-fusionality-venture-kick-20261209.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://actu.epfl.ch/image/169627/1440x810.jpg",
+      "imageCredit": "© 2026 EPFL，瑞士等离子体中心 TCV 实验装置内部。图示创始人的研究背景，非公司交付现场。原图及缩放、转码版本按 CC BY-SA 4.0 共享。",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "founded": "2026 年，由 Federico Felici 与 Jonas Buchli 创立",
+      "location": "瑞士洛桑",
+      "customerType": "需要测量、控制与数据工具的聚变装置研发团队",
+      "stage": "已完成种子前轮融资，开展早期客户试点，获 Venture Kick 三阶段支持",
+      "gap": "试点客户名称、付费合同规模和跨装置交付周期未披露。",
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "startup-graphenergytech-graphene-electrodes-20261103",
+      "channel": "startup",
+      "occurredAt": "2026-11-03",
+      "displayDate": "2026-11-03",
+      "line": "资讯",
+      "source": "Aramco Ventures",
+      "sourceUrl": "https://aramcoventures.com/news/graphenergytech-secures-first-close-in-seed-funding-invites-investors-to-join-next-rounds/",
+      "locales": {
+        "zh": {
+          "title": "把太阳能电池里的银换成碳，GraphEnergyTech 想从导电油墨做起",
+          "lead": "11 月 3 日，英瑞初创公司 GraphEnergyTech 宣布完成种子轮首次交割。老股东 Aramco Ventures 继续参与投资。整轮融资目标最高为 300 万英镑，首笔金额未披露。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "太阳能电池板上有许多细细的线，负责把转换出来的电流汇集起来。给这些电极选材料，工程师通常希望电流通过时损耗足够小，采购团队则会关心每做一块板要用多少银。单块省下的成本或许有限，产线一旦开足，银价的波动就会体现在一批又一批订单里。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "GraphEnergyTech 把目标放在印刷电极用的浆料上。这家源自英国剑桥大学和瑞士洛桑联邦理工学院的公司，用碳材料和石墨烯配制导电油墨与浆料，希望替换部分应用中的金、银电极。它想做的生意，是把材料提供给已经在生产或开发太阳能电池的厂商。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "其中一个合作项目叫 GETPSC。团队与剑桥大学、台湾钙钛矿科技公司及工业技术研究院合作，尝试把石墨烯电极用在钙钛矿太阳能组件上。项目在 2025 年启动，目标是朝商业化组件推进。另一个欧洲合作项目 SiLEAN 则面向硅异质结电池，研究怎样减少银电极的使用。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两条路线碰到的一个共同问题是，实验室里能导电的浆料，到了工厂里能否一直印得准。假设换一种材料需要把电极印得更宽，正面电极可能遮住更多光。如果为适应印刷工序还要改变生产节拍，设备每小时能交付的合格品数量也可能变化。要判断换材料划不划算，得把这些因素和每块组件节约的金属成本一起算。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司说，这次募集的资金将支持技术开发、扩大规模以及与工业伙伴合作。接下来值得留意的是同一条产线上两组组件的对照数据。用料、合格率、发电表现和户外老化后的变化，放在一起才能说明新电极的成本优势能否持续。配图展示的是洛桑联邦理工学院另一项钙钛矿电池屋顶实验，与这家公司的产品测试分开。"
+            }
+          ],
+          "insight": "替代银浆的经济性要落实到每瓦合格组件的成本。新材料的采购价只是其中一项，印刷速度和长期发电表现也会改变结果。"
+        }
+      },
+      "image": "/images/cards/startup-graphenergytech-graphene-electrodes-20261103.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://actu.epfl.ch/image/169841/1440x810.jpg",
+      "imageCredit": "© 2026 EPFL PV-lab，德国柏林钙钛矿电池屋顶试验场景，非 GraphEnergyTech 产品或试点。原图及缩放、转码版本按 CC BY-SA 4.0 共享。",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "founded": "英国主体 GraphEnergyTech Ltd 于 2022 年 10 月 10 日注册",
+      "location": "英国剑桥和瑞士洛桑",
+      "customerType": "开发钙钛矿或硅异质结太阳能电池的组件企业与研发机构",
+      "stage": "种子轮完成首次交割，仍向其他投资人开放，整轮融资目标最高 300 万英镑",
+      "gap": "首笔交割金额、规模化生产良率和同工况长期发电对比未披露。",
+      "admittedOn": "2026-12-13"
+    },
     {
       "id": "cuebus-narita-moving-showcase-jp-20261211",
       "channel": "startup",
