@@ -173,20 +173,40 @@
   ],
   "main": {
     "counts": {
-      "cards": 226,
-      "articles": 69,
-      "classics": 65
+      "cards": 256,
+      "articles": 99,
+      "classics": 78
     },
-    "fp": "9a67ea6fccfbee2a"
+    "fp": "a03592de6ced59a6"
   },
-  "mainSha": "0b71cc271aaa236059da025ee0ba703197cbb2d6",
+  "mainSha": "4c69393a96edf9ece8ac408c23f1f37fce22d9e2",
   "lastRelease": {
-    "at": "2026-12-13T15:51:41.913+08:00",
-    "fp": "9a67ea6fccfbee2a",
+    "at": "2026-12-13T22:11:21.161+08:00",
+    "fp": "a03592de6ced59a6",
     "counts": {
-      "cards": 226,
-      "articles": 69,
-      "classics": 65
+      "cards": 256,
+      "articles": 99,
+      "classics": 78
     }
-  }
+  },
+  "observedProduction": [
+    {
+      "provider": "netlify",
+      "siteId": "a8ccd269-2e61-4be2-8a8d-3de338985b56",
+      "deployId": "6b1e4e6ff44ea9734f7d45e7",
+      "commitRef": "b33ba33c34b7f1abb179005f4b3977a47a3598b5",
+      "context": "production",
+      "state": "ready",
+      "publishedAt": "2026-12-13T07:51:29.412Z"
+    },
+    {
+      "provider": "netlify",
+      "siteId": "a8ccd269-2e61-4be2-8a8d-3de338985b56",
+      "deployId": "6b1ea77550e594a1104449f7",
+      "commitRef": "4c69393a96edf9ece8ac408c23f1f37fce22d9e2",
+      "context": "production",
+      "state": "ready",
+      "publishedAt": "2026-12-13T14:11:21.161Z"
+    }
+  ]
 }
