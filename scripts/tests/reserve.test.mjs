@@ -47,9 +47,14 @@ async function fixture(t,{quota=10,flash=1,cards=[],articles=[]}={}) {
 test('overproduction cannot fill another line and unreadable live data remains unknown',async t=>{
   const {root,write}=await fixture(t,{quota:2,cards:[1,2,3].map(i=>({id:'tech-'+i,kind:'product',line:'科技',admittedOn:day}))});
   await write('data/review/holds/batch.json',{items:[{id:'held'},{id:'tech-1'}]});
+  await write('data/queue/plan/'+day+'-plan.json',{date:day,selected:[{id:'tech-2'}]});
+  await write('data/queue/plan/history/'+day+'/earlier.json',{date:day,selected:[{id:'tech-1'},{id:'tech-2'}]});
+  await write('data/library/tech-1.json',{id:'tech-1',grade:'A'});
   const r=await supply({day,root,getLive:async()=>{throw Error('offline')}});
   assert.equal(r.fulfilled,1);assert.equal(r.missing,3);assert.equal(r.liveIds,null);
   assert.deepEqual(r.heldProducts,['held']);
+  assert.deepEqual([r.selectedIds,r.assignedDistinct,r.plannedInLibrary,r.plannedExplicitA],[1,2,1,1]);
+  assert.deepEqual(r.batches.map(b=>b.admitted),[2,1]);
   const ok=await supply({day,root,getLive:async()=>new Set(['tech-2'])});
   assert.deepEqual(ok.liveIds,['tech-2']);assert.equal(ok.awaitingReleaseIds.length,2);
 });

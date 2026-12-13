@@ -35,7 +35,13 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     for(const x of record?.items??[]) if(x?.id && !all.has(x.id)) held.push(x.id);
   }
   const plan=await get(path.join(data,'queue/plan',day+'-plan.json'));
-  const selected=plan?.date===day&&Array.isArray(plan.selected)?unique(plan.selected.map(x=>x.id).filter(Boolean)):null;
+  const versions=[];
+  for(const p of await files(path.join(data,'queue/plan/history',day))){
+    const old=await get(p);
+    if(old?.date===day&&Array.isArray(old.selected))versions.push({version:path.basename(p,'.json'),rows:old.selected});
+  }
+  if(plan?.date===day&&Array.isArray(plan.selected))versions.push({version:'current',rows:plan.selected});
+  const selected=versions.length?unique(versions.flatMap(p=>p.rows.map(x=>x.id)).filter(Boolean)):null;
   const candidates=new Set();
   let present=false;
   for(const p of await files(path.join(data,'queue/candidates'))){
@@ -67,15 +73,23 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const monday=z.toISOString().slice(0,10);
   const startups=unique(rt.articles.filter(a=>a.channel==='startup'&&a.admittedOn>=monday&&a.admittedOn<=day).map(a=>a.id));
   const actual=unique(q.ids);
+  const batches=versions.map(({version,rows})=>{
+    const batch=unique(rows.map(x=>x.id).filter(Boolean));
+    const matches=list=>batch.filter(id=>list.includes(id)).length;
+    return {version,planned:batch.length,inLibrary:matches(lib),explicitA:matches(tierA),
+      admitted:matches(actual),waiting:matches(inFlight),held:matches(held),
+      live:live?batch.filter(id=>actual.includes(id)&&live.has(id)).length:null};
+  });
   return {day,target,fulfilled,missing:target-fulfilled,lines,
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash},
     startup:{since:monday,admitted:startups.length,target:cfg.weekly.startup},
-    candidateIdsToday:present?candidates.size:null,selectedIds:selected?.length??null,
+    candidateIdsToday:present?candidates.size:null,selectedIds:plan?.selected?.length??null,
+    assignedDistinct:selected?.length??null,batches,
     plannedInLibrary:selected?unique(lib).length:null,plannedExplicitA:selected?unique(tierA).length:null,
     admittedIds:actual,liveIds:live?actual.filter(id=>live.has(id)):null,
     awaitingReleaseIds:live?actual.filter(id=>!live.has(id)):null,
     waitingIds:unique(inFlight),heldProducts:unique(held),
-    note:'计划关联稿库数及显式 A 级只统计当日计划 ID。入库为全渠道新 ID，含计划外合规补稿。正式站读取失败为 null。'};
+    note:'稿库与显式 A 级按当日各版计划的唯一 ID 核对，各版有重叠时不相加。入库含计划外补稿。正式站读取失败为 null。'};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   const report=await supply();

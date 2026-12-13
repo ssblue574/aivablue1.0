@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -40,7 +40,15 @@ test('distribute products by line and brand, skip duplicate article URLs, recove
   assert.equal(selected.length,8);
   assert.equal(products.filter(x=>x.id.endsWith('-3')).length,3);
   assert.ok(!products.find(x=>x.id==='item-0-0'));
-  assert.ok(products.every(x=>x.sourceCount===1&&x.requiredSources===2));
+  assert.ok(products.every(x=>x.sourceCount===1&&x.requiredSources===3));
+  assert.ok(products.every(x=>x.title===null && x.sources.length===1 && x.priceSourceUrl===null));
+  put('data/inbox/already-submitted.json',{id:products[0].id});
+  run('plan-queue','--date',day);
+  const dir=join(root,'data/queue/plan/history',day);
+  const snapshots=readdirSync(dir);
+  assert.equal(snapshots.length,1);
+  const old=JSON.parse(readFileSync(join(dir,snapshots[0])));
+  assert.deepEqual(old.selected.map(x=>x.id),selected.map(x=>x.id));
 });
 
 test('use date of admission, not archival date, and keep extra channels separate',t=>{

@@ -46,15 +46,16 @@ jobs:
           const candidates = `data/queue/candidates/${day}.json`;
           const plan = `data/queue/plan/${day}-plan.json`;
           function valid(file, check) {
-            if (!existsSync(file)) return false;
-            if (!check(JSON.parse(readFileSync(file, 'utf8')))) {
+            if (!existsSync(file)) return null;
+            const data = JSON.parse(readFileSync(file, 'utf8'));
+            if (!check(data)) {
               throw new Error(`Existing queue output is invalid; not overwriting: ${file}`);
             }
-            return true;
+            return data;
           }
           const captured = valid(candidates, Array.isArray);
-          const planned = valid(plan, x => x && x.date === day);
-          appendFileSync(process.env.GITHUB_OUTPUT, `needed=${!(captured && planned)}\n`);
+          const planned = valid(plan, x => x && x.date === day && Array.isArray(x.selected));
+          appendFileSync(process.env.GITHUB_OUTPUT, `needed=${!(captured?.length && planned?.selected.length)}\n`);
           JS
       - name: Collect feeds, then plan
         if: steps.queue.outputs.needed == 'true'
@@ -89,6 +90,7 @@ jobs:
           git config user.name "aiva-bot"
           git config user.email "aiva-bot@users.noreply.github.com"
           git add -- "data/queue/candidates/$DAY.json" "data/queue/plan/$DAY-plan.json"
+          if [ -d "data/queue/plan/history/$DAY" ]; then git add -- "data/queue/plan/history/$DAY"; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: 选题队列 $DAY [skip netlify]"
             for attempt in 1 2 3; do

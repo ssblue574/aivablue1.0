@@ -16,6 +16,7 @@
  */
 
 import fsp from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -244,7 +245,11 @@ async function main() {
     pool: pool.length,
     selected: selected.map(x => ({
       id:x.id, channel:x.channel, line:lineOf(x), score:x.score, why:x.why,
-      sourceCount:x.sources, requiredSources:x.channel==='intel' ? 2 : config.limits.minSources[x.channel] ?? 2,
+      sourceCount:x.sources, requiredSources:x.channel==='product'?3:x.channel==='intel'?2:config.limits.minSources[x.channel] ?? 2,
+      sources:x.sourceUrls ?? [], occurredAt:x.occurredAt, occurredAtBasis:x.occurredAtBasis ?? null,
+      imageSourceUrl:x.imageSourceUrl ?? null, imageCredit:x.imageCredit ?? null,
+      imageLicenseUrl:x.imageLicenseUrl ?? null,
+      ...(x.channel==='product'?{price:x.price ?? null,priceSourceUrl:x.priceSourceUrl ?? null}:{}),
       market:x.market ?? null, file:x.file, title:x.title ?? x.name ?? null,
       sourceUrl:x.sourceUrl || x.sourceUrls?.[0] || null,
       official:x.official === true, singleSourceOk:x.singleSourceOk === true,
@@ -259,7 +264,22 @@ async function main() {
 
   if (!dry) {
     await fsp.mkdir(PLANS, { recursive: true });
-    await fsp.writeFile(path.join(PLANS, `${today}-plan.json`), JSON.stringify(plan, null, 2) + '\n');
+    const target=path.join(PLANS, today+'-plan.json');
+    const old=await fsp.readFile(target,'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+    if(old){
+      if(old.date!==today || !Array.isArray(old.selected))throw Error('原计划不完整，拒绝覆盖');
+      const compact=rows=>rows.map(({id,channel,file})=>({id,channel,file}));
+      const previous=compact(old.selected);
+      if(JSON.stringify(previous)!==JSON.stringify(compact(plan.selected))){
+        const history=path.join(PLANS,'history',today);
+        await fsp.mkdir(history,{recursive:true});
+        const key=createHash('sha256').update(JSON.stringify(previous)).digest('hex');
+        const snapshot={date:today,generatedAt:old.generatedAt,selected:previous};
+        await fsp.writeFile(path.join(history,key+'.json'),JSON.stringify(snapshot,null,2)+'\n',{flag:'wx'})
+          .catch(e=>{if(e.code!=='EEXIST')throw e;});
+      }
+    }
+    await fsp.writeFile(target, JSON.stringify(plan, null, 2) + '\n');
   }
 
   console.log(`候选 ${pool.length} 条 → 选 ${selected.length} 条，拒 ${rejected.length} 条${dry ? '［试跑］' : ''}`);

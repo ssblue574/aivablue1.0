@@ -19,6 +19,7 @@ on:
       - 'scripts/gate-inbox.mjs'
       - 'scripts/stage-approved-inbox.mjs'
       - 'scripts/library-to-inbox.mjs'
+      - 'scripts/supply-report.mjs'
       - 'data/review/approvals.json'
   schedule:
     - cron: '*/30 * * * *'

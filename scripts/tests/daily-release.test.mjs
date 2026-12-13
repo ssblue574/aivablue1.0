@@ -253,9 +253,15 @@ test('候选预检：两份文件齐全跳过；单份缺失补写；已有损�
       (file, content) => calls.push([file, content]), { argv: ['', '', day], env: { GITHUB_OUTPUT: 'out' } });
     return calls;
   };
-  assert.deepEqual(execute({ [candidates]: '[]', [plan]: JSON.stringify({ date: day }) }), [['out', 'needed=false\n']]);
+  const empty = JSON.stringify({ date: day, selected: [] });
+  const full = JSON.stringify({ date: day, selected: [{id: 'a'}] });
+  assert.deepEqual(execute({ [candidates]: '[{"id":"a"}]', [plan]: full }), [['out', 'needed=false\n']]);
+  assert.deepEqual(execute({ [candidates]: '[{"id":"a"}]', [plan]: empty }), [['out', 'needed=true\n']]);
+  assert.deepEqual(execute({ [candidates]: '[]', [plan]: full }), [['out', 'needed=true\n']]);
+  assert.deepEqual(execute({ [candidates]: '[]', [plan]: empty }), [['out', 'needed=true\n']]);
   assert.deepEqual(execute({ [candidates]: '[]' }), [['out', 'needed=true\n']]);
-  assert.deepEqual(execute({ [plan]: JSON.stringify({ date: day }) }), [['out', 'needed=true\n']]);
+  assert.deepEqual(execute({ [plan]: full }), [['out', 'needed=true\n']]);
+  assert.throws(() => execute({ [plan]: JSON.stringify({ date: day }) }), /not overwriting/);
   assert.deepEqual(execute({}), [['out', 'needed=true\n']]);
   assert.throws(() => execute({ [candidates]: '{}' }), /not overwriting/);
   assert.throws(() => execute({ [plan]: '{"date":"1970-01-01"}' }), /not overwriting/);
