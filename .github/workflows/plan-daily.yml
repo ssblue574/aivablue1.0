@@ -5,12 +5,20 @@ name: plan-daily
 # 只写 data/queue/candidates 与 data/queue/plan，不碰运行库、不发稿。
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/product-discovery.mjs'
   schedule:
     - cron: '55 21 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: aiva-catalog-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   plan:
@@ -20,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -40,4 +49,8 @@ jobs:
           git add -- "data/queue/candidates" "data/queue/plan"
           if git diff --cached --quiet; then echo "无变化，不提交"; exit 0; fi
           git commit -m "queue: ${DAY} 候选与计划 [skip netlify]"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            git pull --rebase origin main || { git rebase --abort || true; exit 1; }
+          done

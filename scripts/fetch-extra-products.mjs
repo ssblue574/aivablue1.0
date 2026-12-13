@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { randomUUID } from 'node:crypto';
+import { discover } from './product-discovery.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const app = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
@@ -188,7 +189,7 @@ export async function run({ day = dayCN(), dry = false, cwd = root, sources = fe
   const old = await readJSON(file);
   if (old !== undefined && !Array.isArray(old)) throw new Error('当天文件不是候选数组，保留原件');
   const batches = await Promise.allSettled(sources.map(feed => collect(feed, day, known, request, report)));
-  const out = [];
+  let out = [];
   for (const [i, batch] of batches.entries()) {
     const feed = sources[i];
     if (batch.status === 'rejected') { report('来源失败 ' + feed.name + ' ' + batch.reason.message); continue; }
@@ -203,6 +204,9 @@ export async function run({ day = dayCN(), dry = false, cwd = root, sources = fe
     report(feed.line + ' ' + feed.name + ' 新增候选 ' + added + ' 条');
   }
   if (batches.every(b => b.status === 'rejected')) throw new Error('所有补充来源失败，未写入');
+  // When imported by fetch-candidates the dry result is balanced together with RSS.
+  const policy = (await readJSON(path.join(cwd,'data/config/capacity.json')))?.productDiscovery;
+  if (!dry && policy) out=discover(out,policy,(x,reason)=>report(x.id+' '+reason));
   if (!dry && out.length) {
     await fs.mkdir(dir, { recursive: true });
     const temp = file + '.' + randomUUID() + '.tmp';

@@ -17,6 +17,7 @@
 
 import fsp from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { discover, discoveryOf, productMix, productCap } from './product-discovery.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -197,6 +198,17 @@ async function main() {
   const perHostMax = Math.max(1, Number(config.limits.perHostMax ?? 5));
   const perHost = new Map();
   const reject = (x, reason) => rejected.push({id:x.id, channel:x.channel, reason});
+  const policy=config.productDiscovery;
+  const priorities={brand:new Map(),use:new Map()};
+  function discoveryOrder(){
+    const rows=[];
+    for (const x of pass) {
+      if (x.channel!=='product') continue;
+      if (!productLines.includes(lineOf(x))) reject(x,'产品缺明确归属线');
+      else rows.push(x);
+    }
+    return discover(rows,policy,reject);
+  }
   function assign(x, group) {
     if (x.primary && assigned.has(x.primary)) {
       reject(x, '本批主来源已使用');
@@ -219,7 +231,8 @@ async function main() {
   for (const channel of CHANNELS) {
     const room = Math.max(0, Math.floor(quota[channel] ?? 0));
     let count = 0;
-    for (const x of ordered(pass,channel)) {
+    const mix=channel==='product' && policy;
+    for (const x of mix ? discoveryOrder() : ordered(pass,channel)) {
       const line = lineOf(x);
       if (channel === 'product' && !productLines.includes(line)) {
         reject(x,'产品缺明确归属线');
@@ -229,11 +242,16 @@ async function main() {
         reject(x, '该频道未启用');
         continue;
       }
-      if (count >= room || (channel === 'product' && byLine[line] >= config.lines?.[line])) {
+      const d=mix ? discoveryOf(x) : null;
+      const crowded=d && ((priorities.brand.get(d.brand.toLowerCase())??0)>=policy.priorityPerBrand ||
+        (priorities.use.get(d.use)??0)>=policy.priorityPerUse);
+      if (count >= room || crowded || (channel === 'product' && byLine[line] >= config.lines?.[line])) {
         overflow.push(x);
         continue;
       }
       if (!assign(x,selected)) continue;
+      if (d) for (const [key,value] of [['brand',d.brand.toLowerCase()],['use',d.use]])
+        priorities[key].set(value,1+(priorities[key].get(value)??0));
       count++;
       if (channel === 'product') byLine[line]=(byLine[line]??0)+1;
     }
@@ -256,24 +274,50 @@ async function main() {
   }
   enforceShare(selected);
   enforceShare(alternates, selected);
+  // Duplicate URLs, brand rotation and line budgets can change the denominator.
+  // Each list must still respect the product-only ceiling on its own.
+  if (policy) for (const group of [selected,alternates]) {
+    const rows=group.filter(x=>x.channel==='product');
+    const domestic=rows.filter(x=>discoveryOf(x).brandCountry==='CN');
+    const capProduct=productCap(policy);
+    let n=rows.length;
+    while(domestic.length>n*capProduct+1e-9){
+      const x=domestic.pop();
+      group.splice(group.indexOf(x),1);
+      reject(x,'去重或分流后中国品牌占比超过产品上限');
+      n--;
+    }
+  }
 
-  const topic = x => ({
+  const topic = x => {
+    const d=policy && x.channel==='product'?discoveryOf(x):null;
+    return {
       id:x.id, channel:x.channel, line:lineOf(x), score:x.score, why:x.why,
       sourceCount:x.sources, requiredSources:x.channel==='product'?3:x.channel==='intel'?2:config.limits.minSources[x.channel] ?? 2,
       sources:x.sourceUrls ?? [], occurredAt:x.occurredAt, occurredAtBasis:x.occurredAtBasis ?? null,
       imageSourceUrl:x.imageSourceUrl ?? null, imageCredit:x.imageCredit ?? null,
       imageLicenseUrl:x.imageLicenseUrl ?? null,
       ...(x.channel==='product'?{price:x.price ?? null,priceSourceUrl:x.priceSourceUrl ?? null}:{}),
+      ...(d?{
+        brand:d.brand,brandCountry:d.brandCountry,
+        brandOriginUrl:d.brandOriginUrl,category:x.category??null,
+        useCase:d.use,series:d.series,model:x.model??x.evidence?.sku??null,
+        originalTitle:x.evidence?.originalTitle??null
+      }:{}),
       market:x.market ?? null, file:x.file, title:x.title ?? x.name ?? null,
       sourceUrl:x.sourceUrl || x.primaryUrl || x.sourceUrls?.[0] || null,
       official:x.official === true, singleSourceOk:x.singleSourceOk === true,
       excerpt:typeof x.excerpt === 'string' && x.excerpt ? x.excerpt.slice(0,1200) : null
-  });
+    };
+  };
   const plan = {
     date: today,
     generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00'),
     quota,
     pool: pool.length,
+    ...(policy?{productDiscovery:{...policy,
+      selected:productMix(selected.filter(x=>x.channel==='product')),
+      alternates:productMix(alternates.filter(x=>x.channel==='product'))}}:{}),
     selected: selected.map(topic),
     alternates: alternates.map(topic),
     // A plan is a research assignment, never an admission receipt.

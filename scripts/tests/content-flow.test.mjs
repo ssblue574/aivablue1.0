@@ -14,7 +14,7 @@ function fixture(t){
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   for(const dir of ['scripts','data/queue/candidates','data/inbox','data/config',app+'/public'])
     mkdirSync(join(root,dir),{recursive:true});
-  for(const script of ['plan-queue','line-quota'])
+  for(const script of ['plan-queue','line-quota','product-discovery'])
     cpSync(new URL('../'+script+'.mjs',import.meta.url),join(root,'scripts',script+'.mjs'));
   const put=(p,d)=>writeFileSync(join(root,p),JSON.stringify(d));
   const run=(s,...args)=>execFileSync(process.execPath,['scripts/'+s+'.mjs',...args],{cwd:root,encoding:'utf8'});
@@ -22,6 +22,36 @@ function fixture(t){
     daily:{product:6,startup:0.4},weekly:{startup:3},limits:{minSources:{product:2,startup:2},maxAgeDays:{product:30,startup:45}}});
   return {root,put,run};
 }
+
+test('product-only origin limit also covers technology, reserves and residual phone snapshots',t=>{
+  const {root,put,run}=fixture(t);
+  put('data/config/capacity.json',{productDiscovery:{maxChinaShare:0.2,priorityPerBrand:4,priorityPerUse:3},
+    lines:{'科技':10,'海外品牌':10,'资讯':10},daily:{product:20,intel:10},
+    limits:{minSources:{product:2,intel:2},maxAgeDays:{product:30,intel:3},perHostMax:10}});
+  put(app+'/public/editorial-runtime.json',{cards:[],articles:[]});
+  const rows=Array.from({length:44},(_,i)=>({id:'p'+i,channel:'product',name:'Device '+i,
+    category:'用途'+(i%5),source:i<12?'SparkFun':i<16?'Adafruit':'DFRobot',
+    market:'美国',line:i<16?'海外品牌':'科技',official:true,occurredAt:day,
+    sources:['https://brand.example/'+i]}));
+  rows.push({...rows[0],id:'phone',source:'荣耀',category:'手机',sources:['https://brand.example/phone']},
+    {...rows[1],id:'unknown',source:'new maker',sources:['https://brand.example/no']},
+    {...rows[0],id:'headline',channel:'intel',title:'手机产业新闻',sources:['https://news.example/event']});
+  put('data/queue/candidates/day.json',rows);
+  run('plan-queue','--date',day);
+  const out=JSON.parse(readFileSync(join(root,'data/queue/plan/'+day+'-plan.json')));
+  for(const field of ['selected','alternates']){
+    const group=out[field].filter(x=>x.channel==='product');
+    assert.ok(group.length>=5);
+    assert.ok(group.every(x=>x.brandCountry && x.brandOriginUrl && x.useCase && x.requiredSources===3));
+    assert.ok(group.filter(x=>x.brandCountry==='CN').length/group.length<=0.2);
+    assert.equal(out.productDiscovery[field].unknown,0);
+    assert.equal(out.productDiscovery[field].common,0);
+  }
+  assert.ok(out.selected.some(x=>x.id==='headline'));
+  assert.ok(out.rejected.some(x=>x.id==='phone'&&x.reason.includes('常见')));
+  assert.ok(out.rejected.some(x=>x.id==='unknown'&&x.reason.includes('待核')));
+  assert.equal(out.pool,out.selected.length+out.alternates.length+out.rejected.length);
+});
 
 test('distribute products by line and brand, skip duplicate article URLs, recover weekly startup capacity',t=>{
   const {root,put,run}=fixture(t);

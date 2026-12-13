@@ -149,6 +149,9 @@ async function build(entry) {
       ...(entry.marketDate ? { marketDate: entry.marketDate } : {}),
       ...(entry.priceSourceUrl ? { priceSourceUrl: entry.priceSourceUrl } : {}),
       ...(typeof entry.brand === 'string' && entry.brand.trim() ? { brand: entry.brand.trim() } : {}),
+      ...(/^[A-Z]{2}$/.test(entry.brandCountry) && typeof entry.brandOriginUrl==='string' &&
+        /^https:\/\/[^\s/@]+\.[^\s/@]+\//i.test(entry.brandOriginUrl) ?
+        {brandCountry:entry.brandCountry,brandOriginUrl:entry.brandOriginUrl}:{}),
       ...(typeof entry.model === 'string' && entry.model.trim() ? { model: entry.model.trim() } : {}),
       ...(Array.isArray(entry.features) && entry.features.every(v => typeof v === 'string' && v.trim())
         ? { features: entry.features } : {}),

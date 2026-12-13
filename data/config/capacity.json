@@ -1,6 +1,11 @@
 {
   "_note": "lines 和 daily 中的五线数量用于选题排序。严格审核，优质稿多做，不凑数、不封顶。快讯和初创单独核算。perHostMax 控制选题来源集中度，minSources 用于选题初筛，入库另执行严格审核。发布批量由 daily-release 单独控制。",
   "updatedAt": "2026-12-13",
+  "productDiscovery": {
+    "maxChinaShare": 0.2,
+    "priorityPerBrand": 4,
+    "priorityPerUse": 3
+  },
   "daily": {
     "intel": 10,
     "flash": 4,

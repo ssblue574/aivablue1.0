@@ -17,6 +17,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { requestPublic } from './fetch-cover.mjs';
+import { discover, discoveryOf } from './product-discovery.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const SOURCES = path.join(repo, 'data', 'config', 'queue-sources.json');
@@ -445,6 +446,18 @@ async function main() {
   for (const [i,batch] of (await extra).entries()) {
     if (batch.status==='rejected') { failed.push(['补充产品','补充编辑'][i]+': '+batch.reason.message); continue; }
     for (const item of batch.value) if (!merged.has(item.id)) merged.set(item.id,item);
+  }
+  // Keep old snapshots intact. Apply the same product-only policy to the combined
+  // new RSS + catalogue batch before writing any new product candidates.
+  const existingIds = new Set(previous.map(x=>x.id));
+  const incoming = [...merged.values()].filter(x=>x.channel==='product'&&!existingIds.has(x.id));
+  if (capacity.productDiscovery) {
+    for (const row of previous) if (row.channel==='product') merged.set(row.id,row);
+    for (const x of incoming) merged.delete(x.id);
+    for (const x of discover(incoming,capacity.productDiscovery,(row,reason)=>rejected.push({title:row.title??row.name,reason}))) {
+      const {brand,brandCountry,brandOriginUrl}=discoveryOf(x);
+      merged.set(x.id,{...x,brand,brandCountry,brandOriginUrl});
+    }
   }
   const payload = [...merged.values()];
   if (!DRY) {

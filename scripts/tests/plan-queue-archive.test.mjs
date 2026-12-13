@@ -14,6 +14,7 @@ test('archive snapshots only qualify on their historical anniversary', async () 
     const json = (filename, value) =>
       writeFile(path.join(dir, filename), JSON.stringify(value));
     await copyFile(new URL('../plan-queue.mjs', import.meta.url), path.join(dir, 'scripts/plan-queue.mjs'));
+    await copyFile(new URL('../product-discovery.mjs', import.meta.url), path.join(dir, 'scripts/product-discovery.mjs'));
     await json('data/config/capacity.json', {
       daily: { classic: 5 },
       limits: { maxAgeDays: { classic: 0 }, minSources: { classic: 1 } },

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Read-only reconciliation. Writing a receipt never modifies a draft or the site.
 import {execFile} from 'node:child_process';
+import {productMix} from './product-discovery.mjs';
 import {promisify} from 'node:util';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -75,6 +76,14 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const monday=z.toISOString().slice(0,10);
   const startups=unique(rt.articles.filter(a=>a.channel==='startup'&&a.admittedOn>=monday&&a.admittedOn<=day).map(a=>a.id));
   const actual=unique(q.ids);
+  const since=new Date(Date.parse(day)-6*86400000).toISOString().slice(0,10);
+  const products=rt.cards.filter(x=>x.kind==='product');
+  const todayProducts=products.filter(x=>actual.includes(x.id));
+  const trailing=productMix(products.filter(x=>actual.includes(x.id)||(x.admittedOn>=since&&x.admittedOn<=day)));
+  const productDiscovery={since,through:day,today:productMix(todayProducts),lastSevenDays:trailing,
+    maxChinaShare:cfg.productDiscovery?.maxChinaShare??null,
+    prioritizeOverseas:trailing.shareKnown!=null&&cfg.productDiscovery!=null&&trailing.shareKnown>cfg.productDiscovery.maxChinaShare,
+    note:'仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。'};
   const batches=versions.map(({version,rows})=>{
     const batch=unique(rows.map(x=>x.id).filter(Boolean));
     const matches=list=>batch.filter(id=>list.includes(id)).length;
@@ -82,7 +91,7 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
       admitted:matches(actual),waiting:matches(inFlight),held:matches(held),
       live:live?batch.filter(id=>actual.includes(id)&&live.has(id)).length:null};
   });
-  return {day,policy:'quality-first',totalAdmitted,lines,
+  return {day,policy:'quality-first',totalAdmitted,lines,productDiscovery,
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash},
     startup:{since:monday,admitted:startups.length,target:cfg.weekly.startup},
     candidateIdsToday:present?candidates.size:null,selectedIds:plan?.selected?.length??null,
@@ -110,6 +119,8 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
     const msg=['### '+report.day+' 五线实际入库 '+report.totalAdmitted+' 条',
       ...Object.entries(report.lines).map(([line,n])=>'- '+line+' 入库 '+n.admitted+'，待审 '+n.waiting),
       '- 另计快讯 '+report.flash.admitted+'，初创本周 '+report.startup.admitted,
+      '- 近七日有入库记录的产品按品牌归属计，中国 '+report.productDiscovery.lastSevenDays.china+'，海外 '+report.productDiscovery.lastSevenDays.overseas+'，待核 '+report.productDiscovery.lastSevenDays.unknown,
+      ...(report.productDiscovery.prioritizeOverseas?['- 中国品牌高于选题参考比例，优先查找海外细分产品']:[]),
       '- 运行库当日新增 '+report.admittedIds.length+'，线上可读 '+(report.liveIds?.length??'未核实')+'，产品待补证 '+report.heldProducts.length];
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,msg.join('\n')+'\n');
   }
