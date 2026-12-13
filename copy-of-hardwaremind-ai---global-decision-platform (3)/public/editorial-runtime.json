@@ -1,6 +1,273 @@
 {
   "cards": [
     {
+      "id": "classic-echo-1-passive-relay-19600812",
+      "name": "回声一号没有发射机，怎样把声音传过美国？",
+      "gist": "地面天线把无线电打向轨道上的镀铝气球，另一端接收反射回来的信号。",
+      "source": "NASA 喷气推进实验室档案",
+      "sourceUrl": "https://science.nasa.gov/photojournal/goldstone-tracking-the-echo-satelloon/",
+      "occurredAt": "1960-08-12",
+      "image": "/images/cards/classic-echo-1-passive-relay-19600812.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "通信卫星",
+      "state": null,
+      "risk": "被动反射不能放大信号，地面站必须在共同可见的窗口内跟踪。",
+      "gap": "原图为回声一号首次飞过戈德斯通的长曝光，画面中间的长亮线是卫星轨迹。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia21/pia21114/PIA21114.jpg",
+      "imageCredit": "NASA／JPL-Caltech，1960 年 8 月 12 日戈德斯通跟踪站档案照片 PIA21114，依 JPL 图像使用政策作历史报道。",
+      "imageLicenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "line": "精选",
+      "story": {
+        "brandLine": "NASA · Echo 1",
+        "opening": "1960 年夏天，加州一座天线对准了天上的气球。它把一段人声调制进无线电信号，隔着北美大陆，新泽西的接收站等着这段声音回来。",
+        "chapters": [
+          {
+            "kicker": "01｜问题",
+            "title": "越过地平线，需要第三个位置",
+            "body": "要把一段无线电信号从美国西岸传到东岸，两端不能指望一条微波直射线路穿过地球。回声一号试验把一个能反射的物体送进轨道。只要两端地面站在同一时段看得到它，就可以尝试让信号经球体表面散射后被另一端接收。",
+            "facts": [
+              {
+                "label": "美国西岸",
+                "value": "加州戈德斯通"
+              },
+              {
+                "label": "美国东岸",
+                "value": "新泽西州霍姆德尔"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜球体",
+            "title": "把反射面积折进发射舱",
+            "body": "球体要有足够的面积，升空时又必须收得进火箭。工程团队选用镀铝聚酯薄膜，折叠送入轨道，再展开成直径约三十米的球体。薄膜上的金属层提供反射面。球体不像带电的转发器，不能先收到信号再重新发出更强的一份。",
+            "facts": [
+              {
+                "label": "展开直径",
+                "value": "100 英尺，约 30 米"
+              },
+              {
+                "label": "表面材料",
+                "value": "镀铝聚酯薄膜"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜首圈",
+            "title": "先传过来一段录音",
+            "body": "1960 年 8 月 12 日，回声一号首圈飞行接近尾声时，戈德斯通向它发射艾森豪威尔预录的讲话，霍姆德尔收到信号。贝尔实验室的试验表把首次实时双向语音列在第二天。节目里听到的讲话和两端现场交谈，分别验证了两种不同的操作。",
+            "facts": [
+              {
+                "label": "录音传输",
+                "value": "1960 年 8 月 12 日"
+              },
+              {
+                "label": "首次实时双向语音",
+                "value": "1960 年 8 月 13 日"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜限制",
+            "title": "气球能反射，地面仍要费力听",
+            "body": "反射回来的信号很弱，地面站仍要用大型天线跟踪，并从噪声里提取声音。卫星越过地面可见范围后，本次通信也就结束。试验留下的经验包括怎样预测通联窗口、怎样用两地站点共同瞄准；这些工作后来仍是有源卫星系统的基础。",
+            "facts": [
+              {
+                "label": "中继方式",
+                "value": "被动反射"
+              },
+              {
+                "label": "接收条件",
+                "value": "两地同时可见并持续跟踪"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "classic-ibm-350-ramac-19560914",
+      "name": "IBM 350 把找一条账改成了直接寻址",
+      "gist": "一叠持续旋转的磁盘，让计算机可以跳过前面的记录。",
+      "source": "IBM 历史档案",
+      "sourceUrl": "https://www.ibm.com/history/ramac",
+      "occurredAt": "1956-09-14",
+      "image": "/images/cards/classic-ibm-350-ramac-19560914.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "磁盘存储",
+      "state": null,
+      "risk": "机械寻道和盘片旋转都有等待时间，容量也远小于现代硬盘。",
+      "gap": "配图为馆藏磁盘机构，日期取 IBM 正式公布日。计算机历史博物馆另记有同年 6 月的预生产交付。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/IBM_350_RAMAC_disk_mechanism.agr.jpg",
+      "imageCredit": "ArnoldReinhold 摄，2012 年，计算机历史博物馆展出的 IBM 350 磁盘机构，Wikimedia Commons，CC BY-SA 3.0；网站版缩放及转码沿用原许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:IBM_350_RAMAC_disk_mechanism.agr.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "IBM · 350 磁盘储存单元",
+        "opening": "仓库刚发出一批货，财务想立即查某个料号还剩多少。在信息只能顺序读出的设备上，找到一条记录本身就要耗费时间。",
+        "chapters": [
+          {
+            "kicker": "01｜账本",
+            "title": "按顺序读，插一条记录也要等",
+            "body": "纸卡、磁带能保存大量交易记录，但逐条查找时常得从前面的数据读起。磁带可以倒转或快进，仍然要经过一段物理距离。IBM 的客户希望把库存和账目随交易更新，并在需要时查一笔。工程师着手缩短从提出问题到拿到那条记录的时间。",
+            "facts": [
+              {
+                "label": "典型用途",
+                "value": "库存与交易记录"
+              },
+              {
+                "label": "传统介质",
+                "value": "穿孔卡和磁带"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜盘组",
+            "title": "让盘片转，让读写头去找",
+            "body": "IBM 350 把五十张直径二十四英寸的盘片叠在一起。机器选定盘面和轨道，再等旋转把目标数据带到读写头下方。磁头靠气流维持与盘面的距离。这套结构的价值在于系统可以按地址去找记录，不必先把之前的内容全部交给计算机处理。",
+            "facts": [
+              {
+                "label": "盘片数量",
+                "value": "50 张"
+              },
+              {
+                "label": "盘片直径",
+                "value": "24 英寸"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜交付",
+            "title": "先进入客户现场，再正式公布",
+            "body": "计算机历史博物馆记录，旧金山的 Zellerbach Paper 在 1956 年 6 月收到预生产设备。9 月正式公布的 IBM 305 RAMAC 包含作为磁盘单元的 IBM 350。今天回看时把系统型号和磁盘型号分开，才能读懂档案里为什么有的照片是整套设备，有的只拍盘组。",
+            "facts": [
+              {
+                "label": "正式公布",
+                "value": "1956 年 9 月 14 日"
+              },
+              {
+                "label": "整机型号",
+                "value": "IBM 305 RAMAC"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜容量",
+            "title": "五百万字符须放回当时的编码里",
+            "body": "IBM 以大约五百万字符描述这一单元的容量。机器的字符编码与今天以八位字节计量的文件系统不同，直接写成五兆字节容易让读者会错意。这批机器早期用在企业数据处理中，首先改变的是查询和更新账目的方式。盘组还需要大机柜、机械定位和气流控制。",
+            "facts": [
+              {
+                "label": "档案容量口径",
+                "value": "约 500 万字符"
+              },
+              {
+                "label": "保存介质",
+                "value": "磁性盘片"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "classic-tiros-1-first-weather-image-19600401",
+      "name": "TIROS-1 的两台电视相机，让预报员看见了海上的云",
+      "gist": "第一颗成功的气象卫星用两种视角拍摄云系，再把画面传回地面。",
+      "source": "NASA 地球观测站",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/50th-anniversary-of-the-tiros-satellite-43401/",
+      "occurredAt": "1960-04-01",
+      "image": "/images/cards/classic-tiros-1-first-weather-image-19600401.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "气象观测设备",
+      "state": null,
+      "risk": "画面受日照、卫星朝向和接收机会限制，覆盖远非连续。",
+      "gap": "图为 TIROS-1 首批气象卫星照片中的第一张，黑白亮区主要显示云层。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/324271main_tiros_full.jpg",
+      "imageCredit": "NASA／TIROS-1 任务电视相机，1960 年 4 月 1 日地球云图，依据 NASA 媒体使用指南作历史报道。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "line": "精选",
+      "story": {
+        "brandLine": "NASA · TIROS-1",
+        "opening": "海上一片云，是一小块局地天气，还是一个正在成形的风暴？1960 年以前，站在地面或甲板上的观察员往往只能看见其中一角。",
+        "chapters": [
+          {
+            "kicker": "01｜视野",
+            "title": "让分散的观测点之间有一张图",
+            "body": "陆地台站可以记录气压、风向和云量，船只也能回报海上所见。问题是大洋上观测点稀疏，预报员很难据此还原整片云系的形状。1960 年 4 月 1 日，TIROS-1 发射后传回黑白影像，显示太空相机可以为地面观测补上这一层空间信息。",
+            "facts": [
+              {
+                "label": "发射日期",
+                "value": "1960 年 4 月 1 日"
+              },
+              {
+                "label": "典型观测对象",
+                "value": "大范围云系"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜相机",
+            "title": "一台看云系，一台看局部",
+            "body": "卫星装有两台电视相机。一台的视角较宽，可容纳大片云层，另一台视角较窄，能补充其中一处的细节。这样做与今天先打开整幅云图、再查看某片云带的思路相近。TIROS-1 要等飞行方向和照明合适，才能用这两种视野记录云层。",
+            "facts": [
+              {
+                "label": "成像设备",
+                "value": "两台电视相机"
+              },
+              {
+                "label": "拍摄高度",
+                "value": "约 450 英里"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜下传",
+            "title": "过站前先保存，接近后再交卷",
+            "body": "卫星飞过海洋时，附近未必有能接收信号的地面站。相机画面可以先由机上的记录设备保存，等飞到接收范围再传。对早期气象试验，能把拍摄地点、时间和下一次接收机会对上，与获得足够清晰的图像同样重要。",
+            "facts": [
+              {
+                "label": "机上保存",
+                "value": "磁带记录设备"
+              },
+              {
+                "label": "地面接收",
+                "value": "进入地面站通信范围后传送"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜读图",
+            "title": "风暴的形状比照片的清晰度更重要",
+            "body": "早期照片的灰阶和细节有限，但已有图像能看出大型风暴的螺旋状云系。气象人员由此获得一个可与地面图叠看的视角。单张可见光照片不能直接给出每一点的风速或气压，这类信息仍要从其他观测补齐。",
+            "facts": [
+              {
+                "label": "可辨特征",
+                "value": "大尺度螺旋云系"
+              },
+              {
+                "label": "与地面资料配合",
+                "value": "气压、风向、站点观测"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-13"
+    },
+    {
       "id": "shure-mv360-spatial-audio-kit-us",
       "name": "舒尔 Shure MV360 空间录音麦克风套装",
       "gist": "MV360 能把周围的声音连同方向一起录下，回到电脑前再调整拾音方向，适合一个人记录排练、访谈和环境声。",
@@ -13878,6 +14145,273 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-echo-1-passive-relay-19600812",
+      "name": "回声一号没有发射机，怎样把声音传过美国？",
+      "gist": "地面天线把无线电打向轨道上的镀铝气球，另一端接收反射回来的信号。",
+      "source": "NASA 喷气推进实验室档案",
+      "sourceUrl": "https://science.nasa.gov/photojournal/goldstone-tracking-the-echo-satelloon/",
+      "occurredAt": "1960-08-12",
+      "image": "/images/cards/classic-echo-1-passive-relay-19600812.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "通信卫星",
+      "state": null,
+      "risk": "被动反射不能放大信号，地面站必须在共同可见的窗口内跟踪。",
+      "gap": "原图为回声一号首次飞过戈德斯通的长曝光，画面中间的长亮线是卫星轨迹。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia21/pia21114/PIA21114.jpg",
+      "imageCredit": "NASA／JPL-Caltech，1960 年 8 月 12 日戈德斯通跟踪站档案照片 PIA21114，依 JPL 图像使用政策作历史报道。",
+      "imageLicenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "line": "精选",
+      "story": {
+        "brandLine": "NASA · Echo 1",
+        "opening": "1960 年夏天，加州一座天线对准了天上的气球。它把一段人声调制进无线电信号，隔着北美大陆，新泽西的接收站等着这段声音回来。",
+        "chapters": [
+          {
+            "kicker": "01｜问题",
+            "title": "越过地平线，需要第三个位置",
+            "body": "要把一段无线电信号从美国西岸传到东岸，两端不能指望一条微波直射线路穿过地球。回声一号试验把一个能反射的物体送进轨道。只要两端地面站在同一时段看得到它，就可以尝试让信号经球体表面散射后被另一端接收。",
+            "facts": [
+              {
+                "label": "美国西岸",
+                "value": "加州戈德斯通"
+              },
+              {
+                "label": "美国东岸",
+                "value": "新泽西州霍姆德尔"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜球体",
+            "title": "把反射面积折进发射舱",
+            "body": "球体要有足够的面积，升空时又必须收得进火箭。工程团队选用镀铝聚酯薄膜，折叠送入轨道，再展开成直径约三十米的球体。薄膜上的金属层提供反射面。球体不像带电的转发器，不能先收到信号再重新发出更强的一份。",
+            "facts": [
+              {
+                "label": "展开直径",
+                "value": "100 英尺，约 30 米"
+              },
+              {
+                "label": "表面材料",
+                "value": "镀铝聚酯薄膜"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜首圈",
+            "title": "先传过来一段录音",
+            "body": "1960 年 8 月 12 日，回声一号首圈飞行接近尾声时，戈德斯通向它发射艾森豪威尔预录的讲话，霍姆德尔收到信号。贝尔实验室的试验表把首次实时双向语音列在第二天。节目里听到的讲话和两端现场交谈，分别验证了两种不同的操作。",
+            "facts": [
+              {
+                "label": "录音传输",
+                "value": "1960 年 8 月 12 日"
+              },
+              {
+                "label": "首次实时双向语音",
+                "value": "1960 年 8 月 13 日"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜限制",
+            "title": "气球能反射，地面仍要费力听",
+            "body": "反射回来的信号很弱，地面站仍要用大型天线跟踪，并从噪声里提取声音。卫星越过地面可见范围后，本次通信也就结束。试验留下的经验包括怎样预测通联窗口、怎样用两地站点共同瞄准；这些工作后来仍是有源卫星系统的基础。",
+            "facts": [
+              {
+                "label": "中继方式",
+                "value": "被动反射"
+              },
+              {
+                "label": "接收条件",
+                "value": "两地同时可见并持续跟踪"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "classic-ibm-350-ramac-19560914",
+      "name": "IBM 350 把找一条账改成了直接寻址",
+      "gist": "一叠持续旋转的磁盘，让计算机可以跳过前面的记录。",
+      "source": "IBM 历史档案",
+      "sourceUrl": "https://www.ibm.com/history/ramac",
+      "occurredAt": "1956-09-14",
+      "image": "/images/cards/classic-ibm-350-ramac-19560914.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "磁盘存储",
+      "state": null,
+      "risk": "机械寻道和盘片旋转都有等待时间，容量也远小于现代硬盘。",
+      "gap": "配图为馆藏磁盘机构，日期取 IBM 正式公布日。计算机历史博物馆另记有同年 6 月的预生产交付。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/IBM_350_RAMAC_disk_mechanism.agr.jpg",
+      "imageCredit": "ArnoldReinhold 摄，2012 年，计算机历史博物馆展出的 IBM 350 磁盘机构，Wikimedia Commons，CC BY-SA 3.0；网站版缩放及转码沿用原许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:IBM_350_RAMAC_disk_mechanism.agr.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "IBM · 350 磁盘储存单元",
+        "opening": "仓库刚发出一批货，财务想立即查某个料号还剩多少。在信息只能顺序读出的设备上，找到一条记录本身就要耗费时间。",
+        "chapters": [
+          {
+            "kicker": "01｜账本",
+            "title": "按顺序读，插一条记录也要等",
+            "body": "纸卡、磁带能保存大量交易记录，但逐条查找时常得从前面的数据读起。磁带可以倒转或快进，仍然要经过一段物理距离。IBM 的客户希望把库存和账目随交易更新，并在需要时查一笔。工程师着手缩短从提出问题到拿到那条记录的时间。",
+            "facts": [
+              {
+                "label": "典型用途",
+                "value": "库存与交易记录"
+              },
+              {
+                "label": "传统介质",
+                "value": "穿孔卡和磁带"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜盘组",
+            "title": "让盘片转，让读写头去找",
+            "body": "IBM 350 把五十张直径二十四英寸的盘片叠在一起。机器选定盘面和轨道，再等旋转把目标数据带到读写头下方。磁头靠气流维持与盘面的距离。这套结构的价值在于系统可以按地址去找记录，不必先把之前的内容全部交给计算机处理。",
+            "facts": [
+              {
+                "label": "盘片数量",
+                "value": "50 张"
+              },
+              {
+                "label": "盘片直径",
+                "value": "24 英寸"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜交付",
+            "title": "先进入客户现场，再正式公布",
+            "body": "计算机历史博物馆记录，旧金山的 Zellerbach Paper 在 1956 年 6 月收到预生产设备。9 月正式公布的 IBM 305 RAMAC 包含作为磁盘单元的 IBM 350。今天回看时把系统型号和磁盘型号分开，才能读懂档案里为什么有的照片是整套设备，有的只拍盘组。",
+            "facts": [
+              {
+                "label": "正式公布",
+                "value": "1956 年 9 月 14 日"
+              },
+              {
+                "label": "整机型号",
+                "value": "IBM 305 RAMAC"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜容量",
+            "title": "五百万字符须放回当时的编码里",
+            "body": "IBM 以大约五百万字符描述这一单元的容量。机器的字符编码与今天以八位字节计量的文件系统不同，直接写成五兆字节容易让读者会错意。这批机器早期用在企业数据处理中，首先改变的是查询和更新账目的方式。盘组还需要大机柜、机械定位和气流控制。",
+            "facts": [
+              {
+                "label": "档案容量口径",
+                "value": "约 500 万字符"
+              },
+              {
+                "label": "保存介质",
+                "value": "磁性盘片"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "classic-tiros-1-first-weather-image-19600401",
+      "name": "TIROS-1 的两台电视相机，让预报员看见了海上的云",
+      "gist": "第一颗成功的气象卫星用两种视角拍摄云系，再把画面传回地面。",
+      "source": "NASA 地球观测站",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/50th-anniversary-of-the-tiros-satellite-43401/",
+      "occurredAt": "1960-04-01",
+      "image": "/images/cards/classic-tiros-1-first-weather-image-19600401.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "气象观测设备",
+      "state": null,
+      "risk": "画面受日照、卫星朝向和接收机会限制，覆盖远非连续。",
+      "gap": "图为 TIROS-1 首批气象卫星照片中的第一张，黑白亮区主要显示云层。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/324271main_tiros_full.jpg",
+      "imageCredit": "NASA／TIROS-1 任务电视相机，1960 年 4 月 1 日地球云图，依据 NASA 媒体使用指南作历史报道。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "line": "精选",
+      "story": {
+        "brandLine": "NASA · TIROS-1",
+        "opening": "海上一片云，是一小块局地天气，还是一个正在成形的风暴？1960 年以前，站在地面或甲板上的观察员往往只能看见其中一角。",
+        "chapters": [
+          {
+            "kicker": "01｜视野",
+            "title": "让分散的观测点之间有一张图",
+            "body": "陆地台站可以记录气压、风向和云量，船只也能回报海上所见。问题是大洋上观测点稀疏，预报员很难据此还原整片云系的形状。1960 年 4 月 1 日，TIROS-1 发射后传回黑白影像，显示太空相机可以为地面观测补上这一层空间信息。",
+            "facts": [
+              {
+                "label": "发射日期",
+                "value": "1960 年 4 月 1 日"
+              },
+              {
+                "label": "典型观测对象",
+                "value": "大范围云系"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜相机",
+            "title": "一台看云系，一台看局部",
+            "body": "卫星装有两台电视相机。一台的视角较宽，可容纳大片云层，另一台视角较窄，能补充其中一处的细节。这样做与今天先打开整幅云图、再查看某片云带的思路相近。TIROS-1 要等飞行方向和照明合适，才能用这两种视野记录云层。",
+            "facts": [
+              {
+                "label": "成像设备",
+                "value": "两台电视相机"
+              },
+              {
+                "label": "拍摄高度",
+                "value": "约 450 英里"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜下传",
+            "title": "过站前先保存，接近后再交卷",
+            "body": "卫星飞过海洋时，附近未必有能接收信号的地面站。相机画面可以先由机上的记录设备保存，等飞到接收范围再传。对早期气象试验，能把拍摄地点、时间和下一次接收机会对上，与获得足够清晰的图像同样重要。",
+            "facts": [
+              {
+                "label": "机上保存",
+                "value": "磁带记录设备"
+              },
+              {
+                "label": "地面接收",
+                "value": "进入地面站通信范围后传送"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜读图",
+            "title": "风暴的形状比照片的清晰度更重要",
+            "body": "早期照片的灰阶和细节有限，但已有图像能看出大型风暴的螺旋状云系。气象人员由此获得一个可与地面图叠看的视角。单张可见光照片不能直接给出每一点的风速或气压，这类信息仍要从其他观测补齐。",
+            "facts": [
+              {
+                "label": "可辨特征",
+                "value": "大尺度螺旋云系"
+              },
+              {
+                "label": "与地面资料配合",
+                "value": "气压、风向、站点观测"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-13"
+    },
     {
       "id": "classic-pioneer-8-launch-19671213",
       "name": "先驱者 8 号升空，把太阳风观测搬离地球",
