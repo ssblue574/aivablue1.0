@@ -5,12 +5,12 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 10,
+      "admitted": 14,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 10,
+      "pendingRelease": 14,
       "openTopics": 22,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -118,11 +118,11 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 55,
-  "totalAdmitted": 33,
+  "uniqueAdmitted": 59,
+  "totalAdmitted": 37,
   "lines": {
     "科技": {
-      "admitted": 1,
+      "admitted": 5,
       "waiting": 0,
       "reference": 10
     },
@@ -151,18 +151,18 @@
     "since": "2026-12-07",
     "through": "2026-12-13",
     "today": {
-      "china": 0,
+      "china": 4,
       "overseas": 10,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0
+      "shareKnown": 0.2857142857142857
     },
     "lastSevenDays": {
-      "china": 0,
+      "china": 4,
       "overseas": 10,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0
+      "shareKnown": 0.2857142857142857
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": false,
@@ -180,7 +180,7 @@
         "overseas": 10
       },
       "gap": {
-        "china": 7,
+        "china": 3,
         "overseas": 0
       },
       "met": false
@@ -351,6 +351,7 @@
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
     "sanwa-supply-sw-kvm22hccdk-jp",
+    "sg-image-af-35mm-f22-fuji-x-jp",
     "shure-mv360-spatial-audio-kit-us",
     "startup-fusionality-venture-kick-20261209",
     "startup-graphenergytech-graphene-electrodes-20261103",
@@ -359,10 +360,13 @@
     "startup-spacegeoai-rri-dutch-roads-20261211",
     "startup-synature-smart-mic-20261125",
     "startup-yank-technologies-minicast-20261107",
+    "switchbot-ai-art-frame-2-jp",
+    "switchbot-hub-4-jp",
     "teenage-engineering-ep-bc-1-us",
     "thanko-jbrl26swh-jp",
     "thanko-mlkf26cwh-jp",
-    "thanko-pplb26sgy-jp"
+    "thanko-pplb26sgy-jp",
+    "thypoch-voyager-af-24-50mm-f28-nikon-z-jp"
   ],
   "liveIds": [
     "intel-macroblock-targets-scale-up-ai-20261212",
@@ -410,6 +414,7 @@
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
     "sanwa-supply-sw-kvm22hccdk-jp",
+    "sg-image-af-35mm-f22-fuji-x-jp",
     "shure-mv360-spatial-audio-kit-us",
     "startup-fusionality-venture-kick-20261209",
     "startup-graphenergytech-graphene-electrodes-20261103",
@@ -418,10 +423,13 @@
     "startup-spacegeoai-rri-dutch-roads-20261211",
     "startup-synature-smart-mic-20261125",
     "startup-yank-technologies-minicast-20261107",
+    "switchbot-ai-art-frame-2-jp",
+    "switchbot-hub-4-jp",
     "teenage-engineering-ep-bc-1-us",
     "thanko-jbrl26swh-jp",
     "thanko-mlkf26cwh-jp",
-    "thanko-pplb26sgy-jp"
+    "thanko-pplb26sgy-jp",
+    "thypoch-voyager-af-24-50mm-f28-nikon-z-jp"
   ],
   "waitingIds": [],
   "heldProducts": [

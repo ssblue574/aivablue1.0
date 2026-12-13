@@ -1,0 +1,139 @@
+{
+  "id": "switchbot-hub-4-jp",
+  "channel": "product",
+  "kind": "product",
+  "line": "科技",
+  "market": "日本",
+  "state": "在售",
+  "name": "SwitchBot Hub 4 智能遥控中枢",
+  "title": "把老空调和风扇交给同一只旋钮，SwitchBot Hub 4 还给家人留了四个快捷键",
+  "gist": "这款家居中枢能学习红外遥控器，既能听语音，也能在面板上调温度。对家里不想装一堆应用的人，四个可定制的快捷键可能比语音助手更常用。",
+  "brand": "SwitchBot",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.onerobot.com/",
+  "model": "Hub 4",
+  "category": "智能家居控制器",
+  "price": {
+    "value": 19980,
+    "currency": "JPY",
+    "type": "日本市场厂商含税建议零售价"
+  },
+  "source": "SwitchBot 日本官方产品公告（PR TIMES）",
+  "occurredAt": "2026-11-17",
+  "risk": "语音示例针对日本市场，中文交互与国内云端服务可用性未确认。红外学习和联动能力依设备而异。",
+  "gap": "未核实中国大陆零售价格、日版设备的跨区使用条件及全套机型兼容清单。",
+  "imageSourceUrl": "https://prtimes.jp/i/57002/219/resize/d57002-219-d217c80fc90a1fc6d66f-1.png",
+  "features": [
+    "学习兼容的红外家电遥控指令",
+    "通过实体旋钮微调温度等参数",
+    "用四个自定义快捷键触发场景",
+    "以 Hello Kata 唤醒内置语音操作"
+  ],
+  "specs": [
+    {
+      "label": "屏幕",
+      "value": "2.8 英寸"
+    },
+    {
+      "label": "自定义快捷键",
+      "value": "4 个"
+    },
+    {
+      "label": "家电控制",
+      "value": "红外匹配和学习"
+    },
+    {
+      "label": "串流设备控制",
+      "value": "蓝牙 HID，依机型而定"
+    },
+    {
+      "label": "平台接入",
+      "value": "支持 Matter 网桥功能"
+    }
+  ],
+  "story": {
+    "brandLine": "SwitchBot · 中国深圳 · Hub 4",
+    "opening": "晚上准备关灯，家里人却得先学会怎么在手机里切换房间。把经常用到的几步放回床头，智能家居才有机会让全家人都用上。",
+    "chapters": [
+      {
+        "kicker": "01｜旧家电",
+        "title": "把最容易弄丢的两只遥控器先收起来",
+        "body": "客厅茶几上有两只白色遥控器，一只管空调，一只管风扇。天热时摸错了，原本想调低风速，却把空调关了。深圳卧安机器人旗下的 SwitchBot 给 Hub 4 留了两种接手老家电的办法。可以先让系统自动匹配红外遥控器，也可以让它学习原来的遥控指令。试装时，最好把中枢放在以后真的会用到的位置，逐个试开关、风速和温度，再决定哪些遥控器可以收进抽屉。",
+        "facts": [
+          {
+            "label": "遥控方式",
+            "value": "红外匹配或学习"
+          },
+          {
+            "label": "适用举例",
+            "value": "兼容的空调、风扇等"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜面板",
+        "title": "给晚归的人留一键，给怕冷的人留旋钮",
+        "body": "一家人睡前关灯的顺序大致相同，觉得舒服的温度却未必一样。可以在应用里把关灯和调整空调预先编成睡前场景，分给屏幕下方四个快捷键中的一个。晚归的人轻触一次就能执行这一组操作，想再暖和一点，可以单独转动旋钮调温。安排按键时不妨留一个空位，等家里人用上一周，看看哪个动作最常被追问，再把它补进去。这样也能避免一个键塞进太多互相牵连的操作。",
+        "facts": [
+          {
+            "label": "快捷键",
+            "value": "四个，可自行设置"
+          },
+          {
+            "label": "微调方式",
+            "value": "旋钮，取决于兼容设备"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜语音",
+        "title": "一句有点冷，会发生什么",
+        "body": "厂商用日语做了一个示范。先说出唤醒词 Hello Kata，再随口说有点冷，中枢就能建议开启暖气。这一过程用到 OpenAI 的 GPT 模型。用户也可以直接说出想执行的场景，前提是已经把相关家电和动作在应用里设好。屏幕上那双会动的眼睛会随聆听、处理和报错等状态变化。对在厨房忙着和面的人来说，隔着一段距离就能判断设备有没有听进去，省得每说半句就停手去看手机。",
+        "facts": [
+          {
+            "label": "唤醒词",
+            "value": "Hello Kata"
+          },
+          {
+            "label": "外接音箱",
+            "value": "使用内置语音时无须另配"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜预算",
+        "title": "先划掉家里用不上的功能",
+        "body": "这款中枢于十一月十七日在东京亮相，次日启动日本预售，含税建议零售价为一万九千九百八十日元。它可以显示室内温湿度，也能接入更多传感器。若想让屏幕同时报出二氧化碳浓度，就要把另购传感器的费用算进去。国内用户还需确认日版设备能否用中文唤醒和交互、所在地区的服务是否开放。假如购买理由主要是语音，最好先用自己的账号和家里常说的句子完成一次实际测试。",
+        "facts": [
+          {
+            "label": "日本预售启动",
+            "value": "2026 年 11 月 18 日"
+          },
+          {
+            "label": "二氧化碳读数",
+            "value": "需另配兼容传感器"
+          }
+        ]
+      }
+    ]
+  },
+  "priceSourceUrl": "https://prtimes.jp/main/html/rd/p/000000219.000057002.html",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000219.000057002.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000219.000057002.html",
+    "https://k-tai.watch.impress.co.jp/docs/news/2157173.html",
+    "https://av.watch.impress.co.jp/docs/news/2157501.html",
+    "https://prtimes.jp/main/html/rd/p/000000217.000057002.html",
+    "https://www.onerobot.com/"
+  ],
+  "occurredAtBasis": "品牌十一月十七日在东京发布新品，十一月十八日开启日本预售",
+  "marketDate": {
+    "field": "announcedDate",
+    "value": "2026-11-17",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000217.000057002.html"
+  },
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageCredit": "SWITCHBOT 株式会社供图，Hub 4 日本产品公告价格栏对应实物图，依 PR TIMES 报道规约第 3 条限免费新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}
