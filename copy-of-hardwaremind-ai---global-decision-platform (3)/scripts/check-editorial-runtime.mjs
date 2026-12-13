@@ -7,6 +7,28 @@ const hasText = value => typeof value === 'string';
 const nullableText = value => value === null || hasText(value);
 const ids = list => new Set(list.map(x => x.id));
 const approvedId = /^[A-Za-z0-9_-]+$/;
+// Legacy records predate admission tracking. Allow only the new fields emitted by merge-inbox.
+function admissionFields(record) {
+    if (!Object.hasOwn(record, 'admittedOn')) return [];
+    const day = record.admittedOn;
+    assert.ok(hasText(day) && /^\d{4}-\d{2}-\d{2}$/.test(day)
+        && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day, record.id);
+    return ['admittedOn'];
+}
+function productFields(card) {
+    if (card.kind !== 'product' || !Object.hasOwn(card, 'admittedOn')) return [];
+    assert.ok([card.brand, card.model].every(v => hasText(v) && v.trim()), card.id);
+    assert.ok(hasText(card.brandCountry) && /^[A-Z]{2}$/.test(card.brandCountry), card.id);
+    assert.ok(Array.isArray(card.features) && card.features.length >= 3
+        && card.features.every(v => hasText(v) && v.trim()), card.id);
+    assert.ok(card.price?.value > 0 && hasText(card.price.currency) && card.price.currency.trim(), card.id);
+    for (const value of [card.brandOriginUrl, card.priceSourceUrl]) {
+        assert.ok(hasText(value) && /^https:\/\//i.test(value), card.id);
+        const url = new URL(value);
+        assert.ok(url.hostname.includes('.') && !url.username && !url.password, card.id);
+    }
+    return ['brand', 'model', 'brandCountry', 'brandOriginUrl', 'features', 'priceSourceUrl'];
+}
 function checkImage(record) {
     if (Object.hasOwn(record, 'imageLicenseUrl')) {
         assert.ok(typeof record.imageLicenseUrl === 'string' && record.imageLicenseUrl.trim(), record.id);
@@ -38,7 +60,8 @@ for (const card of cards) {
     // imageRights / imageCaption：经典卡与产品卡都要能挂图权与图注，否则合并进来的署名在构建时被拦。
     const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl', 'imageRights', 'imageCaption', 'line'].filter(key => Object.hasOwn(card, key));
     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
-        'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap', ...optionalCardFields].join(' '), card.id);
+        'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap',
+        ...optionalCardFields, ...admissionFields(card), ...productFields(card)].join(' '), card.id);
     if (Object.hasOwn(card, 'specs')) {
         assert.ok(Array.isArray(card.specs) && card.specs.length > 0, card.id);
         for (const spec of card.specs) {
@@ -92,7 +115,9 @@ for (const card of cards) {
     }
 }
 for (const article of articles) {
-    const optional = ['gap', 'founded', 'location', 'customerType', 'stage'].filter(key => Object.hasOwn(article, key));
+    const optional = ['gap', 'founded', 'location', 'customerType', 'stage', 'line'].filter(key => Object.hasOwn(article, key));
+    optional.push(...admissionFields(article));
+    if (Object.hasOwn(article, 'line')) assert.equal(article.line, '资讯', article.id);
     if (Object.hasOwn(article, 'kind')) {
         assert.ok(['flash', 'headline'].includes(article.kind) && article.channel === 'intel', `${article.id}: unexpected article kind/channel`);
     }
