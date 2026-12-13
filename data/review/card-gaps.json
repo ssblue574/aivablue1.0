@@ -33,7 +33,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 5,
+      "review": 13,
       "blocked": 0,
       "deferred": 0
     }
@@ -5157,6 +5157,75 @@
       }
     },
     {
+      "id": "apple-pencil-pro-mx2d3-us",
+      "file": "repairs/apple-pencil-pro-mx2d3-us/price-cn.json",
+      "blob": "148d94b4dd1128ca49323b574bbc319530430b9a",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "chinaPrice",
+        "note": "2026-12-14 核对 Apple 中国大陆商店，MX2D3CH/A 标价人民币 999 元，有添加到购物袋按钮。仅作大陆报价补证，保留美国原价。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/product/mx2d3ch/a",
+        "quote": "RMB 999"
+      }
+    },
+    {
+      "id": "apple-pencil-pro-mx2d3-us",
+      "file": "repairs/apple-pencil-pro-mx2d3-us/store-cn.json",
+      "blob": "9b5ace6748a3c56e1f94e029f71146496271c0a9",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/product/mx2d3ch/a",
+        "quote": "Apple Pencil Pro"
+      },
+      "targetHash": "bd20bc093c64914b6d22a28bedd7928814d4e3b6064d99949520c5024ca23c39",
+      "reason": "未找到唯一的厂商同型号 Product 数据"
+    },
+    {
+      "id": "aqura-miabot-aquaculture-pilot-uk",
+      "file": "repairs/aqura-miabot-aquaculture-pilot-uk/customers.json",
+      "blob": "a19a40cc04358272d5873d1e3bf0a8f620ffcf87",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "customerType",
+        "note": "公司面向鱼类养殖经营者提供早期检测技术。此处仅说明目标客户，不代表已有付费订单。"
+      },
+      "evidence": {
+        "url": "https://aqura.systems/",
+        "quote": "allow fish farmers to operate with foresight and precision"
+      }
+    },
+    {
+      "id": "black-ai-humanoid-prototype-jp",
+      "file": "repairs/black-ai-humanoid-prototype-jp/location.json",
+      "blob": "887382d49163d00cf4676a1fdeed823e996789e9",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "location",
+        "note": "日本东京都千代田区神田锦町，见公司概要。"
+      },
+      "evidence": {
+        "url": "https://www.blackai.co.jp/",
+        "quote": "東京都千代田区神田錦町"
+      }
+    },
+    {
       "id": "huawei-watch-gt6-46mm-cn",
       "file": "repairs/huawei-watch-gt6-46mm-cn/features-connectivity.json",
       "blob": "dfa8d56154c81a2c096198316df204ebd3c69da0",
@@ -5190,6 +5259,78 @@
       "evidence": {
         "url": "https://ereader.kobo.com/en-us/products/kobo-libra-colour",
         "quote": "you can mark up and highlight your eBooks in color"
+      }
+    },
+    {
+      "id": "nayuta-map-launch",
+      "file": "repairs/nayuta-map-launch/customers.json",
+      "blob": "b9c0c8cb7d7c0ff112be915f54fdd2f8264108c7",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "customerType",
+        "note": "住宅开发企业、建筑承包商和房地产公司，主要用于地块初筛。"
+      },
+      "evidence": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
+        "quote": "住宅会社・工務店・不動産会社向け"
+      }
+    },
+    {
+      "id": "nayuta-map-launch",
+      "file": "repairs/nayuta-map-launch/founded.json",
+      "blob": "6772ef66009555c270c5dfe634b16f894e969ce2",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "founded",
+        "note": "NAYUTA 公司资料载明成立于 2026 年 10 月 1 日。"
+      },
+      "evidence": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
+        "quote": "設立：2026年10月1日"
+      }
+    },
+    {
+      "id": "nayuta-map-launch",
+      "file": "repairs/nayuta-map-launch/location.json",
+      "blob": "5a58b2699316f1377b3e12f0b16064d5b74ba5a1",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "location",
+        "note": "日本千叶县袖浦市（袖ケ浦市），公司公告列为总部所在地。"
+      },
+      "evidence": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
+        "quote": "本社：千葉県袖ケ浦市"
+      }
+    },
+    {
+      "id": "skydrive-helikorea-verty-mou",
+      "file": "repairs/skydrive-helikorea-verty-mou/korea-stage.json",
+      "blob": "3372763183c8f59ff9252fa36cfbae264cbdbf63",
+      "ref": "de6330d06ba3f41993018176b65e738da9469a06",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "stage",
+        "note": "韩国项目已签合作谅解备忘录，处于飞行演示筹备阶段。商业运营仍属计划，未披露已交付订单。"
+      },
+      "evidence": {
+        "url": "https://skydrive.co.jp/en/news/73341/",
+        "quote": "announced that it has signed a memorandum of understanding"
       }
     },
     {
