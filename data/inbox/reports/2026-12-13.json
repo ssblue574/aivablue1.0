@@ -31,28 +31,28 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
+      "admitted": 7,
+      "gap": 3,
       "waiting": 0,
       "visible": 0,
-      "pendingRelease": 3,
+      "pendingRelease": 7,
       "openTopics": 30,
       "nextDayDrafts": 0,
-      "writeNow": 7,
+      "writeNow": 3,
       "met": false
     },
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 0,
       "visible": 0,
-      "pendingRelease": 9,
-      "openTopics": 10,
+      "pendingRelease": 10,
+      "openTopics": 9,
       "nextDayDrafts": 0,
-      "writeNow": 1,
-      "met": false
+      "writeNow": 0,
+      "met": true
     },
     "classic": {
       "label": "精选",
@@ -69,13 +69,12 @@
     }
   },
   "priority": [
-    "startup",
     "product",
-    "flash"
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
-  "uniqueAdmitted": 39,
+  "uniqueAdmitted": 44,
   "totalAdmitted": 27,
   "lines": {
     "科技": {
@@ -126,16 +125,16 @@
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。"
   },
   "flash": {
-    "admitted": 9,
+    "admitted": 10,
     "target": 10
   },
   "startup": {
     "since": "2026-12-13",
-    "admitted": 3,
+    "admitted": 7,
     "target": 10
   },
   "candidateIdsToday": 270,
-  "selectedIds": 68,
+  "selectedIds": 67,
   "assignedDistinct": 134,
   "batches": [
     {
@@ -169,8 +168,18 @@
       "live": 0
     },
     {
-      "version": "current",
+      "version": "acd146c976c9e68bb1f27fdb897f5d347cb887724df9b84fd0130e19ff02e7b9",
       "planned": 68,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 67,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -198,12 +207,14 @@
     "classic-mariner-2-venus-flyby-19621214",
     "classic-pioneer-8-launch-19671213",
     "classic-x48b-first-flight-20070720",
+    "cuebus-narita-moving-showcase-jp-20261211",
     "epfl-light-written-resonator-20261211",
     "esa-bepicolombo-mio-mpo-separation-20261210",
     "flash-great-sitkin-lava-dome-radar-20261211",
     "flash-gwr-smart-wifi-rollout-20261211",
     "flash-hera-dimorphos-alignment-20261211",
     "flash-jitera-meeting-note-agent-teams-20261211",
+    "flash-nasa-wind-tunnel-gallery-20261212",
     "flash-noaa20-viirs-twin-cyclones-20261211",
     "flash-openeo-radar-viewing-angles-20261211",
     "flash-rubin-inauguration-deep-field-20261211",
@@ -215,13 +226,16 @@
     "intel-pr-warner-bros-games-20261211",
     "leica-m-ev1-prime-kit-35-uk",
     "leica-q3-43-monochrom-uk",
+    "luup-after-last-train-jp-20261209",
     "nagoya-riken-stomata-carbon-dioxide-20261211",
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
     "seeed-wio-tracker-l2-100026809-us",
     "startup-mimic-robotics-black-forest-labs-20261210",
+    "startup-mindmetrix-wyss-geneva-20261116",
     "startup-spacegeoai-rri-dutch-roads-20261211",
+    "startup-synature-smart-mic-20261125",
     "thanko-jbrl26swh-jp",
     "thanko-mlkf26cwh-jp",
     "thanko-pplb26sgy-jp"
@@ -243,12 +257,14 @@
     "classic-mariner-2-venus-flyby-19621214",
     "classic-pioneer-8-launch-19671213",
     "classic-x48b-first-flight-20070720",
+    "cuebus-narita-moving-showcase-jp-20261211",
     "epfl-light-written-resonator-20261211",
     "esa-bepicolombo-mio-mpo-separation-20261210",
     "flash-great-sitkin-lava-dome-radar-20261211",
     "flash-gwr-smart-wifi-rollout-20261211",
     "flash-hera-dimorphos-alignment-20261211",
     "flash-jitera-meeting-note-agent-teams-20261211",
+    "flash-nasa-wind-tunnel-gallery-20261212",
     "flash-noaa20-viirs-twin-cyclones-20261211",
     "flash-openeo-radar-viewing-angles-20261211",
     "flash-rubin-inauguration-deep-field-20261211",
@@ -258,13 +274,16 @@
     "intel-noaa-december-enso-roni-outlook-20261210",
     "leica-m-ev1-prime-kit-35-uk",
     "leica-q3-43-monochrom-uk",
+    "luup-after-last-train-jp-20261209",
     "nagoya-riken-stomata-carbon-dioxide-20261211",
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
     "seeed-wio-tracker-l2-100026809-us",
     "startup-mimic-robotics-black-forest-labs-20261210",
+    "startup-mindmetrix-wyss-geneva-20261116",
     "startup-spacegeoai-rri-dutch-roads-20261211",
+    "startup-synature-smart-mic-20261125",
     "thanko-jbrl26swh-jp",
     "thanko-mlkf26cwh-jp",
     "thanko-pplb26sgy-jp"
