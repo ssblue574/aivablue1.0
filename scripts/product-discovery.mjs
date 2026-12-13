@@ -105,11 +105,27 @@ export function productCap(cfg) {
 }
 // The target scales with production. Never remove good work to repair the ratio.
 export function balance(mix,target,policy) {
-  const n=Math.max(target,mix.china+mix.overseas);
-  const china=Math.round(n*productCap(policy)),overseas=n-china;
+  // Anchor on the more numerous side of the desired ratio. Round only once.
+  // In particular 10 overseas need 7 CN. Recomputing 7 CN must not demand
+  // an 11th overseas product and start a never-ending series of top-ups.
+  const share=productCap(policy);
+  const floorCN=Math.round(target*share),floorOther=target-floorCN;
+  let china=Math.max(floorCN,mix.china),overseas=Math.max(floorOther,mix.overseas);
+  if(share>0){
+    const nearest=n=>Math.round(n+1e-9);
+    if(share<=0.5){
+      const wanted=nearest(overseas*share/(1-share));
+      if(wanted<china)overseas=Math.max(overseas,nearest(china*(1-share)/share));
+      else china=wanted;
+    }else{
+      const wanted=nearest(china*(1-share)/share);
+      if(wanted<overseas)china=Math.max(china,nearest(overseas*share/(1-share)));
+      else overseas=wanted;
+    }
+  }
   return {target:{china,overseas},gap:{china:Math.max(0,china-mix.china),
     overseas:Math.max(0,overseas-mix.overseas)},
-    met:mix.unknown===0&&mix.china===china&&mix.overseas===overseas};
+    met:mix.unknown===0&&(share>0||mix.china===0)&&mix.china===china&&mix.overseas===overseas};
 }
 // Rank by fewest prior appearances of a use and brand, breaking ties by evidence.
 // Keep the best documented representative of a series, not every colour or plug.

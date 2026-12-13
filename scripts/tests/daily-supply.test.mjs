@@ -1,10 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { reconcile } from '../supply-report.mjs';
+import { reconcile,dashboard } from '../supply-report.mjs';
+import { probeWithRetry } from '../verify-content.mjs';
 import { runnerProductCoverIssue } from '../runner-product-cover.mjs';
 const cfg=JSON.parse(await readFile(new URL('../../data/config/capacity.json',import.meta.url),'utf8'));
 const items=(channel,n,fields={})=>Array.from({length:n},(_,i)=>({id:channel+'-'+i,channel,...fields}));
+
+test('daily board shows every channel, unknown live data and a single shortage',()=>{
+  const today=Object.keys(cfg.daily).flatMap(k=>items(k,k==='startup'?7:10));
+  const d=reconcile({cfg,today,pending:[],topics:[],next:[],live:null});
+  const board=dashboard({...d,day:'2026-12-13',uniqueAdmitted:47,liveIds:null,awaitingReleaseIds:null,
+    productDiscovery:{},inventory:{day:'2026-12-14',eligibleIds:[],skipped:[]}});
+  for(const c of Object.values(d.channels))assert.ok(board.includes('| '+c.label+' |'));
+  assert.ok(board.includes('| 初创雷达 | 10 | 7 | 未核实 | 未核实 | 3 |'));
+  assert.ok(board.includes('优先补稿顺序为 初创雷达'));
+});
+test('only transient network failures retry once, explicit denials are never retried',async()=>{
+  for (const [result,status,reason,expected] of [['timeout',null,'',2],['http-error',503,'',2],
+    ['network-error',null,'ECONNRESET',2],['network-error',null,'invalid destination',1],
+    ['http-error',404,'',1],['blocked',403,'',1],['blocked',429,'',1],['unreadable',200,'',1]]){
+    let n=0;
+    const r=await probeWithRetry('fixed',async url=>{n++;assert.equal(url,'fixed');return {result,status,reason}},async()=>{});
+    assert.equal(n,expected);assert.equal(r.result,result);
+  }
+});
 
 test('all four daily goals are ten or more, each keeps its own shortfall',()=>{
   for(const k of ['product','intel','startup','flash']) assert.equal(cfg.daily[k],10);

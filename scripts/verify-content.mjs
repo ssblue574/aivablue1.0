@@ -290,7 +290,19 @@ const stringsFrom = value => Array.isArray(value)
 const sourceLinks = entry => [entry.sourceUrl, entry.primaryUrl, ...stringsFrom(entry.verifiedSources),
   ...stringsFrom(entry.referenceUrls), ...stringsFrom(entry.sourceUrls), ...stringsFrom(entry.sources)].filter(text);
 
-export async function sources(entry, { probeSource = probe, cache = new Map(), min = minSourcesFor(entry.channel),
+// One bounded retry against the same URL and with identical content checks.
+// Rate limits, access refusals, non-public URLs and short pages are final.
+export async function probeWithRetry(input,request=probe,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))) {
+  const first=await request(input);
+  const transient=first.result==='timeout' ||
+    (first.result==='http-error'&&[502,503,504].includes(first.status)) ||
+    (first.result==='network-error'&&/ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up/i.test(first.reason??''));
+  if(!transient)return first;
+  await pause(900);
+  return request(input);
+}
+
+export async function sources(entry, { probeSource = probeWithRetry, cache = new Map(), min = minSourcesFor(entry.channel),
   newProduct = false } = {}) {
   if (newProduct || entry.channel === 'product') min = Math.max(3, min);
   else if (entry.channel === 'intel') min = Math.max(2, min);
@@ -331,7 +343,8 @@ export async function sources(entry, { probeSource = probe, cache = new Map(), m
       if (!cache.has(u.href)) cache.set(u.href, probeSource(u));
       const page = await cache.get(u.href);
       const final = normalizeUrl(page.finalUrl);
-      if (page.result !== 'pass' && !(key === 'imageLicenseUrl' && page.pdf)) return fail('依据不可读');
+      if (page.result !== 'pass' && !(key === 'imageLicenseUrl' && page.pdf))
+        return fail('依据不可读（'+page.result+(page.status?' HTTP '+page.status:'')+'）');
       if (final?.protocol !== 'https:' || !sameSite(u, final)) return fail('未能确认跳转后的依据站点');
       if (key === 'imageLicenseUrl' && accepted.some(a => a.finalUrl === final.href || a.canonical === final.href))
         return fail('不可用产品来源页代替授权页');

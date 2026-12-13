@@ -18,13 +18,28 @@ test('当前配置国货四成、海外六成，海量海外高分选题也留�
     assert.equal(mix.china,2*n/5);assert.equal(mix.overseas,3*n/5);
     assert.equal(balance(mix,n,policy).met,true);
   }
-  assert.deepEqual(balance(productMix(pool.slice(0,10)),10,policy).gap,{china:4,overseas:0});
+  assert.deepEqual(balance(productMix(pool.slice(0,10)),10,policy).gap,{china:7,overseas:0});
   assert.deepEqual(balance(productMix(sorted.slice(0,15)),10,policy).target,{china:6,overseas:9});
   for(const s of ['台式电脑','轻薄本','家用电脑','电脑','ThinkPad X1','Mac mini','游戏本','迷你主机','Desktop PC','笔记本电脑','智能手机'])
     assert.equal(discoveryOf(lead(1,'DJI',{name:s})).regular,true,s);
   assert.equal(discoveryOf(lead(1,'DJI',{name:'电脑双屏切换器'})).regular,false);
 });
 
+test('top up the missing origin only and never deduct or oscillate after rounding',()=>{
+  const plan=(china,overseas,unknown=0)=>balance({china,overseas,unknown},10,{maxChinaShare:0.4});
+  assert.deepEqual(plan(0,0).target,{china:4,overseas:6});
+  assert.deepEqual(plan(4,10).gap,{china:3,overseas:0});
+  assert.deepEqual(plan(7,10).gap,{china:0,overseas:0});
+  assert.deepEqual(plan(0,12).gap,{china:8,overseas:0});
+  assert.deepEqual(plan(10,0).gap,{china:0,overseas:15});
+  assert.equal(plan(7,10,2).met,false);
+  for(let i=0;i<=60;i++)for(let j=0;j<=60;j++){
+    const b=plan(i,j),{china,overseas}=b.target;
+    assert.ok(china>=i&&overseas>=j&&china+overseas>=10);
+    assert.equal(plan(china,overseas).met,true);
+    assert.ok(Math.abs(china-2*overseas/3)<=0.5);
+  }
+});
 test('country belongs to the brand, not the language or sales market',()=>{
   assert.equal(originOf(lead(1,'Seeed Studio',{market:'美国',line:'科技'})).code,'CN');
   assert.equal(originOf(lead(2,'Adafruit',{market:'中国大陆',line:'科技'})).code,'US');

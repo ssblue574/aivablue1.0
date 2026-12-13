@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/reserve-check.yml'
       - 'scripts/rehearse-reserve.mjs'
+      - 'scripts/verify-content.mjs'
   schedule:
     - cron: '8 12 * * *'
     - cron: '19 15 * * *'

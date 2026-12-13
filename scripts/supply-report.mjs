@@ -159,6 +159,38 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     waitingIds:unique(inFlight),heldProducts:unique(held),
     note:'channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。'};
 }
+export function dashboard(r) {
+  const mix=r.productDiscovery;
+  const out=['# Aiva 五栏产出日报','',
+    r.day+' 北京时间 · 已入库 **'+r.uniqueAdmitted+'** · 正式站可见 **'+(r.liveIds?.length??'未核实')+
+      '** · 待发布 **'+(r.awaitingReleaseIds?.length??'未核实')+'**','',
+    '| 栏目 | 今日目标 | 入库 | 可见 | 待发 | 缺口 | 在途 | 其中滞留 | 现在需补 | 次日备稿 | 次日待补 |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+    ...Object.values(r.channels).map(c=>'| '+[c.label,c.target,c.admitted,c.visible??'未核实',
+      c.pendingRelease??'未核实',c.gap,c.waiting,c.stalled,c.writeNow,c.nextDayDrafts,c.reserveGap].join(' | ')+' |'),
+    '',r.priority.length?'优先补稿顺序为 '+r.priority.map(k=>r.channels[k].label).join('、')+'。':'五栏入库数量均已达标，优质稿继续接收。',
+    '',r.inventory.day+' 共有 '+r.inventory.eligibleIds.length+' 篇备稿通过格式、去重及时效预检，另有 '+r.inventory.skipped.length+' 篇未通过预检。来源可读性和实图需在入库时再核。','',
+    '同一 ID 只计一次。投稿、备稿和在途均未计入实际入库。滞留稿保留重试，采编同步找替补。各栏缺口分别统计。',''];
+  if(mix.balanceToday){
+    out.push('## 产品选题','',
+      '按品牌归属计算，国货目标 '+Math.round(100*mix.maxChinaShare)+'%，海外目标 '+Math.round(100*(1-mix.maxChinaShare))+'%。科技线包含在内，常规手机电脑等不参与自动选题。','',
+      '| 范围 | 国货 | 海外 | 未核实 | 国货待补 | 海外待补 |','|---|---:|---:|---:|---:|---:|');
+    for(const [label,m,b] of [['今日入库',mix.today,mix.balanceToday],['次日备稿',mix.nextDay,mix.balanceNext]])
+      out.push('| '+[label,m.china,m.overseas,m.unknown,b.gap.china,b.gap.overseas].join(' | ')+' |');
+    out.push('','配比按实际数量加稿。已合格的全部保留，达到每日数量后继续补缺少的一方。','');
+    for (const [label,b] of [['今天',mix.balanceToday],['次日',mix.balanceNext]]) {
+      out.push('- '+label+'按配比还需国货 '+b.gap.china+' 条、海外 '+b.gap.overseas+
+        ' 条，补齐后为 '+b.target.china+' 条国货和 '+b.target.overseas+' 条海外。');
+    }
+    out.push('','配比缺口和栏目数量缺口有重叠，两者不相加。品牌归属待核的产品单列。','');
+  }
+  out.push('## 查验记录','',
+    '[逐项数据](/data/inbox/reports/'+r.day+'.json) · [收稿回执](/data/queue/receipts) · [备稿库存](/data/queue/reserve) · [暂缓清单](/data/review/holds)',
+    '', '北京时间 09:00 和 21:00 各检查一次，满足审核并积累至少 10 个不同内容 ID 才能触发。一天最多两次，错过时段顺延。正式站数字以生成本报时的实际查询为准。',
+    '', '[收稿流水线](https://github.com/ssblue574/aivablue1.0/actions/workflows/merge-inbox.yml) · [次日实图预演](https://github.com/ssblue574/aivablue1.0/actions/workflows/reserve-check.yml) · [日批发布](https://github.com/ssblue574/aivablue1.0/actions/workflows/daily-release.yml)','');
+  return out.join('\n');
+}
+
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   const report=await supply();
   const raw=JSON.stringify(report,null,2)+'\n';
@@ -169,6 +201,9 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
     const file=path.join(dir,report.day+'.json');
     if(await fs.lstat(file).then(x=>!x.isFile()).catch(e=>{if(e.code==='ENOENT')return false;throw e}))throw Error('验收文件异常');
     await fs.writeFile(file,raw);
+    const board=path.join(dir,'README.md');
+    if(await fs.lstat(board).then(x=>!x.isFile()).catch(e=>{if(e.code==='ENOENT')return false;throw e}))throw Error('日报路径异常');
+    await fs.writeFile(board,dashboard(report));
   }
   console.log(raw);
   if(process.env.GITHUB_STEP_SUMMARY){
