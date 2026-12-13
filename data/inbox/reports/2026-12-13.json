@@ -46,7 +46,30 @@
   },
   "candidateIdsToday": 192,
   "selectedIds": 57,
-  "plannedInLibrary": 0,
+  "assignedDistinct": 92,
+  "batches": [
+    {
+      "version": "0b71cc271aaa236059da025ee0ba703197cbb2d6",
+      "planned": 40,
+      "inLibrary": 28,
+      "explicitA": 0,
+      "admitted": 2,
+      "waiting": 0,
+      "held": 13,
+      "live": 1
+    },
+    {
+      "version": "current",
+      "planned": 57,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 2,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
+  "plannedInLibrary": 28,
   "plannedExplicitA": 0,
   "admittedIds": [
     "apple-airpods-max-2-silver-red-us",
@@ -112,5 +135,5 @@
     "honor-x70-pro-max-cn",
     "honor-x80-pro-max-cn"
   ],
-  "note": "计划关联稿库数及显式 A 级只统计当日计划 ID。入库为全渠道新 ID，含计划外合规补稿。正式站读取失败为 null。"
+  "note": "稿库与显式 A 级按当日各版计划的唯一 ID 核对，各版有重叠时不相加。入库含计划外补稿。正式站读取失败为 null。"
 }
