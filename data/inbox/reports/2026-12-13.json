@@ -12,7 +12,7 @@
       "visible": 17,
       "pendingRelease": 0,
       "openTopics": 22,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true
@@ -101,6 +101,7 @@
       "flash-sctimst-dual-source-ct-20261212",
       "flash-united-sapporo-san-francisco-20261212",
       "hikoki-wh12dn-nn-jp",
+      "hollyland-solidcom-se-2-2s-jp",
       "insta360-snap-anywhere-kit-jp",
       "intel-chapea-2-message-delay-20261211",
       "intel-epfl-perovskite-berlin-rooftop-20261211",
@@ -186,11 +187,11 @@
     "prioritizeOverseas": true,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
-      "china": 5,
+      "china": 6,
       "overseas": 7,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.4166666666666667
+      "shareKnown": 0.46153846153846156
     },
     "balanceToday": {
       "target": {
@@ -205,14 +206,14 @@
     },
     "balanceNext": {
       "target": {
-        "china": 5,
-        "overseas": 7
+        "china": 6,
+        "overseas": 9
       },
       "gap": {
         "china": 0,
-        "overseas": 0
+        "overseas": 2
       },
-      "met": true
+      "met": false
     }
   },
   "flash": {
