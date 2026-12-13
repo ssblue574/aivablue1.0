@@ -2,6 +2,34 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lanes,parseSource,classify,report} from '../global-scan.mjs';
+import {alternatives,referrals} from '../source-fallbacks.mjs';
+
+test('发布词不能让体育新闻、普通演说或股市消息进入快讯或产品',()=>{
+  for(const t of ['F1发布会赛后采访','Keynote speaker at the water conference','智能设备年度销量盘点','终止分拆海康机器人上市','How to Run AI on Local Devices 3','Emergent unveils AI marketing tools','Which smart glasses should you buy? G2 vs. Meta']){
+    assert.ok(!lanes(t).some(k=>['flash','product'].includes(k)),t);
+  }
+  assert.ok(lanes('SenseNova Realita 开源发布，实时数字人技术演示').includes('flash'));
+  assert.deepEqual(lanes('DEF 14A - AI Software','SEC Form D'),[]);
+  assert.deepEqual(lanes('D - Smart Devices','SEC Form D'),['startup']);
+});
+
+test('按渠道处理名称在按钮外的卡片与文章分类路径',()=>{
+  const snap='<time dateTime="2026-12-03">12.03.26</time><h2>AR Glasses Begin Shipping</h2><a href="/specs">Read more</a>';
+  assert.deepEqual(parseSource(snap,'https://newsroom.snap.com/','page'),[{title:'AR Glasses Begin Shipping',url:'https://newsroom.snap.com/specs',published:'2026-12-03'}]);
+  const page='<a href="/category/industrynews">最新行业资讯</a><a href="/category/industrynews/demo.html">首发智能传感器</a>';
+  assert.equal(parseSource(page,'https://www.leiphone.com/','page').length,1);
+  const routes=alternatives({name:'快科技',url:'https://rss.mydrivers.com/rss.aspx'}).routes;
+  assert.deepEqual(routes.map(x=>x.via),['publisher','index']);
+  assert.ok(routes[1].url.includes('mydrivers.com')&&!routes[1].url.includes('rss.mydrivers.com'));
+});
+
+test('只提取可复核的公开详情链接，去重和去跟踪，不采登录、搜索或跳转链接',()=>{
+  const body='<a href="https://item.jd.com/1234567.html?utm_source=x"></a><a href="https://item.jd.com/1234567.html"></a>'+
+    '<a href="https://detail.tmall.com/item.htm?spm=aa&amp;id=1234567"></a><a href="https://item.jd.com.bad.org/1234567.html"></a>'+
+    '<a href="https://detail.tmall.com/login?id=1234567"></a><iframe src="https://www.youtube.com/embed/abcd_ef-123"></iframe>';
+  assert.deepEqual(referrals(body).map(x=>x.url),['https://item.jd.com/1234567.html','https://detail.tmall.com/item.htm?id=1234567','https://www.youtube.com/watch?v=abcd_ef-123']);
+  assert.deepEqual(alternatives({name:'京东自营',mode:'check',url:'https://www.jd.com/'}).routes,[]);
+});
 
 test('平台 73 行及 S01 至 S25 均可追踪，额外媒体不冒领来源编号',()=>{
   const {sources}=JSON.parse(readFileSync(new URL('../../data/config/global-sources.json',import.meta.url),'utf8'));

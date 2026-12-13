@@ -10,6 +10,8 @@
 
 快讯仅限近两天已实际发生的硬件、软件、AI或技术发布会、官方发布演示或开发者大会。写清主办方、发布物、现场演示与可用范围，填 launch:true、eventName、eventSourceUrl（官方原文），排除例行新闻、研究动态、首航、展览图集和预告。视频优先，每班先找官方完整回放或同场发布片（争取每天至少一条并继续补），逐一打开核对日期、主办方、内容一致性，优先境内可访问的官网与官方B站。原稿带 video:{url:可观看的具体页面或官方直链,title:视频标题,source:官方发布方,occurredAt:与稿件一致}。eventSourceUrl 和 video.url 都列入 verifiedSources。视频与图文共用一个 ID，不重复计数，仍需合规封面。确无视频可先投经核实的发布会图文并列为待补，禁止拿图片或频道主页冒充视频。
 
+遇到电商、众筹和视频入口受限，还要查看 data/queue/global/referrals.json 中公开渠道引用的商品、项目及视频原始链接。搜索渠道带有 via=index 的条目只作查找原始出处的线索。SEC Form D 只提示可能发生融资，必须核对公司、行业及实际交易，不能直接计入初创雷达。
+
 旧稿不重算入库。查 data/review/card-gaps.json，按 scripts/repair-cards.md 向 codex/aiva-drafts 分支的 repairs 目录单项补证，禁止绕开暂缓、审批或正式发布窗口。
 
 ## 1. 每日采编
