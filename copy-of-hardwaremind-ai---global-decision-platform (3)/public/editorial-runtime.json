@@ -9367,6 +9367,125 @@
   ],
   "articles": [
     {
+      "id": "epfl-light-written-resonator-20261211",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-11",
+      "displayDate": "2026-12-11",
+      "line": "资讯",
+      "source": "洛桑联邦理工学院（EPFL）",
+      "sourceUrl": "https://actu.epfl.ch/news/a-photonic-device-that-can-be-programmed-with-ligh/",
+      "locales": {
+        "zh": {
+          "title": "光关掉以后，芯片还能记住刚才的设置吗？",
+          "lead": "洛桑联邦理工学院的研究团队用光在一条微型环路里写入设置。关掉写入用的光束后，器件还能把这种状态维持约一小时，也能擦除后重写。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在光子芯片上挑出一个需要的频率，可以让光绕着一条很小的环形通道反复走。每走完一圈，只有满足特定条件的光波能一遍遍相互增强。工程师利用这种共振来筛选信号。麻烦在于，环路一旦制成，它最容易响应哪些频率也就大致定了。想在使用时调整，有些器件需要持续加电或加热。要调的地方多了，布线和控制都会变得复杂。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12 月 11 日，洛桑联邦理工学院公布了另一种做法。研究团队在铌酸锂薄膜上制作了一条跑道形的环路，两段直道由两头的弯道连起来。他们让光沿着同一个方向，以两种不同的分布方式在里面传播。两者相遇产生明暗相间的干涉图样。铌酸锂有一种特性，受光照后，材料的折射率会发生变化。于是，这些明暗条纹在材料内部留下了一排排折射率不同的区域。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这组条纹让两种传播模式之间可以交换能量。研究人员调节写入光的功率，就能改变交换的强弱，进而调整两个共振峰之间的距离。过去要做出这种相互作用，一种常见办法是把两个谐振器靠在一起。这次，一个环就够了。团队还用另一种光学模式擦去条纹，随后重新写入，多次重复了这个过程。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队用一个具体实验检验了这种调整有什么用。他们把频率在 107 吉赫兹附近的毫米波信号转成光信号，并能在约 5 吉赫兹的范围内调节工作频率。这个数字回答的是器件能调到哪些频率。要知道它每秒能传多少数据，还需要另外测量传输速率和误码率。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项工作的预印本在 6 月就已公开，12 月 11 日正式发表于《科学进展》。目前，写入的设置约能保持一小时。如果一条光路要整天维持在同一个工作点，工程师还得考虑何时重新写入，以及重写期间怎样保持信号稳定。"
+            }
+          ],
+          "insight": "关掉写入光束后，器件能暂时保留调好的状态。要判断整套系统能省多少电，还要计入写入、刷新和传输光信号所需的能量。"
+        }
+      },
+      "image": "/images/cards/epfl-light-written-resonator-20261211.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://actu.epfl.ch/image/169561/1440x810.jpg",
+      "imageCredit": "© 2026 EPFL HYLAB，薄膜铌酸锂跑道形谐振器。原图及缩放、转码版本均按 CC BY-SA 4.0 许可共享。",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "flash-great-sitkin-lava-dome-radar-20261211",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-11",
+      "displayDate": "2026-12-11",
+      "line": "资讯",
+      "source": "阿拉斯加火山观测站",
+      "sourceUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-AVO-2026-12-11T19:31:12+00:00",
+      "locales": {
+        "zh": {
+          "title": "云层挡住火山一整周，卫星雷达仍看到了熔岩穹丘长大",
+          "lead": "当地时间 12 月 11 日，阿拉斯加火山观测站发布周报。大锡特金火山山顶的熔岩穹丘还在缓慢增大，同期只记录到零星小震。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "这一周，山顶一直被云遮住。架在地面的摄像头没能拍清火山，其他卫星影像也没提供清晰视野。观测站用来判断穹丘还在生长的证据，来自卫星雷达。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对地观测雷达主动发出微波，再接收地表反射回来的信号。选用能穿过云层的波段，就可以在阴天比较不同时刻的山顶形态。大锡特金这一轮熔岩喷发从 2021 年 7 月持续至今，熔岩已填满山顶火山口的大半，还向下方的山谷延伸。"
+            }
+          ],
+          "insight": "地震仪记录地下震动，雷达观察地表形态。把两份记录对起来看，就能理解为什么地震很少，山顶的熔岩仍在堆积。"
+        }
+      },
+      "image": "/images/cards/flash-great-sitkin-lava-dome-radar-20261211.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://mmdb.avo.alaska.edu/api/file/196912?style=display",
+      "imageCredit": "Hannah Dietterich，AVO/USGS。2025 年 9 月 2 日航拍的大锡特金火山熔岩穹丘，公有领域资料图，非本周雷达影像。",
+      "imageLicenseUrl": "https://avo.alaska.edu/image/",
+      "admittedOn": "2026-12-13"
+    },
+    {
+      "id": "nagoya-riken-stomata-carbon-dioxide-20261211",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-11",
+      "displayDate": "2026-12-11",
+      "line": "资讯",
+      "source": "名古屋大学、日本理化学研究所",
+      "sourceUrl": "https://www.nagoya-u.ac.jp/researchinfo/result/2026/12/20261211-itbm.html",
+      "locales": {
+        "zh": {
+          "title": "叶片怎样察觉二氧化碳变多？两种蛋白之间藏着线索",
+          "lead": "名古屋大学和日本理化学研究所等机构的团队，在拟南芥的两种蛋白之间找到了碳酸氢根离子的结合位置。这个位置一旦发生特定变化，叶片的气孔就无法随二氧化碳浓度升高而正常关闭。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一片叶子要吸进二氧化碳，得把表面的小孔打开。但孔一开，叶片里的水也会以水蒸气的形式跑出去。植物怎么知道什么时候可以把孔关小一点？12 月 11 日，名古屋大学和日本理化学研究所公布了一项联合研究。团队在拟南芥叶片调节气孔开合的过程中，找到了把二氧化碳浓度变化传给细胞的一处关键结构。研究成果已在《科学》杂志在线发表。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "即使窗外的空气没有明显变化，叶片内部的二氧化碳浓度也会起伏。光合作用加快时，叶肉细胞消耗二氧化碳的速度随之上升。光合作用放慢，叶片内部又可能积累更多二氧化碳。气孔两边各有一个保卫细胞，它们改变形状，就能调节中间那道缝的宽窄。此前的研究已经把感知浓度变化的过程和两种叫作 HT1、MPK4 的蛋白联系起来。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这一次，研究人员用冷冻电子显微镜看清了两种蛋白结合后的立体结构。二氧化碳溶入水中，一部分会转变成碳酸氢根离子。研究人员在两种蛋白组成的复合体内部找到了这种离子的位置。结合对分子间相互作用的计算结果，团队推测，碳酸氢根离子有助于两种蛋白更稳定地结合在一起。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "一张结构图能显示离子停在哪里，但这个位置对整片叶子有多重要？研究人员进一步观察了相关结合位置发生变化的拟南芥。周围二氧化碳浓度升高时，这些植物的气孔没能正常关闭。对想提高作物用水效率的人来说，接下来还得看不同光照和水分条件下，少流失的水能否抵得上气孔收窄后少吸收的二氧化碳。仅凭这项研究，还算不出一块农田能省下多少水。"
+            }
+          ],
+          "insight": "结构图给出了离子的结合位置，叶片实验补上了它与气孔开合的联系。要评价节水效果，还得把水分损失与光合作用放在一起测。"
+        }
+      },
+      "image": "/images/cards/nagoya-riken-stomata-carbon-dioxide-20261211.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.frontiersin.org/files/Articles/404610/fpls-09-01566-HTML/image_m/fpls-09-01566-g002.jpg",
+      "imageCredit": "© 2018 Yi、Rui、Kandemir、Wang、Anderson、Puri，Front. Plant Sci. 9:1566 图2，CC BY 4.0。拟南芥气孔开闭显微图与模型，资料图，缩放转码。",
+      "imageLicenseUrl": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.01566/full",
+      "admittedOn": "2026-12-13"
+    },
+    {
       "id": "agrist-joso-harvest-robots-jp-20261208",
       "channel": "startup",
       "occurredAt": "2026-12-08",
