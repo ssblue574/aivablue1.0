@@ -12,7 +12,7 @@
       "visible": 0,
       "pendingRelease": 17,
       "openTopics": 22,
-      "nextDayDrafts": 10,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true
@@ -103,6 +103,7 @@
       "intel-kilauea-tiltmeter-recovery-20261212",
       "intel-philips-moving-sound-auracast-20261213",
       "intel-zeals-lish-service-robot-trial-20261211",
+      "keiyo-buren-kegz1-jp",
       "kenko-mirage-ex-7x50-jp",
       "nano-chemix-optite-pilot-jp-20261207",
       "questyle-mex-usb-dac-jp",
@@ -169,10 +170,10 @@
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
       "china": 4,
-      "overseas": 6,
+      "overseas": 7,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.4
+      "shareKnown": 0.36363636363636365
     },
     "balanceToday": {
       "target": {
@@ -187,14 +188,14 @@
     },
     "balanceNext": {
       "target": {
-        "china": 4,
-        "overseas": 6
+        "china": 5,
+        "overseas": 7
       },
       "gap": {
-        "china": 0,
+        "china": 1,
         "overseas": 0
       },
-      "met": true
+      "met": false
     }
   },
   "flash": {
