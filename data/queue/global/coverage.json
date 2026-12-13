@@ -1,0 +1,3599 @@
+{
+  "day": "2026-12-13",
+  "entries": 142,
+  "attempted": 123,
+  "parsed": 99,
+  "checkOnly": 19,
+  "counts": {
+    "product": 14,
+    "flash": 30,
+    "intel": 444,
+    "startup": 185,
+    "classic": 21
+  },
+  "publisher": 8,
+  "index": 20,
+  "remaining": 15,
+  "sources": [
+    {
+      "name": "FCC",
+      "region": "US",
+      "mode": "check",
+      "url": "https://www.fcc.gov/oet/ea/fccid",
+      "platformRows": [
+        5
+      ],
+      "tracking": [
+        "S01"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "用厂商认证文件查 FCC ID，再核设备授权库",
+      "attempts": []
+    },
+    {
+      "name": "工信部",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.miit.gov.cn/",
+      "platformRows": [
+        6
+      ],
+      "tracking": [
+        "S02"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "page",
+          "url": "https://www.miit.gov.cn/",
+          "via": "publisher",
+          "links": 91,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "page",
+        "url": "https://www.miit.gov.cn/",
+        "via": "publisher",
+        "links": 91,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "CCC",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://cx.cnca.cn/",
+      "platformRows": [
+        7
+      ],
+      "tracking": [
+        "S03"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "核对厂商证书编号和认证委公开查询",
+      "attempts": []
+    },
+    {
+      "name": "品牌官方渠道",
+      "region": "Global",
+      "mode": "check",
+      "url": null,
+      "platformRows": [
+        8,
+        20,
+        38,
+        61
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "按型号从品牌产品目录进入大陆商城和新闻室",
+      "attempts": []
+    },
+    {
+      "name": "PR Newswire",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.prnewswire.com/rss/consumer-technology-latest-news/consumer-technology-latest-news-list.rss",
+      "platformRows": [
+        9
+      ],
+      "tracking": [
+        "S06"
+      ],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.prnewswire.com/rss/consumer-technology-latest-news/consumer-technology-latest-news-list.rss",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Business Wire",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.businesswire.com/newsroom",
+      "platformRows": [
+        10
+      ],
+      "tracking": [
+        "S06"
+      ],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 26,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.businesswire.com/newsroom",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Abusinesswire.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 99,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Abusinesswire.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 99,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Kickstarter",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.kickstarter.com/discover/categories/technology",
+      "platformRows": [
+        11,
+        62
+      ],
+      "tracking": [
+        "S08"
+      ],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 15,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.kickstarter.com/discover/categories/technology",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://updates.kickstarter.com/rss/",
+          "via": "publisher",
+          "links": 15,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://updates.kickstarter.com/rss/",
+        "via": "publisher",
+        "links": 15,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Indiegogo",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.indiegogo.com/explore/tech-innovation",
+      "platformRows": [
+        12,
+        63
+      ],
+      "tracking": [
+        "S09"
+      ],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 100,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.indiegogo.com/explore/tech-innovation",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://go.indiegogo.com/blog/feed",
+          "via": "publisher",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Aindiegogo.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 100,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Aindiegogo.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "BackerKit",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.backerkit.com/discover",
+      "platformRows": [
+        13
+      ],
+      "tracking": [
+        "S10"
+      ],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 15,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.backerkit.com/discover",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://www.backerkit.com/blog/feed/",
+          "via": "publisher",
+          "links": 15,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://www.backerkit.com/blog/feed/",
+        "via": "publisher",
+        "links": 15,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Product Hunt",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.producthunt.com/feed",
+      "platformRows": [
+        14,
+        64
+      ],
+      "tracking": [
+        "S19"
+      ],
+      "status": "parsed",
+      "links": 45,
+      "newLeads": 45,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.producthunt.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 45,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Gadgets & Wearables",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://gadgetsandwearables.com/feed/",
+      "platformRows": [
+        15
+      ],
+      "tracking": [
+        "S12"
+      ],
+      "status": "parsed",
+      "links": 7,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://gadgetsandwearables.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 7,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Smart Home Compared",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://smarthomecompared.com/",
+      "platformRows": [
+        16
+      ],
+      "tracking": [
+        "S11"
+      ],
+      "status": "no-links",
+      "links": 0,
+      "newLeads": 41,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://smarthomecompared.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "no-links"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 41,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 41,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "IT之家",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.ithome.com/rss/",
+      "platformRows": [
+        17,
+        50
+      ],
+      "tracking": [
+        "S13"
+      ],
+      "status": "parsed",
+      "links": 59,
+      "newLeads": 14,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.ithome.com/rss/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 59,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "少数派",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://sspai.com/feed",
+      "platformRows": [
+        18,
+        51
+      ],
+      "tracking": [
+        "S14"
+      ],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://sspai.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "什么值得买",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://post.smzdm.com/",
+      "platformRows": [
+        19
+      ],
+      "tracking": [
+        "S15"
+      ],
+      "status": "parsed",
+      "links": 50,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://post.smzdm.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 50,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "京东自营",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.jd.com/",
+      "platformRows": [
+        21
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "品牌官网的京东自营直达链接，按 SKU 核实在售和地区",
+      "attempts": []
+    },
+    {
+      "name": "天猫国际",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.tmall.hk/",
+      "platformRows": [
+        22
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "品牌官网旗舰店链接，区分跨境价与大陆在售价",
+      "attempts": []
+    },
+    {
+      "name": "农业农村部",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.moa.gov.cn/xw/",
+      "platformRows": [
+        23,
+        57
+      ],
+      "tracking": [
+        "S25"
+      ],
+      "status": "parsed",
+      "links": 47,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.moa.gov.cn/xw/",
+          "mode": "page",
+          "via": "direct",
+          "links": 47,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "国际农机展",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.camf.com.cn/",
+      "platformRows": [
+        24,
+        29
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 17,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.camf.com.cn/",
+          "mode": "page",
+          "via": "direct",
+          "links": 17,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "CES / Eureka Park",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.ces.tech/",
+      "platformRows": [
+        25,
+        66
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 16,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.ces.tech/",
+          "mode": "page",
+          "via": "direct",
+          "links": 16,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "MWC",
+      "region": "ES",
+      "mode": "page",
+      "url": "https://www.mwcbarcelona.com/",
+      "platformRows": [
+        26
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 19,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.mwcbarcelona.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 19,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "COMPUTEX",
+      "region": "TW",
+      "mode": "page",
+      "url": "https://www.computextaipei.com.tw/",
+      "platformRows": [
+        27
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 33,
+      "newLeads": 5,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.computextaipei.com.tw/",
+          "mode": "page",
+          "via": "direct",
+          "links": 33,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "IFA",
+      "region": "DE",
+      "mode": "page",
+      "url": "https://www.ifa-berlin.com/",
+      "platformRows": [
+        28
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 65,
+      "newLeads": 10,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.ifa-berlin.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 65,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "EIMA",
+      "region": "IT",
+      "mode": "page",
+      "url": "https://www.eima.it/en/",
+      "platformRows": [
+        30
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 49,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.eima.it/en/",
+          "mode": "page",
+          "via": "direct",
+          "links": 49,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "SIA",
+      "region": "FR",
+      "mode": "page",
+      "url": "https://www.salon-agriculture.com/",
+      "platformRows": [
+        31
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 11,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.salon-agriculture.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 11,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "AGRITECHNICA",
+      "region": "DE",
+      "mode": "page",
+      "url": "https://www.agritechnica.com/en/",
+      "platformRows": [
+        32
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 12,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.agritechnica.com/en/",
+          "mode": "page",
+          "via": "direct",
+          "links": 12,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "PlayStation",
+      "region": "JP",
+      "mode": "page",
+      "url": "https://www.playstation.com/en-us/state-of-play/",
+      "platformRows": [
+        33
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 12,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.playstation.com/en-us/state-of-play/",
+          "mode": "page",
+          "via": "direct",
+          "links": 12,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Amazon Devices",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.aboutamazon.com/news/devices",
+      "platformRows": [
+        34
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 12,
+      "newLeads": 6,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.aboutamazon.com/news/devices",
+          "mode": "page",
+          "via": "direct",
+          "links": 12,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Snap Partner Summit",
+      "region": "US",
+      "mode": "page",
+      "url": "https://newsroom.snap.com/",
+      "platformRows": [
+        35
+      ],
+      "tracking": [],
+      "status": "no-links",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://newsroom.snap.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "no-links"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Anewsroom.snap.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 0,
+          "status": "no-links"
+        }
+      ]
+    },
+    {
+      "name": "Samsung Unpacked",
+      "region": "KR",
+      "mode": "feed",
+      "url": "https://news.samsung.com/global/feed",
+      "platformRows": [
+        36
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 49,
+      "newLeads": 22,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://news.samsung.com/global/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 49,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Nintendo Direct",
+      "region": "JP",
+      "mode": "page",
+      "url": "https://www.nintendo.com/us/nintendo-direct/",
+      "platformRows": [
+        37
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 5,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.nintendo.com/us/nintendo-direct/",
+          "mode": "page",
+          "via": "direct",
+          "links": 5,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "小米",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.mi.com/",
+      "platformRows": [
+        39
+      ],
+      "tracking": [
+        "S07"
+      ],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.mi.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "page",
+          "url": "https://www.mi.com/global/discover/",
+          "via": "publisher",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 100,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "华为",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://consumer.huawei.com/cn/press/",
+      "platformRows": [
+        39
+      ],
+      "tracking": [
+        "S07"
+      ],
+      "status": "parsed",
+      "links": 9,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://consumer.huawei.com/cn/press/",
+          "mode": "page",
+          "via": "direct",
+          "links": 9,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://techcrunch.com/feed/",
+      "platformRows": [
+        40,
+        68
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 9,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://techcrunch.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "The Verge",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "platformRows": [
+        41
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.theverge.com/rss/index.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Engadget",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://www.engadget.com/rss.xml",
+      "platformRows": [
+        42
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.engadget.com/rss.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Ars Technica",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "platformRows": [
+        43
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://feeds.arstechnica.com/arstechnica/index",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Wareable",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://www.wareable.com/feed",
+      "platformRows": [
+        44
+      ],
+      "tracking": [],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 8,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.wareable.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "page",
+          "url": "https://www.wareable.com/",
+          "via": "publisher",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Awareable.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 18,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Awareable.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 18,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "The Robot Report",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://www.therobotreport.com/feed/",
+      "platformRows": [
+        45,
+        72
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 15,
+      "newLeads": 14,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.therobotreport.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 15,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "IEEE Spectrum",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "platformRows": [
+        46
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 30,
+      "newLeads": 19,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+          "mode": "feed",
+          "via": "direct",
+          "links": 30,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "AgFunder News",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://agfundernews.com/feed",
+      "platformRows": [
+        47,
+        71
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 49,
+      "newLeads": 16,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://agfundernews.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 49,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Farm Progress",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.farmprogress.com/technology",
+      "platformRows": [
+        48
+      ],
+      "tracking": [
+        "S16"
+      ],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 8,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.farmprogress.com/technology",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Afarmprogress.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 99,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Afarmprogress.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 99,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "36氪",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://36kr.com/feed",
+      "platformRows": [
+        49,
+        77
+      ],
+      "tracking": [],
+      "status": "no-links",
+      "links": 0,
+      "newLeads": 43,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://36kr.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "no-links"
+        },
+        {
+          "mode": "page",
+          "url": "https://36kr.com/",
+          "via": "publisher",
+          "links": 0,
+          "status": "no-links"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3A36kr.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 100,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3A36kr.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "爱范儿",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.ifanr.com/feed",
+      "platformRows": [
+        52
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.ifanr.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "钛媒体",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.tmtpost.com/rss.xml",
+      "platformRows": [
+        53
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 16,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.tmtpost.com/rss.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 16,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "极客公园",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.geekpark.net/rss",
+      "platformRows": [
+        54
+      ],
+      "tracking": [],
+      "status": "timeout",
+      "links": 0,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.geekpark.net/rss",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "timeout"
+        },
+        {
+          "mode": "page",
+          "url": "https://www.geekpark.net/",
+          "via": "publisher",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Ageekpark.net%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 100,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Ageekpark.net%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "机器之心",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.jiqizhixin.com/",
+      "platformRows": [
+        55
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 5,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.jiqizhixin.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 5,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "量子位",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.qbitai.com/feed",
+      "platformRows": [
+        56
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.qbitai.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "农民日报",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.farmer.com.cn/",
+      "platformRows": [
+        58
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 92,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.farmer.com.cn/",
+          "mode": "page",
+          "via": "direct",
+          "links": 92,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "IDC",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.idc.com/resource-center/press-releases/",
+      "platformRows": [
+        59
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 12,
+      "newLeads": 6,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.idc.com/resource-center/press-releases/",
+          "mode": "page",
+          "via": "direct",
+          "links": 12,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Counterpoint",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://counterpointresearch.com/en/insights",
+      "platformRows": [
+        60
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 31,
+      "newLeads": 11,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://counterpointresearch.com/en/insights",
+          "mode": "page",
+          "via": "direct",
+          "links": 31,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "YC",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.ycombinator.com/companies",
+      "platformRows": [
+        65
+      ],
+      "tracking": [],
+      "status": "http-404",
+      "links": 0,
+      "newLeads": 15,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.ycombinator.com/companies",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "http-404"
+        },
+        {
+          "mode": "feed",
+          "url": "https://www.ycombinator.com/blog/rss",
+          "via": "publisher",
+          "links": 15,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://www.ycombinator.com/blog/rss",
+        "via": "publisher",
+        "links": 15,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "SEC Form D",
+      "region": "US",
+      "mode": "check",
+      "url": "https://www.sec.gov/edgar/search/",
+      "platformRows": [
+        67
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "按公司法定名称查 EDGAR 的 Form D 原件",
+      "attempts": []
+    },
+    {
+      "name": "StrictlyVC",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.strictlyvc.com/",
+      "platformRows": [
+        68
+      ],
+      "tracking": [],
+      "status": "parsed",
+      "links": 2,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.strictlyvc.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 2,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Crunchbase",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://www.crunchbase.com/",
+      "platformRows": [
+        69
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 8,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "feed",
+          "url": "https://news.crunchbase.com/feed/",
+          "via": "publisher",
+          "links": 9,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.crunchbase.com/feed/",
+        "via": "publisher",
+        "links": 9,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Dealroom",
+      "region": "EU",
+      "mode": "check",
+      "url": "https://dealroom.co/",
+      "platformRows": [
+        70
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "page",
+          "url": "https://dealroom.co/blog",
+          "via": "publisher",
+          "links": 15,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "page",
+        "url": "https://dealroom.co/blog",
+        "via": "publisher",
+        "links": 15,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "IT桔子",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.itjuzi.com/",
+      "platformRows": [
+        73
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "page",
+          "url": "https://www.itjuzi.com/",
+          "via": "publisher",
+          "links": 0,
+          "status": "http-412"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Aitjuzi.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 0,
+          "status": "no-links"
+        }
+      ]
+    },
+    {
+      "name": "企名片",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.qimingpian.com/",
+      "platformRows": [
+        74
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查投资方投资组合和公司融资公告",
+      "attempts": []
+    },
+    {
+      "name": "企查查",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.qcc.com/",
+      "platformRows": [
+        75
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查企业官方资料、登记公示和融资公告交叉核验",
+      "attempts": []
+    },
+    {
+      "name": "天眼查",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.tianyancha.com/",
+      "platformRows": [
+        76
+      ],
+      "tracking": [],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查企业官方资料、登记公示和融资公告交叉核验",
+      "attempts": []
+    },
+    {
+      "name": "欧盟 CE",
+      "region": "EU",
+      "mode": "check",
+      "url": "https://europa.eu/youreurope/business/product-requirements/labels-markings/ce-marking/",
+      "platformRows": [],
+      "tracking": [
+        "S04"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查制造商发布的对应型号符合性声明",
+      "attempts": []
+    },
+    {
+      "name": "Reddit 硬件社区",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://www.reddit.com/r/hardware/",
+      "platformRows": [],
+      "tracking": [
+        "S17"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fhardware%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 1,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fhardware%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 1,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Show HN",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://news.ycombinator.com/showrss",
+      "platformRows": [],
+      "tracking": [
+        "S18"
+      ],
+      "status": "parsed",
+      "links": 30,
+      "newLeads": 30,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://news.ycombinator.com/showrss",
+          "mode": "feed",
+          "via": "direct",
+          "links": 30,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "X 官方账号",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://x.com/",
+      "platformRows": [],
+      "tracking": [
+        "S20"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 96,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Ax.com%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 100,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Ax.com%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "哔哩哔哩官方账号",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.bilibili.com/",
+      "platformRows": [
+        39
+      ],
+      "tracking": [
+        "S21"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 44,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 100,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "小红书",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.xiaohongshu.com/",
+      "platformRows": [],
+      "tracking": [
+        "S22"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Axiaohongshu.com%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 1,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Axiaohongshu.com%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 1,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "海关总署",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.customs.gov.cn/",
+      "platformRows": [],
+      "tracking": [
+        "S24"
+      ],
+      "status": "SELF_SIGNED_CERT_IN_CHAIN",
+      "links": 0,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.customs.gov.cn/",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "SELF_SIGNED_CERT_IN_CHAIN"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Acustoms.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 97,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Acustoms.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 97,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "National Farm Machinery Show",
+      "region": "US",
+      "mode": "page",
+      "url": "https://farmmachineryshow.org/",
+      "platformRows": [
+        24
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 5,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://farmmachineryshow.org/",
+          "mode": "page",
+          "via": "direct",
+          "links": 5,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Agrishow",
+      "region": "BR",
+      "mode": "page",
+      "url": "https://www.agrishow.com.br/",
+      "platformRows": [
+        24
+      ],
+      "tracking": [
+        "S23"
+      ],
+      "status": "parsed",
+      "links": 7,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.agrishow.com.br/",
+          "mode": "page",
+          "via": "direct",
+          "links": 7,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "YouTube 官方频道",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://www.youtube.com/",
+      "platformRows": [
+        38
+      ],
+      "tracking": [
+        "S07"
+      ],
+      "status": "check",
+      "links": 0,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "mode": "feed",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVHFbqXqoYvEWM1Ddxl0QDg",
+          "via": "publisher",
+          "links": 15,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVHFbqXqoYvEWM1Ddxl0QDg",
+        "via": "publisher",
+        "links": 15,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Google I/O",
+      "region": "US",
+      "mode": "page",
+      "url": "https://io.google/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "parsed",
+      "links": 4,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://io.google/",
+          "mode": "page",
+          "via": "direct",
+          "links": 4,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Apple 发布会",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.apple.com.cn/apple-events/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "parsed",
+      "links": 6,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.apple.com.cn/apple-events/",
+          "mode": "page",
+          "via": "direct",
+          "links": 6,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://openai.com/news/rss.xml",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "parsed",
+      "links": 1454,
+      "newLeads": 430,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://openai.com/news/rss.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 1454,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://blogs.nvidia.com/feed/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "parsed",
+      "links": 18,
+      "newLeads": 9,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blogs.nvidia.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 18,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft Build",
+      "region": "US",
+      "mode": "page",
+      "url": "https://build.microsoft.com/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "no-links",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://build.microsoft.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 0,
+          "status": "no-links"
+        },
+        {
+          "mode": "feed",
+          "url": "https://blogs.microsoft.com/blog/feed/",
+          "via": "publisher",
+          "links": 0,
+          "status": "http-404"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Abuild.microsoft.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 0,
+          "status": "no-links"
+        }
+      ]
+    },
+    {
+      "name": "Google DeepMind",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "unavailable",
+      "links": 0,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://deepmind.google/blog/rss.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "unavailable"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Adeepmind.google%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 5,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Adeepmind.google%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 5,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "LG Newsroom",
+      "region": "KR",
+      "mode": "feed",
+      "url": "https://www.lgnewsroom.com/feed/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "no-links",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.lgnewsroom.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "no-links"
+        },
+        {
+          "mode": "page",
+          "url": "https://www.lgnewsroom.com/",
+          "via": "publisher",
+          "links": 47,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "page",
+        "url": "https://www.lgnewsroom.com/",
+        "via": "publisher",
+        "links": 47,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Bosch",
+      "region": "DE",
+      "mode": "page",
+      "url": "https://www.bosch-presse.de/pressportal/de/en/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "parsed",
+      "links": 65,
+      "newLeads": 10,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.bosch-presse.de/pressportal/de/en/",
+          "mode": "page",
+          "via": "direct",
+          "links": 65,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Tech in Asia",
+      "region": "SG",
+      "mode": "feed",
+      "url": "https://www.techinasia.com/feed",
+      "platformRows": [],
+      "tracking": [],
+      "status": "http-403",
+      "links": 0,
+      "newLeads": 31,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.techinasia.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Atechinasia.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 100,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Atechinasia.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "YourStory",
+      "region": "IN",
+      "mode": "feed",
+      "url": "https://yourstory.com/feed",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 19,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://yourstory.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 19,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "TechCabal",
+      "region": "NG",
+      "mode": "feed",
+      "url": "https://techcabal.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://techcabal.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Canaltech",
+      "region": "BR",
+      "mode": "feed",
+      "url": "https://canaltech.com.br/rss/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 50,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://canaltech.com.br/rss/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 50,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "TechAU",
+      "region": "AU",
+      "mode": "feed",
+      "url": "https://techau.com.au/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://techau.com.au/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Home Assistant",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.home-assistant.io/atom.xml",
+      "platformRows": [
+        8
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.home-assistant.io/atom.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Matter 智能家居认证",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://csa-iot.org/csa-iot_products/",
+      "platformRows": [
+        8
+      ],
+      "tracking": [
+        "S05"
+      ],
+      "status": "parsed",
+      "links": 19,
+      "newLeads": 6,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://csa-iot.org/csa-iot_products/",
+          "mode": "page",
+          "via": "direct",
+          "links": 19,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Robotics & Automation News",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://roboticsandautomationnews.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 14,
+      "newLeads": 11,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://roboticsandautomationnews.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 14,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "宇树科技",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.unitree.com/cn/news",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 12,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.unitree.com/cn/news",
+          "mode": "page",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "智元机器人",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.agibot.com/news",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 8,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.agibot.com/news",
+          "mode": "page",
+          "via": "direct",
+          "links": 8,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "新松机器人",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.siasun.com/news/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 22,
+      "newLeads": 6,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.siasun.com/news/",
+          "mode": "page",
+          "via": "direct",
+          "links": 22,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "大象机器人",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.elephantrobotics.com/en/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 10,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.elephantrobotics.com/en/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "商汤科技",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.sensetime.com/cn/news/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 17,
+      "newLeads": 8,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.sensetime.com/cn/news/",
+          "mode": "page",
+          "via": "direct",
+          "links": 17,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "小鹏集团",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.xiaopeng.com/news.html",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 24,
+      "newLeads": 11,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.xiaopeng.com/news.html",
+          "mode": "page",
+          "via": "direct",
+          "links": 24,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "绿米Aqara",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.aqara.com/en/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.aqara.com/en/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "矽递科技",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.seeedstudio.com/blog/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "timeout",
+      "links": 0,
+      "newLeads": 5,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.seeedstudio.com/blog/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "timeout"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Aseeedstudio.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 26,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Aseeedstudio.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 26,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "英伟达中文博客",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://blogs.nvidia.cn/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 18,
+      "newLeads": 12,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blogs.nvidia.cn/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 18,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "亚马逊云科技中文博客",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://aws.amazon.com/cn/blogs/china/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 9,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://aws.amazon.com/cn/blogs/china/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 9,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Adafruit新品",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://blog.adafruit.com/category/new-products/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 50,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.adafruit.com/category/new-products/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 50,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA开发者",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://developer.nvidia.com/blog/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 100,
+      "newLeads": 51,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://developer.nvidia.com/blog/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 100,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "AWS机器学习",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 10,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Windows官方博客",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://blogs.windows.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blogs.windows.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Meta新闻中心",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://about.fb.com/news/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://about.fb.com/news/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "GitHub更新日志",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://github.blog/changelog/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://github.blog/changelog/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "英特尔新闻中心",
+      "region": "US",
+      "mode": "page",
+      "url": "https://newsroom.intel.com/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 172,
+      "newLeads": 69,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://newsroom.intel.com/",
+          "mode": "page",
+          "via": "direct",
+          "links": 172,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Robotiq机器人",
+      "region": "CA",
+      "mode": "feed",
+      "url": "https://blog.robotiq.com/rss.xml",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 9,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.robotiq.com/rss.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "意法半导体技术博客",
+      "region": "EU",
+      "mode": "feed",
+      "url": "https://blog.st.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 9,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.st.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Arm新闻中心",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://newsroom.arm.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 6,
+      "newLeads": 5,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://newsroom.arm.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 6,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Pimoroni硬件实验室",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://blog.pimoroni.com/rss/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 15,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.pimoroni.com/rss/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 15,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Prusa技术博客",
+      "region": "EU",
+      "mode": "feed",
+      "url": "https://blog.prusa3d.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 18,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.prusa3d.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 18,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "荣耀新闻中心",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.honor.com/cn/news/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 231,
+      "newLeads": 18,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.honor.com/cn/news/",
+          "mode": "page",
+          "via": "direct",
+          "links": 231,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Apple Newsroom",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.apple.com/newsroom/rss-feed.rss",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.apple.com/newsroom/rss-feed.rss",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Google AI",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 16,
+      "newLeads": 9,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 16,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Arduino Blog",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://blog.arduino.cc/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 9,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.arduino.cc/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 9,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "NASA Science",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://science.nasa.gov/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://science.nasa.gov/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft Research",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 8,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.microsoft.com/en-us/research/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Mozilla Hacks",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://hacks.mozilla.org/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 2,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://hacks.mozilla.org/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Samsung Global Newsroom",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://news.samsung.com/global/category/press-resources/press-release/feed",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 49,
+      "newLeads": 12,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://news.samsung.com/global/category/press-resources/press-release/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 49,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Raspberry Pi News",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.raspberrypi.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.raspberrypi.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Y Combinator",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.ycombinator.com/blog/rss.xml",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 15,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.ycombinator.com/blog/rss.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 15,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft for Startups",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.microsoft.com/en-us/startups/blog/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 8,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.microsoft.com/en-us/startups/blog/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 10,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Computer History Museum Archive",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://computerhistory.org/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 8,
+      "newLeads": 3,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://computerhistory.org/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 8,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Science Museum Collections and Objects",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://blog.sciencemuseum.org.uk/category/collections-and-objects/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 12,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.sciencemuseum.org.uk/category/collections-and-objects/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 12,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "9to5Mac",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://9to5mac.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 85,
+      "newLeads": 10,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://9to5mac.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 85,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Tom's Hardware",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.tomshardware.com/feeds/all",
+      "platformRows": [],
+      "tracking": [],
+      "status": "unavailable",
+      "links": 0,
+      "newLeads": 36,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.tomshardware.com/feeds/all",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "unavailable"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Atomshardware.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 79,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Atomshardware.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 79,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Hackaday",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://hackaday.com/blog/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 7,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://hackaday.com/blog/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 7,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Android Authority",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.androidauthority.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 67,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.androidauthority.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 67,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "CNET",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.cnet.com/rss/news/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 25,
+      "newLeads": 7,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.cnet.com/rss/news/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 25,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "The Register",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.theregister.com/headlines.atom",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 48,
+      "newLeads": 11,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.theregister.com/headlines.atom",
+          "mode": "feed",
+          "via": "direct",
+          "links": 48,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "MacRumors",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.macrumors.com/macrumors.xml",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 19,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.macrumors.com/macrumors.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 19,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "PetaPixel",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://petapixel.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://petapixel.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 20,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "TechRadar",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.techradar.com/rss",
+      "platformRows": [],
+      "tracking": [],
+      "status": "unavailable",
+      "links": 0,
+      "newLeads": 20,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.techradar.com/rss",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "unavailable"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Atechradar.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 95,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Atechradar.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 95,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Windows Central",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.windowscentral.com/rss",
+      "platformRows": [],
+      "tracking": [],
+      "status": "unavailable",
+      "links": 0,
+      "newLeads": 11,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.windowscentral.com/rss",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "unavailable"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Awindowscentral.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 73,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Awindowscentral.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 73,
+        "status": "parsed"
+      }
+    },
+    {
+      "name": "Digital Trends",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.digitaltrends.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 28,
+      "newLeads": 6,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.digitaltrends.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 28,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Lenovo StoryHub",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://news.lenovo.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 42,
+      "newLeads": 26,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://news.lenovo.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 42,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Bambu Lab Blog",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://blog.bambulab.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 15,
+      "newLeads": 5,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://blog.bambulab.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 15,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "快科技",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://rss.mydrivers.com/rss.aspx?tid=1",
+      "platformRows": [],
+      "tracking": [],
+      "status": "timeout",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://rss.mydrivers.com/rss.aspx?tid=1",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "timeout"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Arss.mydrivers.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 0,
+          "status": "no-links"
+        }
+      ]
+    },
+    {
+      "name": "雷峰网",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.leiphone.com/feed",
+      "platformRows": [],
+      "tracking": [],
+      "status": "no-links",
+      "links": 0,
+      "newLeads": 0,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.leiphone.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "no-links"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Aleiphone.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 0,
+          "status": "no-links"
+        }
+      ]
+    },
+    {
+      "name": "GSMArena",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.gsmarena.com/rss-news-reviews.php",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 17,
+      "newLeads": 1,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.gsmarena.com/rss-news-reviews.php",
+          "mode": "feed",
+          "via": "direct",
+          "links": 17,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "PhoneArena",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.phonearena.com/feed",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 44,
+      "newLeads": 4,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.phonearena.com/feed",
+          "mode": "feed",
+          "via": "direct",
+          "links": 44,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Gizmochina",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.gizmochina.com/feed/",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 37,
+      "newLeads": 12,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.gizmochina.com/feed/",
+          "mode": "feed",
+          "via": "direct",
+          "links": 37,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "TechPowerUp",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.techpowerup.com/rss/news",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 138,
+      "newLeads": 24,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.techpowerup.com/rss/news",
+          "mode": "feed",
+          "via": "direct",
+          "links": 138,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "DigiTimes",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.digitimes.com/rss/daily.xml",
+      "platformRows": [],
+      "tracking": [],
+      "status": "parsed",
+      "links": 35,
+      "newLeads": 20,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.digitimes.com/rss/daily.xml",
+          "mode": "feed",
+          "via": "direct",
+          "links": 35,
+          "status": "parsed"
+        }
+      ]
+    },
+    {
+      "name": "Tom's Guide",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.tomsguide.com/feeds/all",
+      "platformRows": [],
+      "tracking": [],
+      "status": "unavailable",
+      "links": 0,
+      "newLeads": 14,
+      "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
+      "attempts": [
+        {
+          "url": "https://www.tomsguide.com/feeds/all",
+          "mode": "feed",
+          "via": "direct",
+          "links": 0,
+          "status": "unavailable"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Atomsguide.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "via": "index",
+          "links": 91,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Atomsguide.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "via": "index",
+        "links": 91,
+        "status": "parsed"
+      }
+    }
+  ]
+}
