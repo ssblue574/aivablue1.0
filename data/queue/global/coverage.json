@@ -2,18 +2,19 @@
   "day": "2026-12-13",
   "entries": 142,
   "attempted": 123,
-  "parsed": 99,
+  "parsed": 101,
   "checkOnly": 19,
   "counts": {
-    "product": 14,
-    "flash": 30,
-    "intel": 444,
-    "startup": 185,
+    "product": 10,
+    "flash": 3,
+    "intel": 483,
+    "startup": 208,
     "classic": 21
   },
-  "publisher": 8,
-  "index": 20,
-  "remaining": 15,
+  "publisher": 11,
+  "index": 18,
+  "remaining": 12,
+  "referrals": 438,
   "sources": [
     {
       "name": "FCC",
@@ -45,7 +46,7 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -114,7 +115,7 @@
       ],
       "status": "parsed",
       "links": 20,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -139,7 +140,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 26,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -179,7 +180,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 15,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -219,7 +220,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 100,
+      "newLeads": 45,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -265,7 +266,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 15,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -305,7 +306,7 @@
       ],
       "status": "parsed",
       "links": 45,
-      "newLeads": 45,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -330,7 +331,7 @@
       ],
       "status": "parsed",
       "links": 7,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -355,7 +356,7 @@
       ],
       "status": "no-links",
       "links": 0,
-      "newLeads": 41,
+      "newLeads": 3,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -369,7 +370,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 41,
+          "links": 43,
           "status": "parsed"
         }
       ],
@@ -377,7 +378,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 41,
+        "links": 43,
         "status": "parsed"
       }
     },
@@ -395,7 +396,7 @@
       ],
       "status": "parsed",
       "links": 59,
-      "newLeads": 14,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -421,7 +422,7 @@
       ],
       "status": "parsed",
       "links": 10,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -446,7 +447,7 @@
       ],
       "status": "parsed",
       "links": 50,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -500,8 +501,8 @@
       "tracking": [
         "S25"
       ],
-      "status": "parsed",
-      "links": 47,
+      "status": "timeout",
+      "links": 0,
       "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
@@ -509,10 +510,24 @@
           "url": "https://www.moa.gov.cn/xw/",
           "mode": "page",
           "via": "direct",
-          "links": 47,
+          "links": 0,
+          "status": "timeout"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Amoa.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 9,
           "status": "parsed"
         }
-      ]
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Amoa.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 9,
+        "status": "parsed"
+      }
     },
     {
       "name": "国际农机展",
@@ -554,7 +569,7 @@
       ],
       "status": "parsed",
       "links": 16,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -579,7 +594,7 @@
       ],
       "status": "parsed",
       "links": 19,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -604,7 +619,7 @@
       ],
       "status": "parsed",
       "links": 33,
-      "newLeads": 5,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -628,15 +643,15 @@
         "S23"
       ],
       "status": "parsed",
-      "links": 65,
-      "newLeads": 10,
+      "links": 70,
+      "newLeads": 2,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.ifa-berlin.com/",
           "mode": "page",
           "via": "direct",
-          "links": 65,
+          "links": 70,
           "status": "parsed"
         }
       ]
@@ -750,7 +765,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 12,
-      "newLeads": 6,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -771,24 +786,17 @@
         35
       ],
       "tracking": [],
-      "status": "no-links",
-      "links": 0,
-      "newLeads": 0,
+      "status": "parsed",
+      "links": 7,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://newsroom.snap.com/",
           "mode": "page",
           "via": "direct",
-          "links": 0,
-          "status": "no-links"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Anewsroom.snap.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-          "via": "index",
-          "links": 0,
-          "status": "no-links"
+          "links": 7,
+          "status": "parsed"
         }
       ]
     },
@@ -803,7 +811,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 49,
-      "newLeads": 22,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -826,7 +834,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 5,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -851,7 +859,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -921,7 +929,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 9,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -944,7 +952,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -967,7 +975,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -990,7 +998,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1013,7 +1021,7 @@
       "tracking": [],
       "status": "http-403",
       "links": 0,
-      "newLeads": 8,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1058,7 +1066,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 15,
-      "newLeads": 14,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1081,7 +1089,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 30,
-      "newLeads": 19,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1105,7 +1113,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 49,
-      "newLeads": 16,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1130,7 +1138,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 8,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1168,7 +1176,7 @@
       "tracking": [],
       "status": "no-links",
       "links": 0,
-      "newLeads": 43,
+      "newLeads": 2,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1212,7 +1220,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1235,7 +1243,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 16,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1258,7 +1266,7 @@
       "tracking": [],
       "status": "timeout",
       "links": 0,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1273,7 +1281,7 @@
           "url": "https://www.geekpark.net/",
           "via": "publisher",
           "links": 0,
-          "status": "http-403"
+          "status": "timeout"
         },
         {
           "mode": "feed",
@@ -1302,7 +1310,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 5,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1325,7 +1333,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1348,7 +1356,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 92,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1371,7 +1379,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 12,
-      "newLeads": 6,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1394,7 +1402,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 31,
-      "newLeads": 11,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1417,7 +1425,7 @@
       "tracking": [],
       "status": "http-404",
       "links": 0,
-      "newLeads": 15,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1454,9 +1462,24 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 19,
       "manual": "按公司法定名称查 EDGAR 的 Form D 原件",
-      "attempts": []
+      "attempts": [
+        {
+          "mode": "feed",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D&owner=include&count=40&output=atom",
+          "via": "publisher",
+          "links": 19,
+          "status": "parsed"
+        }
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D&owner=include&count=40&output=atom",
+        "via": "publisher",
+        "links": 19,
+        "status": "parsed"
+      }
     },
     {
       "name": "StrictlyVC",
@@ -1492,7 +1515,7 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 8,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1522,7 +1545,7 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1647,19 +1670,12 @@
       "attempts": [
         {
           "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fhardware%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "url": "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fhardware%20(launch%20event%20OR%20developer%20keynote%20OR%20AI%20demo)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 1,
-          "status": "parsed"
+          "links": 0,
+          "status": "no-links"
         }
-      ],
-      "recovered": {
-        "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Areddit.com%2Fr%2Fhardware%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-        "via": "index",
-        "links": 1,
-        "status": "parsed"
-      }
+      ]
     },
     {
       "name": "Show HN",
@@ -1672,7 +1688,7 @@
       ],
       "status": "parsed",
       "links": 30,
-      "newLeads": 30,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1695,22 +1711,22 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 96,
+      "newLeads": 27,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Ax.com%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+          "url": "https://news.google.com/rss/search?q=site%3Ax.com%20(launch%20event%20OR%20developer%20keynote%20OR%20AI%20demo)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 100,
+          "links": 98,
           "status": "parsed"
         }
       ],
       "recovered": {
         "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Ax.com%20keynote%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+        "url": "https://news.google.com/rss/search?q=site%3Ax.com%20(launch%20event%20OR%20developer%20keynote%20OR%20AI%20demo)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 100,
+        "links": 98,
         "status": "parsed"
       }
     },
@@ -1727,22 +1743,22 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 44,
+      "newLeads": 6,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20(%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%96%B0%E5%93%81%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA)%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 100,
+          "links": 44,
           "status": "parsed"
         }
       ],
       "recovered": {
         "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20(%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%96%B0%E5%93%81%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA)%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 100,
+        "links": 44,
         "status": "parsed"
       }
     },
@@ -1762,19 +1778,12 @@
       "attempts": [
         {
           "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Axiaohongshu.com%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "url": "https://news.google.com/rss/search?q=site%3Axiaohongshu.com%20(%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%96%B0%E5%93%81%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA)%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 1,
-          "status": "parsed"
+          "links": 0,
+          "status": "no-links"
         }
-      ],
-      "recovered": {
-        "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Axiaohongshu.com%20%E5%8F%91%E5%B8%83%E4%BC%9A%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-        "via": "index",
-        "links": 1,
-        "status": "parsed"
-      }
+      ]
     },
     {
       "name": "海关总署",
@@ -1787,7 +1796,7 @@
       ],
       "status": "SELF_SIGNED_CERT_IN_CHAIN",
       "links": 0,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1826,7 +1835,7 @@
       ],
       "status": "parsed",
       "links": 5,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1876,7 +1885,7 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1909,7 +1918,7 @@
       ],
       "status": "parsed",
       "links": 4,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1961,7 +1970,7 @@
       ],
       "status": "parsed",
       "links": 1454,
-      "newLeads": 430,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1987,7 +1996,7 @@
       ],
       "status": "parsed",
       "links": 18,
-      "newLeads": 9,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2013,7 +2022,7 @@
       ],
       "status": "no-links",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 3,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2025,19 +2034,19 @@
         },
         {
           "mode": "feed",
-          "url": "https://blogs.microsoft.com/blog/feed/",
+          "url": "https://devblogs.microsoft.com/blog/feed/",
           "via": "publisher",
-          "links": 0,
-          "status": "http-404"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Abuild.microsoft.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-          "via": "index",
-          "links": 0,
-          "status": "no-links"
+          "links": 10,
+          "status": "parsed"
         }
-      ]
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://devblogs.microsoft.com/blog/feed/",
+        "via": "publisher",
+        "links": 10,
+        "status": "parsed"
+      }
     },
     {
       "name": "Google DeepMind",
@@ -2053,7 +2062,7 @@
       ],
       "status": "unavailable",
       "links": 0,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2133,7 +2142,7 @@
       ],
       "status": "parsed",
       "links": 65,
-      "newLeads": 10,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2154,7 +2163,7 @@
       "tracking": [],
       "status": "http-403",
       "links": 0,
-      "newLeads": 31,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2189,7 +2198,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 19,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2210,7 +2219,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2231,7 +2240,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 50,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2277,7 +2286,7 @@
       ],
       "status": "parsed",
       "links": 20,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2302,7 +2311,7 @@
       ],
       "status": "parsed",
       "links": 19,
-      "newLeads": 6,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2323,7 +2332,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 14,
-      "newLeads": 11,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2344,7 +2353,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 12,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2365,7 +2374,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 8,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2386,7 +2395,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 22,
-      "newLeads": 6,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2407,7 +2416,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 10,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2428,7 +2437,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 17,
-      "newLeads": 8,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2449,7 +2458,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 24,
-      "newLeads": 11,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2470,7 +2479,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2489,33 +2498,19 @@
       "url": "https://www.seeedstudio.com/blog/feed/",
       "platformRows": [],
       "tracking": [],
-      "status": "timeout",
-      "links": 0,
-      "newLeads": 5,
+      "status": "parsed",
+      "links": 12,
+      "newLeads": 6,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.seeedstudio.com/blog/feed/",
           "mode": "feed",
           "via": "direct",
-          "links": 0,
-          "status": "timeout"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Aseeedstudio.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-          "via": "index",
-          "links": 26,
+          "links": 12,
           "status": "parsed"
         }
-      ],
-      "recovered": {
-        "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Aseeedstudio.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-        "via": "index",
-        "links": 26,
-        "status": "parsed"
-      }
+      ]
     },
     {
       "name": "英伟达中文博客",
@@ -2526,7 +2521,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 18,
-      "newLeads": 12,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2547,7 +2542,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 9,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2568,7 +2563,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 50,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2589,7 +2584,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 100,
-      "newLeads": 51,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2610,7 +2605,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 10,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2631,7 +2626,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2652,7 +2647,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2673,7 +2668,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2694,7 +2689,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 172,
-      "newLeads": 69,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2715,7 +2710,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 9,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2736,7 +2731,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 9,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2757,7 +2752,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 6,
-      "newLeads": 5,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2778,7 +2773,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 15,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2799,7 +2794,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 18,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2820,7 +2815,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 231,
-      "newLeads": 18,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2841,7 +2836,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2862,7 +2857,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 16,
-      "newLeads": 9,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2883,7 +2878,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 9,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2925,7 +2920,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 8,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2946,7 +2941,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2967,7 +2962,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 49,
-      "newLeads": 12,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2988,7 +2983,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3030,7 +3025,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 8,
+      "newLeads": 5,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3051,7 +3046,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 8,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3072,7 +3067,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 12,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3093,7 +3088,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 85,
-      "newLeads": 10,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3114,7 +3109,7 @@
       "tracking": [],
       "status": "unavailable",
       "links": 0,
-      "newLeads": 36,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3128,7 +3123,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Atomshardware.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 79,
+          "links": 80,
           "status": "parsed"
         }
       ],
@@ -3136,7 +3131,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Atomshardware.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 79,
+        "links": 80,
         "status": "parsed"
       }
     },
@@ -3149,7 +3144,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 7,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3170,7 +3165,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 67,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3191,7 +3186,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 25,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3212,7 +3207,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 48,
-      "newLeads": 11,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3233,7 +3228,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 19,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3275,7 +3270,7 @@
       "tracking": [],
       "status": "unavailable",
       "links": 0,
-      "newLeads": 20,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3310,7 +3305,7 @@
       "tracking": [],
       "status": "unavailable",
       "links": 0,
-      "newLeads": 11,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3324,7 +3319,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Awindowscentral.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 73,
+          "links": 74,
           "status": "parsed"
         }
       ],
@@ -3332,7 +3327,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Awindowscentral.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 73,
+        "links": 74,
         "status": "parsed"
       }
     },
@@ -3345,7 +3340,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 28,
-      "newLeads": 6,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3366,7 +3361,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 42,
-      "newLeads": 26,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3387,7 +3382,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 15,
-      "newLeads": 5,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3408,7 +3403,7 @@
       "tracking": [],
       "status": "timeout",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 7,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3419,13 +3414,20 @@
           "status": "timeout"
         },
         {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Arss.mydrivers.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-          "via": "index",
-          "links": 0,
-          "status": "no-links"
+          "mode": "page",
+          "url": "https://news.mydrivers.com/",
+          "via": "publisher",
+          "links": 63,
+          "status": "parsed"
         }
-      ]
+      ],
+      "recovered": {
+        "mode": "page",
+        "url": "https://news.mydrivers.com/",
+        "via": "publisher",
+        "links": 63,
+        "status": "parsed"
+      }
     },
     {
       "name": "雷峰网",
@@ -3434,24 +3436,17 @@
       "url": "https://www.leiphone.com/feed",
       "platformRows": [],
       "tracking": [],
-      "status": "no-links",
-      "links": 0,
-      "newLeads": 0,
+      "status": "parsed",
+      "links": 20,
+      "newLeads": 10,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.leiphone.com/feed",
           "mode": "feed",
           "via": "direct",
-          "links": 0,
-          "status": "no-links"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Aleiphone.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-          "via": "index",
-          "links": 0,
-          "status": "no-links"
+          "links": 20,
+          "status": "parsed"
         }
       ]
     },
@@ -3464,7 +3459,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 17,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3485,7 +3480,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 44,
-      "newLeads": 4,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3506,7 +3501,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 37,
-      "newLeads": 12,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3527,7 +3522,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 138,
-      "newLeads": 24,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3548,7 +3543,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 35,
-      "newLeads": 20,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3569,7 +3564,7 @@
       "tracking": [],
       "status": "unavailable",
       "links": 0,
-      "newLeads": 14,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3583,7 +3578,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Atomsguide.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 91,
+          "links": 92,
           "status": "parsed"
         }
       ],
@@ -3591,7 +3586,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Atomsguide.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 91,
+        "links": 92,
         "status": "parsed"
       }
     }
