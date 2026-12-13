@@ -1,0 +1,267 @@
+{
+  "day": "2026-12-14",
+  "policy": "quality-first",
+  "channels": {
+    "product": {
+      "label": "产品",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 10,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "intel": {
+      "label": "前沿资讯",
+      "target": 10,
+      "admitted": 5,
+      "gap": 5,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 5,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 5,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "startup": {
+      "label": "初创雷达",
+      "target": 10,
+      "admitted": 5,
+      "gap": 5,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 5,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 5,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "flash": {
+      "label": "发布快讯",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 10,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "classic": {
+      "label": "精选",
+      "target": 10,
+      "admitted": 4,
+      "gap": 6,
+      "waiting": 1,
+      "stalled": 1,
+      "visible": 0,
+      "pendingRelease": 4,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 6,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    }
+  },
+  "priority": [
+    "product",
+    "flash",
+    "classic",
+    "intel",
+    "startup"
+  ],
+  "coreMet": false,
+  "allMet": false,
+  "inventory": {
+    "day": "2026-12-15",
+    "rehearsal": {
+      "passed": [],
+      "failed": [],
+      "untested": []
+    },
+    "checkedAt": null,
+    "eligibleIds": [],
+    "skipped": [],
+    "stalledIds": [
+      "classic-john-deere-prairie-plow-1837"
+    ]
+  },
+  "uniqueAdmitted": 14,
+  "totalAdmitted": 9,
+  "lines": {
+    "科技": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 10
+    },
+    "海外品牌": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 18
+    },
+    "国货自有": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 12
+    },
+    "资讯": {
+      "admitted": 5,
+      "waiting": 0,
+      "reference": 10
+    },
+    "精选": {
+      "admitted": 4,
+      "waiting": 1,
+      "reference": 10
+    }
+  },
+  "productDiscovery": {
+    "since": "2026-12-08",
+    "through": "2026-12-14",
+    "today": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
+    "lastSevenDays": {
+      "china": 7,
+      "overseas": 10,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": 0.4117647058823529
+    },
+    "maxChinaShare": 0.4,
+    "prioritizeOverseas": true,
+    "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
+    "nextDay": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
+    "balanceToday": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 6
+      },
+      "met": false
+    },
+    "balanceNext": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 6
+      },
+      "met": false
+    }
+  },
+  "flash": {
+    "admitted": 0,
+    "target": 10
+  },
+  "startup": {
+    "since": "2026-12-14",
+    "admitted": 5,
+    "target": 10
+  },
+  "candidateIdsToday": null,
+  "selectedIds": null,
+  "assignedDistinct": null,
+  "batches": [],
+  "alternates": {
+    "available": 0,
+    "admitted": 0
+  },
+  "plannedInLibrary": null,
+  "plannedExplicitA": null,
+  "admittedIds": [
+    "classic-curta-pocket-calculator-1948",
+    "classic-edison-phonograph-notebook-18771203",
+    "classic-humphry-davy-gauze-lamp-1815",
+    "classic-kirsch-drum-scanner-1957",
+    "intel-chapea-2-message-delay-20261211",
+    "intel-epfl-perovskite-berlin-rooftop-20261211",
+    "intel-geminids-phaethon-lunar-flashes-20261212",
+    "intel-hanyu-strawberry-lifting-beds-20261211",
+    "intel-hiroshima-digital-transit-transfer-20261211",
+    "nano-chemix-optite-pilot-jp-20261207",
+    "rapyuta-shimohana-shared-warehouse-jp-20261211",
+    "startup-cuebus-nichirei-freezer-20261207",
+    "startup-insol-high-tmip-cart-trial-20261116",
+    "startup-jizai-palmimo-tib-20261125"
+  ],
+  "liveIds": [],
+  "awaitingReleaseIds": [
+    "classic-curta-pocket-calculator-1948",
+    "classic-edison-phonograph-notebook-18771203",
+    "classic-humphry-davy-gauze-lamp-1815",
+    "classic-kirsch-drum-scanner-1957",
+    "intel-chapea-2-message-delay-20261211",
+    "intel-epfl-perovskite-berlin-rooftop-20261211",
+    "intel-geminids-phaethon-lunar-flashes-20261212",
+    "intel-hanyu-strawberry-lifting-beds-20261211",
+    "intel-hiroshima-digital-transit-transfer-20261211",
+    "nano-chemix-optite-pilot-jp-20261207",
+    "rapyuta-shimohana-shared-warehouse-jp-20261211",
+    "startup-cuebus-nichirei-freezer-20261207",
+    "startup-insol-high-tmip-cart-trial-20261116",
+    "startup-jizai-palmimo-tib-20261125"
+  ],
+  "waitingIds": [
+    "classic-john-deere-prairie-plow-1837"
+  ],
+  "heldProducts": [
+    "apple-airpods-max-2-silver-red-us",
+    "honor-600-pro-cn",
+    "honor-700-pro-cn",
+    "honor-magic-v6-cn",
+    "honor-magic8-pro-air-cn",
+    "honor-magic9-pro-max-cn",
+    "honor-magic9-super-power-cn",
+    "honor-power-cn",
+    "honor-robot-phone-cn",
+    "honor-win-rt2-cn",
+    "honor-win-turbo2-cn",
+    "honor-win2-depl-cn",
+    "honor-x70-pro-max-cn",
+    "honor-x80-pro-max-cn",
+    "seeed-wio-tracker-l2-100026809-us",
+    "seeed-xiao-robot-kit-global"
+  ],
+  "note": "channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。"
+}

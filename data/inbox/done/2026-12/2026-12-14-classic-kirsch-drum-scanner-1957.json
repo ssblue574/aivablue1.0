@@ -1,0 +1,113 @@
+{
+  "id": "classic-kirsch-drum-scanner-1957",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "让计算机读懂一张照片，第一步是把它绕上滚筒",
+  "gist": "1957 年，一张家里的照片被拆成了 30,976 个位置上的明暗记录。",
+  "source": "美国国家标准与技术研究院（NIST）",
+  "sourceUrl": "https://www.nist.gov/mathematics-statistics/first-digital-image",
+  "verifiedSources": [
+    "https://www.nist.gov/mathematics-statistics/first-digital-image",
+    "https://www.guinnessworldrecords.com/world-records/107112-first-digital-image",
+    "https://www.nist.gov/news-events/news/2007/05/fiftieth-anniversary-first-digital-image-marked"
+  ],
+  "occurredAt": "1957",
+  "category": "数字图像与扫描仪",
+  "risk": "原始扫描只有 176 × 176 个像素，放大档案图不会增加当时记录的细节。",
+  "gap": "年份按美国国家标准局完成扫描的记录。扫描已有照片和数码相机直接拍摄是两种过程。",
+  "image": null,
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2017/08/30/5940462465_bca0791f6d_o.jpg",
+  "coverArchiveUrl": "https://www.nist.gov/mathematics-statistics/first-digital-image",
+  "imageCredit": "R. Kirsch / NIST，1957 年沃尔登照片的数字扫描记录。依据美国国家标准与技术研究院公开资料复用条款署名。",
+  "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "NBS · 滚筒式图像扫描",
+    "opening": "研究员拉塞尔·基尔施想知道，计算机能不能看图。他带进实验室的测试材料，是一张三个月大儿子的照片。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "照片交给谁看",
+        "body": "一九五七年，美国国家标准局已经有一台名叫 SEAC 的电子计算机。它能照着存好的程序处理数字，可拿一张纸质照片放在面前，程序从哪里下手？基尔施和同事要解决的第一个问题，是让机器依次读到照片上不同位置的明暗，还能记住每一处在画面里的位置。",
+        "facts": [
+          {
+            "label": "工作地点",
+            "value": "美国华盛顿"
+          },
+          {
+            "label": "所用计算机",
+            "value": "SEAC"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "让照片自己转过来",
+        "body": "团队造了一台滚筒式扫描仪，配上把图像送进计算机的程序。可以把这个过程想成只从一扇很小的窗户观察照片。滚筒转动，照片的不同部位依次经过窗口。按固定的顺序把观察到的明暗写成二进制数据，另一端就有了把它们排回原来位置的依据。",
+        "facts": [
+          {
+            "label": "输入设备",
+            "value": "旋转滚筒扫描仪"
+          },
+          {
+            "label": "记录形式",
+            "value": "二进制数据"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "一张脸需要多少格",
+        "body": "照片上的男孩叫沃尔登。扫描后的头像横向有一百七十六个位置，纵向也是一百七十六个。把两者相乘，整个画面只有三万零九百七十六个像素。试着把它铺满一张大屏幕，原来只占很小一块的明暗分界会变得显眼，脸颊和头发之间的细节却不会凭空多出来。",
+        "facts": [
+          {
+            "label": "原图内容",
+            "value": "沃尔登的头肩照"
+          },
+          {
+            "label": "扫描网格",
+            "value": "176 × 176"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "有了数字，就能比较",
+        "body": "把一张照片存进计算机以后，程序可以比较相邻两个位置的数值，也可以统计整幅画面有多少地方偏暗。以前要请人指着照片描述的边缘和轮廓，由此有了可以计算的起点。美国国家标准与技术研究院后来回顾这项实验时，把医学断层成像和包装条码都列入了这段图像处理史。",
+        "facts": [
+          {
+            "label": "像素数量",
+            "value": "30,976"
+          },
+          {
+            "label": "相关应用",
+            "value": "医学成像、条码识读"
+          }
+        ]
+      }
+    ]
+  },
+  "specs": [
+    {
+      "label": "完成年份",
+      "value": "1957 年"
+    },
+    {
+      "label": "输入材料",
+      "value": "既有黑白照片"
+    },
+    {
+      "label": "扫描方式",
+      "value": "滚筒式"
+    },
+    {
+      "label": "图像尺寸",
+      "value": "176 × 176 像素"
+    },
+    {
+      "label": "数据处理",
+      "value": "SEAC 计算机"
+    }
+  ]
+}
