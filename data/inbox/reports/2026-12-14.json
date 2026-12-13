@@ -39,17 +39,17 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 12,
+      "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 9,
+      "pendingRelease": 12,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -90,8 +90,7 @@
   },
   "priority": [
     "flash",
-    "product",
-    "startup"
+    "product"
   ],
   "coreMet": false,
   "allMet": false,
@@ -107,7 +106,7 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 30,
+  "uniqueAdmitted": 33,
   "totalAdmitted": 21,
   "lines": {
     "科技": {
@@ -192,7 +191,7 @@
   },
   "startup": {
     "since": "2026-12-14",
-    "admitted": 9,
+    "admitted": 12,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -235,7 +234,10 @@
     "startup-moveez-robotaxi-funding-20261202",
     "startup-naturenix-kashiwazaki-forklift-charge-20261124",
     "startup-smolt-yamato-hatchery-20261126",
-    "startup-xnova-robo-buddy-crew-20261201"
+    "startup-xnova-robo-buddy-crew-20261201",
+    "where-rooftop-solar-screening-jp-20261117",
+    "willog-cargo-shock-japan-pilot-kr-20261202",
+    "wota-kumamoto-water-reuse-jp-20261204"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -268,7 +270,10 @@
     "startup-moveez-robotaxi-funding-20261202",
     "startup-naturenix-kashiwazaki-forklift-charge-20261124",
     "startup-smolt-yamato-hatchery-20261126",
-    "startup-xnova-robo-buddy-crew-20261201"
+    "startup-xnova-robo-buddy-crew-20261201",
+    "where-rooftop-solar-screening-jp-20261117",
+    "willog-cargo-shock-japan-pilot-kr-20261202",
+    "wota-kumamoto-water-reuse-jp-20261204"
   ],
   "waitingIds": [],
   "heldProducts": [
