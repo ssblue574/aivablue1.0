@@ -1,0 +1,95 @@
+{
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "image": null,
+  "imageKind": "official-gallery",
+  "imageLicenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+  "status": "editorial-draft",
+  "id": "classic-804e377b33b8cd55",
+  "name": "WISE 把天空扫成了四张红外地图",
+  "gist": "红外望远镜沿轨道重复扫过天空，把原本分散的观测拼成一份可检索的全天档案。",
+  "source": "加州理工学院 IPAC 红外科学档案",
+  "sourceUrl": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/All-Sky/expsup/sec1_1.html",
+  "verifiedSources": [
+    "https://www.nasa.gov/centers-and-facilities/jpl/celebrating-10-years-of-the-wise-spacecraft/",
+    "https://irsa.ipac.caltech.edu/data/WISE/docs/release/All-Sky/expsup/sec1_1.html",
+    "https://arxiv.org/abs/1008.0031",
+    "https://www.astronomy.com/space-exploration/wise-spacecraft-launches-into-orbit/",
+    "https://www.nationalacademies.org/read/24857/chapter/9"
+  ],
+  "occurredAt": "2009-12-14",
+  "category": "红外巡天望远镜",
+  "risk": "伪彩色对应不同波段，不能据此判断天体在人眼中呈现的颜色。",
+  "gap": "图为 WISE 红外全天巡天数据合成图，银河盘横贯画面。日期取望远镜发射日。",
+  "coverArchiveUrl": "https://www.nasa.gov/centers-and-facilities/jpl/celebrating-10-years-of-the-wise-spacecraft/",
+  "imageSourceUrl": "https://www.nasa.gov/wp-content/uploads/2019/12/1-neowise-wisefullsky-1041.jpg",
+  "imageCredit": "NASA/JPL-Caltech/UCLA，WISE 全天红外数据合成图。依据 JPL 图片使用政策刊载。",
+  "imageCaption": "WISE 以红外观测拼成的全天图，银河盘横贯中央。",
+  "story": {
+    "brandLine": "NASA · WISE",
+    "opening": "银河在可见光照片上常被尘埃遮住。换到红外波段，尘埃本身也会发光。WISE 升空后，用同一套仪器把这些信号在整片天空上记录下来。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "一趟不挑目标的观测",
+        "body": "2009 年 12 月 14 日，德尔塔 II 火箭从加州范登堡基地把 WISE 送入近地轨道。它的任务是一块接一块地拍下天空，让不同方向的观测建立在统一的测量方式上。遇到已经拍过的方向，望远镜继续记录，后期可以对照重叠曝光。",
+        "facts": [
+          {
+            "label": "发射日期",
+            "value": "2009 年 12 月 14 日"
+          },
+          {
+            "label": "运载火箭",
+            "value": "德尔塔 II"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "把仪器自己的热压低",
+        "body": "望远镜需要捕捉微弱的红外信号，机内的热也会构成背景。WISE 在设计中用低温系统冷却仪器，并在四个波段记录信号。相同一片天区发布时有多份波段图，研究人员便能检查天体在哪个波段明显，以及是否受到邻近亮源干扰。",
+        "facts": [
+          {
+            "label": "测量方式",
+            "value": "四波段红外成像"
+          },
+          {
+            "label": "仪器设计",
+            "value": "低温光学和探测器"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "从连续取景到坐标目录",
+        "body": "探测器一帧一帧取景，同一处天空会落在多次曝光里。数据团队用这些重叠区域拼接成图集，也为检测到的天体计算位置和亮度，编成源表。别人查阅时可以从可疑亮点的坐标回到图像，看看周围是否还有会干扰判断的天体。",
+        "facts": [
+          {
+            "label": "公开图集",
+            "value": "四个巡天波段"
+          },
+          {
+            "label": "源表内容",
+            "value": "位置和测光结果"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "休眠后改查近地天体",
+        "body": "完成原先的天体物理任务后，WISE 在 2011 年休眠。2013 年，它重新投入观测，任务改名 NEOWISE，重点转向近地天体。巡天反复扫过同一区域的习惯派上了用场。背景星的位置相对固定，小行星则能在相隔一段时间的影像中留下不同位置。",
+        "facts": [
+          {
+            "label": "休眠",
+            "value": "2011 年"
+          },
+          {
+            "label": "重启",
+            "value": "2013 年"
+          }
+        ]
+      }
+    ]
+  }
+}
