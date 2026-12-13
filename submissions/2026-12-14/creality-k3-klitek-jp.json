@@ -1,0 +1,150 @@
+{
+  "id": "creality-k3-klitek-jp",
+  "channel": "product",
+  "kind": "product",
+  "line": "科技",
+  "market": "日本",
+  "state": "在售",
+  "name": "创想三维 Creality K3 四喷嘴桌面 3D 打印机（日本版）",
+  "title": "给模型换个颜色，创想三维 K3 直接换下一只喷嘴",
+  "gist": "四路耗材分别待命，做多色模型时可以自动换喷嘴，减少频繁退料和清理残色带来的等待。",
+  "brand": "Creality",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://prtimes.jp/main/html/rd/p/000000020.000134538.html",
+  "model": "K3",
+  "category": "桌面数字制造",
+  "price": {
+    "value": 159900,
+    "currency": "JPY",
+    "type": "日本官方商店 K3 标价，含税"
+  },
+  "source": "创想三维日本官方商店",
+  "occurredAt": "2026-12-01",
+  "risk": "换喷嘴和换材料所需的时间不同。标称最大速度不能直接推算成品交付时间，部分材料与喷嘴组合需要另配附件。",
+  "gap": "中国大陆 10 月已有预售报道，本文按日本 12 月上市事件记录。大陆当前官方成交价、两地附件差异和跨区保修未核实。",
+  "imageSourceUrl": "https://prtimes.jp/i/134538/20/resize/d134538-20-a6387bf9241d44372043-0.png",
+  "features": [
+    "四路独立供料，按打印任务自动更换喷嘴单元",
+    "可以组合不同口径的喷嘴，兼顾轮廓细节和大面积填充",
+    "利用传感器监测喷嘴定位和锁定情况",
+    "可通过 U 盘、无线网络或 Creality Cloud 传输任务"
+  ],
+  "specs": [
+    {
+      "label": "成型方式",
+      "value": "熔融沉积成型（FDM）"
+    },
+    {
+      "label": "成型空间",
+      "value": "260 × 260 × 260 毫米"
+    },
+    {
+      "label": "喷嘴数量",
+      "value": "最多 4 个"
+    },
+    {
+      "label": "支持喷嘴口径",
+      "value": "0.2、0.4、0.6、0.8 毫米"
+    },
+    {
+      "label": "喷嘴最高温度",
+      "value": "300 ℃"
+    },
+    {
+      "label": "热床最高温度",
+      "value": "100 ℃"
+    },
+    {
+      "label": "无线网络",
+      "value": "2.4 GHz Wi-Fi"
+    },
+    {
+      "label": "输入电压",
+      "value": "100～127 V 或 200～240 V，50/60 Hz"
+    }
+  ],
+  "story": {
+    "brandLine": "创想三维 · 中国深圳 · K3",
+    "opening": "给一个小模型做双色铭牌，白字只占很少一点塑料。要是每一层都反复换色，打印机旁边清出来的废料，可能比成品上的字还多。",
+    "chapters": [
+      {
+        "kicker": "01｜换色",
+        "title": "让四种颜色各走各的路",
+        "body": "用一只喷嘴打印双色标牌，黑底上刚铺完一行，马上又轮到白字。机器得把一种材料退回去，送入下一种，还要清掉喷嘴里残留的黑色材料，否则最先打出的几笔白字容易发灰。深圳品牌创想三维在 K3 上为四路耗材各留了一条通道。轮到下一种颜色时，机器会自动换上对应的喷嘴单元。模型里的颜色切换越频繁，这种设计节省等待和清料的机会就越多。",
+        "facts": [
+          {
+            "label": "供料路径",
+            "value": "4 路独立通道"
+          },
+          {
+            "label": "切换机构",
+            "value": "KliTek 自动换嘴"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜算时间",
+        "title": "换好喷嘴，距离继续出料还有几秒",
+        "body": "厂商给出了两个容易混淆的时间。取下一个喷嘴单元再换上另一个，标称约五秒。把材料切换算进去，官网的参考时间约为十五秒。估算一批模型需要占用多少工时，先在切片软件里看看同一层要换几次颜色，再看这样的层有多少。一个只在顶部换色的徽章，和一个从底到顶都有彩色条纹的模型，即使成品一样重，放在这台机器上省下的时间也可能相差很远。",
+        "facts": [
+          {
+            "label": "标称换嘴时间",
+            "value": "约 5 秒"
+          },
+          {
+            "label": "标称换料时间",
+            "value": "约 15 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜细节",
+        "title": "粗喷嘴铺底，细喷嘴写字",
+        "body": "四个位置还有另一种分法。做桌面收纳盒时，大块平整的底板和盒盖上的细字，可以分别交给不同口径的喷嘴。日本官网列出的兼容口径从零点二毫米到零点八毫米。换嘴后，前后两段打印路径能否对得上，决定了字和轮廓会不会错开。厂商称整机配有三十七个传感器，其中十二个用于监测喷嘴定位和锁定。实际效果仍需拿自己的模型和耗材试过才知道。",
+        "facts": [
+          {
+            "label": "最小兼容口径",
+            "value": "0.2 毫米"
+          },
+          {
+            "label": "最大兼容口径",
+            "value": "0.8 毫米"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜版本",
+        "title": "日本发售时间与大陆预售分开看",
+        "body": "创想三维于 2026 年 12 月 1 日在日本发售 K3，官方商店标价为含税 159,900 日元。国内媒体早在 10 月 11 日就报道了大陆预售。两地的日期和价格各有对应的版本与渠道。日本规格页列出了两段输入电压，也列出了 U 盘传输和 2.4 GHz 无线连接。国内工作室选购时，值得先核对随箱喷嘴、特殊材料所需的选配件和本地维修渠道，再比较整套设备的落地成本。",
+        "facts": [
+          {
+            "label": "日本开售日",
+            "value": "2026 年 12 月 1 日"
+          },
+          {
+            "label": "日本官网含税价",
+            "value": "159,900 日元"
+          }
+        ]
+      }
+    ]
+  },
+  "priceSourceUrl": "https://store.creality.com/jp/products/k3-multi-material-multicolor-3d-printer",
+  "sourceUrl": "https://store.creality.com/jp/products/k3-multi-material-multicolor-3d-printer",
+  "verifiedSources": [
+    "https://store.creality.com/jp/products/k3-multi-material-multicolor-3d-printer",
+    "https://prtimes.jp/main/html/rd/p/000000020.000134538.html",
+    "https://www.ithome.com/1/011/559.htm",
+    "https://www.creality.cn/products/k3"
+  ],
+  "occurredAtBasis": "日本分公司公告列明当地发售日，中国大陆已有更早预售记录",
+  "marketDate": {
+    "field": "firstSaleDate",
+    "value": "2026-12-01",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000020.000134538.html"
+  },
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageCredit": "株式会社クリアリティ・ジャパン提供，Creality K3 日本上市新闻稿首图，依 PR TIMES 报道规约第 3 条限免费新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}
