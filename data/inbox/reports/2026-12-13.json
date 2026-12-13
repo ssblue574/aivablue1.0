@@ -12,8 +12,8 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 23,
-      "nextDayDrafts": 6,
-      "reserveGap": 4,
+      "nextDayDrafts": 8,
+      "reserveGap": 2,
       "writeNow": 0,
       "met": true
     },
@@ -27,8 +27,8 @@
       "visible": 2,
       "pendingRelease": 8,
       "openTopics": 12,
-      "nextDayDrafts": 2,
-      "reserveGap": 8,
+      "nextDayDrafts": 4,
+      "reserveGap": 6,
       "writeNow": 0,
       "met": true
     },
@@ -57,8 +57,8 @@
       "visible": 0,
       "pendingRelease": 11,
       "openTopics": 8,
-      "nextDayDrafts": 3,
-      "reserveGap": 7,
+      "nextDayDrafts": 4,
+      "reserveGap": 6,
       "writeNow": 0,
       "met": true
     },
@@ -84,18 +84,23 @@
   "inventory": {
     "day": "2026-12-14",
     "eligibleIds": [
+      "boryoza-ef-hx-jp",
       "classic-edison-phonograph-notebook-18771203",
       "classic-nbs-ammonia-clock-1949",
       "classic-rutan-voyager-takeoff-19861214",
       "creality-k3-klitek-jp",
       "flash-metai-multilingual-newsroom-20261213",
+      "flash-niist-plant-based-bottle-facility-20261212",
       "flash-planetsens-field-moisture-20261212",
       "flash-puente-anime-effects-library-20261212",
       "hikoki-wh12dn-nn-jp",
       "insta360-snap-anywhere-kit-jp",
+      "intel-epfl-perovskite-berlin-rooftop-20261211",
       "intel-geminids-phaethon-lunar-flashes-20261212",
       "intel-kilauea-tiltmeter-recovery-20261212",
+      "intel-zeals-lish-service-robot-trial-20261211",
       "nano-chemix-optite-pilot-jp-20261207",
+      "questyle-mex-usb-dac-jp",
       "rapyuta-shimohana-shared-warehouse-jp-20261211",
       "sanwa-supply-hkb-clean2-jp",
       "sanwa-supply-tap-rt1n-jp",
@@ -156,11 +161,11 @@
     "prioritizeOverseas": false,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
-      "china": 2,
+      "china": 4,
       "overseas": 4,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.3333333333333333
+      "shareKnown": 0.5
     },
     "balanceToday": {
       "target": {
@@ -179,7 +184,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 2,
+        "china": 0,
         "overseas": 2
       },
       "met": false
