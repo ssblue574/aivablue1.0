@@ -41,9 +41,21 @@ const usableDimensions = d => d && ['png', 'jpeg', 'webp'].includes(d.format) &&
   d.width >= 240 && d.height >= 180 && d.width <= 10000 && d.height <= 10000 &&
   d.width * d.height <= 40_000_000 && d.width / d.height >= 0.45 && d.width / d.height <= 4.5;
 
-async function encodeWebp(input, output) {
+// Re-encode the original, never pad a small output or relax a byte limit.
+export async function boundedWebp(encode) {
+  let bytes = await encode(1200,82);
+  const retries = bytes.length < min ? [[1200,94],[1200,98]] : [[1200,74],[960,74],[800,70]];
+  for (const [edge, quality] of retries) {
+    if (bytes.length >= min && bytes.length <= max) break;
+    bytes = await encode(edge,quality);
+  }
+  if (bytes.length < min || bytes.length > max) throw Error('转码后 WebP 超出 3–300 KiB：'+bytes.length+'B');
+  return bytes;
+}
+
+async function encodeWebp(input, output, edge, quality) {
   const args = ['-limit','memory','96MiB','-limit','map','128MiB','-limit','disk','64MiB',
-    input + '[0]', '-auto-orient', '-strip', '-resize', '1200x1200>', '-quality', '82', output];
+    input + '[0]', '-auto-orient', '-strip', '-resize', edge+'x'+edge+'>', '-quality', String(quality), output];
   try { await exec('magick', args, { timeout: 16000 }); }
   catch (e) {
     if (e.code !== 'ENOENT') throw new Error('WebP 转码失败或超过时间上限');
@@ -66,7 +78,17 @@ export async function prepareRunnerProductCover(entry, index, { request = reques
     if (!asset) throw Error('原厂页面没有声明同一张分享图');
   }
   const signal = AbortSignal.timeout(12000);
-  const head = await request(asset, 'image', { method:'HEAD', signal });
+  let head = await request(asset, 'image', { method:'HEAD', signal });
+  // Only for a verified Apple OG asset. Different edges can serve stale cache keys.
+  if (head.status === 404 && publishedRender(entry,[asset]) === asset) {
+    const variants = new Set([entry.imageSourceUrl,asset.split('?')[0]]);
+    variants.delete(asset);
+    for (const variant of variants) {
+      if (head.status !== 404 || publishedRender(entry,[variant]) !== variant) break;
+      asset = variant;
+      head = await request(asset, 'image', { method:'HEAD', signal });
+    }
+  }
   if (head.status !== 200) throw new Error('图片源 HEAD HTTP ' + head.status);
   const headDestination = https(head.url);
   if (!headDestination || generic.test(headDestination.pathname)) throw new Error('图片重定向到非 HTTPS 或通用素材');
@@ -85,11 +107,13 @@ export async function prepareRunnerProductCover(entry, index, { request = reques
   try {
     const input = path.join(work,'source.' + d.format), output = path.join(work,'result.webp');
     await writeFile(input, source, { flag:'wx' });
-    await encodeWebp(input, output);
-    const bytes = await readFile(output);
+    const bytes = await boundedWebp(async (edge,quality)=>{
+      await encodeWebp(input,output,edge,quality);
+      return readFile(output);
+    });
     const result = dimensions(bytes);
     if (!usableDimensions(result) || result.format !== 'webp' || bytes.length < min || bytes.length > max)
-      throw new Error('转码后 WebP 格式或尺寸不合规');
+      throw new Error('转码后 WebP 格式或尺寸不合规：'+JSON.stringify(result)+' '+bytes.length+'B');
     const digest = createHash('sha256').update(bytes).digest('hex');
     const duplicate = duplicateProductImage(digest,entry,index);
     if (duplicate) throw new Error(duplicate);

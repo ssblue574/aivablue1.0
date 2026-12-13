@@ -129,9 +129,7 @@ async function main() {
         ? deferredCoverIssue ? {pass:false,reason:deferredCoverIssue}
           : {pass:true,mode:'runner-fetch-pending'}
         : null;
-      // 情报/快讯要 2 条独立可读来源；经典卡是档案体例，机构档案页通常只有 1 条，
-      // 按 1 条放行（与 capacity.json 的 minSources.classic=1 一致）；其余按 capacity.json 取
-      // （产品卡 2 条：官方页 + 1 条媒体/零售页。原来这里硬写 3 条，产品卡必被退）。
+      // 选题可从一条线索起步，正式闸门仍要核读各频道的原文。
       const minSources = effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
       const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }),
         deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
@@ -174,7 +172,7 @@ async function main() {
     rejected,
     note: rejected ? '不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt'
       : items.some(item => item.imageVerification === 'runner-fetch-pending')
-        ? '编辑闸门通过；个别商品图尚待合并运行器实取，不代表已入库或已上线' : '全部通过，可以合并',
+        ? '编辑闸门通过；产品或快讯配图尚待运行器取图、转码，结果请查合并回执' : '全部通过，可以合并',
     items,
   };
   if (!dry) await fsp.writeFile(RECEIPT, JSON.stringify(receipt, null, 2) + '\n');

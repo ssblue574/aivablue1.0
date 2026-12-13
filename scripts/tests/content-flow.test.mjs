@@ -70,6 +70,36 @@ test('remote covers require explicit mode, matching vendor, attribution and use 
   assert.ok(flashIntakeIssues({...flash,coverMode:null}).length);
 });
 
+import { boundedWebp, prepareRunnerProductCover } from '../runner-product-cover.mjs';
+
+test('keep original WebP limits and retry small and large encodings in opposite directions',async()=>{
+  for (const [sizes,want] of [[[3090],[82]],[[2892,4300],[82,94]],[[412000,350000,290000],[82,74,74]]]) {
+    const attempts=[];
+    const result=await boundedWebp(async(edge,q)=>{attempts.push(q);return Buffer.alloc(sizes.shift())});
+    assert.ok(result.length>=3072 && result.length<=307200);
+    assert.deepEqual(attempts,want);
+  }
+  for (const size of [2940,330000]) await assert.rejects(boundedWebp(async()=>Buffer.alloc(size)),/KiB/);
+});
+
+test('Apple retry is limited to the same verified path on 404, never a replacement photo or a 403',async()=>{
+  const base='https://www.apple.com/newsroom/images/2026/11/apple-launch/tile/product.og.jpg';
+  const doc={id:'sample-us',channel:'product',coverMode:'runner',imageStatus:'official-render',
+    sourceUrl:'https://www.apple.com/newsroom/2026/11/apple-launch/',imageSourceUrl:base+'?202612010933',
+    coverVersion:'publisher-timestamp',imageCredit:'Apple Newsroom',imageLicenseUrl:'https://www.apple.com/newsroom/'};
+  const current=base+'?202612010935';
+  for(const [link,status,expect] of [[current,404,[current,doc.imageSourceUrl,base]],[current,403,[current]],[current.replace('product','other'),404,[]]]) {
+    const seen=[];
+    const request=async (url,kind,opts)=>{
+      if(kind==='page') return {status:200,url,bytes:Buffer.from('<meta property="og:image" content="'+link+'">')};
+      seen.push([url,opts.method]);
+      return {url,status};
+    };
+    await assert.rejects(prepareRunnerProductCover(doc,new Map(),{request}),/图片源 HEAD|没有声明/);
+    assert.deepEqual(seen,expect.map(u=>[u,'HEAD']));
+  }
+});
+
 test('market date must reference evidence and cannot be a discovery date',async()=>{
   const url='https://publisher.example/item';
   const row={id:'demo-us',channel:'product',sourceUrl:url,verifiedSources:[url],imageCredit:'Manufacturer',

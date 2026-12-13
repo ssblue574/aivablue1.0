@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { productImageIndex } from './product-image-policy.mjs';
-import { usesRunnerProductCover, prepareRunnerProductCover, storeRunnerProductCover } from './runner-product-cover.mjs';
+import { boundedWebp, usesRunnerProductCover, prepareRunnerProductCover, storeRunnerProductCover } from './runner-product-cover.mjs';
 import { validateInbox, runtimeState, urlKey, mdToBody, flashTextLength, FLASH_MIN_CHARS } from './inbox-validation.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
@@ -94,12 +94,13 @@ async function localizeImage(url, id) {
   };
   try {
     await fsp.writeFile(tmp, buf);
-    const converted =
-      tryCmd('magick', [tmp, '-resize', '1200x1200>', '-quality', '82', staged]) ||
-      tryCmd('convert', [tmp, '-resize', '1200x1200>', '-quality', '82', staged]) ||
-      tryCmd('cwebp', ['-quiet', '-q', '82', '-resize', '1200', '0', tmp, '-o', staged]);
-    if (!converted) throw new Error('图片转 webp 失败');
-    const image = await fsp.readFile(staged);
+    const image = await boundedWebp(async (edge,quality)=>{
+      const args = [tmp, '-resize', edge+'x'+edge+'>', '-quality', String(quality), staged];
+      const converted = tryCmd('magick',args) || tryCmd('convert',args) ||
+        tryCmd('cwebp', ['-quiet', '-q', String(quality), '-resize', String(edge), '0', tmp, '-o', staged]);
+      if (!converted) throw new Error('图片转 webp 失败');
+      return fsp.readFile(staged);
+    });
     if (image.length < MIN_IMG_BYTES || image.length > MAX_IMG_BYTES ||
         image.toString('ascii', 0, 4) !== 'RIFF' || image.toString('ascii', 8, 12) !== 'WEBP') {
       throw new Error(`转码后不是合规 WebP 或尺寸超限：${image.length}B`);

@@ -61,7 +61,7 @@ export function imagePolicyIssue(entry, { product = false, newProduct = entry.ch
 }
 
 // Apple Newsroom can publish a different bare YYYYMMDDHHmm cache key per edge.
-// Only the URL actually named by the first-party page is eligible for download.
+// Require the exact first-party image path. A 404 may retry only the known timestamp or bare path.
 export function publishedRender(entry, links) {
   if (entry?.channel !== 'product' || entry.imageStatus !== 'official-render' ||
       entry.coverMode !== 'runner' || entry.coverVersion !== 'publisher-timestamp' ||
