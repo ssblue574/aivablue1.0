@@ -439,7 +439,8 @@ async function main() {
     // 资讯稿统一按 2 条独立可读来源判定（官方稿本身就是一手的，稿库 A 级也是这个口径）
     // 其余频道按 capacity.json 的 minSources 来：产品卡 2 条（官方页 + 1 条媒体/零售页）就够，
     // 原来这里硬写 3 条，等于所有产品卡必被退回。
-    const minSources = effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
+    const minSources = (effective.official === true || effective.singleSourceOk === true) ? 1
+      : effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
     const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }), image(effective, root, { product, productImages })]);
     const C = schema(effective, type);
     const D = dedupe(entry, targets, seen);

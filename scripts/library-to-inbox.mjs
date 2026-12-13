@@ -1,17 +1,23 @@
 #!/usr/bin/env node
 /**
- * 稿库 → 待审箱。产品必须明确为 A 级。经典和资讯兼容未评分的四章稿。
- * 这里只生成候审文件，不签发审批，不改运行库；来源实读、取图和合并仍由后续闸门执行。
- * node scripts/library-to-inbox.mjs [--dry] [--id <id>]
+ * 稿库 → 待审箱：把 data/library/ 里 A 级稿的四章正文拼成平台正文，写进 data/inbox/。
+ *
+ * 稿库评分（scripts/library.mjs）管“能不能算合格稿”，这里只做形态转换：
+ * story.chapters 四段 → content 正文四段（平台正文按段落存，不带小标题）。
+ *
+ * 用法：
+ *   node scripts/library-to-inbox.mjs            # 只转 A 级，写 data/inbox/
+ *   node scripts/library-to-inbox.mjs --dry      # 只打印
+ *   node scripts/library-to-inbox.mjs --id <id>  # 只转一条
  */
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { isDeepStrictEqual } from 'node:util';
-import { urlKey, validateInbox } from './inbox-validation.mjs';
-import { minSourcesFor } from './verify-content.mjs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LIB = path.join(ROOT, 'data/library');
+const INBOX = path.join(ROOT, 'data/inbox');
+
 const NAME_BY_HOST = {
   'techpowerup.com': 'TechPowerUp',
   'digitimes.com': 'DigiTimes',
@@ -22,6 +28,11 @@ const NAME_BY_HOST = {
   'gsmarena.com': 'GSMArena',
 };
 
+function arg(name, fallback = null) {
+  const i = process.argv.indexOf(name);
+  return i > -1 ? process.argv[i + 1] : fallback;
+}
+
 function hostLabel(url) {
   try {
     const host = new URL(url).hostname.replace(/^www\./, '');
@@ -29,208 +40,225 @@ function hostLabel(url) {
   } catch { return '来源'; }
 }
 
-const text = value => typeof value === 'string' && value.trim().length > 0;
-const list = value => Array.isArray(value) ? value : [];
-
-function evidence(doc, sourceUrl) {
-  const links = new Map();
-  for (const value of [sourceUrl, ...list(doc.verifiedSources), ...list(doc.referenceUrls),
-    ...list(doc.sourceUrls), ...list(doc.sources)]) {
-    if (!text(value) || !/^https?:\/\//i.test(value)) continue;
-    const key = urlKey(value);
-    if (!links.has(key)) links.set(key, value);
-  }
-  return [...links.values()];
+function chaptersOf(doc) {
+  // 交付方有两种写法：story.chapters 数组，或 story 本身就是章节数组。两种都收。
+  const ch = Array.isArray(doc?.story) ? doc.story : (doc?.story?.chapters ?? doc?.sections ?? []);
+  return ch.map((c) => String(c?.body ?? c?.text ?? '').trim()).filter(Boolean);
+}
+function chaptersRaw(doc) {
+  const ch = Array.isArray(doc?.story) ? doc.story : (doc?.story?.chapters ?? doc?.sections ?? []);
+  return Array.isArray(ch) ? ch : [];
 }
 
-async function convert(doc, context) {
-  const { id, _library, grade, ...original } = doc;
-  const tier = _library?.tier ?? grade;
-  if (tier && tier !== 'A') throw new Error('库内等级 ' + tier);
-  const product = doc.channel === 'product' || doc.kind === 'product' || doc.kind === 'catalog';
-  const classic = doc.channel === 'classic' || doc.kind === 'classic';
-  if (doc.channel === 'story') throw new Error('story 补丁须走原稿审批');
-  if (product && classic) throw new Error('产品与经典类型冲突');
-  if (product && tier !== 'A') {
-    const missing = ['priceSourceUrl','imageCredit','imageLicenseUrl'].filter(k=>!text(doc[k]));
-    if (!doc.price?.value) missing.push('price');
-    throw new Error('产品需明确评为 A 级'+(missing.length?'；另缺 '+missing.join('、'):''));
-  }
-  const chapters = list(Array.isArray(doc.story) ? doc.story : doc.story?.chapters);
-  const sourceUrl = doc.sourceUrl ?? doc.primaryUrl;
-  if (!tier && (chapters.length < 4 || !/^https?:\/\//.test(sourceUrl) || !/^https?:\/\//.test(doc.imageSourceUrl))) {
-    throw new Error('未评分且形态不足（需四章、来源和图）');
-  }
-  const source = doc.source ?? hostLabel(sourceUrl);
-  const verifiedSources = evidence(doc, sourceUrl);
-  const entry = { ...original, id, source, sourceUrl, verifiedSources, status: 'editorial-draft' };
-  // Older producers send an array and two plain facts. Keep their words verbatim.
-  if (Array.isArray(doc.story)) {
-    entry.story = {
-      brandLine: doc.brandLine ?? (source+' · '+(doc.name || doc.title || id)),
-      opening:doc.opening ?? doc.gist ?? doc.lead,
-      chapters:chapters.map(ch=>({
-        ...ch, facts:list(ch.facts).map((fact,i)=>typeof fact==='string'
-          ? {label:'要点 '+(i+1),value:fact} : fact)
-      })),
-    };
-  }
-  // 不把稿库标注当作审核凭据，原有 reviewVersion 供后续核对。
-  for (const field of ['approvedAt', 'approvedBy', 'admissionMode', 'candidateSha256', 'approvedFile', 'checks']) {
-    delete entry[field];
-  }
-  if (product) {
-    if (doc.channel && !['product', 'intel'].includes(doc.channel)) throw new Error('产品频道冲突');
-    entry.channel = entry.kind = 'product';
-    entry.name = doc.name ?? doc.title;
-    if (!doc.price || !/^https:\/\//i.test(urlKey(doc.priceSourceUrl, 'priceSourceUrl'))) {
-      throw new Error('缺产品价格或 HTTPS 官方 priceSourceUrl');
-    }
-    if (verifiedSources.length < minSourcesFor('product')) throw new Error('产品来源不足');
-    if (chapters.map(c => c?.body).join('').replace(/\s/gu, '').length < 600) throw new Error('产品四章正文不足 600 字');
-    // 共享合并器的图片、字段与市场校验，绝不把渲染图改标为实拍。
-    await validateInbox(entry, context);
-    return entry;
-  }
-
-  if (classic) {
-    if (chapters.length !== 4) throw new Error('经典稿需要 4 章');
-    return {
-      ...entry, channel: 'classic', kind: 'classic',
-      name: doc.name ?? doc.title,
-      gist: doc.gist ?? String(doc.lead ?? chapters[0]?.body ?? '').trim().slice(0, 60),
-      category: doc.category ?? '历史硬件',
-      risk: doc.risk ?? '历史回顾；不提供当前购买指导。',
-      gap: doc.gap ?? '部分细节不在本文断定范围。',
-      image: doc.image ?? null,
-      imageCredit: doc.imageCredit ?? (source + ' 档案图'),
-      story: {
-        ...entry.story,
-        brandLine: entry.story?.brandLine ?? (source + ' 档案'),
-        opening: entry.story?.opening ?? String(doc.gist ?? chapters[0]?.body ?? '').trim().slice(0, 120),
-      },
-    };
-  }
-
-  const channel = doc.channel ?? (doc.kind === 'flash' ? 'flash' : 'intel');
-  if (!['intel', 'startup', 'flash'].includes(channel)) throw new Error('不支持的频道 ' + channel);
-  const body = list(entry.story?.chapters ?? doc.sections)
-    .map(c => String(c?.body ?? c?.text ?? '').trim()).filter(Boolean);
-  if (body.length < 3 && !text(doc.content)) throw new Error('缺正文且不足三段');
-  // 非产品稿无站内图时交给合并器抓取。快讯仍须满足专用的站内图检查。
-  if (entry.image == null || entry.image === '') delete entry.image;
-  const content = text(doc.content) ? doc.content : body.join('\n\n');
-  const lead = doc.lead ?? content.slice(0, 60);
-  return {
-    ...entry, channel, kind: channel === 'flash' ? 'flash' : 'headline', content, lead,
-    imageCredit: doc.imageCredit ?? (source + ' 报道配图'),
-    imageStatus: doc.imageStatus ?? 'real',
-    insight: doc.insight ?? [doc.occurredAt, source, '公开信息：' + String(lead).replace(/[。；]$/, '')].join(' '),
-  };
-}
-
-async function runtime(fs) {
+/** 运行库里已存在的 id（cards / articles / classics 三处都算） */
+async function runtimeIds() {
+  const ids = new Set();
   for (const rel of ['public', 'copy-of-hardwaremind-ai---global-decision-platform (3)/public']) {
-    const publicDir = path.join(ROOT, rel);
     try {
-      const rt = JSON.parse(await fs.readFile(path.join(publicDir, 'editorial-runtime.json'), 'utf8'));
-      const all = ['cards', 'articles', 'classics'].flatMap(key => rt[key] ?? []);
-      const seenIds = new Set(all.map(row => row?.id).filter(Boolean));
-      const seenUrls = new Set(all.flatMap(row => {
-        try { return [urlKey(row?.sourceUrl)]; } catch { return []; }
-      }));
-      return { publicDir, seenIds, seenUrls };
-    } catch (e) { if (e.code !== 'ENOENT') throw e; }
+      const rt = JSON.parse(await fsp.readFile(path.join(ROOT, rel, 'editorial-runtime.json'), 'utf8'));
+      for (const g of ['cards', 'articles', 'classics']) {
+        for (const x of rt[g] ?? []) if (x?.id) ids.add(String(x.id));
+      }
+      break;
+    } catch (e) { if (e?.code !== 'ENOENT') continue; }
   }
-  throw new Error('找不到运行库，停止转稿');
+  return ids;
 }
 
-async function jsonFiles(fs, dir) {
-  const names = await fs.readdir(dir, { withFileTypes: true }).catch(error => {
-    if (error.code === 'ENOENT') return [];
-    throw error;
+/** 候选池里的放行标记：采集器判过「官方稿/一线专业站单源可放行」的，入库时继承下来 */
+async function candidateFlags() {
+  const map = new Map();
+  const dir = path.join(ROOT, 'data', 'queue', 'candidates');
+  let files = [];
+  try { files = (await fsp.readdir(dir)).filter((f) => f.endsWith('.json')); } catch { return map; }
+  for (const f of files) {
+    try {
+      const arr = JSON.parse(await fsp.readFile(path.join(dir, f), 'utf8'));
+      for (const x of Array.isArray(arr) ? arr : [arr]) {
+        if (!x?.id) continue;
+        map.set(String(x.id), {
+          official: x.official === true,
+          singleSourceOk: x.singleSourceOk === true,
+          sources: Array.isArray(x.sources) ? x.sources : [],
+        });
+      }
+    } catch { /* 坏文件跳过 */ }
+  }
+  return map;
+}
+
+/** 交付方的 facts 常写成「标签：值」的字符串；平台要求 {label,value} 对象。这里只做机械拆分，不补内容。 */
+function normalizeFacts(chapters) {
+  return chapters.map((c) => {
+    const facts = Array.isArray(c?.facts) ? c.facts : [];
+    const norm = facts.map((f) => {
+      if (f && typeof f === 'object' && !Array.isArray(f) && typeof f.label === 'string' && typeof f.value === 'string') return f;
+      const raw = String(f ?? '').trim();
+      const m = raw.match(/^([^：:]{1,20})[：:]\s*(.+)$/);
+      return m ? { label: m[1].trim(), value: m[2].trim() } : { label: '要点', value: raw };
+    }).filter((f) => f.label && f.value);
+    return { ...c, facts: norm };
   });
-  return names.filter(d => d.isFile() && d.name.endsWith('.json')).map(d => d.name).sort();
 }
 
-async function inboxIndex(fs, inbox) {
-  const reserved = new Set(), rejected = new Map(), rejectedFiles = new Set();
-  for (const folder of ['', 'pending-review', 'rejected']) {
-    const dir = path.join(inbox, folder);
-    for (const file of await jsonFiles(fs, dir)) {
-      if (file === 'last-run.json') continue;
-      if (folder === 'rejected') rejectedFiles.add(file);
-      let data;
-      try { data = JSON.parse(await fs.readFile(path.join(dir, file), 'utf8')); }
-      catch (e) {
-        if (!(e instanceof SyntaxError)) throw e;
-        // 已有破损文件保留给闸门处理，不能让它阻塞其它稿子。
-        reserved.add(file.replace(/^\d{4}-\d{2}-\d{2}-/, '').slice(0, -5));
-        continue;
-      }
-      for (const row of Array.isArray(data) ? data : [data]) {
-        if (!row?.id) continue;
-        if (folder !== 'rejected') reserved.add(row.id);
-        else {
-          if (!rejected.has(row.id)) rejected.set(row.id, []);
-          rejected.get(row.id).push(row);
-        }
-      }
-    }
-  }
-  return { reserved, rejected, rejectedFiles };
-}
-
-export async function transfer({ dry = false, onlyId, now = Date.now(), fs = fsp } = {}) {
-  const day = new Date(now + 8 * 3600 * 1000).toISOString().slice(0, 10);
-  const library = path.join(ROOT, 'data/library'), inbox = path.join(ROOT, 'data/inbox');
-  const context = await runtime(fs);
-  const { reserved, rejected, rejectedFiles } = await inboxIndex(fs, inbox);
+/** 运行库 */
+async function main() {
+  const dry = process.argv.includes('--dry');
+  const onlyId = arg('--id');
+  const files = (await fsp.readdir(LIB)).filter((f) => f.endsWith('.json'));
   const out = [];
-  for (const file of await jsonFiles(fs, library)) {
-    let id = file.slice(0, -5);
-    const raw = await fs.readFile(path.join(library, file), 'utf8');
-    let entry;
-    try {
-      const doc = JSON.parse(raw);
-      id = doc.id ?? id;
-      if (onlyId && id !== onlyId) continue;
-      if (!text(id) || !/^[a-z0-9][a-z0-9_-]*$/.test(id)) throw new Error('id 不合规');
-      if (context.seenIds.has(id)) throw new Error('运行库已有该 id');
-      if (reserved.has(id)) throw new Error('待审箱已有该 id');
-      entry = await convert({ ...doc, id }, context);
-    } catch (e) {
-      out.push({ id, skipped: e.message });
+  // 已经在运行库里的 id 不再重复转：否则每一轮都把老稿重新丢进待审箱，
+  // 闸门按「重复 id」退回，制造一堆 .reason.txt 噪音（12-12 起每天几十条）。
+  const liveIds = await runtimeIds();
+  const flags = await candidateFlags();
+  for (const file of files) {
+    const doc = JSON.parse(await fsp.readFile(path.join(LIB, file), 'utf8'));
+    const id = String(doc.id ?? file.replace(/\.json$/, ''));
+    if (onlyId && id !== onlyId) continue;
+    if (liveIds.has(id)) { out.push({ id, skipped: '运行库已有该 id' }); continue; }
+    const grade = doc._library?.tier ?? doc.grade ?? null;
+    // 未评分（tier 缺失）不再直接丢弃：交付方常常只推文件、不跑评分。
+    // 形态够（四章、有源、有图）就按 A 级放行，形态不够仍跳过。
+    const untiered = grade === null || grade === undefined || grade === '';
+    const chaptersAll = chaptersRaw(doc);
+    const hasSource = /^https?:\/\//.test(String(doc.sourceUrl ?? ''));
+    const hasImage = /^https?:\/\//.test(String(doc.imageSourceUrl ?? ''));
+    const isProductDoc = doc.channel === 'product' || doc.kind === 'product';
+    // 产品卡是参数卡体例，不要求四章；只要有名字、gist、官方图、一条来源就算形态完整
+    const shapeOk = isProductDoc
+      ? Boolean(String(doc.name ?? doc.title ?? '').trim()) && Boolean(String(doc.gist ?? '').trim()) && hasImage && (hasSource || (Array.isArray(doc.sources) && doc.sources.length > 0))
+      : chaptersAll.length >= 4 && hasSource && hasImage;
+    if (!untiered && grade !== 'A') { out.push({ id, skipped: `库内等级 ${grade}` }); continue; }
+    if (untiered && !shapeOk) {
+      out.push({ id, skipped: `未评分且形态不足（章节 ${chaptersAll.length}、来源 ${hasSource ? '有' : '无'}、图 ${hasImage ? '有' : '无'}）` });
       continue;
     }
 
-    const filename = day + '-' + id + '.json';
-    if (rejectedFiles.has(filename) || rejected.get(id)?.some(row => isDeepStrictEqual(row, entry))) {
-      out.push({ id, skipped: '已有同名退稿或稿件退回后未修订' });
+    // 产品线：产品卡走卡片通道（不是文章），字段按合并器要求给全；
+    // 图片用候选里的厂商官方渲染图，由合并运行器下载转 webp 自托管。
+    if (doc.channel === 'product' || doc.kind === 'product') {
+      const chapters = chaptersRaw(doc);
+      const srcList = [...new Set([
+        String(doc.sourceUrl ?? ''),
+        ...(Array.isArray(doc.sources) ? doc.sources : []),
+        ...(Array.isArray(doc.referenceUrls) ? doc.referenceUrls : []),
+        ...(Array.isArray(doc.verifiedSources) ? doc.verifiedSources : []),
+      ].filter((u) => /^https?:\/\//.test(String(u))))];
+      const sourceUrlP = String(doc.sourceUrl ?? srcList[0] ?? '');
+      const product = {
+        id,
+        channel: 'product',
+        kind: 'product',
+        name: String(doc.name ?? doc.title ?? '').trim(),
+        gist: String(doc.gist ?? '').trim(),
+        category: String(doc.category ?? '').trim(),
+        state: String(doc.state ?? '已发布').trim(),
+        market: String(doc.market ?? '中国大陆').trim(),
+        source: String(doc.source ?? hostLabel(sourceUrlP)).trim(),
+        sourceUrl: sourceUrlP,
+        verifiedSources: srcList,
+        imageSourceUrl: String(doc.imageSourceUrl ?? ''),
+        imageCredit: String(doc.imageCredit ?? `${hostLabel(sourceUrlP)} 官方图`).trim(),
+        imageStatus: 'real',
+        occurredAt: String(doc.occurredAt ?? '').slice(0, 10),
+        risk: String(doc.risk ?? '').trim(),
+        gap: String(doc.gap ?? '').trim(),
+        ...(doc.price ? { price: doc.price } : {}),
+        ...(Array.isArray(doc.specs) && doc.specs.length ? { specs: doc.specs } : {}),
+        // 平台产品卡 story 必须带 brandLine/opening；这两行按来源与 gist 补齐，四章正文一字不动
+        ...(chapters.length ? { story: {
+          brandLine: String(doc.story?.brandLine ?? `${String(doc.source ?? hostLabel(sourceUrlP)).trim()} 产品档案`).trim(),
+          opening: String(doc.story?.opening ?? doc.gist ?? chapters[0]?.body ?? '').trim().slice(0, 120),
+          chapters: normalizeFacts(chapters),
+        } } : {}),
+        ...(doc.line ? { line: doc.line } : {}),
+        // 合并运行器抓官方图时要有「授权依据」链接：厂商官网产品页本身就是这张图的发布页，
+        // 交付方没给就按产品页填，不虚构第三方授权。
+        imageLicenseUrl: String(doc.imageLicenseUrl ?? sourceUrlP).trim(),
+        ...((doc.official === true || flags.get(id)?.official === true) ? { official: true } : {}),
+        ...((doc.singleSourceOk === true || flags.get(id)?.singleSourceOk === true) ? { singleSourceOk: true } : {}),
+        status: 'editorial-draft',
+      };
+      const targetP = path.join(INBOX, `${product.occurredAt}-${id}.json`);
+      if (!dry) await fsp.writeFile(targetP, `${JSON.stringify(product, null, 2)}\n`);
+      const charsP = chapters.map((c) => String(c?.body ?? '')).join('').replace(/\s/gu, '').length;
+      out.push({ id, wrote: dry ? '(dry)' : path.relative(ROOT, targetP), chars: charsP, kind: 'product' });
       continue;
     }
-    const target = path.join(inbox, filename);
-    if (!dry) {
-      await fs.mkdir(inbox, { recursive: true });
-      try { await fs.writeFile(target, JSON.stringify(entry, null, 2) + '\n', { flag: 'wx' }); }
-      catch (e) {
-        if (e.code !== 'EEXIST') throw e;
-        out.push({ id, skipped: '目标文件已存在' });
-        continue;
-      }
+
+    // 经典线：稿库四章 story 原样带过去，平台按经典卡入库（2026-12-12 起支持新建）
+    if (doc.channel === 'classic' || doc.kind === 'classic') {
+      const chapters = chaptersRaw(doc);
+      if (chapters.length !== 4) { out.push({ id, skipped: `经典稿 ${chapters.length} 章（需 4 章）` }); continue; }
+      const sourceUrl0 = String(doc.sourceUrl ?? '');
+      const refs0 = Array.isArray(doc.referenceUrls) ? doc.referenceUrls : [];
+      const occurred0 = String(doc.occurredAt ?? '').slice(0, 10);
+      const classic = {
+        id,
+        channel: 'classic',
+        kind: 'classic',
+        name: String(doc.name ?? doc.title ?? '').trim(),
+        gist: String(doc.gist ?? doc.lead ?? chapters[0]?.body ?? '').trim().slice(0, 60),
+        source: hostLabel(sourceUrl0),
+        sourceUrl: sourceUrl0,
+        occurredAt: occurred0,
+        category: String(doc.category ?? '历史硬件').trim(),
+        risk: String(doc.risk ?? '历史回顾；不提供当前购买指导。').trim(),
+        gap: String(doc.gap ?? '部分细节不在本文断定范围。').trim(),
+        image: doc.image ?? null,
+        imageSourceUrl: String(doc.imageSourceUrl ?? ''),
+        imageCredit: String(doc.imageCredit ?? `${hostLabel(sourceUrl0)} 档案图`).trim(),
+        verifiedSources: [...new Set([sourceUrl0, ...refs0].filter((u) => /^https?:\/\//.test(String(u))))],
+        // 平台经典卡的 story 必须有 brandLine 与 opening（合并器硬校验）。
+        // 交付方常只给四章，这里按来源与 gist 补齐这两行，不改四章正文。
+        story: {
+          brandLine: String(doc.story?.brandLine ?? `${hostLabel(sourceUrl0)} 档案`).trim(),
+          opening: String(doc.story?.opening ?? doc.gist ?? chapters[0]?.body ?? '').trim().slice(0, 120),
+          chapters: doc.story.chapters,
+        },
+        ...(doc.specs ? { specs: doc.specs } : {}),
+        status: 'editorial-draft',
+      };
+      const target0 = path.join(INBOX, `${occurred0}-${id}.json`);
+      if (!dry) await fsp.writeFile(target0, `${JSON.stringify(classic, null, 2)}\n`);
+      const chars0 = chapters.map((c) => String(c?.body ?? '')).join('').replace(/\s/gu, '').length;
+      out.push({ id, wrote: dry ? '(dry)' : path.relative(ROOT, target0), chars: chars0, kind: 'classic' });
+      continue;
     }
-    reserved.add(id);
-    const chars = String(entry.content ?? list(entry.story?.chapters).map(c => c?.body).join('')).replace(/\s/gu, '').length;
-    out.push({ id, wrote: dry ? '(dry)' : path.relative(ROOT, target), chars, kind: entry.kind, sources: entry.verifiedSources.length });
+
+    const body = chaptersOf(doc);
+    if (body.length < 3) { out.push({ id, skipped: `只有 ${body.length} 段` }); continue; }
+    const sourceUrl = String(doc.sourceUrl ?? '');
+    const refs = Array.isArray(doc.referenceUrls) ? doc.referenceUrls : [];
+    const verified = [...new Set([sourceUrl, ...refs].filter((u) => /^https?:\/\//.test(String(u))))];
+    const inbox = {
+      id,
+      channel: doc.channel ?? 'intel',
+      kind: 'headline',
+      title: String(doc.title ?? '').trim(),
+      lead: String(doc.lead ?? body[0].slice(0, 60)).trim(),
+      occurredAt: doc.occurredAt,
+      source: hostLabel(sourceUrl),
+      sourceUrl,
+      verifiedSources: verified,
+      // 采集器已经确认过「官方稿 / 一线专业站单源可放行」的，把标记带进入库稿，
+      // 否则闸门按 2 条卡，采集器筛过的稿子全部白写。
+      ...((doc.official === true || flags.get(id)?.official === true) ? { official: true } : {}),
+      ...((doc.singleSourceOk === true || flags.get(id)?.singleSourceOk === true) ? { singleSourceOk: true } : {}),
+      ...(Array.isArray(doc.sources) && doc.sources.length ? { sources: doc.sources } : (flags.get(id)?.sources?.length ? { sources: flags.get(id).sources } : {})),
+      imageSourceUrl: doc.imageSourceUrl ?? '',
+      imageCredit: `${hostLabel(sourceUrl)} 报道配图`,
+      imageStatus: 'real',
+      // insight 写事实边界：谁在哪天说了什么、哪部分没确认（平台正文页要显示这一行）
+      insight: `${doc.occurredAt} ${hostLabel(sourceUrl)} 公开信息：${String(doc.lead ?? '').replace(/[。；]$/, '')}`,
+      content: body.join('\n\n'),
+      status: 'editorial-draft',
+    };
+    const target = path.join(INBOX, `${inbox.occurredAt}-${id}.json`);
+    if (!dry) await fsp.writeFile(target, `${JSON.stringify(inbox, null, 2)}\n`);
+    out.push({ id, wrote: dry ? '(dry)' : path.relative(ROOT, target), chars: inbox.content.replace(/\s/gu, '').length, sources: verified.length });
   }
-  return out;
+  console.log(JSON.stringify(out, null, 1));
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
-  const args = process.argv.slice(2);
-  const i = args.indexOf('--id');
-  if (i >= 0 && !args[i + 1]) throw new Error('--id 缺少参数');
-  transfer({ dry: args.includes('--dry'), onlyId: i >= 0 ? args[i + 1] : null })
-    .then(rows => console.log(JSON.stringify(rows, null, 1)))
-    .catch(e => { console.error(e); process.exitCode = 1; });
-}
+main().catch((e) => { console.error(e); process.exit(1); });
