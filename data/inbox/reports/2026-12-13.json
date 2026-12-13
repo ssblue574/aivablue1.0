@@ -1,0 +1,116 @@
+{
+  "day": "2026-12-13",
+  "target": 50,
+  "fulfilled": 20,
+  "missing": 30,
+  "lines": {
+    "科技": {
+      "target": 10,
+      "admitted": 1,
+      "waiting": 0,
+      "gap": 9
+    },
+    "海外品牌": {
+      "target": 10,
+      "admitted": 1,
+      "waiting": 0,
+      "gap": 9
+    },
+    "国货自有": {
+      "target": 10,
+      "admitted": 1,
+      "waiting": 0,
+      "gap": 9
+    },
+    "资讯": {
+      "target": 10,
+      "admitted": 7,
+      "waiting": 0,
+      "gap": 3
+    },
+    "精选": {
+      "target": 10,
+      "admitted": 10,
+      "waiting": 0,
+      "gap": 0
+    }
+  },
+  "flash": {
+    "admitted": 1,
+    "target": 4
+  },
+  "startup": {
+    "since": "2026-12-07",
+    "admitted": 0,
+    "target": 3
+  },
+  "candidateIdsToday": 192,
+  "selectedIds": 57,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
+  "admittedIds": [
+    "apple-airpods-max-2-silver-red-us",
+    "classic-5e09434976611609",
+    "classic-804e377b33b8cd55",
+    "classic-8948dfe558467c97",
+    "classic-99c11d9a58ff51bf",
+    "classic-apollo-17-lunar-rover-fender-19721213",
+    "classic-eca13628e2cc3b8d",
+    "classic-hubble-first-servicing-19931213",
+    "classic-mariner-2-venus-flyby-19621214",
+    "classic-pioneer-8-launch-19671213",
+    "classic-x48b-first-flight-20070720",
+    "esa-bepicolombo-mio-mpo-separation-20261210",
+    "flash-noaa20-viirs-twin-cyclones-20261211",
+    "intel-macroblock-targets-scale-up-ai-20261212",
+    "intel-micron-ships-automotive-lpddr6-20261212",
+    "intel-pr-warner-bros-games-20261211",
+    "nasa-bennu-polyphosphate-sample-20261211",
+    "nasa-orion-lunar-orbit-study-20261212",
+    "nasa-perseverance-uhf-relay-20261211",
+    "seeed-wio-tracker-l2-100026809-us",
+    "seeed-xiao-robot-kit-global"
+  ],
+  "liveIds": [
+    "intel-macroblock-targets-scale-up-ai-20261212",
+    "intel-pr-warner-bros-games-20261211"
+  ],
+  "awaitingReleaseIds": [
+    "apple-airpods-max-2-silver-red-us",
+    "classic-5e09434976611609",
+    "classic-804e377b33b8cd55",
+    "classic-8948dfe558467c97",
+    "classic-99c11d9a58ff51bf",
+    "classic-apollo-17-lunar-rover-fender-19721213",
+    "classic-eca13628e2cc3b8d",
+    "classic-hubble-first-servicing-19931213",
+    "classic-mariner-2-venus-flyby-19621214",
+    "classic-pioneer-8-launch-19671213",
+    "classic-x48b-first-flight-20070720",
+    "esa-bepicolombo-mio-mpo-separation-20261210",
+    "flash-noaa20-viirs-twin-cyclones-20261211",
+    "intel-micron-ships-automotive-lpddr6-20261212",
+    "nasa-bennu-polyphosphate-sample-20261211",
+    "nasa-orion-lunar-orbit-study-20261212",
+    "nasa-perseverance-uhf-relay-20261211",
+    "seeed-wio-tracker-l2-100026809-us",
+    "seeed-xiao-robot-kit-global"
+  ],
+  "waitingIds": [],
+  "heldProducts": [
+    "honor-600-pro-cn",
+    "honor-700-pro-cn",
+    "honor-magic-v6-cn",
+    "honor-magic8-pro-air-cn",
+    "honor-magic9-pro-max-cn",
+    "honor-magic9-super-power-cn",
+    "honor-power-cn",
+    "honor-robot-phone-cn",
+    "honor-win-rt2-cn",
+    "honor-win-turbo2-cn",
+    "honor-win2-depl-cn",
+    "honor-x70-pro-max-cn",
+    "honor-x80-pro-max-cn"
+  ],
+  "note": "计划关联稿库数及显式 A 级只统计当日计划 ID。入库为全渠道新 ID，含计划外合规补稿。正式站读取失败为 null。"
+}
