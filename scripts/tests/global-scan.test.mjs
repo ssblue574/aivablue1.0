@@ -1,8 +1,36 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {lanes,parseSource,classify,report} from '../global-scan.mjs';
+import {lanes,parseSource,classify,report,mainlandOffers} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
+
+test('软件发布与产品筛选独立，排除预告与评论',()=>{
+  for(const title of ['Software launch event for app developers','AI developers present live demo of new software','开发者大会现场演示大模型','로봇 시연회','ロボット実演','Robotik Live-Demo']){
+    assert.ok(lanes(title).includes('flash'),title);
+    assert.ok(!lanes(title).includes('product'),title);
+  }
+  for(const t of ['Software launch event coming soon','AI 软件融资发布会','Software release','로봇 시연회 예정'])assert.ok(!lanes(t).includes('flash'),t);
+});
+
+test('商品价格与链接必须来自同一新品区块，不能推算发布日期',()=>{
+  const base='https://www.dfrobot.com.cn/category-217.html';
+  const card=(n,price,title,flag=1)=>'<div class="goodsItemh productBlock" data-price="￥'+price+'" data-new="'+flag+'"><a class="goodImg" href="goods-'+n+'.html"><img alt="'+title+'"/></a></div>';
+  const body=card(1,'129.00','离线识别传感器')+card(2,0,'姿态识别')+card(3,3,'普通充电线')+card(4,50,'智能手机')+card(5,280,'智能手套',0);
+  assert.deepEqual(mainlandOffers(body,base),[{title:'离线识别传感器',url:'https://www.dfrobot.com.cn/goods-1.html',listedCNY:129,published:null}]);
+  assert.deepEqual(mainlandOffers(body,'https://other.org'),[]);
+});
+
+test('各地定向检索只作为索引，不冒充官方原文',()=>{
+  const feeds=JSON.parse(readFileSync(new URL('../../data/config/official-feeds.json',import.meta.url),'utf8'));
+  const search=feeds.filter(s=>s.search);
+  assert.ok(search.length>=9);
+  for(const s of search){
+    assert.equal(s.mode,'check');
+    const [r]=alternatives(s).routes;
+    assert.equal(r.via,'index');
+    assert.equal(new URL(r.url).searchParams.get('q'),s.search);
+  }
+});
 
 test('发布词不能让体育新闻、普通演说或股市消息进入快讯或产品',()=>{
   for(const t of ['F1发布会赛后采访','Keynote speaker at the water conference','智能设备年度销量盘点','终止分拆海康机器人上市','How to Run AI on Local Devices 3','Emergent unveils AI marketing tools','Which smart glasses should you buy? G2 vs. Meta']){

@@ -23,13 +23,17 @@ const useless=t=>!t||nav.test(t)||noise.test(t)||ads.test(t);
 const technology=/人工智能|智能|机器人|传感|软件|硬件|芯片|开发者|操作系统|模型|计算|技术|半导体|终端|设备|眼镜|无人机|开源|新品|开发工具|电子|雷达|可穿戴|光刻|自动化|编程|数字人|游戏主机|\b(?:ai|software|hardware|chip|compute|gpu|devices?|developer|developers|robots?|robotics|llm|wearable|open source|smart|sensor|computing|glasses|ios|android|xbox|wwdc\d*|unpacked|nintendo direct|playstation|nvidia|openai|copilot|gpt|sdk|api)\b/i;
 const commentary=/盘点|解说|吐槽|总结|爆料|揭秘|体育|赛事|赛后|赛前|联赛|锦标赛|记者会|回顾历届|reaction to|keynote speaker|keynote address|keynote remarks|survival outcomes|insights from|recap of|highlights from last year/i;
 const notHardware=/终止分拆|创业板|证券|股价|融资|出货量|市占率|市场份额|销量|榜单|教程|对比|选购攻略|模拟实验|\b(?:how to|vs\.? |should you buy|shipments?|market share|ranking|marketing tools|ai tools|simulated|engine [0-9]|tutorial|benchmark|developer tools|gaming mouse|delivery runs)\b/i;
+// A session about software, a model or an SDK can be a real demonstration.
+// Hardware shopping filters must not suppress these event leads.
+const eventNoise=/融资|市场份额|行业趋势|专访|发布计划|教程|往届|传闻|\b(?:funding|raises?|market share|awards?|lawsuit|rumou?rs?|review|tutorial|how to|forecast|interview|highlights from)\b/i;
+const session=/技术演示|实机演示|开源发布|实测演示|现场演示|发布仪式|開発者会議|実演|시연회|발표회|제품 공개 행사|produktpräsentation|live[- ]demo(?:nstration)?|demo day|launch demo|technical demo|developer keynote|demonstrated .{1,80} (?:at|during) /i;
+const sessionTech=/ソフトウェア|ロボット|センサー|人工知能|소프트웨어|로봇|인공지능|반도체|KI-Modell|Robotik|机器学习|智能体|算法|量子|开发套件|大模型|\b(?:robotic|quantum|processor|semiconductor|framework|artificial intelligence)\b/i;
 export function lanes(t,src=''){
   if(useless(t))return [];
   const out=[], concrete=hardwareItem.test(t);
   if(!upcoming.test(t)&&!common.test(t)&&!/荣耀(?:Magic|WIN|\d{3}系列)|小米\s*\d{2}\s*(?:Pro|系列)|Galaxy S\d+/i.test(t)){
-    if(!commentary.test(t)&&technology.test(t)&&
-      (launch.test(t)||/技术演示|实机演示|开源发布|实测演示|现场演示|live demonstration|demo day|launch demo|technical demo/i.test(t))&&
-      !analysisOnly.test(t.replace(/\bdeveloper conference\b/ig,'')))out.push('flash');
+    if(!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t))&&
+      (launch.test(t)||session.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
     if(concrete&&focus.test(t)&&!analysisOnly.test(t)&&!notHardware.test(t)&&!/开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
       (launchVerb.test(t)||/certificate id:|\b[a-z]{1,12}[- ]?\d{1,5}[a-z]*\b/i.test(t.replace(/20\d\d/g,''))))out.push('product');
   }
@@ -76,6 +80,7 @@ export function report(summary,sources){
     '以下均为原始线索。同一事件可能出现在多个栏目，仍需核准原始日期、来源、价格、型号和图权。线索数量不计入已审核、已入库或已发布数量。无原始日期的线索按首次发现时间留档，不进入快讯清单。','',
     ...Object.entries(summary.counts).map(([k,n])=>'- ['+k+']('+k+'.json) '+n+' 条'),'',
     '## 公开替代路径','',
+    '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条。发现日期不是上市日期。逐项核实同型号购买入口、实际标价、智能功能、市场日期及独立图权。','',
     '从公开新闻页和订阅正文提取到 '+(summary.referrals||0)+' 条[商品、众筹项目和视频直达链接](referrals.json)。这些链接仍需确认型号、日期、官方账号、价格和在售状态。','',
     '原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 '+(summary.publisher||0)+' 个，仅索引有线索的有 '+(summary.index||0)+' 个。索引和官方博客不能替代原始项目页或报价。','',
     ...sources.filter(s=>s.recovered).map(s=>'- ['+s.name+']('+s.recovered.url+') · '+(s.recovered.via==='publisher'?'发布方公开渠道':'搜索索引')+'，'+s.recovered.links+' 条链接'),'',
@@ -95,6 +100,23 @@ function clean(href,base){
     if([...u.searchParams.keys()].some(k=>/token|key|secret|email|signature|session/i.test(k)))return;
     if(u.href.length<550&&u.href!==new URL(base).href)return u.href;
   }catch{}
+}
+export function mainlandOffers(body,base){
+  const rows=new Map();
+  if(new URL(base).origin!=='https://www.dfrobot.com.cn')return [];
+  const page=body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+  for(const block of page.split(/<div\b[^>]*\bclass=["'][^"']*\bproductBlock\b[^"']*["']/i).slice(1)){
+    const attrs=block.split('>',1)[0];
+    if(!/\bdata-new=["']1["']/i.test(attrs))continue;
+    const value=Number(attrs.match(/\bdata-price=["'][￥¥]\s*(\d+(?:\.\d{1,2})?)["']/i)?.[1]);
+    if(!Number.isFinite(value)||value<=0)continue;
+    const a=block.match(/<a\b[^>]*\bhref=["'](\/?goods-\d+\.html)["'][^>]*>\s*<img\b[^>]*\balt=["']([^"']+)["']/i);
+    if(!a)continue;
+    const url=clean(a[1],base),title=html(a[2]).slice(0,180);
+    if(!url||useless(title)||common.test(title)||!/(?:智能|识别|离线|人工智能|物联网|传感器|感知|姿态|手势|雷达|机械臂|机器人|\bAI\b)/i.test(title))continue;
+    rows.set(url,{title,url,listedCNY:value,published:null});
+  }
+  return [...rows.values()];
 }
 export function parseSource(body,base,mode){
   const found=new Map();
@@ -156,7 +178,7 @@ async function scan(){
   await fs.mkdir(dir,{recursive:true});
   const previous=await read('queue/global/leads.json').catch(e=>{if(e.code==='ENOENT')return [];throw e});
   const keep=new Map(previous.map(classify).filter(x=>x.lanes.length&&(!x.published||x.published<=day)&&(Date.parse(day)-Date.parse(x.firstSeen))<=45*86400000).map(x=>[x.url,x]));
-  const coverage=[],todo=[...sources],hostTimes=new Map(),references=new Map();
+  const coverage=[],todo=[...sources],hostTimes=new Map(),references=new Map(),offers=[];
   async function worker(){
     while(todo.length){
       const s=todo.shift(),r={...s,status:'check',links:0,newLeads:0};
@@ -174,6 +196,8 @@ async function scan(){
         if(resp.status!==200){attempt.status='http-'+resp.status;continue}
         const body=resp.bytes.toString('utf8');
         if(!/html|xml|rss|atom|text\/plain/i.test(resp.headers['content-type']||'')||/captcha|just a moment|access denied|verify you are human/i.test(body.match(/<title[^>]*>([^<]+)/i)?.[1]||'')){attempt.status='restricted';continue}
+        if(route.via==='direct'&&s.catalog==='mainland')
+          for(const offer of mainlandOffers(body,resp.url))offers.push({...offer,observedOn:day,sourceUrl:resp.url});
         const items=parseSource(body,resp.url,route.mode).filter(it=>s.name!=='SEC Form D'||/^D\s+-\s+/i.test(it.title));
         if(route.via!=='index')for(const ref of referrals(body)){
           if(!references.has(ref.url))references.set(ref.url,{...ref,seenOn:day,source:s.name,sourceUrl:route.url});
@@ -206,6 +230,8 @@ async function scan(){
   for(const via of ['publisher','index'])summary[via]=coverage.filter(x=>x.recovered?.via===via).length;
   summary.remaining=coverage.length-summary.parsed-summary.publisher-summary.index;
   summary.referrals=references.size;
+  summary.mainlandOffers=offers.length;
+  if(ok)await write('mainland-offers',offers);
   if(ok)await write('referrals',[...references.values()].sort((a,b)=>a.url.localeCompare(b.url)));
   await write('coverage',{...summary,sources:coverage});
   await fs.writeFile(path.join(dir,'README.md'),report(summary,coverage));

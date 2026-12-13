@@ -47,7 +47,7 @@ permissions:
 jobs:
   merge:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     # 机器人自己合并完的提交不再触发，避免自己咬自己
     if: >-
       github.ref == 'refs/heads/main' && github.actor != 'aiva-bot' &&
@@ -82,8 +82,8 @@ jobs:
           node --input-type=module <<'JS'
           import {stageReserve} from './scripts/stage-reserve.mjs';
           const day=new Date(Date.now()+28800000).toISOString().slice(0,10);
-          // Drain up to three five-draft batches. Each call rechecks inbox and duplicate evidence.
-          for(let i=0;i<3;i++){
+          // Up to a full daily target plus overflow. Recheck duplicates every five drafts.
+          for(let i=0;i<12;i++){
             const result=await stageReserve({day});
             console.log('当批取稿',result.staged,'未取',result.skipped.length);
             if(i===0)console.log('未取原因',result.skipped.slice(0,10));

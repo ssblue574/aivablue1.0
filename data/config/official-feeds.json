@@ -1,5 +1,104 @@
 [
   {
+    "name": "DFRobot 中国新品商城",
+    "region": "CN",
+    "mode": "page",
+    "catalog": "mainland",
+    "url": "https://www.dfrobot.com.cn/category-217.html",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "中国技术现场演示",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(现场演示 OR 实机演示 OR 开发者大会) (智能体 OR 机器人 OR 软件 OR 大模型) when:3d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "中国硬件与软件发布会",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(发布会 OR 发布活动 OR 发布仪式) (智能 OR 芯片 OR 软件 OR 开源) when:3d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "中国智能新品大陆定价",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(开售 OR 首发价 OR 上市) (智能眼镜 OR 传感器 OR 智能戒指 OR 机械臂 OR 机器人) 元 when:30d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "海外品牌国行产品",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(国行 OR 中国大陆) (智能硬件 OR 智能家居 OR 助盲 OR 智能穿戴) (开售 OR 发售 OR 上市) when:30d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "北美开发者演示与发布回放",
+    "region": "US",
+    "mode": "check",
+    "url": null,
+    "search": "(\"live demo\" OR \"developer keynote\" OR \"launch event\") (AI OR robotics OR software OR hardware) when:3d",
+    "locale": "en-US&gl=US&ceid=US:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "印度技术发布实录",
+    "region": "IN",
+    "mode": "check",
+    "url": null,
+    "search": "(\"live demonstration\" OR \"launch event\" OR \"demo day\") (AI OR robots OR computing) when:3d",
+    "locale": "en-IN&gl=IN&ceid=IN:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "欧洲软件与机器人演示",
+    "region": "DE",
+    "mode": "check",
+    "url": null,
+    "search": "(\"Live-Demo\" OR Produktpräsentation) (Robotik OR Software OR KI-Modell) when:3d",
+    "locale": "de&gl=DE&ceid=DE:de",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "韩国技术发布活动",
+    "region": "KR",
+    "mode": "check",
+    "url": null,
+    "search": "(발표회 OR 시연회) (소프트웨어 OR 로봇 OR 인공지능) when:3d",
+    "locale": "ko&gl=KR&ceid=KR:ko",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "日本技术发布活动",
+    "region": "JP",
+    "mode": "check",
+    "url": null,
+    "search": "(発表会 OR 実演) (ソフトウェア OR ロボット OR センサー) when:3d",
+    "locale": "ja&gl=JP&ceid=JP:ja",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
     "name": "宇树科技",
     "region": "CN",
     "mode": "page",

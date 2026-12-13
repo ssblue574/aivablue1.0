@@ -67,6 +67,10 @@ const lookups={
 const domains={'哔哩哔哩官方账号':'bilibili.com/video','X 官方账号':'x.com','小红书':'xiaohongshu.com','Reddit 硬件社区':'reddit.com/r/hardware','YouTube 官方频道':'youtube.com/watch'};
 export function alternatives(s){
   const routes=[];
+  if(s.mode==='check'&&s.search&&s.locale){
+    const url='https://news.google.com/rss/search?q='+encodeURIComponent(s.search)+'&hl='+s.locale;
+    return {routes:[{mode:'feed',url,via:'index'}],manual:'仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据'};
+  }
   if(direct[s.name]){
     const [mode,url]=direct[s.name];
     if(url!==s.url||s.mode==='check')routes.push({mode,url,via:'publisher'});
