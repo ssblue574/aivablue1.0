@@ -81,6 +81,8 @@ jobs:
           LIMIT: ${{ steps.plan.outputs.publishLimit }}
           PENDING: ${{ steps.plan.outputs.pendingItems }}
           MIN_PENDING: ${{ steps.plan.outputs.minPending }}
+          PRODUCTS_CHECKED: ${{ steps.plan.outputs.productsChecked }}
+          PRODUCTS_BLOCKED: ${{ steps.plan.outputs.productsBlocked }}
         run: |
           {
             echo "### 日批发布 $DAY"
@@ -93,12 +95,13 @@ jobs:
             echo "| 主库与线上一致 | $SAME |"
             echo "| 当日已占用次数 / 上限 | $PUBLISHED / $LIMIT |"
             echo "| 待上线件数（门槛 ${MIN_PENDING}） | $PENDING |"
+            echo "| 新增及变更产品通过 / 阻断 | $PRODUCTS_CHECKED / $PRODUCTS_BLOCKED |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 检查部署配置
-        if: steps.plan.outputs.action == 'hold-no-hook' || steps.plan.outputs.action == 'hold-unreadable'
+        if: steps.plan.outputs.action == 'hold-no-hook' || steps.plan.outputs.action == 'hold-unreadable' || steps.plan.outputs.action == 'hold-products'
         run: |
-          echo "::error::无法确认线上版本或部署配置，延后处理"
+          echo "::error::产品复核、线上版本或部署配置异常，详见日批回执，禁止发布"
           exit 1
 
       - name: 触发部署（计入当日发布预算）
@@ -116,6 +119,10 @@ jobs:
           test -n "$NETLIFY_BUILD_HOOK"
           git diff --quiet "$RELEASE_MAIN_SHA" HEAD -- 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json'
           node scripts/daily-release.mjs --confirm-trigger
+          test "$(git rev-parse HEAD)" = "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" || {
+            echo "::error::日批预留后主库已变化，禁止触发"
+            exit 1
+          }
           if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
             --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
             if [[ "$code" == 2?? ]]; then

@@ -50,8 +50,8 @@
 ## 4. 稿子要落成文件，不是聊天附件
 
 - 成稿 = `data/inbox/<YYYY-MM-DD>-<id>.json`，一条一个文件。
-- 审批记录追加到 `data/review/approvals.json`（当前 18 条）。只能追加，不许整份覆盖，否则会抹掉历史审批。
-- 必填字段：`id` / `version` / `candidateSha256` / `approvedAt` / `approvedBy` / `admissionMode` / `channel` / `approvedFile`。产品卡用 `admissionMode: manual-pilot`，`channel: product`。
+- 新产品走逐稿自动审核。入库后 data/review/product-gates/<id>.json 保存原稿、卡片、图片指纹和运行编号。历史追溯采用当次合并提交作为依据。自动回执不代表人工签字或 A 级评级。
+- 人工审批记录只追加到 data/review/approvals.json 或 approvals.d，不改原记录。story 补丁仍须按审批规则验收。人工记录包含 id、version、candidateSha256、approvedAt、approvedBy、admissionMode、channel、approvedFile。
 - `candidateSha256` 必须用文件原始字节算：先把稿推到分支，再 `git show <sha>:<path> > /tmp/x && sha256sum /tmp/x`。不要自己重新序列化再算，差一个换行字节就会被拒（2026-12-09 Atari 卡因此被拒过一次）。
 
 ## 5. 提交与发布
@@ -69,7 +69,7 @@
 - 禁止用「盘点、待核、换线、下一轮再看」代替交付。
 - 禁止改写 `approvals.json` 里的既有记录。
 - 禁止本机下载图片，禁止提交 webp 二进制。
-- 禁止未经审批记录就入库或上线。
+- 禁止绕过对应的审核。发布前按正式站对比新增和变更产品。暂缓记录、逐件凭据、原稿、价格和图权等有异常就暂停本批。补证后需重新核验，不能把补证当作自动解除暂缓。
 - 禁止自行给任务降标（例如「本轮先盘点」）。
 
 ## 7. 回执格式

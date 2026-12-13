@@ -151,6 +151,8 @@ async function checkClassicImage(value, id, publicDir) {
 export async function validateInbox(entry, { raw, publicDir, approvals, seenIds, seenUrls, target, productImages }) {
   if (!record(entry)) throw new Error('JSON 顶层必须是单个对象');
   const { id, channel } = entry;
+  if (channel === 'product' && entry.kind !== undefined && entry.kind !== 'product')
+    throw new Error('产品稿 kind 与频道不匹配');
   if (!['product', 'intel', 'startup', 'story', 'classic', 'flash'].includes(channel)) throw new Error(`未知 channel：${channel}`);
   const issue = imagePolicyIssue(entry, { product: channel === 'product' });
   if (issue) throw new Error(issue);

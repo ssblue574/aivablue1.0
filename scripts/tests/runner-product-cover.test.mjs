@@ -133,14 +133,15 @@ syncBuiltinESMExports();
 test('actual editorial CLI accepts complete image metadata as pending runner fetch, not as a verified binary',async t=>{
   const root=await mkdtemp(join(tmpdir(),'cover-gate-'));t.after(()=>rm(root,{recursive:true,force:true}));
   const put=async(p,v)=>{ const f=join(root,p);await mkdir(dirname(f),{recursive:true});await writeFile(f,v); };
-  for(const f of ['product-image-policy','runner-product-cover','fetch-cover','gate-inbox','verify-content','inbox-validation']) {
+  for(const f of ['product-image-policy','runner-product-cover','fetch-cover','product-release','product-discovery','gate-inbox','verify-content','inbox-validation']) {
     const p='scripts/'+f+'.mjs'; await put(p,await readFile(join(repo,p)));
   }
   const officialHosts='data/config/official-hosts.json';await put(officialHosts,await readFile(join(repo,officialHosts)));
   await put(runtime,JSON.stringify({cards:[],articles:[],classics:[]}));
-  const positive=card('gate-pending-cn');
+  const identity={brand:'Fixture',model:'PT-35',brandCountry:'CN',brandOriginUrl:'https://manufacturer.com/about'};
+  const positive={...card('gate-pending-cn'),...identity};
   positive.story.chapters.forEach(c=>{c.body='公开的样例设备记录接口、尺寸、出货、显示与控制操作。'.repeat(8);});
-  const negative={...card('gate-missing-rights-cn'),story:positive.story,imageLicenseUrl:null};
+  const negative={...card('gate-missing-rights-cn'),...identity,story:positive.story,imageLicenseUrl:null};
   await put('data/inbox/ready.json',exact(positive));
   await put('data/inbox/rights-missing.json',exact(negative));
   await put('editorial-mock.mjs',`
@@ -162,7 +163,8 @@ syncBuiltinESMExports();
   assert.equal(result.status,0,result.stderr);
   const receipt=JSON.parse(await readFile(join(root,'data/inbox/last-run.json'),'utf8'));
   assert.match(result.stdout,/尚待合并运行器实取 WebP/);
-  assert.deepEqual(receipt.items.find(x=>x.file==='ready.json'),{file:'ready.json',PASS:true,reasons:[],imageVerification:'runner-fetch-pending'});
+  assert.deepEqual(receipt.items.find(x=>x.file==='ready.json'),{file:'ready.json',PASS:true,reasons:[],
+    candidateSha256:createHash('sha256').update(exact(positive)).digest('hex'),imageVerification:'runner-fetch-pending'});
   assert.match(receipt.items.find(x=>x.file==='rights-missing.json').reasons.join(''),/imageLicenseUrl/);
   assert.deepEqual(JSON.parse(await readFile(join(root,runtime),'utf8')),{cards:[],articles:[],classics:[]});
 });

@@ -269,6 +269,10 @@ async function main() {
   }));
   const productImages = await productImageIndex(PUBLIC_DIR, rt.cards);
   const approvals = await readApprovals();
+  // The gate and merge share last-run.json. Keep the current run's PASS bytes
+  // in memory before replacing that file with the final merge report.
+  const gate = process.env.AIVA_RECORD_PRODUCT_GATE === '1'
+    ? JSON.parse(await fsp.readFile(REPORT,'utf8')) : null;
 
   for (const file of files.sort()) {
     const p = path.join(INBOX, file);
@@ -511,8 +515,14 @@ async function main() {
     let version = 1;
     while (true) {
       const filename = version === 1 ? a.file : a.file.replace(/\.json$/, '-r'+version+'.json');
-      try { await fsp.link(source,path.join(doneDir,filename)); break; }
-      catch (error) { if (error.code !== 'EEXIST' || ++version > 500) throw error; }
+      try { await fsp.link(source,path.join(doneDir,filename)); }
+      catch (error) { if (error.code !== 'EEXIST' || ++version > 500) throw error; continue; }
+      if (gate && a.item?.kind === 'product') {
+        const {recordProduct} = await import('./product-release.mjs');
+        await recordProduct(a.item,path.join(doneDir,filename).split(path.sep).join('/'),
+          gate,a.file,process.env.GITHUB_RUN_ID);
+      }
+      break;
     }
     await fsp.unlink(source);
   }

@@ -9,6 +9,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { reviewProducts } from './product-release.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
 export const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
@@ -72,7 +73,7 @@ export function summarize(rt) {
       items.set(item.id.trim(), { key, value: JSON.stringify(canonicalJson(content)) });
     }
   }
-  return { items, counts: Object.fromEntries(collections.map((key) => [key, body[key].length])),
+  return { items, cards: body.cards, counts: Object.fromEntries(collections.map((key) => [key, body[key].length])),
     fp: createHash('sha256').update(JSON.stringify(canonicalJson(body))).digest('hex').slice(0, 16) };
 }
 function receiptPath(date) {
@@ -182,7 +183,7 @@ export function pendingDelta(main, live) {
 
 export async function plan({
   ctx = runContext(), now = Date.now, getLocal = readLocal, getLive = readLive,
-  getReceipt = readReceipt, save = writeReceipt, output = emit,
+  getReceipt = readReceipt, save = writeReceipt, output = emit, review = reviewProducts,
   hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK),
 } = {}) {
   const receipt = (await getReceipt(ctx.date)) || { date: ctx.date, runs: [] };
@@ -195,6 +196,7 @@ export async function plan({
   const err = remote.status === 'rejected' ? String(remote.reason?.message || remote.reason) : '';
   const same = live ? local.fp === live.fp : null;
   const pending = live ? pendingDelta(local, live) : null;
+  const products = live ? await review(local.cards, live.cards) : null;
 
   let action, method = 'none', reason;
   if (budget.left <= 0) {
@@ -212,6 +214,9 @@ export async function plan({
     action = 'no-change'; reason = '线上与主库一致';
   } else if (pending.total < MIN_PENDING_ITEMS) {
     action = 'hold-thin'; reason = '未达到 ' + MIN_PENDING_ITEMS + ' 条，继续累积';
+  } else if (products.blocked.length) {
+    action = 'hold-products';
+    reason = '产品发布复核失败，暂缓整批：' + products.blocked.map(b=>b.id+' '+b.reason).join('，');
   } else if (!hookConfigured) {
     action = 'hold-no-hook'; reason = '缺少部署 Hook，禁止推送绕行';
   } else {
@@ -224,6 +229,7 @@ export async function plan({
   receipt.runs.push({
     ...stamp(ctx), stage: action === 'verify-only' ? 'verify' : 'plan', action, method, reason,
     hookConfigured, budget, pending: pending?.per ?? null,
+    products,
     live: live?.counts ?? null, liveFp: live?.fp ?? null, ...(err ? { error: err } : {}),
     ...(observed.length ? { observedDeployIds: observed.map(({ deployId }) => deployId) } : {}),
   });
@@ -232,6 +238,7 @@ export async function plan({
   const result = { action, method, same: same ?? 'unknown', date: ctx.date, slot: ctx.slot, hookConfigured,
     mainCounts: JSON.stringify(local?.counts ?? null), liveCounts: JSON.stringify(live?.counts ?? null),
     publishedToday: budget.used, publishLimit: budget.limit, minPending: MIN_PENDING_ITEMS,
+    productsChecked: products?.checked.length ?? 'unknown', productsBlocked: products?.blocked.length ?? 'unknown',
     pendingItems: pending ? pending.total : 'unknown' };
   await output(result);
   return result;
@@ -248,7 +255,8 @@ export async function checkReceipt({
 }
 
 /** 必须在预留回执已推送后、调用 Hook 前再次校验时间和本轮资格。 */
-export async function confirmTrigger({ ctx = runContext(), getReceipt = readReceipt, now = Date.now } = {}) {
+export async function confirmTrigger({ ctx = runContext(), getReceipt = readReceipt, now = Date.now,
+  getLocal = readLocal, getLive = readLive, review = reviewProducts } = {}) {
   const receipt = await getReceipt(ctx.date);
   const last = receipt?.runs.at(-1);
   if (!inWindow(ctx, now()) || !ctx.runId || last?.runId !== ctx.runId ||
@@ -259,6 +267,13 @@ export async function confirmTrigger({ ctx = runContext(), getReceipt = readRece
       publishBudget(receipt, ctx.date).used > MAX_PUBLISHES_PER_DAY) {
     throw new Error('发布时段已过或缺少本轮有效预留，禁止触发');
   }
+  const [local,live] = await Promise.all([getLocal(),getLive()]);
+  if (local.fp !== receipt.main?.fp || live.fp !== last.liveFp ||
+      pendingDelta(local,live).total < MIN_PENDING_ITEMS) throw new Error('主库或线上版本已变化，禁止触发');
+  const products = await review(local.cards,live.cards);
+  if (!last.products || last.products.blocked.length || products.blocked.length ||
+      JSON.stringify(last.products.checked) !== JSON.stringify(products.checked) || !inWindow(ctx,now()))
+    throw new Error('产品二次复核未通过或已错过时段，禁止触发');
 }
 
 async function recordFire(action) {
@@ -308,12 +323,19 @@ async function waitForLive() {
 async function main() {
   const mode = process.argv[2] || '--plan';
   if (mode === '--plan') return plan();
+  if (mode === '--check-products') {
+    const [local,live] = await Promise.all([readLocal(),readLive()]);
+    const review = await reviewProducts(local.cards,live.cards);
+    console.log('product-release-check',JSON.stringify(review));
+    if (review.blocked.length) throw new Error('产品发布复核未通过，请按清单补证或暂缓');
+    return;
+  }
   if (mode === '--confirm-trigger') return confirmTrigger();
   if (mode === '--wait') return waitForLive();
   if (mode === '--check-receipt') return checkReceipt();
   if (mode === '--check-existing') return checkReceipt({ baseOnly: true });
   if (mode === '--record-fire') return recordFire(process.argv[3]);
-  console.error('用法：node scripts/daily-release.mjs --plan | --wait | --check-receipt | --check-existing | --record-fire');
+  console.error('用法：node scripts/daily-release.mjs --plan | --check-products | --confirm-trigger | --wait | --check-receipt | --check-existing | --record-fire');
   process.exitCode = 2;
 }
 

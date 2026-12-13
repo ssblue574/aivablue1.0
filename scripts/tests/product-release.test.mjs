@@ -1,0 +1,187 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, rm, unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { makeProof, recordProduct, reviewProducts } from '../product-release.mjs';
+import { plan, summarize } from '../daily-release.mjs';
+
+const day = '2026-12-13';
+const imageBlob = card => createHash('sha1').update('webp-' + card.id).digest('hex');
+
+// A complete synthetic product in the same shape as the archived runner drafts.
+// Keep test evidence local. None of these URLs should be probed at release time.
+function product(n = 1) {
+  const id = 'kenko-kz-dl' + (134 + n) + '-jp';
+  const model = 'KZ-DL' + (134 + n);
+  const sourceUrl = 'https://www.kenko-tokina.co.jp/imaging/camera/digitaltool/' + id + '.html';
+  const press = 'https://prtimes.jp/main/html/rd/p/' + (1593 + n).toString().padStart(9, '0') + '.000008859.html';
+  const card = {
+    id, kind: 'product', channel: 'intel', line: '海外品牌', admittedOn: day,
+    brand: 'Kenko', brandCountry: 'JP', brandOriginUrl: 'https://www.kenko-tokina.co.jp/about/corporate-overview.html',
+    market: '日本', state: '在售', name: '肯高 ' + model + ' 便携数码放大镜', model,
+    category: '便携检查工具', source: 'Kenko Tokina 日本官网', sourceUrl,
+    occurredAt: '2026-12-07', marketDate: { field: 'announcedDate', value: '2026-12-07', sourceUrl: press },
+    price: { value: 10340, currency: 'JPY', type: '日本官网含税价' }, priceSourceUrl: sourceUrl,
+    image: '/images/cards/' + id + '.webp', imageStatus: 'real',
+    imageSourceUrl: 'https://prcdn.freetls.fastly.net/release_image/8859/' + (1593 + n) + '/' + model + '.jpg',
+    imageCredit: 'Kenko Tokina，产品新闻图片，仅供编辑报道。', imageLicenseUrl: 'https://prtimes.jp/main/html/kiyaku',
+    gist: '两人可以通过屏幕观察同一枚邮票。', risk: '拍摄仅支持十倍。', gap: '未实测续航。',
+    features: ['屏幕取景', '拍照记录', '显示刻度'],
+    specs: ['倍率', '屏幕', '照明', '记录'].map((label, i) => ({ label, value: ['10 倍', '液晶', 'LED', '照片'][i] })),
+    story: {
+      brandLine: '肯高 · 桌边观察', opening: '纸张边缘有一条细线。',
+      chapters: ['观察', '拍摄', '照明', '收纳'].map((title, i) => ({
+        kicker: '0' + (i + 1), title,
+        body: ('测试' + title + '。把邮票放到镜头下，调整屏幕的角度，让两位观察者一起核对纸边的纹理。').repeat(5),
+        facts: [{ label: '项目', value: title }, { label: '型号', value: model }],
+      })),
+    },
+  };
+  const { image, admittedOn, ...shared } = card;
+  const draft = {
+    ...shared, channel: 'product', title: '观察邮票的细节', coverMode: 'runner', imageAssetPageUrl: press,
+    verifiedSources: [sourceUrl, press, 'https://www.itmedia.co.jp/pcuser/' + id + '.html'],
+  };
+  const raw = Buffer.from(JSON.stringify(draft, null, 2) + '\r\n');
+  const archive = 'data/inbox/done/2026-12/' + day + '-' + id + '.json';
+  return { card, archive, raw };
+}
+
+async function fixture(t) {
+  const root = await mkdtemp(path.join(tmpdir(), 'aiva-product-release-'));
+  t.after(async () => {
+    assert.equal(path.dirname(root), path.resolve(tmpdir()));
+    assert.match(path.basename(root), /^aiva-product-release-[A-Za-z0-9]+$/);
+    await rm(root, { recursive: true, force: true });
+  });
+  const write = async (file, value) => {
+    const dest = path.join(root, file);
+    await mkdir(path.dirname(dest), { recursive: true });
+    await writeFile(dest, Buffer.isBuffer(value) ? value : JSON.stringify(value));
+  };
+  const record = async ({ card, archive, raw }) => {
+    await write(archive, raw);
+    const proof = makeProof(card, archive, raw, imageBlob(card), { runId: '12345' });
+    await write('data/review/product-gates/' + card.id + '.json', proof);
+    return card;
+  };
+  const review = (cards, live = [], readImageBlob = async card => imageBlob(card)) =>
+    reviewProducts(cards, live, { root, readImageBlob });
+  return { root, record, review, write };
+}
+
+function expectBlocked(result, id) {
+  assert.deepEqual(result.blocked.map(x => x.id), [id]);
+  assert.equal(typeof result.blocked[0].reason, 'string');
+  assert.ok(result.blocked[0].reason.trim());
+}
+
+test('自动签发要求真实 PASS、相同原稿和本地 WebP，禁止覆盖或换图', async t => {
+  const { root, write } = await fixture(t);
+  const { card, archive, raw } = product();
+  const image = 'copy-of-hardwaremind-ai---global-decision-platform (3)/public' + card.image;
+  const file = path.basename(archive);
+  await write(archive, raw);
+  await write(image, Buffer.from('RIFF....WEBPfixture'));
+  const row = { file, PASS: true, candidateSha256: createHash('sha256').update(raw).digest('hex') };
+  const issue = (change = {}, dry = false) => recordProduct(card, archive, { dry, items: [{ ...row, ...change }] }, file, '123', root);
+  await assert.rejects(issue({}, true), /审核通过/);
+  await assert.rejects(issue({ PASS: false }), /审核通过/);
+  await assert.rejects(issue({ candidateSha256: '0'.repeat(64) }), /审核通过/);
+  await issue();
+  await assert.rejects(issue(), { code: 'EEXIST' });
+  assert.deepEqual(await reviewProducts([card], [], { root }), { checked: [card.id], blocked: [] });
+  await write(image, Buffer.from('RIFF....WEBPchanged'));
+  expectBlocked(await reviewProducts([card], [], { root }), card.id);
+  await unlink(path.join(root, image));
+  expectBlocked(await reviewProducts([card], [], { root }), card.id);
+});
+
+test('新增产品的归档、卡片和图片均匹配，允许带修订后缀的原件', async t => {
+  const { record, review } = await fixture(t);
+  const data = product();
+  data.archive = data.archive.replace('.json', '-sources-r2.json');
+  const card = await record(data);
+  const result = await review([card]);
+  assert.deepEqual(result.checked, [card.id]);
+  assert.deepEqual(result.blocked, []);
+});
+
+test('新增产品只有原稿没有校验凭证，不能随整库上线', async t => {
+  const { review, write } = await fixture(t);
+  const { card, archive, raw } = product();
+  await write(archive, raw);
+  expectBlocked(await review([card]), card.id);
+});
+
+test('未变的历史产品不追溯凭证，新经典条目不占用产品审核', async t => {
+  const { review } = await fixture(t);
+  const old = { id: 'legacy-jp', kind: 'product', channel: 'intel', name: '历史卡片' };
+  const result = await review([{ ...old }, { id: 'museum', kind: 'classic' }], [old]);
+  assert.deepEqual(result.checked, []);
+  assert.deepEqual(result.blocked, []);
+});
+
+test('同 ID 修改为另一个有效价格，原凭证不能沿用', async t => {
+  const { review, record } = await fixture(t);
+  const card = await record(product());
+  const changed = { ...card, price: { ...card.price, value: card.price.value + 100 } };
+  expectBlocked(await review([changed], [card]), card.id);
+});
+
+test('站内图路径不变但 Git 图片对象已被替换，必须阻止发布', async t => {
+  const { review, record } = await fixture(t);
+  const card = await record(product());
+  expectBlocked(await review([card], [], async () => 'b'.repeat(40)), card.id);
+});
+
+test('原稿语义不变但原始字节改变，凭证失效', async t => {
+  const { review, record, write } = await fixture(t);
+  const data = product();
+  await record(data);
+  const edited = Buffer.from(data.raw.toString('utf8').trimEnd() + '\n');
+  assert.deepEqual(JSON.parse(edited), JSON.parse(data.raw));
+  await write(data.archive, edited);
+  expectBlocked(await review([data.card]), data.card.id);
+});
+
+test('凭证存在但归档缺失，返回该卡的阻止原因', async t => {
+  const { root, review, record } = await fixture(t);
+  const data = product();
+  await record(data);
+  await unlink(path.join(root, data.archive));
+  expectBlocked(await review([data.card]), data.card.id);
+});
+
+test('即使凭证完全匹配，暂缓清单中的产品仍须拦截，其他产品不受牵连', async t => {
+  const { review, record, write } = await fixture(t);
+  const good = await record(product(1));
+  const held = await record(product(2));
+  await write('data/review/holds/2026-12-12.json', { items: [{ id: held.id }] });
+  expectBlocked(await review([good, held]), held.id);
+});
+
+test('达到发布件数仍须整批通过，十张合格产品不能夹带一张无证据产品', async t => {
+  const { review, record } = await fixture(t);
+  const cards = await Promise.all(Array.from({ length: 10 }, (_, i) => record(product(i + 1))));
+  const bad = product(11).card;
+  const snapshot = values => summarize({ cards: values, articles: [], classics: [] });
+  async function decide(values) {
+    const receipt = { date: day, runs: [] };
+    const decision = await plan({
+      ctx: { date: day, slot: 'BJ-21', runId: '12345', attempt: '1' },
+      now: () => Date.parse(day + 'T21:03:00+08:00'),
+      getLocal: async () => snapshot(values), getLive: async () => snapshot([]),
+      getReceipt: async () => receipt, save: async () => {}, output: async () => {},
+      hookConfigured: true, review,
+    });
+    return { decision, receipt };
+  }
+  assert.equal((await decide(cards)).decision.action, 'trigger');
+  const { decision, receipt } = await decide([...cards, bad]);
+  assert.equal(decision.action, 'hold-products');
+  assert.equal(decision.method, 'none');
+  assert.ok(!receipt.runs.some(r => r.action === 'trigger'));
+});

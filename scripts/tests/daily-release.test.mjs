@@ -10,7 +10,7 @@ const morning = Date.parse(day + 'T01:00:00Z');
 const repo = new URL('../../', import.meta.url);
 const yaml = await readFile(new URL('.github/workflows/daily-release.yml', repo), 'utf8');
 const push = await readFile(new URL('scripts/daily-release-push.sh', repo), 'utf8');
-const snapshot = ids => summarize({ cards: ids.map(id => ({ id })), articles: [], classics: [] });
+const snapshot = ids => summarize({ cards: ids.map(id => ({ id, kind: 'classic' })), articles: [], classics: [] });
 const previous = { stage: 'plan', action: 'no-change', slot: 'BJ-21', runId: '99', attempt: '1' };
 
 const fired = (extra = {}) => ({ ...previous, stage: 'fire', action: 'hook', ...extra });
@@ -63,8 +63,13 @@ test('满 10 个 ID 才发，未满、缺 Hook、线上不可读不发布', asyn
 
 test('预留后中断或响应未知，本时段不可再次发布，跨时段前二次校验', async () => {
   const { receipt } = await runPlan({items: 11});
-  const opts = {ctx: baseContext, getReceipt: async () => receipt};
+  const opts = {ctx: baseContext, getReceipt: async () => receipt,
+    getLocal: async () => snapshot(Array.from({length:11},(_,i)=>'c'+i)),getLive:async()=>snapshot(['c0'])};
   await confirmTrigger({...opts, now: () => morning});
+  await assert.rejects(confirmTrigger({...opts, now:()=>morning,
+    getLive:async()=>snapshot(['other'])}),/线上版本已变化/);
+  await assert.rejects(confirmTrigger({...opts, now:()=>morning,
+    review:async()=>({checked:[],blocked:[{id:'changed'}]})}),/二次复核/);
   await assert.rejects(confirmTrigger({...opts, now: () => morning+3600000}), /禁止/);
   for (const runs of [receipt.runs, [fired({ slot:'BJ-09', action:'dispatch-unknown' })]]) {
     assert.equal((await runPlan({runs, items: 11})).decision.action, 'slot-used');

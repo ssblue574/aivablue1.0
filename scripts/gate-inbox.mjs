@@ -12,6 +12,8 @@
  */
 
 import fsp from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { productPolicyIssue, heldIds } from './product-release.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imagePolicyIssue, productImageIndex } from './product-image-policy.mjs';
@@ -99,15 +101,17 @@ async function main() {
   );
 
   const files = await listInbox();
+  const held = await heldIds(repo);
   const seen = new Set();
   const productImages = await productImageIndex(root, runtime.cards);
   const cache = new Map();
   const items = [];
 
   for (const file of files) {
-    let data;
+    let data, bytes;
     try {
-      data = JSON.parse(await fsp.readFile(file, 'utf8'));
+      bytes = await fsp.readFile(file);
+      data = JSON.parse(bytes);
     } catch (error) {
       await quarantine(file, [`稿子不是合法 JSON：${error.message}`]);
       items.push({ file: path.basename(file), id: null, PASS: false, reasons: [`不是合法 JSON：${error.message}`] });
@@ -121,6 +125,14 @@ async function main() {
         continue;
       }
       const target = targets.get(entry.id)?.entry;
+      if (held.has(entry.id)) {
+        reasons.push('该 ID 暂缓发布，先核实补证并解除暂缓');
+        continue;
+      }
+      if (entry.channel === 'product') {
+        const issue = productPolicyIssue(entry);
+        if (issue) { reasons.push(issue); continue; }
+      }
       const effective = entry.channel === 'story' && target ? { ...target, ...entry } : entry;
       const type = schemaType(entry, target);
       // 所有类别都要有图：合并器 build() 对任何渠道都要求 imageSourceUrl，「无图不合并」
@@ -158,6 +170,7 @@ async function main() {
       const imagePending = list.some(usesRunnerProductCover);
       console.log(`PASS ${path.basename(file)}${imagePending ? ' :: 图源资料合格，尚待合并运行器实取 WebP' : ''}`);
       items.push({ file: path.basename(file), PASS: true, reasons: [],
+        candidateSha256: createHash('sha256').update(bytes).digest('hex'),
         ...(imagePending ? { imageVerification: 'runner-fetch-pending' } : {}) });
     }
   }

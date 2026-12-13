@@ -17,6 +17,8 @@ on:
       - 'data/queue/reserve/*/*.json'
       - '.github/workflows/merge-inbox.yml'
       - 'scripts/gate-inbox.mjs'
+      - 'scripts/product-release.mjs'
+      - 'data/review/holds/*.json'
       - 'scripts/stage-approved-inbox.mjs'
       - 'scripts/library-to-inbox.mjs'
       - 'scripts/supply-report.mjs'
@@ -97,6 +99,8 @@ jobs:
 
       - name: Merge inbox
         if: steps.inbox.outputs.count != '0' && steps.gate.outputs.left != '0'
+        env:
+          AIVA_RECORD_PRODUCT_GATE: '1'
         run: node scripts/merge-inbox.mjs
 
       - name: 逐线核对实际入库与正式站可见数
@@ -104,11 +108,12 @@ jobs:
         run: node scripts/supply-report.mjs --write
 
       - name: Commit and push
-        if: always()
+        if: success()
         run: |
           set -euo pipefail
           git config user.name "aiva-bot"
           git config user.email "aiva-bot@users.noreply.github.com"
+          git add -A -- data/review/product-gates
           git add -A -- data/inbox data/backup data/library 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json' 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/images/cards'
           if git diff --cached --quiet; then
             echo "没有变更，跳过提交"
@@ -127,3 +132,6 @@ jobs:
           done
           echo "::error::push 连续失败，本次合并未入库"
           exit 1
+
+      - name: 对照线上只读检查待发产品（不触发发布）
+        run: node scripts/daily-release.mjs --check-products
