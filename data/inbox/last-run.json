@@ -1,21 +1,44 @@
 {
-  "at": "2026-12-13T16:12:28.035+08:00",
-  "accepted": 1,
-  "cards": 1,
+  "at": "2026-12-13T16:21:19.893+08:00",
+  "accepted": 18,
+  "cards": 13,
   "articles": 0,
   "rejected": 0,
   "skipped": 0,
   "acceptedIds": [
-    "seeed-wio-tracker-l2-100026809-us"
+    "classic-804e377b33b8cd55",
+    "classic-8948dfe558467c97",
+    "classic-eca13628e2cc3b8d",
+    "classic-mariner-2-venus-flyby-19621214",
+    "classic-x48b-first-flight-20070720",
+    "honor-600-pro-cn",
+    "honor-700-pro-cn",
+    "honor-magic-v6-cn",
+    "honor-magic8-pro-air-cn",
+    "honor-magic9-pro-max-cn",
+    "honor-magic9-super-power-cn",
+    "honor-power-cn",
+    "honor-robot-phone-cn",
+    "honor-win-rt2-cn",
+    "honor-win-turbo2-cn",
+    "honor-win2-depl-cn",
+    "honor-x70-pro-max-cn",
+    "honor-x80-pro-max-cn"
   ],
   "storyPatches": 0,
   "classicPatches": 0,
   "rejectedDetail": [],
-  "pendingCovers": 0,
-  "pendingCoverDetail": [],
+  "pendingCovers": 1,
+  "pendingCoverDetail": [
+    {
+      "file": "2026-12-13-honor-700s-cn.json",
+      "id": "honor-700s-cn",
+      "reason": "合并运行器抓图失败：产品图指纹重复，已用于 honor-700-pro-cn"
+    }
+  ],
   "totals": {
-    "cards": 233,
+    "cards": 251,
     "articles": 74,
-    "classics": 69
+    "classics": 74
   }
 }
