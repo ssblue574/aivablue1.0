@@ -1,0 +1,22 @@
+name: sync-lib2
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-lib2.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉取脚本并提交
+        run: |
+          set -euo pipefail
+          curl -fsSL https://aka.doubaocdn.com/s/pOwleqn2dG -o scripts/library-to-inbox.mjs
+          node --check scripts/library-to-inbox.mjs
+          git config user.name aiva-bot
+          git config user.email bot@aiva.local
+          git add scripts/library-to-inbox.mjs
+          git commit -m "fix: 稿库转待审前先查运行库，已在库的 id 不再重复转 [skip netlify]"
+          git push origin HEAD:main
