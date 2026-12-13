@@ -1,13 +1,32 @@
 import { useEffect, useState } from 'react';
+import { withArchive, withSupplements } from '../data/editorialSupplements';
 import { newestFirst, recentArticles, uniqueById, type EditorialRuntime, type RuntimeArticle } from '../data/editorialRuntime';
 
 let cached: EditorialRuntime | undefined;
 let pending: Promise<EditorialRuntime> | undefined;
 
+async function readSupplements(path: string): Promise<unknown> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
+    try {
+        const response = await fetch(path, { cache: 'no-store', signal: controller.signal });
+        return response.ok && response.headers.get('content-type')?.includes('application/json')
+            ? await response.json() : undefined;
+    } catch {
+        // This file is optional. An older deployment still has the full original catalog.
+        return undefined;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 function readRuntime() {
     if (cached) return Promise.resolve(cached);
-    pending ??= fetch('/editorial-runtime.json', { cache: 'no-store' })
-        .then(async response => {
+    pending ??= Promise.all([
+        fetch('/editorial-runtime.json', { cache: 'no-store' }),
+        readSupplements('/editorial-supplements.json'),
+        readSupplements('/editorial-archive.json'),
+    ]).then(async ([response, supplements, archive]) => {
             if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
                 throw new Error('Editorial data unavailable');
             }
@@ -15,8 +34,8 @@ function readRuntime() {
             if (!Array.isArray(data?.cards) || !Array.isArray(data.articles) || !Array.isArray(data.classics)) {
                 throw new Error('Editorial data is incomplete');
             }
-            cached = data;
-            return data;
+            cached = withSupplements(await withArchive(data, archive), supplements);
+            return cached;
         })
         .finally(() => { pending = undefined; });
     return pending;

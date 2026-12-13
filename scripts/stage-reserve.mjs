@@ -2,6 +2,7 @@
 // Copy today's fully written reserve drafts into the ordinary inbox. All source,
 // image and admission checks downstream still run. This command never publishes.
 import fs from 'node:fs/promises';
+import { assertEditorial } from './editorial-policy.mjs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -41,6 +42,7 @@ export function checkDraft(x, day, cfg) {
   if (product ? !['科技','海外品牌','国货自有'].includes(x.line) : x.line !== (classic ? '精选' : '资讯')) {
     throw Error('频道与产线不符');
   }
+  assertEditorial(x,day,cfg);
   const yearOnly = classic && typeof x.occurredAt === 'string' && /^[1-9]\d{3}$/.test(x.occurredAt);
   if ((!yearOnly && !validDate(x.occurredAt)) || x.occurredAt > day) throw Error('事件日期无效或尚未发生');
   const limit = cfg.limits?.maxAgeDays?.[x.channel] ?? { product:30, intel:3, flash:2, startup:45 }[x.channel];

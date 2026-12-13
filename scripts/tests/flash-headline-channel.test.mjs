@@ -18,7 +18,7 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['product-image-policy.mjs', 'runner-product-cover.mjs', 'merge-inbox.mjs', 'inbox-validation.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
+    for (const file of ['editorial-policy.mjs', 'product-image-policy.mjs', 'runner-product-cover.mjs', 'merge-inbox.mjs', 'inbox-validation.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     const fixture = { cards: [], articles: [], classics: [] };
     writeFileSync(rt, JSON.stringify(fixture));
     const make = (id, overrides = {}) => {
@@ -81,7 +81,7 @@ test('the actual content gate measures 79 and 80 after paragraph rendering, not 
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['product-image-policy.mjs', 'runner-product-cover.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs']) {
+    for (const file of ['editorial-policy.mjs', 'product-image-policy.mjs', 'runner-product-cover.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs']) {
       cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     }
     writeFileSync(path.join(publicDir, 'editorial-runtime.json'), JSON.stringify({ cards: [], articles: [], classics: [] }));
@@ -106,35 +106,38 @@ test('the actual content gate measures 79 and 80 after paragraph rendering, not 
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
 
-test('one 80-character flash passes the full gate and merge with three distinct fixture sources', () => {
+for (const active of [false,true]) test('one 80-character flash passes the full gate and merge with three distinct fixture sources, launch policy '+active, () => {
   const tmp = mkdtempSync(path.join(tmpdir(), 'aiva-flash-full-'));
   const publicDir = path.join(tmp, APP, 'public');
   const inbox = path.join(tmp, 'data/inbox');
   const sourceNames = ['organizer.alpha-fixture.com', 'desk.beta-fixture.net', 'journal.gamma-fixture.org'];
+  const day = new Date(Date.now()+8*3600000).toISOString().slice(0,10);
   try {
     mkdirSync(path.join(publicDir, 'images/cards'), { recursive: true });
     mkdirSync(path.join(tmp, 'scripts'));
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['product-image-policy.mjs', 'runner-product-cover.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs', 'merge-inbox.mjs']) {
+    for (const file of ['editorial-policy.mjs', 'product-image-policy.mjs', 'runner-product-cover.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs', 'merge-inbox.mjs']) {
       cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     }
     writeFileSync(path.join(publicDir, 'editorial-runtime.json'), '{"cards":[],"articles":[],"classics":[]}');
+    if (active) writeFileSync(path.join(tmp,'data/config/capacity.json'),JSON.stringify({editorialPolicy:{activeFrom:day}}));
     writeFileSync(path.join(tmp, 'fixture-net.cjs'), [
       "const dns = require('node:dns/promises'), https = require('node:https');",
       "const {EventEmitter} = require('node:events'), {Readable} = require('node:stream');",
       "const {syncBuiltinESMExports} = require('node:module');",
       "const hosts = " + JSON.stringify(sourceNames) + ";",
       "const stories = [",
-      "'主办运营团队登记会场议程展示专题公开日程工作记录详细内容和参与者安排',",
+      "'设备开发团队在专题发布会上现场演示了机器设备，主办运营团队登记会场议程工作记录及参与者安排',",
       "'报道编辑实地观察新的测试设备结构标签启动流程登记处和场内使用情况',",
       "'独立期刊围绕标准演进梳理工业协议测量方法历史来源验证限制条件以及兼容范围'",
       "];",
       "dns.lookup = async host => { if (!hosts.includes(host)) throw Error('unexpected fixture host'); return [{address:'8.8.8.8',family:4}]; };",
       "https.get = (url, options, callback) => {",
       "  const i = hosts.indexOf(url.hostname); if (i < 0) throw Error('unexpected request');",
-      "  const res = Readable.from([Buffer.from('<article>' + stories[i].repeat(10) + '</article>')]);",
+      "  const player = '<video src=\"https://organizer.alpha-fixture.com/talk.mp4\"></video>';",
+      "  const res = Readable.from([Buffer.from('<article>' + stories[i].repeat(10) + player + '</article>')]);",
       "  res.statusCode = 200; res.headers = {'content-type':'text/html; charset=utf-8'};",
       "  callback(res); return new EventEmitter();",
       "};",
@@ -150,6 +153,8 @@ test('one 80-character flash passes the full gate and merge with three distinct 
       occurredAt:'2026-11-12', source:'模拟主办方', sourceUrl:urls[0], verifiedSources:urls, content:body,
       image, imageSourceUrl:urls[0] + '/cover.webp',
     };
+    if (active) Object.assign(draft,{occurredAt:day,title:'新型机器设备技术发布会现场演示',eventName:'机器设备技术发布会',
+      launch:true,eventSourceUrl:urls[0],video:{url:urls[0],source:'组织方',title:'实机演示',occurredAt:day}});
     writeFileSync(path.join(inbox, id+'.json'), JSON.stringify(draft));
     const gate = execFileSync(process.execPath, ['--require', './fixture-net.cjs', 'scripts/gate-inbox.mjs'], {cwd:tmp,encoding:'utf8'});
     assert.match(gate, /1 通过 \/ 0 退回/);
@@ -159,6 +164,16 @@ test('one 80-character flash passes the full gate and merge with three distinct 
     const runtime = JSON.parse(readFileSync(path.join(publicDir, 'editorial-runtime.json')));
     assert.equal(runtime.cards.length, 0);
     assert.deepEqual(runtime.articles.map(a => [a.id,a.kind,a.locales.zh.body[0].text]), [[id,'flash',body]]);
+    if (active) {
+      for (const key of ['launch','eventName','eventSourceUrl','verifiedSources','video'])
+        assert.deepEqual(runtime.articles[0][key],draft[key]);
+      const checker = path.join(APP,'scripts/check-editorial-runtime.mjs');
+      cpSync(checker,path.join(tmp,checker));
+      execFileSync(process.execPath,[checker],{cwd:tmp});
+      delete runtime.articles[0].launch;
+      writeFileSync(path.join(publicDir,'editorial-runtime.json'),JSON.stringify(runtime));
+      assert.throws(()=>execFileSync(process.execPath,[checker],{cwd:tmp,stdio:'pipe'}));
+    }
   } finally { rmSync(tmp, { recursive:true, force:true }); }
 });
 

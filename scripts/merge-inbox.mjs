@@ -13,6 +13,7 @@
  */
 
 import fs from 'node:fs';
+import { applies, assertEditorial, assertReceipt, editorialFields } from './editorial-policy.mjs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -273,6 +274,8 @@ async function main() {
   // in memory before replacing that file with the final merge report.
   const gate = process.env.AIVA_RECORD_PRODUCT_GATE === '1'
     ? JSON.parse(await fsp.readFile(REPORT,'utf8')) : null;
+  const admittedOn=today();
+  let receipt=gate;
 
   for (const file of files.sort()) {
     const p = path.join(INBOX, file);
@@ -292,6 +295,13 @@ async function main() {
     }
 
     try {
+      assertEditorial(entry,admittedOn);
+      if (applies(entry,admittedOn)) {
+        if (entry.channel === 'product' && (!gate || !/^\d+$/.test(process.env.GITHUB_RUN_ID ?? '')))
+          throw Error('新产品必须记录自动审核凭据');
+        receipt ??= JSON.parse(await fsp.readFile(REPORT,'utf8'));
+        assertReceipt(entry,admittedOn,receipt,file,payload);
+      }
       if (entry?.channel === 'product') {
         const {productEvidenceIssues} = await import('./verify-content.mjs');
         const issues = productEvidenceIssues(entry);
@@ -419,6 +429,7 @@ async function main() {
         : null;
       const item = await build(cover ? { ...entry, image: cover.image, imageSourceUrl:cover.imageSourceUrl,
         imageStatus: entry.imageStatus ?? 'real' } : entry);
+      Object.assign(item,editorialFields(entry,admittedOn));
       if (cover) {
         cover.dest = await storeRunnerProductCover(PUBLIC_DIR, cover.image, cover.bytes)
           .catch(e => { throw new Error('合并运行器保存图片失败：' + e.message); });
@@ -473,7 +484,6 @@ async function main() {
   const newClassics = accepted.filter((a) => a.kind === 'classic-new').map((a) => a.item);
 
   // Keep the original event date. Count new records once on the actual Beijing admission day.
-  const admittedOn=today();
   for (const item of [...newCards,...newArticles,...newClassics]) item.admittedOn=admittedOn;
   rt.cards = [...newCards, ...newClassics, ...rt.cards];
   rt.articles = [...newArticles, ...rt.articles];

@@ -737,7 +737,7 @@ const AppContent: React.FC = () => {
               <Route path="/search" element={<SiteSearchView query={submittedDiscoveryQuery} runtime={editorial} error={runtimeError} lang={lang} legacyMilestoneIds={legacyMilestoneIds} />} />
               <Route path="/cards" element={<Navigate to="/products" replace />} />
               <Route path="/cards/:slug" element={<LegacyCardDetailRoute lang={lang} />} />
-              <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} articles={editorial?.articles} />} />
+              <Route path="/keynote" element={<KeynoteView t={t} keynotes={keynoteItems} articles={editorial?.articles} standaloneVideos={editorial?.standaloneVideos} />} />
               <Route path="/lab" element={<LabView t={t} lang={lang} />} />
               <Route path="/community" element={
                 <CommunityView t={t} posts={communityPosts} products={products}

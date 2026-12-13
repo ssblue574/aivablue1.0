@@ -1,0 +1,959 @@
+{
+  "version": 1,
+  "notes": "平台行按板块来源，S 编号按来源追踪表。地区是采集入口，不推断品牌国别。check 仅按型号联网核验或需授权，禁止批采绕过限制。",
+  "sources": [
+    {
+      "name": "FCC",
+      "region": "US",
+      "mode": "check",
+      "url": "https://www.fcc.gov/oet/ea/fccid",
+      "platformRows": [
+        5
+      ],
+      "tracking": [
+        "S01"
+      ]
+    },
+    {
+      "name": "工信部",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.miit.gov.cn/",
+      "platformRows": [
+        6
+      ],
+      "tracking": [
+        "S02"
+      ]
+    },
+    {
+      "name": "CCC",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://cx.cnca.cn/",
+      "platformRows": [
+        7
+      ],
+      "tracking": [
+        "S03"
+      ]
+    },
+    {
+      "name": "品牌官方渠道",
+      "region": "Global",
+      "mode": "check",
+      "url": null,
+      "platformRows": [
+        8,
+        20,
+        38,
+        61
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "PR Newswire",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.prnewswire.com/rss/consumer-technology-latest-news/consumer-technology-latest-news-list.rss",
+      "platformRows": [
+        9
+      ],
+      "tracking": [
+        "S06"
+      ]
+    },
+    {
+      "name": "Business Wire",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.businesswire.com/newsroom",
+      "platformRows": [
+        10
+      ],
+      "tracking": [
+        "S06"
+      ]
+    },
+    {
+      "name": "Kickstarter",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.kickstarter.com/discover/categories/technology",
+      "platformRows": [
+        11,
+        62
+      ],
+      "tracking": [
+        "S08"
+      ]
+    },
+    {
+      "name": "Indiegogo",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.indiegogo.com/explore/tech-innovation",
+      "platformRows": [
+        12,
+        63
+      ],
+      "tracking": [
+        "S09"
+      ]
+    },
+    {
+      "name": "BackerKit",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.backerkit.com/discover",
+      "platformRows": [
+        13
+      ],
+      "tracking": [
+        "S10"
+      ]
+    },
+    {
+      "name": "Product Hunt",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.producthunt.com/feed",
+      "platformRows": [
+        14,
+        64
+      ],
+      "tracking": [
+        "S19"
+      ]
+    },
+    {
+      "name": "Gadgets & Wearables",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://gadgetsandwearables.com/feed/",
+      "platformRows": [
+        15
+      ],
+      "tracking": [
+        "S12"
+      ]
+    },
+    {
+      "name": "Smart Home Compared",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://smarthomecompared.com/",
+      "platformRows": [
+        16
+      ],
+      "tracking": [
+        "S11"
+      ]
+    },
+    {
+      "name": "IT之家",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.ithome.com/rss/",
+      "platformRows": [
+        17,
+        50
+      ],
+      "tracking": [
+        "S13"
+      ]
+    },
+    {
+      "name": "少数派",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://sspai.com/feed",
+      "platformRows": [
+        18,
+        51
+      ],
+      "tracking": [
+        "S14"
+      ]
+    },
+    {
+      "name": "什么值得买",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://post.smzdm.com/",
+      "platformRows": [
+        19
+      ],
+      "tracking": [
+        "S15"
+      ]
+    },
+    {
+      "name": "京东自营",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.jd.com/",
+      "platformRows": [
+        21
+      ],
+      "tracking": []
+    },
+    {
+      "name": "天猫国际",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.tmall.hk/",
+      "platformRows": [
+        22
+      ],
+      "tracking": []
+    },
+    {
+      "name": "农业农村部",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.moa.gov.cn/xw/",
+      "platformRows": [
+        23,
+        57
+      ],
+      "tracking": [
+        "S25"
+      ]
+    },
+    {
+      "name": "国际农机展",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.camf.com.cn/",
+      "platformRows": [
+        24,
+        29
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "CES / Eureka Park",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.ces.tech/",
+      "platformRows": [
+        25,
+        66
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "MWC",
+      "region": "ES",
+      "mode": "page",
+      "url": "https://www.mwcbarcelona.com/",
+      "platformRows": [
+        26
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "COMPUTEX",
+      "region": "TW",
+      "mode": "page",
+      "url": "https://www.computextaipei.com.tw/",
+      "platformRows": [
+        27
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "IFA",
+      "region": "DE",
+      "mode": "page",
+      "url": "https://www.ifa-berlin.com/",
+      "platformRows": [
+        28
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "EIMA",
+      "region": "IT",
+      "mode": "page",
+      "url": "https://www.eima.it/en/",
+      "platformRows": [
+        30
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "SIA",
+      "region": "FR",
+      "mode": "page",
+      "url": "https://www.salon-agriculture.com/",
+      "platformRows": [
+        31
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "AGRITECHNICA",
+      "region": "DE",
+      "mode": "page",
+      "url": "https://www.agritechnica.com/en/",
+      "platformRows": [
+        32
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "PlayStation",
+      "region": "JP",
+      "mode": "page",
+      "url": "https://www.playstation.com/en-us/state-of-play/",
+      "platformRows": [
+        33
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Amazon Devices",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.aboutamazon.com/news/devices",
+      "platformRows": [
+        34
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Snap Partner Summit",
+      "region": "US",
+      "mode": "page",
+      "url": "https://newsroom.snap.com/",
+      "platformRows": [
+        35
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Samsung Unpacked",
+      "region": "KR",
+      "mode": "feed",
+      "url": "https://news.samsung.com/global/feed",
+      "platformRows": [
+        36
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Nintendo Direct",
+      "region": "JP",
+      "mode": "page",
+      "url": "https://www.nintendo.com/us/nintendo-direct/",
+      "platformRows": [
+        37
+      ],
+      "tracking": []
+    },
+    {
+      "name": "小米",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.mi.com/",
+      "platformRows": [
+        39
+      ],
+      "tracking": [
+        "S07"
+      ]
+    },
+    {
+      "name": "华为",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://consumer.huawei.com/cn/press/",
+      "platformRows": [
+        39
+      ],
+      "tracking": [
+        "S07"
+      ]
+    },
+    {
+      "name": "TechCrunch",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://techcrunch.com/feed/",
+      "platformRows": [
+        40,
+        68
+      ],
+      "tracking": []
+    },
+    {
+      "name": "The Verge",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "platformRows": [
+        41
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Engadget",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://www.engadget.com/rss.xml",
+      "platformRows": [
+        42
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Ars Technica",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "platformRows": [
+        43
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Wareable",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://www.wareable.com/feed",
+      "platformRows": [
+        44
+      ],
+      "tracking": []
+    },
+    {
+      "name": "The Robot Report",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://www.therobotreport.com/feed/",
+      "platformRows": [
+        45,
+        72
+      ],
+      "tracking": []
+    },
+    {
+      "name": "IEEE Spectrum",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "platformRows": [
+        46
+      ],
+      "tracking": []
+    },
+    {
+      "name": "AgFunder News",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://agfundernews.com/feed",
+      "platformRows": [
+        47,
+        71
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Farm Progress",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.farmprogress.com/technology",
+      "platformRows": [
+        48
+      ],
+      "tracking": [
+        "S16"
+      ]
+    },
+    {
+      "name": "36氪",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://36kr.com/feed",
+      "platformRows": [
+        49,
+        77
+      ],
+      "tracking": []
+    },
+    {
+      "name": "爱范儿",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.ifanr.com/feed",
+      "platformRows": [
+        52
+      ],
+      "tracking": []
+    },
+    {
+      "name": "钛媒体",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.tmtpost.com/rss.xml",
+      "platformRows": [
+        53
+      ],
+      "tracking": []
+    },
+    {
+      "name": "极客公园",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.geekpark.net/rss",
+      "platformRows": [
+        54
+      ],
+      "tracking": []
+    },
+    {
+      "name": "机器之心",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.jiqizhixin.com/",
+      "platformRows": [
+        55
+      ],
+      "tracking": []
+    },
+    {
+      "name": "量子位",
+      "region": "CN",
+      "mode": "feed",
+      "url": "https://www.qbitai.com/feed",
+      "platformRows": [
+        56
+      ],
+      "tracking": []
+    },
+    {
+      "name": "农民日报",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.farmer.com.cn/",
+      "platformRows": [
+        58
+      ],
+      "tracking": []
+    },
+    {
+      "name": "IDC",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://www.idc.com/resource-center/press-releases/",
+      "platformRows": [
+        59
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Counterpoint",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://counterpointresearch.com/en/insights",
+      "platformRows": [
+        60
+      ],
+      "tracking": []
+    },
+    {
+      "name": "YC",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.ycombinator.com/companies",
+      "platformRows": [
+        65
+      ],
+      "tracking": []
+    },
+    {
+      "name": "SEC Form D",
+      "region": "US",
+      "mode": "check",
+      "url": "https://www.sec.gov/edgar/search/",
+      "platformRows": [
+        67
+      ],
+      "tracking": []
+    },
+    {
+      "name": "StrictlyVC",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.strictlyvc.com/",
+      "platformRows": [
+        68
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Crunchbase",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://www.crunchbase.com/",
+      "platformRows": [
+        69
+      ],
+      "tracking": []
+    },
+    {
+      "name": "Dealroom",
+      "region": "EU",
+      "mode": "check",
+      "url": "https://dealroom.co/",
+      "platformRows": [
+        70
+      ],
+      "tracking": []
+    },
+    {
+      "name": "IT桔子",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.itjuzi.com/",
+      "platformRows": [
+        73
+      ],
+      "tracking": []
+    },
+    {
+      "name": "企名片",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.qimingpian.com/",
+      "platformRows": [
+        74
+      ],
+      "tracking": []
+    },
+    {
+      "name": "企查查",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.qcc.com/",
+      "platformRows": [
+        75
+      ],
+      "tracking": []
+    },
+    {
+      "name": "天眼查",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.tianyancha.com/",
+      "platformRows": [
+        76
+      ],
+      "tracking": []
+    },
+    {
+      "name": "欧盟 CE",
+      "region": "EU",
+      "mode": "check",
+      "url": "https://europa.eu/youreurope/business/product-requirements/labels-markings/ce-marking/",
+      "platformRows": [],
+      "tracking": [
+        "S04"
+      ]
+    },
+    {
+      "name": "Reddit 硬件社区",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://www.reddit.com/r/hardware/",
+      "platformRows": [],
+      "tracking": [
+        "S17"
+      ]
+    },
+    {
+      "name": "Show HN",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://news.ycombinator.com/showrss",
+      "platformRows": [],
+      "tracking": [
+        "S18"
+      ]
+    },
+    {
+      "name": "X 官方账号",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://x.com/",
+      "platformRows": [],
+      "tracking": [
+        "S20"
+      ]
+    },
+    {
+      "name": "哔哩哔哩官方账号",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.bilibili.com/",
+      "platformRows": [
+        39
+      ],
+      "tracking": [
+        "S21"
+      ]
+    },
+    {
+      "name": "小红书",
+      "region": "CN",
+      "mode": "check",
+      "url": "https://www.xiaohongshu.com/",
+      "platformRows": [],
+      "tracking": [
+        "S22"
+      ]
+    },
+    {
+      "name": "海关总署",
+      "region": "CN",
+      "mode": "page",
+      "url": "https://www.customs.gov.cn/",
+      "platformRows": [],
+      "tracking": [
+        "S24"
+      ]
+    },
+    {
+      "name": "National Farm Machinery Show",
+      "region": "US",
+      "mode": "page",
+      "url": "https://farmmachineryshow.org/",
+      "platformRows": [
+        24
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "Agrishow",
+      "region": "BR",
+      "mode": "page",
+      "url": "https://www.agrishow.com.br/",
+      "platformRows": [
+        24
+      ],
+      "tracking": [
+        "S23"
+      ]
+    },
+    {
+      "name": "YouTube 官方频道",
+      "region": "Global",
+      "mode": "check",
+      "url": "https://www.youtube.com/",
+      "platformRows": [
+        38
+      ],
+      "tracking": [
+        "S07"
+      ]
+    },
+    {
+      "name": "Google I/O",
+      "region": "US",
+      "mode": "page",
+      "url": "https://io.google/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "Apple 发布会",
+      "region": "US",
+      "mode": "page",
+      "url": "https://www.apple.com.cn/apple-events/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://openai.com/news/rss.xml",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "NVIDIA",
+      "region": "US",
+      "mode": "feed",
+      "url": "https://blogs.nvidia.com/feed/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "Microsoft Build",
+      "region": "US",
+      "mode": "page",
+      "url": "https://build.microsoft.com/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "Google DeepMind",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "LG Newsroom",
+      "region": "KR",
+      "mode": "feed",
+      "url": "https://www.lgnewsroom.com/feed/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "Bosch",
+      "region": "DE",
+      "mode": "page",
+      "url": "https://www.bosch-presse.de/pressportal/de/en/",
+      "platformRows": [
+        8,
+        38
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "Tech in Asia",
+      "region": "SG",
+      "mode": "feed",
+      "url": "https://www.techinasia.com/feed",
+      "platformRows": [],
+      "tracking": []
+    },
+    {
+      "name": "YourStory",
+      "region": "IN",
+      "mode": "feed",
+      "url": "https://yourstory.com/feed",
+      "platformRows": [],
+      "tracking": []
+    },
+    {
+      "name": "TechCabal",
+      "region": "NG",
+      "mode": "feed",
+      "url": "https://techcabal.com/feed/",
+      "platformRows": [],
+      "tracking": []
+    },
+    {
+      "name": "Canaltech",
+      "region": "BR",
+      "mode": "feed",
+      "url": "https://canaltech.com.br/rss/",
+      "platformRows": [],
+      "tracking": []
+    },
+    {
+      "name": "TechAU",
+      "region": "AU",
+      "mode": "feed",
+      "url": "https://techau.com.au/feed/",
+      "platformRows": [],
+      "tracking": []
+    },
+    {
+      "name": "Home Assistant",
+      "region": "Global",
+      "mode": "feed",
+      "url": "https://www.home-assistant.io/atom.xml",
+      "platformRows": [
+        8
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "Matter 智能家居认证",
+      "region": "Global",
+      "mode": "page",
+      "url": "https://csa-iot.org/csa-iot_products/",
+      "platformRows": [
+        8
+      ],
+      "tracking": [
+        "S05"
+      ]
+    },
+    {
+      "name": "Robotics & Automation News",
+      "region": "UK",
+      "mode": "feed",
+      "url": "https://roboticsandautomationnews.com/feed/",
+      "platformRows": [],
+      "tracking": []
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createHash, randomUUID } from 'node:crypto';
+import { applies, assertEditorial, verifyEditorial, signalsFor } from './editorial-policy.mjs';
 import { lookup } from 'node:dns/promises';
 import { readFileSync } from 'node:fs';
 import { lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises';
@@ -251,6 +252,7 @@ async function probe(input) {
       }
       const normalized = plain.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
       return { result: chars >= 200 ? 'pass' : 'too-short', status, chars, finalUrl: url.href,
+        signals: signalsFor(html,plain,url),
         assetLinks: coverMetadata(html, url.href), canonical: canonicalFrom(html, url), hash: createHash('sha256').update(normalized).digest('hex'), normalized };
     }
     return failed('redirect-error', null, '重定向过多');
@@ -303,7 +305,12 @@ export async function probeWithRetry(input,request=probe,pause=ms=>new Promise(r
 }
 
 export async function sources(entry, { probeSource = probeWithRetry, cache = new Map(), min = minSourcesFor(entry.channel),
-  newProduct = false } = {}) {
+  newProduct = false, policyDay, policyConfig } = {}) {
+  const active = applies(entry,policyDay,policyConfig);
+  if (active) {
+    try { assertEditorial(entry,policyDay,policyConfig); }
+    catch (e) { return { pass:false, distinctReadable:0, required:min, urls:[], reason:e.message }; }
+  }
   if (newProduct || entry.channel === 'product') min = Math.max(3, min);
   else if (entry.channel === 'intel') min = Math.max(2, min);
   const candidates = sourceLinks(entry);
@@ -323,7 +330,7 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
       return cache.get(url.href);
     }));
     for (let i = 0; i < checked.length; i++) {
-      const { normalized, hash, assetLinks, ...details } = checked[i];
+      const { normalized, hash, assetLinks, signals, ...details } = checked[i];
       const input = group[i].href;
       let duplicateOf;
       if (details.result === 'pass') {
@@ -369,7 +376,18 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
         reason: '官方渲染图未与厂商原页公开的分享图匹配。原页资源：'+(observed.join('、')||'无') };
     }
   }
-  return { pass: accepted.length >= min, distinctReadable: accepted.length, required: min, urls: results };
+  let count = accepted.length;
+  if (active) {
+    if (entry.channel === 'product') {
+      // Supplemental shop and mainland price pages cannot replace independent reporting.
+      const skip = new Set([entry.chinaPrice.sourceUrl,...entry.purchaseLinks.map(link=>link.url)].map(s=>normalizeUrl(s)?.href));
+      for (const url of [entry.sourceUrl,entry.priceSourceUrl]) skip.delete(normalizeUrl(url)?.href);
+      count = accepted.filter(row=>!skip.has(row.input)).length;
+    }
+    try { await verifyEditorial(entry,policyDay,url=>cache.get(normalizeUrl(url)?.href),policyConfig); }
+    catch (e) { return { pass:false, distinctReadable:count, required:min, urls:results, reason:e.message }; }
+  }
+  return { pass: count >= min, distinctReadable: count, required: min, urls: results };
 }
 
 export async function image(entry, root, { product = category(entry) === 'product', productImages } = {}) {
@@ -513,6 +531,7 @@ export function dedupe(entry, targets, seen) {
 }
 
 async function main() {
+  const policyDay = new Date(Date.now()+8*3600000).toISOString().slice(0,10);
   const files = await inputs(process.argv.slice(2));
   const root = await publicRoot();
   const runtime = JSON.parse(await readFile(path.join(root, 'editorial-runtime.json'), 'utf8'));
@@ -533,7 +552,7 @@ async function main() {
       (entry.channel === 'intel' && entry.kind === 'product' && !entry.title && !entry.content));
     const newProduct = type === 'product' && !target;
     const newIntel = type === 'article' && effective.channel === 'intel' && !target;
-    const [A, B] = await Promise.all([sources(effective, { cache, newProduct }), image(effective, root, { product, productImages })]);
+    const [A, B] = await Promise.all([sources(effective, { cache, newProduct, policyDay }), image(effective, root, { product, productImages })]);
     const C = schema(effective, type, { newProduct, newIntel });
     const D = dedupe(entry, targets, seen);
     if (text(entry.id)) seen.add(entry.id);

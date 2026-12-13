@@ -13,6 +13,7 @@
 
 import fsp from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { assertEditorial } from './editorial-policy.mjs';
 import { productPolicyIssue, heldIds } from './product-release.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -92,6 +93,7 @@ function explain(gates) {
 }
 
 async function main() {
+  const policyDay = beijingNow().slice(0,10);
   const root = await publicRoot();
   const runtime = JSON.parse(await fsp.readFile(path.join(root, 'editorial-runtime.json'), 'utf8'));
   const targets = new Map(
@@ -133,6 +135,8 @@ async function main() {
         const issue = productPolicyIssue(entry);
         if (issue) { reasons.push(issue); continue; }
       }
+      try { assertEditorial(entry,policyDay); }
+      catch (err) { reasons.push(err.message); continue; }
       const effective = entry.channel === 'story' && target ? { ...target, ...entry } : entry;
       const type = schemaType(entry, target);
       // 所有类别都要有图：合并器 build() 对任何渠道都要求 imageSourceUrl，「无图不合并」
@@ -143,7 +147,7 @@ async function main() {
         : null;
       const newProduct = type === 'product' && !target;
       const newIntel = type === 'article' && effective.channel === 'intel' && !target;
-      const [A, B] = await Promise.all([sources(effective, { cache, newProduct }),
+      const [A, B] = await Promise.all([sources(effective, { cache, newProduct, policyDay }),
         deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
           ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
           : imageBeforeMerge(effective, root))]);
@@ -178,6 +182,7 @@ async function main() {
   const passed = items.filter((i) => i.PASS).length;
   const rejected = items.length - passed;
   const receipt = {
+    policyDay,
     at: beijingNow(),
     dry,
     total: items.length,

@@ -1,0 +1,50 @@
+name: global-scan
+on:
+  schedule:
+    - cron: '3 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/global-scan.yml'
+      - 'scripts/global-scan.mjs'
+      - 'scripts/source-fallbacks.mjs'
+      - 'scripts/fetch-cover.mjs'
+      - 'data/config/global-sources.json'
+      - 'data/config/queue-sources.json'
+      - 'data/config/official-feeds.json'
+
+permissions:
+  contents: write
+concurrency:
+  group: global-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/tests/global-scan.test.mjs
+      - name: 逐入口核对公开订阅及可访问替代页
+        run: node scripts/global-scan.mjs
+      - name: 仅保存发现队列和采集覆盖报告
+        run: |
+          set -euo pipefail
+          git config user.name aiva-bot
+          git config user.email aiva-bot@users.noreply.github.com
+          git add -- data/queue/global
+          git diff --cached --quiet && exit 0
+          git commit -m 'queue: 更新全球线索及来源可用性 [skip netlify]'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1

@@ -6,6 +6,7 @@ import { isDeepStrictEqual as equal } from 'node:util';
 import { discoveryOf } from './product-discovery.mjs';
 import { runtimeState } from './inbox-validation.mjs';
 import { schema } from './verify-content.mjs';
+import { assertEditorial, assertReceipt, editorialFields } from './editorial-policy.mjs';
 
 const publicDir = 'copy-of-hardwaremind-ai---global-decision-platform (3)/public';
 const directory = 'data/review/product-gates';
@@ -66,6 +67,9 @@ export function makeProof(card, archive, raw, imageBlob, provenance) {
   assert(entry.id === card.id && card.kind === 'product','原稿与产品 ID 或类别不一致');
   const problem = productPolicyIssue(entry);
   assert(!problem, problem);
+  assertEditorial(entry,card.admittedOn);
+  for (const [key, value] of Object.entries(editorialFields(entry,card.admittedOn)))
+    assert(equal(card[key],value), '新稿证据与运行库不一致：'+key);
   const result = schema(entry,'product',{newProduct:true});
   assert(result.pass,result.issues.join('；'));
   for (const field of ['name','source','sourceUrl','price','priceSourceUrl','market','imageLicenseUrl','imageCredit',
@@ -83,6 +87,7 @@ export function makeProof(card, archive, raw, imageBlob, provenance) {
 export async function recordProduct(card, archive, gate, file, runId, root=process.cwd()) {
   const raw = await readFile(path.join(root,archive));
   const row = gate?.items?.find(x=>x.file === file);
+  assertReceipt(JSON.parse(raw),card.admittedOn,gate,file,raw);
   assert(gate?.dry === false && row?.PASS === true && row.candidateSha256 === sha(raw),
     '缺少本次原稿完全一致的自动审核通过记录：'+card.id);
   assert(!(await heldIds(root)).has(card.id), '暂缓产品尚未解除：'+card.id);

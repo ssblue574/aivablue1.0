@@ -25,6 +25,8 @@ on:
       - 'scripts/supply-report.mjs'
       - 'scripts/stage-reserve.mjs'
       - 'scripts/receive-drafts.mjs'
+      - 'scripts/repair-cards.mjs'
+      - 'scripts/editorial-policy.mjs'
       - 'scripts/runner-product-cover.mjs'
       - 'data/review/approvals.json'
   workflow_run:
@@ -117,6 +119,9 @@ jobs:
           AIVA_RECORD_PRODUCT_GATE: '1'
         run: node scripts/merge-inbox.mjs
 
+      - name: 逐栏盘点存量缺项并核实补证
+        run: node scripts/repair-cards.mjs --write
+
       - name: 逐线核对实际入库与正式站可见数
         if: always()
         run: node scripts/supply-report.mjs --write
@@ -131,6 +136,8 @@ jobs:
             if [ -d "$dir" ]; then git add -- "$dir"; fi
           done
           git add -A -- data/review/product-gates
+          git add -- data/review/card-gaps.json 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-supplements.json'
+          if [ -d data/review/card-repairs ]; then git add -- data/review/card-repairs; fi
           git add -A -- data/inbox data/backup data/library 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json' 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/images/cards'
           if git diff --cached --quiet; then
             echo "没有变更，跳过提交"

@@ -133,7 +133,7 @@ syncBuiltinESMExports();
 test('actual editorial CLI accepts complete image metadata as pending runner fetch, not as a verified binary',async t=>{
   const root=await mkdtemp(join(tmpdir(),'cover-gate-'));t.after(()=>rm(root,{recursive:true,force:true}));
   const put=async(p,v)=>{ const f=join(root,p);await mkdir(dirname(f),{recursive:true});await writeFile(f,v); };
-  for(const f of ['product-image-policy','runner-product-cover','fetch-cover','product-release','product-discovery','gate-inbox','verify-content','inbox-validation']) {
+  for(const f of ['editorial-policy', 'product-image-policy','runner-product-cover','fetch-cover','product-release','product-discovery','gate-inbox','verify-content','inbox-validation']) {
     const p='scripts/'+f+'.mjs'; await put(p,await readFile(join(repo,p)));
   }
   const officialHosts='data/config/official-hosts.json';await put(officialHosts,await readFile(join(repo,officialHosts)));

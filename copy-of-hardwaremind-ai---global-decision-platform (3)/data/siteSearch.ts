@@ -26,7 +26,7 @@ export function scoreSiteSearch(query: string, item: SearchFields): number {
 
 export const scoreProductSearch = (card: RuntimeCard, query: string) => scoreSiteSearch(query, {
     title: card.name, id: card.id, lead: card.gist,
-    metadata: [card.source, card.category, card.market, ...((card.specs ?? []).filter(spec => /型号|model|sku/i.test(spec.label)).map(spec => spec.value))],
+    metadata: [card.brand, card.model, card.source, card.category, card.market, ...((card.specs ?? []).filter(spec => /型号|model|sku/i.test(spec.label)).map(spec => spec.value))],
 });
 
 export function searchPublishedSite(runtime: EditorialRuntime, query: string, legacyMilestoneIds = new Set<string>()) {

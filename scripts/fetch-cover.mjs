@@ -61,8 +61,9 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
         method, signal, agent: false, family, autoSelectFamily: false,
         lookup: (_hostname, _options, cb) => cb(null, address, family),
         headers: {
-          'User-Agent': 'AivaCoverVerifier/1.0',
-          Accept: kind === 'image' ? 'image/jpeg,image/png,image/webp,image/gif' : 'text/html,application/xhtml+xml',
+          'User-Agent': kind === 'feed' ? 'AivaNewsReader/1.0 (+https://aivablue.netlify.app/)' : 'AivaCoverVerifier/1.0',
+          Accept: kind === 'feed' ? 'application/rss+xml,application/atom+xml,application/xml,text/xml,text/html,application/xhtml+xml' :
+            kind === 'image' ? 'image/jpeg,image/png,image/webp,image/gif' : 'text/html,application/xhtml+xml',
           'Accept-Encoding': 'identity',
         },
       }, res => {

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { assertEditorial, editorialFields } from '../../scripts/editorial-policy.mjs';
 import { readFileSync } from 'node:fs';
 
 const { cards, articles, classics, ...extra } = JSON.parse(readFileSync(new URL('../public/editorial-runtime.json', import.meta.url)));
@@ -14,6 +15,12 @@ function admissionFields(record) {
     assert.ok(hasText(day) && /^\d{4}-\d{2}-\d{2}$/.test(day)
         && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day, record.id);
     return ['admittedOn'];
+}
+function policyFields(record) {
+    if (!['product','flash'].includes(record.kind)) return [];
+    const draft = { ...record, channel: record.kind, title: record.locales?.zh?.title, lead: record.locales?.zh?.lead };
+    assertEditorial(draft,record.admittedOn);
+    return Object.keys(editorialFields(draft,record.admittedOn));
 }
 function productFields(card) {
     if (card.kind !== 'product' || !Object.hasOwn(card, 'admittedOn')) return [];
@@ -61,7 +68,7 @@ for (const card of cards) {
     const optionalCardFields = ['marketDate', 'specs', 'channels', 'story', 'imageCredit', 'imageSourceUrl', 'imageLicenseUrl', 'imageRights', 'imageCaption', 'line'].filter(key => Object.hasOwn(card, key));
     keys(card, ['id', 'name', 'gist', 'source', 'sourceUrl', 'occurredAt', 'channel', 'kind', 'category',
         'image', 'imageStatus', 'market', 'price', 'state', 'risk', 'gap',
-        ...optionalCardFields, ...admissionFields(card), ...productFields(card)].join(' '), card.id);
+        ...optionalCardFields, ...admissionFields(card), ...productFields(card), ...policyFields(card)].join(' '), card.id);
     if (Object.hasOwn(card, 'specs')) {
         assert.ok(Array.isArray(card.specs) && card.specs.length > 0, card.id);
         for (const spec of card.specs) {
@@ -122,7 +129,7 @@ for (const article of articles) {
         assert.ok(['flash', 'headline'].includes(article.kind) && article.channel === 'intel', `${article.id}: unexpected article kind/channel`);
     }
     for (const key of optional) assert.ok(hasText(article[key]) && article[key].trim(), `${article.id} 的 ${key} 为空`);
-    keys(article, ['id', 'channel', 'occurredAt', 'displayDate', 'source', 'sourceUrl', 'locales', 'image', 'imageStatus', ...optional, ...['imageCredit', 'imageSourceUrl', 'imageLicenseUrl'].filter(key => Object.hasOwn(article, key)), ...(Object.hasOwn(article, 'kind') ? ['kind'] : [])].join(' '), article.id);
+    keys(article, ['id', 'channel', 'occurredAt', 'displayDate', 'source', 'sourceUrl', 'locales', 'image', 'imageStatus', ...optional, ...policyFields(article), ...['imageCredit', 'imageSourceUrl', 'imageLicenseUrl'].filter(key => Object.hasOwn(article, key)), ...(Object.hasOwn(article, 'kind') ? ['kind'] : [])].join(' '), article.id);
     checkImage(article);
     assert.ok(article.id && ['startup', 'intel'].includes(article.channel), article.id);
     assert.ok([article.occurredAt, article.displayDate, article.source].every(hasText) && nullableText(article.sourceUrl), article.id);

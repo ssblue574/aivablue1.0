@@ -1,6 +1,7 @@
 import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { displayPrice, marketDateLabel, newestFirst, sourceLink, verifiedMarketLabel, type RuntimeCard } from '../data/editorialRuntime';
 import { canSpotlightDiscovery, compareDiscoveryDates, discoveryEventDate } from '../data/discoveryCatalog';
+import { buyingOptions, isWebLink, mainlandPriceLabel, validPrice } from '../data/editorialSupplements';
 import './DetailLayout.css';
 import { ArrowLeft } from 'lucide-react';
 import './DiscoveryGrid.css';
@@ -1456,12 +1457,19 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     const story = card.story;
     const storySpecs = (card.specs ?? []).filter(spec => Boolean(productFact(spec.label) && productFact(spec.value)));
     const storyChannels = (card.channels ?? []).filter(channel => Boolean(productFact(channel.name)));
+    const offers = buyingOptions(card);
+    const chinaPrice = !isClassic && validPrice(card.chinaPrice) ? card.chinaPrice : undefined;
     const heroFacts: [string, string][] = [];
-    if (!isClassic && card.price) heroFacts.push(['价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
+    const model = productFact(card.model);
+    if (!isClassic && model) heroFacts.push(['型号', model]);
+    if (chinaPrice) heroFacts.push([mainlandPriceLabel(chinaPrice), '¥' + chinaPrice.value.toLocaleString('zh-CN')]);
+    if (!isClassic && card.price && (!chinaPrice || card.price.currency !== 'CNY')) {
+        heroFacts.push([chinaPrice ? '原市场价格' : '价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
+    }
     const stateFact = productFact(card.state);
     if (!isClassic && stateFact) heroFacts.push(['状态', stateFact]);
     const marketFact = verifiedMarketLabel(card.market);
-    if (!isClassic && marketFact) heroFacts.push(['市场', marketFact]);
+    if (!isClassic && marketFact) heroFacts.push([chinaPrice ? '原市场' : '市场', marketFact]);
     if (kind) heroFacts.push(['类别', kind]);
     if (marketDate) heroFacts.push([marketDateLabel(marketDate.field), marketDate.value]);
     const photoCredit = isClassic && physicalImage === `/images/cards/${card.id}.webp` ? classicPhotoCredits[card.id] : undefined;
@@ -1475,7 +1483,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
             <header className="story-hero">
                 <div className="story-brandline">
                     <span className="story-brand">AIVA</span>
-                    <span>{story?.brandLine ?? ([publisher, productFact(card.category)].filter(Boolean).join(' · ') || 'AIVA')}</span>
+                    <span>{story?.brandLine ?? ([productFact(card.brand) ?? publisher, productFact(card.category)].filter(Boolean).join(' · ') || 'AIVA')}</span>
                 </div>
                 <div className="story-hero-grid">
                     <figure className="credited-image">
@@ -1487,7 +1495,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                         {card.imageStatus === 'fallback' && <span className="story-shot-label">示意图</span>}
                         {physicalImage && card.imageStatus === 'official-render' && <OfficialRenderBadge />}
                     </div>
-                    {physicalImage && <ImageCreditLine status={card.imageStatus} credit={card.imageCredit} licenseUrl={card.imageLicenseUrl} />}
+                    {physicalImage && !photoCredit && <ImageCreditLine status={card.imageStatus} credit={card.imageCredit} licenseUrl={card.imageLicenseUrl} />}
                     </figure>
                     <div className="story-intro">
                         <h1>{card.name}</h1>
@@ -1496,6 +1504,14 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                             {heroFacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                         </dl>}
                         {card.occurredAt && <p className="story-stamp">记录日期 {card.occurredAt}</p>}
+                        {!isClassic && card.price && isWebLink(card.priceSourceUrl) && <a className="detail-source text-sm"
+                            href={card.priceSourceUrl} target="_blank" rel="noreferrer">原稿标价出处 ↗</a>}
+                        {chinaPrice && <div className="mt-2 text-sm">
+                            <a className="detail-source" href={chinaPrice.sourceUrl} target="_blank" rel="noreferrer">
+                                大陆价格出处 · {chinaPrice.checkedOn} 核对 ↗
+                            </a>
+                            <p className="mt-1 opacity-75">实际成交价以商家结算页为准。</p>
+                        </div>}
                     </div>
                 </div>
             </header>
@@ -1523,10 +1539,9 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                 <dl>{storySpecs.map(spec => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
                 {source && <a className="detail-source" href={source} target="_blank" rel="noreferrer">规格出处：{publisher ?? '原始来源'} ↗</a>}
             </section>}
-            {storyChannels.length > 0 && <section className="story-channels">
+            {!isClassic && storyChannels.length > 0 && <section className="story-channels">
                 <div className="story-channels-head">
-                    <span>购买渠道</span>
-                    <h2>同一台机器，差在哪儿。</h2>
+                    <h2>渠道对比</h2>
                 </div>
                 <div className="story-channel-table">
                     <div className="story-channel-row is-head">
@@ -1534,9 +1549,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                     </div>
                     {storyChannels.map((channel, index) => <div className="story-channel-row" key={`${channel.name}-${index}`}>
                         <span className="story-channel-name">
-                            {channel.url
-                                ? <a href={channel.url} target="_blank" rel="noreferrer">{channel.name} ↗</a>
-                                : channel.name}
+                            {channel.name}
                             {(channel.kind || channel.region) && <em>{[channel.kind, channel.region].filter(Boolean).join(' · ')}</em>}
                         </span>
                         <span className="story-channel-price">{productFact(channel.price) ?? '未披露'}</span>
@@ -1565,6 +1578,18 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                     )}
                     <span>{item.name}</span>
                 </Link></li>)}</ul>
+            </section>}
+            {offers.length > 0 && <section aria-label="购买渠道" className="mt-8 border-t border-current/15 pt-6">
+                <h2 className="text-xl font-bold">购买渠道</h2>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {offers.map(offer => <li key={offer.url}>
+                        <a href={offer.url} target="_blank" rel="noopener noreferrer"
+                            className="flex h-full items-center justify-between gap-3 rounded-xl border border-current/20 px-4 py-3 hover:bg-zinc-500/10">
+                            <span className="min-w-0 break-words font-medium">{offer.name}</span>
+                            <span className="shrink-0 text-sm">{offer.market} ↗</span>
+                        </a>
+                    </li>)}
+                </ul>
             </section>}
         </article>
     );

@@ -2,6 +2,10 @@ export type Paragraph = { kind: 'paragraph'; text: string };
 export type Figure = { kind: 'figure'; svg: string; caption: string };
 
 export type CardImageStatus = 'real' | 'official-render' | 'fallback';
+export type ChinaPrice = { value: number; currency: 'CNY'; sourceUrl: string; checkedOn: string; type?: string };
+export type PurchaseLink = { name: string; url: string; market: string };
+export type LaunchVideo = { url: string; title: string; source: string; occurredAt: string };
+export type StandaloneVideo = LaunchVideo & { sourceUrl: string; summary: string };
 
 export function hasPublishedImage(status?: CardImageStatus) {
     return status === 'real' || status === 'official-render';
@@ -11,6 +15,13 @@ export type RuntimeArticle = {
     id: string;
     channel: 'startup' | 'intel';
     kind?: 'flash' | 'headline';
+    launch?: boolean;
+    video?: LaunchVideo;
+    founded?: string;
+    location?: string;
+    customerType?: string;
+    stage?: string;
+    gap?: string;
     occurredAt: string;
     displayDate: string;
     image: string;
@@ -75,6 +86,11 @@ export type CardStory = {
 
 export type RuntimeCard = {
     id: string;
+    brand?: string;
+    model?: string;
+    priceSourceUrl?: string;
+    chinaPrice?: ChinaPrice;
+    purchaseLinks?: PurchaseLink[];
     name: string;
     gist: string;
     specs?: CardSpec[];
@@ -98,7 +114,12 @@ export type RuntimeCard = {
     gap: string;
 };
 
-export type EditorialRuntime = { cards: RuntimeCard[]; articles: RuntimeArticle[]; classics: RuntimeCard[] };
+export type EditorialRuntime = {
+    cards: RuntimeCard[];
+    articles: RuntimeArticle[];
+    classics: RuntimeCard[];
+    standaloneVideos?: StandaloneVideo[];
+};
 
 /**
  * 详情页取卡：产品和高亮卡优先，经典回顾（kind=classic）单独兜底。

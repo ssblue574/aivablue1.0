@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
 import { classicHasDetail, displayPrice, hasPublishedImage, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
 import { OfficialRenderBadge } from './OfficialRenderImage';
+import { preferredPrice } from '../data/editorialSupplements';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import './HomeCard.css';
 
@@ -47,7 +48,7 @@ export function mapProductCard(card: RuntimeCard) {
     return {
         id: card.id, section: 'discovery' as const, title: card.name, desc: card.gist, card,
         badge: card.occurredAt ?? '日期待核', category: card.category ?? '硬件产品',
-        brand: card.source ?? '来源待核', image: card.image, imageStatus: card.imageStatus,
+        brand: card.brand?.trim() || card.source || '来源待核', image: card.image, imageStatus: card.imageStatus,
     };
 }
 
@@ -130,14 +131,14 @@ export function HomeCard(props: HomeCardProps) {
 
     if (rail) {
         const railMetadata = Array.from(new Set([realMetadata(item.card?.category), market ?? credit, date].filter(Boolean)));
-        const railPrice = item.card && item.card.kind !== 'classic' ? item.card.price : null;
+        const railPrice = item.card && item.card.kind !== 'classic' ? preferredPrice(item.card) : null;
         const symbol: Record<string, string> = { CNY: '¥', USD: '$', EUR: '€', JPY: 'JP¥', SEK: 'kr ', GBP: '£' };
         const priceLine = railPrice && (
             <p data-product-price="" className="flex min-w-0 items-baseline gap-1.5">
                 <span className="truncate text-[13px] font-bold leading-tight tabular-nums text-violet-700 dark:text-violet-300">
                     {symbol[railPrice.currency ?? ''] ?? (railPrice.currency ? railPrice.currency + ' ' : '')}{railPrice.value.toLocaleString('zh-CN')}
                 </span>
-                <span className="shrink-0 text-[10px] font-normal text-zinc-500 dark:text-zinc-400">{railPrice.type ?? '参考价'}</span>
+                <span className="truncate text-[10px] font-normal text-zinc-500 dark:text-zinc-400">{railPrice.type ?? '参考价'}</span>
             </p>
         );
         return (
@@ -181,7 +182,7 @@ export function HomeCard(props: HomeCardProps) {
                             : <span className="shrink-0">日期待核</span>}
                     </p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] sm:text-sm">
-                        {card.price && <span data-product-price="" className="font-semibold tabular-nums">{displayPrice(card.price)}</span>}
+                    {preferredPrice(card) && <span data-product-price="" className="font-semibold tabular-nums">{displayPrice(preferredPrice(card))}</span>}
                         <span data-product-state="" className="rounded bg-violet-50 px-1.5 py-0.5 text-violet-800 dark:bg-violet-950 dark:text-violet-200">
                             {card.state ?? '未核实'}
                         </span>
@@ -248,7 +249,7 @@ export function RuntimeCardFacts({ card }: { card: RuntimeCard }) {
         <>
             <dl className="space-y-2">
                 {card.market && <div><dt className="font-semibold">地区</dt><dd>{card.market}</dd></div>}
-                {card.kind !== 'classic' && <div><dt className="font-semibold">价格</dt><dd>{displayPrice(card.price)}</dd></div>}
+                {card.kind !== 'classic' && <div><dt className="font-semibold">价格</dt><dd>{displayPrice(preferredPrice(card))}</dd></div>}
                 {card.category && <div><dt className="font-semibold">类别</dt><dd>{card.category}</dd></div>}
                 <div><dt className="font-semibold">状态</dt><dd>{card.state ?? '未核实'}</dd></div>
                 <div><dt className="font-semibold">风险</dt><dd>{card.risk}</dd></div>

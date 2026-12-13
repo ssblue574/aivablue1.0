@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { assertEditorial, assertReceipt, editorialFields, signalsFor } from '../editorial-policy.mjs';
+import { checkDraft } from '../stage-reserve.mjs';
+import { sources } from '../verify-content.mjs';
+
+const day = '2026-12-14', old = '2026-12-13';
+const cfg = {editorialPolicy:{activeFrom:day}};
+const price = 'https://store.fixture.cn/buy/ax12', official = 'https://maker.fixture.org/products/ax12';
+const event = 'https://maker.fixture.org/events/winter', watch = 'https://www.youtube.com/watch?v=abcdefghijk';
+const press = 'https://journal.fixture.net/ax12', review = 'https://reports.fixture.cn/ax12';
+const product = () => ({
+  kind:'product', line:'科技', channel:'product', name:'AX-12 便携光谱仪', category:'光谱分析仪', model:'AX-12',
+  occurredAt:old, priceSourceUrl:official, sourceUrl:official, imageLicenseUrl:'https://maker.fixture.org/press/terms',
+  verifiedSources:[official,press,review,price], smartFeature:'借助本地识别模型自动判断样品类型', smartSourceUrl:official,
+  chinaPrice:{value:1299,currency:'CNY',type:'在售价',checkedOn:old,sourceUrl:price},
+  purchaseLinks:[{name:'官方商城',market:'中国大陆',url:price}],
+});
+const flash = () => ({
+  kind:'flash', channel:'flash', title:'研究团队现场演示新型光谱分析技术', lead:'现场完成识别演示',
+  line:'资讯', launch:true, occurredAt:old, eventName:'光谱仪技术演示会', eventSourceUrl:event,
+  sourceUrl:event, verifiedSources:[event,watch], video:{url:watch,title:'光谱仪操作演示',source:'研发团队',occurredAt:old},
+});
+const validate = draft => assertEditorial(draft,day,cfg);
+const probe = (draft,overrides={}) => sources(draft,{policyDay:day,policyConfig:cfg,newProduct:draft.channel==='product',
+  probeSource:async u=>{
+    const text = overrides[u.href] ?? ({
+      [official]:'AX-12 模型识别样品并自动分析光谱', [price]:'AX-12 中国大陆售价 1,299 元 加入购物车',
+      [event]:'团队在技术演示会上现场演示了新设备', [watch]:'光谱仪技术演示回顾'
+    })[u.href] ?? '其它独立证据';
+    const html = overrides['html'+u.href] ?? (u.href===event?'<iframe src="https://www.youtube.com/embed/abcdefghijk"></iframe>':
+      u.href===watch?'<video src="https://media.fixture.net/demo.mp4"></video>':'');
+    return {result:text?'pass':'blocked',finalUrl:u.href,status:200,normalized:text+u.href,hash:u.href,signals:signalsFor(html,text,u.href)};
+  }});
+test('以北京投递日启用，历史记录和其它栏目不追溯',()=>{
+  const x = product(); delete x.smartFeature;
+  assert.deepEqual(editorialFields(x,old,cfg),{});
+  assert.doesNotThrow(()=>assertEditorial(x,old,cfg));
+  assert.doesNotThrow(()=>assertEditorial({channel:'startup'},day,cfg));
+  assert.doesNotThrow(()=>assertEditorial(x,day,{}));
+  assert.throws(()=>validate(x),/智能能力/);
+  assert.throws(()=>checkDraft({...x,id:'test-product'},day,cfg),/智能能力/);
+  assert.throws(()=>checkDraft({...flash(),id:'test-flash',launch:false},day,cfg),/演示/);
+  assert.deepEqual(Object.keys(editorialFields(product(),day,cfg)).sort(),['chinaPrice','purchaseLinks','smartFeature','smartSourceUrl','verifiedSources']);
+  assert.deepEqual(Object.keys(editorialFields(flash(),day,cfg)).sort(),['eventName','eventSourceUrl','launch','verifiedSources','video']);
+});
+test('产品拒绝普通摄影、虚价、搜索、重复、不可核验和伪造市场',()=>{
+  validate(product());
+  for(const partial of [
+    {category:'摄影镜头'}, {smartFeature:'人工智能智能智能超强智能产品'},
+    {smartSourceUrl:watch}, {verifiedSources:[official,price]},
+    ...[{value:0},{value:12.101},{currency:'JPY'},{type:'折算价'},{checkedOn:'2026-12-15'},{checkedOn:'2026-02-30'}]
+      .map(p=>({chinaPrice:{...product().chinaPrice,...p}})),
+    {purchaseLinks:[{...product().purchaseLinks[0],market:'日本'}]},
+    {purchaseLinks:[...product().purchaseLinks,{...product().purchaseLinks[0],url:price+'?utm_source=ads'}]}
+  ]) assert.throws(()=>validate({...product(),...partial}));
+  for(const url of ['http://store.fixture.cn/item','https://127.0.0.1/item','https://localhost/item',
+    'https://www.fixture.net/search?q=ax12','https://user@store.fixture.net/item','https://store.fixture.net/',
+    'https://store.fixture.net/products','https://shop.fixture.net/product?redirect=https%3A%2F%2Fexample.org']){
+    const p=product(); p.purchaseLinks[0].url=url; p.verifiedSources.push(url); assert.throws(()=>validate(p));
+  }
+});
+test('原价格与独立来源仍须保留，实名型号、人民币实价和购买入口逐项实读',async()=>{
+  const draft=product(), result=await probe(draft);
+  assert.equal(result.pass,true,result.reason); assert.equal(result.distinctReadable,3);
+  assert.ok(!JSON.stringify(result).includes('识别样品'));
+  for (const failure of [{[official]:'普通 AX-12 产品说明书'},{[official]:'其他型号智能识别系统'},
+    {[price]:'AX-12 人民币 1999 元 立即购买'},{[price]:'AX-12 JPY 1299 日元 立即购买'},
+    {[price]:'AX-12 售价 1299 元 暂无购买链接'},{[price]:'AX-12 折算人民币 1299 元 立即购买'},
+    {[price]:'AX-12 中国大陆预估售价 1299 元 加入购物车'}, {[price]:''},{[review]:''},{[draft.imageLicenseUrl]:''}])
+    assert.equal((await probe(draft,failure)).pass,false,JSON.stringify(failure));
+});
+test('快讯拒绝预告、普通新闻和无关联视频，允许已发生的公开演示无视频',async()=>{
+  const x=flash(); validate(x);
+  const bare=flash(); delete bare.video; bare.verifiedSources=[event];
+  assert.equal((await probe(bare)).pass,true);
+  for(const change of [{launch:false},{title:'即将召开新技术发布会'},{title:'公司获得融资',lead:'融资到账',eventName:'年度财务通报'},
+    {occurredAt:'2026-12-15'},{occurredAt:'2026-12-09'},{video:{...x.video,occurredAt:day}},
+    {verifiedSources:[event]},{video:{...x.video,url:event+'.png'},verifiedSources:[event,event+'.png']}])
+    assert.throws(()=>validate({...x,...change}));
+  assert.equal((await probe(x)).pass,true);
+  for(const overrides of [{[event]:'技术发布会预告，将于下月举行'},{[event]:'公司获得融资'}, {['html'+event]:'<a href="/another">演示</a>'},
+    {['html'+watch]:'<img src="/cover.jpg">'},{[watch]:''}]) assert.equal((await probe(x,overrides)).pass,false);
+});
+test('合并凭据绑定审核日期、原稿 SHA256，试跑及仅改换行均不通过',()=>{
+  const x=flash(), file='news.json', raw=JSON.stringify(x);
+  const gate={at:day+'T07:00:00+08:00',policyDay:day,dry:false,items:[{file,PASS:true,candidateSha256:createHash('sha256').update(raw).digest('hex')}]};
+  assertReceipt(x,day,gate,file,raw,cfg);
+  for(const change of [{dry:true},{policyDay:old},{items:[]},{at:old}])
+    assert.throws(()=>assertReceipt(x,day,{...gate,...change},file,raw,cfg));
+  assert.throws(()=>assertReceipt(x,day,gate,file,raw+'\n',cfg));
+});

@@ -2,7 +2,7 @@ name: editorial-submission
 on:
   push:
     branches: [codex/aiva-drafts]
-    paths: ['submissions/*/*.json']
+    paths: ['submissions/*/*.json', 'repairs/*/*.json']
 
 # This branch is a mailbox. Only the default branch can import its JSON.
 permissions: {}

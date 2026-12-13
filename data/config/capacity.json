@@ -1,10 +1,11 @@
 {
   "_note": "daily 为北京时间各栏目实际新增入库目标，产品由三条线合计，四个主要栏目各争取每天超过 10 条，精选沿用 10 条参考。合格可超额，未达标保留缺口。selection 是优先选题容量，lines 是细分栏目排序参数。正式发布批量另由 daily-release 控制。 产品配比：国货自有 4 成、海外品牌 6 成（每天产品 10 条即 4:6，选题池 30 条即 12:18）；手机、平板、笔记本、台式机、耳机、手表等大品类不进产品线，形态特殊者除外。",
   "updatedAt": "2026-12-13",
+  "editorialPolicy": { "activeFrom": "2026-12-14" },
   "productDiscovery": {
     "maxChinaShare": 0.4,
-    "priorityPerBrand": 4,
-    "priorityPerUse": 3
+    "priorityPerBrand": 2,
+    "priorityPerUse": 2
   },
   "daily": {
     "intel": 10,

@@ -1,8 +1,10 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { Play, Calendar, User, Video, Sparkles, ChevronRight, Clock, ChevronDown, Grid3X3, List, AlertCircle, Search, Heart, Share2, Gauge } from 'lucide-react';
 import { clsx } from 'clsx';
-import { Link } from 'react-router-dom';
-import { recentArticles, sourceLink, type RuntimeArticle } from '../data/editorialRuntime';
+import type { RuntimeArticle, StandaloneVideo } from '../data/editorialRuntime';
+import { recordedDate } from '../data/editorialSupplements';
+import { LaunchReports } from './LaunchReports';
+import { LaunchVideo } from './LaunchVideo';
 import { KeynoteItem, Language } from '../data';
 import { useTheme } from '../ThemeContext';
 import { storageService } from '../services/storageService';
@@ -14,9 +16,10 @@ interface KeynoteViewProps {
     t: (key: any) => string;
     keynotes: KeynoteItem[];
     articles?: RuntimeArticle[];
+    standaloneVideos?: StandaloneVideo[];
 }
 
-export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles }) => {
+export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles = [], standaloneVideos = [] }) => {
     const { theme } = useTheme();
     const isDark = theme === 'dark';
     const [activeKeynote, setActiveKeynote] = useState<KeynoteItem | null>(null);
@@ -53,6 +56,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
     const filteredKeynotes = useMemo(() => {
         const query = searchQuery.toLowerCase().trim();
         return keynotes.filter(k => {
+            if (!recordedDate(k.date)) return false;
             const matchText = !query
                 || k.title.toLowerCase().includes(query)
                 || k.speaker.toLowerCase().includes(query)
@@ -181,38 +185,9 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
         }
     };
 
-    const now = Date.now();
-    const day = 24 * 60 * 60 * 1000;
-    const dateInBeijing = (stamp: number) => new Date(stamp + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    const startDate = dateInBeijing(now - 6 * day);
-    const endDate = dateInBeijing(now);
-    const textReports = recentArticles((articles ?? []).filter(item =>
-        item.kind === 'flash' && sourceLink(item.sourceUrl) &&
-        item.displayDate >= startDate && item.displayDate <= endDate), now + 8 * 60 * 60 * 1000);
-    const isZh = t('home_date_format') === 'zh-CN';
-    const reports = textReports.length ? (
-        <section aria-label={isZh ? '图文快讯' : 'Event briefings'} className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-            <h2 className="text-xl font-bold mb-3">{isZh ? '图文快讯' : 'Event briefings'}</h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {textReports.map(item => <li key={item.id}>
-                    <Link className={clsx(
-                        'block h-full overflow-hidden rounded-xl border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400',
-                        isDark ? 'border-white/20 bg-white/5 text-white' : 'border-black/15 bg-white text-black'
-                    )} to={`/news/${encodeURIComponent(item.id)}`}>
-                        {item.image?.startsWith('/images/') && (
-                            <ImageWithFallback src={item.image} imageStatus={item.imageStatus}
-                                alt="" className="relative aspect-video w-full overflow-hidden" />
-                        )}
-                        <div className="p-4 sm:p-5">
-                            <time className="text-sm block mb-1" dateTime={item.occurredAt}>{item.displayDate}</time>
-                            <h3 className="font-bold">{item.locales.zh.title}</h3>
-                            <p className="mt-2">{item.locales.zh.lead}</p>
-                        </div>
-                    </Link>
-                </li>)}
-            </ul>
-        </section>
-    ) : null;
+    const reports = (articles.some(item => item.kind === 'flash') || standaloneVideos.length > 0)
+        ? <LaunchReports articles={articles} standaloneVideos={standaloneVideos} isZh={t('home_date_format') === 'zh-CN'} />
+        : null;
 
     if (!activeKeynote && reports) {
         return <div className={clsx('min-h-screen px-4 pt-8', isDark ? 'bg-black text-white' : 'bg-gray-50 text-black')}>
@@ -240,6 +215,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
         );
     }
 
+    const nativeVideo = /\.mp4(?:[?#]|$)/i.test(activeKeynote.videoUrl);
     const statusBadge = (k: KeynoteItem) => {
         const isZh = t('home_date_format') === 'zh-CN';
         switch (k.preorderStatus) {
@@ -326,7 +302,9 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
                     {/* Main Stage */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Video Player */}
-                        <div className={clsx(
+                        {!nativeVideo ? <LaunchVideo key={activeKeynote.id} isZh={t('home_date_format') === 'zh-CN'}
+                            poster={activeKeynote.thumbnailUrl} video={{ title: activeKeynote.title, source: activeKeynote.speaker,
+                                occurredAt: activeKeynote.date, url: activeKeynote.videoUrl }} /> : <div className={clsx(
                             "relative aspect-video rounded-2xl overflow-hidden shadow-2xl transition-opacity duration-300",
                             isDark ? "bg-[#111]" : "bg-black",
                             videoFading ? "opacity-0" : "opacity-100"
@@ -368,7 +346,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
                             </video>
                                 </>
                             )}
-                        </div>
+                        </div>}
 
                         {/* Info & Meta */}
                         <div className="space-y-4">
@@ -447,7 +425,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
                             </div>
 
                             {/* 播放控制选项 - 使用玻璃态效果 */}
-                            <GlassmorphicCard blur={15} opacity={0.08} className="p-3">
+                            {nativeVideo && <GlassmorphicCard blur={15} opacity={0.08} className="p-3">
                                 <div className="flex items-center gap-4">
                                     {/* 播放速度 */}
                                     <div className="flex items-center gap-2">
@@ -489,7 +467,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
                                         </span>
                                     </label>
                                 </div>
-                            </GlassmorphicCard>
+                            </GlassmorphicCard>}
                         </div>
 
                         {/* Commercial / Preorder Box */}

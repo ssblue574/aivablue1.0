@@ -72,6 +72,28 @@ async function fixture(t) {
   return { root, record, review, write };
 }
 
+test('启用逐项新证据后仍可复核旧凭据，新价、智能依据和购买链接全部绑定原件', () => {
+  const {card,raw,archive}=product(), draft=JSON.parse(raw), provenance={runId:'12345'};
+  const sign=()=>makeProof(card,archive,Buffer.from(JSON.stringify(draft)),imageBlob(card),provenance);
+  assert.doesNotThrow(sign);
+  card.admittedOn='2026-12-14';
+  assert.throws(sign,/智能能力/);
+  const url='https://shop.fixture.cn/items/kz-dl135';
+  const fields={
+    smartFeature:'本地识别纸张边缘并自动执行图像分析', smartSourceUrl:draft.sourceUrl,
+    chinaPrice:{value:1280,currency:'CNY',checkedOn:day,sourceUrl:url},
+    verifiedSources:[...draft.verifiedSources,url],
+    purchaseLinks:[{name:'大陆商店',url,market:'中国大陆'}],
+  };
+  Object.assign(card,structuredClone(fields)); Object.assign(draft,fields);
+  assert.doesNotThrow(sign);
+  for(const k of Object.keys(fields)){
+    delete card[k]; assert.throws(sign,/新稿证据与运行库不一致/); card[k]=structuredClone(fields[k]);
+  }
+  card.chinaPrice.value+=1;
+  assert.throws(sign,/chinaPrice/);
+});
+
 function expectBlocked(result, id) {
   assert.deepEqual(result.blocked.map(x => x.id), [id]);
   assert.equal(typeof result.blocked[0].reason, 'string');

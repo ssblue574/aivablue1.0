@@ -1,17 +1,19 @@
 import { verifiedMarketLabel, type MarketDate, type RuntimeCard } from './editorialRuntime';
+import { preferredPrice } from './editorialSupplements';
 import type { Product } from './types';
 
 export function toDiscoveryProduct(card: RuntimeCard): Product {
+    const price = preferredPrice(card);
     return {
         id: card.id,
         name: card.name,
-        brand: card.source ?? '',
+        brand: card.brand?.trim() || card.source || '',
         category: card.category ?? '',
         imageUrl: card.image,
         imageStatus: card.imageStatus,
         description: card.gist,
-        priceEstimate: card.price
-            ? [card.price.currency, String(card.price.value), card.price.type].filter(Boolean).join(' ')
+        priceEstimate: price
+            ? [price.currency, String(price.value), price.type].filter(Boolean).join(' ')
             : '—',
         // The editorial occurrence is not evidence of the product's first sale.
         launchDate: '',
@@ -20,7 +22,7 @@ export function toDiscoveryProduct(card: RuntimeCard): Product {
             market: verifiedMarketLabel(card.market),
             marketDate: card.marketDate,
             state: card.state ?? undefined,
-            price: card.price,
+            price,
         },
         buyingChannel: '',
         isClassic: false,
@@ -31,7 +33,7 @@ export function toDiscoveryProduct(card: RuntimeCard): Product {
 
 export function matchesDiscoverySearch(card: RuntimeCard, query: string): boolean {
     const normalized = query.trim().toLocaleLowerCase();
-    return !normalized || [card.name, card.source, card.gist, card.category, card.market]
+    return !normalized || [card.name, card.brand, card.source, card.gist, card.category, card.market]
         .some(value => value?.toLocaleLowerCase().includes(normalized));
 }
 

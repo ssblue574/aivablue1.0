@@ -4,6 +4,8 @@ import { Link, useParams } from 'react-router-dom';
 import { hasPublishedImage, newestFirst, sourceLink, type EditorialRuntime, type RuntimeArticle } from '../data/editorialRuntime';
 import { ImageCreditLine, OfficialRenderBadge } from './OfficialRenderImage';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
+import { LaunchVideo } from './LaunchVideo';
+import { recordedDate, validVideo } from '../data/editorialSupplements';
 import './DetailLayout.css';
 
 function usable(value?: string | null) {
@@ -74,21 +76,25 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
     const cover = hasPublishedImage(article.imageStatus) && article.image?.startsWith('/images/') ? article.image : undefined;
     const foundingLine = startup ? paragraphs.find(text => /公司于.*(?:设立|成立)于/.test(text)) : undefined;
     const founding = foundingLine?.match(/公司于\s*(\d{4}\s*年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)\s*(?:设立|成立)于([^，。；]+)/);
-    const customers = foundingLine?.match(/主要为([^。；]+?)做营销/)?.[1];
-    const stage = foundingLine?.match(/公开版免费浏览[^。]*/)?.[0];
+    const founded = usable(article.founded) ?? founding?.[1];
+    const location = usable(article.location) ?? founding?.[2];
+    const customers = usable(article.customerType) ?? foundingLine?.match(/主要为([^。；]+?)做营销/)?.[1];
+    const stage = usable(article.stage) ?? foundingLine?.match(/公开版免费浏览[^。]*/)?.[0];
+    const video = article.kind === 'flash' && article.launch !== false && recordedDate(article.occurredAt)
+        && recordedDate(article.displayDate) && validVideo(article.video) ? article.video : undefined;
     const audience = !startup ? insight?.match(/^(?:这件事)?影响谁[？?][\r\n]+([^。\n]+)/)?.[1] : undefined;
     const category = usable(card?.category) ?? (!startup && /机器人/.test(lead) && /评测/.test(conclusion) ? '机器人评测' : undefined);
-    const facts = (startup && founding
-        ? [['成立时间', founding[1]], ['所在地', founding[2]], ['客户类型', customers], ['阶段', stage]]
+    const facts = (startup && (founded || location || customers || stage)
+        ? [['成立时间', founded], ['所在地', location], ['客户类型', customers], ['阶段', stage]]
         : [['发布方', publisher], ['时间', date], ['领域', category], [startup ? '市场' : '影响面', startup ? usable(card?.market) : audience]])
         .filter(([, value]) => Boolean(value));
     const risk = usable(card?.risk);
-    const gap = usable(card?.gap);
+    const gap = usable(article.gap) ?? usable(card?.gap);
     const related = !startup ? newestFirst((runtime?.articles ?? []).filter(other => other.id !== article.id && other.channel === article.channel))
         .filter(other => !category || runtime?.cards.some(c => c.id === other.id && c.category === (category === '机器人评测' ? '机器人' : category)))
         .slice(0, 3) : [];
     const timeline = startup ? [
-        ...(founding ? [{ date: founding[1], label: '公司设立' }] : []),
+        ...(founded ? [{ date: founded.split(/[，,；;]/)[0], label: '公司设立' }] : []),
         ...(date ? [{ date, label: article.locales.zh.title, iso: article.occurredAt }] : []),
     ] : [];
     const panels = [
@@ -122,6 +128,10 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
                 <h1>{title}</h1>
                 {conclusion.trim() && <p className="detail-lead">{articleLinks(conclusion)}</p>}
             </header>
+            {video && <section className="my-6 space-y-3" aria-label="发布会视频">
+                <h2 className="text-xl font-semibold">{video.title}</h2>
+                <LaunchVideo key={video.url} video={video} poster={cover} />
+            </section>}
             {facts.length > 0 && <dl className="detail-facts" style={{ '--detail-fact-count': facts.length } as CSSProperties}>
                 {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>}

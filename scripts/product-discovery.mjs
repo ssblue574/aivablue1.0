@@ -132,14 +132,21 @@ export function balance(mix,target,policy) {
 export function discover(rows, cfg, reject=()=>{}) {
   const ceiling=productCap(cfg);
   const families=new Set(), uses=new Map(), brands=new Map();
-  const kept=[], pending=[];
+  const kept=[], pending=[], markets=new Map(), hosts=new Map(), countries=new Map();
   for(const x of [...rows].sort((a,b)=>(b.score??0)-(a.score??0)||
     String(b.occurredAt).localeCompare(String(a.occurredAt))||a.id.localeCompare(b.id))){
     const d=discoveryOf(x),brand=clean(d.brand),key=brand+'|'+d.series;
     if(d.reason){reject(x,d.reason);continue;}
     if(families.has(key)){reject(x,'同系列优先保留一个代表选题');continue;}
     families.add(key);
-    pending.push({x,d,brand});
+    const label=[x.title,x.name,x.category,x.smartFeature].filter(Boolean).join(' ');
+    if(cfg?.editorialPolicy && /单反|镜头|微单|摄影器材|无反相机|滤镜|一眼レフ|\b(?:mirrorless|dslr|lens|tripod)\b/i.test([x.title,x.name,x.category].join(' '))){
+      reject(x,'常规摄影器材不进入智能硬件优先队列');continue;
+    }
+    const market=x.market||x.evidence?.market||x.price?.currency||'unknown';
+    const host=publicURL(x.sourceUrl||x.primary)?.hostname.replace(/^www\./,'')||x.source||'unknown';
+    const smart=/智能|感知|自动化|助盲|机器人|识别|传感|推理|避障|\b(?:ai|smart\w*|robot\w*|sensor\w*|autonomous)\b/i.test(label);
+    pending.push({x,d,brand,market,host,smart});
   }
   let china=0;
   while(pending.length){
@@ -147,15 +154,17 @@ export function discover(rows, cfg, reject=()=>{}) {
     const preferChina=china+1<=(kept.length+1)*ceiling+1e-9 &&
       pending.some(r=>r.d.brandCountry==='CN');
     for(let i=0;i<pending.length;i++){
-      const {d,brand}=pending[i];
+      const {d,brand,market,host,smart}=pending[i];
       const local=d.brandCountry==='CN';
       if(preferChina&&!local)continue;
       if(local && china+1>(kept.length+1)*ceiling+1e-9)continue;
-      const weight=(uses.get(d.use)??0)*2+(brands.get(brand)??0);
+      const weight=(uses.get(d.use)??0)*2+(brands.get(brand)??0)+(cfg?.editorialPolicy?
+        (smart?0:20)+(markets.get(market)??0)*2+(hosts.get(host)??0)*3+(countries.get(d.brandCountry)??0):0);
       if(weight<rank){best=i;rank=weight;}
     }
     if(best<0)break;
-    const [{x,d,brand}]=pending.splice(best,1);
+    const [{x,d,brand,market,host}]=pending.splice(best,1);
+    for(const [m,key] of [[markets,market],[hosts,host],[countries,d.brandCountry]])m.set(key,(m.get(key)??0)+1);
     if(d.brandCountry==='CN')china++;
     uses.set(d.use,(uses.get(d.use)??0)+1);
     brands.set(brand,(brands.get(brand)??0)+1);

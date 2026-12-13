@@ -1,0 +1,185 @@
+// Policy dates come from the scheduler / gate, never from draft metadata.
+// Historical runtime checks and product proofs use the original admission day.
+import { readFileSync } from 'node:fs';
+import { isIP } from 'node:net';
+import { createHash } from 'node:crypto';
+
+function config() {
+  try { return JSON.parse(readFileSync(new URL('../data/config/capacity.json', import.meta.url), 'utf8')); }
+  catch (e) { if (e.code === 'ENOENT') return {}; throw e; }
+}
+const defaults = config();
+const ensure = (ok, why) => { if (!ok) throw Error(why); };
+const date = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) &&
+  new Date(v).toISOString().slice(0,10) === v;
+const clean = (v, n = 2) => typeof v === 'string' && v.length <= 300 &&
+  [...v.replace(/\s/gu,'')].length >= n && !/[\p{C}<>]|待补|待定|未知|占位|暂无|示例|TBD|placeholder/iu.test(v);
+const exact = (v,keys) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).every(k=>keys.includes(k));
+const norm = v => v.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+export function applies(entry, day, cfg = defaults) {
+  if (!['product','flash'].includes(entry?.channel) || !cfg?.editorialPolicy || !day) return false;
+  ensure(date(cfg.editorialPolicy.activeFrom) && date(day), '新稿规则或入库日期无效');
+  return day >= cfg.editorialPolicy.activeFrom;
+}
+
+function detail(raw) {
+  ensure(typeof raw === 'string' && raw.length <= 2048 && /^https:\/\//i.test(raw) && !/[\s\\<>]/.test(raw), '需要 HTTPS 公开详情网址');
+  const u = new URL(raw);
+  const path = decodeURIComponent(u.pathname);
+  ensure(!u.username && !u.password && !u.port && !u.hash && !isIP(u.hostname) &&
+    /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/.test(u.hostname) &&
+    !/(^|\.)(?:local|internal|localhost|invalid|test|example|example\.com|t\.co|bit\.ly|tinyurl\.com|search|s\.taobao\.com|s\.jd\.com)$/i.test(u.hostname) &&
+    path.replace(/\/+$/,'').length > 1 &&
+    !/^\/(?:index(?:\.html?)?|home)\/?$/i.test(path) &&
+    !/(^|\/)(?:search|results?|redirect|login|cart|checkout|products?|shop|store|category)\/?$/i.test(path) &&
+    !/(?:^|\/)(?:search|redirect|login|results?|go)(?:[./]|$)|\.(?:png|jpe?g|gif|webp|avif|svg|ico|pdf)$/i.test(path) &&
+    ![...u.searchParams].some(([k,v])=>/^(?:q|query|search|keyword|keywords|wd|url|redirect|target|returnurl)$/i.test(k) || /https?:\/\//i.test(v)),
+    '不接受搜索、跳转、图片、首页或非公开详情网址');
+  for (const key of [...u.searchParams.keys()]) if (/^(?:utm_|fbclid$|gclid$|spm$|ref$)/i.test(key)) u.searchParams.delete(key);
+  u.searchParams.sort();
+  return u.href.replace(/\/(?=\?|$)/,'');
+}
+
+const smart = /识别|监测|检测|推理|预测|判断|分析|自适应|追踪|跟踪|感知|避障|定位|翻译|转写|调节|校准|控制|规划|生成|分辨|诊断|学习|建模|降噪|分类/;
+const capability = /识别|监测|检测|推理|预测|判断|分析|自适应|追踪|跟踪|感知|避障|翻译|转写|规划|诊断|学习|建模|降噪|分类|認識|検知|検出|解析|自動|推論|翻訳|\bAI\b|recogniz|recognis|detect|predict|inference|analys|analyz|adaptiv|tracking|machine learning|transcri|translat|automati|neural/i;
+const ordinary = /摄影器材|摄影镜头|相机镜头|交换镜头|微单|单反|无反相机|数码相机|卡片机|三脚架|闪光灯|滤镜|相机包|补光灯|摄影灯|转接环|快装板|摄影配件|智能手机|平板电脑|笔记本电脑|台式电脑|蓝牙耳机|智能手表|\b(?:DSLR|mirrorless|tripod|smartphone|laptop|smartwatch|earbuds?)\b/i;
+const event = /发布会|发布活动|发布仪式|首发活动|主题演讲|演示会|现场演示|公开演示|技术演示|实机演示|演示活动|正式演示|演示了|发表会|発表会|実演|デモンストレーション|keynote|launch event|unveil(?:ed|ing)|demonstrat(?:ed|ion)|live demo/i;
+const tech = /硬件|软件|技术|系统|模型|芯片|设备|机器|处理器|智能|无人机|算法|计算|传感|终端|应用|功能|器件|引擎|智能体|机器人|AI|GPU|CPU|FPGA|SDK|SoC/i;
+const future = /即将|预告|拟于|将(?:于|在|会|举行|举办|发布|演示)|计划(?:于|举行|举办)|敬请期待|预热|报名中|will (?:host|hold|unveil|showcase|demonstrate)|coming soon|開催予定/i;
+const productFields = ['smartFeature','smartSourceUrl','chinaPrice','purchaseLinks'];
+const flashFields = ['launch','eventName','eventSourceUrl','video'];
+
+export function editorialFields(entry, day, cfg) {
+  if (!applies(entry,day,cfg)) return {};
+  const keys = entry.channel === 'product' ? productFields : flashFields;
+  return Object.fromEntries([...keys,'verifiedSources'].filter(k=>Object.hasOwn(entry,k)).map(k=>[k,entry[k]]));
+}
+
+export function assertEditorial(x, day, cfg = defaults) {
+  if (!applies(x,day,cfg)) return;
+  const product = x.channel === 'product';
+  ensure(date(x.occurredAt) && x.occurredAt <= day && (Date.parse(day)-Date.parse(x.occurredAt))/86400000 <=
+    (cfg.limits?.maxAgeDays?.[x.channel] ?? (product ? 30 : 2)), '事件尚未发生或已超时');
+  ensure(Array.isArray(x.verifiedSources) && x.verifiedSources.length <= 24, '需要 verifiedSources 证据清单');
+  const evidence = new Set(x.verifiedSources.map(detail));
+  ensure(evidence.size === x.verifiedSources.length, 'verifiedSources 重复网址');
+  const cited = url => { const key = detail(url); ensure(evidence.has(key), '新字段网址未列入 verifiedSources'); return key; };
+  cited(x.sourceUrl);
+  if (product) {
+    ensure(!ordinary.test([x.category,x.name,x.model].join(' ')) && !/^(?:镜头|相机|摄影|手机|平板|耳机|手表|数码摄影|机械键盘|显示器)$/.test(x.category), '普通摄影器材或大众品类不收');
+    ensure(clean(x.smartFeature,12) && smart.test(x.smartFeature) && !/无智能|不(?:具备|支持)|纯手动/.test(x.smartFeature), '需写明至少 12 字的具体智能能力');
+    cited(x.smartSourceUrl);
+    cited(x.priceSourceUrl);
+    const p = x.chinaPrice;
+    ensure(exact(p,['value','currency','sourceUrl','checkedOn','type']) && p.currency === 'CNY' &&
+      Number.isFinite(p.value) && p.value > 0 && Number.isSafeInteger(Math.round(p.value*100)) && Math.round(p.value*100)/100 === p.value &&
+      date(p.checkedOn) && p.checkedOn <= day && p.checkedOn >= x.occurredAt &&
+      (p.type === undefined || ['首发价','建议零售价','在售价'].includes(p.type)), '缺中国大陆人民币实价、有效核价日或价格类型错误');
+    cited(p.sourceUrl);
+    ensure(Array.isArray(x.purchaseLinks) && x.purchaseLinks.length > 0 && x.purchaseLinks.length <= 8, '需要购买详情链接');
+    const buys = new Set();
+    for (const link of x.purchaseLinks) {
+      ensure(exact(link,['name','url','market']) && clean(link.name) && clean(link.market), '购买渠道名称或市场不明确');
+      buys.add(cited(link.url));
+    }
+    ensure(buys.size === x.purchaseLinks.length && x.purchaseLinks.some(l=>l.market === '中国大陆'), '购买网址重复或缺中国大陆购买详情');
+    ensure(evidence.size >= 3, '产品至少需三条来源');
+  } else {
+    const headline = [x.title,x.lead].join(' ');
+    ensure(x.launch === true && clean(x.eventName,4) && event.test(headline) &&
+      tech.test(x.eventName+' '+headline) && !future.test(headline+' '+x.eventName), '快讯仅限已发生的技术发布会或演示');
+    cited(x.eventSourceUrl);
+    if (x.video !== undefined) {
+      const v = x.video;
+      ensure(exact(v,['url','title','source','occurredAt']) && clean(v.title) && clean(v.source) && v.occurredAt === x.occurredAt, '视频来源、标题或日期无效');
+      cited(v.url);
+    }
+  }
+}
+
+export function assertReceipt(x, day, gate, file, raw, cfg) {
+  if (!applies(x,day,cfg)) return;
+  const row = gate?.items?.find(r=>r.file === file);
+  ensure(gate?.dry === false && gate.policyDay === day && gate.at?.slice(0,10) === day &&
+    row?.PASS === true && row.candidateSha256 === createHash('sha256').update(raw).digest('hex'), '缺当日同一原稿字节的联网核验回执');
+}
+
+// In-memory probe evidence only. Never include a remote document in a gate receipt.
+export function signalsFor(html, plain, url) {
+  const links = [];
+  let player = false;
+  for (const [tag] of html.matchAll(/<(?:a|iframe|video|source)\b[^>]{0,4096}>/gi)) {
+    const src = tag.match(/\s(?:href|src)\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (!src) continue;
+    let target;
+    try { target = new URL(src.replace(/&amp;/g,'&'),url); } catch { continue; }
+    if (target.protocol !== 'https:') continue;
+    if (/^<(video|source)\b/i.test(tag) && /\.(?:mp4|webm|m3u8|mov)$/i.test(target.pathname) ||
+        /^<iframe\b/i.test(tag) && /^https:\/\/(?:(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/|player\.(?:vimeo|bilibili)\.com\/)/i.test(target.href)) player = true;
+    if (links.length < 1000) links.push(target.href);
+  }
+  if (/"@type"\s*:\s*"VideoObject"/i.test(html) && /"(?:contentUrl|embedUrl)"\s*:\s*"https:\/\/[^"]+(?:\.(?:mp4|webm|m3u8|mov)(?:[?"]|$)|\/embed\/)/i.test(html)) player = true;
+  return { text:plain, player, links };
+}
+function videoKey(raw) {
+  const u = new URL(raw);
+  const id = /^(?:(?:www|m)\.)?youtube(?:-nocookie)?\.com$/.test(u.hostname) ?
+    (u.pathname === '/watch' ? u.searchParams.get('v') : u.pathname.match(/^\/(?:embed|live|shorts)\/([\w-]+)/)?.[1]) :
+    u.hostname === 'youtu.be' ? u.pathname.slice(1) : null;
+  if (id) return 'yt:'+id;
+  if (/^(?:www\.|player\.)?bilibili\.com$/.test(u.hostname)) {
+    const bv = u.pathname.match(/^\/video\/(BV\w+)/)?.[1] ?? u.searchParams.get('bvid');
+    if (bv) return 'bili:'+bv;
+  }
+  return u.href;
+}
+function mainlandPrice(text,value) {
+  const s = text.normalize('NFKC').replace(/,/g,'');
+  return [...s.matchAll(/(?:人民币|CNY|RMB|¥)\s*([0-9]+(?:\.\d+)?)|(?<![\d.])(\d+(?:\.\d+)?)\s*(?:人民币|元)(?!旦)/gi)]
+    .some(m => Number(m[1] ?? m[2]) === value && !/日元|日圓|JPY|円|新台币|美元|港元|港币|HKD|TWD|折合|约合|换算|估算|推测|预估|估价|折算|起售价|起步价|到手约|元起|优惠券|立减|定金|订金/i.test(s.slice(Math.max(m.index-15,0),m.index+m[0].length+10)) &&
+      /人民币|CNY|RMB|中国大陆|售价|价格|购买|加购|\d\s*元/i.test(s));
+}
+
+export async function verifyEditorial(x, day, read, cfg) {
+  if (!applies(x,day,cfg)) return;
+  assertEditorial(x,day,cfg);
+  const page = async url => {
+    const result = await read(url);
+    ensure(result?.result === 'pass' && result.signals?.text, '新字段证据页未实际读到 '+url);
+    const final = detail(result.finalUrl);
+    ensure(new URL(final).hostname.replace(/^www\./,'') === new URL(url).hostname.replace(/^www\./,''), '证据网址跨站重定向');
+    return result.signals;
+  };
+  if (x.channel === 'product') {
+    const model = norm(x.model ?? '');
+    const matches = s => model.length >= 2 && norm(s).includes(model);
+    await page(x.sourceUrl);
+    const smartText = (await page(x.smartSourceUrl)).text;
+    ensure(matches(smartText) && capability.test(smartText), '智能能力依据未见对应型号和技术描述');
+    const priceText = (await page(x.chinaPrice.sourceUrl)).text.normalize('NFKC');
+    let confirmed = false;
+    for (const m of priceText.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
+      if (Number(m[0].replace(/,/g,'')) !== x.chinaPrice.value) continue;
+      const s = priceText.slice(Math.max(m.index-350,0),m.index+350);
+      if (matches(s) && mainlandPrice(s,x.chinaPrice.value)) { confirmed=true; break; }
+    }
+    ensure(confirmed, '中国实价依据缺对应型号或人民币金额，禁止折算或估价');
+    const seen = new Set();
+    for (const link of x.purchaseLinks) {
+      const purchase = await page(link.url), text = purchase.text;
+      const final = detail((await read(link.url)).finalUrl);
+      ensure(!seen.has(final), '购买渠道重定向后重复'); seen.add(final);
+      ensure(matches(text) && /立即购买|现在购买|直接购买|在线购买|购买(?:本品|商品)|加入购物车|立即下单|立即抢购|立即订购|立即预订|立即选购|加入购物袋|加购|add to (?:cart|bag)|buy now|カート/i.test(text), '购买链接未见对应型号或下单入口');
+      if (link.market === '中国大陆') ensure(/中国大陆|人民币|CNY|RMB|[¥￥]\s*\d|\d\s*元/i.test(text) && /购买|购物|下单|选购|加购|订购|抢购|预订/.test(text), '购买链接无法确认大陆市场');
+    }
+  } else {
+    const eventPage = await page(x.eventSourceUrl);
+    await page(x.sourceUrl);
+    ensure(event.test(eventPage.text) && !future.test(eventPage.text.slice(0,300)), '原文未核实已举行的技术发布会或演示');
+    if (x.video) {
+      const video = await page(x.video.url);
+      ensure(video.player && (videoKey(x.video.url) === videoKey(x.eventSourceUrl) ||
+        eventPage.links?.some(link=>videoKey(link) === videoKey(x.video.url))), '发布会原文未指向已核验的视频播放器');
+    }
+  }
+}
