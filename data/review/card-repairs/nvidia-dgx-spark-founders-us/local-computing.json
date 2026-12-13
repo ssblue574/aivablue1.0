@@ -1,0 +1,18 @@
+{
+  "id": "nvidia-dgx-spark-founders-us",
+  "file": "repairs/nvidia-dgx-spark-founders-us/local-computing.json",
+  "blob": "a63da48fd9f82cbb55b1916272c64f625a31165f",
+  "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+  "day": "2026-12-14",
+  "status": "review",
+  "field": "request",
+  "reason": "原图、正文等补证须经原审核流程",
+  "request": {
+    "field": "features",
+    "note": "可在本地开发和测试智能体，微调预训练模型，并运行推理任务。具体模型规模受可用内存和工作负载影响。"
+  },
+  "evidence": {
+    "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+    "quote": "DGX Spark provides a complete local platform to develop, test, and deploy autonomous AI agents."
+  }
+}

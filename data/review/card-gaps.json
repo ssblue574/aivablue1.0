@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 29,
+      "review": 37,
       "blocked": 0,
       "deferred": 0
     }
@@ -5149,6 +5149,39 @@
       }
     },
     {
+      "id": "apple-homeview-us",
+      "file": "repairs/apple-homeview-us/silver-desktop-us.json",
+      "blob": "72f6f57ecafe04ec91109d27598f88da58317ea1",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://www.apple.com/shop/buy-home/apple-homeview/apple-homeview-silver",
+        "quote": "Silver $299.00"
+      },
+      "targetHash": "885941eb66ead8bd2d85f027350bec6f7515073cf60b6be5a39e706ab3b4b97e",
+      "reason": "未找到唯一的厂商同型号 Product 数据"
+    },
+    {
+      "id": "apple-ipad-mini-a20-pro-us",
+      "file": "repairs/apple-ipad-mini-a20-pro-us/camera-pencil.json",
+      "blob": "ba1d62463105d66be4cc48eaff3a7a57e8657d09",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "横向前置摄像头支持视频通话时人物居中，后置广角相机可录制最高 4K 60 帧视频。另配兼容的 Apple Pencil 可手写笔记和绘制草图。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/",
+        "quote": "iPad mini supports both Apple Pencil (USB-C) and Apple Pencil Pro"
+      }
+    },
+    {
       "id": "apple-ipad-mini-a20-pro-us",
       "file": "repairs/apple-ipad-mini-a20-pro-us/price-cn-midnight.json",
       "blob": "0d12580f6eda460ba7213b4840ac3e87879e01c4",
@@ -5195,6 +5228,42 @@
       },
       "targetHash": "8b67581599eba0a4ac1ef33782304015a81c79be06dcfe77aafde40c8b576e34",
       "reason": "未找到唯一的厂商同型号 Product 数据"
+    },
+    {
+      "id": "apple-macbook-pro-proled-xdr-14-us",
+      "file": "repairs/apple-macbook-pro-proled-xdr-14-us/display-gestures.json",
+      "blob": "8a131d87fed117f72224b33643fc17750527e2fd",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "14 英寸 PROLED XDR 版可在屏幕上滑动浏览网页、双指缩放照片，还能在不同演示文稿之间拖放幻灯片。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
+        "quote": "pinch to zoom in on a photo"
+      }
+    },
+    {
+      "id": "apple-macbook-pro-proled-xdr-16-us",
+      "file": "repairs/apple-macbook-pro-proled-xdr-16-us/window-touch.json",
+      "blob": "89ea584d158c9ed5977fb0a0fc1345be756b57af",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "16 英寸 PROLED XDR 版支持双击窗口铺满屏幕、轻扫窗口进行平铺，还可通过实时活动轻点接受隔空投送请求或暂停音乐。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
+        "quote": "double-tap a window to fill the screen, or flick to tile it into place"
+      }
     },
     {
       "id": "apple-pencil-pro-mx2d3-us",
@@ -5246,6 +5315,24 @@
       },
       "targetHash": "bd20bc093c64914b6d22a28bedd7928814d4e3b6064d99949520c5024ca23c39",
       "reason": "未找到唯一的厂商同型号 Product 数据"
+    },
+    {
+      "id": "apple-watch-ultra-4-us",
+      "file": "repairs/apple-watch-ultra-4-us/action-button.json",
+      "blob": "31a3972e27e2a245f5be940bbf4d19b26bf9d6de",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "操作按钮可按需设置。运动时可用它开始训练、标记分段或切换到下一组间歇，也可设置为打开手电筒。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/apple-watch-ultra-4/",
+        "quote": "starting a workout, marking a segment, advancing to the next interval"
+      }
     },
     {
       "id": "aqura-miabot-aquaculture-pilot-uk",
@@ -5569,6 +5656,42 @@
       }
     },
     {
+      "id": "nvidia-dgx-spark-founders-us",
+      "file": "repairs/nvidia-dgx-spark-founders-us/local-computing.json",
+      "blob": "a63da48fd9f82cbb55b1916272c64f625a31165f",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "可在本地开发和测试智能体，微调预训练模型，并运行推理任务。具体模型规模受可用内存和工作负载影响。"
+      },
+      "evidence": {
+        "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+        "quote": "DGX Spark provides a complete local platform to develop, test, and deploy autonomous AI agents."
+      }
+    },
+    {
+      "id": "panic-playdate-us",
+      "file": "repairs/panic-playdate-us/handheld-controls.json",
+      "blob": "50215069d36bed035f1aaf30d6d3ca384ba49f4f",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "侧面摇柄可在支持的游戏里连续调节动作，不用于充电。掌机支持 Wi-Fi 连接，闲置时屏幕可显示低功耗时钟。"
+      },
+      "evidence": {
+        "url": "https://play.date/",
+        "quote": "It's an analog controller that flips out from the side"
+      }
+    },
+    {
       "id": "rapidus-dream-digital-twin-2026-12-09",
       "file": "repairs/rapidus-dream-digital-twin-2026-12-09/image-license-source.json",
       "blob": "0f41fe4f6a9152ac25ccd8f2b18f845efd777e98",
@@ -5585,6 +5708,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Rapidus_factory_under_construction.jpg",
         "quote": "Attribution-Share Alike 4.0 International"
       }
+    },
+    {
+      "id": "sanwa-supply-sw-kvm22hccdk-jp",
+      "file": "repairs/sanwa-supply-sw-kvm22hccdk-jp/sanwa-direct-jp.json",
+      "blob": "3933fb69cc6fb2445cc043c338ddf122fdfe2a87",
+      "ref": "ec08e34fd89221c35e0fb3690d90bffd6ffb6126",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://direct.sanwa.co.jp/ItemPage/SW-KVM22HCCDK",
+        "quote": "SW-KVM22HCCDK"
+      },
+      "targetHash": "2877cfd00139dfc5a622ef550660078e10ad872b931b6fc05d19e4905f857bc3",
+      "reason": "The encoded data was not valid for encoding utf-8"
     },
     {
       "id": "semi-equipment-forecast-tokyo-2026-12-09",
