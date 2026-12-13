@@ -245,7 +245,7 @@ async function main() {
     selected: selected.map(x => ({
       id:x.id, channel:x.channel, line:lineOf(x), score:x.score, why:x.why,
       sourceCount:x.sources, requiredSources:x.channel==='intel' ? 2 : config.limits.minSources[x.channel] ?? 2,
-      market:x.market ?? null, file:x.file, title:x.title ?? null,
+      market:x.market ?? null, file:x.file, title:x.title ?? x.name ?? null,
       sourceUrl:x.sourceUrl || x.sourceUrls?.[0] || null,
       official:x.official === true, singleSourceOk:x.singleSourceOk === true,
       excerpt:typeof x.excerpt === 'string' && x.excerpt ? x.excerpt.slice(0,1200) : null

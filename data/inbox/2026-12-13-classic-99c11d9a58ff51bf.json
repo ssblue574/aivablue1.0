@@ -1,0 +1,119 @@
+{
+  "id": "classic-99c11d9a58ff51bf",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "空间站传数据提速，为什么先改地面天线站？",
+  "gist": "从舱内调制解调器到地面线路，回传速度翻倍。",
+  "source": "NASA · 戈达德航天中心",
+  "sourceUrl": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-communications-network-to-double-space-station-data-rates/",
+  "verifiedSources": [
+    "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-communications-network-to-double-space-station-data-rates/",
+    "https://www.nasa.gov/missions/station/data-rate-increase-on-the-international-space-station-supports-future-exploration/",
+    "https://www.nasa.gov/missions/station/the-international-space-station-20-years-of-communications-excellence/",
+    "https://www.nasa.gov/goddard/esc/near-space-network/"
+  ],
+  "occurredAt": "2016-12-13",
+  "category": "航天通信",
+  "risk": "600 Mbps 是空间站回传链路的能力，单项实验可用的带宽还要看当时的任务安排。",
+  "gap": "2016 年 12 月 13 日公布升级计划，600 Mbps 的回传能力在 2019 年实现。",
+  "image": null,
+  "imageSourceUrl": "https://www.nasa.gov/wp-content/uploads/2016/12/wsgtflags.jpeg",
+  "coverArchiveUrl": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-communications-network-to-double-space-station-data-rates/",
+  "imageCredit": "NASA，美国新墨西哥州白沙地面站。依据 NASA 媒体使用指南作历史报道。",
+  "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "status": "editorial-draft",
+  "reviewVersion": "v1",
+  "story": {
+    "brandLine": "国际空间站 · 白沙地面站",
+    "opening": "航天员对着镜头做一次直播，画面从几百公里高的轨道回到地球，第一站却在更高的太空。沿着这段视频走一遍，就知道给空间站提速，地面工程师为什么也得忙上好几年。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "画面先往高处走",
+        "body": "国际空间站绕地球飞行，很快就会飞出一座地面天线的视野。站上的无线电设备把数据发给视野内的跟踪与数据中继卫星。中继卫星处在更高的轨道上，能看见更广的区域，再把信号送回地面，空间站就有了更长的通话时间。",
+        "facts": [
+          {
+            "label": "发送端",
+            "value": "国际空间站"
+          },
+          {
+            "label": "中继设备",
+            "value": "跟踪与数据中继卫星（TDRS）"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "穿过新墨西哥州的天线阵",
+        "body": "沿着其中一条传输路线，视频信号在新墨西哥州的白沙地面站落地，再沿地面线路前往休斯敦的任务控制中心。白沙站早在 1981 年就启用了。等到两年后，第一颗跟踪与数据中继卫星才升空。这个太空通信系统从一开始就在地面做准备。",
+        "facts": [
+          {
+            "label": "白沙站启用",
+            "value": "1981 年"
+          },
+          {
+            "label": "首颗中继卫星发射",
+            "value": "1983 年"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "先让不同地面站跟上同一个速度",
+        "body": "到 2016 年，空间站已经能以每秒 300 兆比特的速率回传数据。工程师先把关岛地面站的下行接收能力提到这一水平。12 月 13 日公布的下一步计划里，白沙和关岛两站还要一起换硬件。否则，换一条接收路径，刚提上去的速度就可能掉下来。",
+        "facts": [
+          {
+            "label": "当时回传能力",
+            "value": "300 Mbps"
+          },
+          {
+            "label": "计划涉及站点",
+            "value": "白沙、关岛"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "最后一段路也得跟上",
+        "body": "技术人员更新了空间站上的软件调制解调器，也改进了地面站的路由器、接口、各中心的数据处理设备和连接它们的线路。2019 年，整条回传链路达到了每秒 600 兆比特。实验人员由此多了一个选择，在相同的传输时间里，可以送回分辨率更高、细节更多的观测资料。",
+        "facts": [
+          {
+            "label": "升级完成年份",
+            "value": "2019 年"
+          },
+          {
+            "label": "升级后回传能力",
+            "value": "600 Mbps"
+          }
+        ]
+      }
+    ]
+  },
+  "specs": [
+    {
+      "label": "发送端",
+      "value": "国际空间站"
+    },
+    {
+      "label": "中继设备",
+      "value": "跟踪与数据中继卫星（TDRS）"
+    },
+    {
+      "label": "白沙站启用",
+      "value": "1981 年"
+    },
+    {
+      "label": "首颗中继卫星发射",
+      "value": "1983 年"
+    },
+    {
+      "label": "当时回传能力",
+      "value": "300 Mbps"
+    },
+    {
+      "label": "计划涉及站点",
+      "value": "白沙、关岛"
+    }
+  ]
+}

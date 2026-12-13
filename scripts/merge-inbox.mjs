@@ -148,6 +148,10 @@ async function build(entry) {
       occurredAt: entry.occurredAt || entry.launchDate || today(),
       ...(entry.marketDate ? { marketDate: entry.marketDate } : {}),
       ...(entry.priceSourceUrl ? { priceSourceUrl: entry.priceSourceUrl } : {}),
+      ...(typeof entry.brand === 'string' && entry.brand.trim() ? { brand: entry.brand.trim() } : {}),
+      ...(typeof entry.model === 'string' && entry.model.trim() ? { model: entry.model.trim() } : {}),
+      ...(Array.isArray(entry.features) && entry.features.every(v => typeof v === 'string' && v.trim())
+        ? { features: entry.features } : {}),
       image,
       market: entry.market,
       price,

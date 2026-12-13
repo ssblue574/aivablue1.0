@@ -54,9 +54,17 @@ const ls = async (dir) => {
 // The filename can be a historical event date. Count only newly admitted ids,
 // never updates, submissions, the second copy in classics or old undated records.
 const counted = new Set();
+// Transition day only: the two pre-migration admissions were verified by
+// comparing the last main before midnight with the cutover commit.
+const prior = await fs.readFile(path.join('data','review','admissions',day+'.json'),'utf8')
+  .then(JSON.parse).catch(e=>{if(e.code==='ENOENT') return null; throw e;});
+if (prior && (prior.day!==day || !Array.isArray(prior.ids) ||
+    ![prior.before,prior.through].every(sha=>/^[0-9a-f]{40}$/.test(sha)))) throw Error('入库日补录凭据不完整');
+const beforeCutover = new Set(prior?.ids ?? []);
 const supplementary = { flash:0, startup:0 };
 for (const card of [...rt.cards,...rt.articles,...(rt.classics??[])]) {
-  if (!card.id || counted.has(card.id) || card.admittedOn!==day) continue;
+  if (!card.id || counted.has(card.id)) continue;
+  if (card.admittedOn ? card.admittedOn!==day : !beforeCutover.has(card.id)) continue;
   counted.add(card.id);
   if (card.kind==='flash') { supplementary.flash++; continue; }
   if (card.channel==='startup') { supplementary.startup++; continue; }
@@ -85,10 +93,10 @@ for (const name of await ls(path.join(INBOX, 'rejected'))) {
 
 for (const [line,target] of targets) seen[line].gap = Math.max(0,target-seen[line].in);
 if (process.argv.includes('--json')) {
-  console.log(JSON.stringify({day,lines:seen,supplementary,review:guess,ids:[...counted],basis:'admittedOn'}));
+  console.log(JSON.stringify({day,lines:seen,supplementary,review:guess,ids:[...counted],basis:prior?'admittedOn + verified main diff':'admittedOn'}));
   process.exit(0);
 }
-console.log(`五条线 ${day}（按 admittedOn 统计，改版前无入库日期的条目不计；快讯 ${supplementary.flash}、初创 ${supplementary.startup} 另计）`);
+console.log(`五条线 ${day}（按入库日和有据可查的改版前新增统计，快讯 ${supplementary.flash}、初创 ${supplementary.startup} 另计）`);
 for (const [line, target] of targets) {
   const s = seen[line];
   const gap = Math.max(0, target - s.in);

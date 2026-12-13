@@ -100,6 +100,18 @@ test('Apple retry is limited to the same verified path on 404, never a replaceme
   }
 });
 
+test('transition receipt only supplements undated ids still present in runtime',t=>{
+  const {root,put,run}=fixture(t);
+  mkdirSync(join(root,'data/review/admissions'),{recursive:true});
+  put('data/review/admissions/'+day+'.json',{day,before:'a'.repeat(40),through:'b'.repeat(40),
+    ids:['legacy','legacy','missing','different-day','new']});
+  put(app+'/public/editorial-runtime.json',{cards:[],articles:[{id:'legacy'},{id:'new',admittedOn:day},
+    {id:'different-day',admittedOn:'2026-12-12'},{id:'unknown'}]});
+  const data=JSON.parse(run('line-quota',day,'--json'));
+  assert.deepEqual(data.ids,['legacy','new']);
+  assert.equal(data.lines.资讯.in,2);
+});
+
 test('market date must reference evidence and cannot be a discovery date',async()=>{
   const url='https://publisher.example/item';
   const row={id:'demo-us',channel:'product',sourceUrl:url,verifiedSources:[url],imageCredit:'Manufacturer',
