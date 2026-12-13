@@ -135,6 +135,40 @@
         "classics": 65
       },
       "liveFp": "3ca58c263720e510"
+    },
+    {
+      "at": "2026-12-13T15:51:11.324+08:00",
+      "slot": "cron-19",
+      "runId": "49083927575",
+      "attempt": "1",
+      "stage": "fire",
+      "action": "hook"
+    },
+    {
+      "at": "2026-12-13T15:51:41.913+08:00",
+      "slot": "cron-19",
+      "runId": "49083927575",
+      "attempt": "1",
+      "stage": "verify",
+      "action": "live-confirmed",
+      "before": {
+        "cards": 226,
+        "articles": 67,
+        "classics": 65
+      },
+      "after": {
+        "cards": 226,
+        "articles": 69,
+        "classics": 65
+      },
+      "main": {
+        "cards": 226,
+        "articles": 69,
+        "classics": 65
+      },
+      "match": true,
+      "seconds": 31,
+      "error": ""
     }
   ],
   "main": {
@@ -145,5 +179,14 @@
     },
     "fp": "9a67ea6fccfbee2a"
   },
-  "mainSha": "0b71cc271aaa236059da025ee0ba703197cbb2d6"
+  "mainSha": "0b71cc271aaa236059da025ee0ba703197cbb2d6",
+  "lastRelease": {
+    "at": "2026-12-13T15:51:41.913+08:00",
+    "fp": "9a67ea6fccfbee2a",
+    "counts": {
+      "cards": 226,
+      "articles": 69,
+      "classics": 65
+    }
+  }
 }
