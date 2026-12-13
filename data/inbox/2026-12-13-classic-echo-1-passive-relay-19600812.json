@@ -1,0 +1,91 @@
+{
+  "id": "classic-echo-1-passive-relay-19600812",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "回声一号没有发射机，怎样把声音传过美国？",
+  "gist": "地面天线把无线电打向轨道上的镀铝气球，另一端接收反射回来的信号。",
+  "source": "NASA 喷气推进实验室档案",
+  "sourceUrl": "https://science.nasa.gov/photojournal/goldstone-tracking-the-echo-satelloon/",
+  "verifiedSources": [
+    "https://science.nasa.gov/photojournal/goldstone-tracking-the-echo-satelloon/",
+    "https://ntrs.nasa.gov/api/citations/19980227084/downloads/19980227084.pdf",
+    "https://www.si.edu/object/communications-satellite-echo-1%3Anasm_A20030090000",
+    "https://www.presidency.ucsb.edu/documents/message-recorded-for-transmission-via-communication-satellite-echo-i"
+  ],
+  "occurredAt": "1960-08-12",
+  "category": "通信卫星",
+  "risk": "被动反射不能放大信号，地面站必须在共同可见的窗口内跟踪。",
+  "gap": "原图为回声一号首次飞过戈德斯通的长曝光，画面中间的长亮线是卫星轨迹。",
+  "image": null,
+  "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia21/pia21114/PIA21114.jpg",
+  "imageCredit": "NASA／JPL-Caltech，1960 年 8 月 12 日戈德斯通跟踪站档案照片 PIA21114，依 JPL 图像使用政策作历史报道。",
+  "imageLicenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "NASA · Echo 1",
+    "opening": "1960 年夏天，加州一座天线对准了天上的气球。它把一段人声调制进无线电信号，隔着北美大陆，新泽西的接收站等着这段声音回来。",
+    "chapters": [
+      {
+        "kicker": "01｜问题",
+        "title": "越过地平线，需要第三个位置",
+        "body": "要把一段无线电信号从美国西岸传到东岸，两端不能指望一条微波直射线路穿过地球。回声一号试验把一个能反射的物体送进轨道。只要两端地面站在同一时段看得到它，就可以尝试让信号经球体表面散射后被另一端接收。",
+        "facts": [
+          {
+            "label": "美国西岸",
+            "value": "加州戈德斯通"
+          },
+          {
+            "label": "美国东岸",
+            "value": "新泽西州霍姆德尔"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜球体",
+        "title": "把反射面积折进发射舱",
+        "body": "球体要有足够的面积，升空时又必须收得进火箭。工程团队选用镀铝聚酯薄膜，折叠送入轨道，再展开成直径约三十米的球体。薄膜上的金属层提供反射面。球体不像带电的转发器，不能先收到信号再重新发出更强的一份。",
+        "facts": [
+          {
+            "label": "展开直径",
+            "value": "100 英尺，约 30 米"
+          },
+          {
+            "label": "表面材料",
+            "value": "镀铝聚酯薄膜"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜首圈",
+        "title": "先传过来一段录音",
+        "body": "1960 年 8 月 12 日，回声一号首圈飞行接近尾声时，戈德斯通向它发射艾森豪威尔预录的讲话，霍姆德尔收到信号。贝尔实验室的试验表把首次实时双向语音列在第二天。节目里听到的讲话和两端现场交谈，分别验证了两种不同的操作。",
+        "facts": [
+          {
+            "label": "录音传输",
+            "value": "1960 年 8 月 12 日"
+          },
+          {
+            "label": "首次实时双向语音",
+            "value": "1960 年 8 月 13 日"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜限制",
+        "title": "气球能反射，地面仍要费力听",
+        "body": "反射回来的信号很弱，地面站仍要用大型天线跟踪，并从噪声里提取声音。卫星越过地面可见范围后，本次通信也就结束。试验留下的经验包括怎样预测通联窗口、怎样用两地站点共同瞄准；这些工作后来仍是有源卫星系统的基础。",
+        "facts": [
+          {
+            "label": "中继方式",
+            "value": "被动反射"
+          },
+          {
+            "label": "接收条件",
+            "value": "两地同时可见并持续跟踪"
+          }
+        ]
+      }
+    ]
+  }
+}

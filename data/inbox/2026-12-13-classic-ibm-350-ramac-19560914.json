@@ -1,0 +1,90 @@
+{
+  "id": "classic-ibm-350-ramac-19560914",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "IBM 350 把找一条账改成了直接寻址",
+  "gist": "一叠持续旋转的磁盘，让计算机可以跳过前面的记录。",
+  "source": "IBM 历史档案",
+  "sourceUrl": "https://www.ibm.com/history/ramac",
+  "verifiedSources": [
+    "https://www.ibm.com/history/ramac",
+    "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+    "https://www.tomshardware.com/pc-components/hdds/ibm-announced-the-worlds-first-hdd-the-3-75mb-ramac-350-disk-storage-unit-69-years-ago-today-unit-weighed-more-than-a-ton-50-platters-ran-at-1-200-rpm"
+  ],
+  "occurredAt": "1956-09-14",
+  "category": "磁盘存储",
+  "risk": "机械寻道和盘片旋转都有等待时间，容量也远小于现代硬盘。",
+  "gap": "配图为馆藏磁盘机构，日期取 IBM 正式公布日。计算机历史博物馆另记有同年 6 月的预生产交付。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/IBM_350_RAMAC_disk_mechanism.agr.jpg",
+  "imageCredit": "ArnoldReinhold 摄，2012 年，计算机历史博物馆展出的 IBM 350 磁盘机构，Wikimedia Commons，CC BY-SA 3.0；网站版缩放及转码沿用原许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:IBM_350_RAMAC_disk_mechanism.agr.jpg",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "IBM · 350 磁盘储存单元",
+    "opening": "仓库刚发出一批货，财务想立即查某个料号还剩多少。在信息只能顺序读出的设备上，找到一条记录本身就要耗费时间。",
+    "chapters": [
+      {
+        "kicker": "01｜账本",
+        "title": "按顺序读，插一条记录也要等",
+        "body": "纸卡、磁带能保存大量交易记录，但逐条查找时常得从前面的数据读起。磁带可以倒转或快进，仍然要经过一段物理距离。IBM 的客户希望把库存和账目随交易更新，并在需要时查一笔。工程师着手缩短从提出问题到拿到那条记录的时间。",
+        "facts": [
+          {
+            "label": "典型用途",
+            "value": "库存与交易记录"
+          },
+          {
+            "label": "传统介质",
+            "value": "穿孔卡和磁带"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜盘组",
+        "title": "让盘片转，让读写头去找",
+        "body": "IBM 350 把五十张直径二十四英寸的盘片叠在一起。机器选定盘面和轨道，再等旋转把目标数据带到读写头下方。磁头靠气流维持与盘面的距离。这套结构的价值在于系统可以按地址去找记录，不必先把之前的内容全部交给计算机处理。",
+        "facts": [
+          {
+            "label": "盘片数量",
+            "value": "50 张"
+          },
+          {
+            "label": "盘片直径",
+            "value": "24 英寸"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜交付",
+        "title": "先进入客户现场，再正式公布",
+        "body": "计算机历史博物馆记录，旧金山的 Zellerbach Paper 在 1956 年 6 月收到预生产设备。9 月正式公布的 IBM 305 RAMAC 包含作为磁盘单元的 IBM 350。今天回看时把系统型号和磁盘型号分开，才能读懂档案里为什么有的照片是整套设备，有的只拍盘组。",
+        "facts": [
+          {
+            "label": "正式公布",
+            "value": "1956 年 9 月 14 日"
+          },
+          {
+            "label": "整机型号",
+            "value": "IBM 305 RAMAC"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜容量",
+        "title": "五百万字符须放回当时的编码里",
+        "body": "IBM 以大约五百万字符描述这一单元的容量。机器的字符编码与今天以八位字节计量的文件系统不同，直接写成五兆字节容易让读者会错意。这批机器早期用在企业数据处理中，首先改变的是查询和更新账目的方式。盘组还需要大机柜、机械定位和气流控制。",
+        "facts": [
+          {
+            "label": "档案容量口径",
+            "value": "约 500 万字符"
+          },
+          {
+            "label": "保存介质",
+            "value": "磁性盘片"
+          }
+        ]
+      }
+    ]
+  }
+}
