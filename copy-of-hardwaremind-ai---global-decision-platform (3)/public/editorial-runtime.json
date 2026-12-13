@@ -1,6 +1,133 @@
 {
   "cards": [
     {
+      "id": "seeed-wio-tracker-l2-100026809-us",
+      "name": "Wio Tracker L2 触屏开发板（美国）",
+      "gist": "把触摸屏、定位和无线通信集成在同一块 ESP32-S3 开发板上。",
+      "source": "Seeed Studio",
+      "sourceUrl": "https://www.seeedstudio.com/Wio-Tracker-L2-p-7059.html",
+      "occurredAt": "2026-12-09",
+      "priceSourceUrl": "https://www.seeedstudio.com/Wio-Tracker-L2-p-7059.html",
+      "brand": "Seeed Studio",
+      "model": "Wio Tracker L2 100026809",
+      "features": [
+        "在板载触屏上查看设备状态与消息",
+        "利用 GNSS 读取位置",
+        "通过 Grove 接口扩展外部传感器"
+      ],
+      "image": "/images/cards/seeed-wio-tracker-l2-100026809-us.webp",
+      "market": "美国",
+      "price": {
+        "value": 69,
+        "currency": "USD",
+        "type": "品牌国际站未税标价，实际运费和税费另计"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "嵌入式开发板",
+      "state": null,
+      "risk": "厂商明确说明该 SKU 不向中国市场销售、发货或转售。标价来自国际站，不代表任何地区的最终到手价。",
+      "gap": "依据 2026 年 12 月 9 日更新的规格单记录，上市日期未核实。未实测续航、触控响应和通信距离。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/3-100026809-Wio-Tracker-L2.jpg",
+      "imageCredit": "Seeed Studio Wiki · Wio Tracker L2（CC BY-SA 4.0，等比缩放并转为 WebP）",
+      "imageLicenseUrl": "https://wiki.seeedstudio.com/License/",
+      "story": {
+        "brandLine": "矽递科技 · 嵌入式开发板",
+        "opening": "给桌面仪表做原型，屏幕放在哪、传感器怎么接，往往比选处理器更费心。Wio Tracker L2 先把一块触摸屏装到了开发板上。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先用货号认清版本",
+            "body": "矽递在十二月九日更新了这款开发板的规格单。翻到产品页，先记下货号末尾的四位数字，再去比较价格，会比只看照片方便。普通版和带有 Pro 后缀的型号都用了三点二英寸触摸屏，摆在一起时很容易看错。在厂商文档的对比表里，普通版给自己做外壳的开发者留出了空间，另一个版本已经配好外壳。这张卡记录的是前一种。需要随身携带时，屏幕边缘、接口和固定孔都要留出合适的位置。",
+            "facts": [
+              {
+                "label": "完整货号",
+                "value": "100026809"
+              },
+              {
+                "label": "资料更新",
+                "value": "2026 年 12 月 9 日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "从屏幕反推界面",
+            "body": "假设要做一块能放在书桌上的环境仪表，值得先想清楚从多远的地方看它。屏幕竖放时一行只有两百四十个像素，把几组数值、单位和小图标排在同一行，很容易挤在一起。可以试着在纸上画出实际大小，把最常看的数字单独放在上半屏，下面留给单位和更新时间。历史曲线则放到第二页。这样在真正编写程序之前，就能大致判断这块屏够不够用，也能检查手指点按时会不会挡住关键读数。",
+            "facts": [
+              {
+                "label": "面板",
+                "value": "IPS 触控"
+              },
+              {
+                "label": "竖屏像素",
+                "value": "240 × 320"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "把显示和采集分开看",
+            "body": "这块板出厂时预装了 Meshtastic 的触控界面，可以在屏幕上查看消息和设备状态。若想做成前面提到的环境仪表，还需要选配合适的传感器，写程序读取数据并画出界面。板上的 Grove 插座能提供扩展位置，选模块时仍要核对接口和软件支持。另一个有用的部件是存储卡槽。需要把读数留到第二天分析时，可以在设计程序之初就给每条记录附上时间，免得后来只剩一列无法对齐的数字。",
+            "facts": [
+              {
+                "label": "外设接口",
+                "value": "Grove"
+              },
+              {
+                "label": "可扩展存储",
+                "value": "microSD"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "预算还得算上哪些东西",
+            "body": "品牌国际站给这套开发板标出的价格是六十九美元。按官网列出的装箱清单，开发板之外还有天线、电池和扬声器等配件。做前面的仪表项目时用到的环境传感器、存储卡和自制外壳都应另列预算。运费和税费则要等到选择收货地址后核对。厂商在商品页单独注明了地区限制，这个货号不在中国市场销售，也不向中国市场发货或转售。这里列出的是美国渠道可查的产品信息，没有折算成人民币报价。",
+            "facts": [
+              {
+                "label": "官网标价",
+                "value": "69 美元"
+              },
+              {
+                "label": "价格范围",
+                "value": "运费及税费另计"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "主控平台",
+          "value": "ESP32-S3（Wio-S3 模组）"
+        },
+        {
+          "label": "屏幕",
+          "value": "3.2 英寸 IPS 触摸屏"
+        },
+        {
+          "label": "分辨率",
+          "value": "240 × 320 像素"
+        },
+        {
+          "label": "无线接口",
+          "value": "Wi-Fi、蓝牙低功耗、LoRa"
+        },
+        {
+          "label": "存储扩展",
+          "value": "microSD 卡槽"
+        },
+        {
+          "label": "预装界面",
+          "value": "Meshtastic MUI"
+        }
+      ],
+      "line": "科技",
+      "admittedOn": "2026-12-13"
+    },
+    {
       "id": "seeed-xiao-robot-kit-global",
       "name": "矽递 XIAO Robot Kit 机器人套件",
       "gist": "两只带编码器的电机和两只舵机，配一块能直接读回轮速的控制板。",
