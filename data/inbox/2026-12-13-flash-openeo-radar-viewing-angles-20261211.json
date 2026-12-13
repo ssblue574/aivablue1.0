@@ -1,0 +1,23 @@
+{
+  "id": "flash-openeo-radar-viewing-angles-20261211",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "occurredAt": "2026-12-11",
+  "source": "哥白尼数据空间生态系统",
+  "sourceUrl": "https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles",
+  "verifiedSources": [
+    "https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles",
+    "https://documentation.dataspace.copernicus.eu/APIs/openEO/guides/sar_processing.html",
+    "https://science.nasa.gov/earth/earth-observatory/superior-sediment-92319/"
+  ],
+  "title": "卫星从哪个角度看地面？openEO 更新了哨兵二号影像的角度数据",
+  "lead": "12 月 11 日，欧洲哥白尼数据平台公布 openEO 更新。处理哨兵二号影像时，用户可以取得更精确的观测角度，过去平台采用的是元数据里的平均角度。",
+  "content": "同一片水面在不同方向看起来可能一面发亮、一面发暗。比较前后两次过境的影像时，分析人员要分清水面本身的变化和观测方向造成的差别。对于会用到观测角度的算法，用更精确的角度值就能少做一层近似。\n\n雷达影像也有类似的问题。山坡朝向雷达还是背向雷达，会影响接收到的回波强度。新版雷达处理工具可以在计算后向散射系数时加入地形辐射校正，减少地形带来的明暗差异。",
+  "insight": "对比多年影像的团队，可以先用同一景数据分别跑新旧算法，量出处理方法本身造成了多大差别。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/92000/92319/brule_msi_2018170_lrg.jpg",
+  "imageCredit": "NASA Earth Observatory / Joshua Stevens，ESA 处理的 Copernicus Sentinel 数据（2018）。图为哨兵二号拍摄的苏必利尔湖入湖泥沙，非新版算法处理结果。",
+  "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+}
