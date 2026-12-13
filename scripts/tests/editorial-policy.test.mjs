@@ -83,6 +83,28 @@ test('快讯拒绝预告、普通新闻和无关联视频，允许已发生的�
   for(const overrides of [{[event]:'技术发布会预告，将于下月举行'},{[event]:'公司获得融资'}, {['html'+event]:'<a href="/another">演示</a>'},
     {['html'+watch]:'<img src="/cover.jpg">'},{[watch]:''}]) assert.equal((await probe(x,overrides)).pass,false);
 });
+test('外文公开技术演示须有完成表述，预告不能过审',async()=>{
+  const x=flash();delete x.video;x.verifiedSources=[event];
+  for(const s of ['연구소는 로봇 시연회를 개최했다','Das Team zeigte eine Live-Demo','ソフトウェアの公開デモを実施しました'])
+    assert.equal((await probe(x,{[event]:s})).pass,true);
+  for(const s of ['시연회 개최 예정','Das Team wird eine Live-Demo präsentieren','開発ツールの公開デモを公開予定','Upcoming launch event'])
+    assert.equal((await probe(x,{[event]:s})).pass,false);
+});
+test('公开播放器核对页面编号与可播放状态，拒绝登录墙、串片和空壳',async()=>{
+  const yt=(id,status,formats)=>'<script>var ytInitialPlayerResponse = '+JSON.stringify({playabilityStatus:{status},videoDetails:{videoId:id,title:'demo'},streamingData:{formats}})+';</script>';
+  const play=html=>signalsFor(html,'demo',watch).player;
+  const media=[{url:'https://example.googlevideo.com/videoplayback'}];
+  assert.equal(play(yt('abcdefghijk','OK',media)),true);
+  assert.equal(play(yt('abcdefghijk','OK',[{}])),false);
+  assert.equal(play(yt('abcdefghijk','LOGIN_REQUIRED',media)+'<video src="https://video.example.org/ad.mp4">'),false);
+  assert.equal(play(yt('abcdefghijk','OK',[])),false);
+  assert.equal(play(yt('wrongclip01','OK',media)),false);
+  const bili=(id,code)=>'<script>window.__INITIAL_STATE__={"videoData":{"bvid":"'+id+'"}};</script><script>window.__playinfo__={"code":'+code+',"data":{"dash":{"video":[{"baseUrl":"https://example.bilivideo.com/video"}]}}}</script>';
+  const check=html=>signalsFor(html,'demo','https://www.bilibili.com/video/BV1234567890/').player;
+  assert.equal(check(bili('BV1234567890',0)),true);
+  assert.equal(check(bili('BV1234567890',-403)),false);
+  assert.equal(check(bili('BVwrong',0)),false);
+});
 test('合并凭据绑定审核日期、原稿 SHA256，试跑及仅改换行均不通过',()=>{
   const x=flash(), file='news.json', raw=JSON.stringify(x);
   const gate={at:day+'T07:00:00+08:00',policyDay:day,dry:false,items:[{file,PASS:true,candidateSha256:createHash('sha256').update(raw).digest('hex')}]};

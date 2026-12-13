@@ -92,6 +92,8 @@ test('导航、促销、大类、相机及预告无法混作产品或已发生�
     assert.ok(v.includes('intel'),t);
   }
   assert.ok(lanes('厂商发布新型智能传感器').includes('product'));
+  for(const t of ['珞石机器人启动A股上市','智能机器人IPO终止：曾拟募资60亿','13家人形机器人企业上市最新进展','智能机器人港股上市5个月启动回A'])assert.ok(!lanes(t).includes('product'),t);
+  assert.ok(lanes('新款智能传感器正式上市').includes('product'));
 });
 
 test('历史线索重新分类，首次发现时间无法冒充快讯日期',()=>{

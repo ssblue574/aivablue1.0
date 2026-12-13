@@ -34,7 +34,8 @@ export function lanes(t,src=''){
   if(!upcoming.test(t)&&!common.test(t)&&!/荣耀(?:Magic|WIN|\d{3}系列)|小米\s*\d{2}\s*(?:Pro|系列)|Galaxy S\d+/i.test(t)){
     if(!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t))&&
       (launch.test(t)||session.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
-    if(concrete&&focus.test(t)&&!analysisOnly.test(t)&&!notHardware.test(t)&&!/开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
+    if(concrete&&focus.test(t)&&!analysisOnly.test(t)&&!notHardware.test(t)&&
+      !/\bIPO\b|港股|A股|回A|港交所|证监|(?:企业|公司|集团)上市|上市(?:计划|(?:最新)?进展|辅导|申请|前夕|后首)|募资|净利|市值|财报|季报|申报稿|开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
       (launchVerb.test(t)||/certificate id:|\b[a-z]{1,12}[- ]?\d{1,5}[a-z]*\b/i.test(t.replace(/20\d\d/g,''))))out.push('product');
   }
   if(src==='SEC Form D')return /^D\s+-\s+/i.test(t)?['startup']:[];

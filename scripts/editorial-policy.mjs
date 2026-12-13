@@ -104,6 +104,32 @@ export function assertReceipt(x, day, gate, file, raw, cfg) {
     row?.PASS === true && row.candidateSha256 === createHash('sha256').update(raw).digest('hex'), '缺当日同一原稿字节的联网核验回执');
 }
 
+// Read explicit public player metadata as JSON only. A thumbnail, a suggested
+// video, a login challenge or an unrelated player is not a playable recording.
+function publicPlayer(html,url) {
+  const key=videoKey(url);
+  if(!/^(yt:|bili:)/.test(key))return;
+  const youtube=key.startsWith('yt:');
+  const payload=youtube
+    ? /(?:\bvar\s+|window\.)?ytInitialPlayerResponse\s*=\s*(\{[^\0]*?\})\s*;?\s*<\/script>/i
+    : /window\.__playinfo__\s*=\s*(\{[^\0]*?\})\s*;?\s*<\/script>/i;
+  const raw=html.match(payload)?.[1];
+  if(!raw)return;
+  try{
+    const p=JSON.parse(raw);
+    const stream=(rows,host)=>Array.isArray(rows)&&rows.some(r=>host.test(r?.url||r?.baseUrl||r?.base_url||''));
+    if(youtube){
+      const data=p.streamingData;
+      const cdn=/^https:\/\/(?:[\w-]+\.)+googlevideo\.com\//i;
+      return p.playabilityStatus?.status==='OK' && 'yt:'+p.videoDetails?.videoId===key &&
+        !!p.videoDetails?.title && (stream(data?.formats,cdn)||stream(data?.adaptiveFormats,cdn)||cdn.test(data?.hlsManifestUrl));
+    }
+    const state=JSON.parse(html.match(/window\.__INITIAL_STATE__\s*=\s*(\{[^\0]*?\})\s*;(?:\s*!function|\s*<\/script>)/i)?.[1]);
+    const cdn=/^https:\/\/(?:[\w-]+\.)+(?:bilivideo\.(?:com|cn)|bilibili\.com)\//i;
+    return 'bili:'+state.videoData?.bvid===key && p.code===0 && (stream(p.data?.dash?.video,cdn)||stream(p.data?.durl,cdn));
+  }catch{return false}
+}
+
 // In-memory probe evidence only. Never include a remote document in a gate receipt.
 export function signalsFor(html, plain, url) {
   const links = [];
@@ -119,7 +145,7 @@ export function signalsFor(html, plain, url) {
     if (links.length < 1000) links.push(target.href);
   }
   if (/"@type"\s*:\s*"VideoObject"/i.test(html) && /"(?:contentUrl|embedUrl)"\s*:\s*"https:\/\/[^"]+(?:\.(?:mp4|webm|m3u8|mov)(?:[?"]|$)|\/embed\/)/i.test(html)) player = true;
-  return { text:plain, player, links };
+  return { text:plain, player:publicPlayer(html,url)??player, links };
 }
 function videoKey(raw) {
   const u = new URL(raw);
@@ -175,7 +201,10 @@ export async function verifyEditorial(x, day, read, cfg) {
   } else {
     const eventPage = await page(x.eventSourceUrl);
     await page(x.sourceUrl);
-    ensure(event.test(eventPage.text) && !future.test(eventPage.text.slice(0,300)), '原文未核实已举行的技术发布会或演示');
+    const localizedDemo=/시연회.{0,35}(?:개최했다|열었다|마쳤다)|시연했다|(?:Live-Demo|Produktpräsentation).{0,45}(?:fand statt|wurde gezeigt)|(?:präsentierte|zeigte).{0,60}(?:Live-Demo|Produktpräsentation)|デモ動画を公開しました|公開デモを実施しました|presented a live demonstration/i;
+    const planned=/개최 예정|열릴 예정|wird .{0,50}(?:präsentieren|stattfinden)|公開予定|開催予告|will (?:launch|present)|upcoming (?:keynote|launch event)/i;
+    ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)) &&
+      !future.test(eventPage.text.slice(0,300))&&!planned.test(eventPage.text.slice(0,300)), '原文未核实已举行的技术发布会或演示');
     if (x.video) {
       const video = await page(x.video.url);
       ensure(video.player && (videoKey(x.video.url) === videoKey(x.eventSourceUrl) ||
