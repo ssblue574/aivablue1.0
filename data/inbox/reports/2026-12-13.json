@@ -11,9 +11,9 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 10,
-      "openTopics": 23,
-      "nextDayDrafts": 8,
-      "reserveGap": 2,
+      "openTopics": 22,
+      "nextDayDrafts": 10,
+      "reserveGap": 0,
       "writeNow": 0,
       "met": true
     },
@@ -103,10 +103,12 @@
       "intel-kilauea-tiltmeter-recovery-20261212",
       "intel-philips-moving-sound-auracast-20261213",
       "intel-zeals-lish-service-robot-trial-20261211",
+      "kenko-mirage-ex-7x50-jp",
       "nano-chemix-optite-pilot-jp-20261207",
       "questyle-mex-usb-dac-jp",
       "rapyuta-shimohana-shared-warehouse-jp-20261211",
       "sanwa-supply-hkb-clean2-jp",
+      "sanwa-supply-lan-gigafa505-jp",
       "sanwa-supply-tap-rt1n-jp",
       "thule-enroute-widebody-48l-jp",
       "where-rooftop-solar-screening-jp-20261117",
@@ -167,10 +169,10 @@
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
       "china": 4,
-      "overseas": 4,
+      "overseas": 6,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.5
+      "shareKnown": 0.4
     },
     "balanceToday": {
       "target": {
@@ -190,9 +192,9 @@
       },
       "gap": {
         "china": 0,
-        "overseas": 2
+        "overseas": 0
       },
-      "met": false
+      "met": true
     }
   },
   "flash": {
