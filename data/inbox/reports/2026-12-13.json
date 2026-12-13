@@ -12,8 +12,8 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 23,
-      "nextDayDrafts": 2,
-      "reserveGap": 8,
+      "nextDayDrafts": 3,
+      "reserveGap": 7,
       "writeNow": 0,
       "met": true
     },
@@ -27,8 +27,8 @@
       "visible": 2,
       "pendingRelease": 8,
       "openTopics": 12,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true
     },
@@ -42,8 +42,8 @@
       "visible": 0,
       "pendingRelease": 11,
       "openTopics": 30,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true
     },
@@ -57,8 +57,8 @@
       "visible": 0,
       "pendingRelease": 11,
       "openTopics": 8,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true
     },
@@ -72,8 +72,8 @@
       "visible": 0,
       "pendingRelease": 13,
       "openTopics": 10,
-      "nextDayDrafts": 1,
-      "reserveGap": 9,
+      "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true
     }
@@ -84,7 +84,12 @@
   "inventory": {
     "day": "2026-12-14",
     "eligibleIds": [
+      "classic-edison-phonograph-notebook-18771203",
       "classic-rutan-voyager-takeoff-19861214",
+      "creality-k3-klitek-jp",
+      "flash-metai-multilingual-newsroom-20261213",
+      "intel-geminids-phaethon-lunar-flashes-20261212",
+      "nano-chemix-optite-pilot-jp-20261207",
       "sanwa-supply-hkb-clean2-jp",
       "sanwa-supply-tap-rt1n-jp"
     ],
@@ -141,11 +146,11 @@
     "prioritizeOverseas": false,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
-      "china": 0,
+      "china": 1,
       "overseas": 2,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0
+      "shareKnown": 0.3333333333333333
     },
     "balanceToday": {
       "target": {
@@ -164,7 +169,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 4,
+        "china": 3,
         "overseas": 4
       },
       "met": false
@@ -181,7 +186,7 @@
   },
   "candidateIdsToday": 271,
   "selectedIds": 76,
-  "assignedDistinct": 144,
+  "assignedDistinct": 145,
   "batches": [
     {
       "version": "0b71cc271aaa236059da025ee0ba703197cbb2d6",
@@ -234,6 +239,16 @@
       "live": 0
     },
     {
+      "version": "b571482dcd6bf217d759f2204c2d05a03e6fab2a3c9abe0881f112e159150872",
+      "planned": 76,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
       "version": "f88efd14bf344d80fea623e8ba82110674bf9f04632bcac896c53f8600e3889a",
       "planned": 71,
       "inLibrary": 0,
@@ -265,7 +280,7 @@
     }
   ],
   "alternates": {
-    "available": 8,
+    "available": 6,
     "admitted": 0
   },
   "plannedInLibrary": 28,
