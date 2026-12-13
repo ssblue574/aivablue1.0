@@ -11,9 +11,9 @@
       "stalled": 0,
       "visible": 17,
       "pendingRelease": 0,
-      "openTopics": 22,
-      "nextDayDrafts": 13,
-      "reserveGap": 0,
+      "openTopics": 25,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
       "writeNow": 0,
       "met": true
     },
@@ -57,8 +57,8 @@
       "visible": 11,
       "pendingRelease": 0,
       "openTopics": 8,
-      "nextDayDrafts": 8,
-      "reserveGap": 2,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
       "writeNow": 0,
       "met": true
     },
@@ -84,7 +84,6 @@
   "inventory": {
     "day": "2026-12-14",
     "eligibleIds": [
-      "boryoza-ef-hx-jp",
       "classic-curta-pocket-calculator-1948",
       "classic-edison-phonograph-notebook-18771203",
       "classic-kirsch-drum-scanner-1957",
@@ -92,18 +91,6 @@
       "classic-rutan-voyager-takeoff-19861214",
       "classic-underwood-no-5-typewriter",
       "classic-wwv-radio-market-19201215",
-      "creality-k3-klitek-jp",
-      "flash-dhaka-technology-transfer-day-20261212",
-      "flash-metai-multilingual-newsroom-20261213",
-      "flash-niist-plant-based-bottle-facility-20261212",
-      "flash-ooty-tribal-cuisine-portal-20261212",
-      "flash-planetsens-field-moisture-20261212",
-      "flash-puente-anime-effects-library-20261212",
-      "flash-sctimst-dual-source-ct-20261212",
-      "flash-united-sapporo-san-francisco-20261212",
-      "hikoki-wh12dn-nn-jp",
-      "hollyland-solidcom-se-2-2s-jp",
-      "insta360-snap-anywhere-kit-jp",
       "intel-chapea-2-message-delay-20261211",
       "intel-epfl-perovskite-berlin-rooftop-20261211",
       "intel-geminids-phaethon-lunar-flashes-20261212",
@@ -114,15 +101,8 @@
       "intel-philips-moving-sound-auracast-20261213",
       "intel-toray-pbt-vibration-loss-20261211",
       "intel-zeals-lish-service-robot-trial-20261211",
-      "keiyo-buren-kegz1-jp",
-      "kenko-mirage-ex-7x50-jp",
       "nano-chemix-optite-pilot-jp-20261207",
-      "questyle-mex-usb-dac-jp",
       "rapyuta-shimohana-shared-warehouse-jp-20261211",
-      "revopoint-metroz-jp",
-      "sanwa-supply-hkb-clean2-jp",
-      "sanwa-supply-lan-gigafa505-jp",
-      "sanwa-supply-tap-rt1n-jp",
       "startup-cuebus-nichirei-freezer-20261207",
       "startup-insol-high-tmip-cart-trial-20261116",
       "startup-jizai-palmimo-tib-20261125",
@@ -130,12 +110,96 @@
       "startup-naturenix-kashiwazaki-forklift-charge-20261124",
       "startup-smolt-yamato-hatchery-20261126",
       "startup-xnova-robo-buddy-crew-20261201",
-      "thule-enroute-widebody-48l-jp",
       "where-rooftop-solar-screening-jp-20261117",
       "willog-cargo-shock-japan-pilot-kr-20261202",
       "wota-kumamoto-water-reuse-jp-20261204"
     ],
-    "skipped": [],
+    "skipped": [
+      {
+        "file": "boryoza-ef-hx-jp.json",
+        "reason": "不接受搜索、跳转、图片、首页或非公开详情网址"
+      },
+      {
+        "file": "creality-k3-klitek-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "flash-dhaka-technology-transfer-day-20261212.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "flash-metai-multilingual-newsroom-20261213.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "flash-niist-plant-based-bottle-facility-20261212.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "flash-ooty-tribal-cuisine-portal-20261212.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "flash-planetsens-field-moisture-20261212.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "flash-puente-anime-effects-library-20261212.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "flash-sctimst-dual-source-ct-20261212.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "flash-united-sapporo-san-francisco-20261212.json",
+        "reason": "快讯仅限已发生的技术发布会或演示"
+      },
+      {
+        "file": "hikoki-wh12dn-nn-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "hollyland-solidcom-se-2-2s-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "insta360-snap-anywhere-kit-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "keiyo-buren-kegz1-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "kenko-mirage-ex-7x50-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "questyle-mex-usb-dac-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "revopoint-metroz-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "sanwa-supply-hkb-clean2-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "sanwa-supply-lan-gigafa505-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "sanwa-supply-tap-rt1n-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      },
+      {
+        "file": "thule-enroute-widebody-48l-jp.json",
+        "reason": "需写明至少 12 字的具体智能能力"
+      }
+    ],
     "stalledIds": []
   },
   "uniqueAdmitted": 62,
@@ -188,11 +252,11 @@
     "prioritizeOverseas": true,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
-      "china": 6,
-      "overseas": 7,
+      "china": 0,
+      "overseas": 0,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.46153846153846156
+      "shareKnown": null
     },
     "balanceToday": {
       "target": {
@@ -207,12 +271,12 @@
     },
     "balanceNext": {
       "target": {
-        "china": 6,
-        "overseas": 9
+        "china": 4,
+        "overseas": 6
       },
       "gap": {
-        "china": 0,
-        "overseas": 2
+        "china": 4,
+        "overseas": 6
       },
       "met": false
     }
