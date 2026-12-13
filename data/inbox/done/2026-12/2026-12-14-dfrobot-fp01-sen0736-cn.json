@@ -1,0 +1,158 @@
+{
+  "id": "dfrobot-fp01-sen0736-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "DFRobot FP01 离线 AI 视觉识别传感器（SEN0736）",
+  "title": "离线认出不同使用者，FP01 把处理留在设备端",
+  "gist": "适合为共享设备做个性化设置原型。模块在本地处理识别，主控可以只接收结果和编号。",
+  "brand": "DFRobot",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.dfrobot.com/about-us",
+  "model": "FP01",
+  "category": "边缘视觉传感器",
+  "price": {
+    "value": 129,
+    "currency": "CNY",
+    "type": "中国大陆官网标价"
+  },
+  "source": "DFRobot 创客商城",
+  "occurredAt": "2026-12-07",
+  "occurredAtBasis": "日本渠道 Switch Science 记录同型号 SEN0736 于 12 月 7 日当地开售。此处据此跟踪新品渠道变化，大陆价格另从中国官方商城核实，不推定全球首发日期。",
+  "marketDate": {
+    "field": "firstSaleDate",
+    "value": "2026-12-07",
+    "sourceUrl": "https://www.switch-science.com/products/11505"
+  },
+  "priceSourceUrl": "https://www.dfrobot.com.cn/goods-4379.html",
+  "sourceUrl": "https://www.dfrobot.com.cn/goods-4379.html",
+  "smartFeature": "在模块本地识别人脸或手掌特征，输出识别状态与对应编号",
+  "smartSourceUrl": "https://www.dfrobot.com.cn/goods-4379.html",
+  "chinaPrice": {
+    "value": 129,
+    "currency": "CNY",
+    "type": "在售价",
+    "checkedOn": "2026-12-14",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-4379.html"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城",
+      "market": "中国大陆",
+      "url": "https://www.dfrobot.com.cn/goods-4379.html"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.dfrobot.com.cn/goods-4379.html",
+    "https://wiki.dfrobot.com/sen0736/",
+    "https://www.switch-science.com/products/11505",
+    "https://www.dfrobot.com/product-3166.html",
+    "https://github.com/DFRobot/DFRobot_Biometric"
+  ],
+  "risk": "需另配控制器和应用软件。涉及生物特征，部署前要核实数据去向、使用者授权和删除机制；应提供无需识别的替代操作。",
+  "gap": "公开参数不能给出具体部署环境下的误识别表现。实际发货颜色及库存以商家确认为准。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/DFRobot/DFRobot_Biometric/main/resources/images/SEN0736_white.png",
+  "imageCredit": "© 2026 DFRobot，DFRobot_Biometric 随附文档中的 SEN0736 白色款，MIT 许可，授权声明见原文。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/DFRobot/DFRobot_Biometric/main/LICENSE",
+  "features": [
+    "在模块内完成人脸和掌部特征识别",
+    "通过串口提供识别状态和编号",
+    "支持 USB 连接，可用于需要视频输入的原型"
+  ],
+  "specs": [
+    {
+      "label": "货号",
+      "value": "SEN0736"
+    },
+    {
+      "label": "供电",
+      "value": "3.3 V"
+    },
+    {
+      "label": "工作电流",
+      "value": "200 mA"
+    },
+    {
+      "label": "通信接口",
+      "value": "UART、USB"
+    },
+    {
+      "label": "尺寸",
+      "value": "21 × 7.2 mm"
+    },
+    {
+      "label": "串口速率",
+      "value": "115200 bps"
+    }
+  ],
+  "story": {
+    "brandLine": "DFRobot · 离线感知",
+    "opening": "共享桌面设备能否记住不同人的显示偏好，又不用把照片传到远端？这颗小传感器提供了一种原型路线。",
+    "chapters": [
+      {
+        "kicker": "01｜使用场景",
+        "title": "给共用设备留几套偏好",
+        "body": "想象一张多人共用的工作台。有人习惯放大的数字，有人只想看到最常用的三个功能。为了每次切换这几项设置，专门给设备搭一套云端账号系统，可能比开发显示界面还要花时间。FP01 的用途是在本地把不同使用者区分开来，向控制器报告结果。至于对应哪个界面、是否需要用户确认、临时访客怎么办，这些仍由设备设计者来决定。它适合用来验证这样的交互设想，买回去还需要自行开发。",
+        "facts": [
+          {
+            "label": "使用对象",
+            "value": "嵌入式设备开发者"
+          },
+          {
+            "label": "产品形态",
+            "value": "传感器模块"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜数据流",
+        "title": "把识别和界面分开",
+        "body": "普通摄像头交给电脑的是画面。如果处理器很小，逐帧分析这些画面可能占掉大量资源。按照厂商技术资料，FP01 把识别算法放在模块内部，外接主控可以从串口取得识别状态和编号，再由应用程序读取对应的设置。这样一来，处理界面的程序无需自己分析人脸图像。模块也提供另一条视频输出途径，因而不能仅凭产品写着离线，就认定整台设备一定不会保存或发送影像。",
+        "facts": [
+          {
+            "label": "运算位置",
+            "value": "模块内"
+          },
+          {
+            "label": "主控可接收",
+            "value": "识别状态与编号"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜落地限制",
+        "title": "先算整台设备的成本",
+        "body": "对已有原型的团队来说，判断能不能装下这颗模块，不能只看外壳上能空出多大的面积。还要看现有电源、结构和软件能否一起调整。厂商给出的工作电流是二百毫安，产品页另列了待机电流。对于需要长期靠电池运行的设备，两项数值的差别会影响续航估算。采购前还要把控制器、机壳、连接配件和界面开发算进预算。单个传感器的报价不能代表完成一台样机所需的全部支出。",
+        "facts": [
+          {
+            "label": "工作电流",
+            "value": "200 mA"
+          },
+          {
+            "label": "待机电流",
+            "value": "40 mA"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购依据",
+        "title": "按货号核对，再决定是否需要它",
+        "body": "日本渠道在十二月七日列出了这款模块。中国读者可以直接查大陆官方商城的同一货号，核价时标为一百二十九元。厂商的开发资料还列有相邻型号，选购时要对照商品页和文档里的编号。对于只有两三位固定使用者的桌面装置，一排实体按键也能切换配置。如果使用者不希望设备处理个人特征，保留手动入口会更合适。只有确实需要免手动切换时，加入这个模块才有明确的价值。",
+        "facts": [
+          {
+            "label": "大陆标价",
+            "value": "129 元"
+          },
+          {
+            "label": "购买核对",
+            "value": "SEN0736"
+          }
+        ]
+      }
+    ]
+  }
+}

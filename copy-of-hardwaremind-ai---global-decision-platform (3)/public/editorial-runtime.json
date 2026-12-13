@@ -1,6 +1,767 @@
 {
   "cards": [
     {
+      "id": "dfrobot-fp01-sen0736-cn",
+      "name": "DFRobot FP01 离线 AI 视觉识别传感器（SEN0736）",
+      "gist": "适合为共享设备做个性化设置原型。模块在本地处理识别，主控可以只接收结果和编号。",
+      "source": "DFRobot 创客商城",
+      "sourceUrl": "https://www.dfrobot.com.cn/goods-4379.html",
+      "occurredAt": "2026-12-07",
+      "marketDate": {
+        "field": "firstSaleDate",
+        "value": "2026-12-07",
+        "sourceUrl": "https://www.switch-science.com/products/11505"
+      },
+      "priceSourceUrl": "https://www.dfrobot.com.cn/goods-4379.html",
+      "brand": "DFRobot",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.dfrobot.com/about-us",
+      "model": "FP01",
+      "features": [
+        "在模块内完成人脸和掌部特征识别",
+        "通过串口提供识别状态和编号",
+        "支持 USB 连接，可用于需要视频输入的原型"
+      ],
+      "image": "/images/cards/dfrobot-fp01-sen0736-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 129,
+        "currency": "CNY",
+        "type": "中国大陆官网标价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "边缘视觉传感器",
+      "state": "在售",
+      "risk": "需另配控制器和应用软件。涉及生物特征，部署前要核实数据去向、使用者授权和删除机制；应提供无需识别的替代操作。",
+      "gap": "公开参数不能给出具体部署环境下的误识别表现。实际发货颜色及库存以商家确认为准。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/DFRobot/DFRobot_Biometric/main/resources/images/SEN0736_white.png",
+      "imageCredit": "© 2026 DFRobot，DFRobot_Biometric 随附文档中的 SEN0736 白色款，MIT 许可，授权声明见原文。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/DFRobot/DFRobot_Biometric/main/LICENSE",
+      "story": {
+        "brandLine": "DFRobot · 离线感知",
+        "opening": "共享桌面设备能否记住不同人的显示偏好，又不用把照片传到远端？这颗小传感器提供了一种原型路线。",
+        "chapters": [
+          {
+            "kicker": "01｜使用场景",
+            "title": "给共用设备留几套偏好",
+            "body": "想象一张多人共用的工作台。有人习惯放大的数字，有人只想看到最常用的三个功能。为了每次切换这几项设置，专门给设备搭一套云端账号系统，可能比开发显示界面还要花时间。FP01 的用途是在本地把不同使用者区分开来，向控制器报告结果。至于对应哪个界面、是否需要用户确认、临时访客怎么办，这些仍由设备设计者来决定。它适合用来验证这样的交互设想，买回去还需要自行开发。",
+            "facts": [
+              {
+                "label": "使用对象",
+                "value": "嵌入式设备开发者"
+              },
+              {
+                "label": "产品形态",
+                "value": "传感器模块"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜数据流",
+            "title": "把识别和界面分开",
+            "body": "普通摄像头交给电脑的是画面。如果处理器很小，逐帧分析这些画面可能占掉大量资源。按照厂商技术资料，FP01 把识别算法放在模块内部，外接主控可以从串口取得识别状态和编号，再由应用程序读取对应的设置。这样一来，处理界面的程序无需自己分析人脸图像。模块也提供另一条视频输出途径，因而不能仅凭产品写着离线，就认定整台设备一定不会保存或发送影像。",
+            "facts": [
+              {
+                "label": "运算位置",
+                "value": "模块内"
+              },
+              {
+                "label": "主控可接收",
+                "value": "识别状态与编号"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜落地限制",
+            "title": "先算整台设备的成本",
+            "body": "对已有原型的团队来说，判断能不能装下这颗模块，不能只看外壳上能空出多大的面积。还要看现有电源、结构和软件能否一起调整。厂商给出的工作电流是二百毫安，产品页另列了待机电流。对于需要长期靠电池运行的设备，两项数值的差别会影响续航估算。采购前还要把控制器、机壳、连接配件和界面开发算进预算。单个传感器的报价不能代表完成一台样机所需的全部支出。",
+            "facts": [
+              {
+                "label": "工作电流",
+                "value": "200 mA"
+              },
+              {
+                "label": "待机电流",
+                "value": "40 mA"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购依据",
+            "title": "按货号核对，再决定是否需要它",
+            "body": "日本渠道在十二月七日列出了这款模块。中国读者可以直接查大陆官方商城的同一货号，核价时标为一百二十九元。厂商的开发资料还列有相邻型号，选购时要对照商品页和文档里的编号。对于只有两三位固定使用者的桌面装置，一排实体按键也能切换配置。如果使用者不希望设备处理个人特征，保留手动入口会更合适。只有确实需要免手动切换时，加入这个模块才有明确的价值。",
+            "facts": [
+              {
+                "label": "大陆标价",
+                "value": "129 元"
+              },
+              {
+                "label": "购买核对",
+                "value": "SEN0736"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "货号",
+          "value": "SEN0736"
+        },
+        {
+          "label": "供电",
+          "value": "3.3 V"
+        },
+        {
+          "label": "工作电流",
+          "value": "200 mA"
+        },
+        {
+          "label": "通信接口",
+          "value": "UART、USB"
+        },
+        {
+          "label": "尺寸",
+          "value": "21 × 7.2 mm"
+        },
+        {
+          "label": "串口速率",
+          "value": "115200 bps"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "在模块本地识别人脸或手掌特征，输出识别状态与对应编号",
+      "smartSourceUrl": "https://www.dfrobot.com.cn/goods-4379.html",
+      "chinaPrice": {
+        "value": 129,
+        "currency": "CNY",
+        "type": "在售价",
+        "checkedOn": "2026-12-14",
+        "sourceUrl": "https://www.dfrobot.com.cn/goods-4379.html"
+      },
+      "purchaseLinks": [
+        {
+          "name": "DFRobot 创客商城",
+          "market": "中国大陆",
+          "url": "https://www.dfrobot.com.cn/goods-4379.html"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.dfrobot.com.cn/goods-4379.html",
+        "https://wiki.dfrobot.com/sen0736/",
+        "https://www.switch-science.com/products/11505",
+        "https://www.dfrobot.com/product-3166.html",
+        "https://github.com/DFRobot/DFRobot_Biometric"
+      ],
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-john-deere-prairie-plow-1837",
+      "name": "农民下地为什么还要带一把木刮板？",
+      "gist": "迪尔的早期犁靠光洁的曲面甩掉黏土。",
+      "source": "史密森学会美国国家博物馆、亨利·福特博物馆",
+      "sourceUrl": "https://www.thehenryford.org/collections/explore/artifact/122090?AssetId=THF93008",
+      "occurredAt": "1837",
+      "image": "/images/cards/classic-john-deere-prairie-plow-1837.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "农业机械",
+      "state": null,
+      "risk": "黏土附着与土质有关，史料无法推算其他田块的节工比例。",
+      "gap": "1837 年为迪尔制作首犁的年份，首件构造仍有争议。封面为约 1845 年的同系列早期铧式犁。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Early_John_Deere_plow.jpg",
+      "imageCredit": "Rmhermen / Wikimedia Commons，Early John Deere plow，亨利·福特博物馆约 1845 年藏品，CC BY-SA 4.0，转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Early_John_Deere_plow.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "John Deere · 早期铧式犁",
+        "opening": "犁已经切进了地里，扶犁的人却得停下，掏出木板刮泥。要省下这道工序，得顺着土块走过的路看一遍。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "一块地有两种难耕法",
+            "body": "在美国中西部草原，新开垦的地里盘着草根，犁要先切得进去。等低地连续耕种几年，农民又碰到另一重麻烦。湿黏的土紧紧糊住翻土的曲面，越积越厚。他们随身带一把木刮板，专门用来清掉这层泥。刮一次不难，反复停下来就耽误农时。",
+            "facts": [
+              {
+                "label": "开垦时",
+                "value": "根系交错"
+              },
+              {
+                "label": "连续耕种后",
+                "value": "黏土附着"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "土要从哪里离开",
+            "body": "1837 年，铁匠约翰·迪尔在伊利诺伊州的格兰德图尔制成了自己的第一把犁。看这类犁工作，要分清两处接触面。贴近地面的犁铧负责切土，切下来的土沿后方弯曲的犁壁升起、翻向一侧。把刃磨快只管得了前半程，后半程还得让土顺着犁壁滑走。",
+            "facts": [
+              {
+                "label": "制作年份",
+                "value": "1837 年"
+              },
+              {
+                "label": "制作地点",
+                "value": "格兰德图尔"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "钢用在了哪一段",
+            "body": "照片里这把犁约制于 1845 年。亨利·福特博物馆的记录把接缝两边的材料分得很清楚。工匠把钢制犁铧焊在熟铁构件上，将犁壁表面磨得十分光洁，减少泥土附着。笼统叫它一把钢犁，很容易忽略这块承担翻土工作的熟铁。",
+            "facts": [
+              {
+                "label": "犁铧",
+                "value": "钢制，焊接固定"
+              },
+              {
+                "label": "犁壁",
+                "value": "磨光的熟铁"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "把刮泥的时间也算进去",
+            "body": "关于首件犁的构造，后来的记述并不一致，不能照着照片给八年前的原件画图。今天在黏土地里比较两款农具，倒可以把当年的木刮板当作提醒。让两台机器在相近土况下各耕一块同样大的地，记下中途停了几回、清理用了多久，才看得出连续作业能省多少工夫。",
+            "facts": [
+              {
+                "label": "图中藏品",
+                "value": "约 1845 年"
+              },
+              {
+                "label": "收藏机构",
+                "value": "亨利·福特博物馆"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-nbs-ammonia-clock-1949",
+      "name": "第一台原子钟里，为什么还装着石英晶体？",
+      "gist": "一管氨气给出参照，石英晶体把节拍传给钟。",
+      "source": "美国国家标准与技术研究院（NIST）",
+      "sourceUrl": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+      "occurredAt": "1949",
+      "image": "/images/cards/classic-nbs-ammonia-clock-1949.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "时间计量",
+      "state": null,
+      "risk": "早期氨分子钟的实验精度不能套用到后来的铯钟和光钟。",
+      "gap": "年份采用美国国家标准局对外公布这台钟的时间，实验开始于前一年。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2018/07/10/49first_atomic_clock_lr.jpg",
+      "imageCredit": "美国国家标准与技术研究院（NIST），1949 年氨分子钟档案照片。按该院公开资料复用条款署名。",
+      "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+      "line": "精选",
+      "story": {
+        "brandLine": "NBS · 氨分子钟",
+        "opening": "如果办公室里两只钟每天都会差上一点，拿哪只去校准另一只？一九四九年，美国国家标准局公开了一台能向一管气体核对节拍的钟。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "给石英找一把音叉",
+            "body": "给吉他调音时，先听准一个音，再拧动弦钮，直到琴弦发出的声音和参照音合上。哈罗德·莱昂斯的团队面对着相似的难题。石英晶体可以持续振动，让钟稳定地走下去。可要判断它振动得究竟快了还是慢了，实验室还需要一个可以反复找到的参照。",
+            "facts": [
+              {
+                "label": "研究机构",
+                "value": "美国国家标准局"
+              },
+              {
+                "label": "研究负责人",
+                "value": "哈罗德·莱昂斯"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "在九米铜管里找节拍",
+            "body": "一九四八年八月，研究人员在华盛顿的实验室里把氨分子装进一根长达九米的铜管。随后，他们向管内送入微波，一点点改变频率，观察气体的反应。调到某个位置时，氨分子吸收和重新发射的辐射达到峰值。这个位置给出了校准用的频率。",
+            "facts": [
+              {
+                "label": "实验地点",
+                "value": "美国华盛顿"
+              },
+              {
+                "label": "铜管长度",
+                "value": "9 米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两件东西各做一件事",
+            "body": "氨分子给出的参照频率接近每秒二百三十九亿次。研究人员数出微波的波峰，再把这个节拍传给石英振荡器。早期的校准需要人来参与。把一只石英钟和一套能够寻找分子共振频率的仪器放到一起，就能一边走时，一边用实验结果检查计时的依据。",
+            "facts": [
+              {
+                "label": "频率参照",
+                "value": "氨分子共振"
+              },
+              {
+                "label": "计时元件",
+                "value": "石英晶体振荡器"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "又过了十八年，秒才换了定义",
+            "body": "实验室公布这台钟以后，研究者继续寻找更合适的频率参照。英国国家物理实验室在一九五五年建成了供校准使用的铯束钟。到一九六七年，国际计量大会正式选用铯原子的特定跃迁来定义秒。不同地方的实验室由此可以依据同一种原子现象复现一秒。",
+            "facts": [
+              {
+                "label": "铯束钟用于校准",
+                "value": "1955 年"
+              },
+              {
+                "label": "秒的定义改用铯",
+                "value": "1967 年"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "公开年份",
+          "value": "1949 年"
+        },
+        {
+          "label": "工作介质",
+          "value": "氨气"
+        },
+        {
+          "label": "参照频率",
+          "value": "约 23.9 吉赫兹"
+        },
+        {
+          "label": "振荡器",
+          "value": "石英晶体"
+        },
+        {
+          "label": "实验铜管长度",
+          "value": "9 米"
+        }
+      ],
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-rutan-voyager-takeoff-19861214",
+      "name": "旅行者号的 17 个油箱，够绕地球一圈吗？",
+      "gist": "起飞时七成重量是油，绕地球一圈还剩 48 千克。",
+      "source": "史密森尼国家航空航天博物馆",
+      "sourceUrl": "https://airandspace.si.edu/collection-objects/rutan-voyager/nasm_A19880548000",
+      "occurredAt": "1986-12-14",
+      "image": "/images/cards/classic-rutan-voyager-takeoff-19861214.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "长航程实验飞机",
+      "state": null,
+      "risk": "这次飞行的耗油量受载重、航路和天气影响，不能当作固定巡航油耗。",
+      "gap": "日期取加州当地的环球飞行出发日。照片记录的是九天后返回时的情景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/340337main_EC87-0029-02_full.jpg",
+      "imageCredit": "NASA / Thomas Harrop，旅行者号环球飞行返航，1986 年 12 月 23 日。依据 NASA 媒体使用指南作历史报道。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "line": "精选",
+      "story": {
+        "brandLine": "Rutan Voyager · 环球飞行",
+        "opening": "起飞前，旅行者号装了三吨多燃油。这些油要够两个人绕地球飞一圈，还得让飞机在跑道用完之前离开地面。两个愿望差一点就没能同时实现。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "跑道只剩下最后一小段",
+            "body": "1986 年 12 月 14 日早上，迪克·鲁坦和珍娜·耶格尔在加州爱德华兹开始滑跑。飞机两侧的细长机翼向下弯，翼尖擦过地面，两片翼梢小翼都受了损。整条跑道长达 4,572 米。两分零六秒过去，轮子终于离开地面，前方可用的跑道已经不到 244 米。",
+            "facts": [
+              {
+                "label": "起飞地点",
+                "value": "美国加州爱德华兹"
+              },
+              {
+                "label": "滑跑时间",
+                "value": "2 分 6 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "机体有多轻，油就能带多少",
+            "body": "设计师伯特·鲁坦要为燃油腾出尽可能多的重量。他把纸蜂窝夹在石墨纤维面层之间，成型后送进烘箱固化。这种轻质夹层是飞机的主要结构材料。机体结构本身约重 425 千克，起飞时装载的燃油却重达 3,181 千克，占整架飞机起飞总重的 72.3%。",
+            "facts": [
+              {
+                "label": "机体结构质量",
+                "value": "约 425 千克"
+              },
+              {
+                "label": "燃油占起飞总重",
+                "value": "72.3%"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "飞行员一路都在搬运燃油",
+            "body": "机身两侧各有八个油箱，中央还有一个。九天里，飞机一边飞一边变轻，重心也会跟着各处油量的变化而移动。坐在驾驶位上的人除了操纵飞机、辨认航向和保持地面联络，还得在不同油箱之间调油，让飞机保持平衡。另一人就在旁边狭小的舱里抓紧休息，或帮忙盯着航程。",
+            "facts": [
+              {
+                "label": "油箱布局",
+                "value": "左右各 8 个，中央 1 个"
+              },
+              {
+                "label": "起飞载油量",
+                "value": "3,181 千克"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "最后一个早晨，后发动机停了",
+            "body": "旅行者号的两台发动机一前一后。后发动机几乎工作了全程，却在返航当天早上因为供油中断而停转。前发动机重新启动，随后后发动机也恢复运转。12 月 23 日，两人回到出发地，完成了人类首次全程不停站、不加油的环球飞行。落地时，十七个油箱加起来只剩 48 千克燃油。",
+            "facts": [
+              {
+                "label": "环球飞行用时",
+                "value": "9 天 3 分 44 秒"
+              },
+              {
+                "label": "落地余油",
+                "value": "48 千克"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "机体主要材料",
+          "value": "纸蜂窝与石墨纤维夹层"
+        },
+        {
+          "label": "机体结构质量",
+          "value": "约 425 千克"
+        },
+        {
+          "label": "油箱数量",
+          "value": "17 个"
+        },
+        {
+          "label": "前发动机",
+          "value": "130 马力，风冷"
+        },
+        {
+          "label": "后发动机",
+          "value": "110 马力，液冷"
+        },
+        {
+          "label": "飞行员人数",
+          "value": "2 人"
+        }
+      ],
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-sony-walkman-tps-l2-19790701",
+      "name": "初代随身听为什么留了两个耳机孔？",
+      "gist": "索尼拿掉扬声器，给同行的人留了一个插孔。",
+      "source": "索尼公司、TechRadar",
+      "sourceUrl": "https://www.sony.com/en/SonyInfo/News/Press/199907/99-059/",
+      "occurredAt": "1979-07-01",
+      "image": "/images/cards/classic-sony-walkman-tps-l2-19790701.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "便携音频",
+      "state": null,
+      "risk": "没有内置扬声器，也无法把现场声音录进磁带。",
+      "gap": "首发日期据索尼档案，各地上市时间有别。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Original_Sony_Walkman_TPS-L2.JPG",
+      "imageCredit": "Binarysequence / Wikimedia Commons，Original Sony Walkman TPS-L2，CC BY-SA 4.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Original_Sony_Walkman_TPS-L2.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "Sony Walkman · TPS-L2",
+        "opening": "在长途车上，两个人想听同一盘磁带，又不想让前排跟着听。初代随身听给出的办法，是让两人各戴一副耳机。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "给立体声腾地方",
+            "body": "把家里的盒式录音机带上车，提手解决了怎么拿，却没解决声音放给谁听。1979 年 7 月 1 日，索尼推出 TPS-L2。设计团队从常规磁带录音机上撤下扬声器，舍弃录音功能，把立体声电路和耳机输出装了进去。出门之前，想听的内容得先录好或买好。",
+            "facts": [
+              {
+                "label": "首发",
+                "value": "1979 年 7 月 1 日"
+              },
+              {
+                "label": "介质",
+                "value": "盒式磁带"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "戴在头上的分量",
+            "body": "随身听可以塞进包里，耳机却得一直压在头上。索尼回顾这段开发经历时，提到另一支团队碰巧正在做轻量耳机。当时常见耳机重约三四百克，随机器配套的 MDR-3L2 只有四十五克。两组工程师的工作合在一起，才让人有可能戴着整套设备走上很长一段路。",
+            "facts": [
+              {
+                "label": "配套型号",
+                "value": "MDR-3L2"
+              },
+              {
+                "label": "耳机重量",
+                "value": "45 克"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两个人怎样说话",
+            "body": "如果只有一个插孔，同伴想听就得轮流戴耳机，或者两人各听一边，漏掉另一个声道。TPS-L2 留了两个耳机孔，还保留了一只很容易让人误会的麦克风。按下按键，周围的声音就能传进耳机。它让同行的人听见彼此，却不会把谈话写进磁带。",
+            "facts": [
+              {
+                "label": "耳机接口",
+                "value": "两个"
+              },
+              {
+                "label": "话筒用途",
+                "value": "传入环境声"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "今天还在按的那个键",
+            "body": "坐车听到一半要听站名，今天戴耳机的人也会碰到这个问题。许多无线耳机把接收外界声音的功能叫作通透模式。回头看那台蓝银色机器，最值得留意的是这对操作可以分开做。乘客先用耳机把音乐留给自己，再决定什么时候把车厢里的声音放进来。",
+            "facts": [
+              {
+                "label": "初代操作",
+                "value": "按键接入外界声音"
+              },
+              {
+                "label": "后续机型",
+                "value": "1988 年 WM-505 配无线耳机"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-underwood-no-5-typewriter",
+      "name": "Underwood No. 5 打字机",
+      "gist": "正面击字让每个字母随敲击立即出现在眼前。",
+      "source": "美国国家公园管理局、英国科学博物馆集团、美国国会图书馆馆藏史料",
+      "sourceUrl": "https://www.nps.gov/long/blogs/underwood-no-5-typewriter.htm",
+      "occurredAt": "1900",
+      "image": "/images/cards/classic-underwood-no-5-typewriter.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "文字与办公设备",
+      "state": null,
+      "risk": "馆藏生产年代不等于系列首次销售日期。",
+      "gap": "档案起算口径不同，未确认首售月日。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Vienna_-_Vintage_typewriter_-_0179.jpg",
+      "imageCredit": "Jorge Royan 摄，维也纳技术博物馆馆藏实物，Wikimedia Commons，CC BY-SA 3.0；如转码或裁切，沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Vienna_-_Vintage_typewriter_-_0179.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "Underwood Typewriter Co. · No. 5",
+        "opening": "一台办公机器，最有价值的变化是让敲下去的字立即可见。",
+        "chapters": [
+          {
+            "kicker": "01｜看得见",
+            "title": "不用等一行打完才知道错在哪",
+            "body": "在一些早期打字机上，字杆从纸卷下方击字，当前写的一行不容易直接看到。瓦格纳设计的前击式结构改变了动线：敲下键，字杆在打字员能看到的位置落到纸上。办公室用它抄合同或账目时，打错字仍不能像今天一样一键撤销，但至少能当场发现，不必继续把错误带到下一行。",
+            "facts": [
+              {
+                "label": "机构",
+                "value": "前击式字杆"
+              },
+              {
+                "label": "读字时机",
+                "value": "打字时可见"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜从耗材到整机",
+            "title": "做色带的厂商换了一门生意",
+            "body": "约翰·昂德伍德的公司原来做墨水、复写纸和打字机色带，后来买到瓦格纳的技术和制造权，进入整机市场。No. 5 并非键盘第一次出现在写作桌上，而是把字能看清、操作速度和长期办公使用放进同一台设备。同事换打另一份信时，不必先重新适应一套完全不同的机械布局。",
+            "facts": [
+              {
+                "label": "设计者",
+                "value": "Franz X. Wagner"
+              },
+              {
+                "label": "制造商",
+                "value": "John T. Underwood 的公司"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜成了习惯",
+            "title": "一台机器怎样变成办公室参照",
+            "body": "英国科学博物馆集团估计，这个型号长销约三十年，售出约五百万台。销量之外，更能说明影响的是同行的模仿：博物馆记录，到二十世纪二十年代初，前击可视的布局已成为大量机型的参照。对办公室来说，它并未消除纸张、色带与校改的成本，减少的主要是输入之后才发现问题造成的返工。",
+            "facts": [
+              {
+                "label": "销量",
+                "value": "博物馆估计约 500 万台"
+              },
+              {
+                "label": "销售年代",
+                "value": "约 30 年，延续至 1930 年代初"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜识别",
+            "title": "型号的制度史不是一张照片的出厂史",
+            "body": "史密森的展品说明把 Model 5 的引入写在 1899 年，美国国家公园管理局则写约 1900 年；公园收藏的那台按序列号判为 1923 年制造。本文的图是在维也纳技术博物馆拍摄的同型号实物，不是美国公园那台，更不代表首批。看实物时要分别核对型号、序列号和来源，不能用拍摄或入藏日期代替生产日期。",
+            "facts": [
+              {
+                "label": "系列出现",
+                "value": "约 1900 年，档案口径不同"
+              },
+              {
+                "label": "图示",
+                "value": "维也纳技术博物馆同型号，不是首批佐证"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-wwv-radio-market-19201215",
+      "name": "这家报时电台，早年还给农业机构播行情",
+      "gist": "从星期五的音乐会到农产行情，再到标准频率，WWV 逐渐把电波本身变成了节目。",
+      "source": "美国国家标准与技术研究院（NIST）",
+      "sourceUrl": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv",
+      "occurredAt": "1920-12-15",
+      "image": "/images/cards/classic-wwv-radio-market-19201215.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "无线电广播",
+      "state": null,
+      "risk": "覆盖半径来自当年的广播记录，会随地点和接收条件变化。",
+      "gap": "日期取市场行情广播开播日，配图是后来的电台建筑，未据此推定早期台址面貌。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2018/04/11/wwvbuilding_1.jpg",
+      "imageCredit": "美国国家标准与技术研究院（NIST），WWV 电台建筑档案照片，依该院公开资料复用条款署名。",
+      "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+      "line": "精选",
+      "story": {
+        "brandLine": "WWV · 无线电广播",
+        "opening": "打开收音机，有人想听一首乐曲，有人想知道农产品卖多少钱。还有一批听众，只要电台发出一段频率足够准确的信号就满意了。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "星期五，听一场音乐会",
+            "body": "一九二〇年五月，美国国家标准局的广播实验有了一个固定节目。星期五晚上八点半到十一点，华盛顿一带的无线电爱好者可以在家里听音乐会。当时的发射功率只有五十瓦，信号能传到大约四十公里外。演奏者只需演奏一遍，相隔几十公里的听众就能一起听到。",
+            "facts": [
+              {
+                "label": "节目时长",
+                "value": "两个半小时"
+              },
+              {
+                "label": "发射功率",
+                "value": "50 瓦"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "五百个单词传到三百公里外",
+            "body": "同年十二月十五日，电台开始帮美国农业部传送市场消息。一份行情报告大约有五百个英文单词，接收方包括各地的农业机构和行业组织。电台用两千瓦的设备发出信号，以华盛顿为中心，服务半径扩大到约三百公里。行情广播持续到了次年四月。",
+            "facts": [
+              {
+                "label": "开播日期",
+                "value": "1920 年 12 月 15 日"
+              },
+              {
+                "label": "行情报告长度",
+                "value": "约 500 个英文单词"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "旋钮上的刻度准不准",
+            "body": "收音机刻度盘上指针停住的地方，和机器实际收到的频率可能有点出入。要是能找到一个事先知道频率的信号，就容易发现这个差别。一九二三年一月底，电台开始试播标准频率。到了五月，听众可以根据每周的播出安排，在不同位置上为自己的仪器找参照。",
+            "facts": [
+              {
+                "label": "首次试播",
+                "value": "1923 年 1 月 29 至 30 日"
+              },
+              {
+                "label": "当年五月频率范围",
+                "value": "75 至 2,000 千赫"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "乐声以另一种方式回来了",
+            "body": "一九三六年八月，应几个音乐团体的要求，电台在广播中加入了四百四十赫兹的标准音。乐手可以听着它给乐器调音。次年六月，电台又加上了每秒一次的脉冲。从调准一个音到核对一只钟，不同地方的人只要能收到同一个信号，就有了共同的比较依据。",
+            "facts": [
+              {
+                "label": "标准音",
+                "value": "440 赫兹"
+              },
+              {
+                "label": "秒脉冲加入时间",
+                "value": "1937 年 6 月"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "电台呼号",
+          "value": "WWV"
+        },
+        {
+          "label": "早期台址",
+          "value": "美国华盛顿"
+        },
+        {
+          "label": "行情广播频率",
+          "value": "750 千赫"
+        },
+        {
+          "label": "行情广播功率",
+          "value": "2 千瓦"
+        },
+        {
+          "label": "行情广播结束",
+          "value": "1921 年 4 月 15 日"
+        }
+      ],
+      "admittedOn": "2026-12-14"
+    },
+    {
       "id": "classic-curta-pocket-calculator-1948",
       "name": "Curta 手摇袖珍计算器",
       "gist": "不用电，靠拨杆、摇柄和机械读数完成四则运算。",
@@ -11438,6 +12199,403 @@
   ],
   "articles": [
     {
+      "id": "intel-iiyama-reserved-rides-20261211",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-11",
+      "displayDate": "2026-12-11",
+      "line": "资讯",
+      "source": "Uber Japan、长野朝日放送",
+      "sourceUrl": "https://www.uber.com/jp/ja/newsroom/crs-iiyama-2026/",
+      "locales": {
+        "zh": {
+          "title": "日本饭山市推出跨县预约叫车，九个市町村之间怎么坐？",
+          "lead": "12月11日，日本长野县饭山市启动冬季公共约车服务。市政府负责运营，居民开私家车接送乘客，Uber负责匹配订单和收款。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "坐北陆新干线到饭山站，再去滑雪场或温泉旅馆，列车到站时间通常提前就能查到，难安排的是出站后那一段。雪季里，游客带着行李集中下车，住宿地点却散在不同的市町村。饭山市把这个矛盾交给当地居民和叫车平台一起解决，旅客在出发前就可以把接车时间填进订单。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "长野朝日放送在开通当天确认，当地普通司机可以开自己的车有偿接送乘客。日本在公共交通供给不足的地区允许地方政府等主体组织这类运输。饭山市负责组织运营，乘客通过平时使用的优步应用填写上下车地点。按照运营方公布的安排，本季服务持续到2027年2月28日，每天从当地时间早上8点运行到晚上10点。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "覆盖范围横跨长野、新潟两县，共有九个市町村。真正影响行程的是另一项条件，起点和终点至少有一个要在饭山市内。例如，从饭山站到邻县的妙高市可以提出申请，反方向也可以。若从妙高市直接去野泽温泉村，即使这两地都在地图标出的服务范围里，这一程也不符合饭山市的派车条件。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次饭山市和野泽温泉村同时开放提前预约。按优步日本公布的收费说明，预约手续费为700日元，乘车费用另计，乘客还要在应用内使用非现金方式结算。对带雪具赶车的人，订好车次后就能申请接送有实际价值。但预约请求能否在列车集中到达时找到司机，仍要看当地有多少人愿意在这个时段出车。运营方尚未披露高峰接单率或实际等候时间。"
+            }
+          ],
+          "insight": "九个市町村代表可服务的地域范围。要看这套安排能否接住新干线客流，最有用的数据是各班列车到站后有多少预约按时接到人，以及返程车辆能否带客回饭山。"
+        }
+      },
+      "image": "/images/cards/intel-iiyama-reserved-rides-20261211.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/130465/136/130465-136-1d1f7f0c13b6c6866af96cabfbcb5f6f-1920x960.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Uber Japan株式会社，饭山市公共约车服务官方新闻配图，来源为PR TIMES，依企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "intel-iss-arm-endurance-20261211",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-11",
+      "displayDate": "2026-12-11",
+      "line": "资讯",
+      "source": "NASA 国际空间站任务日志",
+      "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2026/12/11/muscle-and-stem-cell-studies-on-station-aim-to-improve-human-health/",
+      "locales": {
+        "zh": {
+          "title": "在空间站用手臂“骑车”，研究人员想测出什么？",
+          "lead": "美国航天局 12 月 11 日公布的国际空间站工作记录里，两名乘组成员用双臂转动踏板。与舱内日常锻炼不同，这次测试还用电极记录身体反应，研究人员要看的是肌肉在持续用力时怎样工作。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "如果只看一段人在转动踏板的录像，很难说清一个细节：最后一分钟和第一分钟，肌肉是不是还在以相同的方式发力？踏板可以保持转动，单凭画面却看不出为了维持动作，身体付出了多少额外努力。这正是空间站这次把运动和测量放在一起的理由。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按美国航天局的任务日志，参加测试的是空间站指令长彼得·杜布罗夫和飞行工程师安娜·基基娜。两人在“星辰”号服务舱内用手臂转动踏板。研究人员借助电极记录运动过程中身体的电活动等反应，观察在微重力环境下进行高强度活动时，肌肉如何持续工作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这和常规健身有什么区别？欧洲航天局在介绍空间站运动设备时，列出了自行车测功仪、跑步机和高级抗阻运动装置。它们承担着不同的训练任务。在地面上，一个人站起、走路、搬东西时，肌肉会反复承受负荷。进入轨道后，漂浮着就可以从一个舱段移到另一个舱段，日常动作对身体的要求发生了变化，乘组需要专门安排训练来维持肌肉和骨骼状态。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次任务记录里还有另一种观察尺度。美国航天局介绍，站上同时开展了有关骨骼肌组织的研究，后续还要把保存的样本带回地面分析。手臂转动踏板时，研究人员看到的是人完成一项连续任务时的整体反应。组织研究则把视线放到更小的尺度。两类材料回答的问题不同，一份记录无法代替另一份。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "目前公开的日志没有给出测试持续时间、负荷曲线或两人的耐力变化幅度，也没有公布与地面条件的对照结果。用手臂转踏板是这次采集数据的方式，是否出现了可量化的变化，仍要等后续分析。"
+            }
+          ],
+          "insight": "看到宇航员在轨运动的画面时，可以先找两个信息：这次动作是为了训练还是为了测量，公开的数字究竟是设备设置还是人体测量结果。"
+        }
+      },
+      "image": "/images/cards/intel-iss-arm-endurance-20261211.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://images-assets.nasa.gov/image/iss075e0301359/iss075e0301359~large.jpg",
+      "imageCredit": "NASA/Luke Delaney，杰西卡·沃特金斯安装实验样品盒。配图来自同篇空间站日志，展示同期研究，非手臂耐力测试现场。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "intel-kilauea-tiltmeter-recovery-20261212",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-12",
+      "displayDate": "2026-12-12",
+      "line": "资讯",
+      "source": "美国地质调查局夏威夷火山观测站",
+      "sourceUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-12-12T18%3A12%3A14%2B00%3A00",
+      "locales": {
+        "zh": {
+          "title": "火山口还在溢出熔岩，山顶却先降后升，仪器读到了什么？",
+          "lead": "夏威夷基拉韦厄火山的山顶出现了一次细微转折。当地时间 12 月 12 日，火山观测站公布的数据显示，前一天下午出现的收缩信号在午夜后反转。研究人员用来判断下一轮熔岩喷泉何时出现的一个关键读数，只有十几微弧度。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "如果把一根笔直的横梁架到一公里长，再把一头抬高一毫米，它的倾角就改变了大约一微弧度。夏威夷火山观测站在基拉韦厄火山顶上寻找的，就是这么小的变化。仪器不需要一根长梁，电子倾斜仪利用液体和气泡感应地面坡度的改变，原理和木工手里的水平尺相近。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这个角度和熔岩喷泉有什么关系？当地下岩浆聚集、储存岩浆的空间承受更大压力时，上面的地面会微微鼓起来，周边地表跟着向外倾斜。岩浆流出后，地面又可能朝相反方向倾斜。观测站比较同一台仪器在两段时间里的读数，就能追踪山顶的膨胀和收缩。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "在上一轮编号为 57 的喷泉活动中，山顶的 UWD 倾斜仪记录到约 18 微弧度的收缩变化。到了 12 月 11 日下午，仪器在一段平缓期后又朝收缩方向摆动了略多于 1 微弧度。那段时间，火山口有较多熔岩溢出。过了午夜，坡度变化转向，重新朝膨胀方向走了约半个微弧度。把这些来回变动都算进去，截至次日上午，累计恢复量为 16.3 微弧度。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "能用两数相除，算出距离下一次喷发还剩多少时间吗？九月，观测站在《火山观察》专栏回顾过这套方法。早期不少轮次的喷泉活动，恰好在倾角恢复到上一次喷发前的水平附近开始。后来，恢复过程中常会插入一两天的收缩，重新膨胀时速度也会变。即使还差同样的角度，等候的时间也可能相差很远。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "卫星还可以从另一个角度核对地面的变化。配图记录了今年 3 月第 43 轮喷泉活动结束约四小时后的山顶。陆地卫星九号在夜间测到尚未冷却的熔岩发出的红外信号。把这层数据叠在白天的地形影像上，就能看出热量集中在哪里。地面仪器则可以连续记录卫星两次过境之间那些细小的转折。"
+            }
+          ],
+          "insight": "16.3 和 18 微弧度描述的是同一个测点的坡度变化。用它们推算地下补进了多少岩浆，还得知道岩浆储存的位置、形状和周边岩石受压后的变形方式。"
+        }
+      },
+      "image": "/images/cards/intel-kilauea-tiltmeter-recovery-20261212.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k%C4%ABlauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg",
+      "imageCredit": "NASA Earth Observatory / Michala Garrison，采用美国地质调查局 Landsat 数据制作。基拉韦厄火山 2026 年 3 月 10 日夜间红外观测与白天地形合成图。",
+      "imageLicenseUrl": "https://science.nasa.gov/earth/faq/",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "intel-philips-moving-sound-auracast-20261213",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-13",
+      "displayDate": "2026-12-13",
+      "line": "资讯",
+      "source": "Stereo Sound ONLINE 秋叶原现场报道",
+      "sourceUrl": "https://online.stereosound.co.jp/_ct/17882060",
+      "locales": {
+        "zh": {
+          "title": "飞利浦把收录机带回秋叶原，磁带在屏幕里转，音乐靠蓝牙广播分送",
+          "lead": "12 月 13 日，《Stereo Sound》从东京秋叶原的冬季便携音频展发回报道。飞利浦 Moving Sound 系列的 The Roller 和 The Tube 同台展出。两款音箱都借用了上世纪八十年代收录机的造型，还多了一种让身边几台音箱一起放歌的办法。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一台收录机摆在长桌尽头，坐在另一头的人说听不清，离它最近的人却嫌太响。过去最直接的办法是把机器搬到中间。在这次展出的两款音箱上，飞利浦给出了另一种选择。把音箱分别放到需要声音的地方，让它们收听同一份蓝牙广播。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "从外观上很难猜到这点。机身上能看到转动的磁带盘，按键一切换，还能换成旋转的唱片。这些画面都由显示屏播放。两款机器可以从手机接收蓝牙音频，也能接入 USB-C 线传送声音。手机上的 Entertainment 应用可以调音量、换显示图案，还能管理名为 Auracast 的广播功能。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这里的广播和听电台有一点相似。按蓝牙技术联盟的说明，发射端一边发送声音，一边对外公布广播名称、编码配置等信息。附近的兼容设备可以找到这路广播，选中后接收声音。再添一台接收设备，发射端也不必专门为它多送一份音乐。飞利浦的日本项目页给出的使用方式，就是让一台主机把节目送到多台支持这项功能的音箱。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两款机器对搬运和扩声的取舍不同。项目页标注，The Roller 重约 2.3 公斤，最大输出功率为 120 瓦。The Tube 重约 6.8 公斤，配有 5.25 英寸低音单元，标称最大输出功率为 280 瓦。只看这组数字，很难判断长桌两头的人究竟能听到多大的声音，音箱离座位有多远同样重要。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "展会期间，两款音箱在日本仍处于众筹阶段。对已经有蓝牙音箱的人，组一套这样的系统还得先确认旧设备能否接收 Auracast 广播。能和手机配对播放音乐，只说明它能完成普通的蓝牙连接。"
+            }
+          ],
+          "insight": "多放一台音箱有什么用，可以换个位置听。在不提高音量的情况下，从音箱跟前走到长桌另一端，留意人声还能不能听清，再决定是否值得增加一个播放点。"
+        }
+      },
+      "image": "/images/cards/intel-philips-moving-sound-auracast-20261213.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prtimes.jp/i/51534/758/origin/d51534-758-4511ac2b4656771131e8-0.jpg",
+      "imageCredit": "鑫三海株式会社（SINSANKAI）通过 PR TIMES 提供的本届秋叶原展会 Moving Sound 展品图。依 PR TIMES 企业条款第 7 条第 3 款仅用于本次非付费新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "intel-toray-pbt-vibration-loss-20261211",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-11",
+      "displayDate": "2026-12-11",
+      "line": "资讯",
+      "source": "东丽株式会社、MOTOR CARS",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000042.000163456.html",
+      "locales": {
+        "zh": {
+          "title": "东丽把树脂的损耗系数提高到约十倍，能让汽车更安静吗？",
+          "lead": "东丽12月11日公布一种高阻尼PBT树脂，想让同一个外壳既能支撑部件，又能减弱振动。公司公布了材料对比数据，整车降噪效果还有待验证。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "电机运行时，固定在它周围的罩壳也可能跟着振动。工程师希望罩壳足够硬，装上去以后能保持形状，又希望它受到激励后尽快停下振动。过去由结构件和附加减振件分别承担的工作，能否交给一个注塑件？日本东丽这次选择从常用于汽车和电子部件的聚对苯二甲酸丁二醇酯，也就是PBT树脂入手。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "东丽此前在尼龙树脂上开发过减振技术。把这套办法移到PBT上，难点在于加入能消耗振动能量的成分之后，材料还得保留做大型壳体所需的刚性。研发人员调整了两种成分在材料内部形成的微观结构，又控制玻璃纤维与树脂接触处的反应。公司给出的刚性指标约为10吉帕，目标用途包括设备外罩和壳体。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "发布材料里最容易被误读的数字是十倍。东丽用自家既有PBT树脂作对照，测得新材料的损耗系数约为前者的十倍。这个系数描述材料在振动过程中耗散能量的能力。车里的人听到多大的声音，还与振动从哪里传来、壳体怎么固定、哪些频率容易引起共振有关。仅凭这个比值，无法推算车内噪声会下降多少分贝。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对于做机器人和精密电子设备的厂商，另一项值得测试的收益是能否省掉单独安装的减振件。可以用相同尺寸和固定方式制作两套罩壳，在实际工作转速下比较振动，再检查温度变化后装配尺寸是否仍然合格。东丽把正式生产目标放在2028财年内，目前还没有公布量产部件的成本或下游整机测试结果。"
+            }
+          ],
+          "insight": "最有说服力的对照应当保留原方案的减振垫，让新材料单件与原来的整套组件比较。只有两者在工作温度和转速范围内表现相当，减少装配工序才有实际价值。"
+        }
+      },
+      "image": "/images/cards/intel-toray-pbt-vibration-loss-20261211.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/163456/42/163456-42-fc9527542d911adaa6d983198c1a20e1-924x577.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85&width=1950",
+      "imageCredit": "東レ株式会社（东丽），高阻尼PBT树脂振动衰减原始对比图，数据由东丽提供。经PR TIMES发布，依企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "startup-moveez-robotaxi-funding-20261202",
+      "channel": "startup",
+      "occurredAt": "2026-12-02",
+      "displayDate": "2026-12-02",
+      "line": "资讯",
+      "source": "MoveEz、J-Origin Asia Fund I、YUKU NEWS",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000033.000162379.html",
+      "locales": {
+        "zh": {
+          "title": "MoveEz 融资 3.8 亿日元，雪天跑过的出租车离日常接客还有多远",
+          "lead": "12 月 2 日，日本金泽大学衍生企业 MoveEz 公布新一笔融资。公司将扩充 L4 自动驾驶研发团队、采购车辆，并为进入美国市场做准备。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一场雪过后，昨天还能看清的路沿和标线可能都被盖住了。对小城的出租车运营方来说，这时恰恰有人最需要一辆能准时赶到的车。来自日本石川县的 MoveEz 把积雪地区的出行当作自动驾驶技术的一道考题，拿到新一笔资金后，它还要解决怎样把试验扩展到更多车辆和地区的问题。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这笔融资采用日本初创企业常用的 J-KISS 型新股预约权。参与方包括 Partners Fund、Vision Incubate、J-Origin Asia Fund I 和三菱综合研究所。J-Origin 在同日发布的出资公告中确认了交易。三点八亿日元是四家机构参与的本轮融资总额，各家出了多少钱，公告没有细分。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "判断团队的积累，需要把大学研究和公司经营分开看。金泽大学从一九九八年开始相关研究，团队在二〇一五年开始公路测试，MoveEz 则到二〇二四年五月才成立。公司披露的约四万公里累计行驶里程和约两千人的乘车记录涵盖此前的研发历程，不能拿来计算创业以来的付费订单量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "今年一月，公司在北海道上士幌町进行了覆盖积雪和结冰路段的试验，披露的总行驶距离超过六百五十公里。团队用车辆行驶时生成的简化二维地图辅助运行，希望减少为冬季道路重新制图的工作。换到另一座城镇，能省下多少准备时间，还需要公开新路线的测绘、复核和试运行用时。对有冬季出行需求的地区，另一个关键数字是下雪当天有多少预约能按时完成。"
+            }
+          ],
+          "insight": "融资能支持增加试验用车。要评估地方出租车服务的可行性，还要把降雪天的履约率、人工接管次数与每辆车实际运营的小时数放在一起看。"
+        }
+      },
+      "image": "/images/cards/startup-moveez-robotaxi-funding-20261202.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/162379/12/162379-12-7fcddc8e8e62ad11ea9ffedd6098268f-1920x1080.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "MoveEz 供图，2026 年 1 月北海道上士幌町雪地试验中的车辆，资料照片，经 PR TIMES 发布，仅用于本次新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2024 年 5 月，源自金泽大学",
+      "location": "日本石川县金泽市",
+      "customerType": "地方交通运营商及有自动驾驶接驳需求的地方政府",
+      "stage": "已完成 J-KISS 融资，推进道路验证与 L4 研发",
+      "gap": "未披露分天气接管率、付费订单量和美国运营时间表。",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "startup-naturenix-kashiwazaki-forklift-charge-20261124",
+      "channel": "startup",
+      "occurredAt": "2026-11-24",
+      "displayDate": "2026-11-24",
+      "line": "资讯",
+      "source": "naturenix 联合新闻稿（PR TIMES）、SBS 方面项目资料及 Response.jp 报道",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000006.000180201.html",
+      "locales": {
+        "zh": {
+          "title": "叉车能否只在休息时补电？naturenix 把快充方案放进东芝工厂测试",
+          "lead": "日本电池系统初创企业 naturenix 参与新潟县柏崎工厂的叉车试验。现场正在验证短时补电能否覆盖一整天的搬运任务，并减少备用电池的使用。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "叉车车队在高负荷班次用完电时，现场通常要安排备用车辆、换电池或把任务挪到另一台车上。停下来换电的时间只是成本的一部分，备用电池还要采购、充电和存放。11 月 24 日，东芝、naturenix 和三家物流及租赁企业在新潟县的东芝柏崎工厂启动现场试验，把快充叉车放进原有搬运流程，用班次记录判断补电能否赶上用电。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "初创企业 naturenix 负责电池包与专用快速充电器的设计和制造，也负责收集、分析运行数据。电池包使用东芝的 SCiB 电芯。试验车辆由租赁方提供，SBS 东芝物流及相关运营者负责在实际作业中使用。公开的试验安排是每运行约两小时，利用休息时间补电约十分钟，然后继续原任务。项目要测的是这套安排能否覆盖一个工作日，尚未公布连续作业记录或对照组结果。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对物流企业，关键差别在于停机时间能否纳入已有排班。即使单车可以在计划窗口补足电，多台车同一时间到充电位，也可能形成排队。工厂还需结合搬运负载和供电条件判断效果。试验方提到会评估电池按服务提供的商业模式，由租赁方向客户提供车辆或储能服务的安排仍在论证中。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "国内仓配运营方比较快充与换电时，可以先核算每班搬运量、每台车实际等待时长和充电位的占用率，再按现场最忙的一周比较备用车数量。在这一口径下，快充能否让车队更灵活，取决于整支车队能否按时出车，也取决于增加充电设施后的总费用。"
+            }
+          ],
+          "insight": "叉车快充的商业验证应记录整队运转。单次补电用时、充电位排队和临时任务插单要同时计时，才能比较快充与换电的实际效率。"
+        }
+      },
+      "image": "/images/cards/startup-naturenix-kashiwazaki-forklift-charge-20261124.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/180201/6/180201-6-eb5e94cb4c838bfe59ea9aca38e39b51-881x337.png",
+      "imageCredit": "naturenix 等五家合作方的联合新闻稿供图，叉车运行项目资料图，拍摄地点未标明，限免费新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2015 年 5 月",
+      "location": "日本东京都千代田区",
+      "customerType": "制造工厂、仓配运营商、叉车租赁和车队管理企业",
+      "stage": "东芝柏崎工厂现场试验已启动，尚未发布完整班次结果",
+      "gap": "未公布试验车辆数量、充电设备装机成本、长期循环表现、签约采购量或电池服务定价。",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "startup-smolt-yamato-hatchery-20261126",
+      "channel": "startup",
+      "occurredAt": "2026-11-26",
+      "displayDate": "2026-11-26",
+      "line": "资讯",
+      "source": "Smolt、《港新闻》",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000038.000052431.html",
+      "locales": {
+        "zh": {
+          "title": "鲑鱼回游减少后，Smolt 给山形县的孵化场找来一份新订单",
+          "lead": "日本宫崎大学孵化的水产企业 Smolt 于 12 月 8 日披露，公司已在 11 月 26 日与山户渔协签订委托生产合同，利用原有鲑鱼孵化设施培育樱鳟鱼苗。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一座为鲑鱼增殖放流而建的孵化场，遇到回游的鱼越来越少，怎么办？日本山形县鹤冈市的山户渔协有现成的孵化设施、鱼苗池和熟悉幼鱼养护的工人。过去，这些资源围着每年洄游的鲑鱼运转。如今，附近海域的养殖户也需要稳定的鱼苗来源，渔协有机会接下一份按交货日期安排生产的工作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "牵线的是来自日本南部宫崎县的 Smolt。这家公司从宫崎大学的研究起步，在日本西部选育耐高温的樱鳟，并和当地养殖户合作。它在山形县选择了委托生产。双方约定，Smolt 提供已经能从外部看到胚胎眼睛的鱼卵，山户渔协利用原来的设施，负责从孵化到幼鱼长到适合转场的阶段。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这笔业务有三个容易混淆的时间点。双方在十一月签下合同，计划十二月引入鱼卵，等到明年秋天完成中间培育。按目前安排，山形县渔协要到二〇二七年十一月才能收到供飞岛海面养殖使用的鱼苗。当地已经开展的网箱试验，不能算作这批鱼苗的交付记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "合作还有更长远的一步。团队准备从这一批鱼中培育亲鱼，争取在二〇二八年生产下一代。如果进展顺利，当地就能把部分种源也留在县内。对手里有闲置育苗池的养殖企业来说，决定是否接单前值得先问清楚，买方什么时候接鱼，遇到海上放养推迟时，额外的饲料和占池费用由谁承担。"
+            }
+          ],
+          "insight": "同一座孵化场能否获得稳定的新收入，要看每批达到交付规格的鱼苗数量、占池天数和收购价格。下一步最有用的证据是首批验收记录。"
+        }
+      },
+      "image": "/images/cards/startup-smolt-yamato-hatchery-20261126.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/52431/38/52431-38-e08caae5b189e4767308aa44475eb21f-3900x2925.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Smolt 供图，山户渔协、山形县渔协与 Smolt 项目参与者合影，经 PR TIMES 发布，仅用于本次新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2019 年 4 月，源自宫崎大学",
+      "location": "日本宫崎县宫崎市",
+      "customerType": "渔业合作社、海水养殖企业和鱼苗采购方",
+      "stage": "已有种苗销售业务，已签山形县委托生产合同，尚待首批交付",
+      "gap": "合同金额、约定交付数量和首批成活率未披露。",
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "startup-xnova-robo-buddy-crew-20261201",
+      "channel": "startup",
+      "occurredAt": "2026-12-01",
+      "displayDate": "2026-12-01",
+      "line": "资讯",
+      "source": "XNOVA 新闻稿（PR TIMES）、清水建设项目说明及 HuRoC 报道",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000009.000086773.html",
+      "locales": {
+        "zh": {
+          "title": "京都初创 XNOVA 与清水建设做出四足巡检机器人，工地照片如何交给现场工程师",
+          "lead": "清水建设和京都大学孵化的 XNOVA 公布四足巡检机器人 Robo Buddy Crew。双方已完成联合开发，清水建设计划先在自己的工地试用这套系统。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "工地负责人每天走过同一片施工区，要核对工人到岗、设备摆放和工程进度，并把问题交给不同工种处理。固定相机能留下进出画面，手持相机也能拍清细节，但工程师还得把照片对应到具体楼层和工序。12 月 1 日，清水建设与京都初创企业 XNOVA 公布已共同开发 Robo Buddy Crew。面向施工管理的这台四足机器人，把巡查路线、照片和工点位置放进同一份记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "XNOVA 用市售四足机承载自研导航和识别软件。机器人通过激光雷达和惯性传感器估计位置，再与图纸、建筑信息模型或事先建立的三维地图对照。它按设定地点巡查，遇到通路被挡会尝试绕行，到不了的地点会报给管理者。背部全景相机用于记录工点环境。断网时，设备可以继续巡查并在机内保存照片。网络恢复后的交接效率仍需在现场验证。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项合作里，清水建设提供工程现场的巡查规则、作业流程和报告要求，XNOVA 负责把相应功能装进机器人。比如，系统可以依照客户资料标注器材位置，或从照片中整理需要现场人员复核的安全问题。两家公司公开的商业线索是年内先行导入计划和约每台每月 30 万日元的参考费用。XNOVA 面向其他企业正式提供通用平台的时间预计为 2027 年 4 月。现场数量、合同期限和巡检结果仍待披露。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "中国工地如果考察同类方案，可以拿同一条线路的人工巡查作基准。比较工序切换后机器人能否仍到达重点区域，以及它报告的异常有多少需要人再走一趟。确认巡查发现能进入整改流程，现场团队才能算清设备究竟省下了多少时间。"
+            }
+          ],
+          "insight": "对移动巡检的采购方，月租只是一项成本。工点地图维护、异常复核和照片归档所需的工时也应进入试用记录。"
+        }
+      },
+      "image": "/images/cards/startup-xnova-robo-buddy-crew-20261201.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/86773/9/86773-9-90b200572d077b5713f940b3c63fcd25-1600x1067.jpg",
+      "imageCredit": "XNOVA 新闻稿供图，清水建设 Robo Buddy Crew 四足巡检样机，限免费新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2021 年 5 月",
+      "location": "日本京都市上京区",
+      "customerType": "建设总包企业的现场工程师、施工管理和安全团队",
+      "stage": "与清水建设完成联合开发，先行导入尚未披露实际规模",
+      "gap": "先行工地名单、实际投放量、异常识别误报率和中国市场交付条件均未公开。",
+      "admittedOn": "2026-12-14"
+    },
+    {
       "id": "intel-chapea-2-message-delay-20261211",
       "channel": "intel",
       "kind": "headline",
@@ -15948,6 +17106,610 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-john-deere-prairie-plow-1837",
+      "name": "农民下地为什么还要带一把木刮板？",
+      "gist": "迪尔的早期犁靠光洁的曲面甩掉黏土。",
+      "source": "史密森学会美国国家博物馆、亨利·福特博物馆",
+      "sourceUrl": "https://www.thehenryford.org/collections/explore/artifact/122090?AssetId=THF93008",
+      "occurredAt": "1837",
+      "image": "/images/cards/classic-john-deere-prairie-plow-1837.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "农业机械",
+      "state": null,
+      "risk": "黏土附着与土质有关，史料无法推算其他田块的节工比例。",
+      "gap": "1837 年为迪尔制作首犁的年份，首件构造仍有争议。封面为约 1845 年的同系列早期铧式犁。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Early_John_Deere_plow.jpg",
+      "imageCredit": "Rmhermen / Wikimedia Commons，Early John Deere plow，亨利·福特博物馆约 1845 年藏品，CC BY-SA 4.0，转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Early_John_Deere_plow.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "John Deere · 早期铧式犁",
+        "opening": "犁已经切进了地里，扶犁的人却得停下，掏出木板刮泥。要省下这道工序，得顺着土块走过的路看一遍。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "一块地有两种难耕法",
+            "body": "在美国中西部草原，新开垦的地里盘着草根，犁要先切得进去。等低地连续耕种几年，农民又碰到另一重麻烦。湿黏的土紧紧糊住翻土的曲面，越积越厚。他们随身带一把木刮板，专门用来清掉这层泥。刮一次不难，反复停下来就耽误农时。",
+            "facts": [
+              {
+                "label": "开垦时",
+                "value": "根系交错"
+              },
+              {
+                "label": "连续耕种后",
+                "value": "黏土附着"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "土要从哪里离开",
+            "body": "1837 年，铁匠约翰·迪尔在伊利诺伊州的格兰德图尔制成了自己的第一把犁。看这类犁工作，要分清两处接触面。贴近地面的犁铧负责切土，切下来的土沿后方弯曲的犁壁升起、翻向一侧。把刃磨快只管得了前半程，后半程还得让土顺着犁壁滑走。",
+            "facts": [
+              {
+                "label": "制作年份",
+                "value": "1837 年"
+              },
+              {
+                "label": "制作地点",
+                "value": "格兰德图尔"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "钢用在了哪一段",
+            "body": "照片里这把犁约制于 1845 年。亨利·福特博物馆的记录把接缝两边的材料分得很清楚。工匠把钢制犁铧焊在熟铁构件上，将犁壁表面磨得十分光洁，减少泥土附着。笼统叫它一把钢犁，很容易忽略这块承担翻土工作的熟铁。",
+            "facts": [
+              {
+                "label": "犁铧",
+                "value": "钢制，焊接固定"
+              },
+              {
+                "label": "犁壁",
+                "value": "磨光的熟铁"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "把刮泥的时间也算进去",
+            "body": "关于首件犁的构造，后来的记述并不一致，不能照着照片给八年前的原件画图。今天在黏土地里比较两款农具，倒可以把当年的木刮板当作提醒。让两台机器在相近土况下各耕一块同样大的地，记下中途停了几回、清理用了多久，才看得出连续作业能省多少工夫。",
+            "facts": [
+              {
+                "label": "图中藏品",
+                "value": "约 1845 年"
+              },
+              {
+                "label": "收藏机构",
+                "value": "亨利·福特博物馆"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-nbs-ammonia-clock-1949",
+      "name": "第一台原子钟里，为什么还装着石英晶体？",
+      "gist": "一管氨气给出参照，石英晶体把节拍传给钟。",
+      "source": "美国国家标准与技术研究院（NIST）",
+      "sourceUrl": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+      "occurredAt": "1949",
+      "image": "/images/cards/classic-nbs-ammonia-clock-1949.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "时间计量",
+      "state": null,
+      "risk": "早期氨分子钟的实验精度不能套用到后来的铯钟和光钟。",
+      "gap": "年份采用美国国家标准局对外公布这台钟的时间，实验开始于前一年。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2018/07/10/49first_atomic_clock_lr.jpg",
+      "imageCredit": "美国国家标准与技术研究院（NIST），1949 年氨分子钟档案照片。按该院公开资料复用条款署名。",
+      "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+      "line": "精选",
+      "story": {
+        "brandLine": "NBS · 氨分子钟",
+        "opening": "如果办公室里两只钟每天都会差上一点，拿哪只去校准另一只？一九四九年，美国国家标准局公开了一台能向一管气体核对节拍的钟。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "给石英找一把音叉",
+            "body": "给吉他调音时，先听准一个音，再拧动弦钮，直到琴弦发出的声音和参照音合上。哈罗德·莱昂斯的团队面对着相似的难题。石英晶体可以持续振动，让钟稳定地走下去。可要判断它振动得究竟快了还是慢了，实验室还需要一个可以反复找到的参照。",
+            "facts": [
+              {
+                "label": "研究机构",
+                "value": "美国国家标准局"
+              },
+              {
+                "label": "研究负责人",
+                "value": "哈罗德·莱昂斯"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "在九米铜管里找节拍",
+            "body": "一九四八年八月，研究人员在华盛顿的实验室里把氨分子装进一根长达九米的铜管。随后，他们向管内送入微波，一点点改变频率，观察气体的反应。调到某个位置时，氨分子吸收和重新发射的辐射达到峰值。这个位置给出了校准用的频率。",
+            "facts": [
+              {
+                "label": "实验地点",
+                "value": "美国华盛顿"
+              },
+              {
+                "label": "铜管长度",
+                "value": "9 米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两件东西各做一件事",
+            "body": "氨分子给出的参照频率接近每秒二百三十九亿次。研究人员数出微波的波峰，再把这个节拍传给石英振荡器。早期的校准需要人来参与。把一只石英钟和一套能够寻找分子共振频率的仪器放到一起，就能一边走时，一边用实验结果检查计时的依据。",
+            "facts": [
+              {
+                "label": "频率参照",
+                "value": "氨分子共振"
+              },
+              {
+                "label": "计时元件",
+                "value": "石英晶体振荡器"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "又过了十八年，秒才换了定义",
+            "body": "实验室公布这台钟以后，研究者继续寻找更合适的频率参照。英国国家物理实验室在一九五五年建成了供校准使用的铯束钟。到一九六七年，国际计量大会正式选用铯原子的特定跃迁来定义秒。不同地方的实验室由此可以依据同一种原子现象复现一秒。",
+            "facts": [
+              {
+                "label": "铯束钟用于校准",
+                "value": "1955 年"
+              },
+              {
+                "label": "秒的定义改用铯",
+                "value": "1967 年"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "公开年份",
+          "value": "1949 年"
+        },
+        {
+          "label": "工作介质",
+          "value": "氨气"
+        },
+        {
+          "label": "参照频率",
+          "value": "约 23.9 吉赫兹"
+        },
+        {
+          "label": "振荡器",
+          "value": "石英晶体"
+        },
+        {
+          "label": "实验铜管长度",
+          "value": "9 米"
+        }
+      ],
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-rutan-voyager-takeoff-19861214",
+      "name": "旅行者号的 17 个油箱，够绕地球一圈吗？",
+      "gist": "起飞时七成重量是油，绕地球一圈还剩 48 千克。",
+      "source": "史密森尼国家航空航天博物馆",
+      "sourceUrl": "https://airandspace.si.edu/collection-objects/rutan-voyager/nasm_A19880548000",
+      "occurredAt": "1986-12-14",
+      "image": "/images/cards/classic-rutan-voyager-takeoff-19861214.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "长航程实验飞机",
+      "state": null,
+      "risk": "这次飞行的耗油量受载重、航路和天气影响，不能当作固定巡航油耗。",
+      "gap": "日期取加州当地的环球飞行出发日。照片记录的是九天后返回时的情景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/340337main_EC87-0029-02_full.jpg",
+      "imageCredit": "NASA / Thomas Harrop，旅行者号环球飞行返航，1986 年 12 月 23 日。依据 NASA 媒体使用指南作历史报道。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "line": "精选",
+      "story": {
+        "brandLine": "Rutan Voyager · 环球飞行",
+        "opening": "起飞前，旅行者号装了三吨多燃油。这些油要够两个人绕地球飞一圈，还得让飞机在跑道用完之前离开地面。两个愿望差一点就没能同时实现。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "跑道只剩下最后一小段",
+            "body": "1986 年 12 月 14 日早上，迪克·鲁坦和珍娜·耶格尔在加州爱德华兹开始滑跑。飞机两侧的细长机翼向下弯，翼尖擦过地面，两片翼梢小翼都受了损。整条跑道长达 4,572 米。两分零六秒过去，轮子终于离开地面，前方可用的跑道已经不到 244 米。",
+            "facts": [
+              {
+                "label": "起飞地点",
+                "value": "美国加州爱德华兹"
+              },
+              {
+                "label": "滑跑时间",
+                "value": "2 分 6 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "机体有多轻，油就能带多少",
+            "body": "设计师伯特·鲁坦要为燃油腾出尽可能多的重量。他把纸蜂窝夹在石墨纤维面层之间，成型后送进烘箱固化。这种轻质夹层是飞机的主要结构材料。机体结构本身约重 425 千克，起飞时装载的燃油却重达 3,181 千克，占整架飞机起飞总重的 72.3%。",
+            "facts": [
+              {
+                "label": "机体结构质量",
+                "value": "约 425 千克"
+              },
+              {
+                "label": "燃油占起飞总重",
+                "value": "72.3%"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "飞行员一路都在搬运燃油",
+            "body": "机身两侧各有八个油箱，中央还有一个。九天里，飞机一边飞一边变轻，重心也会跟着各处油量的变化而移动。坐在驾驶位上的人除了操纵飞机、辨认航向和保持地面联络，还得在不同油箱之间调油，让飞机保持平衡。另一人就在旁边狭小的舱里抓紧休息，或帮忙盯着航程。",
+            "facts": [
+              {
+                "label": "油箱布局",
+                "value": "左右各 8 个，中央 1 个"
+              },
+              {
+                "label": "起飞载油量",
+                "value": "3,181 千克"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "最后一个早晨，后发动机停了",
+            "body": "旅行者号的两台发动机一前一后。后发动机几乎工作了全程，却在返航当天早上因为供油中断而停转。前发动机重新启动，随后后发动机也恢复运转。12 月 23 日，两人回到出发地，完成了人类首次全程不停站、不加油的环球飞行。落地时，十七个油箱加起来只剩 48 千克燃油。",
+            "facts": [
+              {
+                "label": "环球飞行用时",
+                "value": "9 天 3 分 44 秒"
+              },
+              {
+                "label": "落地余油",
+                "value": "48 千克"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "机体主要材料",
+          "value": "纸蜂窝与石墨纤维夹层"
+        },
+        {
+          "label": "机体结构质量",
+          "value": "约 425 千克"
+        },
+        {
+          "label": "油箱数量",
+          "value": "17 个"
+        },
+        {
+          "label": "前发动机",
+          "value": "130 马力，风冷"
+        },
+        {
+          "label": "后发动机",
+          "value": "110 马力，液冷"
+        },
+        {
+          "label": "飞行员人数",
+          "value": "2 人"
+        }
+      ],
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-sony-walkman-tps-l2-19790701",
+      "name": "初代随身听为什么留了两个耳机孔？",
+      "gist": "索尼拿掉扬声器，给同行的人留了一个插孔。",
+      "source": "索尼公司、TechRadar",
+      "sourceUrl": "https://www.sony.com/en/SonyInfo/News/Press/199907/99-059/",
+      "occurredAt": "1979-07-01",
+      "image": "/images/cards/classic-sony-walkman-tps-l2-19790701.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "便携音频",
+      "state": null,
+      "risk": "没有内置扬声器，也无法把现场声音录进磁带。",
+      "gap": "首发日期据索尼档案，各地上市时间有别。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Original_Sony_Walkman_TPS-L2.JPG",
+      "imageCredit": "Binarysequence / Wikimedia Commons，Original Sony Walkman TPS-L2，CC BY-SA 4.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Original_Sony_Walkman_TPS-L2.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "Sony Walkman · TPS-L2",
+        "opening": "在长途车上，两个人想听同一盘磁带，又不想让前排跟着听。初代随身听给出的办法，是让两人各戴一副耳机。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "给立体声腾地方",
+            "body": "把家里的盒式录音机带上车，提手解决了怎么拿，却没解决声音放给谁听。1979 年 7 月 1 日，索尼推出 TPS-L2。设计团队从常规磁带录音机上撤下扬声器，舍弃录音功能，把立体声电路和耳机输出装了进去。出门之前，想听的内容得先录好或买好。",
+            "facts": [
+              {
+                "label": "首发",
+                "value": "1979 年 7 月 1 日"
+              },
+              {
+                "label": "介质",
+                "value": "盒式磁带"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "戴在头上的分量",
+            "body": "随身听可以塞进包里，耳机却得一直压在头上。索尼回顾这段开发经历时，提到另一支团队碰巧正在做轻量耳机。当时常见耳机重约三四百克，随机器配套的 MDR-3L2 只有四十五克。两组工程师的工作合在一起，才让人有可能戴着整套设备走上很长一段路。",
+            "facts": [
+              {
+                "label": "配套型号",
+                "value": "MDR-3L2"
+              },
+              {
+                "label": "耳机重量",
+                "value": "45 克"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两个人怎样说话",
+            "body": "如果只有一个插孔，同伴想听就得轮流戴耳机，或者两人各听一边，漏掉另一个声道。TPS-L2 留了两个耳机孔，还保留了一只很容易让人误会的麦克风。按下按键，周围的声音就能传进耳机。它让同行的人听见彼此，却不会把谈话写进磁带。",
+            "facts": [
+              {
+                "label": "耳机接口",
+                "value": "两个"
+              },
+              {
+                "label": "话筒用途",
+                "value": "传入环境声"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "今天还在按的那个键",
+            "body": "坐车听到一半要听站名，今天戴耳机的人也会碰到这个问题。许多无线耳机把接收外界声音的功能叫作通透模式。回头看那台蓝银色机器，最值得留意的是这对操作可以分开做。乘客先用耳机把音乐留给自己，再决定什么时候把车厢里的声音放进来。",
+            "facts": [
+              {
+                "label": "初代操作",
+                "value": "按键接入外界声音"
+              },
+              {
+                "label": "后续机型",
+                "value": "1988 年 WM-505 配无线耳机"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-underwood-no-5-typewriter",
+      "name": "Underwood No. 5 打字机",
+      "gist": "正面击字让每个字母随敲击立即出现在眼前。",
+      "source": "美国国家公园管理局、英国科学博物馆集团、美国国会图书馆馆藏史料",
+      "sourceUrl": "https://www.nps.gov/long/blogs/underwood-no-5-typewriter.htm",
+      "occurredAt": "1900",
+      "image": "/images/cards/classic-underwood-no-5-typewriter.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "文字与办公设备",
+      "state": null,
+      "risk": "馆藏生产年代不等于系列首次销售日期。",
+      "gap": "档案起算口径不同，未确认首售月日。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Vienna_-_Vintage_typewriter_-_0179.jpg",
+      "imageCredit": "Jorge Royan 摄，维也纳技术博物馆馆藏实物，Wikimedia Commons，CC BY-SA 3.0；如转码或裁切，沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Vienna_-_Vintage_typewriter_-_0179.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "Underwood Typewriter Co. · No. 5",
+        "opening": "一台办公机器，最有价值的变化是让敲下去的字立即可见。",
+        "chapters": [
+          {
+            "kicker": "01｜看得见",
+            "title": "不用等一行打完才知道错在哪",
+            "body": "在一些早期打字机上，字杆从纸卷下方击字，当前写的一行不容易直接看到。瓦格纳设计的前击式结构改变了动线：敲下键，字杆在打字员能看到的位置落到纸上。办公室用它抄合同或账目时，打错字仍不能像今天一样一键撤销，但至少能当场发现，不必继续把错误带到下一行。",
+            "facts": [
+              {
+                "label": "机构",
+                "value": "前击式字杆"
+              },
+              {
+                "label": "读字时机",
+                "value": "打字时可见"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜从耗材到整机",
+            "title": "做色带的厂商换了一门生意",
+            "body": "约翰·昂德伍德的公司原来做墨水、复写纸和打字机色带，后来买到瓦格纳的技术和制造权，进入整机市场。No. 5 并非键盘第一次出现在写作桌上，而是把字能看清、操作速度和长期办公使用放进同一台设备。同事换打另一份信时，不必先重新适应一套完全不同的机械布局。",
+            "facts": [
+              {
+                "label": "设计者",
+                "value": "Franz X. Wagner"
+              },
+              {
+                "label": "制造商",
+                "value": "John T. Underwood 的公司"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜成了习惯",
+            "title": "一台机器怎样变成办公室参照",
+            "body": "英国科学博物馆集团估计，这个型号长销约三十年，售出约五百万台。销量之外，更能说明影响的是同行的模仿：博物馆记录，到二十世纪二十年代初，前击可视的布局已成为大量机型的参照。对办公室来说，它并未消除纸张、色带与校改的成本，减少的主要是输入之后才发现问题造成的返工。",
+            "facts": [
+              {
+                "label": "销量",
+                "value": "博物馆估计约 500 万台"
+              },
+              {
+                "label": "销售年代",
+                "value": "约 30 年，延续至 1930 年代初"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜识别",
+            "title": "型号的制度史不是一张照片的出厂史",
+            "body": "史密森的展品说明把 Model 5 的引入写在 1899 年，美国国家公园管理局则写约 1900 年；公园收藏的那台按序列号判为 1923 年制造。本文的图是在维也纳技术博物馆拍摄的同型号实物，不是美国公园那台，更不代表首批。看实物时要分别核对型号、序列号和来源，不能用拍摄或入藏日期代替生产日期。",
+            "facts": [
+              {
+                "label": "系列出现",
+                "value": "约 1900 年，档案口径不同"
+              },
+              {
+                "label": "图示",
+                "value": "维也纳技术博物馆同型号，不是首批佐证"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-14"
+    },
+    {
+      "id": "classic-wwv-radio-market-19201215",
+      "name": "这家报时电台，早年还给农业机构播行情",
+      "gist": "从星期五的音乐会到农产行情，再到标准频率，WWV 逐渐把电波本身变成了节目。",
+      "source": "美国国家标准与技术研究院（NIST）",
+      "sourceUrl": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/history-radio-station-wwv",
+      "occurredAt": "1920-12-15",
+      "image": "/images/cards/classic-wwv-radio-market-19201215.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "无线电广播",
+      "state": null,
+      "risk": "覆盖半径来自当年的广播记录，会随地点和接收条件变化。",
+      "gap": "日期取市场行情广播开播日，配图是后来的电台建筑，未据此推定早期台址面貌。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2018/04/11/wwvbuilding_1.jpg",
+      "imageCredit": "美国国家标准与技术研究院（NIST），WWV 电台建筑档案照片，依该院公开资料复用条款署名。",
+      "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+      "line": "精选",
+      "story": {
+        "brandLine": "WWV · 无线电广播",
+        "opening": "打开收音机，有人想听一首乐曲，有人想知道农产品卖多少钱。还有一批听众，只要电台发出一段频率足够准确的信号就满意了。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "星期五，听一场音乐会",
+            "body": "一九二〇年五月，美国国家标准局的广播实验有了一个固定节目。星期五晚上八点半到十一点，华盛顿一带的无线电爱好者可以在家里听音乐会。当时的发射功率只有五十瓦，信号能传到大约四十公里外。演奏者只需演奏一遍，相隔几十公里的听众就能一起听到。",
+            "facts": [
+              {
+                "label": "节目时长",
+                "value": "两个半小时"
+              },
+              {
+                "label": "发射功率",
+                "value": "50 瓦"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "五百个单词传到三百公里外",
+            "body": "同年十二月十五日，电台开始帮美国农业部传送市场消息。一份行情报告大约有五百个英文单词，接收方包括各地的农业机构和行业组织。电台用两千瓦的设备发出信号，以华盛顿为中心，服务半径扩大到约三百公里。行情广播持续到了次年四月。",
+            "facts": [
+              {
+                "label": "开播日期",
+                "value": "1920 年 12 月 15 日"
+              },
+              {
+                "label": "行情报告长度",
+                "value": "约 500 个英文单词"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "旋钮上的刻度准不准",
+            "body": "收音机刻度盘上指针停住的地方，和机器实际收到的频率可能有点出入。要是能找到一个事先知道频率的信号，就容易发现这个差别。一九二三年一月底，电台开始试播标准频率。到了五月，听众可以根据每周的播出安排，在不同位置上为自己的仪器找参照。",
+            "facts": [
+              {
+                "label": "首次试播",
+                "value": "1923 年 1 月 29 至 30 日"
+              },
+              {
+                "label": "当年五月频率范围",
+                "value": "75 至 2,000 千赫"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "乐声以另一种方式回来了",
+            "body": "一九三六年八月，应几个音乐团体的要求，电台在广播中加入了四百四十赫兹的标准音。乐手可以听着它给乐器调音。次年六月，电台又加上了每秒一次的脉冲。从调准一个音到核对一只钟，不同地方的人只要能收到同一个信号，就有了共同的比较依据。",
+            "facts": [
+              {
+                "label": "标准音",
+                "value": "440 赫兹"
+              },
+              {
+                "label": "秒脉冲加入时间",
+                "value": "1937 年 6 月"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "电台呼号",
+          "value": "WWV"
+        },
+        {
+          "label": "早期台址",
+          "value": "美国华盛顿"
+        },
+        {
+          "label": "行情广播频率",
+          "value": "750 千赫"
+        },
+        {
+          "label": "行情广播功率",
+          "value": "2 千瓦"
+        },
+        {
+          "label": "行情广播结束",
+          "value": "1921 年 4 月 15 日"
+        }
+      ],
+      "admittedOn": "2026-12-14"
+    },
     {
       "id": "classic-curta-pocket-calculator-1948",
       "name": "Curta 手摇袖珍计算器",

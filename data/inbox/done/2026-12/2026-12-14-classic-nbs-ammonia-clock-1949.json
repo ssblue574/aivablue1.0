@@ -1,0 +1,113 @@
+{
+  "id": "classic-nbs-ammonia-clock-1949",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "第一台原子钟里，为什么还装着石英晶体？",
+  "gist": "一管氨气给出参照，石英晶体把节拍传给钟。",
+  "source": "美国国家标准与技术研究院（NIST）",
+  "sourceUrl": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+  "verifiedSources": [
+    "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+    "https://www.nist.gov/pml/time-and-frequency-division/time-services/brief-history-atomic-clocks-nist",
+    "https://www.nist.gov/image/49firstatomicclocklrjpg"
+  ],
+  "occurredAt": "1949",
+  "category": "时间计量",
+  "risk": "早期氨分子钟的实验精度不能套用到后来的铯钟和光钟。",
+  "gap": "年份采用美国国家标准局对外公布这台钟的时间，实验开始于前一年。",
+  "image": null,
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2018/07/10/49first_atomic_clock_lr.jpg",
+  "coverArchiveUrl": "https://www.nist.gov/image/49firstatomicclocklrjpg",
+  "imageCredit": "美国国家标准与技术研究院（NIST），1949 年氨分子钟档案照片。按该院公开资料复用条款署名。",
+  "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "NBS · 氨分子钟",
+    "opening": "如果办公室里两只钟每天都会差上一点，拿哪只去校准另一只？一九四九年，美国国家标准局公开了一台能向一管气体核对节拍的钟。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "给石英找一把音叉",
+        "body": "给吉他调音时，先听准一个音，再拧动弦钮，直到琴弦发出的声音和参照音合上。哈罗德·莱昂斯的团队面对着相似的难题。石英晶体可以持续振动，让钟稳定地走下去。可要判断它振动得究竟快了还是慢了，实验室还需要一个可以反复找到的参照。",
+        "facts": [
+          {
+            "label": "研究机构",
+            "value": "美国国家标准局"
+          },
+          {
+            "label": "研究负责人",
+            "value": "哈罗德·莱昂斯"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "在九米铜管里找节拍",
+        "body": "一九四八年八月，研究人员在华盛顿的实验室里把氨分子装进一根长达九米的铜管。随后，他们向管内送入微波，一点点改变频率，观察气体的反应。调到某个位置时，氨分子吸收和重新发射的辐射达到峰值。这个位置给出了校准用的频率。",
+        "facts": [
+          {
+            "label": "实验地点",
+            "value": "美国华盛顿"
+          },
+          {
+            "label": "铜管长度",
+            "value": "9 米"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "两件东西各做一件事",
+        "body": "氨分子给出的参照频率接近每秒二百三十九亿次。研究人员数出微波的波峰，再把这个节拍传给石英振荡器。早期的校准需要人来参与。把一只石英钟和一套能够寻找分子共振频率的仪器放到一起，就能一边走时，一边用实验结果检查计时的依据。",
+        "facts": [
+          {
+            "label": "频率参照",
+            "value": "氨分子共振"
+          },
+          {
+            "label": "计时元件",
+            "value": "石英晶体振荡器"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "又过了十八年，秒才换了定义",
+        "body": "实验室公布这台钟以后，研究者继续寻找更合适的频率参照。英国国家物理实验室在一九五五年建成了供校准使用的铯束钟。到一九六七年，国际计量大会正式选用铯原子的特定跃迁来定义秒。不同地方的实验室由此可以依据同一种原子现象复现一秒。",
+        "facts": [
+          {
+            "label": "铯束钟用于校准",
+            "value": "1955 年"
+          },
+          {
+            "label": "秒的定义改用铯",
+            "value": "1967 年"
+          }
+        ]
+      }
+    ]
+  },
+  "specs": [
+    {
+      "label": "公开年份",
+      "value": "1949 年"
+    },
+    {
+      "label": "工作介质",
+      "value": "氨气"
+    },
+    {
+      "label": "参照频率",
+      "value": "约 23.9 吉赫兹"
+    },
+    {
+      "label": "振荡器",
+      "value": "石英晶体"
+    },
+    {
+      "label": "实验铜管长度",
+      "value": "9 米"
+    }
+  ]
+}
