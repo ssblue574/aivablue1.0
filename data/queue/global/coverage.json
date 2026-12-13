@@ -2,17 +2,17 @@
   "day": "2026-12-13",
   "entries": 142,
   "attempted": 123,
-  "parsed": 101,
+  "parsed": 102,
   "checkOnly": 19,
   "counts": {
-    "product": 10,
-    "flash": 3,
+    "product": 6,
+    "flash": 1,
     "intel": 483,
-    "startup": 208,
+    "startup": 217,
     "classic": 21
   },
-  "publisher": 11,
-  "index": 18,
+  "publisher": 12,
+  "index": 16,
   "remaining": 12,
   "referrals": 438,
   "sources": [
@@ -220,7 +220,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 45,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -305,15 +305,15 @@
         "S19"
       ],
       "status": "parsed",
-      "links": 45,
-      "newLeads": 0,
+      "links": 46,
+      "newLeads": 9,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.producthunt.com/feed",
           "mode": "feed",
           "via": "direct",
-          "links": 45,
+          "links": 46,
           "status": "parsed"
         }
       ]
@@ -356,7 +356,7 @@
       ],
       "status": "no-links",
       "links": 0,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -501,8 +501,8 @@
       "tracking": [
         "S25"
       ],
-      "status": "timeout",
-      "links": 0,
+      "status": "parsed",
+      "links": 47,
       "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
@@ -510,24 +510,10 @@
           "url": "https://www.moa.gov.cn/xw/",
           "mode": "page",
           "via": "direct",
-          "links": 0,
-          "status": "timeout"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Amoa.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-          "via": "index",
-          "links": 9,
+          "links": 47,
           "status": "parsed"
         }
-      ],
-      "recovered": {
-        "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Amoa.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-        "via": "index",
-        "links": 9,
-        "status": "parsed"
-      }
+      ]
     },
     {
       "name": "国际农机展",
@@ -644,7 +630,7 @@
       ],
       "status": "parsed",
       "links": 70,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -788,7 +774,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 7,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -873,22 +859,15 @@
           "mode": "page",
           "url": "https://www.mi.com/global/discover/",
           "via": "publisher",
-          "links": 0,
-          "status": "http-403"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-          "via": "index",
-          "links": 100,
+          "links": 1,
           "status": "parsed"
         }
       ],
       "recovered": {
-        "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-        "via": "index",
-        "links": 100,
+        "mode": "page",
+        "url": "https://www.mi.com/global/discover/",
+        "via": "publisher",
+        "links": 1,
         "status": "parsed"
       }
     },
@@ -1138,7 +1117,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1176,7 +1155,7 @@
       "tracking": [],
       "status": "no-links",
       "links": 0,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1281,7 +1260,7 @@
           "url": "https://www.geekpark.net/",
           "via": "publisher",
           "links": 0,
-          "status": "timeout"
+          "status": "http-403"
         },
         {
           "mode": "feed",
@@ -1462,7 +1441,7 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 19,
+      "newLeads": 0,
       "manual": "按公司法定名称查 EDGAR 的 Form D 原件",
       "attempts": [
         {
@@ -1711,7 +1690,7 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 27,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1743,7 +1722,7 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 6,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2022,7 +2001,7 @@
       ],
       "status": "no-links",
       "links": 0,
-      "newLeads": 3,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2163,7 +2142,7 @@
       "tracking": [],
       "status": "http-403",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2500,7 +2479,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 12,
-      "newLeads": 6,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3025,7 +3004,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 5,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3109,7 +3088,7 @@
       "tracking": [],
       "status": "unavailable",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3403,7 +3382,7 @@
       "tracking": [],
       "status": "timeout",
       "links": 0,
-      "newLeads": 7,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3438,7 +3417,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 10,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {

@@ -1,20 +1,20 @@
 # 全球扫源日报 · 2026-12-13
 
-共 142 个入口，直采 123 个，解析成功 101 个，未解析 22 个，另有 19 个按需核验。
+共 142 个入口，直采 123 个，解析成功 102 个，未解析 21 个，另有 19 个按需核验。
 
 以下均为原始线索。同一事件可能出现在多个栏目，仍需核准原始日期、来源、价格、型号和图权。线索数量不计入已审核、已入库或已发布数量。无原始日期的线索按首次发现时间留档，不进入快讯清单。
 
-- [product](product.json) 10 条
-- [flash](flash.json) 3 条
+- [product](product.json) 6 条
+- [flash](flash.json) 1 条
 - [intel](intel.json) 483 条
-- [startup](startup.json) 208 条
+- [startup](startup.json) 217 条
 - [classic](classic.json) 21 条
 
 ## 公开替代路径
 
 从公开新闻页和订阅正文提取到 438 条[商品、众筹项目和视频直达链接](referrals.json)。这些链接仍需确认型号、日期、官方账号、价格和在售状态。
 
-原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 11 个，仅索引有线索的有 18 个。索引和官方博客不能替代原始项目页或报价。
+原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 12 个，仅索引有线索的有 16 个。索引和官方博客不能替代原始项目页或报价。
 
 - [工信部](https://www.miit.gov.cn/) · 发布方公开渠道，91 条链接
 - [Business Wire](https://news.google.com/rss/search?q=site%3Abusinesswire.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，99 条链接
@@ -22,8 +22,7 @@
 - [Indiegogo](https://news.google.com/rss/search?q=site%3Aindiegogo.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，100 条链接
 - [BackerKit](https://www.backerkit.com/blog/feed/) · 发布方公开渠道，15 条链接
 - [Smart Home Compared](https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，43 条链接
-- [农业农村部](https://news.google.com/rss/search?q=site%3Amoa.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，9 条链接
-- [小米](https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，100 条链接
+- [小米](https://www.mi.com/global/discover/) · 发布方公开渠道，1 条链接
 - [Wareable](https://news.google.com/rss/search?q=site%3Awareable.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，18 条链接
 - [Farm Progress](https://news.google.com/rss/search?q=site%3Afarmprogress.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，99 条链接
 - [36氪](https://news.google.com/rss/search?q=site%3A36kr.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，100 条链接
@@ -68,7 +67,6 @@
 - [Indiegogo](https://www.indiegogo.com/explore/tech-innovation)（http-403）
 - [BackerKit](https://www.backerkit.com/discover)（http-403）
 - [Smart Home Compared](https://smarthomecompared.com/)（no-links）
-- [农业农村部](https://www.moa.gov.cn/xw/)（timeout）
 - [小米](https://www.mi.com/)（http-403）
 - [Wareable](https://www.wareable.com/feed)（http-403）
 - [Farm Progress](https://www.farmprogress.com/technology)（http-403）
