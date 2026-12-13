@@ -1,8 +1,18 @@
 {
-  "at": "2026-12-13T18:51:16.697+08:00",
-  "accepted": 0,
+  "at": "2026-12-13T18:55:55.014+08:00",
+  "accepted": 4,
+  "cards": 1,
+  "articles": 3,
   "rejected": 0,
   "skipped": 0,
+  "acceptedIds": [
+    "agrist-joso-harvest-robots-jp-20261208",
+    "leica-q3-43-monochrom-uk",
+    "startup-mimic-robotics-black-forest-labs-20261210",
+    "startup-spacegeoai-rri-dutch-roads-20261211"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [],
   "pendingCovers": 1,
   "pendingCoverDetail": [
@@ -11,5 +21,10 @@
       "id": "flash-great-sitkin-lava-dome-radar-20261211",
       "reason": "合并运行器抓图失败：图片源 HEAD HTTP 429"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 242,
+    "articles": 81,
+    "classics": 75
+  }
 }
