@@ -8,10 +8,12 @@
       "admitted": 10,
       "gap": 0,
       "waiting": 0,
+      "stalled": 0,
       "visible": 0,
       "pendingRelease": 10,
-      "openTopics": 16,
+      "openTopics": 23,
       "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true
     },
@@ -21,10 +23,12 @@
       "admitted": 10,
       "gap": 0,
       "waiting": 0,
+      "stalled": 0,
       "visible": 2,
       "pendingRelease": 8,
       "openTopics": 12,
       "nextDayDrafts": 0,
+      "reserveGap": 10,
       "writeNow": 0,
       "met": true
     },
@@ -34,10 +38,12 @@
       "admitted": 11,
       "gap": 0,
       "waiting": 0,
+      "stalled": 0,
       "visible": 0,
       "pendingRelease": 11,
       "openTopics": 30,
       "nextDayDrafts": 0,
+      "reserveGap": 10,
       "writeNow": 0,
       "met": true
     },
@@ -47,10 +53,12 @@
       "admitted": 11,
       "gap": 0,
       "waiting": 0,
+      "stalled": 0,
       "visible": 0,
       "pendingRelease": 11,
       "openTopics": 8,
       "nextDayDrafts": 0,
+      "reserveGap": 10,
       "writeNow": 0,
       "met": true
     },
@@ -60,10 +68,12 @@
       "admitted": 13,
       "gap": 0,
       "waiting": 0,
+      "stalled": 0,
       "visible": 0,
       "pendingRelease": 13,
       "openTopics": 10,
       "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true
     }
@@ -71,6 +81,16 @@
   "priority": [],
   "coreMet": true,
   "allMet": true,
+  "inventory": {
+    "day": "2026-12-14",
+    "eligibleIds": [
+      "classic-rutan-voyager-takeoff-19861214",
+      "sanwa-supply-hkb-clean2-jp",
+      "sanwa-supply-tap-rt1n-jp"
+    ],
+    "skipped": [],
+    "stalledIds": []
+  },
   "uniqueAdmitted": 55,
   "totalAdmitted": 33,
   "lines": {
@@ -82,12 +102,12 @@
     "海外品牌": {
       "admitted": 9,
       "waiting": 0,
-      "reference": 10
+      "reference": 18
     },
     "国货自有": {
       "admitted": 0,
       "waiting": 0,
-      "reference": 10
+      "reference": 12
     },
     "资讯": {
       "admitted": 10,
@@ -117,9 +137,38 @@
       "common": 0,
       "shareKnown": 0
     },
-    "maxChinaShare": 0.2,
+    "maxChinaShare": 0.4,
     "prioritizeOverseas": false,
-    "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。"
+    "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
+    "nextDay": {
+      "china": 0,
+      "overseas": 2,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": 0
+    },
+    "balanceToday": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 0
+      },
+      "met": false
+    },
+    "balanceNext": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 4
+      },
+      "met": false
+    }
   },
   "flash": {
     "admitted": 11,
@@ -130,9 +179,9 @@
     "admitted": 11,
     "target": 10
   },
-  "candidateIdsToday": 270,
-  "selectedIds": 66,
-  "assignedDistinct": 136,
+  "candidateIdsToday": 271,
+  "selectedIds": 76,
+  "assignedDistinct": 144,
   "batches": [
     {
       "version": "0b71cc271aaa236059da025ee0ba703197cbb2d6",
@@ -185,8 +234,28 @@
       "live": 0
     },
     {
-      "version": "current",
+      "version": "f88efd14bf344d80fea623e8ba82110674bf9f04632bcac896c53f8600e3889a",
+      "planned": 71,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "ff1ac4d167addfea1a1914a0b837da9cffe2b462a014375597b10cc54acd0264",
       "planned": 66,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 76,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -196,7 +265,7 @@
     }
   ],
   "alternates": {
-    "available": 11,
+    "available": 8,
     "admitted": 0
   },
   "plannedInLibrary": 28,
