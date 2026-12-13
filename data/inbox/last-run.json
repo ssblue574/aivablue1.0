@@ -1,17 +1,8 @@
 {
-  "at": "2026-12-13T15:53:08.866+08:00",
-  "accepted": 3,
-  "cards": 0,
-  "articles": 1,
+  "at": "2026-12-13T16:01:42.143+08:00",
+  "accepted": 0,
   "rejected": 1,
   "skipped": 0,
-  "acceptedIds": [
-    "classic-apollo-17-lunar-rover-fender-19721213",
-    "classic-hubble-first-servicing-19931213",
-    "nasa-orion-lunar-orbit-study-20261212"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-11-intel-micron-ships-automotive-lpddr6-20261212.json",
@@ -19,11 +10,17 @@
       "reason": "转码后不是合规 WebP 或尺寸超限：2892B"
     }
   ],
-  "pendingCovers": 0,
-  "pendingCoverDetail": [],
-  "totals": {
-    "cards": 228,
-    "articles": 70,
-    "classics": 67
-  }
+  "pendingCovers": 2,
+  "pendingCoverDetail": [
+    {
+      "file": "2026-12-13-apple-airpods-max-2-silver-red-us.json",
+      "id": "apple-airpods-max-2-silver-red-us",
+      "reason": "合并运行器抓图失败：图片源 HEAD HTTP 404"
+    },
+    {
+      "file": "2026-12-13-flash-noaa20-viirs-twin-cyclones-20261211.json",
+      "id": "flash-noaa20-viirs-twin-cyclones-20261211",
+      "reason": "合并运行器抓图失败：转码后 WebP 格式或尺寸不合规"
+    }
+  ]
 }
