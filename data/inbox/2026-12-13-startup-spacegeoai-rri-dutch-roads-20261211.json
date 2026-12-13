@@ -1,0 +1,27 @@
+{
+  "id": "startup-spacegeoai-rri-dutch-roads-20261211",
+  "channel": "startup",
+  "line": "资讯",
+  "occurredAt": "2026-12-11",
+  "source": "欧洲航天局 ESA Space Solutions",
+  "sourceUrl": "https://business.esa.int/projects/rri",
+  "verifiedSources": [
+    "https://business.esa.int/projects/rri",
+    "https://openregister.de/company/DE-HRB-R1101-108025",
+    "https://newspaceeconomy.ca/2026/12/12/rural-road-intelligence-dutch-dashboard-test/",
+    "https://www.esa.int/media/the-netherlands-from-sentinel-1c"
+  ],
+  "title": "路面还没裂，先去哪段查？SpaceGeoAI 在荷兰试用卫星巡路地图",
+  "lead": "公路养护队每天能跑的里程有限。德国初创企业 SpaceGeoAI 正在荷兰一处地区路网测试一套工具，把卫星测到的地面位移变成一份按路段排列的巡查清单。",
+  "content": "假设一场大雨刚过，养护队面前有两条外表完好的乡间公路。一条穿过低洼农田，另一条沿河堤延伸。巡查车开过去，能看到积水和坑洼。要知道哪一段路基在几个月里一直缓慢下沉，光靠今天拍下的照片就很难判断。\n\n欧洲航天局 12 月 11 日更新了乡村道路监测项目 RRI 的进展。团队正在荷兰测试一张能查看路段历史的地图。养护人员选中一段路，就能同时看见地表位移趋势、植被变化和当地天气。系统把路段分成正常、关注、警示三档，方便管理人员决定先派谁去哪里、需要带上哪些测量工具。\n\n测量从太空开始。欧洲的哨兵一号卫星用雷达多次观测同一片区域。比较不同时刻返回信号的相位，研究人员能从一系列观测中估算地面沿雷达视线方向的微小位移。欧洲地表运动服务提供的长期数据，可以反映部分测点每年几毫米的变化。这里的毫米指长期位移量，不能用它推断卫星能看清多宽的路面裂缝。\n\n难题出在把一个测点归到一段路上。路边有树、有沟渠，附近田里的变化也可能落到地图上。团队引入哨兵二号的光学影像，查看植被和地表水，再结合定位数据把测点对应到路段。项目组把植被覆盖下的可靠性，以及如何让测量结果对应工程师采用的检修标准，都列为尚待解决的问题。\n\nSpaceGeoAI 于 2025 年 2 月在德国杜塞尔多夫注册。除了给养护部门列清单，公司还想让导航服务商和物流车队直接读取路况提醒。欧洲航天局披露，团队已经获得合作意向书，但并未列出付费客户清单。\n\n对于需要照看山区县乡公路的团队，这项试验最值得借鉴的是检查顺序。把地图标为警示的路段交给地面人员复测，再回头核对地图漏掉了哪些问题，才能评价它是否节省了巡查时间。目前项目仍在测试原型，下一步才是与道路管理方挑选路段验证。现有材料没有给出误报率，也没有公布能提前多少天发现损坏。",
+  "insight": "看一张公路监测地图，先问两个问题。这个点落在路基上还是旁边的农田里？过去几次预警，有多少经现场复测证实？",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_Netherlands_from_Sentinel-1C_ESA504714.jpg/1280px-The_Netherlands_from_Sentinel-1C_ESA504714.jpg",
+  "imageCredit": "Contains modified Copernicus Sentinel data (2024), processed by ESA. 荷兰雷达影像，缩放转码，CC BY-SA 3.0 IGO https://creativecommons.org/licenses/by-sa/3.0/igo/",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:The_Netherlands_from_Sentinel-1C_ESA504714.jpg",
+  "founded": "2025 年 2 月 13 日注册，杜塞尔多夫商业登记号 HRB 108025",
+  "location": "德国杜塞尔多夫",
+  "customerType": "面向地方道路养护部门，计划向物流车队和导航服务商提供路况数据",
+  "stage": "ESA Kick-Start 项目，荷兰地区路网原型测试中，尚待现场验证",
+  "gap": "未公布与人工巡查对比的漏报率、误报率和付费部署结果。"
+}
