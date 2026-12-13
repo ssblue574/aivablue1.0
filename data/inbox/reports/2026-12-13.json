@@ -1,7 +1,7 @@
 {
   "day": "2026-12-13",
   "policy": "quality-first",
-  "totalAdmitted": 20,
+  "totalAdmitted": 23,
   "lines": {
     "科技": {
       "admitted": 1,
@@ -9,7 +9,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 1,
+      "admitted": 4,
       "waiting": 0,
       "reference": 10
     },
@@ -34,24 +34,24 @@
     "through": "2026-12-13",
     "today": {
       "china": 1,
-      "overseas": 1,
+      "overseas": 4,
       "unknown": 0,
       "common": 1,
-      "shareKnown": 0.5
+      "shareKnown": 0.2
     },
     "lastSevenDays": {
       "china": 1,
-      "overseas": 1,
+      "overseas": 4,
       "unknown": 0,
       "common": 1,
-      "shareKnown": 0.5
+      "shareKnown": 0.2
     },
     "maxChinaShare": 0.2,
-    "prioritizeOverseas": true,
+    "prioritizeOverseas": false,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。"
   },
   "flash": {
-    "admitted": 2,
+    "admitted": 3,
     "target": 4
   },
   "startup": {
@@ -88,7 +88,7 @@
       "planned": 39,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 2,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -96,7 +96,7 @@
   ],
   "alternates": {
     "available": 13,
-    "admitted": 0
+    "admitted": 1
   },
   "plannedInLibrary": 28,
   "plannedExplicitA": 0,
@@ -114,6 +114,7 @@
     "classic-x48b-first-flight-20070720",
     "esa-bepicolombo-mio-mpo-separation-20261210",
     "flash-noaa20-viirs-twin-cyclones-20261211",
+    "flash-rubin-inauguration-deep-field-20261211",
     "flash-spacex-vandenberg-nrol-53-20261211",
     "intel-macroblock-targets-scale-up-ai-20261212",
     "intel-micron-ships-automotive-lpddr6-20261212",
@@ -122,7 +123,10 @@
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
-    "seeed-wio-tracker-l2-100026809-us"
+    "seeed-wio-tracker-l2-100026809-us",
+    "thanko-jbrl26swh-jp",
+    "thanko-mlkf26cwh-jp",
+    "thanko-pplb26sgy-jp"
   ],
   "liveIds": [
     "intel-macroblock-targets-scale-up-ai-20261212",
@@ -142,15 +146,21 @@
     "classic-x48b-first-flight-20070720",
     "esa-bepicolombo-mio-mpo-separation-20261210",
     "flash-noaa20-viirs-twin-cyclones-20261211",
+    "flash-rubin-inauguration-deep-field-20261211",
     "flash-spacex-vandenberg-nrol-53-20261211",
     "intel-micron-ships-automotive-lpddr6-20261212",
     "intel-noaa-december-enso-roni-outlook-20261210",
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
-    "seeed-wio-tracker-l2-100026809-us"
+    "seeed-wio-tracker-l2-100026809-us",
+    "thanko-jbrl26swh-jp",
+    "thanko-mlkf26cwh-jp",
+    "thanko-pplb26sgy-jp"
   ],
-  "waitingIds": [],
+  "waitingIds": [
+    "flash-great-sitkin-lava-dome-radar-20261211"
+  ],
   "heldProducts": [
     "honor-600-pro-cn",
     "honor-700-pro-cn",
