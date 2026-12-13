@@ -5,15 +5,15 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 11,
-      "gap": 0,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 0,
       "visible": 0,
-      "pendingRelease": 11,
+      "pendingRelease": 9,
       "openTopics": 16,
       "nextDayDrafts": 2,
-      "writeNow": 0,
-      "met": true
+      "writeNow": 1,
+      "met": false
     },
     "intel": {
       "label": "前沿资讯",
@@ -68,19 +68,21 @@
       "met": true
     }
   },
-  "priority": [],
-  "coreMet": true,
-  "allMet": true,
-  "uniqueAdmitted": 53,
-  "totalAdmitted": 31,
+  "priority": [
+    "product"
+  ],
+  "coreMet": false,
+  "allMet": false,
+  "uniqueAdmitted": 51,
+  "totalAdmitted": 29,
   "lines": {
     "科技": {
-      "admitted": 2,
+      "admitted": 1,
       "waiting": 0,
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 9,
+      "admitted": 8,
       "waiting": 0,
       "reference": 10
     },
@@ -104,18 +106,18 @@
     "since": "2026-12-07",
     "through": "2026-12-13",
     "today": {
-      "china": 1,
-      "overseas": 10,
+      "china": 0,
+      "overseas": 9,
       "unknown": 0,
-      "common": 1,
-      "shareKnown": 0.09090909090909091
+      "common": 0,
+      "shareKnown": 0
     },
     "lastSevenDays": {
-      "china": 1,
-      "overseas": 10,
+      "china": 0,
+      "overseas": 9,
       "unknown": 0,
-      "common": 1,
-      "shareKnown": 0.09090909090909091
+      "common": 0,
+      "shareKnown": 0
     },
     "maxChinaShare": 0.2,
     "prioritizeOverseas": false,
@@ -204,7 +206,6 @@
   "admittedIds": [
     "aeronext-shinshiro-local-delivery-jp-20261118",
     "agrist-joso-harvest-robots-jp-20261208",
-    "apple-airpods-max-2-silver-red-us",
     "classic-5e09434976611609",
     "classic-804e377b33b8cd55",
     "classic-8948dfe558467c97",
@@ -243,7 +244,6 @@
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
     "sanwa-supply-sw-kvm22hccdk-jp",
-    "seeed-wio-tracker-l2-100026809-us",
     "startup-fusionality-venture-kick-20261209",
     "startup-graphenergytech-graphene-electrodes-20261103",
     "startup-mimic-robotics-black-forest-labs-20261210",
@@ -263,7 +263,6 @@
   "awaitingReleaseIds": [
     "aeronext-shinshiro-local-delivery-jp-20261118",
     "agrist-joso-harvest-robots-jp-20261208",
-    "apple-airpods-max-2-silver-red-us",
     "classic-5e09434976611609",
     "classic-804e377b33b8cd55",
     "classic-8948dfe558467c97",
@@ -300,7 +299,6 @@
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
     "sanwa-supply-sw-kvm22hccdk-jp",
-    "seeed-wio-tracker-l2-100026809-us",
     "startup-fusionality-venture-kick-20261209",
     "startup-graphenergytech-graphene-electrodes-20261103",
     "startup-mimic-robotics-black-forest-labs-20261210",
@@ -315,6 +313,7 @@
   ],
   "waitingIds": [],
   "heldProducts": [
+    "apple-airpods-max-2-silver-red-us",
     "honor-600-pro-cn",
     "honor-700-pro-cn",
     "honor-magic-v6-cn",
@@ -328,6 +327,7 @@
     "honor-win2-depl-cn",
     "honor-x70-pro-max-cn",
     "honor-x80-pro-max-cn",
+    "seeed-wio-tracker-l2-100026809-us",
     "seeed-xiao-robot-kit-global"
   ],
   "note": "channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。"
