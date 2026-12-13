@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-14",
   "summary": {
-    "total": 388,
-    "uniqueIds": 368,
-    "withGaps": 308,
+    "total": 389,
+    "uniqueIds": 369,
+    "withGaps": 309,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,6 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
+      "video": 1,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -97,6 +98,17 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 18,
+      "withGaps": 6,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 1,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "startup": {
       "total": 36,
       "withGaps": 13,
@@ -126,16 +138,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 17,
-      "withGaps": 5,
-      "withCoreGaps": 5,
-      "missing": {
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -4352,6 +4354,14 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-hithium-eco-day-power-dock-20261212",
+      "channel": "flash",
+      "title": "海辰储能在深圳技术发布会上展示光伏电站改造方案，推出 10 兆瓦时储能舱",
+      "missing": [
+        "video"
       ]
     },
     {

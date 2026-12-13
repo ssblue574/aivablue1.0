@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -89,8 +89,8 @@
     }
   },
   "priority": [
-    "flash",
-    "product"
+    "product",
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -114,7 +114,7 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 33,
+  "uniqueAdmitted": 34,
   "totalAdmitted": 21,
   "lines": {
     "科技": {
@@ -194,7 +194,7 @@
     }
   },
   "flash": {
-    "admitted": 0,
+    "admitted": 1,
     "target": 10
   },
   "startup": {
@@ -224,6 +224,7 @@
     "classic-underwood-no-5-typewriter",
     "classic-wwv-radio-market-19201215",
     "dfrobot-fp01-sen0736-cn",
+    "flash-hithium-eco-day-power-dock-20261212",
     "intel-chapea-2-message-delay-20261211",
     "intel-epfl-perovskite-berlin-rooftop-20261211",
     "intel-geminids-phaethon-lunar-flashes-20261212",
@@ -260,6 +261,7 @@
     "classic-underwood-no-5-typewriter",
     "classic-wwv-radio-market-19201215",
     "dfrobot-fp01-sen0736-cn",
+    "flash-hithium-eco-day-power-dock-20261212",
     "intel-chapea-2-message-delay-20261211",
     "intel-epfl-perovskite-berlin-rooftop-20261211",
     "intel-geminids-phaethon-lunar-flashes-20261212",
