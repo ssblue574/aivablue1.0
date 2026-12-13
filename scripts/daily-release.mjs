@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * 日批发布：北京时间当天最多两次上线，且待上线件数需达到门槛（默认 6 件）。
+ * 日批发布：北京时间当天最多两次上线，且待上线件数需达到门槛（10 件）。
  * --plan  写决策；--wait  检查读者实际看到的版本；--check-receipt  缺回执时失败。
  * action: trigger 必须由工作流先持久化再发请求，未知结果不重复触发。
- * 额度按当日回执里的 fire 记录和观测到的正式部署取大值；检查本身不花额度。
+ * 额度按当日回执里的 触发预留和观测到的正式部署取大值；检查本身不花额度。
  */
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -15,7 +15,14 @@ export const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
 const LIVE = 'https://aivablue.netlify.app/editorial-runtime.json';
 const NETLIFY_SITE_ID = 'a8ccd269-2e61-4be2-8a8d-3de338985b56';
 const RECEIPT_DIR = 'data/review/daily';
-const SLOTS = { '0 3 * * *': 'cron-03', '0 13 * * *': 'cron-13', '0 19 * * *': 'cron-19' };
+const SLOTS = {
+  '0 1 * * *': 'BJ-09', '0 13 * * *': 'BJ-21',
+};
+export function inWindow(ctx, now = Date.now()) {
+  const bj = beijingNow(now);
+  return !ctx.verifyOnly && ctx.date === bj.slice(0, 10) &&
+    ['BJ-09', 'BJ-21'].includes(ctx.slot) && ctx.slot === 'BJ-' + bj.slice(11, 13);
+}
 
 export function beijingNow(now = Date.now()) {
   return new Date(now + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00');
@@ -26,13 +33,13 @@ export function runContext(env = process.env, now = Date.now()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
       new Date(date).toISOString().slice(0, 10) !== date) throw new Error('非法的北京时间日期');
   const schedule = (env.RELEASE_SCHEDULE || '').trim().replace(/\s+/g, ' ');
-  if (schedule && !Object.hasOwn(SLOTS, schedule)) throw new Error('未知日批时段');
+  const valid = Object.hasOwn(SLOTS, schedule);
   return {
-    date, slot: schedule ? SLOTS[schedule] : 'manual',
+    date, slot: valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual'),
     runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
     mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
-    verifyOnly: env.RELEASE_VERIFY_ONLY === 'true',
-    forcePublish: env.RELEASE_FORCE_PUBLISH === 'true',
+    verifyOnly: !valid || env.GITHUB_EVENT_NAME !== 'schedule' || env.GITHUB_RUN_ATTEMPT !== '1' ||
+      !env.GITHUB_RUN_ID || env.RELEASE_VERIFY_ONLY === 'true' || env.RELEASE_FORCE_PUBLISH === 'true',
   };
 }
 
@@ -52,7 +59,20 @@ export function summarize(rt) {
     throw new Error('运行库缺少 cards、articles 或 classics');
   }
   const body = Object.fromEntries(collections.map((key) => [key, rt[key]]));
-  return { counts: Object.fromEntries(collections.map((key) => [key, body[key].length])),
+  // 经典可能同时出现在 cards 和 classics。每个 ID 只认一份，以专栏版本为准。
+  // 白名单排除入库时间、更新戳等内部元数据，避免重排、回填日期触发发布。
+  const items = new Map();
+  const fields = ['name','gist','source','sourceUrl','occurredAt','image','market','price','category',
+    'state','risk','gap','imageCredit','imageSourceUrl','imageLicenseUrl','story','specs','priceSourceUrl',
+    'brand','model','features','marketDate','channels','locales','founded','location','customerType','stage'];
+  for (const key of collections) {
+    for (const item of rt[key]) {
+      if (typeof item?.id !== 'string' || !item.id.trim()) throw new Error('运行库中存在无 ID 条目');
+      const content = Object.fromEntries(fields.map(field => [field, item[field]]));
+      items.set(item.id.trim(), { key, value: JSON.stringify(canonicalJson(content)) });
+    }
+  }
+  return { items, counts: Object.fromEntries(collections.map((key) => [key, body[key].length])),
     fp: createHash('sha256').update(JSON.stringify(canonicalJson(body))).digest('hex').slice(0, 16) };
 }
 function receiptPath(date) {
@@ -120,82 +140,83 @@ function stamp(ctx) {
 }
 
 /** 每天最多上线两次；额度按北京时间当日回执计，不跨日结转。 */
-export const MAX_PUBLISHES_PER_DAY = 6;
-/** 「大量内容待上线」门槛：净新增读者可见件数（卡 + 文 + 经典）。 */
-export const MIN_PENDING_ITEMS = 2;
+export const MAX_PUBLISHES_PER_DAY = 2;
+/** 「大量内容待上线」门槛：新增或实质更新的唯一 ID（卡 + 文 + 经典）。 */
+export const MIN_PENDING_ITEMS = 10;
 
 const PUBLISH_FIRE_ACTIONS = ['hook', 'push-fallback', 'dispatch-unknown'];
 
 /** 当日已用掉几次发布额度：钩子触发记录与实际观测到的正式部署取大值，不重复计。 */
 export function publishBudget(receipt, date) {
   const observed = observedProductionDeploys(receipt, date).length;
-  const fires = (Array.isArray(receipt?.runs) ? receipt.runs : [])
-    .filter((r) => r?.stage === 'fire' && PUBLISH_FIRE_ACTIONS.includes(r.action)).length;
-  const used = Math.max(observed, fires);
+  const reservations = new Set((receipt?.runs ?? [])
+    .filter(isReserved).map(r => r.runId ? r.runId + '/' + r.attempt : r));
+  const used = Math.max(observed, reservations.size);
   return { used, limit: MAX_PUBLISHES_PER_DAY, left: Math.max(0, MAX_PUBLISHES_PER_DAY - used) };
 }
 
-/** 主库相对线上净新增的读者可见件数；线上少于多的差额不计负。 */
+function isReserved(r) {
+  return (r?.stage === 'plan' && r.action === 'trigger') ||
+    (r?.stage === 'fire' && PUBLISH_FIRE_ACTIONS.includes(r.action));
+}
+function sameHour(at, ctx) {
+  const time = Date.parse(at);
+  return Number.isFinite(time) && inWindow(ctx, time);
+}
+function occupied(receipt, ctx) {
+  return receipt.runs.some(r => isReserved(r) && (r.slot === ctx.slot || sameHour(r.at, ctx))) ||
+    observedProductionDeploys(receipt, ctx.date).some(r => sameHour(r.publishedAt, ctx));
+}
+
+/** 只计主库新增及实质更新，移除、重排、同 ID 跨栏目镜像不计。 */
 export function pendingDelta(main, live) {
-  const collections = ['cards', 'articles', 'classics'];
-  const per = {};
+  const per = { cards: 0, articles: 0, classics: 0 };
   let total = 0;
-  for (const key of collections) {
-    const a = main?.[key];
-    const b = live?.[key];
-    per[key] = Number.isFinite(a) && Number.isFinite(b) ? a - b : null;
-    if (per[key] > 0) total += per[key];
+  for (const [id, item] of main.items) {
+    if (live.items.get(id)?.value === item.value) continue;
+    per[item.key]++;
+    total++;
   }
   return { per, total };
 }
 
 export async function plan({
-  ctx = runContext(), getLocal = readLocal, getLive = readLive,
+  ctx = runContext(), now = Date.now, getLocal = readLocal, getLive = readLive,
   getReceipt = readReceipt, save = writeReceipt, output = emit,
   hookConfigured = Boolean(process.env.NETLIFY_BUILD_HOOK),
 } = {}) {
   const receipt = (await getReceipt(ctx.date)) || { date: ctx.date, runs: [] };
   const budget = publishBudget(receipt, ctx.date);
   const observed = observedProductionDeploys(receipt, ctx.date);
-  // 线上读不到不再算致命错误：能读就比对，读不到就按额度与已用次数判断。
   const [loc, remote] = await Promise.allSettled([getLocal(), getLive()]);
   if (loc.status === 'rejected') throw loc.reason;
   const local = loc.value;
   const live = remote.status === 'fulfilled' ? remote.value : null;
   const err = remote.status === 'rejected' ? String(remote.reason?.message || remote.reason) : '';
   const same = live ? local.fp === live.fp : null;
-  const pending = live ? pendingDelta(local.counts, live.counts) : null;
+  const pending = live ? pendingDelta(local, live) : null;
 
   let action, method = 'none', reason;
   if (budget.left <= 0) {
     action = 'budget-exhausted';
     reason = `当日已发布 ${budget.used} 次，达到上限 ${budget.limit}，剩余时段只核对`;
+  } else if (ctx.verifyOnly || ctx.slot === 'manual' || ctx.forcePublish) {
+    action = 'verify-only'; reason = '非有效定时首轮，只核对不部署';
+  } else if (!inWindow(ctx, now())) {
+    action = 'hold-window'; reason = '已错过北京时间本次发布时段，顺延到下一时段';
+  } else if (occupied(receipt, ctx)) {
+    action = 'slot-used'; reason = '本时段已有触发记录或正式部署';
   } else if (!live) {
-    if (budget.used > 0) {
-      action = 'hold-unreadable';
-      reason = '线上运行库读不到，且当天已发过，先等下一个时段，避免重复消耗额度';
-    } else if (ctx.verifyOnly) {
-      action = 'verify-only'; reason = '手动只核对模式：线上不可读，不部署';
-    } else {
-      action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
-      reason = '线上运行库不可读（站点停摆或未发布），先发一次恢复可见性';
-    }
-  } else if (same === true) {
-    action = 'no-change'; reason = '线上与主库一致，不消耗额度；后续槽位仍可重新判断';
-  } else if (ctx.verifyOnly && !ctx.forcePublish) {
-    action = 'verify-only'; reason = '手动只核对模式：发现差异但不部署';
-  } else if (ctx.forcePublish) {
-    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
-    reason = '手动强制发布：跳过件数门槛，但仍受每日 ' + budget.limit + ' 次上限约束';
-  } else if (pending && pending.total >= MIN_PENDING_ITEMS) {
-    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
-    reason = `待上线 ${pending.total} 件，达到门槛 ${MIN_PENDING_ITEMS} 件`;
-  } else if (pending && pending.total === 0) {
-    action = 'trigger'; method = hookConfigured ? 'hook' : 'push';
-    reason = '件数未变但已有正文/图片修订，发一次让线上跟上';
+    action = 'hold-unreadable'; reason = '无法读取线上版本，不能确认待发件数';
+  } else if (same) {
+    action = 'no-change'; reason = '线上与主库一致';
+  } else if (pending.total < MIN_PENDING_ITEMS) {
+    action = 'hold-thin'; reason = '未达到 ' + MIN_PENDING_ITEMS + ' 条，继续累积';
+  } else if (!hookConfigured) {
+    action = 'hold-no-hook'; reason = '缺少部署 Hook，禁止推送绕行';
   } else {
-    action = 'hold-thin';
-    reason = `待上线仅 ${pending?.total ?? 0} 件，未到 ${MIN_PENDING_ITEMS} 件门槛，攒够再发`;
+    action = 'trigger'; method = 'hook';
+    reason = '新增或实质更新 ' + pending.total + ' 条';
   }
 
   receipt.main = { counts: local.counts, fp: local.fp };
@@ -210,7 +231,7 @@ export async function plan({
   console.log('决定 ' + action + ' / ' + method + ' / ' + ctx.slot + '：' + reason);
   const result = { action, method, same: same ?? 'unknown', date: ctx.date, slot: ctx.slot, hookConfigured,
     mainCounts: JSON.stringify(local?.counts ?? null), liveCounts: JSON.stringify(live?.counts ?? null),
-    publishedToday: budget.used, publishLimit: budget.limit,
+    publishedToday: budget.used, publishLimit: budget.limit, minPending: MIN_PENDING_ITEMS,
     pendingItems: pending ? pending.total : 'unknown' };
   await output(result);
   return result;
@@ -224,6 +245,20 @@ export async function checkReceipt({
     throw new Error('缺少当日有效 plan 或本次运行回执：' + receiptPath(ctx.date));
   }
   console.log('当日规划回执存在：' + receiptPath(ctx.date));
+}
+
+/** 必须在预留回执已推送后、调用 Hook 前再次校验时间和本轮资格。 */
+export async function confirmTrigger({ ctx = runContext(), getReceipt = readReceipt, now = Date.now } = {}) {
+  const receipt = await getReceipt(ctx.date);
+  const last = receipt?.runs.at(-1);
+  if (!inWindow(ctx, now()) || !ctx.runId || last?.runId !== ctx.runId ||
+      last.attempt !== ctx.attempt || last.slot !== ctx.slot || last.stage !== 'plan' ||
+      last.action !== 'trigger' || last.method !== 'hook' || !last.hookConfigured ||
+      Object.values(last.pending ?? {}).reduce((n, x) => n + x, 0) < MIN_PENDING_ITEMS ||
+      occupied({ ...receipt, runs: receipt.runs.slice(0, -1) }, ctx) ||
+      publishBudget(receipt, ctx.date).used > MAX_PUBLISHES_PER_DAY) {
+    throw new Error('发布时段已过或缺少本轮有效预留，禁止触发');
+  }
 }
 
 async function recordFire(action) {
@@ -273,6 +308,7 @@ async function waitForLive() {
 async function main() {
   const mode = process.argv[2] || '--plan';
   if (mode === '--plan') return plan();
+  if (mode === '--confirm-trigger') return confirmTrigger();
   if (mode === '--wait') return waitForLive();
   if (mode === '--check-receipt') return checkReceipt();
   if (mode === '--check-existing') return checkReceipt({ baseOnly: true });

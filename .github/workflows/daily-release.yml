@@ -1,24 +1,11 @@
 name: daily-release
 
-# 三个北京时间时段共用一个串行组。安装或修改工作流不会触发发布。
-# 预算：每天最多两次上线，且待上线件数达到门槛才发；先把 trigger 回执写进主库再触发。
+# UTC 01/13 对应北京时间早晚九点。每个时段一次检查，同一时段只允许一次触发。
 on:
   schedule:
-    - cron: '0 3 * * *'   # 北京 11:00
-    - cron: '0 13 * * *'  # 北京 21:00
-    - cron: '0 19 * * *'  # 北京次日 03:00
-  workflow_dispatch:
-    inputs:
-      verify_only:
-        description: '只核对已有当日回执，不触发部署'
-        type: boolean
-        required: false
-        default: true
-      force_publish:
-        description: '立刻上线一次：跳过件数门槛，仍受每日两次上限约束'
-        type: boolean
-        required: false
-        default: false
+    - cron: '0 1 * * *'
+    - cron: '0 13 * * *'
+  workflow_dispatch: {} # 仅核对
 
 concurrency:
   group: daily-release
@@ -36,8 +23,7 @@ jobs:
       contents: write
     env:
       RELEASE_SCHEDULE: ${{ github.event.schedule }}
-      RELEASE_VERIFY_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_only }}
-      RELEASE_FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.force_publish }}
+      RELEASE_VERIFY_ONLY: ${{ github.event_name != 'schedule' || github.run_attempt != 1 }}
     outputs:
       date: ${{ steps.pin.outputs.date }}
       main_counts: ${{ steps.plan.outputs.mainCounts }}
@@ -94,7 +80,7 @@ jobs:
           PUBLISHED: ${{ steps.plan.outputs.publishedToday }}
           LIMIT: ${{ steps.plan.outputs.publishLimit }}
           PENDING: ${{ steps.plan.outputs.pendingItems }}
-          MIN_PENDING: 6
+          MIN_PENDING: ${{ steps.plan.outputs.minPending }}
         run: |
           {
             echo "### 日批发布 $DAY"
@@ -105,13 +91,19 @@ jobs:
             echo "| 决策 | $ACTION / $METHOD |"
             echo "| Hook 已配置 | $HOOK |"
             echo "| 主库与线上一致 | $SAME |"
-            echo "| 当日已发次数 / 上限 | $PUBLISHED / $LIMIT |"
+            echo "| 当日已占用次数 / 上限 | $PUBLISHED / $LIMIT |"
             echo "| 待上线件数（门槛 ${MIN_PENDING}） | $PENDING |"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 检查部署配置
+        if: steps.plan.outputs.action == 'hold-no-hook' || steps.plan.outputs.action == 'hold-unreadable'
+        run: |
+          echo "::error::无法确认线上版本或部署配置，延后处理"
+          exit 1
+
       - name: 触发部署（计入当日发布预算）
         id: fire
-        if: steps.plan.outputs.action == 'trigger'
+        if: github.event_name == 'schedule' && github.run_attempt == 1 && steps.plan.outputs.action == 'trigger'
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |
@@ -121,37 +113,23 @@ jobs:
           # 记录必须先持久化：即使部署后等不到响应或 runner 中断，后续槽位也会止住。
           commit_release_receipt "chore: 日批触发回执 $RELEASE_DATE [skip netlify]"
           push_main_with_retry
-          if [[ $(TZ=Asia/Shanghai date +%F) != "$RELEASE_DATE" ]]; then
-            echo "::error::当天已结束，不跨日触发"
-            exit 1
-          fi
-          if [[ -n "$NETLIFY_BUILD_HOOK" ]]; then
-            if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
-                --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
-              case "$code" in
-                2[0-9][0-9])
-                  node scripts/daily-release.mjs --record-fire hook
-                  exit 0 ;;
-                401|403|404|405|410)
-                  echo "::warning::Hook 明确未接受（HTTP $code），回退一次带 [publish] 标记的提交（这是唯一能穿透 ignore 的 push）" ;;
-                *)
-                  node scripts/daily-release.mjs --record-fire dispatch-unknown
-                  echo "::error::Hook 未确认接受（HTTP $code），防止重复部署，不再回退"
-                  exit 1 ;;
-              esac
-            else
-              node scripts/daily-release.mjs --record-fire dispatch-unknown
-              echo "::error::Hook 请求结果未知，防止重复部署，不再回退"
-              exit 1
+          test -n "$NETLIFY_BUILD_HOOK"
+          git diff --quiet "$RELEASE_MAIN_SHA" HEAD -- 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json'
+          node scripts/daily-release.mjs --confirm-trigger
+          if code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --connect-timeout 10 --max-time 30 -X POST "$NETLIFY_BUILD_HOOK"); then
+            if [[ "$code" == 2?? ]]; then
+              node scripts/daily-release.mjs --record-fire hook
+              exit 0
             fi
           fi
-          git commit --allow-empty -m "release: 日批 $RELEASE_DATE [publish]"
-          push_main_with_retry
-          node scripts/daily-release.mjs --record-fire push-fallback
+          node scripts/daily-release.mjs --record-fire dispatch-unknown
+          echo "::error::Hook 未确认接受，保留本次预留，禁止重试或推送绕行"
+          exit 1
 
       - name: 轮询线上
         id: wait
-        if: steps.plan.outputs.action == 'trigger'
+        if: steps.fire.outcome == 'success' && steps.plan.outputs.action == 'trigger'
         env:
           WAIT_MINUTES: '20'
         run: node scripts/daily-release.mjs --wait
