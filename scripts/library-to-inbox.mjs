@@ -45,15 +45,34 @@ function chaptersOf(doc) {
   return ch.map((c) => String(c?.body ?? c?.text ?? '').trim()).filter(Boolean);
 }
 
+/** 运行库里已存在的 id（cards / articles / classics 三处都算） */
+async function runtimeIds() {
+  const ids = new Set();
+  for (const rel of ['public', 'copy-of-hardwaremind-ai---global-decision-platform (3)/public']) {
+    try {
+      const rt = JSON.parse(await fsp.readFile(path.join(ROOT, rel, 'editorial-runtime.json'), 'utf8'));
+      for (const g of ['cards', 'articles', 'classics']) {
+        for (const x of rt[g] ?? []) if (x?.id) ids.add(String(x.id));
+      }
+      break;
+    } catch (e) { if (e?.code !== 'ENOENT') continue; }
+  }
+  return ids;
+}
+
 async function main() {
   const dry = process.argv.includes('--dry');
   const onlyId = arg('--id');
   const files = (await fsp.readdir(LIB)).filter((f) => f.endsWith('.json'));
   const out = [];
+  // 已经在运行库里的 id 不再重复转：否则每一轮都把老稿重新丢进待审箱，
+  // 闸门按「重复 id」退回，制造一堆 .reason.txt 噪音（12-12 起每天几十条）。
+  const liveIds = await runtimeIds();
   for (const file of files) {
     const doc = JSON.parse(await fsp.readFile(path.join(LIB, file), 'utf8'));
     const id = String(doc.id ?? file.replace(/\.json$/, ''));
     if (onlyId && id !== onlyId) continue;
+    if (liveIds.has(id)) { out.push({ id, skipped: '运行库已有该 id' }); continue; }
     const grade = doc._library?.tier ?? doc.grade ?? null;
     // 未评分（tier 缺失）不再直接丢弃：交付方常常只推文件、不跑评分。
     // 形态够（四章、有源、有图）就按 A 级放行，形态不够仍跳过。
