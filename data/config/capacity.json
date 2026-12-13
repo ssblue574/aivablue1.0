@@ -1,5 +1,5 @@
 {
-  "_note": "lines 和 daily 中的五线数量用于选题排序。严格审核，优质稿多做，不凑数、不封顶。快讯和初创单独核算。perHostMax 控制选题来源集中度，minSources 用于选题初筛，入库另执行严格审核。发布批量由 daily-release 单独控制。",
+  "_note": "daily 为北京时间各栏目实际新增入库目标，产品由三条线合计，四个主要栏目各争取每天超过 10 条，精选沿用 10 条参考。合格可超额，未达标保留缺口。selection 是优先选题容量，lines 是细分栏目排序参数。正式发布批量另由 daily-release 控制。",
   "updatedAt": "2026-12-13",
   "productDiscovery": {
     "maxChinaShare": 0.2,
@@ -8,13 +8,17 @@
   },
   "daily": {
     "intel": 10,
-    "flash": 4,
+    "flash": 10,
     "classic": 10,
-    "startup": 0.4,
-    "product": 30
+    "startup": 10,
+    "product": 10
   },
-  "weekly": {
-    "startup": 3
+  "selection": {
+    "product": 30,
+    "intel": 24,
+    "startup": 24,
+    "flash": 24,
+    "classic": 15
   },
   "limits": {
     "maxChinaShare": 0.4,

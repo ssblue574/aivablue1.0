@@ -17,7 +17,7 @@ const text = v => typeof v === 'string' && !!v.trim();
 const validDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
   Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
 const json = async file => JSON.parse(await fs.readFile(file,'utf8'));
-const kinds = new Map([['product','product'],['classic','classic'],['intel','headline'],['flash','flash']]);
+const kinds = new Map([['product','product'],['classic','classic'],['intel','headline'],['flash','flash'],['startup','startup']]);
 
 function key(value, image = false) {
   const u = new URL(urlKey(value));
@@ -34,7 +34,7 @@ function https(value) {
   return key(value);
 }
 function checkDraft(x, day, cfg) {
-  if (!kinds.has(x.channel) || x.kind !== kinds.get(x.channel)) throw Error('仅接收四类完整新稿');
+  if (!kinds.has(x.channel) || (x.kind !== kinds.get(x.channel) && !(x.channel==='startup' && x.kind==null))) throw Error('仅接收五类完整新稿');
   if (Object.keys(x).some(k => /^(official|singleSourceOk|checks|admissionMode|candidateSha256|admittedOn|publishedAt|reviewedBy|reviewedAt|approval.*|approved.*)$/i.test(k)) ||
       (x.status != null && x.status !== 'editorial-draft')) throw Error('禁止夹带豁免、审批或发布标记');
   const product = x.channel === 'product', classic = x.channel === 'classic', flash = x.channel === 'flash';
@@ -43,14 +43,14 @@ function checkDraft(x, day, cfg) {
   }
   const yearOnly = classic && typeof x.occurredAt === 'string' && /^[1-9]\d{3}$/.test(x.occurredAt);
   if ((!yearOnly && !validDate(x.occurredAt)) || x.occurredAt > day) throw Error('事件日期无效或尚未发生');
-  const limit = cfg.limits?.maxAgeDays?.[x.channel] ?? { product:30, intel:3, flash:2 }[x.channel];
+  const limit = cfg.limits?.maxAgeDays?.[x.channel] ?? { product:30, intel:3, flash:2, startup:45 }[x.channel];
   if (!classic && (!Number.isInteger(limit) || (Date.parse(day)-Date.parse(x.occurredAt))/dayMs > limit)) {
     throw Error('超出事件时间窗');
   }
   if (!Array.isArray(x.verifiedSources)) throw Error('缺 verifiedSources');
   const evidence = new Set(x.verifiedSources.map(https));
   const main = https(x.sourceUrl);
-  if (!evidence.has(main) || evidence.size < (product ? 3 : x.channel === 'intel' ? 2 : 1)) {
+  if (!evidence.has(main) || evidence.size < (product ? 3 : ['startup','intel'].includes(x.channel) ? 2 : 1)) {
     throw Error('主来源未核对或独立来源不足');
   }
   const image = https(x.imageSourceUrl), license = https(x.imageLicenseUrl);
@@ -70,7 +70,7 @@ function checkDraft(x, day, cfg) {
     if (chars < (product ? 600 : 300)) throw Error('四章正文不足');
   } else {
     const chars = flashTextLength(mdToBody(x.content),x.lead);
-    if (chars < (flash ? FLASH_MIN_CHARS : 500)) throw Error('有效正文不足');
+    if (chars < (flash ? FLASH_MIN_CHARS : x.channel==='startup'?400:500)) throw Error('有效正文不足');
   }
 }
 
@@ -99,10 +99,10 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
   const report = JSON.parse(stdout);
   if (report.day !== day) throw Error('配额日期不一致');
   // A positive balance is a scheduling preference, never a reason to discard
-  // additional reporting. Only supplementary flash has a hard daily limit.
+  // additional reporting. Flash and startup are distinct daily channels.
   const room = new Map(Object.entries(report.lines).map(([line,s])=>[line,
     s.gap-s.inbox-Math.max(0,s.in-cfg.lines[line])]));
-  room.set('flash',Math.min(4,cfg.daily.flash)-report.supplementary.flash);
+  for(const lane of ['flash','startup']) room.set(lane,(cfg.daily[lane]??10)-report.supplementary[lane]);
   const admitted = new Set(report.ids);
   const seenIds = new Set(), seenUrls = new Set(), images = new Set();
   function remember(x) {
@@ -131,9 +131,8 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
         if (!x?.id || !f.name.startsWith(day+'-') || admitted.has(x.id) || pending.has(x.id) ||
             !['pending','inbox'].includes(mode) || !kinds.has(x.channel)) continue;
         pending.add(x.id);
-        // line-quota already includes top-level non-flash inbox files.
-        if (mode === 'inbox' && x.channel !== 'flash') continue;
-        const line = x.channel === 'flash' ? 'flash' : x.line ?? (x.channel === 'classic' ? '精选' : '资讯');
+        if (mode === 'inbox' && !['flash','startup'].includes(x.channel)) continue;
+        const line = ['flash','startup'].includes(x.channel) ? x.channel : x.line ?? (x.channel === 'classic' ? '精选' : '资讯');
         if (room.has(line)) room.set(line,room.get(line)-1);
       }
     }
@@ -148,9 +147,8 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
       const raw = new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
       draft = JSON.parse(raw);
       if (!text(draft?.id) || f.name !== draft.id+'.json') throw Error('文件名与 id 不一致');
-      line = draft.channel === 'flash' ? 'flash' : draft.line;
+      line = ['flash','startup'].includes(draft.channel) ? draft.channel : draft.line;
       if (!room.has(line)) throw Error('未配置的产线');
-      if (line === 'flash' && !(room.get(line) > 0)) throw Error('快讯已达当日上限');
       await validateInbox(draft,{raw,publicDir,seenIds,seenUrls,approvals:[]});
       checkDraft(draft,day,cfg);
       if (seenUrls.has(key(draft.sourceUrl)) || images.has(key(draft.imageSourceUrl,true))) throw Error('来源或图源已被使用');
@@ -187,10 +185,6 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
     remember(draft);
     queue.turns++;
     room.set(line,room.get(line)-1);
-    if (line === 'flash' && room.get(line) <= 0) {
-      queues.delete(line);
-      for (const rest of items.slice(queue.cursor)) skipped.push({file:rest.file,reason:'快讯已达当日上限'});
-    }
   }
   return result;
 }

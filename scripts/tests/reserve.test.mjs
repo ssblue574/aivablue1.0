@@ -38,7 +38,7 @@ async function fixture(t,{quota=10,flash=1,cards=[],articles=[]}={}) {
     await fs.writeFile(name,raw);
     return raw;
   };
-  await write('data/config/capacity.json',{lines:{'资讯':quota,'精选':1,'科技':1},daily:{flash},weekly:{startup:3}});
+  await write('data/config/capacity.json',{lines:{'资讯':quota,'精选':1,'科技':1},daily:{flash,startup:10,intel:10,product:10,classic:10}});
   await write('copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json',{cards,articles,classics:[]});
   const put=(x,d=day)=>write('data/queue/reserve/'+d+'/'+x.id+'.json',x);
   const run=(dry=false)=>stageReserve({root,day,dry});
@@ -73,14 +73,14 @@ test('today only, dry run and exact bytes, idempotent, all supported channels',a
   assert.equal(await fs.readFile(path.join(inbox,day+'-a.json'),'utf8'),raw);
   assert.deepEqual((await run()).staged,[]);
 });
-test('admitted and in-flight records affect priority, while flash stays capped',async t=>{
+test('admitted and in-flight records affect priority without a flash cap',async t=>{
   const {put,run,write}=await fixture(t,{quota:4,flash:2,articles:[
     {...draft('old'),admittedOn:day},{...draft('oldflash','flash'),admittedOn:day}]});
   await write('data/inbox/'+day+'-sent.json',draft('sent'));
   await write('data/inbox/pending-review/'+day+'-pending.json',draft('pending'));
   await write('data/inbox/'+day+'-sentflash.json',draft('sentflash','flash'));
   await put(draft('flash','flash'));await put(draft('one'));await put(draft('two'));
-  assert.deepEqual((await run()).staged,['one','two']);
+  assert.deepEqual((await run()).staged,['one','flash','two']);
   assert.deepEqual((await run()).staged,[]);
 });
 test('after ten admissions qualified drafts still enter and quality gates still apply',async t=>{
@@ -107,10 +107,18 @@ test('higher priority gets a shared cover and a duplicate does not waste a slot'
   await put(draft('b')); await put(short);
   assert.deepEqual((await run()).staged,['z-us','b']);
 });
-test('only four flash items a day even with spare batch capacity',async t=>{
-  const {put,run}=await fixture(t,{flash:4});
-  for(let i=0;i<6;i++) await put(draft('flash-'+i,'flash'));
-  assert.equal((await run()).staged.length,4);
+test('flash and startups can exceed ten while still batching in fives',async t=>{
+  const {put,run}=await fixture(t,{flash:10});
+  const company=id=>({...draft(id,'startup'),founded:'2024',location:'東京',customerType:'企业',stage:'首次产品发布'});
+  for(let i=0;i<11;i++){await put(draft('flash-'+i,'flash'));await put(company('firm-'+i));}
+  await put({...company('bad-1'),stage:''});
+  await put({...company('bad-2'),content:'文'.repeat(398)});
+  const weak=company('bad-3');weak.verifiedSources=[weak.sourceUrl,weak.sourceUrl];await put(weak);
+  const all=[];
+  for(let i=0;i<5;i++){const {staged}=await run();assert.ok(staged.length<=5);all.push(...staged);}
+  assert.equal(all.length,22);
+  assert.equal(all.filter(id=>id.startsWith('firm-')).length,11);
+  assert.ok(!all.some(id=>id.startsWith('bad-')));
   assert.deepEqual((await run()).staged,[]);
 });
 test('runtime, rejected, library and within-batch duplicate evidence cannot re-enter',async t=>{

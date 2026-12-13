@@ -21,6 +21,7 @@ on:
       - 'scripts/library-to-inbox.mjs'
       - 'scripts/supply-report.mjs'
       - 'scripts/stage-reserve.mjs'
+      - 'scripts/runner-product-cover.mjs'
       - 'data/review/approvals.json'
   schedule:
     - cron: '*/30 * * * *'
@@ -42,6 +43,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -54,8 +58,20 @@ jobs:
       - name: 仅把有完整验收凭据的原稿入箱
         run: node scripts/stage-approved-inbox.mjs
 
-      - name: 按北京日期轮换取稿，优先更新少的栏目，逐条审核
-        run: node scripts/stage-reserve.mjs
+      - name: 按北京日期分批取稿，优先更新少的栏目，逐条审核
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import {stageReserve} from './scripts/stage-reserve.mjs';
+          const day=new Date(Date.now()+28800000).toISOString().slice(0,10);
+          // Drain up to three five-draft batches. Each call rechecks inbox and duplicate evidence.
+          for(let i=0;i<3;i++){
+            const result=await stageReserve({day});
+            console.log('当批取稿',result.staged,'未取',result.skipped.length);
+            if(i===0)console.log('未取原因',result.skipped.slice(0,10));
+            if(result.staged.length<5)break;
+          }
+          JS
 
       - name: Check inbox
         id: inbox

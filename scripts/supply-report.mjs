@@ -9,6 +9,34 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const home=fileURLToPath(new URL('../',import.meta.url));
 const runtime='copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json';
 const unique=a=>[...new Set(a)].sort();
+const lanes={product:'产品',intel:'前沿资讯',startup:'初创雷达',flash:'发布快讯',classic:'精选'};
+function laneOf(x) {
+  if (!x || x.channel==='story')return null;
+  for (const key of ['product','classic','flash','startup']) {
+    if (x.channel===key || x.kind===key) return key;
+  }
+  return x.channel==='intel'||x.kind==='headline'?'intel':null;
+}
+// Compare distinct IDs, including direct submissions. A plan, a reserved draft
+// or a waiting file must never be counted as a completed article.
+export function reconcile({cfg,today,pending,topics,next,live}) {
+  const channels={};
+  const count=(rows,key)=>new Set(rows.filter(x=>x?.id && laneOf(x)===key).map(x=>x.id)).size;
+  for(const [key,label] of Object.entries(lanes)){
+    const target=cfg.daily?.[key]??10;
+    if(!Number.isInteger(target)||target<0)throw Error('daily 配置无效 '+key);
+    const admitted=count(today,key),gap=Math.max(0,target-admitted),waiting=count(pending,key);
+    const visible=live?count(today.filter(x=>live.has(x.id)),key):null;
+    channels[key]={label,target,admitted,gap,waiting,visible,
+      pendingRelease:visible===null?null:admitted-visible,
+      openTopics:count(topics,key),nextDayDrafts:count(next,key),
+      writeNow:Math.max(0,gap-waiting),met:gap===0};
+  }
+  const priority=Object.keys(lanes).filter(k=>channels[k].gap>0)
+    .sort((a,b)=>channels[b].writeNow-channels[a].writeNow||channels[b].gap-channels[a].gap);
+  return {channels,priority,coreMet:['product','intel','startup','flash'].every(k=>channels[k].met),
+    allMet:priority.length===0};
+}
 const dayCN=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const ids=rt=>new Set([...rt.cards,...rt.articles,...(rt.classics??[])].map(c=>c.id));
 const get=async (p,missing=null)=>{
@@ -53,16 +81,23 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     for(const row of Array.isArray(entries)?entries:[entries]) if(row?.id)candidates.add(row.id);
     present=true;
   }
-  const lib=[],tierA=[],inFlight=[];
+  const lib=[],tierA=[],inFlight=[],pending=[],next=[];
   for (const p of await files(path.join(data,'library'))){
     const doc=await get(p).catch(()=>null);
     if(!doc?.id||!selected?.includes(doc.id))continue;
     lib.push(doc.id);
     if((doc._library?.tier??doc.grade)==='A')tierA.push(doc.id);
   }
-  for(const p of await files(inbox)){
+  for(const p of [...await files(inbox),...await files(path.join(inbox,'pending-review'))]){
     const doc=await get(p).catch(()=>null);
-    for(const x of Array.isArray(doc)?doc:[doc])if(x?.id&&!all.has(x.id)&&x.channel!=='probe')inFlight.push(x.id);
+    for(const x of Array.isArray(doc)?doc:[doc])if(x?.id&&!all.has(x.id)&&laneOf(x)){
+      pending.push(x);inFlight.push(x.id);
+    }
+  }
+  const tomorrow=new Date(Date.parse(day)+86400000).toISOString().slice(0,10);
+  for (const p of await files(path.join(data,'queue/reserve',tomorrow))) {
+    const x=await get(p).catch(()=>null);
+    if(x?.id && !all.has(x.id) && !inFlight.includes(x.id) && !held.includes(x.id))next.push(x);
   }
   const lines={};
   let totalAdmitted=0;
@@ -71,11 +106,15 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     lines[line]={admitted:s.in,waiting:s.inbox,reference:goal};
     totalAdmitted+=s.in;
   }
-  const z=new Date(day+'T00:00Z');
-  z.setUTCDate(z.getUTCDate()-(z.getUTCDay()+6)%7);
-  const monday=z.toISOString().slice(0,10);
-  const startups=unique(rt.articles.filter(a=>a.channel==='startup'&&a.admittedOn>=monday&&a.admittedOn<=day).map(a=>a.id));
   const actual=unique(q.ids);
+  const excluded=new Set([...all,...held,...inFlight,...next.map(x=>x.id)]);
+  for(const file of await files(path.join(inbox,'rejected'))){
+    const x=await get(file).catch(()=>null);
+    if(x?.id)excluded.add(x.id);
+  }
+  const topics=plan?.date===day?[...(plan.selected??[]),...(plan.alternates??[])].filter(x=>!excluded.has(x.id)):[];
+  const progress=reconcile({cfg,live,pending,topics,next,
+    today:[...rt.cards,...rt.articles,...(rt.classics??[])].filter(x=>actual.includes(x.id))});
   const since=new Date(Date.parse(day)-6*86400000).toISOString().slice(0,10);
   const products=rt.cards.filter(x=>x.kind==='product');
   const todayProducts=products.filter(x=>actual.includes(x.id));
@@ -91,9 +130,9 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
       admitted:matches(actual),waiting:matches(inFlight),held:matches(held),
       live:live?batch.filter(id=>actual.includes(id)&&live.has(id)).length:null};
   });
-  return {day,policy:'quality-first',totalAdmitted,lines,productDiscovery,
+  return {day,policy:'quality-first',...progress,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash},
-    startup:{since:monday,admitted:startups.length,target:cfg.weekly.startup},
+    startup:{since:day,admitted:q.supplementary.startup,target:cfg.daily.startup},
     candidateIdsToday:present?candidates.size:null,selectedIds:plan?.selected?.length??null,
     assignedDistinct:selected?.length??null,batches,
     alternates:{available:alternates.length,admitted:alternates.filter(id=>actual.includes(id)).length},
@@ -101,7 +140,7 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     admittedIds:actual,liveIds:live?actual.filter(id=>live.has(id)):null,
     awaitingReleaseIds:live?actual.filter(id=>!live.has(id)):null,
     waitingIds:unique(inFlight),heldProducts:unique(held),
-    note:'五线按实计数，不设最低量或上限。reference 仅用于安排采编次序。快讯和初创另计。各版计划有重叠时不相加，备选与派稿分列。入库含计划外补稿。正式站读取失败为 null。'};
+    note:'channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。'};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   const report=await supply();
@@ -116,9 +155,11 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
   }
   console.log(raw);
   if(process.env.GITHUB_STEP_SUMMARY){
-    const msg=['### '+report.day+' 五线实际入库 '+report.totalAdmitted+' 条',
-      ...Object.entries(report.lines).map(([line,n])=>'- '+line+' 入库 '+n.admitted+'，待审 '+n.waiting),
-      '- 另计快讯 '+report.flash.admitted+'，初创本周 '+report.startup.admitted,
+    const msg=['### '+report.day+' 当日入库 '+report.uniqueAdmitted+' 条',
+      '| 栏目 | 目标 | 入库 | 缺口 | 在途 | 已上线 | 次日备稿 |',
+      '|---|---:|---:|---:|---:|---:|---:|',
+      ...Object.values(report.channels).map(n=>'| '+[n.label,n.target,n.admitted,n.gap,n.waiting,n.visible??'未核实',n.nextDayDrafts].join(' | ')+' |'),
+      '', '- 优先补稿 '+(report.priority.map(k=>report.channels[k].label).join('、')||'各栏已达目标，合格继续'),
       '- 近七日有入库记录的产品按品牌归属计，中国 '+report.productDiscovery.lastSevenDays.china+'，海外 '+report.productDiscovery.lastSevenDays.overseas+'，待核 '+report.productDiscovery.lastSevenDays.unknown,
       ...(report.productDiscovery.prioritizeOverseas?['- 中国品牌高于选题参考比例，优先查找海外细分产品']:[]),
       '- 运行库当日新增 '+report.admittedIds.length+'，线上可读 '+(report.liveIds?.length??'未核实')+'，产品待补证 '+report.heldProducts.length];

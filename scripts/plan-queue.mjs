@@ -121,15 +121,6 @@ const keyOf = raw => {
     return url.href.replace(/\/$/, '');
   } catch { return ''; }
 };
-// One weekly assignment on each due date, with catch-up only for missed slots.
-function startupRoom(today, config, runtime) {
-  if (!config.weekly?.startup) return Math.floor(config.daily.startup || 0);
-  const weekday = (new Date(today).getUTCDay()+6)%7;
-  const monday = new Date(Date.parse(today)-weekday*86400000).toISOString().slice(0,10);
-  const done = (runtime.articles ?? []).filter(x=> x.channel==='startup' &&
-    x.admittedOn >= monday && x.admittedOn <= today).length;
-  return Math.max(0,Math.ceil((weekday+1)*config.weekly.startup/7)-done);
-}
 
 // At the same evidence score rotate across manufacturers before filling
 // another slot from the same catalogue. The line limits remain independent.
@@ -187,8 +178,7 @@ async function main() {
     }
   }
 
-  const quota = { ...config.daily };
-  quota.startup = startupRoom(today,config,runtime);
+  const quota = { ...config.daily, ...config.selection };
   const byLine = Object.fromEntries(Object.keys(config.lines ?? {}).map(line=>[line,0]));
   const assigned = new Set();
   const selected = [];
@@ -216,9 +206,12 @@ async function main() {
     }
     if (x.channel !== 'product') {
       const host = hostOf(x.primary || x.sourceUrls?.[0]);
-      const key = x.channel + ':' + host;
+      // A launch directory lists different companies. Limit by the verified
+      // company URL, not the shared directory host. Both URLs are only leads.
+      const company=x.channel==='startup' && host==='ycombinator.com' && x.sourceRoles?.[1]==='company-background';
+      const key = x.channel + ':' + (company?hostOf(x.sourceUrls?.[1]):host);
       const count = perHost.get(key) ?? 0;
-      if (count >= perHostMax) {
+      if (count >= (company?1:perHostMax)) {
         reject(x, '同源上限（' + host + ' 已占 ' + perHostMax + ' 条）');
         return false;
       }
@@ -295,6 +288,8 @@ async function main() {
       id:x.id, channel:x.channel, line:lineOf(x), score:x.score, why:x.why,
       sourceCount:x.sources, requiredSources:x.channel==='product'?3:x.channel==='intel'?2:config.limits.minSources[x.channel] ?? 2,
       sources:x.sourceUrls ?? [], occurredAt:x.occurredAt, occurredAtBasis:x.occurredAtBasis ?? null,
+      ...(x.channel==='startup'?{company:x.vendor??null,sourceRoles:x.sourceRoles??null,
+        independentConfirmation:x.independentConfirmation===true}:{}),
       imageSourceUrl:x.imageSourceUrl ?? null, imageCredit:x.imageCredit ?? null,
       imageLicenseUrl:x.imageLicenseUrl ?? null,
       ...(x.channel==='product'?{price:x.price ?? null,priceSourceUrl:x.priceSourceUrl ?? null}:{}),
@@ -313,7 +308,7 @@ async function main() {
   const plan = {
     date: today,
     generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00'),
-    quota,
+    quota, dailyGoals:config.daily,
     pool: pool.length,
     ...(policy?{productDiscovery:{...policy,
       selected:productMix(selected.filter(x=>x.channel==='product')),

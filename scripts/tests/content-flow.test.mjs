@@ -19,7 +19,7 @@ function fixture(t){
   const put=(p,d)=>writeFileSync(join(root,p),JSON.stringify(d));
   const run=(s,...args)=>execFileSync(process.execPath,['scripts/'+s+'.mjs',...args],{cwd:root,encoding:'utf8'});
   put('data/config/capacity.json',{lines:{'科技':2,'海外品牌':2,'国货自有':2,'精选':1,'资讯':1},
-    daily:{product:6,startup:0.4},weekly:{startup:3},limits:{minSources:{product:2,startup:2},maxAgeDays:{product:30,startup:45}}});
+    daily:{product:6,startup:10},selection:{startup:2},limits:{minSources:{product:2,startup:2},maxAgeDays:{product:30,startup:45}}});
   return {root,put,run};
 }
 
@@ -53,7 +53,7 @@ test('product-only origin limit also covers technology, reserves and residual ph
   assert.equal(out.pool,out.selected.length+out.alternates.length+out.rejected.length);
 });
 
-test('distribute products by line and brand, skip duplicate article URLs, recover weekly startup capacity',t=>{
+test('daily startup research slots are independent of admissions, product distribution and URL dedupe',t=>{
   const {root,put,run}=fixture(t);
   const row=(id,line,source,channel='product')=>({id,channel,line,source,occurredAt:day,
     sources:['https://brand.example/'+id],official:true});

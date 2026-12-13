@@ -27,6 +27,8 @@ const feeds = [
   ['NVIDIA', 'https://blogs.nvidia.com/feed/'],
   ['AWS', 'https://aws.amazon.com/blogs/aws/feed/', 'd2908q01vomqb2.cloudfront.net'],
   ['ESA', 'https://www.esa.int/rss/science.rss', 'media.esa.int'],
+  ['ESA', 'https://www.esa.int/rss/latest-news-homepage.rss', 'media.esa.int'],
+  ['PR TIMES', 'https://prtimes.jp/index.rdf'],
   ['NASA', 'https://www.nasa.gov/feed/', 'assets.science.nasa.gov'],
 ];
 const yc = 'https://www.ycombinator.com/launches';
@@ -84,6 +86,7 @@ function publicLookup(host, opts, done) {
 async function read(url, type = 'html') {
   try { return await requestOnce(url, type); }
   catch (error) {
+    if (type === 'company' || type === 'image') throw error;
     if (!['ABORT_ERR', 'ECONNRESET', 'ETIMEDOUT', 'EAI_AGAIN'].includes(error.code) &&
         !/^HTTP (502|503|504)\b/.test(error.message)) throw error;
     await new Promise(resolve => setTimeout(resolve, 650));
@@ -96,9 +99,9 @@ async function requestOnce(url, type, redirects = 1) {
   return new Promise((resolve, reject) => {
     const req = request(u, {
       method: type === 'image' ? 'HEAD' : 'GET',
-      ...(type === 'company' ? { lookup: publicLookup, family: 4 } : {}),
+      ...(['company', 'image'].includes(type) ? { lookup: publicLookup, family: 4 } : {}),
       headers: { 'User-Agent': 'AivaQueueBot/1.0 (+https://aivablue.netlify.app)', Accept: type === 'json' ? 'application/json' : '*/*' },
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(['company', 'image'].includes(type) ? 6000 : 10000),
     }, res => {
       const mime = res.headers['content-type'] ?? '';
       const status = res.statusCode;
@@ -170,17 +173,45 @@ export function archiveRows(posts, target, [publisher, host]) {
   return result;
 }
 
+function pressRows(xml, day, age) {
+  const companies = new Set(), rows = [];
+  for (const [, about, item] of xml.matchAll(/<item\b[^>]*\brdf:about=["']([^"']+)["'][^>]*>([\s\S]*?)<\/item>/gi)) {
+    const url = clean(item.match(/<link>([\s\S]*?)<\/link>/i)?.[1]);
+    const match = url.match(/^https:\/\/prtimes\.jp\/main\/html\/rd\/p\/(\d{9})\.(\d{9})\.html$/);
+    const title = clean(item.match(/<title>([\s\S]*?)<\/title>/i)?.[1]);
+    const corp = clean(item.match(/<dc:corp>([\s\S]*?)<\/dc:corp>/i)?.[1]);
+    const when = publication(clean(item.match(/<dc:date>(.*?)<\/dc:date>/i)?.[1]), day, age);
+    if (!match || url !== about || !when || !corp || companies.has(corp) || companies.has(match[2])) continue;
+    const headline = title.normalize('NFKC');
+    if (/(?:事例|求人|入会|加盟|料金プラン|新メニュー|価格改定|ランキング|ホワイトペーパー|レポート|調査結果)/.test(headline) ||
+        !/(?:人工知能|生成AI|(?<![a-z])AI(?![a-z])|ロボット|センサー?|ドローン|半導体|量子|人工衛星|宇宙探査|3Dプリンタ|自動運転|ソフトウェア|ウェアラブル|IoT|テクノロジー|機械学習|クラウド|デバイス|API\b)/i.test(headline) ||
+        !/(?:を公開|正式公開|を発表|をリリース|提供を?開始|販売を?開始|新発売|実証(?:実験)?を?開始|実証に成功|開発に成功|機能を追加|開催しました|開催報告|登壇しました)/.test(headline) ||
+        /(?:予定|予告|今後|近日|まもなく|先行予約|募集|申込|招待|セール|割引|値引|クーポン|キャンペーン|ランキング|受賞|調査|アンケート|ウェビナー|投資|ファンド|セミナー|説明会|採用|記念|決算|[0-9]+月[0-9]+日(?:より|から|に))/.test(headline)) continue;
+    companies.add(match[2]); companies.add(corp);
+    rows.push({
+      ...lead('flash', title, when, corp + '（PR TIMES）', url, 'company-press-release-publication'),
+      vendor: corp, sourceRoles: ['company-press-release'], independentConfirmation: false,
+    });
+    if (rows.length === 10) break;
+  }
+  return rows;
+}
+
 export function flashRows(xml, day, age, [publisher, feed, media]) {
+  if (feed === 'https://prtimes.jp/index.rdf') return pressRows(xml, day, age);
   const host = new URL(feed).hostname;
   const result = [];
   for (const [, item] of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
     const title = clean(item.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
     const url = clean(item.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1]);
     const when = publication(clean(item.match(/<pubDate>(.*?)<\/pubDate>/i)?.[1]), day, age);
+    const mission = publisher === 'ESA' && /\b(?:glimpsed|reveals|captures|enters orbit|reaches|touches down|docks|discovers|detects|returns images|begins operations|becomes first)\b/i.test(title);
     if (!when || !allowed(url, [host]) || title.length < 10 ||
+      /\b(?:prepares? for|scheduled|set to|to (?:release|separate|arrive|reveal|deploy)|upcoming|next week|planning to)\b/i.test(title) ||
       /\b(?:will|coming soon|invitation|earnings|awards?|to unveil|to announce|to launch|trends|gifts?|sale|games?|rumou?r|preview event|watch live|roundup|week in review|leadership)\b/i.test(title) ||
-      !/\b(?:debut[s]?|introduc(?:ing|es|ed)|announc(?:ing|es|ed)|launch(?:es|ed|ing)?|releas(?:es|ed|ing)|unveil(?:s|ed)|now available|generally available|expands|adds|first images|now supports|completes|arrival)\b/i.test(title)) continue;
-    const img = clean(item.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*\burl="([^"]+)"/i)?.[1]);
+      !mission && !/\b(?:debut[s]?|introduc(?:ing|es|ed)|announc(?:ing|es|ed)|launch(?:es|ed|ing)?|releas(?:es|ed|ing)|unveil(?:s|ed)|now available|generally available|expands|adds|first images|now supports|completes|arrival)\b/i.test(title)) continue;
+    const img = clean(item.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*\burl="([^"]+)"/i)?.[1] ??
+      (publisher === 'ESA' ? item.match(/<description>\s*(?:<!\[CDATA\[)?<img\b[^>]*\bsrc="([^"]+)"/i)?.[1] : ''));
     result.push(lead('flash', title, when, publisher, url, 'official-announcement-publication',
       allowed(img, [host, media]) ? img : ''));
   }
@@ -226,6 +257,54 @@ async function mapLimit(list, size, fn) {
   return out.flat().filter(Boolean);
 }
 
+function ogImage(html, page) {
+  const tag = html.match(/<meta\b[^>]*\bproperty=["']og:image["'][^>]*>/i)?.[0];
+  const raw = clean(tag?.match(/\bcontent=["']([^"']+)["']/i)?.[1]);
+  if (!raw) return '';
+  try { return new URL(raw, page).href; } catch { return ''; }
+}
+
+export async function startupRows(day, maxAge, get = read) {
+  const age = Math.min(45, maxAge ?? 45);
+  const deadline = Date.now() + 95000;
+  const fresh = [], ids = new Set(), hosts = new Set();
+  for (let page = 0; page < 3 && Date.now() < deadline; page++) {
+    try {
+      const data = JSON.parse(await get(page ? yc + '?page=' + page : yc, 'json'));
+      if (!Array.isArray(data.hits) || (data.page != null && data.page !== page)) break;
+      for (const hit of data.hits.slice(0, 20)) {
+        const company = hit?.company;
+        if (!company?.id || !company.name || ids.has(company.id) || !/^[A-Za-z0-9-]+$/.test(hit.slug ?? '') ||
+            !publication(hit.created_at, day, age) || !URL.canParse(company.url)) continue;
+        const site = new URL(company.url), host = site.hostname.replace(/^www\./, '');
+        if (!allowed(company.url, [site.hostname]) || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host) || hosts.has(host)) continue;
+        ids.add(company.id); hosts.add(host); fresh.push(hit);
+      }
+      if (!Number.isInteger(data.nbPages) || page + 1 >= data.nbPages || !data.hits.length) break;
+    } catch (err) { console.warn('Launch YC page', page, err.message); }
+  }
+  return mapLimit(fresh, 4, async hit => {
+    if (Date.now() >= deadline) return;
+    const post = JSON.parse(await get(yc + '/' + hit.slug, 'json'));
+    if (hit.company.url !== post.company?.url || hit.company.id !== post.company.id ||
+        hit.id !== post.id || hit.slug !== post.slug || hit.created_at !== post.created_at || Date.now() >= deadline) return;
+    const page = post.company.url;
+    const home = await get(page, 'company');
+    const row = startupLead(hit, post, home, day, age);
+    if (!row) return;
+    const host = new URL(page).hostname.replace(/^www\./, '');
+    const image = ogImage(home, page);
+    if (Date.now() < deadline && allowed(image, [host, 'www.' + host])) {
+      try {
+        await get(image, 'image');
+        row.imageSourceUrl = image;
+        row.imageHost = new URL(image).hostname;
+      } catch { /* The lead remains useful without a verified image. */ }
+    }
+    return row;
+  });
+}
+
 export async function collect(day, limits, get = read) {
   if (!validDay(day)) throw Error('日期必须为 YYYY-MM-DD');
   const [year, month, date] = day.split('-').map(Number);
@@ -246,28 +325,21 @@ export async function collect(day, limits, get = read) {
       type: 'json', parse: raw => archiveRows(JSON.parse(raw), target, pair),
     });
   }
-  const ycRows = async () => {
-    const hits = JSON.parse(await get(yc, 'json')).hits;
-    const fresh = hits.filter(x => publication(x.created_at, day, limits.startup) &&
-      /^[A-Za-z0-9-]+$/.test(x.slug) && x.company?.url?.startsWith('https://')).slice(0, 12);
-    return mapLimit(fresh, 3, async hit => {
-      const post = JSON.parse(await get(yc + '/' + hit.slug, 'json'));
-      if (!post.company?.url || hit.company.url !== post.company.url) return;
-      const home = await get(post.company.url, 'company');
-      return startupLead(hit, post, home, day, limits.startup);
-    });
-  };
   const [base, startups] = await Promise.all([
     mapLimit(jobs, 6, async j => j.parse(await get(j.url, j.type))),
-    ycRows().catch(err => { console.warn('Launch YC:', err.message); return []; }),
+    startupRows(day, limits.startup, get),
   ]);
   const unique = [...new Map(base.map(x => [x.sourceUrl, x])).values()];
   const checked = await mapLimit(unique, 6, async row => {
     const html = await get(row.sourceUrl, 'html');
     if (html.length < 400 || /<title>\s*(?:access denied|just a moment|page not found|forbidden)/i.test(html)) return;
-    const og = clean(html.match(/<meta\s+[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1]);
+    const og = ogImage(html, row.sourceUrl);
     const urls = new Set([row.imageSourceUrl]);
-    if (row.dateBasis !== 'museum-event' && allowed(og, [
+    const press = row.sourceUrl.match(/^https:\/\/prtimes\.jp\/main\/html\/rd\/p\/(\d+)\.(\d+)\.html$/);
+    if (press) {
+      const path = 'prcdn.freetls.fastly.net/release_image/' + Number(press[2]) + '/' + Number(press[1]) + '/';
+      if (allowed(og, [path])) urls.add(og);
+    } else if (row.dateBasis !== 'museum-event' && allowed(og, [
       new URL(row.sourceUrl).hostname, feeds.find(f => f[0] === row.source)?.[2],
     ])) urls.add(og);
     row.imageSourceUrl = '';

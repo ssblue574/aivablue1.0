@@ -11,6 +11,14 @@ const exec = promisify(execFile);
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const privatePort = u => u.port || u.username || u.password;
 const generic = /(?:^|[/._-])(?:logo|favicon|placeholder|generic|fallback|banner|default|share-image|social-share)(?:$|[/._-])/i;
+// Drupal uses "default" as a site directory, independent of the file's contents.
+// Still inspect every asset directory and the filename on both HTTP hops.
+function genericAsset(url) {
+  let path;
+  try { path=decodeURIComponent(url.pathname); } catch { return true; }
+  const file=path.replace(/^\/sites\/default\/files\//,'/');
+  return !file.split('/').pop() || generic.test(file);
+}
 const min = 3 * 1024, max = 300 * 1024;
 
 export function usesRunnerProductCover(entry) {
@@ -26,7 +34,7 @@ const https = value => {
 export function runnerProductCoverIssue(entry) {
   if (!usesRunnerProductCover(entry)) return null;
   const source = https(entry.imageSourceUrl);
-  if (!source || generic.test(source.pathname)) return '合并器抓图要求具体产品的 HTTPS imageSourceUrl，禁止默认图或 logo';
+  if (!source || genericAsset(source)) return '合并器抓图要求具体产品的 HTTPS imageSourceUrl，禁止默认图或 logo';
   if (entry.imageStatus === 'official-render' && entry.channel === 'product' && entry.coverMode === 'runner') {
     // The source gate also checks that the verified manufacturer page actually links this asset.
     const issue = imagePolicyIssue(entry,{product:true});
@@ -91,7 +99,7 @@ export async function prepareRunnerProductCover(entry, index, { request = reques
   }
   if (head.status !== 200) throw new Error('图片源 HEAD HTTP ' + head.status);
   const headDestination = https(head.url);
-  if (!headDestination || generic.test(headDestination.pathname)) throw new Error('图片重定向到非 HTTPS 或通用素材');
+  if (!headDestination || genericAsset(headDestination)) throw new Error('图片重定向到非 HTTPS 或通用素材');
   const response = await request(asset, 'image', { signal });
   if (response.status !== 200) throw new Error('图片源 GET HTTP ' + response.status);
   const destination = https(response.url);

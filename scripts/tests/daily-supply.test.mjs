@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { reconcile } from '../supply-report.mjs';
+import { runnerProductCoverIssue } from '../runner-product-cover.mjs';
+const cfg=JSON.parse(await readFile(new URL('../../data/config/capacity.json',import.meta.url),'utf8'));
+const items=(channel,n,fields={})=>Array.from({length:n},(_,i)=>({id:channel+'-'+i,channel,...fields}));
+
+test('all four daily goals are ten or more, each keeps its own shortfall',()=>{
+  for(const k of ['product','intel','startup','flash']) assert.equal(cfg.daily[k],10);
+  const cards=items('p',11,{kind:'product',channel:'intel',line:'科技'});
+  const classic=items('c',11,{kind:'classic'});
+  const today=[...cards,...items('intel',8),...items('s',4,{channel:'startup'}),
+    ...items('f',10,{channel:'intel',kind:'flash'}),...classic,...classic];
+  const pending=[{id:'due',channel:'startup'},{id:'due',channel:'startup'}];
+  const {channels:c,priority,coreMet}=reconcile({cfg,today,pending,
+    live:new Set(['p-0','f-0']),topics:items('startup',24),next:items('flash',3)});
+  assert.equal(coreMet,false);assert.deepEqual(priority,['startup','intel']);
+  assert.equal(c.product.admitted,11);assert.equal(c.product.visible,1);
+  assert.equal(c.intel.admitted,8);assert.equal(c.intel.gap,2);
+  assert.equal(c.startup.gap,6);assert.equal(c.startup.writeNow,5);assert.equal(c.startup.openTopics,24);
+  assert.equal(c.flash.admitted,10);assert.equal(c.flash.pendingRelease,9);assert.equal(c.flash.nextDayDrafts,3);
+  assert.equal(c.classic.admitted,11);
+});
+test('above-goal items stay visible and an unreachable site is not zero',()=>{
+  const input={cfg,today:Object.keys(cfg.daily).flatMap(k=>items(k,12)),pending:[],topics:[],next:[],live:null};
+  const r=reconcile(input);
+  assert.ok(r.allMet && r.coreMet);
+  for(const c of Object.values(r.channels)){
+    assert.equal(c.admitted,12);assert.equal(c.gap,0);assert.equal(c.visible,null);assert.equal(c.pendingRelease,null);
+  }
+});
+test('Drupal site folders do not mask placeholder or logo filenames',()=>{
+  const valid=path=>runnerProductCoverIssue({channel:'product',imageStatus:'real',imageCredit:'Photographer',
+    imageSourceUrl:'https://example.org/'+path,imageLicenseUrl:'https://example.org/media'});
+  assert.equal(valid('sites/default/files/styles/large/public/assets/kit-35.jpg.webp'),null);
+  for(const p of ['default/photo.jpg','sites/default/files/placeholder.png','sites/default/files/default/image.png',
+    'sites/default/files/logo.jpg','sites/default/files/%6cogo.jpg','sites/default/files/'])assert.ok(valid(p));
+});

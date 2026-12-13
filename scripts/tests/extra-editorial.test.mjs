@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { archiveRows, collect, flashRows, historyRows, isPublicIPv4, startupLead, validDay } from '../fetch-extra-editorial.mjs';
+import { archiveRows, collect, flashRows, historyRows, isPublicIPv4, startupLead, startupRows, validDay } from '../fetch-extra-editorial.mjs';
 
 const day = '2024-12-13';
 const feed = ['Example Press', 'https://press.example/rss', 'media.example'];
@@ -105,4 +105,82 @@ test('an unusable RSS image can fall back to the publisher page, never arbitrary
   assert.equal(lead.imageSourceUrl, attempts[1]);
   assert.equal(lead.imageCredit, undefined);
   assert.equal(lead.imageLicenseUrl, undefined);
+});
+
+test('YC reads at most three pages, once per company, and checks only same-site images', async () => {
+  const hits = Array.from({length: 60}, (_, i) => ({slug:'lens-' + i, id:i+1,
+    title:'Lens device ' + i, created_at:'2024-12-02T20:00:00Z',
+    company:{id:i+1, name:'Lens'+i, url:'https://lens'+i+'.test'}}));
+  hits[20].company = hits[0].company;
+  hits[21].company.url = 'https://www.lens1.test';
+  hits[22].created_at = '2024-10-28T00:00:00Z';
+  hits[23].company.url = 'https://127.0.0.1';
+  let active=0, peak=0;
+  const pages=[], images=[];
+  const rows = await startupRows(day, 90, async (url, type) => {
+    peak = Math.max(peak, ++active);
+    await Promise.resolve();
+    active--;
+    const u = new URL(url);
+    if (u.pathname === '/launches') {
+      const page = Number(u.searchParams.get('page') || 0);
+      pages.push(page);
+      return JSON.stringify({page,nbPages:20,hits:hits.slice(page*20,page*20+20)});
+    }
+    if(type==='json') {
+      const hit=hits[Number(url.split('-').at(-1))];
+      return JSON.stringify({...hit,body:hit.company.name+' at '+hit.company.url});
+    }
+    if(type==='image') {
+      images.push(url);
+      if(u.hostname==='lens2.test') throw Error('404');
+      return true;
+    }
+    return '<meta content="'+(u.hostname==='lens1.test'?'https://evil.test/logo.jpg':'/hero.jpg')+
+      '" property="og:image"><p>'+u.hostname+' has a new optical device built by an engineering team.</p>';
+  });
+  assert.deepEqual(pages,[0,1,2]);
+  assert.equal(rows.length,56);
+  assert.ok(peak<=4);
+  assert.equal(rows[0].imageSourceUrl,'https://lens0.test/hero.jpg');
+  assert.equal(rows[1].imageSourceUrl,'');
+  assert.equal(rows[2].imageSourceUrl,'');
+  assert.ok(!images.some(s=>s.includes('evil.test')));
+  assert.ok(rows.every(x=>!x.official && !x.independentConfirmation && !x.imageLicenseUrl && !x.imageCredit));
+});
+
+test('PR TIMES uses publisher identity and Beijing publication time, excluding previews and promos', async () => {
+  const rdf=(id,corp,title='生成AIを活用した翻訳機能を公開',date='2024-12-14T00:15:00+09:00')=>{
+    const link='https://prtimes.jp/main/html/rd/p/000000040.00012649'+id+'.html';
+    return '<item rdf:about="'+link+'"><title>'+title+'</title><link>'+link+
+      '</link><dc:corp>'+corp+'</dc:corp><dc:date>'+date+'</dc:date><date>2024-12-14</date></item>';
+  };
+  const xml=rdf(4,'MetAI')+rdf(4,'MetAI 株式会社')+rdf(5,'MetAI')+rdf(6,'BigAI','ロボットを公開予定')+
+    rdf(7,'Small','生成AIのセールを発表')+rdf(8,'Units','新しいメニューを発表')+
+    rdf(9,'NoTime',undefined,'2024-12-13')+rdf(1,'Hardware','ドローンの実証実験を開始')+
+    rdf(2,'Jobs','AI求人サイトを公開')+rdf(3,'Billing','生成AIの料金プランを提供開始');
+  const cdn='https://prcdn.freetls.fastly.net/release_image/126494/40/photo.jpg';
+  const images=[];
+  const rows=await collect(day,{flash:2,startup:45},async(url,type)=>{
+    if(type==='feed')return url==='https://prtimes.jp/index.rdf'?xml:'';
+    if(type==='json')return url.endsWith('launches')?'{"hits":[]}':'[]';
+    if(type==='image'){ images.push(url); return true; }
+    return '<meta property="og:image" content="'+cdn+'"><main>'+'content'.repeat(100)+'</main>';
+  });
+  assert.equal(rows.length,2);
+  assert.deepEqual(images,[cdn]);
+  assert.equal(rows[0].occurredAt,day);
+  assert.equal(rows[0].dateBasis,'company-press-release-publication');
+  assert.equal(rows[0].vendor,'MetAI');
+  assert.ok(!rows[0].independentConfirmation && !rows[0].imageLicenseUrl);
+  assert.equal(rows[1].imageSourceUrl,'');
+});
+
+test('ESA parses description images on its media domain and skips future mission stages',()=>{
+  const esa=['ESA','https://www.esa.int/rss/latest-news-homepage.rss','media.esa.int'];
+  const xml=rss(when,'Hera’s asteroids glimpsed in alignment','https://www.esa.int/articles/hera')
+    .replace(/<media:content[^>]+>/,'<description><![CDATA[<img src="https://media.esa.int/hera.webp">A mission]]></description>');
+  const rows=flashRows(xml+xml.replace('glimpsed','scheduled to launch'),day,2,esa);
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].imageSourceUrl,'https://media.esa.int/hera.webp');
 });
