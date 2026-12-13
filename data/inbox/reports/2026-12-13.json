@@ -5,15 +5,15 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 0,
       "visible": 0,
-      "pendingRelease": 8,
+      "pendingRelease": 10,
       "openTopics": 18,
       "nextDayDrafts": 0,
-      "writeNow": 2,
-      "met": false
+      "writeNow": 0,
+      "met": true
     },
     "intel": {
       "label": "前沿资讯",
@@ -31,11 +31,11 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 0,
       "visible": 0,
-      "pendingRelease": 10,
+      "pendingRelease": 11,
       "openTopics": 30,
       "nextDayDrafts": 0,
       "writeNow": 0,
@@ -49,7 +49,7 @@
       "waiting": 0,
       "visible": 0,
       "pendingRelease": 11,
-      "openTopics": 9,
+      "openTopics": 8,
       "nextDayDrafts": 0,
       "writeNow": 0,
       "met": true
@@ -68,13 +68,11 @@
       "met": true
     }
   },
-  "priority": [
-    "product"
-  ],
-  "coreMet": false,
-  "allMet": false,
-  "uniqueAdmitted": 49,
-  "totalAdmitted": 28,
+  "priority": [],
+  "coreMet": true,
+  "allMet": true,
+  "uniqueAdmitted": 52,
+  "totalAdmitted": 30,
   "lines": {
     "科技": {
       "admitted": 2,
@@ -82,7 +80,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 6,
+      "admitted": 8,
       "waiting": 0,
       "reference": 10
     },
@@ -107,17 +105,17 @@
     "through": "2026-12-13",
     "today": {
       "china": 1,
-      "overseas": 7,
+      "overseas": 9,
       "unknown": 0,
       "common": 1,
-      "shareKnown": 0.125
+      "shareKnown": 0.1
     },
     "lastSevenDays": {
       "china": 1,
-      "overseas": 7,
+      "overseas": 9,
       "unknown": 0,
       "common": 1,
-      "shareKnown": 0.125
+      "shareKnown": 0.1
     },
     "maxChinaShare": 0.2,
     "prioritizeOverseas": false,
@@ -129,12 +127,12 @@
   },
   "startup": {
     "since": "2026-12-13",
-    "admitted": 10,
+    "admitted": 11,
     "target": 10
   },
   "candidateIdsToday": 270,
-  "selectedIds": 67,
-  "assignedDistinct": 134,
+  "selectedIds": 66,
+  "assignedDistinct": 136,
   "batches": [
     {
       "version": "0b71cc271aaa236059da025ee0ba703197cbb2d6",
@@ -167,6 +165,16 @@
       "live": 0
     },
     {
+      "version": "a9fe2e8f0cf5064ce41dcf61c86fcde5fbdf08344a6fb386fdad7d4e9a967d05",
+      "planned": 67,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 1,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
       "version": "acd146c976c9e68bb1f27fdb897f5d347cb887724df9b84fd0130e19ff02e7b9",
       "planned": 68,
       "inLibrary": 0,
@@ -178,17 +186,17 @@
     },
     {
       "version": "current",
-      "planned": 67,
+      "planned": 66,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 1,
+      "admitted": 0,
       "waiting": 0,
       "held": 0,
       "live": 0
     }
   ],
   "alternates": {
-    "available": 13,
+    "available": 11,
     "admitted": 0
   },
   "plannedInLibrary": 28,
@@ -225,6 +233,8 @@
     "intel-micron-ships-automotive-lpddr6-20261212",
     "intel-noaa-december-enso-roni-outlook-20261210",
     "intel-pr-warner-bros-games-20261211",
+    "kenko-gold-mist-no1-82mm-jp",
+    "kenko-kz-dl135-jp",
     "leica-m-ev1-prime-kit-35-uk",
     "leica-q3-43-monochrom-uk",
     "luup-after-last-train-jp-20261209",
@@ -240,6 +250,7 @@
     "startup-mindmetrix-wyss-geneva-20261116",
     "startup-spacegeoai-rri-dutch-roads-20261211",
     "startup-synature-smart-mic-20261125",
+    "startup-yank-technologies-minicast-20261107",
     "thanko-jbrl26swh-jp",
     "thanko-mlkf26cwh-jp",
     "thanko-pplb26sgy-jp"
@@ -278,6 +289,8 @@
     "flash-voyager-1-telemetry-update-20261211",
     "intel-micron-ships-automotive-lpddr6-20261212",
     "intel-noaa-december-enso-roni-outlook-20261210",
+    "kenko-gold-mist-no1-82mm-jp",
+    "kenko-kz-dl135-jp",
     "leica-m-ev1-prime-kit-35-uk",
     "leica-q3-43-monochrom-uk",
     "luup-after-last-train-jp-20261209",
@@ -293,6 +306,7 @@
     "startup-mindmetrix-wyss-geneva-20261116",
     "startup-spacegeoai-rri-dutch-roads-20261211",
     "startup-synature-smart-mic-20261125",
+    "startup-yank-technologies-minicast-20261107",
     "thanko-jbrl26swh-jp",
     "thanko-mlkf26cwh-jp",
     "thanko-pplb26sgy-jp"
