@@ -1,38 +1,32 @@
 {
   "day": "2026-12-13",
-  "target": 50,
-  "fulfilled": 20,
-  "missing": 30,
+  "policy": "quality-first",
+  "totalAdmitted": 19,
   "lines": {
     "科技": {
-      "target": 10,
       "admitted": 1,
       "waiting": 0,
-      "gap": 9
+      "reference": 10
     },
     "海外品牌": {
-      "target": 10,
       "admitted": 1,
       "waiting": 0,
-      "gap": 9
+      "reference": 10
     },
     "国货自有": {
-      "target": 10,
-      "admitted": 1,
+      "admitted": 0,
       "waiting": 0,
-      "gap": 9
+      "reference": 10
     },
     "资讯": {
-      "target": 10,
       "admitted": 7,
       "waiting": 0,
-      "gap": 3
+      "reference": 10
     },
     "精选": {
-      "target": 10,
       "admitted": 10,
       "waiting": 0,
-      "gap": 0
+      "reference": 10
     }
   },
   "flash": {
@@ -69,6 +63,10 @@
       "live": 0
     }
   ],
+  "alternates": {
+    "available": 0,
+    "admitted": 0
+  },
   "plannedInLibrary": 28,
   "plannedExplicitA": 0,
   "admittedIds": [
@@ -91,8 +89,7 @@
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
-    "seeed-wio-tracker-l2-100026809-us",
-    "seeed-xiao-robot-kit-global"
+    "seeed-wio-tracker-l2-100026809-us"
   ],
   "liveIds": [
     "intel-macroblock-targets-scale-up-ai-20261212",
@@ -116,8 +113,7 @@
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
-    "seeed-wio-tracker-l2-100026809-us",
-    "seeed-xiao-robot-kit-global"
+    "seeed-wio-tracker-l2-100026809-us"
   ],
   "waitingIds": [],
   "heldProducts": [
@@ -133,7 +129,8 @@
     "honor-win-turbo2-cn",
     "honor-win2-depl-cn",
     "honor-x70-pro-max-cn",
-    "honor-x80-pro-max-cn"
+    "honor-x80-pro-max-cn",
+    "seeed-xiao-robot-kit-global"
   ],
-  "note": "稿库与显式 A 级按当日各版计划的唯一 ID 核对，各版有重叠时不相加。入库含计划外补稿。正式站读取失败为 null。"
+  "note": "五线按实计数，不设最低量或上限。reference 仅用于安排采编次序。快讯和初创另计。各版计划有重叠时不相加，备选与派稿分列。入库含计划外补稿。正式站读取失败为 null。"
 }
