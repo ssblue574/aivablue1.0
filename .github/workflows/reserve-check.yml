@@ -1,0 +1,41 @@
+name: reserve-check
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reserve-check.yml'
+      - 'scripts/rehearse-reserve.mjs'
+  schedule:
+    - cron: '8 12 * * *'
+    - cron: '19 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: reserve-check
+  cancel-in-progress: false
+jobs:
+  rehearsal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 运行五栏排稿与预演隔离测试
+        run: node --test scripts/tests/reserve.test.mjs scripts/tests/receive-drafts.test.mjs scripts/tests/daily-supply.test.mjs scripts/tests/product-discovery.test.mjs
+      - name: 准备图片工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick webp
+      - name: 在临时目录验来源、抓图、转码并试合并
+        run: node scripts/rehearse-reserve.mjs
+      - name: 确认版本库没有被预演修改
+        if: always()
+        run: test -z "$(git status --porcelain)"

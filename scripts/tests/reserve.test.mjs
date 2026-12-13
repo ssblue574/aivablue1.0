@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { stageReserve } from '../stage-reserve.mjs';
 import { supply } from '../supply-report.mjs';
+import { preview } from '../rehearse-reserve.mjs';
 
 const day = '2025-01-08';
 function draft(id, channel='intel') {
@@ -82,6 +83,43 @@ test('only eligible, unique next-day stock counts even above five, stuck submiss
   assert.equal(report.uniqueAdmitted,0);
   assert.deepEqual((await fs.readdir(path.join(root,'data/inbox'))).filter(n=>n.startsWith(next)),[]);
   await assert.rejects(stageReserve({root,day:next,previewAll:true}),/只读/);
+});
+test('次日预演独立于真实收件箱，只统计已合并且有实图的稿，失败后也清理临时副本',async t=>{
+  const {root,put,write,inbox}=await fixture(t);
+  const pub='copy-of-hardwaremind-ai---global-decision-platform (3)/public';
+  const file=pub+'/editorial-runtime.json';
+  const before=await fs.readFile(path.join(root,file),'utf8');
+  await write('scripts/placeholder.json',{});
+  await write(pub+'/images/cards/placeholder.json',{});
+  await write('data/inbox/still-pending.json',draft('still-pending'));
+  await put(draft('one'));await put(draft('two'));await put({...draft('short'),content:'短'});
+  const calls=[];
+  let temp;
+  const execute=async(dir,step)=>{
+    temp=dir;
+    assert.notEqual(dir,root);
+    calls.push(step);
+    const tempInbox=path.join(dir,'data/inbox');
+    const report=path.join(tempInbox,'last-run.json');
+    if(step==='gate-inbox'){
+      assert.equal((await fs.readdir(tempInbox)).length,2);
+      return fs.writeFile(report,JSON.stringify({passed:1,items:[
+        {file:day+'-one.json',PASS:true},{file:day+'-two.json',PASS:false,reasons:['来源不可读']}]}));
+    }
+    await fs.writeFile(report,JSON.stringify({acceptedIds:['one']}));
+    await fs.writeFile(path.join(dir,file),JSON.stringify({cards:[],articles:[{id:'one',image:'/images/cards/one.webp'}]}));
+    await fs.writeFile(path.join(dir,pub,'images/cards/one.webp'),'fixture');
+  };
+  const result=await preview({day,root,execute});
+  assert.deepEqual(calls,['gate-inbox','merge-inbox']);
+  assert.deepEqual(result.counts.intel,{eligible:2,passed:1});
+  assert.deepEqual(result.passed,['one']);assert.equal(result.skipped.length,1);
+  assert.equal(result.failed[0].reason,'来源不可读');
+  await assert.rejects(fs.stat(temp),{code:'ENOENT'});
+  await assert.rejects(preview({day,root,execute:async d=>{temp=d;throw Error('模拟中断')}}),/模拟中断/);
+  await assert.rejects(fs.stat(temp),{code:'ENOENT'});
+  assert.deepEqual(await fs.readdir(inbox),['still-pending.json']);
+  assert.equal(await fs.readFile(path.join(root,file),'utf8'),before);
 });
 test('today only, dry run and exact bytes, idempotent, all supported channels',async t=>{
   const {put,run,inbox}=await fixture(t);
