@@ -1,0 +1,99 @@
+{
+  "id": "classic-ti-speak-and-spell-1978",
+  "name": "Texas Instruments Speak & Spell",
+  "title": "Speak & Spell：先听见一个词，再把它拼出来",
+  "gist": "把电子合成的英语发音放进手持拼写玩具，让孩子听词后自己输入答案。",
+  "category": "教育电子",
+  "risk": "原版是语音合成而非语音识别，不应把后期重制版的界面或词库算给原机。",
+  "gap": "博物馆支持 1978 年在芝加哥亮相，不推断各地实际开售日。",
+  "occurredAt": "1978-06-11",
+  "occurredAtBasis": "英国计算史中心列出 1978 年 6 月 11 日芝加哥 CES 的亮相日；美国电脑历史博物馆藏品确认年份。",
+  "source": "美国电脑历史博物馆、英国计算史中心、IEEE 技术里程碑档案",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/TI_Speak_%26_Spell_%281978%29_exhibited_at_%22Game_On_2.0%22_Technopolis_in_Athens%2C_2011.jpg",
+  "imageCredit": "Tilemahos Efthimiadis / Wikimedia Commons，CC BY-SA 2.0；2011 年雅典展品。若转码或裁切，保留署名并以相同许可提供改动后的图像。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:TI_Speak_%26_Spell_(1978)_exhibited_at_%22Game_On_2.0%22_Technopolis_in_Athens,_2011.jpg",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "sourceUrl": "https://www.computerhistory.org/revolution/artifact/1832",
+  "verifiedSources": [
+    "https://www.computerhistory.org/revolution/artifact/1832",
+    "https://www.computinghistory.org.uk/det/6031/Texas-Instruments-announces-Speak-Spell/",
+    "https://ethw.org/Milestones:Speak_%26_Spell,_the_First_Use_of_a_Digital_Signal_Processing_IC_for_Speech_Generation,_1978",
+    "https://www.computerhistory.org/revolution/computer-games/16/210/872"
+  ],
+  "referenceUrls": [
+    "https://www.computerhistory.org/revolution/artifact/1832",
+    "https://www.computinghistory.org.uk/det/6031/Texas-Instruments-announces-Speak-Spell/",
+    "https://ethw.org/Milestones:Speak_%26_Spell,_the_First_Use_of_a_Digital_Signal_Processing_IC_for_Speech_Generation,_1978",
+    "https://www.computerhistory.org/revolution/computer-games/16/210/872"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "Texas Instruments Speak & Spell",
+    "opening": "把电子合成的英语发音放进手持拼写玩具，让孩子听词后自己输入答案。",
+    "chapters": [
+      {
+        "kicker": "01｜开口",
+        "title": "发音成了题目",
+        "body": "一九七八年，德州仪器在芝加哥夏季消费电子展拿出一台能开口出题的手持设备。孩子不是在屏幕上抄一个现成的词，而是先听机器念出词，再用字母键把答案拼出来。它把听音和辨认拼写连在一起，让孩子可以在没有成人逐个念题的场合自行练习。",
+        "facts": [
+          {
+            "label": "公开亮相",
+            "value": "1978 年 6 月 11 日"
+          },
+          {
+            "label": "亮相地点",
+            "value": "芝加哥夏季消费电子展"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜合成",
+        "title": "扬声器里没有磁带",
+        "body": "原版发声靠芯片计算，不是把收在磁带里的词逐段播放。德州仪器把描述发音的一组参数储存下来，再由语音合成电路重建声音。IEEE 将这种做法列为数字信号处理的技术里程碑：家用产品不必靠复杂的外部设备，也能在需要时生成可辨认的语音。",
+        "facts": [
+          {
+            "label": "合成方法",
+            "value": "线性预测编码"
+          },
+          {
+            "label": "实现形态",
+            "value": "单芯片语音合成"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜词表",
+        "title": "能出题，不等于能辨认说话",
+        "body": "美国电脑历史博物馆记载，这款玩具面向约二百个容易拼错的英语单词。固定训练词表让机器出题更容易做到前后一致，但并不意味着它会听懂孩子的语音或给口音打分。互动的另一端依然是键盘：设备读出来，使用者把自己听到的内容按进去。",
+        "facts": [
+          {
+            "label": "词表规模",
+            "value": "约 200 个易拼错词"
+          },
+          {
+            "label": "答案输入",
+            "value": "字母键盘"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜遗产",
+        "title": "从拼写玩具看懂数字语音",
+        "body": "这件展品值得保留的不只是鲜艳的按键，而是一个工作流程：用数字化处理产生语音，再把它放进一种人人会操作的产品。要呈现当时的体验，除了核对机型，还应让读者听到原版的合成声，并区分后来的重制复刻。这里配的是雅典展出的原型年代机型，并非芝加哥首秀现场。",
+        "facts": [
+          {
+            "label": "官方里程碑",
+            "value": "IEEE 技术里程碑"
+          },
+          {
+            "label": "配图场合",
+            "value": "2011 年雅典 Game On 2.0 展览"
+          }
+        ]
+      }
+    ]
+  }
+}

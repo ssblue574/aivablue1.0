@@ -1,0 +1,101 @@
+{
+  "id": "classic-hp-9100a-1968",
+  "name": "HP 9100A",
+  "title": "HP 9100A：把一套工程计算装进磁卡",
+  "gist": "先按键编出步骤，再用口袋大小的磁卡把同一套计算带走。",
+  "category": "计算设备",
+  "risk": "历史规格只对应 9100A，不混用后续型号的容量；实机演示需确认磁卡读写机构。",
+  "gap": "以馆藏和同期原厂资料确认年份，不把后来的展览照片当成发布现场。",
+  "occurredAt": "1968",
+  "occurredAtBasis": "英国科学博物馆集团馆藏及电脑历史博物馆留存的原厂手册同为 1968 年。",
+  "source": "英国科学博物馆集团、惠普虚拟博物馆、电脑历史博物馆、阿姆斯特丹大学计算博物馆",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/HP_9100A_Calculator_1968.jpg",
+  "imageCredit": "Michael Holley（Swtpc6800），Wikimedia Commons，作者释入公有领域；摄于 2007 年展览。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:HP_9100A_Calculator_1968.jpg",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co63238/hewlett-packard-9100a-desktop-electronic-programmable-calculator",
+  "verifiedSources": [
+    "https://collection.sciencemuseumgroup.org.uk/objects/co63238/hewlett-packard-9100a-desktop-electronic-programmable-calculator",
+    "https://www.hp.com/hpinfo/abouthp/histnfacts/museum/personalsystems/0021/index.html",
+    "https://www.computerhistory.org/brochures/doc-4372956daadb3/",
+    "https://archive.computerhistory.org/resources/text/HP/HP.9100A.1968.102646164.pdf",
+    "https://ub.fnwi.uva.nl/computermuseum/hp9100.html"
+  ],
+  "referenceUrls": [
+    "https://collection.sciencemuseumgroup.org.uk/objects/co63238/hewlett-packard-9100a-desktop-electronic-programmable-calculator",
+    "https://www.hp.com/hpinfo/abouthp/histnfacts/museum/personalsystems/0021/index.html",
+    "https://www.computerhistory.org/brochures/doc-4372956daadb3/",
+    "https://archive.computerhistory.org/resources/text/HP/HP.9100A.1968.102646164.pdf",
+    "https://ub.fnwi.uva.nl/computermuseum/hp9100.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "HP 9100A",
+    "opening": "先按键编出步骤，再用口袋大小的磁卡把同一套计算带走。",
+    "chapters": [
+      {
+        "kicker": "01｜上桌",
+        "title": "叫计算器，却不只是按键求值",
+        "body": "一九六八年，惠普把能处理三角函数和对数的可编程机器做成桌面设备。英国科学博物馆集团收藏的这台机器重约十八公斤，正面有阴极射线管显示器。它还不是一台能随身带走的计算器，但需要反复套公式的工程人员，不必为了每组数据都重新组织一遍计算步骤。",
+        "facts": [
+          {
+            "label": "推出年份",
+            "value": "1968 年"
+          },
+          {
+            "label": "主机重量",
+            "value": "约 18 公斤"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜按键",
+        "title": "不只记数字，也记步骤",
+        "body": "用户可以把按键顺序变成程序，让机器按条件走不同路径或重复执行。原厂资料记载，程序存储容量是一百九十六步，并有十六个存储寄存器。存量分开的意义是，针对一批类似的工程数据，可以保留同一套求解顺序，再更换用于这套顺序的数字，而不是从头输入每一步。",
+        "facts": [
+          {
+            "label": "程序容量",
+            "value": "196 步"
+          },
+          {
+            "label": "存储寄存器",
+            "value": "16 个"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜磁卡",
+        "title": "做对一次，下次还能读回来",
+        "body": "把程序留在机器里，和把程序留在一张口袋大小的磁卡上，是两件不同的事。同期原厂手册说明，机内有磁卡读写机构，每张卡可记录两套完整的程序。程序用完可取卡保存，下次要做同一类计算再读入。收藏时最好同时保留磁卡、操作手册与程序记录，而非只保留主机外壳。",
+        "facts": [
+          {
+            "label": "存储介质",
+            "value": "磁性程序卡"
+          },
+          {
+            "label": "单卡容量",
+            "value": "两套各 196 步的完整程序"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜定位",
+        "title": "为什么惠普把它叫作计算器",
+        "body": "惠普后来解释，当时客户对计算机有体积和外形上的固有印象，所以选择把产品作为计算器销售。它使用逆波兰表示法，不靠括号标记运算顺序。比起给它争一个最早的名号，更值得看的是实际操作：工程师可以在自己的桌上试算、改步骤，再把有用的程序留下来。",
+        "facts": [
+          {
+            "label": "当时的商品定位",
+            "value": "可编程科学桌面计算器"
+          },
+          {
+            "label": "表达式输入",
+            "value": "逆波兰表示法"
+          }
+        ]
+      }
+    ]
+  }
+}
