@@ -1,7 +1,7 @@
 {
   "day": "2026-12-13",
   "policy": "quality-first",
-  "totalAdmitted": 19,
+  "totalAdmitted": 20,
   "lines": {
     "科技": {
       "admitted": 1,
@@ -19,7 +19,7 @@
       "reference": 10
     },
     "资讯": {
-      "admitted": 7,
+      "admitted": 8,
       "waiting": 0,
       "reference": 10
     },
@@ -51,7 +51,7 @@
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。"
   },
   "flash": {
-    "admitted": 1,
+    "admitted": 2,
     "target": 4
   },
   "startup": {
@@ -59,9 +59,9 @@
     "admitted": 0,
     "target": 3
   },
-  "candidateIdsToday": 222,
-  "selectedIds": 57,
-  "assignedDistinct": 92,
+  "candidateIdsToday": 242,
+  "selectedIds": 39,
+  "assignedDistinct": 105,
   "batches": [
     {
       "version": "0b71cc271aaa236059da025ee0ba703197cbb2d6",
@@ -74,7 +74,7 @@
       "live": 1
     },
     {
-      "version": "current",
+      "version": "270b79524a38d934537910681bc1e52bbb0dd582bc69b655a623a5f2259f5b82",
       "planned": 57,
       "inLibrary": 0,
       "explicitA": 0,
@@ -82,10 +82,20 @@
       "waiting": 0,
       "held": 0,
       "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 39,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
     }
   ],
   "alternates": {
-    "available": 0,
+    "available": 13,
     "admitted": 0
   },
   "plannedInLibrary": 28,
@@ -104,8 +114,10 @@
     "classic-x48b-first-flight-20070720",
     "esa-bepicolombo-mio-mpo-separation-20261210",
     "flash-noaa20-viirs-twin-cyclones-20261211",
+    "flash-spacex-vandenberg-nrol-53-20261211",
     "intel-macroblock-targets-scale-up-ai-20261212",
     "intel-micron-ships-automotive-lpddr6-20261212",
+    "intel-noaa-december-enso-roni-outlook-20261210",
     "intel-pr-warner-bros-games-20261211",
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
@@ -130,7 +142,9 @@
     "classic-x48b-first-flight-20070720",
     "esa-bepicolombo-mio-mpo-separation-20261210",
     "flash-noaa20-viirs-twin-cyclones-20261211",
+    "flash-spacex-vandenberg-nrol-53-20261211",
     "intel-micron-ships-automotive-lpddr6-20261212",
+    "intel-noaa-december-enso-roni-outlook-20261210",
     "nasa-bennu-polyphosphate-sample-20261211",
     "nasa-orion-lunar-orbit-study-20261212",
     "nasa-perseverance-uhf-relay-20261211",
