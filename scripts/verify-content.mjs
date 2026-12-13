@@ -206,8 +206,8 @@ function canonicalFrom(html, url) {
   return null;
 }
 
-async function probe(input) {
-  const signal = AbortSignal.timeout(timeLimit);
+async function probe(input, budget = timeLimit) {
+  const signal = AbortSignal.timeout(budget);
   let url = input;
   const failed = (result, status, reason) => ({ result, status, chars: 0, finalUrl: url.href, reason });
   try {
@@ -295,13 +295,14 @@ const sourceLinks = entry => [entry.sourceUrl, entry.primaryUrl, ...stringsFrom(
 // One bounded retry against the same URL and with identical content checks.
 // Rate limits, access refusals, non-public URLs and short pages are final.
 export async function probeWithRetry(input,request=probe,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))) {
-  const first=await request(input);
+  const first=await request(input,timeLimit);
   const transient=first.result==='timeout' ||
     (first.result==='http-error'&&[502,503,504].includes(first.status)) ||
     (first.result==='network-error'&&/ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up/i.test(first.reason??''));
   if(!transient)return first;
   await pause(900);
-  return request(input);
+  // A distant publisher may respond slowly. Allow extra time only after a timeout.
+  return request(input,first.result==='timeout'?timeLimit*2:timeLimit);
 }
 
 export async function sources(entry, { probeSource = probeWithRetry, cache = new Map(), min = minSourcesFor(entry.channel),

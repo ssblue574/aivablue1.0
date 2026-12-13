@@ -13,6 +13,13 @@ test('发布词不能让体育新闻、普通演说或股市消息进入快讯�
   assert.deepEqual(lanes('D - Smart Devices','SEC Form D'),['startup']);
 });
 
+test('社交索引里的评论和话题标签不等同于发布会或商品',()=>{
+  const x=title=>classify({title,source:'X 官方账号',published:'2026-12-13',via:'index'}).lanes;
+  assert.ok(!x('My most consulted advisor #AI #Keynote').includes('flash'));
+  assert.ok(!x('10 best ways to make money with AI devices 2027').includes('product'));
+  assert.ok(x('Official launch event for AI glasses').includes('flash'));
+});
+
 test('按渠道处理名称在按钮外的卡片与文章分类路径',()=>{
   const snap='<time dateTime="2026-12-03">12.03.26</time><h2>AR Glasses Begin Shipping</h2><a href="/specs">Read more</a>';
   assert.deepEqual(parseSource(snap,'https://newsroom.snap.com/','page'),[{title:'AR Glasses Begin Shipping',url:'https://newsroom.snap.com/specs',published:'2026-12-03'}]);

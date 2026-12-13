@@ -59,7 +59,13 @@ function extract(label,stamp){
 }
 export function classify(row){
   const {title,published}=extract(row.title,row.published);
-  const lanesForItem=lanes(title,row.source).filter(k=>k!=='flash'||published);
+  const social=row.via==='index'&&/X 官方账号|哔哩哔哩官方账号|YouTube 官方频道|Reddit 硬件社区|小红书/.test(row.source);
+  const lanesForItem=lanes(title,row.source).filter(k=>{
+    if(k==='flash')return published&&(!social||/官方直播|发布会回放|全程回顾|官方回放|技术演示|official launch|full keynote|product unveiling|official demo/i.test(title));
+    if(k==='product')return !/full.stack development|how (we|does)|ways to make money|demos every month/i.test(title)&&
+      (!social||/新款|新品|开售|首发|发售|preorder|pre-order|now shipping|now available|unveils? (?:the )?(?:new|first)/i.test(title));
+    return true;
+  });
   return {...row,title,published,lanes:lanesForItem};
 }
 export function report(summary,sources){
@@ -177,7 +183,7 @@ async function scan(){
         if(route.via!=='direct')r.recovered=attempt;
         for(const it of items){
           if(keep.has(it.url)||it.published&&it.published>day)continue;
-          const tags=classify({...it,source:s.name}).lanes;
+          const tags=classify({...it,source:s.name,via:route.via}).lanes;
           if(!tags.length)continue;
           keep.set(it.url,{...it,source:s.name,region:s.region,via:route.via,firstSeen:day,lanes:tags});r.newLeads++;
         }

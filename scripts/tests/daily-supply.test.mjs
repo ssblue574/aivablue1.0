@@ -16,6 +16,15 @@ test('daily board shows every channel, unknown live data and a single shortage',
   assert.ok(board.includes('| 初创雷达 | 10 | 7 | 未核实 | 未核实 | 3 |'));
   assert.ok(board.includes('优先补稿顺序为 初创雷达'));
 });
+test('only a slow source gets a longer second deadline, using the original URL',async()=>{
+  const limits=[];
+  const request=async (url,ms)=>{
+    assert.equal(url,'original');limits.push(ms);
+    return {result:ms>8000?'pass':'timeout'};
+  };
+  assert.equal((await probeWithRetry('original',request,async()=>{})).result,'pass');
+  assert.deepEqual(limits,[8000,16000]);
+});
 test('only transient network failures retry once, explicit denials are never retried',async()=>{
   for (const [result,status,reason,expected] of [['timeout',null,'',2],['http-error',503,'',2],
     ['network-error',null,'ECONNRESET',2],['network-error',null,'invalid destination',1],
