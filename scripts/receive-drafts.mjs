@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+// The trusted checkout is always main. Read only inert Git blobs from the draft
+// branch. Never merge its tree, checkout its files, load its code or accept flags.
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {createHash} from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {validateInbox} from './inbox-validation.mjs';
+import {checkDraft,key} from './stage-reserve.mjs';
+import {heldIds,productPolicyIssue} from './product-release.mjs';
+import {schema} from './verify-content.mjs';
+
+const home=fileURLToPath(new URL('../',import.meta.url));
+const upstream='refs/remotes/origin/codex/aiva-drafts';
+const app='copy-of-hardwaremind-ai---global-decision-platform (3)/public';
+const pattern=/^submissions\/(\d{4}-\d\d-\d\d)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/;
+const read=file=>fs.readFile(file,'utf8').then(JSON.parse);
+const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
+const shift=(date,n)=>new Date(Date.parse(date)+n*86400000).toISOString().slice(0,10);
+const git=async(root,...args)=>(await promisify(execFile)('git',args,
+  {cwd:root,encoding:'buffer',windowsHide:true,maxBuffer:2*1024*1024})).stdout;
+const check=(expr,why)=>{if(!expr)throw Error(why)};
+const digest=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+const fold=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'');
+const sku=x=>x.brand&&x.model?fold(x.brand)+'/'+fold(x.model):'';
+async function indexFiles(dir,visit) {
+  const list=await fs.readdir(dir,{withFileTypes:true}).catch(e=>{if(e.code==='ENOENT')return [];throw e});
+  for(const f of list) {
+    const file=path.join(dir,f.name);
+    if(f.isDirectory()&&!['reports'].includes(f.name))await indexFiles(file,visit);
+    if(!f.isFile()||!f.name.endsWith('.json')||f.name==='last-run.json')continue;
+    const doc=await read(file).catch(e=>{if(e instanceof SyntaxError)return null;throw e});
+    for(const x of Array.isArray(doc)?doc:[doc])if(x?.id)visit(x);
+  }
+}
+
+async function ensure(root,rel){
+  let dir=root;
+  for(const name of rel.split('/')){
+    dir=path.join(dir,name);
+    await fs.mkdir(dir).catch(e=>{if(e.code!=='EEXIST')throw e});
+    check((await fs.lstat(dir)).isDirectory(),'目标目录异常');
+  }
+  return dir;
+}
+
+export async function receive({root=home,day=today(),required=false}={}){
+  check(/^\d{4}-\d\d-\d\d$/.test(day)&&shift(day,0)===day,'日期无效');
+  const days=[shift(day,-1),day,shift(day,1)];
+  const out={day,queued:[],blocked:[],unchanged:0};
+  const ref=(await git(root,'for-each-ref','--format=%(objectname) %(refname)',upstream))
+    .toString().trim().split('\n').find(x=>x.endsWith(' '+upstream))?.split(' ')[0];
+  if(!ref&&!required)return out;
+  check(/^[0-9a-f]{40}$/.test(ref),'没有可读取的投稿分支');
+  const tree=(await git(root,'ls-tree','-rlz',ref,'--',...days.map(d=>'submissions/'+d+'/')))
+    .toString().split('\0').filter(Boolean);
+  if(!tree.length)return out;
+  const data=path.join(root,'data');
+  const cfg=await read(path.join(data,'config/capacity.json'));
+  const publicDir=path.join(root,app);
+  const runtime=await read(path.join(publicDir,'editorial-runtime.json'));
+  const seenIds=await heldIds(root),seenUrls=new Set(),images=new Set(),models=new Set(),titles=new Set();
+  function note(x){
+    if(x?.id)seenIds.add(x.id);
+    try{seenUrls.add(key(x.sourceUrl||x.primaryUrl))}catch{}
+    try{images.add(key(x.imageSourceUrl,true))}catch{}
+    if(sku(x))models.add(sku(x));
+    if(fold(x.title).length>=10)titles.add(fold(x.title));
+  }
+  [...runtime.cards,...runtime.articles,...(runtime.classics??[])].forEach(note);
+  for(const dir of ['inbox','library','queue/reserve','queue/receipts'])await indexFiles(path.join(data,dir),note);
+  for(const line of tree){
+    const cut=line.indexOf('\t'),file=line.slice(cut+1),match=pattern.exec(file);
+    if(!match||match[2].length>155){out.blocked.push({reason:'投稿路径不符合规范'});continue}
+    const [,requested,id]=match;
+    const [mode,type,blob,bytes]=line.slice(0,cut).trim().split(/\s+/);
+    const date=requested<day?day:requested;
+    const dir=await ensure(root,'data/queue/receipts/'+requested);
+    const receipt=path.join(dir,id+'.json');
+    const old=await read(receipt).catch(e=>{if(e.code!=='ENOENT')throw e});
+    if(old?.blob===blob){out.unchanged++;continue}
+    if(old){out.blocked.push({id,reason:'已登记的原件不能覆盖'});continue}
+    const row={id,requested,date,blob,ref};
+    let raw,draft;
+    try{
+      check(type==='blob'&&mode==='100644'&&Number(bytes)>1&&Number(bytes)<=98304,'只接收普通 JSON 文件，最大 96 KiB');
+      raw=await git(root,'cat-file','blob',blob);
+      check(digest(raw)===blob,'原件读取不一致');
+      const str=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(raw);
+      draft=JSON.parse(str,(k,v)=>{
+        check(!['__proto__','prototype','constructor'].includes(k),'非法字段');
+        return v;
+      });
+      check(draft?.id===id&&!Array.isArray(draft),'文件名与 ID 不一致');
+      check(!seenIds.has(id),'ID 已登记、已退件或暂缓');
+      check(!Object.keys(draft).some(k=>/^(_|grade$|tier$|policy$|locales$|review|bypass|override|force)/i.test(k)),'禁止携带评级、豁免或补丁');
+      check(draft.channel==='classic'||draft.occurredAt<=day,'事件尚未发生');
+      checkDraft(draft,date,cfg);
+      check(!seenUrls.has(key(draft.sourceUrl))&&!images.has(key(draft.imageSourceUrl,true)),'主来源或图片已使用');
+      check(!sku(draft)||!models.has(sku(draft)),'同品牌型号重复');
+      check(!titles.has(fold(draft.title)),'标题完全重复');
+      if(draft.channel==='product'){
+        const issue=productPolicyIssue(draft);check(!issue,issue);
+      }
+      await validateInbox(draft,{raw:str,publicDir,seenIds,seenUrls,approvals:[]});
+      const form=draft.channel==='classic'?{...draft,image:'/images/cards/'+id+'.webp'}:draft;
+      const result=schema(form,['intel','startup'].includes(draft.channel)?'article':draft.channel);
+      check(result.pass,result.issues.join('，'));
+    }catch(e){
+      if(e.code && !['ERR_ENCODING_INVALID_ENCODED_DATA','ERR_INVALID_URL'].includes(e.code))throw e;
+      row.reason=e instanceof SyntaxError?'JSON 格式错误':String(e.message||'稿件无效').replace(/[\r\n]/g,' ').slice(0,200);
+      row.status='blocked';out.blocked.push({id,reason:row.reason});
+    }
+    if(row.status!=='blocked'){
+      const reserve=await ensure(root,'data/queue/reserve/'+date);
+      await fs.writeFile(path.join(reserve,id+'.json'),raw,{flag:'wx'});
+      note(draft);
+      row.channel=draft.channel;row.status='queued';out.queued.push(id);
+    }
+    seenIds.add(id);
+    await fs.writeFile(receipt,JSON.stringify(row,null,2)+'\n',{flag:'wx'});
+  }
+  return out;
+}
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
+  const report=await receive({required:process.env.GITHUB_EVENT_NAME==='workflow_run'});
+  console.log('intake-result',JSON.stringify(report));
+  if(report.blocked.length)console.log('::warning::投稿未通过预检，请查看 data/queue/receipts 和投稿日志');
+}

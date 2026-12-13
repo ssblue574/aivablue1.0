@@ -1,9 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { discoveryOf, discover, productMix, originOf } from '../product-discovery.mjs';
+import { discoveryOf, discover, productMix, originOf, balance } from '../product-discovery.mjs';
+import {readFile} from 'node:fs/promises';
 
 const cfg={maxChinaShare:0.2};
 const lead=(n,brand='SparkFun',more={})=>({id:'p'+n,brand,name:'Device '+n,category:'专用工具',...more});
+
+test('当前配置国货四成、海外六成，海量海外高分选题也留出国货位，超产同步扩展', async ()=>{
+  const {productDiscovery:policy,lines}=JSON.parse(await readFile(new URL('../../data/config/capacity.json',import.meta.url)));
+  assert.equal(policy.maxChinaShare,0.4);
+  for(const k of ['科技','海外品牌','国货自有','精选','资讯'])assert.ok(lines[k]>0);
+  const pool=[...Array.from({length:55},(_,i)=>lead(i,'Adafruit',{score:100,category:'工具'+i})),
+    ...Array.from({length:24},(_,i)=>lead(i+100,'DFRobot',{score:1,line:'科技'}))];
+  const sorted=discover(pool,policy);
+  for(const n of [5,10,20,30]){
+    const mix=productMix(sorted.slice(0,n));
+    assert.equal(mix.china,2*n/5);assert.equal(mix.overseas,3*n/5);
+    assert.equal(balance(mix,n,policy).met,true);
+  }
+  assert.deepEqual(balance(productMix(pool.slice(0,10)),10,policy).gap,{china:4,overseas:0});
+  assert.deepEqual(balance(productMix(sorted.slice(0,15)),10,policy).target,{china:6,overseas:9});
+  for(const s of ['台式电脑','轻薄本','家用电脑','电脑','ThinkPad X1','Mac mini','游戏本','迷你主机','Desktop PC','笔记本电脑','智能手机'])
+    assert.equal(discoveryOf(lead(1,'DJI',{name:s})).regular,true,s);
+  assert.equal(discoveryOf(lead(1,'DJI',{name:'电脑双屏切换器'})).regular,false);
+});
 
 test('country belongs to the brand, not the language or sales market',()=>{
   assert.equal(originOf(lead(1,'Seeed Studio',{market:'美国',line:'科技'})).code,'CN');

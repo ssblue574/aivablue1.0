@@ -1,0 +1,14 @@
+name: editorial-submission
+on:
+  push:
+    branches: [codex/aiva-drafts]
+    paths: ['submissions/*/*.json']
+
+# This branch is a mailbox. Only the default branch can import its JSON.
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo '已收到投稿通知，投递结果以主库逐件回执为准'

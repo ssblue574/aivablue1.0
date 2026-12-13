@@ -19,7 +19,7 @@ const validDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
 const json = async file => JSON.parse(await fs.readFile(file,'utf8'));
 const kinds = new Map([['product','product'],['classic','classic'],['intel','headline'],['flash','flash'],['startup','startup']]);
 
-function key(value, image = false) {
+export function key(value, image = false) {
   const u = new URL(urlKey(value));
   for (const k of [...u.searchParams.keys()]) {
     if (/^(utm_|fbclid$|gclid$)/i.test(k) ||
@@ -33,7 +33,7 @@ function https(value) {
   if (u.protocol !== 'https:' || !u.hostname.includes('.') || u.port) throw Error('须提供 HTTPS 公开链接');
   return key(value);
 }
-function checkDraft(x, day, cfg) {
+export function checkDraft(x, day, cfg) {
   if (!kinds.has(x.channel) || (x.kind !== kinds.get(x.channel) && !(x.channel==='startup' && x.kind==null))) throw Error('仅接收五类完整新稿');
   if (Object.keys(x).some(k => /^(official|singleSourceOk|checks|admissionMode|candidateSha256|admittedOn|publishedAt|reviewedBy|reviewedAt|approval.*|approved.*)$/i.test(k)) ||
       (x.status != null && x.status !== 'editorial-draft')) throw Error('禁止夹带豁免、审批或发布标记');
@@ -81,7 +81,8 @@ async function entries(dir) {
     return (await fs.readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name,'en'));
   } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
 }
-export async function stageReserve({ root = home, day = beijingDay(), dry = false } = {}) {
+export async function stageReserve({ root = home, day = beijingDay(), dry = false, previewAll = false } = {}) {
+  if (previewAll && !dry) throw Error('完整库存检查只能只读执行');
   if (!validDate(day)) throw Error('日期无效');
   const data = path.join(root,'data'), inbox = path.join(data,'inbox');
   const reserve = path.join(data,'queue','reserve',day);
@@ -104,7 +105,8 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
     s.gap-s.inbox-Math.max(0,s.in-cfg.lines[line])]));
   for(const lane of ['flash','startup']) room.set(lane,(cfg.daily[lane]??10)-report.supplementary[lane]);
   const admitted = new Set(report.ids);
-  const seenIds = new Set(), seenUrls = new Set(), images = new Set();
+  const {heldIds,productPolicyIssue}=await import('./product-release.mjs');
+  const seenIds = await heldIds(root), seenUrls = new Set(), images = new Set();
   function remember(x) {
     if (x?.id) seenIds.add(x.id);
     for (const [value,set] of [[x?.sourceUrl ?? x?.primaryUrl,seenUrls],[x?.imageSourceUrl,images]]) {
@@ -151,6 +153,10 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
       if (!room.has(line)) throw Error('未配置的产线');
       await validateInbox(draft,{raw,publicDir,seenIds,seenUrls,approvals:[]});
       checkDraft(draft,day,cfg);
+      if (cfg.productDiscovery && draft.channel==='product') {
+        const issue=productPolicyIssue(draft);
+        if(issue) throw Error(issue);
+      }
       if (seenUrls.has(key(draft.sourceUrl)) || images.has(key(draft.imageSourceUrl,true))) throw Error('来源或图源已被使用');
     } catch (e) {
       skipped.push({file:f.name,reason:e.message}); continue;
@@ -160,7 +166,7 @@ export async function stageReserve({ root = home, day = beijingDay(), dry = fals
   }
   // Rotate among lines that are still short. Once none of those have stock,
   // rotate through eligible extra drafts until the five-file batch is full.
-  while (staged.length < 5 && queues.size) {
+  while ((previewAll || staged.length < 5) && queues.size) {
     const [queue] = [...queues.values()].sort((a,b) => {
       const left = room.get(a.line), right = room.get(b.line);
       return Number(right > 0)-Number(left > 0) || a.turns-b.turns || right-left;

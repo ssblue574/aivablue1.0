@@ -46,6 +46,7 @@ export function originOf(item) {
 const commodity=/普通手机|智能手机|折叠屏手机|手机新品|\b(?:smartphones?|mobile phones?|cell phones?|iphone\s?\d*|galaxy (?:s\d+|z (?:fold|flip))|pixel \d+(?: pro)?|ipad(?:s)?|macbook\w*|airpods\w*|smartwatch(?:es)?|earbuds|headphones|laptops?|tablet[s]?|smart tvs?|robot vacuum[s]?)\b|无线耳机|蓝牙耳机|扫地机器人|扫拖机器人|智能手表|笔记本电脑|平板电脑|智能电视/i;
 const commonCategory=/^(?:(?:智能|普通|折叠屏|游戏|安卓|拍照|移动|旗舰|5G|双屏|蓝牙|无线|头戴式|真无线|入耳式|轻薄|家用|消费级|日常|便携式|便携|大屏|超薄)*)(?:手机|耳机|平板(?:电脑)?|笔记本(?:电脑)?|电视(?:机)?|手表|移动电源|充电宝|手机壳|充电器|phone[s]?|smartphones?|tablets?|laptops?|tvs?|smartwatches|earbuds|headphones)$/i;
 const specialist=/显微镜|热像|读屏|盲文|助听|低视力|无障碍|辅助沟通|手机(?:稳定器|支架|配件|镜头|云台)|控制器|测量仪|记录仪|\b(?:microscope|braille|gimbal|phone mount|phone stand|thermal imaging|assistive|hearing aid|accessibility|screen reader|adaptive controller|spectrometer|stethoscope)\b/i;
+const computers=/^(?:台式(?:电脑|机)?|微型电脑|电脑|计算机|家用电脑|一体机|迷你主机|游戏本|轻薄本|笔记本电脑|办公电脑|桌面电脑|家用主机|个人电脑|pc|computers?|notebooks?|desktops?|mini ?pc|gaming pc|desktop pc|laptop computers?)$|(?:台式电脑|台式机|电脑一体机|迷你主机|迷你电脑|游戏本|轻薄本|家用电脑|办公电脑|个人电脑)$|\b(?:desktop (?:pc|computer)|all.in.one pc|gaming (?:pc|notebook)|mini ?pc|mac mini|imac|thinkpad)\b/i;
 const uses=[
   ['无障碍',/助听|盲文|无障碍|低视力|braille|assistive|adaptive controller|hearing aid/i],
   ['自然观察',/观鸟|生态|野生动物|bird|wildlife|nature camera/i],
@@ -78,8 +79,8 @@ export function discoveryOf(x) {
   const category=tidy(x.category);
   const subject=category+' '+title;
   const pathname=publicURL(x.sourceUrl || x.primary)?.pathname??'';
-  const regular=commonCategory.test(category) || /\/(?:phones|smartphones)\/[^/]+\/?$/i.test(pathname)
-    || (!specialist.test(subject) && (commodity.test(subject) || /手机$/.test(title)));
+  const regular=commonCategory.test(category) || computers.test(category) || /\/(?:phones|smartphones|laptops|desktops)\/[^/]+\/?$/i.test(pathname)
+    || (!specialist.test(subject) && (commodity.test(subject) || computers.test(title) || /(?:手机|电脑)$/.test(title)));
   const use=uses.find(([,re])=>re.test(subject))?.[0] || category || '其他专用工具';
   const series=family(title) || x.id;
   const reason=regular?'常见消费品，退出自动派稿':!o.code?'品牌来源待核，未计海外':
@@ -102,6 +103,14 @@ export function productCap(cfg) {
   if(!Number.isFinite(cap)||cap<0||cap>=1)throw Error('产品来源比例配置无效');
   return cap;
 }
+// The target scales with production. Never remove good work to repair the ratio.
+export function balance(mix,target,policy) {
+  const n=Math.max(target,mix.china+mix.overseas);
+  const china=Math.round(n*productCap(policy)),overseas=n-china;
+  return {target:{china,overseas},gap:{china:Math.max(0,china-mix.china),
+    overseas:Math.max(0,overseas-mix.overseas)},
+    met:mix.unknown===0&&mix.china===china&&mix.overseas===overseas};
+}
 // Rank by fewest prior appearances of a use and brand, breaking ties by evidence.
 // Keep the best documented representative of a series, not every colour or plug.
 export function discover(rows, cfg, reject=()=>{}) {
@@ -119,9 +128,12 @@ export function discover(rows, cfg, reject=()=>{}) {
   let china=0;
   while(pending.length){
     let best=-1,rank=Infinity;
+    const preferChina=china+1<=(kept.length+1)*ceiling+1e-9 &&
+      pending.some(r=>r.d.brandCountry==='CN');
     for(let i=0;i<pending.length;i++){
       const {d,brand}=pending[i];
       const local=d.brandCountry==='CN';
+      if(preferChina&&!local)continue;
       if(local && china+1>(kept.length+1)*ceiling+1e-9)continue;
       const weight=(uses.get(d.use)??0)*2+(brands.get(brand)??0);
       if(weight<rank){best=i;rank=weight;}

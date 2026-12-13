@@ -10,6 +10,7 @@ name: merge-inbox
 
 on:
   push:
+    branches: [main]
     paths:
       - 'data/inbox/*.json'
       - 'data/inbox/rejected/*'
@@ -23,10 +24,15 @@ on:
       - 'scripts/library-to-inbox.mjs'
       - 'scripts/supply-report.mjs'
       - 'scripts/stage-reserve.mjs'
+      - 'scripts/receive-drafts.mjs'
       - 'scripts/runner-product-cover.mjs'
       - 'data/review/approvals.json'
+  workflow_run:
+    workflows: [editorial-submission]
+    branches: [codex/aiva-drafts]
+    types: [completed]
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -41,7 +47,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # 机器人自己合并完的提交不再触发，避免自己咬自己
-    if: github.ref == 'refs/heads/main' && github.actor != 'aiva-bot'
+    if: >-
+      github.ref == 'refs/heads/main' && github.actor != 'aiva-bot' &&
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         github.event.workflow_run.head_branch == 'codex/aiva-drafts'))
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,6 +64,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: 仅从投稿分支读取普通 JSON，按原件指纹登记，禁止执行投稿代码
+        run: node scripts/receive-drafts.mjs
 
       - name: 稿库 A 级自动转待审稿（四章→正文四段）
         run: node scripts/library-to-inbox.mjs
@@ -113,13 +127,16 @@ jobs:
           set -euo pipefail
           git config user.name "aiva-bot"
           git config user.email "aiva-bot@users.noreply.github.com"
+          for dir in data/queue/receipts data/queue/reserve; do
+            if [ -d "$dir" ]; then git add -- "$dir"; fi
+          done
           git add -A -- data/review/product-gates
           git add -A -- data/inbox data/backup data/library 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json' 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/images/cards'
           if git diff --cached --quiet; then
             echo "没有变更，跳过提交"
             exit 0
           fi
-          git commit -m "content: 稿库A级自动入箱并合并 [skip netlify]"
+          git commit -m "content: 接收投稿并登记实际审核、入库和库存 [skip netlify]"
           for attempt in 1 2 3; do
             if git push; then echo "push ok (attempt $attempt)"; exit 0; fi
             echo "push 被拒，rebase 后重试"

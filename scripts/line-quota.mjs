@@ -73,8 +73,14 @@ for (const card of [...rt.cards,...rt.articles,...(rt.classics??[])]) {
   seen[line].in++;
 }
 
+async function readDraft(file) {
+  // A malformed file belongs in quarantine. It must not stop the count or
+  // prevent the gate from inspecting the other files in this batch.
+  try { return JSON.parse(await fs.readFile(file,'utf8')) ?? {}; }
+  catch(e) { if (e instanceof SyntaxError) return {}; throw e; }
+}
 for (const name of await ls(INBOX)) {
-  const entry = JSON.parse(await fs.readFile(path.join(INBOX, name), 'utf8').catch(() => '{}'));
+  const entry = await readDraft(path.join(INBOX, name));
   if (['story','flash','startup'].includes(entry.channel) || counted.has(entry.id)) continue;
   const { line, sure } = lineOf(entry);
   if (!seen[line]) continue;
@@ -83,7 +89,7 @@ for (const name of await ls(INBOX)) {
 }
 
 for (const name of await ls(path.join(INBOX, 'rejected'))) {
-  const entry = JSON.parse(await fs.readFile(path.join(INBOX, 'rejected', name), 'utf8').catch(() => '{}'));
+  const entry = await readDraft(path.join(INBOX, 'rejected', name));
   if (['story','flash','startup'].includes(entry.channel) || counted.has(entry.id)) continue;
   const { line, sure } = lineOf(entry);
   if (!seen[line]) continue;

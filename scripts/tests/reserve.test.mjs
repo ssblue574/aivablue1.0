@@ -60,6 +60,29 @@ test('overproduction cannot fill another line and unreadable live data remains u
   const ok=await supply({day,root,getLive:async()=>new Set(['tech-2'])});
   assert.deepEqual(ok.liveIds,['tech-2']);assert.equal(ok.awaitingReleaseIds.length,2);
 });
+test('only eligible, unique next-day stock counts even above five, stuck submissions do not hide gaps', async t=>{
+  const {root,put,write}=await fixture(t);
+  const next='2025-01-09';
+  const inFlight=draft('needs-cover','flash');
+  await write('data/inbox/'+day+'-needs-cover.json',inFlight);
+  await write('data/inbox/last-run.json',{pendingCoverDetail:[{id:inFlight.id}]});
+  await write('data/inbox/rejected/'+day+'-old.json',draft('old'));
+  await write('data/review/holds/test.json',{items:[{id:'held'}]});
+  for(let i=0;i<7;i++)await put(draft('draft-'+i),next);
+  await put({...draft('late'),occurredAt:'2024-12-01'},next);
+  await put({...draft('too-short'),content:'短文'},next);
+  await put(draft('old'),next);await put(draft('held'),next);
+  const report=await supply({root,day,getLive:async()=>new Set()});
+  assert.equal(report.channels.intel.nextDayDrafts,7);
+  assert.equal(report.channels.intel.reserveGap,3);
+  assert.equal(report.inventory.skipped.length,4);
+  assert.deepEqual(report.inventory.stalledIds,['needs-cover']);
+  assert.equal(report.channels.flash.writeNow,1);
+  assert.equal(report.channels.flash.waiting,1);
+  assert.equal(report.uniqueAdmitted,0);
+  assert.deepEqual((await fs.readdir(path.join(root,'data/inbox'))).filter(n=>n.startsWith(next)),[]);
+  await assert.rejects(stageReserve({root,day:next,previewAll:true}),/只读/);
+});
 test('today only, dry run and exact bytes, idempotent, all supported channels',async t=>{
   const {put,run,inbox}=await fixture(t);
   await put(draft('yesterday'),'2025-01-07');

@@ -1,0 +1,152 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { receive } from '../receive-drafts.mjs';
+
+const day = '2026-12-13', yesterday = '2026-12-12', tomorrow = '2026-12-14';
+const upstream = 'refs/remotes/origin/codex/aiva-drafts';
+const runtime = 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json';
+
+function draft(id, extra = {}) {
+  const url = extra.sourceUrl ?? 'https://research.example.org/' + id;
+  return {
+    id, channel: 'intel', line: '资讯', kind: 'headline', title: '光学实验室的仪器测量记录 ' + id,
+    lead: '实验室公布测量数据。', content: '正文'.repeat(260), insight: '需要继续验证。',
+    occurredAt: day, source: '实验室', sourceUrl: url,
+    verifiedSources: [url, 'https://news.example.net/' + id],
+    imageStatus: 'real', imageSourceUrl: 'https://research.example.org/images/' + id + '.jpg',
+    imageLicenseUrl: 'https://research.example.org/media-terms', imageCredit: '实验室，供新闻报道使用',
+    ...extra,
+  };
+}
+
+async function fixture(t) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aiva-receive-'));
+  t.after(async () => {
+    assert.equal(path.dirname(root), path.resolve(os.tmpdir()));
+    assert.match(path.basename(root), /^aiva-receive-[a-zA-Z0-9]+$/);
+    await fs.rm(root, { recursive: true, force: true, maxRetries: 3 });
+  });
+  // Only populate this throwaway repository's object database. There is no remote.
+  const git = (...args) => execFileSync('git', [
+    '-c', 'core.autocrlf=false', '-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+    '-c', 'commit.gpgSign=false', ...args,
+  ], { cwd: root, windowsHide: true, encoding: 'utf8' }).trim();
+  git('init', '--quiet', '--object-format=sha1');
+  const write = async (file, value) => {
+    const dest = path.join(root, file);
+    const raw = Buffer.isBuffer(value) ? value : Buffer.from(JSON.stringify(value, null, 2) + '\r\n');
+    await fs.mkdir(path.dirname(dest), { recursive: true });
+    await fs.writeFile(dest, raw);
+    return raw;
+  };
+  await write('data/config/capacity.json', { limits: { maxAgeDays: { intel: 3 } } });
+  await write(runtime, { cards: [], articles: [], classics: [] });
+  const submit = (value, date = day, id = value.id) => write('submissions/' + date + '/' + id + '.json', value);
+  const commit = () => {
+    git('add', '--', 'submissions');
+    const ref = git('commit-tree', git('write-tree'), '-m', 'Local submission');
+    git('update-ref', upstream, ref);
+    return ref;
+  };
+  const read = (group, id, date) => fs.readFile(path.join(root, 'data/queue', group, date, id + '.json'));
+  const receipt = async (id, date = day) => JSON.parse(await read('receipts', id, date));
+  const reserve = (id, date = day) => read('reserve', id, date);
+  const run = () => receive({ root, day, required: true });
+  return { root, write, submit, commit, reserve, receipt, run };
+}
+
+test('没有投稿分支时，例行轮询空跑，指定收稿则报告缺失', async t => {
+  const { root, run } = await fixture(t);
+  assert.deepEqual(await receive({ root, day }), { day, queued: [], blocked: [], unchanged: 0 });
+  await assert.rejects(run, /投稿分支/);
+});
+
+test('读取提交中的原始字节，重复收稿幂等，修改已登记的原稿不能覆盖', async t => {
+  const { submit, commit, reserve, receipt, run } = await fixture(t);
+  const raw = await submit(draft('first'));
+  const ref = commit();
+  // The working copy already differs. Only the committed blob may enter the reserve.
+  await submit(draft('first', { insight: '尚未提交的改动' }));
+  assert.deepEqual(await run(), { day, queued: ['first'], blocked: [], unchanged: 0 });
+  assert.deepEqual(await reserve('first'), raw);
+  const record = await receipt('first');
+  assert.equal(record.status, 'queued');
+  assert.equal(record.ref, ref);
+  assert.equal(record.blob, createHash('sha1').update('blob ' + raw.length + '\0').update(raw).digest('hex'));
+  assert.deepEqual(await run(), { day, queued: [], blocked: [], unchanged: 1 });
+  commit();
+  const next = await run();
+  assert.deepEqual(next.queued, []);
+  assert.equal(next.blocked[0].id, 'first');
+  assert.match(next.blocked[0].reason, /覆盖/);
+  assert.deepEqual(await reserve('first'), raw);
+  assert.deepEqual(await receipt('first'), record);
+});
+
+test('昨日补收按今天重新判断时效，明日可预存，窗外文件忽略，未来事件拒收', async t => {
+  const { submit, commit, reserve, receipt, run } = await fixture(t);
+  const late = await submit(draft('late', { occurredAt: '2026-12-10' }), yesterday);
+  const early = await submit(draft('early'), tomorrow);
+  await submit(draft('expired', { occurredAt: '2026-12-09' }), yesterday);
+  await submit(draft('will-expire', { occurredAt: '2026-12-10' }), tomorrow);
+  await submit(draft('future', { occurredAt: tomorrow }), tomorrow);
+  await submit(draft('past'), '2026-12-11');
+  await submit(draft('later'), '2026-12-15');
+  commit();
+  const result = await run();
+  assert.deepEqual(result.queued, ['late', 'early']);
+  assert.deepEqual(result.blocked.map(x => x.id).sort(), ['expired', 'future', 'will-expire']);
+  assert.deepEqual(await reserve('late'), late);
+  assert.equal((await receipt('late', yesterday)).date, day);
+  assert.deepEqual(await reserve('early', tomorrow), early);
+  assert.match((await receipt('expired', yesterday)).reason, /时间窗/);
+  assert.match((await receipt('future', tomorrow)).reason, /尚未发生/);
+  await assert.rejects(receipt('later', '2026-12-15'), { code: 'ENOENT' });
+});
+
+test('坏 JSON、错名、超限、审批和豁免字段独立拒收，不影响后续好稿', async t => {
+  const { submit, commit, reserve, receipt, run } = await fixture(t);
+  await submit(Buffer.from('{bad'), day, 'broken');
+  await submit(draft('another'), day, 'mismatch');
+  await submit(Buffer.alloc(98305, 32), day, 'oversize');
+  await submit(draft('approved', { approvedBy: 'forbidden' }));
+  await submit(draft('exempt', { singleSourceOk: true }));
+  await submit(draft('graded', { grade: 'A' }));
+  const raw = await submit(draft('valid'));
+  commit();
+  const result = await run();
+  assert.deepEqual(result.queued, ['valid']);
+  assert.deepEqual(await reserve('valid'), raw);
+  assert.deepEqual(result.blocked.map(x => x.id).sort(), ['approved', 'broken', 'exempt', 'graded', 'mismatch', 'oversize']);
+  for (const { id, reason } of result.blocked) {
+    assert.ok(reason);
+    assert.equal((await receipt(id)).status, 'blocked');
+    await assert.rejects(reserve(id), { code: 'ENOENT' });
+  }
+  assert.deepEqual(await run(), { day, queued: [], blocked: [], unchanged: 7 });
+});
+
+test('对运行库、退件、暂缓、库存及本批按 ID、规范化来源和图源去重', async t => {
+  const { write, submit, commit, run } = await fixture(t);
+  const old = draft('published'), saved = draft('saved'), first = draft('alpha');
+  await write(runtime, { cards: [], articles: [old], classics: [] });
+  await write('data/inbox/rejected/rejected.json', draft('rejected'));
+  await write('data/review/holds/hold.json', { items: [{ id: 'held' }] });
+  await write('data/queue/reserve/' + tomorrow + '/saved.json', saved);
+  for (const id of ['published', 'rejected', 'held']) await submit(draft(id));
+  await submit(draft('same-source', { sourceUrl: old.sourceUrl + '?utm_source=test#summary' }));
+  await submit(draft('same-image', { imageSourceUrl: saved.imageSourceUrl + '?width=600&quality=70' }));
+  await submit(first);
+  await submit(draft('batch-source', { sourceUrl: first.sourceUrl + '/' }));
+  await submit(draft('batch-image', { imageSourceUrl: first.imageSourceUrl + '?v=2' }));
+  commit();
+  const result = await run();
+  assert.deepEqual(result.queued, ['alpha']);
+  assert.deepEqual(result.blocked.map(x => x.id).sort(),
+    ['batch-image', 'batch-source', 'held', 'published', 'rejected', 'same-image', 'same-source']);
+});

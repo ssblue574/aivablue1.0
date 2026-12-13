@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Read-only reconciliation. Writing a receipt never modifies a draft or the site.
 import {execFile} from 'node:child_process';
-import {productMix} from './product-discovery.mjs';
+import {productMix,balance} from './product-discovery.mjs';
+import {stageReserve} from './stage-reserve.mjs';
 import {promisify} from 'node:util';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -19,7 +20,7 @@ function laneOf(x) {
 }
 // Compare distinct IDs, including direct submissions. A plan, a reserved draft
 // or a waiting file must never be counted as a completed article.
-export function reconcile({cfg,today,pending,topics,next,live}) {
+export function reconcile({cfg,today,pending,topics,next,live,stalled=new Set()}) {
   const channels={};
   const count=(rows,key)=>new Set(rows.filter(x=>x?.id && laneOf(x)===key).map(x=>x.id)).size;
   for(const [key,label] of Object.entries(lanes)){
@@ -27,10 +28,13 @@ export function reconcile({cfg,today,pending,topics,next,live}) {
     if(!Number.isInteger(target)||target<0)throw Error('daily 配置无效 '+key);
     const admitted=count(today,key),gap=Math.max(0,target-admitted),waiting=count(pending,key);
     const visible=live?count(today.filter(x=>live.has(x.id)),key):null;
-    channels[key]={label,target,admitted,gap,waiting,visible,
+    const retry=count(pending.filter(x=>stalled.has(x.id)),key);
+    const nextDayDrafts=count(next,key);
+    channels[key]={label,target,admitted,gap,waiting,stalled:retry,visible,
       pendingRelease:visible===null?null:admitted-visible,
-      openTopics:count(topics,key),nextDayDrafts:count(next,key),
-      writeNow:Math.max(0,gap-waiting),met:gap===0};
+      openTopics:count(topics,key),nextDayDrafts,
+      reserveGap:Math.max(0,target-nextDayDrafts),
+      writeNow:Math.max(0,gap-(waiting-retry)),met:gap===0};
   }
   const priority=Object.keys(lanes).filter(k=>channels[k].gap>0)
     .sort((a,b)=>channels[b].writeNow-channels[a].writeNow||channels[b].gap-channels[a].gap);
@@ -88,16 +92,21 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     lib.push(doc.id);
     if((doc._library?.tier??doc.grade)==='A')tierA.push(doc.id);
   }
+  const last=await get(path.join(inbox,'last-run.json'));
+  const stalled=new Set([...(last?.pendingCoverDetail??[]),...(last?.rejectedDetail??[])].map(x=>x.id));
   for(const p of [...await files(inbox),...await files(path.join(inbox,'pending-review'))]){
     const doc=await get(p).catch(()=>null);
     for(const x of Array.isArray(doc)?doc:[doc])if(x?.id&&!all.has(x.id)&&laneOf(x)){
       pending.push(x);inFlight.push(x.id);
+      if (held.includes(x.id)||path.dirname(p)!==inbox||!path.basename(p).startsWith(day+'-')) stalled.add(x.id);
     }
   }
   const tomorrow=new Date(Date.parse(day)+86400000).toISOString().slice(0,10);
+  const preview=await stageReserve({root,day:tomorrow,dry:true,previewAll:true});
+  const available=new Set(preview.staged);
   for (const p of await files(path.join(data,'queue/reserve',tomorrow))) {
     const x=await get(p).catch(()=>null);
-    if(x?.id && !all.has(x.id) && !inFlight.includes(x.id) && !held.includes(x.id))next.push(x);
+    if(available.has(x?.id) && !all.has(x.id) && !inFlight.includes(x.id) && !held.includes(x.id))next.push(x);
   }
   const lines={};
   let totalAdmitted=0;
@@ -113,7 +122,7 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     if(x?.id)excluded.add(x.id);
   }
   const topics=plan?.date===day?[...(plan.selected??[]),...(plan.alternates??[])].filter(x=>!excluded.has(x.id)):[];
-  const progress=reconcile({cfg,live,pending,topics,next,
+  const progress=reconcile({cfg,live,pending,topics,next,stalled,
     today:[...rt.cards,...rt.articles,...(rt.classics??[])].filter(x=>actual.includes(x.id))});
   const since=new Date(Date.parse(day)-6*86400000).toISOString().slice(0,10);
   const products=rt.cards.filter(x=>x.kind==='product');
@@ -123,6 +132,12 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     maxChinaShare:cfg.productDiscovery?.maxChinaShare??null,
     prioritizeOverseas:trailing.shareKnown!=null&&cfg.productDiscovery!=null&&trailing.shareKnown>cfg.productDiscovery.maxChinaShare,
     note:'仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。'};
+  if(cfg.productDiscovery){
+    const target=progress.channels.product.target;
+    productDiscovery.nextDay=productMix(next.filter(x=>laneOf(x)==='product'));
+    productDiscovery.balanceToday=balance(productDiscovery.today,target,cfg.productDiscovery);
+    productDiscovery.balanceNext=balance(productDiscovery.nextDay,target,cfg.productDiscovery);
+  }
   const batches=versions.map(({version,rows})=>{
     const batch=unique(rows.map(x=>x.id).filter(Boolean));
     const matches=list=>batch.filter(id=>list.includes(id)).length;
@@ -130,7 +145,9 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
       admitted:matches(actual),waiting:matches(inFlight),held:matches(held),
       live:live?batch.filter(id=>actual.includes(id)&&live.has(id)).length:null};
   });
-  return {day,policy:'quality-first',...progress,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,
+  const inventory={day:tomorrow,eligibleIds:unique(next.map(x=>x.id)),skipped:preview.skipped,
+    stalledIds:unique(inFlight.filter(id=>stalled.has(id)))};
+  return {day,policy:'quality-first',...progress,inventory,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash},
     startup:{since:day,admitted:q.supplementary.startup,target:cfg.daily.startup},
     candidateIdsToday:present?candidates.size:null,selectedIds:plan?.selected?.length??null,
@@ -156,10 +173,14 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
   console.log(raw);
   if(process.env.GITHUB_STEP_SUMMARY){
     const msg=['### '+report.day+' 当日入库 '+report.uniqueAdmitted+' 条',
-      '| 栏目 | 目标 | 入库 | 缺口 | 在途 | 已上线 | 次日备稿 |',
-      '|---|---:|---:|---:|---:|---:|---:|',
-      ...Object.values(report.channels).map(n=>'| '+[n.label,n.target,n.admitted,n.gap,n.waiting,n.visible??'未核实',n.nextDayDrafts].join(' | ')+' |'),
+      '| 栏目 | 目标 | 入库 | 缺口 | 在途 | 滞留 | 应补 | 已上线 | 次日备稿 | 次日待补 |',
+      '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+      ...Object.values(report.channels).map(n=>'| '+[n.label,n.target,n.admitted,n.gap,n.waiting,n.stalled,n.writeNow,n.visible??'未核实',n.nextDayDrafts,n.reserveGap].join(' | ')+' |'),
       '', '- 优先补稿 '+(report.priority.map(k=>report.channels[k].label).join('、')||'各栏已达目标，合格继续'),
+      ...['balanceToday','balanceNext'].flatMap((key,i)=>{
+        const b=report.productDiscovery[key];
+        return b?['- '+(i?'明日备稿':'今日入库')+'按品牌归属还需国货 '+b.gap.china+'，海外 '+b.gap.overseas]:[];
+      }),
       '- 近七日有入库记录的产品按品牌归属计，中国 '+report.productDiscovery.lastSevenDays.china+'，海外 '+report.productDiscovery.lastSevenDays.overseas+'，待核 '+report.productDiscovery.lastSevenDays.unknown,
       ...(report.productDiscovery.prioritizeOverseas?['- 中国品牌高于选题参考比例，优先查找海外细分产品']:[]),
       '- 运行库当日新增 '+report.admittedIds.length+'，线上可读 '+(report.liveIds?.length??'未核实')+'，产品待补证 '+report.heldProducts.length];
