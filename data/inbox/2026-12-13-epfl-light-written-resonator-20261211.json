@@ -1,0 +1,25 @@
+{
+  "id": "epfl-light-written-resonator-20261211",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-11",
+  "occurredAtBasis": "EPFL 发布研究消息，论文同日正式刊于《科学进展》",
+  "source": "洛桑联邦理工学院（EPFL）",
+  "sourceUrl": "https://actu.epfl.ch/news/a-photonic-device-that-can-be-programmed-with-ligh/",
+  "verifiedSources": [
+    "https://actu.epfl.ch/news/a-photonic-device-that-can-be-programmed-with-ligh/",
+    "https://interestingengineering.com/innovation/epfl-light-programmable-photonic-chip-lithium-niobate",
+    "https://www.lifescience.net/publications/2349779/reconfigurable-single-ring-photonic-molecule-on-li/",
+    "https://arxiv.org/abs/2606.06637"
+  ],
+  "title": "光关掉以后，芯片还能记住刚才的设置吗？",
+  "lead": "洛桑联邦理工学院的研究团队用光在一条微型环路里写入设置。关掉写入用的光束后，器件还能把这种状态维持约一小时，也能擦除后重写。",
+  "content": "在光子芯片上挑出一个需要的频率，可以让光绕着一条很小的环形通道反复走。每走完一圈，只有满足特定条件的光波能一遍遍相互增强。工程师利用这种共振来筛选信号。麻烦在于，环路一旦制成，它最容易响应哪些频率也就大致定了。想在使用时调整，有些器件需要持续加电或加热。要调的地方多了，布线和控制都会变得复杂。\n\n12 月 11 日，洛桑联邦理工学院公布了另一种做法。研究团队在铌酸锂薄膜上制作了一条跑道形的环路，两段直道由两头的弯道连起来。他们让光沿着同一个方向，以两种不同的分布方式在里面传播。两者相遇产生明暗相间的干涉图样。铌酸锂有一种特性，受光照后，材料的折射率会发生变化。于是，这些明暗条纹在材料内部留下了一排排折射率不同的区域。\n\n这组条纹让两种传播模式之间可以交换能量。研究人员调节写入光的功率，就能改变交换的强弱，进而调整两个共振峰之间的距离。过去要做出这种相互作用，一种常见办法是把两个谐振器靠在一起。这次，一个环就够了。团队还用另一种光学模式擦去条纹，随后重新写入，多次重复了这个过程。\n\n团队用一个具体实验检验了这种调整有什么用。他们把频率在 107 吉赫兹附近的毫米波信号转成光信号，并能在约 5 吉赫兹的范围内调节工作频率。这个数字回答的是器件能调到哪些频率。要知道它每秒能传多少数据，还需要另外测量传输速率和误码率。\n\n这项工作的预印本在 6 月就已公开，12 月 11 日正式发表于《科学进展》。目前，写入的设置约能保持一小时。如果一条光路要整天维持在同一个工作点，工程师还得考虑何时重新写入，以及重写期间怎样保持信号稳定。",
+  "insight": "关掉写入光束后，器件能暂时保留调好的状态。要判断整套系统能省多少电，还要计入写入、刷新和传输光信号所需的能量。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://actu.epfl.ch/image/169561/1440x810.jpg",
+  "imageCredit": "© 2026 EPFL HYLAB，薄膜铌酸锂跑道形谐振器。原图及缩放、转码版本均按 CC BY-SA 4.0 许可共享。",
+  "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+}
