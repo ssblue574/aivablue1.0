@@ -1,0 +1,142 @@
+{
+  "id": "revopoint-metroz-jp",
+  "channel": "product",
+  "kind": "product",
+  "line": "科技",
+  "market": "日本",
+  "state": "预售",
+  "name": "Revopoint MetroZ 手持三维扫描仪",
+  "title": "给旧机壳配一个盖子，MetroZ 能把卡尺难量的曲面带回电脑",
+  "gist": "用交叉线扫外形，换单线补凹槽，手边的无线屏能看出哪里漏扫。适合经常为旧件重画图纸的维修和设计团队。",
+  "brand": "Revopoint",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://3dcamera.revopoint3d.com/html/contact/index.html",
+  "model": "MetroZ",
+  "category": "手持三维扫描仪",
+  "occurredAt": "2026-12-10",
+  "occurredAtBasis": "日本分公司 12 月 11 日刊登的公告明确写明 12 月 10 日开始预订，采用预订开放日。",
+  "marketDate": {
+    "field": "announcedDate",
+    "value": "2026-12-10",
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000039.000149394.html"
+  },
+  "risk": "表面缺少明显特征时可能需要贴标记点，透明和镜面工件可能需要显影喷剂。高速采集受显卡配置影响。",
+  "gap": "未核实中国大陆同款供货、人民币售价、日版中文界面及跨区保修。日本预订价不代表大陆到手价。",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/149394/39/149394-39-4748e6a175b5438a99d081cfef61300c-1920x1080.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85,65&width=1950",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageCredit": "Revopoint Japan株式会社供图，MetroZ 系列无线触屏操作场景，依 PR TIMES 报道规约限免费新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+  "features": [
+    "用交叉线采集外形，换平行线补细节或单线扫深槽",
+    "工件特征丰富时可用交叉线或平行线免贴点跟踪",
+    "无线触屏镜像电脑画面，边走边检查漏扫区域",
+    "将点云或网格导入 Revo Measure Basic 做尺寸和偏差比较"
+  ],
+  "price": {
+    "value": 247500,
+    "currency": "JPY",
+    "type": "日本标准版首发预订价，未叠加优惠码"
+  },
+  "source": "Revopoint Japan株式会社（PR TIMES）",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000039.000149394.html",
+  "priceSourceUrl": "https://prtimes.jp/main/html/rd/p/000000039.000149394.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000039.000149394.html",
+    "https://3dpcc.news/revopoint-metroz-3d-scanner",
+    "https://3dprinting.com/news/revopoint-metroz-launch/",
+    "https://3dcamera.revopoint3d.com/html/contact/index.html"
+  ],
+  "specs": [
+    {
+      "label": "蓝光模式",
+      "value": "50 条交叉线、25 条平行线、单线"
+    },
+    {
+      "label": "红外模式",
+      "value": "VCSEL 近红外结构光"
+    },
+    {
+      "label": "最小点距",
+      "value": "0.05 毫米"
+    },
+    {
+      "label": "多线采集峰值",
+      "value": "600 万点/秒"
+    },
+    {
+      "label": "连接",
+      "value": "Wi-Fi 6 或 USB-C"
+    },
+    {
+      "label": "触屏尺寸",
+      "value": "5 英寸，可拆卸"
+    }
+  ],
+  "story": {
+    "brandLine": "Revopoint · 中国深圳 · MetroZ 标准版",
+    "opening": "一只停产设备的塑料盖裂了。螺丝孔的间距容易量，难的是让新盖子的弧边顺着旧机壳贴合，合上后还得避开里侧的加强筋。",
+    "chapters": [
+      {
+        "kicker": "01｜取形",
+        "title": "先留住盖子和机壳相接的那一圈",
+        "body": "只有两个圆孔和几条直边的平板，用卡尺量完就能画图。碰到转角逐渐变窄、边缘还有起伏的盖子，每隔几毫米量一个截面，画图的人仍要猜两个截面之间怎么过渡。用手持扫描仪可以把旧盖和机壳的接缝分别扫下来，在电脑上对照两面的轮廓。原盖若已翘曲，照着它直接复制，新的也可能扣不严。维修人员更值得保留的是机壳上完好的止口，以及螺丝柱相对于止口的位置。这些地方决定新盖最后落在哪里。",
+        "facts": [
+          {
+            "label": "采集对象",
+            "value": "曲面与边缘轮廓"
+          },
+          {
+            "label": "测量软件",
+            "value": "Revo Measure Basic"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜补扫",
+        "title": "绕过机壳，先看屏幕上缺了哪一块",
+        "body": "绕到工作台背面时，人和零件往往一起挡住电脑屏幕。MetroZ 的无线触屏可以从机身取下，另一只手拿着它就能看电脑传来的点云。先用交叉线扫过大面，发现加强筋背后少了一条，再换角度让单线照进凹槽。单线能帮人瞄准狭窄位置，挡在前面的凸缘仍会遮住光路。趁零件还夹在原位就把缺口找出来，比松开夹具、回到电脑前才发现少扫一面更省事。",
+        "facts": [
+          {
+            "label": "手边画面",
+            "value": "Revo Scan 电脑画面镜像"
+          },
+          {
+            "label": "深槽采集",
+            "value": "单线蓝光"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜定位",
+        "title": "有棱角的外壳和光滑圆筒要分开看",
+        "body": "扫描时软件得认出相邻两帧里哪一段是同一处。外壳上分布着孔位、凸台和转角，交叉线或平行线模式可以借这些特征对齐，省去在细小纹路上贴点的麻烦。换成通体光滑的圆筒，沿圆周转过一段后看到的轮廓几乎一样，就要给贴标记点留时间。透明件和镜面件还可能需要喷剂。拿自己的工件试机时，可以让操作员绕一圈再回到起点，放大查看起点的孔边有没有重影。",
+        "facts": [
+          {
+            "label": "免贴点条件",
+            "value": "表面有足够可辨识特征"
+          },
+          {
+            "label": "细节采集",
+            "value": "25 条平行线"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜交付",
+        "title": "从扫描结果到能修改的图纸还差一步",
+        "body": "如果只想比较两个外壳的形状，可以把网格导入免费的测量软件，检查接合面的偏差。要让下次维修的人能改孔径、调壁厚，还得把曲面和孔位整理成可以编辑的设计。使用自动转图服务前要另查订阅费用，也要拿已知尺寸复核结果。日本市场十二月十日开放预订，标准版首发价为二十四万七千五百日元，常规标价为二十七万五千日元。需要双轴转台自动高动态范围扫描的工作室要看另一个型号，标准版没有这项功能。",
+        "facts": [
+          {
+            "label": "日本销售阶段",
+            "value": "预订开放"
+          },
+          {
+            "label": "自动 HDR 扫描",
+            "value": "仅 MetroZ Plus 支持"
+          }
+        ]
+      }
+    ]
+  }
+}

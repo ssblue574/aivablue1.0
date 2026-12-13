@@ -9,10 +9,10 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 17,
+      "visible": 17,
+      "pendingRelease": 0,
       "openTopics": 22,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true
@@ -24,8 +24,8 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 2,
-      "pendingRelease": 8,
+      "visible": 10,
+      "pendingRelease": 0,
       "openTopics": 12,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -39,8 +39,8 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 11,
+      "visible": 11,
+      "pendingRelease": 0,
       "openTopics": 30,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -54,8 +54,8 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 11,
+      "visible": 11,
+      "pendingRelease": 0,
       "openTopics": 8,
       "nextDayDrafts": 8,
       "reserveGap": 2,
@@ -69,8 +69,8 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 13,
+      "visible": 13,
+      "pendingRelease": 0,
       "openTopics": 10,
       "nextDayDrafts": 6,
       "reserveGap": 4,
@@ -117,6 +117,7 @@
       "nano-chemix-optite-pilot-jp-20261207",
       "questyle-mex-usb-dac-jp",
       "rapyuta-shimohana-shared-warehouse-jp-20261211",
+      "revopoint-metroz-jp",
       "sanwa-supply-hkb-clean2-jp",
       "sanwa-supply-lan-gigafa505-jp",
       "sanwa-supply-tap-rt1n-jp",
@@ -185,11 +186,11 @@
     "prioritizeOverseas": true,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
-      "china": 4,
+      "china": 5,
       "overseas": 7,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.36363636363636365
+      "shareKnown": 0.4166666666666667
     },
     "balanceToday": {
       "target": {
@@ -208,10 +209,10 @@
         "overseas": 7
       },
       "gap": {
-        "china": 1,
+        "china": 0,
         "overseas": 0
       },
-      "met": false
+      "met": true
     }
   },
   "flash": {
@@ -235,7 +236,7 @@
       "admitted": 2,
       "waiting": 0,
       "held": 13,
-      "live": 1
+      "live": 2
     },
     {
       "version": "270b79524a38d934537910681bc1e52bbb0dd582bc69b655a623a5f2259f5b82",
@@ -245,7 +246,7 @@
       "admitted": 2,
       "waiting": 0,
       "held": 0,
-      "live": 0
+      "live": 2
     },
     {
       "version": "34f91b1bf0e8ecfd0cb120da134ce4c452fc69571d2dde04a74d70303338c997",
@@ -255,7 +256,7 @@
       "admitted": 3,
       "waiting": 0,
       "held": 0,
-      "live": 0
+      "live": 3
     },
     {
       "version": "a9fe2e8f0cf5064ce41dcf61c86fcde5fbdf08344a6fb386fdad7d4e9a967d05",
@@ -265,7 +266,7 @@
       "admitted": 1,
       "waiting": 0,
       "held": 0,
-      "live": 0
+      "live": 1
     },
     {
       "version": "acd146c976c9e68bb1f27fdb897f5d347cb887724df9b84fd0130e19ff02e7b9",
@@ -275,7 +276,7 @@
       "admitted": 1,
       "waiting": 0,
       "held": 0,
-      "live": 0
+      "live": 1
     },
     {
       "version": "b571482dcd6bf217d759f2204c2d05a03e6fab2a3c9abe0881f112e159150872",
@@ -389,10 +390,6 @@
     "xtool-c1-color-cutter-standard-jp"
   ],
   "liveIds": [
-    "intel-macroblock-targets-scale-up-ai-20261212",
-    "intel-pr-warner-bros-games-20261211"
-  ],
-  "awaitingReleaseIds": [
     "aeronext-shinshiro-local-delivery-jp-20261118",
     "agrist-joso-harvest-robots-jp-20261208",
     "classic-5e09434976611609",
@@ -423,8 +420,10 @@
     "flash-rubin-inauguration-deep-field-20261211",
     "flash-spacex-vandenberg-nrol-53-20261211",
     "flash-voyager-1-telemetry-update-20261211",
+    "intel-macroblock-targets-scale-up-ai-20261212",
     "intel-micron-ships-automotive-lpddr6-20261212",
     "intel-noaa-december-enso-roni-outlook-20261210",
+    "intel-pr-warner-bros-games-20261211",
     "kenko-gold-mist-no1-82mm-jp",
     "kenko-kz-dl135-jp",
     "leica-m-ev1-prime-kit-35-uk",
@@ -454,6 +453,7 @@
     "thypoch-voyager-af-24-50mm-f28-nikon-z-jp",
     "xtool-c1-color-cutter-standard-jp"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
