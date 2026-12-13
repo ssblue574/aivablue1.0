@@ -1,6 +1,82 @@
 {
   "day": "2026-12-13",
   "policy": "quality-first",
+  "channels": {
+    "product": {
+      "label": "产品",
+      "target": 10,
+      "admitted": 5,
+      "gap": 5,
+      "waiting": 0,
+      "visible": 0,
+      "pendingRelease": 5,
+      "openTopics": 19,
+      "nextDayDrafts": 0,
+      "writeNow": 5,
+      "met": false
+    },
+    "intel": {
+      "label": "前沿资讯",
+      "target": 10,
+      "admitted": 8,
+      "gap": 2,
+      "waiting": 0,
+      "visible": 2,
+      "pendingRelease": 6,
+      "openTopics": 12,
+      "nextDayDrafts": 0,
+      "writeNow": 2,
+      "met": false
+    },
+    "startup": {
+      "label": "初创雷达",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 0,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 5,
+      "nextDayDrafts": 0,
+      "writeNow": 10,
+      "met": false
+    },
+    "flash": {
+      "label": "发布快讯",
+      "target": 10,
+      "admitted": 3,
+      "gap": 7,
+      "waiting": 1,
+      "visible": 0,
+      "pendingRelease": 3,
+      "openTopics": 5,
+      "nextDayDrafts": 0,
+      "writeNow": 6,
+      "met": false
+    },
+    "classic": {
+      "label": "精选",
+      "target": 10,
+      "admitted": 10,
+      "gap": 0,
+      "waiting": 0,
+      "visible": 0,
+      "pendingRelease": 10,
+      "openTopics": 10,
+      "nextDayDrafts": 1,
+      "writeNow": 0,
+      "met": true
+    }
+  },
+  "priority": [
+    "startup",
+    "flash",
+    "product",
+    "intel"
+  ],
+  "coreMet": false,
+  "allMet": false,
+  "uniqueAdmitted": 26,
   "totalAdmitted": 23,
   "lines": {
     "科技": {
@@ -52,12 +128,12 @@
   },
   "flash": {
     "admitted": 3,
-    "target": 4
+    "target": 10
   },
   "startup": {
-    "since": "2026-12-07",
+    "since": "2026-12-13",
     "admitted": 0,
-    "target": 3
+    "target": 10
   },
   "candidateIdsToday": 242,
   "selectedIds": 39,
@@ -177,5 +253,5 @@
     "honor-x80-pro-max-cn",
     "seeed-xiao-robot-kit-global"
   ],
-  "note": "五线按实计数，不设最低量或上限。reference 仅用于安排采编次序。快讯和初创另计。各版计划有重叠时不相加，备选与派稿分列。入库含计划外补稿。正式站读取失败为 null。"
+  "note": "channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。"
 }
