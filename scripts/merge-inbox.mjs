@@ -189,7 +189,7 @@ async function build(entry) {
     } else if (ch === 'intel') {
       const sourceCount = new Set(vs.map(url => urlKey(url))).size;
       if (sourceCount < 2) throw new Error(`情报独立链接仅 ${sourceCount} 条，要求至少 2 条，其中 1 条为官方口径`);
-      if (plainLen < 450) throw new Error(`正文仅 ${plainLen} 字，不足 450 字门槛`);
+      if (plainLen < 500) throw new Error(`正文仅 ${plainLen} 字，不足 500 字门槛`);
     } else if (ch === 'startup') {
       const miss2 = missing(entry, ['founded', 'location', 'customerType', 'stage']);
       if (miss2.length) throw new Error(`初创四格事实缺：${miss2.join(', ')}`);
@@ -285,6 +285,11 @@ async function main() {
     }
 
     try {
+      if (entry?.channel === 'product') {
+        const {productEvidenceIssues} = await import('./verify-content.mjs');
+        const issues = productEvidenceIssues(entry);
+        if (issues.length) throw new Error(issues.join('；'));
+      }
       await validateInbox(entry, { raw: payload, publicDir: PUBLIC_DIR,
         approvals: Array.isArray(approvals) ? approvals : [], seenIds, seenUrls, productImages,
         target: entry?.channel === 'story' ? rt.cards.find(c => c?.id === entry.id)
@@ -498,7 +503,15 @@ async function main() {
   const doneDir = path.join(DONE_DIR, today().slice(0, 7));
   await fsp.mkdir(doneDir, { recursive: true });
   for (const a of accepted) {
-    await fsp.rename(path.join(INBOX, a.file), path.join(doneDir, a.file));
+    // A corrected re-submission on the same day must not overwrite the first draft.
+    const source = path.join(INBOX,a.file);
+    let version = 1;
+    while (true) {
+      const filename = version === 1 ? a.file : a.file.replace(/\.json$/, '-r'+version+'.json');
+      try { await fsp.link(source,path.join(doneDir,filename)); break; }
+      catch (error) { if (error.code !== 'EEXIST' || ++version > 500) throw error; }
+    }
+    await fsp.unlink(source);
   }
 
   const report = {

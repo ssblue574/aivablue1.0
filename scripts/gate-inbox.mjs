@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imagePolicyIssue, productImageIndex } from './product-image-policy.mjs';
 import { usesRunnerProductCover, runnerProductCoverIssue } from './runner-product-cover.mjs';
-import { sources, image, schema, dedupe, minSourcesFor } from './verify-content.mjs';
+import { sources, image, schema, dedupe, intelLength } from './verify-content.mjs';
 import { FLASH_MIN_CHARS, flashTextLength, mdToBody } from './inbox-validation.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -129,11 +129,9 @@ async function main() {
         ? deferredCoverIssue ? {pass:false,reason:deferredCoverIssue}
           : {pass:true,mode:'runner-fetch-pending'}
         : null;
-      // 选题可从一条线索起步，正式闸门仍要核读各频道的原文。
-      // 采集器已判过「官方稿 / 一线专业站单源可放行」的，闸门按 1 条放行；否则情报线的稿子全被退回
-      const minSources = (effective.official === true || effective.singleSourceOk === true) ? 1
-        : effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
-      const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }),
+      const newProduct = type === 'product' && !target;
+      const newIntel = type === 'article' && effective.channel === 'intel' && !target;
+      const [A, B] = await Promise.all([sources(effective, { cache, newProduct }),
         deferredCover ?? (entry.channel === 'product' || entry.channel === 'flash' || effective.imageStatus === 'official-render'
           ? image(effective, root, { product: entry.channel === 'product' || (entry.channel === 'story' && target?.kind === 'product' && !Object.hasOwn(entry, 'imageStatus')), productImages })
           : imageBeforeMerge(effective, root))]);
@@ -142,7 +140,7 @@ async function main() {
       const forSchema = type === 'classic' && !text(effective.image) && text(effective.imageSourceUrl)
         ? { ...effective, image: `/images/cards/${effective.id}.webp` }
         : effective;
-      const C = schema(forSchema, type);
+      const C = schema(forSchema, type, { newProduct, newIntel });
       const D = dedupe(entry, targets, seen);
       const E = lengthGate(effective, type);
       if (text(entry.id)) seen.add(entry.id);
@@ -184,7 +182,7 @@ async function main() {
 
 /**
  * 正文长度：把合并器那边的门槛前移，避免稿子进去才被拒。
- * intel 合并器要求 700 字，闸门取 600；startup 400 → 350；
+ * intel 正文不少于 500 字，startup 不少于 400 字。
  * 经典是短章体例（库里已上线 8 张都在 210–390 字），门槛按 150；产品卡仍 600。
  */
 function lengthGate(entry, type) {
@@ -195,8 +193,12 @@ function lengthGate(entry, type) {
     return chars >= needChars ? { pass: true, chars } : { pass: false, chars, reason: `四章正文合计 ${chars} 字，少于 ${needChars}` };
   }
   if (type === 'article') {
+    if (entry.channel === 'intel') {
+      const chars = intelLength(entry.content);
+      return chars >= 500 ? { pass: true, chars } : { pass: false, chars, reason: '正文不足 500 字' };
+    }
     const raw = String(entry.content ?? '').replace(/[#>*`\-\[\]()]/g, '').replace(/\s/gu, '');
-    const pick = entry.channel === 'startup' ? 400 : (entry.channel === 'intel' ? 450 : 600);
+    const pick = entry.channel === 'startup' ? 400 : 600;
     return raw.length >= pick ? { pass: true, chars: raw.length } : { pass: false, chars: raw.length, reason: `正文 ${raw.length} 字，少于 ${pick}` };
   }
   if (type === 'flash') {

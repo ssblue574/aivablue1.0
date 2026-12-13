@@ -3,6 +3,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { transfer } from '../library-to-inbox.mjs';
+import { productEvidenceIssues, schema, sources } from '../verify-content.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const now = Date.parse('2026-12-12T16:00:01Z'); // 北京时间 12 月 13 日
@@ -99,6 +100,9 @@ test('未评分、低等级、错误栏目、未通过来源图像或字段规�
     { imageStatus: 'fallback' }, { imageStatus: 'official-render' }, { imageLicenseUrl: null },
     { imageSourceUrl: 'https://upload.wikimedia.org/example.jpg' }, { imageCredit: '' },
     { price: null }, { priceSourceUrl: '' }, { verifiedSources: [sourceUrl + '#a'], referenceUrls: [] },
+    { imageLicenseUrl: sourceUrl + '#copyright' }, { priceSourceUrl: other },
+    { features: ['功能', '功能', '功能'] }, { imageLicenseUrl: product.imageSourceUrl },
+    { referenceUrls: [], official: true, singleSourceOk: true },
     { specs: [] }, { market: '美国' }, { story: { ...product.story, chapters: chapters.slice(1) } },
     { id: '../unsafe' },
   ]) {
@@ -106,6 +110,41 @@ test('未评分、低等级、错误栏目、未通过来源图像或字段规�
     const [row] = await f.run();
     assert.ok(row.skipped, JSON.stringify(change));
     assert.deepEqual(f.writes, []);
+  }
+});
+
+test('正式新产品检查不改变原稿，既有卡补文仍能保留历史缺价', () => {
+  assert.deepEqual(productEvidenceIssues(product), []);
+  const incomplete = { ...product, price: null, imageLicenseUrl: sourceUrl };
+  assert.equal(schema(incomplete, 'product').pass, false);
+  assert.equal(schema({ ...incomplete, channel: 'story' }, 'product').pass, true);
+  assert.match(productEvidenceIssues(incomplete).join(), /price.*imageLicenseUrl/);
+  assert.equal(incomplete.price, null);
+});
+
+test('情报须有 500 字、两条不同链接，官方标记不能绕过产品或情报来源实读', async () => {
+  const flags = { official: true, singleSourceOk: true };
+  for (const [n, pass] of [[499, false], [500, true]]) {
+    const f = fixture([{ ...article, ...flags, content: '字 '.repeat(n) }]);
+    assert.equal(!!(await f.run())[0].wrote, pass);
+  }
+  const probeSource = async u => ({ result: 'pass', finalUrl: u.href, hash: u.href, normalized: u.href });
+  for (const doc of [product, article]) {
+    const record = { ...doc, ...flags, verifiedSources: [sourceUrl + '?utm_source=copy'], referenceUrls: [] };
+    assert.ok((await fixture([record]).run())[0].skipped);
+    const gate = await sources(record, { min: 1, probeSource });
+    assert.equal(gate.pass, false);
+    assert.equal(gate.required, doc.channel === 'product' ? 3 : 2);
+  }
+});
+
+test('三条可读来源不替代独立的官方价格和授权依据', async () => {
+  for (const block of [null, product.imageLicenseUrl, product.priceSourceUrl]) {
+    const probeSource = async u => ({ result: u.href === block ? 'blocked' : 'pass',
+      finalUrl: u.href, hash: u.href, normalized: u.href });
+    const gate = await sources(product, { probeSource, newProduct: true });
+    assert.equal(gate.pass, !block);
+    assert.equal(gate.distinctReadable, 3);
   }
 });
 

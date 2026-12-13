@@ -5,8 +5,7 @@ name: merge-inbox
 # 没文件时只做一次轻量检查，不装依赖、不提交。
 # 合并提交固定带 [skip netlify]；只有 daily-release 可以在核出真实差异后按日额度发布。
 # push 带重试：与 apply-patch 等其它工作流同时写 main 时，后到者 rebase 后再推，避免一次失手就丢一整天。
-# 来源条数不再写在本文件里：统一读 data/config/capacity.json 的 limits.minSources
-# （资讯 2 / 产品 2 / 经典 1 / 其它 3；改数字只改 capacity.json）。
+# 选题和入库分开核验。正式入库产品至少三源，资讯至少两源，不能用单源标记豁免。
 # 注意：本仓的推送提交不要带 [skip ci]，否则 GitHub Actions 直接跳过这些工作流。
 
 on:
@@ -15,6 +14,7 @@ on:
       - 'data/inbox/*.json'
       - 'data/inbox/rejected/*'
       - 'data/library/*.json'
+      - 'data/queue/reserve/*/*.json'
       - '.github/workflows/merge-inbox.yml'
       - 'scripts/gate-inbox.mjs'
       - 'scripts/stage-approved-inbox.mjs'
@@ -47,10 +47,13 @@ jobs:
           node-version: '20'
 
       - name: 稿库 A 级自动转待审稿（四章→正文四段）
-        run: node scripts/library-to-inbox.mjs || true
+        run: node scripts/library-to-inbox.mjs
 
       - name: 仅把有完整验收凭据的原稿入箱
         run: node scripts/stage-approved-inbox.mjs
+
+      - name: 按北京当日缺口取完整备稿，仍需逐条过闸
+        run: node scripts/stage-reserve.mjs
 
       - name: Check inbox
         id: inbox
@@ -77,6 +80,10 @@ jobs:
       - name: Merge inbox
         if: steps.inbox.outputs.count != '0' && steps.gate.outputs.left != '0'
         run: node scripts/merge-inbox.mjs
+
+      - name: 逐线核对主库与待补项
+        if: always()
+        run: node scripts/supply-report.mjs --write
 
       - name: Commit and push
         if: always()

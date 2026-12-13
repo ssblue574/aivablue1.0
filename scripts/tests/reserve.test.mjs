@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { stageReserve } from '../stage-reserve.mjs';
+import { supply } from '../supply-report.mjs';
+
+const day = '2025-01-08';
+function draft(id, channel='intel') {
+  const url = 'https://news.example.org/'+id;
+  const x = {id,channel,kind:channel==='intel'?'headline':channel,line:'资讯',occurredAt:day,
+    title:'测试',lead:'导语',content:'文'.repeat(500),insight:'解读',source:'研究所',
+    sourceUrl:url,verifiedSources:[url,'https://press.example.org/'+id],
+    imageStatus:'real',imageCredit:'研究所',imageLicenseUrl:'https://news.example.org/license',imageSourceUrl:url+'.jpg'};
+  if (channel==='flash') x.coverMode='runner';
+  if (channel==='classic' || channel==='product') {
+    Object.assign(x,{line:'精选',name:'设备',gist:'说明',occurredAt:'1976-03-08',story:{
+      brandLine:'设备',opening:'简介',chapters:Array.from({length:4},()=>({
+        kicker:'章节',title:'内容',body:'字'.repeat(155),facts:[{label:'甲',value:'A'},{label:'乙',value:'B'}]
+      }))}});
+    if (channel==='product') {
+      x.verifiedSources.push('https://shop.example.org/'+id);
+      Object.assign(x,{line:'科技',market:'美国',state:'在售',occurredAt:day,category:'设备',risk:'注意',gap:'未测',
+        price:{currency:'USD',value:30,type:'零售价'},priceSourceUrl:x.verifiedSources[2],features:['甲','乙','丙'],
+        specs:Array.from({length:4},()=>({label:'参数',value:'A'}))});
+    }
+  }
+  return x;
+}
+async function fixture(t,{quota=10,flash=1,cards=[],articles=[]}={}) {
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'aiva-reserve-'));
+  t.after(()=>fs.rm(root,{recursive:true,force:true}));
+  const write=async (file,value)=>{
+    const name=path.join(root,file);
+    await fs.mkdir(path.dirname(name),{recursive:true});
+    const raw=JSON.stringify(value,null,2)+'\r\n';
+    await fs.writeFile(name,raw);
+    return raw;
+  };
+  await write('data/config/capacity.json',{lines:{'资讯':quota,'精选':1,'科技':1},daily:{flash},weekly:{startup:3}});
+  await write('copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json',{cards,articles,classics:[]});
+  const put=(x,d=day)=>write('data/queue/reserve/'+d+'/'+x.id+'.json',x);
+  const run=(dry=false)=>stageReserve({root,day,dry});
+  return {root,write,put,run,inbox:path.join(root,'data/inbox')};
+}
+test('overproduction cannot fill another line and unreadable live data remains unknown',async t=>{
+  const {root,write}=await fixture(t,{quota:2,cards:[1,2,3].map(i=>({id:'tech-'+i,kind:'product',line:'科技',admittedOn:day}))});
+  await write('data/review/holds/batch.json',{items:[{id:'held'},{id:'tech-1'}]});
+  const r=await supply({day,root,getLive:async()=>{throw Error('offline')}});
+  assert.equal(r.fulfilled,1);assert.equal(r.missing,3);assert.equal(r.liveIds,null);
+  assert.deepEqual(r.heldProducts,['held']);
+  const ok=await supply({day,root,getLive:async()=>new Set(['tech-2'])});
+  assert.deepEqual(ok.liveIds,['tech-2']);assert.equal(ok.awaitingReleaseIds.length,2);
+});
+test('today only, dry run and exact bytes, idempotent, all supported channels',async t=>{
+  const {put,run,inbox}=await fixture(t);
+  await put(draft('yesterday'),'2025-01-07');
+  await put(draft('next'),'2025-01-09');
+  const raw=await put(draft('a'));
+  await put({...draft('b','classic'),occurredAt:'1976'}); await put(draft('c-us','product')); await put(draft('d','flash'));
+  const expected=['a','b','c-us','d'];
+  assert.deepEqual((await run(true)).staged,expected);
+  await assert.rejects(fs.stat(inbox),{code:'ENOENT'});
+  assert.deepEqual((await run()).staged,expected);
+  assert.equal(await fs.readFile(path.join(inbox,day+'-a.json'),'utf8'),raw);
+  assert.deepEqual((await run()).staged,[]);
+});
+test('admitted and in-flight records consume distinct quota slots including flash',async t=>{
+  const {put,run,write}=await fixture(t,{quota:4,flash:2,articles:[
+    {...draft('old'),admittedOn:day},{...draft('oldflash','flash'),admittedOn:day}]});
+  await write('data/inbox/'+day+'-sent.json',draft('sent'));
+  await write('data/inbox/pending-review/'+day+'-pending.json',draft('pending'));
+  await write('data/inbox/'+day+'-sentflash.json',draft('sentflash','flash'));
+  await put(draft('flash','flash'));await put(draft('one'));await put(draft('two'));
+  assert.deepEqual((await run()).staged,['one']);
+  assert.deepEqual((await run()).staged,[]);
+});
+test('runtime, rejected, library and within-batch duplicate evidence cannot re-enter',async t=>{
+  const {put,run,write}=await fixture(t,{cards:[draft('old')]});
+  await write('data/inbox/rejected/2025-01-04-back.json',draft('back'));
+  await write('data/library/reserved.json',draft('reserved'));
+  for(const id of ['back','reserved','old','safe']) await put(draft(id));
+  await put({...draft('new'),imageSourceUrl:draft('old').imageSourceUrl+'?w=700'});
+  await put({...draft('newer'),sourceUrl:draft('back').sourceUrl,verifiedSources:draft('back').verifiedSources});
+  await put({...draft('twin'),imageSourceUrl:draft('safe').imageSourceUrl});
+  assert.deepEqual((await run()).staged,['safe']);
+});
+test('invalid dates, short body, unsupported channels, approval flags and missing rights or price fail closed',async t=>{
+  const {put,run,inbox}=await fixture(t);
+  const bad=[{occurredAt:'2025-01-04'},{occurredAt:'2025-01-09'},{occurredAt:'2024-02-30'},
+    {official:false},{singleSourceOk:true},{approvedBy:'test'},{content:'文'.repeat(499)},
+    {imageCredit:''},{imageLicenseUrl:null},{verifiedSources:[]},{channel:'story'}];
+  for(const [i,patch] of bad.entries())await put({...draft('bad-'+i),...patch});
+  await put({...draft('bad-us','product'),price:null});
+  assert.deepEqual((await run()).staged,[]);
+  await assert.rejects(fs.stat(inbox),{code:'ENOENT'});
+});
+test('five files at most per invocation',async t=>{
+  const {put,run}=await fixture(t);
+  for(let i=0;i<8;i++)await put(draft('item-'+i));
+  assert.equal((await run()).staged.length,5);
+  assert.equal((await run()).staged.length,3);
+});

@@ -20,6 +20,7 @@ const card = id => {
   const sourceUrl='https://manufacturer.com/products/'+id;
   return { channel:'product',id,reviewVersion:'v1',name:'Fixture '+id,gist:'Offline fixture product',source:'Fixture',
     sourceUrl,verifiedSources:[sourceUrl,'https://second-source.com/review','https://third-source.com/notice'],
+    priceSourceUrl:sourceUrl,features:['图像采集','数据导出','触控操作'],
     imageSourceUrl:imageSource(id),imageCredit:'Fixture manufacturer',imageLicenseUrl:licenseUrl,
     category:'智能穿戴',state:'在售',market:'中国大陆',price:originalPrice,risk:'Test only',gap:'Test only',
     story:{brandLine:'Fixture manufacturer',opening:'Test only',chapters:Array.from({length:4},(_,i)=>({
@@ -152,7 +153,7 @@ const stems={
   'third-source.com':'技术测量团队提供独立实验分析，解释有效负荷、标准指标、结果限制与条件。'
 };
 dns.lookup=async host => { if(!stems[host]) throw Error('unexpected source '+host); return [{address:'8.8.8.8',family:4}]; };
-https.get=(url,opts,cb)=>{ if(!stems[url.hostname] || url.pathname.startsWith('/media/')) throw Error('unexpected image download');
+https.get=(url,opts,cb)=>{ if(!stems[url.hostname] || (url.pathname.startsWith('/media/') && url.pathname!=='/media/terms')) throw Error('unexpected image download');
  const stream=Readable.from([Buffer.from('<article>'+stems[url.hostname].repeat(15)+url.pathname+'</article>')]);
  stream.statusCode=200;stream.headers={'content-type':'text/html; charset=utf-8'};cb(stream);return new EventEmitter(); };
 syncBuiltinESMExports();

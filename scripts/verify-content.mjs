@@ -23,13 +23,15 @@ const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const text = v => typeof v === 'string' && Boolean(v.trim());
 const fields = ['cards', 'articles', 'classics'];
 
-// 门槛条数统一从 data/config/capacity.json 取（只影响「要几条来源」，不放开其它校验）
+// 选题配额不能降低正式成稿门槛。
 const capacityLimits = (() => {
   try {
     return JSON.parse(readFileSync(path.join(repo, 'data', 'config', 'capacity.json'), 'utf8'))?.limits ?? {};
   } catch { return {}; }
 })();
 export const minSourcesFor = (channel) => {
+  if (channel === 'product') return 3;
+  if (channel === 'intel') return 2;
   if (channel === 'classic') return 1;
   if (channel === 'flash') return 1;
   const n = capacityLimits?.minSources?.[channel];
@@ -227,6 +229,10 @@ async function probe(input) {
       else if (encoding === 'br') bytes = brotliDecompressSync(bytes, options);
       else if (encoding && encoding !== 'identity') return failed('unreadable', status, '不支持该压缩格式');
       const ct = String(response.headers['content-type'] ?? '');
+      // 许可条款可能是 PDF。只确认文件可取，不能把它算成已读的新闻来源。
+      if (/^application\/pdf(?:;|$)/i.test(ct) && bytes.subarray(0, 5).toString() === '%PDF-') {
+        return { ...failed('unreadable', status, 'PDF 需单独核阅许可条款'), pdf: true };
+      }
       if (!/^(?:text\/(?:html|plain)|application\/xhtml\+xml)(?:;|$)/i.test(ct)) {
         return failed('unreadable', status, `不能在纯 Node 验证此响应正文：${ct || '无 Content-Type'}`);
       }
@@ -281,9 +287,14 @@ function nearCopy(left, right) {
 const stringsFrom = value => Array.isArray(value)
   ? value.map(item => text(item) ? item : object(item) ? item.url : null).filter(text) : [];
 
-export async function sources(entry, { probeSource = probe, cache = new Map(), min = 3 } = {}) {
-  const candidates = [entry.sourceUrl, entry.primaryUrl, ...stringsFrom(entry.verifiedSources),
-    ...stringsFrom(entry.sourceUrls), ...stringsFrom(entry.sources)].filter(text);
+const sourceLinks = entry => [entry.sourceUrl, entry.primaryUrl, ...stringsFrom(entry.verifiedSources),
+  ...stringsFrom(entry.referenceUrls), ...stringsFrom(entry.sourceUrls), ...stringsFrom(entry.sources)].filter(text);
+
+export async function sources(entry, { probeSource = probe, cache = new Map(), min = minSourcesFor(entry.channel),
+  newProduct = false } = {}) {
+  if (newProduct || entry.channel === 'product') min = Math.max(3, min);
+  else if (entry.channel === 'intel') min = Math.max(2, min);
+  const candidates = sourceLinks(entry);
   const unique = new Map();
   const results = [];
   for (const source of new Set(candidates)) {
@@ -309,6 +320,21 @@ export async function sources(entry, { probeSource = probe, cache = new Map(), m
         if (!duplicateOf) accepted.push({ ...details, input, normalized, hash, assetLinks });
       }
       results.push({ input, ...details, ...(duplicateOf ? { result: 'same-article', duplicateOf } : {}) });
+    }
+  }
+  if (newProduct) {
+    // 额外读取价格与授权依据，不能用两者凑齐三篇来源。
+    for (const key of ['priceSourceUrl', 'imageLicenseUrl']) {
+      const u = normalizeUrl(entry[key]);
+      const fail = reason => ({ pass: false, distinctReadable: accepted.length, required: min, urls: results, reason: key + ' ' + reason });
+      if (u?.protocol !== 'https:') return fail('必须为 HTTPS 链接');
+      if (!cache.has(u.href)) cache.set(u.href, probeSource(u));
+      const page = await cache.get(u.href);
+      const final = normalizeUrl(page.finalUrl);
+      if (page.result !== 'pass' && !(key === 'imageLicenseUrl' && page.pdf)) return fail('依据不可读');
+      if (final?.protocol !== 'https:' || !sameSite(u, final)) return fail('未能确认跳转后的依据站点');
+      if (key === 'imageLicenseUrl' && accepted.some(a => a.finalUrl === final.href || a.canonical === final.href))
+        return fail('不可用产品来源页代替授权页');
     }
   }
   if (entry.imageStatus === 'official-render') {
@@ -382,14 +408,61 @@ function hasChapters(entry, factCount) {
 const hasSpecs = entry => Array.isArray(entry.specs) && entry.specs.length >= 4 && entry.specs.length <= 8 &&
   entry.specs.every(spec => object(spec) && text(spec.label) && text(spec.value));
 
-export function schema(entry, type) {
+const evidenceKey = url => normalizeUrl(url)?.href.replace(/\/$/, '');
+const distinctLinks = entry => new Set(sourceLinks(entry).map(evidenceKey).filter(Boolean));
+const charCount = s => [...s.replace(/[\s\p{Cf}]/gu, '')].length;
+export const intelLength = content => charCount(String(content ?? '').replace(/[#>*\x60\-\[\]()]/g, ''));
+
+/** 只检查新产品的字段，不发请求、不推定授权或判级。实读与审核另行执行。 */
+export function productEvidenceIssues(entry) {
+  if (!object(entry)) return ['产品稿必须为对象'];
+  const issues = [];
+  for (const field of ['name', 'gist', 'source', 'imageCredit']) {
+    if (!text(entry[field])) issues.push('缺少 ' + field);
+  }
+  const features = Array.isArray(entry.features) ? entry.features.filter(text).map(s => s.trim()) : [];
+  if (new Set(features).size < 3) issues.push('features：至少三条不同的功能说明');
+  if (!hasSpecs(entry)) issues.push('specs：4–8 条非空规格');
+  if (!hasChapters(entry, 2)) issues.push('story：四章，每章恰有两条非空 facts');
+  else if (charCount(entry.story.chapters.map(ch => ch.body).join('')) < 600) issues.push('产品四章正文不足 600 字');
+  const p = entry.price;
+  if (!object(p) || !Number.isFinite(p.value) || p.value <= 0 || typeof p.currency !== 'string' ||
+      !/^[A-Z]{3}$/.test(p.currency)) issues.push('price：必须有正数 value 和三位 currency');
+  const primary = normalizeUrl(entry.sourceUrl);
+  const price = normalizeUrl(entry.priceSourceUrl);
+  if (!primary) issues.push('缺少有效 sourceUrl');
+  if (price?.protocol !== 'https:' || !primary || !sameSite(primary, price))
+    issues.push('priceSourceUrl：需与厂商主来源同站的 HTTPS 官方价页');
+  const links = distinctLinks(entry);
+  if (links.size < minSourcesFor('product')) issues.push('产品来源不足 3 条');
+  if (normalizeUrl(entry.imageSourceUrl)?.protocol !== 'https:') issues.push('缺少 HTTPS imageSourceUrl');
+  const license = evidenceKey(entry.imageLicenseUrl);
+  if (normalizeUrl(entry.imageLicenseUrl)?.protocol !== 'https:' || links.has(license) ||
+      license === evidenceKey(entry.imageSourceUrl) || license === evidenceKey(entry.priceSourceUrl))
+    issues.push('imageLicenseUrl：需独立授权页，不能以产品、价格或图片链接代替');
+  return issues;
+}
+
+export function intelEvidenceIssues(entry) {
+  const issues = [];
+  if (intelLength(entry.content) < 500) issues.push('情报正文不足 500 字');
+  if (distinctLinks(entry).size < minSourcesFor('intel')) issues.push('情报独立来源不足 2 条');
+  return issues;
+}
+
+export function schema(entry, type, { newProduct = type === 'product' && entry.channel === 'product',
+  newIntel = type === 'article' && entry.channel === 'intel' && !entry.locales } = {}) {
   const missing = [];
   if (type === 'product') {
-    if (!hasChapters(entry, 2)) missing.push('story：四章，每章恰有两条非空 facts');
-    if (!hasSpecs(entry)) missing.push('specs：4–8 条非空规格');
-    const p = entry.price;
-    if (!(Object.hasOwn(entry, 'price') && (p === null || (object(p) && Number.isFinite(p.value) &&
-      /^[A-Z]{3}$/.test(typeof p.currency === 'string' ? p.currency : ''))))) missing.push('price：显式 null 或含数字 value、三位 currency');
+    if (newProduct) missing.push(...productEvidenceIssues(entry));
+    else {
+      // 历史卡补文不追溯要求补齐价格与授权字段。
+      if (!hasChapters(entry, 2)) missing.push('story：四章，每章恰有两条非空 facts');
+      if (!hasSpecs(entry)) missing.push('specs：4–8 条非空规格');
+      const p = entry.price;
+      if (!(Object.hasOwn(entry, 'price') && (p === null || (object(p) && Number.isFinite(p.value) &&
+        /^[A-Z]{3}$/.test(typeof p.currency === 'string' ? p.currency : ''))))) missing.push('price：显式 null 或含数字 value、三位 currency');
+    }
     const region = markets.get(entry.market);
     if (!region || !text(entry.id) || !entry.id.endsWith('-' + region)) missing.push(`market 与 id 地区后缀不一致（market=${entry.market ?? '缺失'}；期望=${region ?? '未知'}）`);
   } else if (type === 'classic') {
@@ -399,6 +472,7 @@ export function schema(entry, type) {
   } else if (type === 'flash' && entry.channel === 'flash') {
     missing.push(...flashIntakeIssues(entry));
   } else if (type === 'flash' || type === 'article') {
+    if (newIntel) missing.push(...intelEvidenceIssues(entry));
     const locale = entry.locales?.zh ?? entry.locales?.en;
     const event = text(entry.content) || text(entry.event) || (Array.isArray(locale?.body) && locale.body.some(block => text(block?.text)));
     const day = entry.occurredAt;
@@ -442,13 +516,10 @@ async function main() {
     const type = category(entry, target);
     const product = type === 'product' && (entry.channel === 'product' || target?.kind === 'product' ||
       (entry.channel === 'intel' && entry.kind === 'product' && !entry.title && !entry.content));
-    // 资讯稿统一按 2 条独立可读来源判定（官方稿本身就是一手的，稿库 A 级也是这个口径）
-    // 其余频道按 capacity.json 的 minSources 来：产品卡 2 条（官方页 + 1 条媒体/零售页）就够，
-    // 原来这里硬写 3 条，等于所有产品卡必被退回。
-    const minSources = (effective.official === true || effective.singleSourceOk === true) ? 1
-      : effective.channel === 'intel' ? 2 : minSourcesFor(effective.channel);
-    const [A, B] = await Promise.all([sources(effective, { cache, min: minSources }), image(effective, root, { product, productImages })]);
-    const C = schema(effective, type);
+    const newProduct = type === 'product' && !target;
+    const newIntel = type === 'article' && effective.channel === 'intel' && !target;
+    const [A, B] = await Promise.all([sources(effective, { cache, newProduct }), image(effective, root, { product, productImages })]);
+    const C = schema(effective, type, { newProduct, newIntel });
     const D = dedupe(entry, targets, seen);
     if (text(entry.id)) seen.add(entry.id);
     const gates = { A, B, C, D };

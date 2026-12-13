@@ -50,7 +50,7 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     assert.equal(report.accepted, 2);
     assert.equal(report.rejected, 7);
     assert.match(report.rejectedDetail.find(x => x.id === tooShortFlash.id).reason, /79 字，少于 80/);
-    assert.match(report.rejectedDetail.find(x => x.id === tooFew.id).reason,/至少 3 条/);
+    assert.match(report.rejectedDetail.find(x => x.id === tooFew.id).reason,/至少 2 条/);
     assert.match(report.rejectedDetail.find(x => x.id === badKind.id).reason,/kind 与频道不匹配/);
     assert.match(report.rejectedDetail.find(x => x.id === badFlashKind.id).reason,/kind 与频道不匹配/);
     assert.match(report.rejectedDetail.find(x => x.id === badImage.id).reason,/站内图/);
