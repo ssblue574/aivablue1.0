@@ -33,7 +33,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 0,
+      "review": 5,
       "blocked": 0,
       "deferred": 0
     }
@@ -5119,5 +5119,96 @@
       ]
     }
   ],
-  "repairs": []
+  "repairs": [
+    {
+      "id": "apple-airpods-pro-3-us",
+      "file": "repairs/apple-airpods-pro-3-us/features-audio.json",
+      "blob": "4c3151f0a650cdae5ce87311dea0b071f605d75f",
+      "ref": "a5f1ccc25598216c476d4950f3a086cf2edab33e",
+      "day": "2026-12-13",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "美版 AirPods Pro 3 支持主动降噪、自适应音频和通透模式，运动时可感测心率。见购买页产品对比栏。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/shop/buy-airpods/airpods-pro-3",
+        "quote": "Adaptive Audio and Transparency"
+      }
+    },
+    {
+      "id": "apple-pencil-pro-mx2d3-us",
+      "file": "repairs/apple-pencil-pro-mx2d3-us/features-gestures.json",
+      "blob": "06a9149fb80fcf1659df31eaaec7d3a6c74ded4b",
+      "ref": "a5f1ccc25598216c476d4950f3a086cf2edab33e",
+      "day": "2026-12-13",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "轻捏笔杆可调出工具面板，旋转笔杆能调整异形笔刷方向，轻捏或轻点两下时有触觉反馈。见产品概览。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/shop/product/mx2d3am/a/apple-pencil-pro",
+        "quote": "Apple Pencil Pro can sense when you squeeze it and brings up a new palette"
+      }
+    },
+    {
+      "id": "huawei-watch-gt6-46mm-cn",
+      "file": "repairs/huawei-watch-gt6-46mm-cn/features-connectivity.json",
+      "blob": "dfa8d56154c81a2c096198316df204ebd3c69da0",
+      "ref": "a5f1ccc25598216c476d4950f3a086cf2edab33e",
+      "day": "2026-12-13",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "46 mm 版支持 NFC、蓝牙 6.0 双模连接和 GPS 双频定位，另可用北斗定位。依据为规格页的数据连接一节。"
+      },
+      "evidence": {
+        "url": "https://consumer.huawei.com/cn/wearables/watch-gt6/specs/",
+        "quote": "2.4 GHz，支持 BT 6.0、BR + BLE"
+      }
+    },
+    {
+      "id": "kobo-libra-colour-us",
+      "file": "repairs/kobo-libra-colour-us/features-annotations.json",
+      "blob": "1c357cfe2de0a0ae4c60d5f20a32a8e388c4ddc4",
+      "ref": "a5f1ccc25598216c476d4950f3a086cf2edab33e",
+      "day": "2026-12-13",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "搭配另购的 Kobo Stylus 2，可给电子书做彩色批注、划线高亮和在内置笔记本中手写记录。笔记本可备份至 Kobo Cloud。"
+      },
+      "evidence": {
+        "url": "https://ereader.kobo.com/en-us/products/kobo-libra-colour",
+        "quote": "you can mark up and highlight your eBooks in color"
+      }
+    },
+    {
+      "id": "xbox-adaptive-controller-us",
+      "file": "repairs/xbox-adaptive-controller-us/features-controls.json",
+      "blob": "a6980b4287a439080cc3562dff0f22a592bb8487",
+      "ref": "a5f1ccc25598216c476d4950f3a086cf2edab33e",
+      "day": "2026-12-13",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "通过 3.5 毫米接口和 USB 连接另购的辅助开关或摇杆，在 Xbox 配件应用中重映射按键，并可用手柄上的配置键快速切换三组设置。"
+      },
+      "evidence": {
+        "url": "https://www.microsoft.com/en-US/p/xbox-adaptive-controller/8NSDBHZ1N3D8/",
+        "quote": "Create multiple controller profiles in the app and instantly switch between three of them"
+      }
+    }
+  ]
 }
