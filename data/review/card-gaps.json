@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 13,
+      "review": 21,
       "blocked": 0,
       "deferred": 0
     }
@@ -5236,6 +5236,21 @@
       }
     },
     {
+      "id": "canon-eos-r5-mark-ii-body-us",
+      "file": "repairs/canon-eos-r5-mark-ii-body-us/store-us.json",
+      "blob": "ccf740b0008be95a91d8e0ae2d9723d479bd4622",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://www.usa.canon.com/shop/p/eos-r5-mark-ii",
+        "quote": "EOS R5 Mark II Body"
+      },
+      "targetHash": "28394d8f8ac0a06743a48ba99b8994460e02e1c9dcced1b4bcec1be1ccd6007c",
+      "reason": "官网未找到所引原文"
+    },
+    {
       "id": "huawei-watch-gt6-46mm-cn",
       "file": "repairs/huawei-watch-gt6-46mm-cn/features-connectivity.json",
       "blob": "dfa8d56154c81a2c096198316df204ebd3c69da0",
@@ -5269,6 +5284,132 @@
       "evidence": {
         "url": "https://ereader.kobo.com/en-us/products/kobo-libra-colour",
         "quote": "you can mark up and highlight your eBooks in color"
+      }
+    },
+    {
+      "id": "milestone_2001_30",
+      "file": "repairs/milestone_2001_30/apple-ipod.json",
+      "blob": "d5bfed76f9163d8b2362f523e464516e86a07048",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "苹果于 2001 年 10 月 23 日发布初代 iPod，公告说明可存放至多 1000 首 CD 音质歌曲。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+        "quote": "Apple® today introduced iPod™"
+      }
+    },
+    {
+      "id": "milestone_2003_33",
+      "file": "repairs/milestone_2003_33/itunes-launch.json",
+      "blob": "e2ac61e88d7204503668a95728c45701ad40a2b2",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "苹果于 2003 年 4 月 28 日推出 iTunes Music Store。原文可核首发名称和日期。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/",
+        "quote": "Apple® today launched the iTunes® Music Store"
+      }
+    },
+    {
+      "id": "milestone_2008_42",
+      "file": "repairs/milestone_2008_42/macbook-air.json",
+      "blob": "ee0bbbb9f59fc666a509a807f334cf797d5771b7",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "2008 年 1 月 15 日，苹果在旧金山 Macworld 发布初代 MacBook Air。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/",
+        "quote": "Apple® today unveiled MacBook® Air"
+      }
+    },
+    {
+      "id": "milestone_2015_52",
+      "file": "repairs/milestone_2015_52/watch-sale.json",
+      "blob": "a7c75a9140f17b238c967ad664857b7eca0ececd",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "苹果公告确认首批 Apple Watch 于 2015 年 4 月 24 日在中国等九个市场开售。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/",
+        "quote": "will be available on Friday, April 24"
+      }
+    },
+    {
+      "id": "milestone_2020_57",
+      "file": "repairs/milestone_2020_57/ps-launch.json",
+      "blob": "ca810c77bca2040e254714c1f370a0f21b818c6e",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "索尼互动娱乐负责人在官方博客确认 PS5 于 2020 年 11 月分地区开售。此文不证明销量排名。"
+      },
+      "evidence": {
+        "url": "https://blog.playstation.com/2020/11/11/the-dawn-of-a-new-generation-ps5-is-almost-here/",
+        "quote": "the PS5 is now launching"
+      }
+    },
+    {
+      "id": "milestone_2022_59",
+      "file": "repairs/milestone_2022_59/chatgpt-release.json",
+      "blob": "d88201fda2b291c22b1cf4c7df41e0057b65ad6a",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "OpenAI 于 2022 年 11 月 30 日发布 ChatGPT 研究预览版。该公告可核日期和对话功能，未证明增长排名。"
+      },
+      "evidence": {
+        "url": "https://openai.com/index/chatgpt/",
+        "quote": "Today’s research release of ChatGPT"
+      }
+    },
+    {
+      "id": "milestone_2023_60",
+      "file": "repairs/milestone_2023_60/vision-us.json",
+      "blob": "22ed8c981e00abb183c5707ff01e0f95b50ec089",
+      "ref": "0e6a02942a673abf1bf8246e0fa071abba388f94",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "按卡内年份 2024 核对美国首售。苹果公告列明美国上市日为 2024 年 2 月 2 日，区别于 2023 年首次展示。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/",
+        "quote": "Apple Vision Pro will be available beginning Friday, February 2"
       }
     },
     {
