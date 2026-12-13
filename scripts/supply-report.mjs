@@ -8,6 +8,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const home=fileURLToPath(new URL('../',import.meta.url));
+import {createHash} from 'node:crypto';
+export function rehearsalStatus(result,day,id,bytes){
+  if(result?.day!==day||!result.hashes||result.hashes[id]!==createHash('sha256').update(bytes).digest('hex'))return 'untested';
+  if(result.failed?.some(x=>x.id===id))return 'failed';
+  return result.passed?.includes(id)?'passed':'untested';
+}
 const runtime='copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json';
 const unique=a=>[...new Set(a)].sort();
 const lanes={product:'产品',intel:'前沿资讯',startup:'初创雷达',flash:'发布快讯',classic:'精选'};
@@ -104,9 +110,15 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const tomorrow=new Date(Date.parse(day)+86400000).toISOString().slice(0,10);
   const preview=await stageReserve({root,day:tomorrow,dry:true,previewAll:true});
   const available=new Set(preview.staged);
+  const rehearsal=await get(path.join(data,'queue/rehearsals',tomorrow+'.json'));
+  const outcomes={passed:[],failed:[],untested:[]};
   for (const p of await files(path.join(data,'queue/reserve',tomorrow))) {
     const x=await get(p).catch(()=>null);
-    if(available.has(x?.id) && !all.has(x.id) && !inFlight.includes(x.id) && !held.includes(x.id))next.push(x);
+    if(available.has(x?.id) && !all.has(x.id) && !inFlight.includes(x.id) && !held.includes(x.id)){
+      const state=rehearsalStatus(rehearsal,tomorrow,x.id,await fs.readFile(p));
+      outcomes[state].push(x.id);
+      if(state!=='failed')next.push(x);
+    }
   }
   const lines={};
   let totalAdmitted=0;
@@ -145,7 +157,11 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
       admitted:matches(actual),waiting:matches(inFlight),held:matches(held),
       live:live?batch.filter(id=>actual.includes(id)&&live.has(id)).length:null};
   });
-  const inventory={day:tomorrow,eligibleIds:unique(next.map(x=>x.id)),skipped:preview.skipped,
+  for(const [k,c] of Object.entries(progress.channels)){
+    c.rehearsed=next.filter(x=>laneOf(x)===k&&outcomes.passed.includes(x.id)).length;
+    c.verifiedReserveGap=Math.max(0,c.target-c.rehearsed);
+  }
+  const inventory={day:tomorrow,rehearsal:outcomes,checkedAt:rehearsal?.checkedAt??null,eligibleIds:unique(next.map(x=>x.id)),skipped:preview.skipped,
     stalledIds:unique(inFlight.filter(id=>stalled.has(id)))};
   return {day,policy:'quality-first',...progress,inventory,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash},
@@ -169,7 +185,8 @@ export function dashboard(r) {
     ...Object.values(r.channels).map(c=>'| '+[c.label,c.target,c.admitted,c.visible??'未核实',
       c.pendingRelease??'未核实',c.gap,c.waiting,c.stalled,c.writeNow,c.nextDayDrafts,c.reserveGap].join(' | ')+' |'),
     '',r.priority.length?'优先补稿顺序为 '+r.priority.map(k=>r.channels[k].label).join('、')+'。':'五栏入库数量均已达标，优质稿继续接收。',
-    '',r.inventory.day+' 共有 '+r.inventory.eligibleIds.length+' 篇备稿通过格式、去重及时效预检，另有 '+r.inventory.skipped.length+' 篇未通过预检。来源可读性和实图需在入库时再核。','',
+    '',r.inventory.day+' 备稿中，'+(r.inventory.rehearsal?.passed.length??0)+' 篇通过实图和来源预演，'+(r.inventory.rehearsal?.failed.length??0)+' 篇预演失败，'+(r.inventory.rehearsal?.untested.length??0)+' 篇尚待预演，另有 '+r.inventory.skipped.length+' 篇未通过静态预检。失败稿不抵扣缺口。','',
+    '按实际预演通过量还需准备 '+Object.values(r.channels).map(c=>c.label+' '+(c.verifiedReserveGap??'待查')).join('、')+'。','',
     '同一 ID 只计一次。投稿、备稿和在途均未计入实际入库。滞留稿保留重试，采编同步找替补。各栏缺口分别统计。',''];
   if(mix.balanceToday){
     out.push('## 产品选题','',

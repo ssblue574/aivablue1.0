@@ -8,6 +8,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {stageReserve} from './stage-reserve.mjs';
+import {createHash} from 'node:crypto';
 const home=fileURLToPath(new URL('../',import.meta.url));
 const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
 const lanes={product:'产品',intel:'前沿资讯',startup:'初创雷达',flash:'发布快讯',classic:'精选'};
@@ -23,7 +24,7 @@ async function run(cwd,script){
 export async function preview({root=home,day=new Date(Date.now()+32*3600000).toISOString().slice(0,10),execute=run}={}){
   const plan=await stageReserve({root,day,dry:true,previewAll:true});
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'aiva-rehearsal-'));
-  const rows=[];
+  const rows=[],hashes={};
   try{
     const inbox=path.join(dir,'data/inbox');
     await fs.mkdir(inbox,{recursive:true});
@@ -37,6 +38,7 @@ export async function preview({root=home,day=new Date(Date.now()+32*3600000).toI
         const f=path.join(root,'data/queue/reserve',day,id+'.json');
         const file=day+'-'+id+'.json';
         const x=await read(f);
+        hashes[id]=createHash('sha256').update(await fs.readFile(f)).digest('hex');
         rows.push({id,channel:x.channel,file});
         await fs.copyFile(f,path.join(inbox,file),fs.constants.COPYFILE_EXCL);
       }
@@ -64,7 +66,7 @@ export async function preview({root=home,day=new Date(Date.now()+32*3600000).toI
       const group=rows.filter(x=>x.channel===k);
       return [k,{eligible:group.length,passed:group.filter(x=>x.passed).length}];
     }));
-    return {day,counts,failed:rows.filter(x=>!x.passed),skipped:plan.skipped,
+    return {day,counts,hashes,failed:rows.filter(x=>!x.passed),skipped:plan.skipped,
       passed:rows.filter(x=>x.passed).map(x=>x.id)};
   }finally{
     if(path.dirname(dir)===path.resolve(os.tmpdir())&&/^aiva-rehearsal-[\da-z]+$/i.test(path.basename(dir)))
@@ -73,8 +75,15 @@ export async function preview({root=home,day=new Date(Date.now()+32*3600000).toI
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   const result=await preview();
+  if(process.argv.includes('--report')){
+    const dir=path.join(home,'data/queue/rehearsals');
+    await fs.mkdir(dir,{recursive:true});
+    await fs.writeFile(path.join(dir,result.day+'.json'),JSON.stringify({
+      ...result,checkedAt:new Date().toISOString(),run:process.env.GITHUB_RUN_ID??null
+    },null,2)+'\n');
+  }
   console.log('rehearsal-result',JSON.stringify(result));
-  const table=['### '+result.day+' 备稿预演（不写入主库，不计实际产出）',
+  const table=['### '+result.day+' 备稿预演（只登记核验结果，不计实际产出）',
     '| 栏目 | 可送审 | 通过实图及合并预演 |','|---|---:|---:|',
     ...Object.entries(result.counts).map(([k,c])=>'| '+lanes[k]+' | '+c.eligible+' | '+c.passed+' |'),
     '', '未通过 '+result.failed.length+'，静态预检跳过 '+result.skipped.length+'。请查日志逐项补替代稿。'];

@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { reconcile,dashboard } from '../supply-report.mjs';
+import {rehearsalStatus} from '../supply-report.mjs';
+import {createHash} from 'node:crypto';
+test('预演结论只用于同日、同一ID、相同字节的备稿，缺记录不算通过',()=>{
+ const day='2026-12-14',x=Buffer.from('test'),hash=createHash('sha256').update(x).digest('hex');
+ const r={day,hashes:{a:hash,b:hash},passed:['a'],failed:[{id:'b'}]};
+ assert.equal(rehearsalStatus(r,day,'a',x),'passed');
+ assert.equal(rehearsalStatus(r,day,'b',x),'failed');
+ assert.equal(rehearsalStatus(r,day,'b',Buffer.from('changed')),'untested');
+ assert.equal(rehearsalStatus(r,'2026-12-15','a',x),'untested');
+ assert.equal(rehearsalStatus(null,day,'a',x),'untested');
+});
 import { probeWithRetry } from '../verify-content.mjs';
 import { runnerProductCoverIssue } from '../runner-product-cover.mjs';
 const cfg=JSON.parse(await readFile(new URL('../../data/config/capacity.json',import.meta.url),'utf8'));
