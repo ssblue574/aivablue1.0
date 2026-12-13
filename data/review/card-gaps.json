@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 21,
+      "review": 29,
       "blocked": 0,
       "deferred": 0
     }
@@ -5149,6 +5149,54 @@
       }
     },
     {
+      "id": "apple-ipad-mini-a20-pro-us",
+      "file": "repairs/apple-ipad-mini-a20-pro-us/price-cn-midnight.json",
+      "blob": "0d12580f6eda460ba7213b4840ac3e87879e01c4",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "chinaPrice",
+        "note": "2026-12-14 核对苹果中国大陆直营页 MJ6F4CH/A。iPad mini A20 Pro 午夜色、128GB、标准玻璃、无线局域网机型标价人民币 5499 元，对应美国起售配置。页面同时列有其他容量与蜂窝版，需按此规格单独核价。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-mini/mj6f4ch/a",
+        "quote": "进行 FaceTime 视频通话。 RMB 5,499"
+      }
+    },
+    {
+      "id": "apple-ipad-mini-a20-pro-us",
+      "file": "repairs/apple-ipad-mini-a20-pro-us/store-cn-midnight.json",
+      "blob": "bb769880dfa427207602d54fae2089b5e75f50d7",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/buy-ipad/ipad-mini/mj6f4ch/a",
+        "quote": "128GB A20 Pro"
+      },
+      "targetHash": "8b67581599eba0a4ac1ef33782304015a81c79be06dcfe77aafde40c8b576e34",
+      "reason": "未找到唯一的厂商同型号 Product 数据"
+    },
+    {
+      "id": "apple-ipad-mini-a20-pro-us",
+      "file": "repairs/apple-ipad-mini-a20-pro-us/store-us-midnight.json",
+      "blob": "3f97a9a5be7cc4d9f7076fd12509b18672b8aa14",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://www.apple.com/shop/buy-ipad/ipad-mini/128gb-midnight-wifi-standard-glass",
+        "quote": "128GB A20 Pro"
+      },
+      "targetHash": "8b67581599eba0a4ac1ef33782304015a81c79be06dcfe77aafde40c8b576e34",
+      "reason": "未找到唯一的厂商同型号 Product 数据"
+    },
+    {
       "id": "apple-pencil-pro-mx2d3-us",
       "file": "repairs/apple-pencil-pro-mx2d3-us/features-gestures.json",
       "blob": "06a9149fb80fcf1659df31eaaec7d3a6c74ded4b",
@@ -5251,6 +5299,24 @@
       "reason": "官网未找到所引原文"
     },
     {
+      "id": "china-hiaf-acceptance-2026-12-09",
+      "file": "repairs/china-hiaf-acceptance-2026-12-09/image-license-source.json",
+      "blob": "be6de6e0cdc1f0cca1611ad8a965e7b19477d010",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "AAPPS Bulletin 原论文图 1 为 2022 年 8 月 HIAF 工地航拍，图注未另列权利限制。文末许可涵盖无另行声明的插图。按 CC BY 4.0 注明作者、来源、许可和改动，勿标作验收现场。"
+      },
+      "evidence": {
+        "url": "https://link.springer.com/article/10.1007/s43673-022-00064-1",
+        "quote": "This article is licensed under a Creative Commons Attribution 4.0 International License"
+      }
+    },
+    {
       "id": "huawei-watch-gt6-46mm-cn",
       "file": "repairs/huawei-watch-gt6-46mm-cn/features-connectivity.json",
       "blob": "dfa8d56154c81a2c096198316df204ebd3c69da0",
@@ -5284,6 +5350,42 @@
       "evidence": {
         "url": "https://ereader.kobo.com/en-us/products/kobo-libra-colour",
         "quote": "you can mark up and highlight your eBooks in color"
+      }
+    },
+    {
+      "id": "korea-6g-vision-fest-three-city-demo-2026-12-09",
+      "file": "repairs/korea-6g-vision-fest-three-city-demo-2026-12-09/image-license-source.json",
+      "blob": "9218eaacb06915be5fe2bf2d44b345638546908f",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "松岛会展中心原图由 dongil0324 以 CC0 1.0 发布。保留原作者和出处，作为场馆资料图。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Songdo_convensia.jpg",
+        "quote": "CC0 1.0 Universal Public Domain Dedication"
+      }
+    },
+    {
+      "id": "l1544-benzonitrile-green-bank-2026-12-09",
+      "file": "repairs/l1544-benzonitrile-green-bank-2026-12-09/image-license-source.json",
+      "blob": "b63fa01f491dece83f61b63d0bc59b5c6c02cbb6",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "绿岸望远镜文件页列出 NRAO/AUI/NSF 署名及 CC BY 4.0 许可。清晰标注机构、来源、许可与改动，不暗示机构背书。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope_NRAO.jpg",
+        "quote": "Creative Commons Attribution 4.0 International License"
       }
     },
     {
@@ -5464,6 +5566,42 @@
       "evidence": {
         "url": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
         "quote": "本社：千葉県袖ケ浦市"
+      }
+    },
+    {
+      "id": "rapidus-dream-digital-twin-2026-12-09",
+      "file": "repairs/rapidus-dream-digital-twin-2026-12-09/image-license-source.json",
+      "blob": "0f41fe4f6a9152ac25ccd8f2b18f845efd777e98",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "Rapidus 在建厂房原图由どういたしまして发布，CC BY-SA 4.0。使用时注明作者、来源、许可和改动，改编须按相同方式共享。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Rapidus_factory_under_construction.jpg",
+        "quote": "Attribution-Share Alike 4.0 International"
+      }
+    },
+    {
+      "id": "semi-equipment-forecast-tokyo-2026-12-09",
+      "file": "repairs/semi-equipment-forecast-tokyo-2026-12-09/image-license-source.json",
+      "blob": "0571a8840bf99b6b271e19dadb4ac700c43443a3",
+      "ref": "9611bef39b156bd012ebedb07c145bb3878e9d0c",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "东京国际展示场会议楼原图作者 Daniel Dobkin，CC BY-SA 4.0。需注明作者、来源、许可和改动，改编须按相同方式共享。该图仅展示场馆。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Big_Sight_conference_center.jpg",
+        "quote": "Attribution-Share Alike 4.0 International"
       }
     },
     {
