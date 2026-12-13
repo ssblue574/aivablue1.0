@@ -1,0 +1,93 @@
+{
+  "id": "classic-canadarm-first-deployment-19811113",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "太空机械臂没有手指，靠什么抓住货物？",
+  "gist": "加拿大臂用金属丝套住专门设计的抓取接口。",
+  "source": "加拿大航天局、美国航空航天局",
+  "sourceUrl": "https://www.asc-csa.gc.ca/eng/canadarm/flight.asp",
+  "verifiedSources": [
+    "https://www.asc-csa.gc.ca/eng/canadarm/flight.asp",
+    "https://www.asc-csa.gc.ca/eng/canadarm/about.asp",
+    "https://www.nasa.gov/mission/sts-2/"
+  ],
+  "occurredAt": "1981-11-13",
+  "category": "空间机器人",
+  "risk": "第一代机械臂需要配套抓取接口，不能随意夹持任意形状的物体。",
+  "gap": "日期为首次在轨展开。配图是发现号后续任务拍摄的同代末端执行器。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Canadarm_1_End_Effector_-_side_view.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Canadarm_1_End_Effector_-_side_view.jpg",
+  "imageCredit": "NASA / STS51A-34-004，发现号上第一代 Canadarm 末端及腕部摄像机，Wikimedia Commons 标注为美国公有领域，历史报道用图。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Canadarm_1_End_Effector_-_side_view.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "Canadarm · 航天飞机遥控机械臂",
+    "opening": "坐在驾驶舱里，要把一件货物从舱外拿回来，最难判断的是最后那一点距离。机械臂已经伸到了，看得清它抓住了哪里吗？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "晚了一天才伸出的手臂",
+        "body": "1981 年 11 月 12 日，哥伦比亚号带着加拿大研制的机械臂升空。第二天，驾驶员理查德·特鲁利才第一次把它从货舱里展开。由于一个燃料电池出现故障，原定五天的飞行大幅缩短，机组仍完成了这套遥控机械臂的首次在轨测试。",
+        "facts": [
+          {
+            "label": "任务",
+            "value": "STS-2"
+          },
+          {
+            "label": "首次在轨展开",
+            "value": "1981 年 11 月 13 日"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "先把手和把手一起设计",
+        "body": "它的肩、肘和腕都能转动，末端却和人的手掌很不一样。工程师在机械臂末端装上金属丝套索，另一边则给要抓的物体配上专门的抓取接口。这样一来，哪怕货物外形各异，操作员最后要对准的仍是一个熟悉的目标。",
+        "facts": [
+          {
+            "label": "活动部位",
+            "value": "肩、肘、腕"
+          },
+          {
+            "label": "末端机构",
+            "value": "金属丝套索"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "把眼睛装到手腕旁边",
+        "body": "从驾驶舱向外看，手臂本身就可能遮住目标。工程师在肘部和腕部加了摄像机，方便机组从近处查看航天飞机和载荷。封面上那只小镜头就在手腕附近。它拍到的视角跟着手腕一起改变，给远处的操作者添了一双能移动的眼睛。",
+        "facts": [
+          {
+            "label": "摄像机位置",
+            "value": "肘部和腕部"
+          },
+          {
+            "label": "配图任务",
+            "value": "发现号 STS-51A"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "地面上反倒难练习",
+        "body": "这条手臂按失重环境设计，在地球重力下无法照常活动。团队专门建了试验室让关节活动，又用计算机模拟设施训练航天员。今天看一台遥控搬运机器人，除了问它能搬多重，还可以请人展示两样东西，货物上留给它的把手，以及操作者对接时看见的画面。",
+        "facts": [
+          {
+            "label": "地面验证",
+            "value": "专用关节试验环境"
+          },
+          {
+            "label": "操作训练",
+            "value": "计算机模拟设施"
+          }
+        ]
+      }
+    ]
+  }
+}
