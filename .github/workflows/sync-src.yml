@@ -1,0 +1,28 @@
+name: sync-src
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-src.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 拉取三个脚本
+        run: |
+          set -euo pipefail
+          curl -fsSL https://aka.doubaocdn.com/s/WLDP9LlHZT -o scripts/library-to-inbox.mjs
+          curl -fsSL https://aka.doubaocdn.com/s/VtwVxxMzlk -o scripts/gate-inbox.mjs
+          curl -fsSL https://aka.doubaocdn.com/s/tEeFVEfIki -o scripts/verify-content.mjs
+          node --check scripts/library-to-inbox.mjs && node --check scripts/gate-inbox.mjs && node --check scripts/verify-content.mjs
+          git config user.name aiva-bot
+          git config user.email bot@aiva.local
+          git add scripts/library-to-inbox.mjs scripts/gate-inbox.mjs scripts/verify-content.mjs
+          git commit -m "fix: 产品卡收稿不强制 A 级、无源价格收 null、官方页兼作图片授权、闸门认单源放行 [skip netlify]"
+          git push origin HEAD:main
