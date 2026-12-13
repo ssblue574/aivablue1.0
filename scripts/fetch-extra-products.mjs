@@ -20,10 +20,8 @@ export const feeds = [
     imageHost: 'cdn-shop.adafruit.com', category: '电子开发', us: true },
   { name: 'DJI', line: '国货自有', url: 'https://store.dji.com/cn',
     imageHost: 'se-cdn.djiits.com', category: '智能硬件' },
-  { name: 'M5Stack', line: '科技', url: 'https://shop.m5stack.com/products.json?limit=10',
+  { name: 'M5Stack', line: '国货自有', url: 'https://shop.m5stack.com/products.json?limit=10',
     imageHost: 'cdn.shopify.com', category: '电子开发' },
-  { name: 'GMKtec', line: '国货自有', url: 'https://www.gmktec.com/products.json?limit=30',
-    imageHost: 'cdn.shopify.com', category: '电脑' },
 ];
 const tidy = s => String(s ?? '').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
   .replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
