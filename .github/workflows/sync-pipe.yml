@@ -1,0 +1,31 @@
+name: sync-pipe
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-pipe.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 拉取六个脚本
+        run: |
+          set -euo pipefail
+          curl -fsSL https://aka.doubaocdn.com/s/1zUC90Hz6p -o scripts/gate-inbox.mjs
+          curl -fsSL https://aka.doubaocdn.com/s/Lp34gbd1y0 -o scripts/verify-content.mjs
+          curl -fsSL https://aka.doubaocdn.com/s/xHOSvMmU8j -o scripts/fetch-candidates.mjs
+          curl -fsSL https://aka.doubaocdn.com/s/Sat6IKS25F -o scripts/plan-queue.mjs
+          curl -fsSL https://aka.doubaocdn.com/s/MwgFPhKiob -o scripts/library-to-inbox.mjs
+          curl -fsSL https://aka.doubaocdn.com/s/xP0URMyP3y -o scripts/runner-product-cover.mjs
+          for f in gate-inbox verify-content fetch-candidates plan-queue library-to-inbox runner-product-cover; do node --check scripts/$f.mjs; done
+          git config user.name aiva-bot
+          git config user.email bot@aiva.local
+          git add scripts/*.mjs
+          git commit -m "fix: 产品卡转卡通道 + 单源放行进闸门 + 竖版官图尺寸 + 候选带正文摘要 [skip netlify]"
+          git push origin HEAD:main
