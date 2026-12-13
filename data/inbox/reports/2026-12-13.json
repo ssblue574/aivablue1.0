@@ -5,12 +5,12 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 16,
+      "pendingRelease": 17,
       "openTopics": 22,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -118,11 +118,11 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 61,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 62,
+  "totalAdmitted": 40,
   "lines": {
     "科技": {
-      "admitted": 7,
+      "admitted": 8,
       "waiting": 0,
       "reference": 10
     },
@@ -151,21 +151,21 @@
     "since": "2026-12-07",
     "through": "2026-12-13",
     "today": {
-      "china": 6,
+      "china": 7,
       "overseas": 10,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.375
+      "shareKnown": 0.4117647058823529
     },
     "lastSevenDays": {
-      "china": 6,
+      "china": 7,
       "overseas": 10,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.375
+      "shareKnown": 0.4117647058823529
     },
     "maxChinaShare": 0.4,
-    "prioritizeOverseas": false,
+    "prioritizeOverseas": true,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
       "china": 4,
@@ -180,10 +180,10 @@
         "overseas": 10
       },
       "gap": {
-        "china": 1,
+        "china": 0,
         "overseas": 0
       },
-      "met": false
+      "met": true
     },
     "balanceNext": {
       "target": {
@@ -326,6 +326,7 @@
     "cuebus-narita-moving-showcase-jp-20261211",
     "epfl-light-written-resonator-20261211",
     "esa-bepicolombo-mio-mpo-separation-20261210",
+    "ezviz-cb9c-dual-5mp-solar-kit-jp",
     "flash-great-sitkin-lava-dome-radar-20261211",
     "flash-gwr-smart-wifi-rollout-20261211",
     "flash-hera-dimorphos-alignment-20261211",
@@ -393,6 +394,7 @@
     "cuebus-narita-moving-showcase-jp-20261211",
     "epfl-light-written-resonator-20261211",
     "esa-bepicolombo-mio-mpo-separation-20261210",
+    "ezviz-cb9c-dual-5mp-solar-kit-jp",
     "flash-great-sitkin-lava-dome-radar-20261211",
     "flash-gwr-smart-wifi-rollout-20261211",
     "flash-hera-dimorphos-alignment-20261211",
