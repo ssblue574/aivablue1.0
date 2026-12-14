@@ -14869,6 +14869,51 @@
   ],
   "articles": [
     {
+      "id": "intel-linux-llc-idle-scan-20261213",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-13",
+      "displayDate": "2026-12-13",
+      "line": "资讯",
+      "source": "Linux 内核主线合并记录、调度器维护团队",
+      "sourceUrl": "https://code.googlesource.com/linux/torvalds/linux/%2B/368c8aaaef5e76664339c54d364cd65e0a1970b0",
+      "locales": {
+        "zh": {
+          "title": "Linux 主线修复调度性能回退，香橙派 6 和 Radxa O6 已有复测反馈",
+          "lead": "一组处理器共享末级缓存时，Linux 要花多少时间寻找空闲核心？新补丁放宽了小规模处理器组的搜索限制，两款 Arm 开发板报告原有性能回退得到修复。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "北京时间12月13日零时54分，林纳斯·托瓦兹将一批调度器修复合入 Linux 主线。合并记录采用美国太平洋时间，日期为12月12日。其中一项改动来自英特尔工程师Chen Yu，针对的是多线程程序有活要干、调度器却可能过早结束空闲处理器搜索的问题。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "技术媒体 Phoronix 追溯了这次修复的起因。在一块拥有12个 Arm 核心的香橙派 6 上，测试者发现，升级到 Linux 7.2 之后，部分主要依赖处理器运算的多线程负载较7.1等早期版本慢了约12%至19%，受影响的应用包括本地模型推理工具 llama.cpp。这个区间描述的是原先的性能损失，不能直接拿来预测安装补丁后的提速幅度。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "线程被唤醒时，调度器可以在共享末级缓存的一组逻辑处理器里寻找空位。多查几个位置可能让线程更早开工，搜索本身也要耗时。原有算法会随负载上升缩小搜索范围。新补丁为每组少于32个逻辑处理器的系统调整了计算方式，按32个处理器的规模估算搜索预算，再受实际可用数量限制。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "维护团队列出了一组算例。在12个逻辑处理器共享末级缓存、负载达到七成时，允许检查的位置从3个增加到10个。负载升到八成半时，新旧算法给出的数量都为零。搜索预算增加并不意味着每次唤醒都得遍历整组处理器。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "补丁说明记录了香橙派 6 和 Radxa O6 两款板卡的修复反馈。换到 AMD Milan 服务器，Redis 和 MySQL 测试没有显著变化，部分调度基准只有小幅改善。主线已经接收这项改动，使用板卡厂商系统镜像的用户还需查看各自内核的更新记录，才能确认设备是否包含修复。"
+            }
+          ],
+          "insight": "在开发板上跑本地推理时，可以固定模型、线程数和散热条件，分别测量首个词元的等待时间与持续生成速度，再对照线程从唤醒到运行的等待时间。若等待缩短而生成速度不变，继续调整调度参数的收益可能有限，下一步值得检查内存带宽。"
+        }
+      },
+      "image": "/images/cards/intel-linux-llc-idle-scan-20261213.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LC3Beijing2018.jpg",
+      "imageCredit": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine，林纳斯·托瓦兹在2018年北京 LC3 大会，Wikimedia Commons，CC0 1.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:LC3Beijing2018.jpg",
+      "admittedOn": "2026-12-15"
+    },
+    {
       "id": "intel-isu-chongqing-multiview-20261212",
       "channel": "intel",
       "kind": "headline",

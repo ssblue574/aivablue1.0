@@ -2,8 +2,8 @@
   "version": 1,
   "day": "2026-12-15",
   "summary": {
-    "total": 451,
-    "uniqueIds": 431,
+    "total": 452,
+    "uniqueIds": 432,
     "withGaps": 309,
     "withCoreGaps": 295,
     "missing": {
@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 108,
+      "review": 116,
       "blocked": 0,
       "deferred": 0
     }
@@ -99,7 +99,7 @@
       }
     },
     "intel": {
-      "total": 84,
+      "total": 85,
       "withGaps": 51,
       "withCoreGaps": 51,
       "missing": {
@@ -5401,6 +5401,24 @@
       }
     },
     {
+      "id": "anthropic-claude-tess-dwarf-candidate-beijing-2026-12-09",
+      "file": "repairs/anthropic-claude-tess-dwarf-candidate-beijing-2026-12-09/tess-attribution-check.json",
+      "blob": "456b91c3f22f76fe392f2112380411642aa5334b",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "NASA SVS 第 12782 号原图页列出卡片同名文件 TESS_alone_high_res_print.jpg，要求署名 Orbital ATK，Claire Saravia 列为制作者。现卡称未标注第三方，需复核署名及第三方授权。该页仅为核验线索，不能作已授权凭据。"
+      },
+      "evidence": {
+        "url": "https://svs.gsfc.nasa.gov/12782/",
+        "quote": "Please give credit for this item to: Orbital ATK"
+      }
+    },
+    {
       "id": "apple-airpods-pro-3-us",
       "file": "repairs/apple-airpods-pro-3-us/features-audio.json",
       "blob": "4c3151f0a650cdae5ce87311dea0b071f605d75f",
@@ -5962,6 +5980,24 @@
       }
     },
     {
+      "id": "classic-visionary-innovation-harold-ridley-20241129",
+      "file": "repairs/classic-visionary-innovation-harold-ridley-20241129/museum-lens-rights.json",
+      "blob": "eea08a1135749324012e08bda2a97856f368cd66",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "馆藏号 1980-253 与卡片图源文件 1980_0253 对应。独立藏品页标明该图按 CC BY-NC-SA 4.0 提供，商业使用另有许可入口。请核对用途及授权，勿视作已获商业许可。"
+      },
+      "evidence": {
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co178681/intraocular-lenses-for-the-eye-england-1979",
+        "quote": "This image is released under a CC BY-NC-SA 4.0 Licence"
+      }
+    },
+    {
       "id": "cyberdeckarsenal-gbc24-assembled-jp",
       "file": "repairs/cyberdeckarsenal-gbc24-assembled-jp/gbc-artists.json",
       "blob": "08d3126c6039c5e7524e014a9d55c0a6231bfd95",
@@ -6196,6 +6232,42 @@
       }
     },
     {
+      "id": "milestone_1978_5",
+      "file": "repairs/milestone_1978_5/taito-arcade-origin.json",
+      "blob": "a1d8070144f53a489b29b36a60139ff1b3db1612",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "建议补入太东官方资料，确认 1978 年策划、开发和销售街机版 Space Invaders。该页未证实原摘要的硬币短缺说法。"
+      },
+      "evidence": {
+        "url": "https://www.taito.co.jp/events/topics/4397",
+        "quote": "「スペースインベーダー」は、タイトーが1978年に企画・開発・販売し、世界的にブームを巻き起こした業務用ゲーム機です。"
+      }
+    },
+    {
+      "id": "milestone_1980_6",
+      "file": "repairs/milestone_1980_6/namco-arcade-debut.json",
+      "blob": "e5bc800a2ff3e0fea837e4a7214b7448cd40cda6",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "万代南梦宫官方四十周年回顾确认吃豆人于 1980 年 5 月 22 日诞生，可作街机历史来源。未据此认定首年收入。"
+      },
+      "evidence": {
+        "url": "https://www.bandainamcoent.com/news/pac-man-happy-40th-birthday",
+        "quote": "Born on May 22, 1980, PAC-MAN immediately rose to meteoric popularity"
+      }
+    },
+    {
       "id": "milestone_1982_8",
       "file": "repairs/milestone_1982_8/commodore-sales.json",
       "blob": "5c73d00b179f210946a07ac48c3d644f284e966c",
@@ -6232,6 +6304,24 @@
       }
     },
     {
+      "id": "milestone_1984_11",
+      "file": "repairs/milestone_1984_11/tetris-creator-profile.json",
+      "blob": "a4b2df2bb91922850ae33c49cd695a3c78e1c612",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "俄罗斯方块官方创作者介绍记载，阿列克谢·帕基特诺夫于 1984 年 6 月利用业余时间创作这款游戏。只用于核对创作时间与作者。"
+      },
+      "evidence": {
+        "url": "https://tetris.com/corporate-bios",
+        "quote": "In June 1984, while working in his spare time, Alexey created a groundbreaking new electronic puzzle game called Tetris."
+      }
+    },
+    {
       "id": "milestone_1988_16",
       "file": "repairs/milestone_1988_16/next-cube.json",
       "blob": "384b7bb915dc6a2188613a06eaa97db04e65e63f",
@@ -6247,6 +6337,24 @@
       "evidence": {
         "url": "https://www.computerhistory.org/timeline/1988/",
         "quote": "Apple co-founder Steve Jobs unveils the NeXT Cube"
+      }
+    },
+    {
+      "id": "milestone_1990_17",
+      "file": "repairs/milestone_1990_17/cern-web-server.json",
+      "blob": "9d7cf2e4f51b714889d2e85b0c657b426f86f21a",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "欧洲核子研究中心的历史记录区分了 1989 年提出方案和 1990 年底首个 Web 服务器及浏览器运行两个节点。该卡 1990 年对应后者。"
+      },
+      "evidence": {
+        "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+        "quote": "By the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN"
       }
     },
     {
@@ -6283,6 +6391,24 @@
       "evidence": {
         "url": "https://www.playstation.com/en-us/playstation-history/1994-ps-one/",
         "quote": "the first PlayStation console became an instant hit"
+      }
+    },
+    {
+      "id": "milestone_1995_21",
+      "file": "repairs/milestone_1995_21/microsoft-launch-archive.json",
+      "blob": "9852354fdfa25cdc8a226eda9768282915435e80",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "微软历史档案记录 Windows 95 的发布日期为 1995 年 8 月 24 日，并描述多地商店午夜开售。"
+      },
+      "evidence": {
+        "url": "https://news.microsoft.com/about/",
+        "quote": "Launch of Windows 95 August 24, 1995"
       }
     },
     {
@@ -6463,6 +6589,24 @@
       "evidence": {
         "url": "https://www.nintendo.co.jp/corporate/history/index.html",
         "quote": "家庭用テレビゲーム機「Wii」を発売。"
+      }
+    },
+    {
+      "id": "milestone_2008_41",
+      "file": "repairs/milestone_2008_41/apple-store-anniversary.json",
+      "blob": "afcf5cec475d66ca32daf0fa2e1183538711292e",
+      "ref": "7982fc5a05fd7505ea98d27b7f7d69e270bbd068",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "苹果十周年回顾确认 App Store 于 2008 年 7 月 10 日上线，首批有 500 款应用。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2018/07/app-store-turns-10/",
+        "quote": "When Apple introduced the App Store on July 10, 2008 with 500 apps"
       }
     },
     {
