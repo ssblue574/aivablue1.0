@@ -1,0 +1,97 @@
+{
+  "id": "classic-mergenthaler-linotype-1886",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "默根塔勒 Linotype 行式铸排机",
+  "title": "Linotype 排字机：新闻文字如何变成一整行金属字",
+  "gist": "把逐字捡排变成键盘输入和整行浇铸。",
+  "category": "印刷设备",
+  "risk": "机器依赖字模和熔融金属，需要专门操作维护；它不是印刷机，不负责把墨印到纸上。",
+  "gap": "配图是约 1909 年《纽约世界报》排字房的设备，并非 1886 年《纽约论坛报》试用机，照片中的具体型号不作断定。",
+  "occurredAt": "1886-01-01",
+  "occurredAtBasis": "仅精确到年份：美国国会图书馆记载《纽约论坛报》1886 年率先试用，01-01 为年份占位，不代表首演日。",
+  "source": "美国国会图书馆、美国机械工程师学会、印刷博物馆",
+  "sourceUrl": "https://blogs.loc.gov/headlinesandheroes/2022/06/the-linotype-the-machine-that-revolutionized-movable-type/",
+  "verifiedSources": [
+    "https://blogs.loc.gov/headlinesandheroes/2022/06/the-linotype-the-machine-that-revolutionized-movable-type/",
+    "https://www.asme.org/about-asme/engineering-history/landmarks/235-ottmar-mergenthalers-square-base-linotype",
+    "https://printingmuseum.org/exhibitions/collections-2/"
+  ],
+  "referenceUrls": [
+    "https://blogs.loc.gov/headlinesandheroes/2022/06/the-linotype-the-machine-that-revolutionized-movable-type/",
+    "https://www.asme.org/about-asme/engineering-history/landmarks/235-ottmar-mergenthalers-square-base-linotype",
+    "https://printingmuseum.org/exhibitions/collections-2/"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Linotype_machine%2C_printing_room%2C_N.Y._World_LCCN2004667832.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Linotype_machine,_printing_room,_N.Y._World_LCCN2004667832.jpg",
+  "imageCredit": "New York World；Library of Congress, Prints & Photographs Division，George Grantham Bain Collection（cph.3b15466），公共领域标记 1.0；馆方列无已知版权限制。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "Ottmar Mergenthaler · 19 世纪报纸排字",
+    "opening": "报纸印得快，并不等于每一行字都能及时排好。Linotype 改的是印刷之前那道工序。",
+    "chapters": [
+      {
+        "kicker": "01｜排字的瓶颈",
+        "title": "印刷机在等哪一步",
+        "body": "十九世纪的印刷机越来越快，排字房却仍要从字盒里挑出铅字，把它们逐个摆成行，印完还要分门别类放回盒中。报纸有截稿时间，卡住的往往不是印刷，而是如何把大量稿件尽快变成可上机的版面。美国国会图书馆记载，《纽约论坛报》在一八八六年率先试用默根塔勒的设备。",
+        "facts": [
+          {
+            "label": "首批试用",
+            "value": "《纽约论坛报》"
+          },
+          {
+            "label": "档案年份",
+            "value": "1886 年"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜把文字变成字模",
+        "title": "按键并不是在纸上打字",
+        "body": "排字员按下字母键，机器便从上方字模库释放对应的黄铜字模，空格也有专门的间隔件。机器把它们排成一列，再把整行调到报栏需要的宽度。字模有点像可反复使用的模具，出来的金属字行才是接下来要排进版面的东西。",
+        "facts": [
+          {
+            "label": "输入",
+            "value": "键盘"
+          },
+          {
+            "label": "字模",
+            "value": "可循环使用的黄铜件"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜铸完一行再回收",
+        "title": "小凹口怎样避免人工归位",
+        "body": "一行排好后，机器将熔融金属注入字模，铸出一整根字条。排字员可把一根根字条组合成版面；某行需要改字时，就重排重铸那一行。取下字条之后，字模借各自不同的凹口识别并自动回到字模库，免去人工把每个字拣回原处。",
+        "facts": [
+          {
+            "label": "输出",
+            "value": "整根金属字条"
+          },
+          {
+            "label": "回收",
+            "value": "凹口引导字模自动归位"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜读懂档案照片",
+        "title": "这不是首台机器的照片",
+        "body": "图中是美国国会图书馆所藏《纽约世界报》排字房档案照片，档案标为约一九〇九年。它记录的是后来报业采用行式铸排机的场景，不能据此辨认最初的机器。后来照相排版和计算机接手的也是排字工序；当年以整行来组织字模，解决的是纸媒高频截稿下的具体瓶颈。",
+        "facts": [
+          {
+            "label": "配图场景",
+            "value": "《纽约世界报》排字房"
+          },
+          {
+            "label": "后续变化",
+            "value": "照相排版与计算机排版"
+          }
+        ]
+      }
+    ]
+  }
+}
