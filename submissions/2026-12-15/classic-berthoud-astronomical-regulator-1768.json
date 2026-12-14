@@ -1,0 +1,93 @@
+{
+  "id": "classic-berthoud-astronomical-regulator-1768",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "费迪南·贝尔图落地天文调节钟",
+  "title": "贝尔图天文钟：日晷的时间，为什么和钟表不完全一样",
+  "category": "计时仪器",
+  "gist": "在同一表盘区分平均时与真太阳时，把随日期变化的时差做进机械结构。",
+  "risk": "馆藏钟原本有四根指针，其中平均时分针已缺失；现存外观不能直接当作原始读数界面。",
+  "gap": "馆方没有给出这件藏品的长期实测误差，不用推算值替代实验记录。",
+  "occurredAt": "1768",
+  "occurredAtBasis": "馆藏将制作年代标为约 1768 至 1770 年；仅以区间起点作排序，不是确切年份。",
+  "source": "纽约大都会艺术博物馆欧洲雕塑与装饰艺术部",
+  "sourceUrl": "https://www.metmuseum.org/art/collection/search/206965",
+  "verifiedSources": [
+    "https://www.metmuseum.org/art/collection/search/206965"
+  ],
+  "referenceUrls": [
+    "https://www.metmuseum.org/art/collection/search/206965"
+  ],
+  "imageSourceUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/206965/1444388/main-image",
+  "imageCredit": "The Metropolitan Museum of Art，The Jack and Belle Linsky Collection，馆藏 1982.60.50；公开图像 CC0。",
+  "imageLicenseUrl": "https://www.metmuseum.org/hubs/open-access",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "Ferdinand Berthoud · Balthazar Lieutaud",
+    "opening": "把一只钟和日晷放在一起，同一个中午未必读出同一分钟。贝尔图试着让一面钟盘同时解释这两种时间。",
+    "chapters": [
+      {
+        "kicker": "01｜读数",
+        "title": "一天并不是两套相同的刻度",
+        "body": "日晷按眼前太阳的位置读时，机械钟却希望每天用同样长度的二十四小时。两种读法之间的偏差会随一年中的日期改变。贝尔图将两个分针放在同一表盘，让观测者可以同时读取平均时间和真太阳时间，不必每次把差值另写在纸上。",
+        "facts": [
+          {
+            "label": "制作者",
+            "value": "Ferdinand Berthoud"
+          },
+          {
+            "label": "表盘原始结构",
+            "value": "时针一根、分针两根、秒针一根"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜转换",
+        "title": "日期替分针决定偏移量",
+        "body": "这件藏品把不规则形状的凸轮装在日历盘背面。随着日期推进，一根带弹簧的杆沿着凸轮边缘改变位置，传动机构随之调整太阳分针。这里的机械并不是在现场观测太阳，而是用凸轮的形状储存一年的时间差，再按日历把它读出来。",
+        "facts": [
+          {
+            "label": "输入",
+            "value": "日历盘的位置"
+          },
+          {
+            "label": "输出",
+            "value": "带太阳图案的分针偏移"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜走时",
+        "title": "把温度的影响交给钟摆",
+        "body": "气温变化也会影响走时，因为钟摆的有效长度不是永远不变。这座钟采用黄铜和钢组成的补偿摆，试图让不同材料的热胀冷缩相抵。大都会艺术博物馆的研究指出，这件钟上用于补偿的杆件较粗且排列紧密，效果并不能简单等同于哈里森的做法。",
+        "facts": [
+          {
+            "label": "补偿摆材料",
+            "value": "黄铜与钢"
+          },
+          {
+            "label": "机芯动力",
+            "value": "重锤驱动走时齿轮系"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜留存",
+        "title": "今天看到的是一座历经修整的钟",
+        "body": "柜体记录了制钟师和木工的分工，内部也保存着后来修整的痕迹。馆方注明，平均时分针已经缺失，展出的现状并非设计完成时的样子。实物的价值是让人看到，两套时间如何被放到同一界面；没有可靠实测，就不能替它补写一个精度数字。",
+        "facts": [
+          {
+            "label": "柜体制作者",
+            "value": "Balthazar Lieutaud"
+          },
+          {
+            "label": "馆藏编号",
+            "value": "1982.60.50"
+          }
+        ]
+      }
+    ]
+  }
+}
