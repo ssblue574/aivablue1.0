@@ -1,0 +1,93 @@
+{
+  "id": "classic-london-tower-bridge-hydraulics-18940630",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "伦敦塔桥等船时，为什么要先把水压存起来？",
+  "gist": "蒸汽机慢慢驱动水泵，蓄能器把压力留到开桥的那一刻。",
+  "source": "伦敦塔桥、英国土木工程师学会",
+  "sourceUrl": "https://www.towerbridge.org.uk/stories/how-did-the-engine-rooms-work",
+  "verifiedSources": [
+    "https://www.towerbridge.org.uk/stories/how-did-the-engine-rooms-work",
+    "https://prod.ice.org.uk/what-is-civil-engineering/infrastructure-projects/tower-bridge",
+    "https://www.towerbridge.org.uk/discover/history"
+  ],
+  "occurredAt": "1894-06-30",
+  "category": "液压机械",
+  "risk": "历史机房展示早期动力系统，现行开桥动力已更换。",
+  "gap": "日期为公众开放日。照片展示桥面开启状态，不能据此推断拍摄时使用蒸汽动力。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Tower_Bridge_abierto.JPG",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_abierto.JPG",
+  "imageCredit": "AldanaN 摄，Tower Bridge abierto，Wikimedia Commons，CC BY-SA 4.0，封面转码版本沿用相同许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_abierto.JPG",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "伦敦塔桥 · 液压蓄能",
+    "opening": "一艘高船驶近伦敦塔桥，路面得让出一条水道。桥上等着过河的人，船上等着通行的人，都不愿看着锅炉从冷水开始烧起。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "路要连起来，河要留得开",
+        "body": "十九世纪的伦敦东部，商业活动日渐繁忙，行人过河有时得步行绕上两个小时，或者搭渡船。1876 年，专门委员会开始征集建桥方案。最终建成的塔桥把中间的路面分成能抬起的两半，平时接通两岸，遇到高船就让开航道。",
+        "facts": [
+          {
+            "label": "征集方案",
+            "value": "1876 年"
+          },
+          {
+            "label": "向公众开放",
+            "value": "1894 年 6 月 30 日"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "蒸汽机先去抽水",
+        "body": "早期机房里，锅炉把水加热成蒸汽，蒸汽推动活塞往复运动。顺着动力传递的方向找下去，活塞接着带动的是水泵。泵把水加压，再送进称为蓄能器的装置。到这里，机房已经做了不少功，桥上的车辆却还能照常通行。",
+        "facts": [
+          {
+            "label": "原动力",
+            "value": "蒸汽机"
+          },
+          {
+            "label": "加压设备",
+            "value": "水泵"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "把等船的时间用起来",
+        "body": "蓄能器里的重物被顶起，能量随之存了起来。等到需要开启桥面，重物下落，把水压向驱动机构。水压让齿轮转动，轮齿与桥上的机械结构啮合，带动桥面翻起。水泵可以提前做功，开桥时再集中使用这份能量。",
+        "facts": [
+          {
+            "label": "储能装置",
+            "value": "液压蓄能器"
+          },
+          {
+            "label": "传动部件",
+            "value": "齿轮"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "老机房留下了一道时间题",
+        "body": "1976 年，塔桥告别了原先的蒸汽和水力驱动方式，今天桥面靠电力升降。走进保留下来的机房，仍能看到蓄能器。它回答了许多机器都会碰到的问题，动力设备能持续提供多少功率，和负载在短时间里需要多少功率，可以分开考虑。",
+        "facts": [
+          {
+            "label": "动力更替",
+            "value": "1976 年"
+          },
+          {
+            "label": "现存展示",
+            "value": "塔桥历史机房"
+          }
+        ]
+      }
+    ]
+  }
+}
