@@ -1,0 +1,97 @@
+{
+  "id": "classic-met-camera-obscura-19th-century",
+  "kind": "classic",
+  "channel": "classic",
+  "line": "精选",
+  "name": "19 世纪光学暗箱",
+  "title": "19 世纪光学暗箱：在照片之前，人们怎样把风景投到纸上？",
+  "gist": "镜头把外景投进暗箱，画师可以沿着影像描线。",
+  "category": "影像与光学",
+  "risk": "暗箱只能投影，不能像照相机一样保存画面。",
+  "gap": "大都会艺术博物馆只标注 19 世纪，未确认工匠、确切制造年份及原持有者。",
+  "occurredAt": "1801",
+  "occurredAtBasis": "馆藏仅定为 19 世纪；1801 是该世纪的起始年份，用于档案排序，不是该器物的制造年份。",
+  "source": "大都会艺术博物馆、牛津大学科学史博物馆、瑞士相机博物馆",
+  "sourceUrl": "https://www.metmuseum.org/art/collection/search/631211",
+  "verifiedSources": [
+    "https://www.metmuseum.org/art/collection/search/631211",
+    "https://mhs.web.ox.ac.uk/camera-obscura",
+    "https://www.cameramuseum.ch/en/discover/permanent-exhibition/the-origins-of-photography/the-camera-obscura/"
+  ],
+  "referenceUrls": [
+    "https://www.metmuseum.org/art/collection/search/631211",
+    "https://mhs.web.ox.ac.uk/camera-obscura",
+    "https://www.cameramuseum.ch/en/discover/permanent-exhibition/the-origins-of-photography/the-camera-obscura/"
+  ],
+  "imageSourceUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/631211/2523434/main-image",
+  "imageCredit": "纽约大都会艺术博物馆藏，1989.1045.1；制作者不详；馆藏照片标注 Public Domain（The Met Open Access）。",
+  "imageLicenseUrl": "https://www.metmuseum.org/hubs/open-access",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "光学绘图工具 · 大都会艺术博物馆馆藏 1989.1045.1",
+    "opening": "在摄影能留下画面之前，画师可以先让风景自己出现在纸上。",
+    "chapters": [
+      {
+        "kicker": "01｜让光进来",
+        "title": "把眼前的街景搬到纸面",
+        "body": "光学暗箱把周围的光挡在外面，只让景物的光经小孔或镜头进入。镜头将外景投到箱内的承接面上，不用电，也不用墨。对着一幢建筑时，画师可以先观察窗棂、屋檐和消失线在平面上的相对位置，再动笔描出轮廓。",
+        "facts": [
+          {
+            "label": "输入",
+            "value": "外界景物反射的光"
+          },
+          {
+            "label": "输出",
+            "value": "可观察、可描摹的投影"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜从孔到镜",
+        "title": "亮一点，再把画面转个方向",
+        "body": "瑞士相机博物馆记载，十六至十七世纪已有用透镜替代小孔、加镜子改变投影方向的做法。牛津馆藏的一件暗箱用斜镜把光折向平铺的纸，画面上下变正，左右仍反置。这个例子解释了画师为什么能低头描图，并不说明所有暗箱的箱内结构都一样。",
+        "facts": [
+          {
+            "label": "技术变化",
+            "value": "用透镜改善成像"
+          },
+          {
+            "label": "对照器物",
+            "value": "牛津科学史博物馆 92218"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜从暗室到随身工具",
+        "title": "风景写生不再只能待在一间房里",
+        "body": "暗箱可以大到让观察者站进暗室，也可以做成便于携带的小设备。瑞士相机博物馆记录了可折叠或紧凑的旅行款；牛津科学史博物馆也举了旅人在意大利描绘风景和古迹的例子。它帮人抓住透视，但不会替画师决定取景、明暗与取舍。",
+        "facts": [
+          {
+            "label": "常见用途",
+            "value": "风景与建筑写生"
+          },
+          {
+            "label": "可携式用途",
+            "value": "旅行途中辅助绘图"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜馆藏实物",
+        "title": "投得出画面，不等于拍得下照片",
+        "body": "封面是大都会艺术博物馆藏的木、玻璃及光学部件实物，馆方仅定为十九世纪、作者不详。它与后来的相机共享聚光成像的思路，但光从纸面移开，投影就消失。摄影的另一项发明是让感光材料把这幅暂时的影像记录下来，两步不能混为一谈。",
+        "facts": [
+          {
+            "label": "馆藏编号",
+            "value": "1989.1045.1"
+          },
+          {
+            "label": "器物年代",
+            "value": "19 世纪，未定具体年份"
+          }
+        ]
+      }
+    ]
+  }
+}
