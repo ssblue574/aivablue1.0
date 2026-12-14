@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 61,
+      "review": 68,
       "blocked": 0,
       "deferred": 0
     }
@@ -5962,6 +5962,42 @@
       }
     },
     {
+      "id": "nasa-europa-clipper-completes-earth-gravity-assist",
+      "file": "repairs/nasa-europa-clipper-completes-earth-gravity-assist/flyby-credit.json",
+      "blob": "cdf85e4d7dfcb8c272e1525ac7ba298b038bb44f",
+      "ref": "0096546204453bd9ec60b8373d06d35de22eba5a",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageCredit",
+        "note": "NASA 原文图注署名 NASA/JPL-Caltech。归档原稿配图为欧罗巴快船飞掠地球的艺术概念图，不能标为探测器现场实拍。"
+      },
+      "evidence": {
+        "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/",
+        "quote": "NASA/JPL-Caltech"
+      }
+    },
+    {
+      "id": "nasa-europa-clipper-completes-earth-gravity-assist",
+      "file": "repairs/nasa-europa-clipper-completes-earth-gravity-assist/flyby-media-policy.json",
+      "blob": "bf245688ba1044f86ead167548a7904dbe5ef9e3",
+      "ref": "0096546204453bd9ec60b8373d06d35de22eba5a",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "NASA 原文标注 NASA/JPL-Caltech 的飞掠示意图，仅按新闻事实说明用途提请核验。保留来源和图注，不暗示背书。第三方受保护素材不在该通用规则内。"
+      },
+      "evidence": {
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission."
+      }
+    },
+    {
       "id": "nayuta-map-launch",
       "file": "repairs/nayuta-map-launch/customers.json",
       "blob": "b9c0c8cb7d7c0ff112be915f54fdd2f8264108c7",
@@ -6190,6 +6226,96 @@
       "evidence": {
         "url": "https://www.sunrisingai.com/zh-CN/about",
         "quote": "光象科技完成数亿元Pre-A轮融资，春华资本领投"
+      }
+    },
+    {
+      "id": "ustc-tsinghua-zuchongzhi-surface-code-logical-gates",
+      "file": "repairs/ustc-tsinghua-zuchongzhi-surface-code-logical-gates/campus-credit.json",
+      "blob": "e3a15cc326833a6c378085ade7b361e31d05eee3",
+      "ref": "0096546204453bd9ec60b8373d06d35de22eba5a",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageCredit",
+        "note": "建议署名 Minbaili / Wikimedia Commons，CC BY-SA 3.0。图片为中国科大教学楼和图书馆等校园建筑资料图，不是量子处理器或实验现场。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:USTC.jpg",
+        "quote": "Minbaili"
+      }
+    },
+    {
+      "id": "ustc-tsinghua-zuchongzhi-surface-code-logical-gates",
+      "file": "repairs/ustc-tsinghua-zuchongzhi-surface-code-logical-gates/campus-license.json",
+      "blob": "b8305662f8ea0f303dfdad60690c57b776256dc9",
+      "ref": "0096546204453bd9ec60b8373d06d35de22eba5a",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "USTC.jpg 文件页明确提供 CC BY-SA 3.0 许可。应保留 Minbaili 署名、来源和许可链接，标明改动，改编时按相同方式共享。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:USTC.jpg",
+        "quote": "Attribution-Share Alike 3.0 Unported"
+      }
+    },
+    {
+      "id": "ustc-tsinghua-zuchongzhi-surface-code-logical-gates",
+      "file": "repairs/ustc-tsinghua-zuchongzhi-surface-code-logical-gates/campus-original.json",
+      "blob": "89a75593b1700415ef8796ff1749a5a3981c9aaa",
+      "ref": "0096546204453bd9ec60b8373d06d35de22eba5a",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageSourceUrl",
+        "note": "归档原稿与运行库站内图路径相同，文件页原图链接可读。原图为 https://upload.wikimedia.org/wikipedia/commons/e/ed/USTC.jpg"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:USTC.jpg",
+        "quote": "Teaching Building II, Library"
+      }
+    },
+    {
+      "id": "vietnam-vfs-researcher-cofunding-agreement",
+      "file": "repairs/vietnam-vfs-researcher-cofunding-agreement/hanoi-credit.json",
+      "blob": "7853770ff06e6e67d84f463a568a93d365a216f7",
+      "ref": "0096546204453bd9ec60b8373d06d35de22eba5a",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageCredit",
+        "note": "归档原稿所用 DSC04501.JPG 的作者栏注明 Daderot，来源为 Wikimedia Commons，CC0 1.0。2014 年校园资料图，不能标为 2026 年签约现场。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Hanoi_University_of_Science_and_Technology_-_DSC04501.JPG",
+        "quote": "Hanoi University of Science and Technology - Hanoi, Vietnam."
+      }
+    },
+    {
+      "id": "vietnam-vfs-researcher-cofunding-agreement",
+      "file": "repairs/vietnam-vfs-researcher-cofunding-agreement/hanoi-license.json",
+      "blob": "ba4f2e8ce1a5a8422547fc4c0f2afc803d611b00",
+      "ref": "0096546204453bd9ec60b8373d06d35de22eba5a",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageLicenseUrl",
+        "note": "河内理工大学校园照片 DSC04501.JPG 由 Daderot 以 CC0 1.0 发布。文件说明页可读，原图直链本轮受限，仅补许可依据。"
+      },
+      "evidence": {
+        "url": "https://commons.wikimedia.org/wiki/File:Hanoi_University_of_Science_and_Technology_-_DSC04501.JPG",
+        "quote": "CC0 1.0 Universal Public Domain Dedication"
       }
     },
     {
