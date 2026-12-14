@@ -1,0 +1,97 @@
+{
+  "id": "classic-early-brass-telegraph-instrument-1837",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "早期黄铜电报仪",
+  "title": "早期电报仪：从桌上的黄铜器件到跨城通信",
+  "category": "通信设备",
+  "gist": "早期有线电报把符号送过电线，真正跨城还要解决线路和绝缘。",
+  "risk": "大都会目录未认定这件藏品是莫尔斯本人所用或参加一八四四年试验的原机。",
+  "gap": "馆方未在公开目录注明制造者、此件具体功能或安装地点。",
+  "occurredAt": "1837",
+  "occurredAtBasis": "大都会馆藏定年约1837–1844年，1837仅为区间起点。",
+  "source": "大都会艺术博物馆、美国专利档案、美国国家公园管理局",
+  "sourceUrl": "https://www.metmuseum.org/art/collection/search/8484",
+  "referenceUrls": [
+    "https://www.metmuseum.org/art/collection/search/8484",
+    "https://patents.google.com/patent/US1647A/en",
+    "https://www.nps.gov/articles/000/the-transcontinental-telegraph.htm"
+  ],
+  "verifiedSources": [
+    "https://www.metmuseum.org/art/collection/search/8484",
+    "https://patents.google.com/patent/US1647A/en",
+    "https://www.nps.gov/articles/000/the-transcontinental-telegraph.htm"
+  ],
+  "imageSourceUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/8484/116/main-image",
+  "imageLicenseUrl": "https://www.metmuseum.org/hubs/open-access",
+  "imageCredit": "The Metropolitan Museum of Art，George Hutchins 1876年捐赠，馆藏 76.7；图像 CC0。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "Telegraph Instrument · The Met",
+    "opening": "一件不足二十五厘米长的藏品，让人看到早期电报设备的尺度。要让消息离开房间，还需要一整条线路。",
+    "chapters": [
+      {
+        "kicker": "01｜实物",
+        "title": "一件不到二十五厘米的藏品",
+        "body": "纽约大都会艺术博物馆把这件黄铜器材编为电报仪，年代估在一八三七至一八四四年。馆藏提供了它的材料、尺寸及捐赠记录，却没注明制造者。它可以作为电报发展初期的实物去看，不能只凭年代相合，就把它认作某次公开演示的发报键。",
+        "facts": [
+          {
+            "label": "年代",
+            "value": "约1837至1844年"
+          },
+          {
+            "label": "馆藏编号",
+            "value": "76.7"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜信号",
+        "title": "先把文字变成可辨认的标记",
+        "body": "莫尔斯一八四〇年的专利描述了以电传信号并记录标记的方法。其要点是让接收端根据电信号留下可以区分的记号，再按约定释读。如此一来，需要传过远距离的是彼此可区分的信号，而不是原笔迹。这份专利能解释同一时期技术的思路，但不替馆藏补写机芯结构。",
+        "facts": [
+          {
+            "label": "对照文献",
+            "value": "美国专利 US1647A"
+          },
+          {
+            "label": "专利公开",
+            "value": "1840年6月20日"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜铺线",
+        "title": "实验室能传，不等于城际线路能用",
+        "body": "美国国家公园管理局记载，华盛顿至巴尔的摩的试验线路起初走地下，把绝缘电线装在埋设的铅管中。施工数英里后，绝缘和冷凝问题让线路无法正常工作，团队改用架空敷设。对收发两端而言，再好的器材也不能补偿途中被破坏的信号；线路是整套设备的一部分。",
+        "facts": [
+          {
+            "label": "初期方案",
+            "value": "地下铅管敷设"
+          },
+          {
+            "label": "后续方案",
+            "value": "架空布线"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜往返",
+        "title": "接到消息之后，原路发回去",
+        "body": "一八四四年五月二十四日，莫尔斯在华盛顿发送试验消息，巴尔的摩的阿尔弗雷德·韦尔接收后将消息发回。这个往返验证了两地都能收发，不只是一端按键有反应。大都会这件黄铜仪器和那次试验同处一个技术阶段，但公开物证无法把它与该日现场直接连起来。",
+        "facts": [
+          {
+            "label": "试验日期",
+            "value": "1844年5月24日"
+          },
+          {
+            "label": "两端城市",
+            "value": "华盛顿、巴尔的摩"
+          }
+        ]
+      }
+    ]
+  }
+}

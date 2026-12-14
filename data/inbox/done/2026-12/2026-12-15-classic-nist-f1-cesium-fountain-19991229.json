@@ -1,0 +1,94 @@
+{
+  "id": "classic-nist-f1-cesium-fountain-19991229",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "把铯原子往上抛一米，怎样校准一秒？",
+  "gist": "同一团原子两次穿过微波腔，帮助找准频率。",
+  "source": "美国国家标准与技术研究院、国际计量局、科学美国人",
+  "sourceUrl": "https://www.nist.gov/news-events/news/1999/12/nist-f1-cesium-fountain-clock",
+  "verifiedSources": [
+    "https://www.nist.gov/news-events/news/1999/12/nist-f1-cesium-fountain-clock",
+    "https://webtai.bipm.org/ftp/pub/tai/scale/Time-BIPM_AnnualReports/Annual%20Report%202001.pdf",
+    "https://www.scientificamerican.com/article/what-is-the-fastest-event/",
+    "https://www.nist.gov/atomic-clocks/brief-history-atomic-time"
+  ],
+  "occurredAt": "1999-12-29",
+  "category": "精密计量",
+  "risk": "原子往返时间只取近似值，不能直接当作一秒的定义。",
+  "gap": "采用 NIST 宣布投入运行的日期。国际计量局档案另载首次报送测量结果在 1999 年 11 月。",
+  "image": null,
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/styles/960_x_960_limit/public/images/2024/03/05/NISTF1.Photo_.3.jpg.webp?itok=_BjXRRsr",
+  "coverArchiveUrl": "https://www.nist.gov/image/jefferts-and-meekhof-nist-f1",
+  "imageCredit": "©Geoffrey Wheeler Photography，NIST 研究人员 Steve Jefferts、Dawn Meekhof 与 NIST-F1。依 NIST 图片页许可用于介绍该机构的编辑报道。",
+  "imageLicenseUrl": "https://www.nist.gov/image/jefferts-and-meekhof-nist-f1",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "NIST-F1 · 铯原子喷泉频率基准",
+    "opening": "一团铯原子升起约一米，再落回原处，来回恰好花了大约一秒。听起来像一只用重力计时的钟。可如果原子抛得稍高一点，难道一秒就跟着变长了？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先让原子慢下来",
+        "body": "1999 年 12 月 29 日，美国国家标准与技术研究院宣布 NIST-F1 投入运行。真空室里最先出现的是一团四处运动的铯原子。六束红外激光从彼此垂直的三个方向成对照来，让原子减速，在光束交会处聚成一团极冷的原子云。",
+        "facts": [
+          {
+            "label": "工作物质",
+            "value": "铯原子"
+          },
+          {
+            "label": "冷却光束",
+            "value": "六束红外激光"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "同一个腔，经过两次",
+        "body": "竖直方向的两束激光把原子云轻轻往上一送，随后激光关闭。原子云向上穿过微波腔，升到最高处后在重力作用下回落，再穿过同一个腔。两次接触微波之间，原子有一段自由飞行的时间。喷泉这个名字就来自这条先上后下的路径。",
+        "facts": [
+          {
+            "label": "上抛高度",
+            "value": "约 1 米"
+          },
+          {
+            "label": "通过微波腔",
+            "value": "上升、下降各一次"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "落下来以后数亮点",
+        "body": "微波能不能让铯原子改变状态，取决于频率。等原子落下，另一束激光照过去，改变了状态的原子会发出荧光。探测器记录光子，实验人员再换一个微波频率重复测量。比较哪一次有最多原子发生变化，就能找出与铯原子跃迁相符的频率。",
+        "facts": [
+          {
+            "label": "调节量",
+            "value": "微波频率"
+          },
+          {
+            "label": "读出信号",
+            "value": "荧光光子"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "给连续走时的设备做标尺",
+        "body": "国际计量局收录的运行记录里，NIST-F1 在正式评估期间测量另一台设备的频率。那台设备叫氢激射器。研究人员把测量结果连同不确定度一起报送。这样就能把连续走时与定期校准分开，喷泉无需一刻不停地喷，也能为各地比对时间提供依据。",
+        "facts": [
+          {
+            "label": "被测设备",
+            "value": "氢激射器"
+          },
+          {
+            "label": "报送内容",
+            "value": "频率测量结果及不确定度"
+          }
+        ]
+      }
+    ]
+  }
+}

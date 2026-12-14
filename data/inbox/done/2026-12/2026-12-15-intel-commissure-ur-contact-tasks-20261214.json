@@ -1,0 +1,25 @@
+{
+  "id": "intel-commissure-ur-contact-tasks-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "commissure、优傲机器人（Universal Robots）",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000046.000118478.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000046.000118478.html",
+    "https://www.universal-robots.com/ja/news-and-media/news-center/launching-physical-ai-partner-support-program/",
+    "https://media.huroc.org/articles/commissure-universal-robots-physical-ai-partnership/",
+    "https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/rolling/doc/ur_robot_driver/ur_robot_driver/doc/usage/force_torque_control.html",
+    "https://prtimes.jp/main/html/rd/p/000000041.000118478.html"
+  ],
+  "title": "优傲与日本触觉技术团队合作，瞄准机械臂插装、研磨和抓取",
+  "lead": "日本企业 commissure 加入优傲机器人的开发支持计划，把工人操作时采集的数据与工业协作臂放到同一套验证流程里。双方还未披露试点工厂和量产节拍。",
+  "content": "把插头移到插座前和把它插到位，考验的是机械臂两种不同的能力。前一段可以对照位置检查轨迹，接触之后还要判断插头有没有卡住、该不该继续推进。12月14日，源自东京大学触觉研究的 commissure 宣布与泰瑞达机器人达成战略合作，把插装、研磨和抓取这类接触作业列为协作机器人应用方向。\n\n泰瑞达旗下的优傲机器人今年7月已在日本推出开发支持计划。这次新增的是参与企业及其验证方向。按优傲公布的安排，合作方可借用开发和验证用的机械臂，获得技术支持，并有机会接触工厂的概念验证项目。团队可以在同一款工业机械臂上采集数据、训练模型和验证动作，减少从研究设备切换到生产设备时重新适配的工作。\n\n两家公司各自已有一部分工具。commissure 此前公布的服务涵盖设计测量方案、采集人员作业数据、整理训练样本和检查数据质量。优傲的机器人操作系统驱动文档则说明，在力控制模式下，开发者可以指定相对于作业坐标系的力和力矩，选择哪些方向按力控制。以研磨为例，工具沿工件表面移动时，压向表面的力度和沿表面移动的距离可以分开考察。\n\n接下来，commissure 计划用两条机械臂配合作业，扩大实机验证范围。双臂意味着要处理两只手之间的相互影响。假如一侧夹持的零件发生微小移动，另一侧照旧执行原来的插入轨迹，就可能出现偏差。公司尚未公布将使用哪款机械臂、采集多少组示范数据，也未报告连续作业的成功率。现阶段还无法据此判断，工厂换一批尺寸略有差异的零件后，是否仍能保持原有节拍。",
+  "insight": "国内工厂可以先保留一批没有参与训练的零件，验收时再交给机械臂处理。把一次插装合格、重试后合格和人工返工分开计时，比单报最终成功率更能反映这套方案是否会拖慢整条产线。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/118478/41/118478-41-f2c7dcc8d076abb183185dfccb3267b0-1200x675.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C75&width=1950",
+  "imageCredit": "commissure 经 PR TIMES 发布的企业培训与 UMI 作业数据采集实景，2026年11月26日资料图。依据企业利用条款第7条第3款限无偿新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}

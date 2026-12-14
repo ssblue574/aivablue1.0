@@ -1,0 +1,92 @@
+{
+  "id": "classic-landsat-1-dallas-19720725",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "陆地卫星一号拍达拉斯，草木为什么是红的？",
+  "gist": "陆地卫星一号用摆镜扫出肉眼看不见的近红外。",
+  "source": "美国地质调查局、美国航空航天局",
+  "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-1",
+  "verifiedSources": [
+    "https://www.usgs.gov/landsat-missions/landsat-1",
+    "https://science.nasa.gov/mission/landsat-1/"
+  ],
+  "occurredAt": "1972-07-25",
+  "category": "农业遥感",
+  "risk": "假彩色图的红色表示植被分布，不能凭颜色判定作物品种和收成。",
+  "gap": "日期指陆地卫星档案中首幅影像的采集日。60 米是这幅合成图的像元尺寸。",
+  "image": null,
+  "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/L1_028037_19720725_B654_dallas_ftworth_0.jpg",
+  "coverArchiveUrl": "https://www.usgs.gov/media/images/landsat-1-first-light-image-over-dallas-texas",
+  "imageCredit": "USGS / Landsat Missions，Landsat 1 多光谱扫描仪实测影像，达拉斯至沃思堡，1972 年 7 月 25 日，假彩色合成，公有领域。",
+  "imageLicenseUrl": "https://www.usgs.gov/media/images/landsat-1-first-light-image-over-dallas-texas",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "Landsat 1 · 多光谱扫描仪",
+    "opening": "拿到一张卫星图，想找城郊的农田和树林，先别急着找绿色。美国陆地卫星档案里最早的这幅影像上，植被恰好是最显眼的红色。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "初次经过得克萨斯州",
+        "body": "1972 年 7 月 23 日，一颗叫作 ERTS-1 的卫星升空，后来它有了一个更熟悉的名字，陆地卫星一号。两天后，它从太空记录了达拉斯和沃思堡一带。仔细看这幅图，连成片的灰白色里既有城市建筑，也可能有裸露的岩石。",
+        "facts": [
+          {
+            "label": "发射日",
+            "value": "1972 年 7 月 23 日"
+          },
+          {
+            "label": "影像采集日",
+            "value": "1972 年 7 月 25 日"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "一面来回摆动的镜子",
+        "body": "星上起初有两套成像设备。原本担任主角的电视摄像系统带着三台摄像机，另一台多光谱扫描仪只是试验设备。它用一面来回摆动的镜子横扫地面，把每个位置收到的光按四个波段分别记成数字。八月，摄像系统发生电力故障，扫描仪接过了主要成像任务。",
+        "facts": [
+          {
+            "label": "扫描方式",
+            "value": "摆镜扫描"
+          },
+          {
+            "label": "记录波段",
+            "value": "四个"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "把看不见的光放进红色",
+        "body": "显示一幅彩图，屏幕有红、绿、蓝三个通道。美国地质调查局公布的这幅合成图选了近红外、红光和绿光三个波段，依次放进这三个通道。于是，植被反射回来的近红外信号就以红色亮了起来。换一种波段组合，同一块地也会换颜色。",
+        "facts": [
+          {
+            "label": "合成波段",
+            "value": "7、5、4"
+          },
+          {
+            "label": "红色通道",
+            "value": "近红外"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "把田埂留给地面调查",
+        "body": "这幅图上，一个像元覆盖地面约六十米见方。小块田地、沟渠和树带可能挤在同一格里，单看一格很难说清种的是什么。今天拿到农业遥感图，先查清每格代表多大、各色对应哪个波段，再挑变化明显的地块去现场核实，才知道该到哪里找答案。",
+        "facts": [
+          {
+            "label": "合成图像元",
+            "value": "约 60 米见方"
+          },
+          {
+            "label": "卫星重复覆盖周期",
+            "value": "18 天"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "day": "2026-12-15",
+  "policy": "quality-first",
+  "channels": {
+    "product": {
+      "label": "产品",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 10,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "intel": {
+      "label": "前沿资讯",
+      "target": 10,
+      "admitted": 10,
+      "gap": 0,
+      "waiting": 8,
+      "stalled": 8,
+      "visible": 0,
+      "pendingRelease": 10,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 0,
+      "met": true,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "startup": {
+      "label": "初创雷达",
+      "target": 10,
+      "admitted": 16,
+      "gap": 0,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 16,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 0,
+      "met": true,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "flash": {
+      "label": "发布快讯",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 10,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "classic": {
+      "label": "精选",
+      "target": 10,
+      "admitted": 11,
+      "gap": 0,
+      "waiting": 5,
+      "stalled": 5,
+      "visible": 0,
+      "pendingRelease": 11,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 0,
+      "met": true,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    }
+  },
+  "priority": [
+    "product",
+    "flash"
+  ],
+  "coreMet": false,
+  "allMet": false,
+  "inventory": {
+    "day": "2026-12-16",
+    "rehearsal": {
+      "passed": [],
+      "failed": [],
+      "untested": []
+    },
+    "checkedAt": null,
+    "eligibleIds": [],
+    "skipped": [],
+    "stalledIds": [
+      "classic-fordson-model-f-1917",
+      "classic-goldstar-gr120-1965",
+      "classic-hp-9100a-1968",
+      "classic-jaipur-samrat-yantra-1734",
+      "classic-perkins-brailler-1951",
+      "intel-atec-hong-kong-trail-20261213",
+      "intel-csa-isro-quantum-space-20261212",
+      "intel-dnp-atom-parcel-handling-20261214",
+      "intel-ecrl-express-transit-20261212",
+      "intel-hezhou-hengqin-rail-link-20261212",
+      "intel-isu-chongqing-multiview-20261212",
+      "intel-linux-llc-idle-scan-20261213",
+      "intel-ns-train-line-numbers-20261213"
+    ]
+  },
+  "uniqueAdmitted": 37,
+  "totalAdmitted": 21,
+  "lines": {
+    "科技": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 10
+    },
+    "海外品牌": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 18
+    },
+    "国货自有": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 12
+    },
+    "资讯": {
+      "admitted": 10,
+      "waiting": 8,
+      "reference": 10
+    },
+    "精选": {
+      "admitted": 11,
+      "waiting": 5,
+      "reference": 10
+    }
+  },
+  "productDiscovery": {
+    "since": "2026-12-09",
+    "through": "2026-12-15",
+    "today": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
+    "lastSevenDays": {
+      "china": 8,
+      "overseas": 10,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": 0.4444444444444444
+    },
+    "maxChinaShare": 0.4,
+    "prioritizeOverseas": true,
+    "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
+    "nextDay": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
+    "balanceToday": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 6
+      },
+      "met": false
+    },
+    "balanceNext": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 6
+      },
+      "met": false
+    }
+  },
+  "flash": {
+    "admitted": 0,
+    "target": 10
+  },
+  "startup": {
+    "since": "2026-12-15",
+    "admitted": 16,
+    "target": 10
+  },
+  "candidateIdsToday": null,
+  "selectedIds": null,
+  "assignedDistinct": null,
+  "batches": [],
+  "alternates": {
+    "available": 0,
+    "admitted": 0
+  },
+  "plannedInLibrary": null,
+  "plannedExplicitA": null,
+  "admittedIds": [
+    "classic-beckers-revolving-stereoscope-1859",
+    "classic-bodie-island-first-order-fresnel-18721001",
+    "classic-canadarm-first-deployment-19811113",
+    "classic-cristofori-grand-piano-1720",
+    "classic-early-brass-telegraph-instrument-1837",
+    "classic-fiskars-orange-scissors-1967",
+    "classic-landsat-1-dallas-19720725",
+    "classic-lowell-dunmore-ac-radio-1922",
+    "classic-met-camera-obscura-19th-century",
+    "classic-nishapur-horary-quadrant-10th-century",
+    "classic-nist-f1-cesium-fountain-19991229",
+    "intel-bt-ciena-fibre-trial-20261214",
+    "intel-commissure-ur-contact-tasks-20261214",
+    "intel-india-messaging-sim-binding-20261212",
+    "intel-izutsuya-chef-motion-20261214",
+    "intel-kazakhstan-artemis-standards-20261213",
+    "intel-nasa-california-mur-glider-20261214",
+    "intel-nearme-aichi-shared-routing-20261214",
+    "intel-nedo-yokohama-solar-sheet-20261214",
+    "intel-ntt-saito-evbus-monitoring-20261214",
+    "intel-ota-newmo-airport-taxi-20261214",
+    "startup-anderon-rigetti-first-tapeout-20261207",
+    "startup-enactic-nichii-ena-20261209",
+    "startup-hatakehotoke-moroyama-orchard-20261106",
+    "startup-inspace-nova-growth-20261203",
+    "startup-journify-series-a-20261103",
+    "startup-kukulcan-okuma-farm-diary-20261204",
+    "startup-mountain-mountaincore-seed-20261117",
+    "startup-ororatech-colorado-xcel-20261210",
+    "startup-plantx-ando-hazama-20261214",
+    "startup-qant-ionos-photonic-pilot-20261109",
+    "startup-reflection-robotics-rm1-20261209",
+    "startup-robotruck-series-a-close-20261210",
+    "startup-space-quarters-daiq-pre-a-20261113",
+    "startup-sparetech-series-b-20261110",
+    "startup-sunrise-robotics-series-a-20261201",
+    "startup-zippar-fukushima-trial-20261116"
+  ],
+  "liveIds": [],
+  "awaitingReleaseIds": [
+    "classic-beckers-revolving-stereoscope-1859",
+    "classic-bodie-island-first-order-fresnel-18721001",
+    "classic-canadarm-first-deployment-19811113",
+    "classic-cristofori-grand-piano-1720",
+    "classic-early-brass-telegraph-instrument-1837",
+    "classic-fiskars-orange-scissors-1967",
+    "classic-landsat-1-dallas-19720725",
+    "classic-lowell-dunmore-ac-radio-1922",
+    "classic-met-camera-obscura-19th-century",
+    "classic-nishapur-horary-quadrant-10th-century",
+    "classic-nist-f1-cesium-fountain-19991229",
+    "intel-bt-ciena-fibre-trial-20261214",
+    "intel-commissure-ur-contact-tasks-20261214",
+    "intel-india-messaging-sim-binding-20261212",
+    "intel-izutsuya-chef-motion-20261214",
+    "intel-kazakhstan-artemis-standards-20261213",
+    "intel-nasa-california-mur-glider-20261214",
+    "intel-nearme-aichi-shared-routing-20261214",
+    "intel-nedo-yokohama-solar-sheet-20261214",
+    "intel-ntt-saito-evbus-monitoring-20261214",
+    "intel-ota-newmo-airport-taxi-20261214",
+    "startup-anderon-rigetti-first-tapeout-20261207",
+    "startup-enactic-nichii-ena-20261209",
+    "startup-hatakehotoke-moroyama-orchard-20261106",
+    "startup-inspace-nova-growth-20261203",
+    "startup-journify-series-a-20261103",
+    "startup-kukulcan-okuma-farm-diary-20261204",
+    "startup-mountain-mountaincore-seed-20261117",
+    "startup-ororatech-colorado-xcel-20261210",
+    "startup-plantx-ando-hazama-20261214",
+    "startup-qant-ionos-photonic-pilot-20261109",
+    "startup-reflection-robotics-rm1-20261209",
+    "startup-robotruck-series-a-close-20261210",
+    "startup-space-quarters-daiq-pre-a-20261113",
+    "startup-sparetech-series-b-20261110",
+    "startup-sunrise-robotics-series-a-20261201",
+    "startup-zippar-fukushima-trial-20261116"
+  ],
+  "waitingIds": [
+    "classic-fordson-model-f-1917",
+    "classic-goldstar-gr120-1965",
+    "classic-hp-9100a-1968",
+    "classic-jaipur-samrat-yantra-1734",
+    "classic-perkins-brailler-1951",
+    "intel-atec-hong-kong-trail-20261213",
+    "intel-csa-isro-quantum-space-20261212",
+    "intel-dnp-atom-parcel-handling-20261214",
+    "intel-ecrl-express-transit-20261212",
+    "intel-hezhou-hengqin-rail-link-20261212",
+    "intel-isu-chongqing-multiview-20261212",
+    "intel-linux-llc-idle-scan-20261213",
+    "intel-ns-train-line-numbers-20261213"
+  ],
+  "heldProducts": [
+    "apple-airpods-max-2-silver-red-us",
+    "honor-600-pro-cn",
+    "honor-700-pro-cn",
+    "honor-magic-v6-cn",
+    "honor-magic8-pro-air-cn",
+    "honor-magic9-pro-max-cn",
+    "honor-magic9-super-power-cn",
+    "honor-power-cn",
+    "honor-robot-phone-cn",
+    "honor-win-rt2-cn",
+    "honor-win-turbo2-cn",
+    "honor-win2-depl-cn",
+    "honor-x70-pro-max-cn",
+    "honor-x80-pro-max-cn",
+    "seeed-wio-tracker-l2-100026809-us",
+    "seeed-xiao-robot-kit-global"
+  ],
+  "note": "channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。"
+}
