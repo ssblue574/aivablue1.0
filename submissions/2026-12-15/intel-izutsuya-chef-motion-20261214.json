@@ -1,0 +1,23 @@
+{
+  "id": "intel-izutsuya-chef-motion-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "株式会社IZUTSUYA",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000051.000138121.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000051.000138121.html",
+    "https://proceedings.mlr.press/v306/mandi26a.html",
+    "https://mio.dots4bw.co.jp/member_post/1039/"
+  ],
+  "title": "一台相机拍厨师分肉，IZUTSUYA 让虚拟人形机器人跟着动",
+  "lead": "日本企业 IZUTSUYA 把厨师挂川哲司在后厨分肉的影像转换为机器人关节角度序列，还为成品做了三维记录。公开演示停留在仿真阶段。",
+  "content": "12月14日，IZUTSUYA 公布了一次在真实厨房取材的动作迁移实验。法餐厨师挂川哲司照常分切肉块，身上没有贴动作捕捉标记，也没有佩戴传感器。团队只架设了一台相机，从视频里提取上半身骨架，再分别跟踪左右手各21个位置，覆盖手指关节和指尖。对营业中的厨房来说，这种采集方式省去了安排厨师到专用摄影棚重做一遍的工序。\n\n接下来要解决的是，同一个动作换一副身体该怎么做。团队在仿真环境里搭建了一个双手各有五指的人形模型，每条手臂有七个转轴，腰部和颈部分别有三个和两个。人的臂长、关节数量与模型不同，直接照搬关节角度，手指可能就指向了别处。研究人员改为对齐手臂和手指的朝向，把仿真动作与原视频并排展示，并输出每个关节的角度随时间变化的数据。\n\n团队还用三维高斯泼溅技术记录了装盘后的菜品。学徒可以转动视角，查看切面色泽和肉块在盘中的排布，再回看厨师当时如何操作。这两份记录之间仍缺少一个环节。公司把同步记录厨具和食材的位置列入后续计划，目前还无法从公开结果判断肉块在受力时移动了多少。\n\n今年国际机器学习大会收录的另一项研究 DexMachina，给出了衡量动作迁移效果的一个参照。研究者在双手操作带活动部件的物体时，考察物体能否按示范改变状态。那项研究没有测试这次厨房演示。用同样的问题看分肉过程，即便虚拟手指的朝向与厨师一致，也要看食材最后被分成了什么样。IZUTSUYA 尚未公布实体机器人的重复试验次数、切片厚度偏差或操作成功率。",
+  "insight": "国内中央厨房若要判断这些数据值不值得采集，可以先让两组学徒分别看普通视频和可换视角的成品配套录像，再盲测成品厚度的一致性。这个试验能检验教学价值，自动化收益还要等实体设备在不同软硬程度的原料上复测。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/138121/51/138121-51-5d3695c7963979178742a2cc675d551f-490x625.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85&width=1950",
+  "imageCredit": "株式会社IZUTSUYA 经 PR TIMES 发布的项目参与者挂川哲司肖像，按企业利用条款第7条第3款限无偿新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}
