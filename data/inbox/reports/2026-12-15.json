@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 12,
       "openTopics": 0,
-      "nextDayDrafts": 1,
-      "reserveGap": 9,
+      "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 20,
+      "admitted": 22,
       "gap": 0,
-      "waiting": 10,
-      "stalled": 10,
+      "waiting": 8,
+      "stalled": 8,
       "visible": 0,
-      "pendingRelease": 20,
+      "pendingRelease": 22,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -100,17 +100,17 @@
       "passed": [],
       "failed": [],
       "untested": [
-        "intel-fukuoka-verbex-call-resolution-20261214"
+        "intel-fukuoka-verbex-call-resolution-20261214",
+        "intel-obayashi-yaesu-overlap-damper-20261214"
       ]
     },
     "checkedAt": null,
     "eligibleIds": [
-      "intel-fukuoka-verbex-call-resolution-20261214"
+      "intel-fukuoka-verbex-call-resolution-20261214",
+      "intel-obayashi-yaesu-overlap-damper-20261214"
     ],
     "skipped": [],
     "stalledIds": [
-      "classic-hp-9100a-1968",
-      "classic-jaipur-samrat-yantra-1734",
       "classic-perkins-brailler-1951",
       "classic-polaroid-sx-70-original-1972",
       "classic-qinghai-tibet-railway-permafrost-20060701",
@@ -129,8 +129,8 @@
       "intel-south-north-water-forecast-20261212"
     ]
   },
-  "uniqueAdmitted": 48,
-  "totalAdmitted": 32,
+  "uniqueAdmitted": 50,
+  "totalAdmitted": 34,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -153,8 +153,8 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 20,
-      "waiting": 10,
+      "admitted": 22,
+      "waiting": 8,
       "reference": 10
     }
   },
@@ -236,6 +236,8 @@
     "classic-fiskars-orange-scissors-1967",
     "classic-fordson-model-f-1917",
     "classic-goldstar-gr120-1965",
+    "classic-hp-9100a-1968",
+    "classic-jaipur-samrat-yantra-1734",
     "classic-landsat-1-dallas-19720725",
     "classic-lowell-dunmore-ac-radio-1922",
     "classic-met-camera-obscura-19th-century",
@@ -287,6 +289,8 @@
     "classic-fiskars-orange-scissors-1967",
     "classic-fordson-model-f-1917",
     "classic-goldstar-gr120-1965",
+    "classic-hp-9100a-1968",
+    "classic-jaipur-samrat-yantra-1734",
     "classic-landsat-1-dallas-19720725",
     "classic-lowell-dunmore-ac-radio-1922",
     "classic-met-camera-obscura-19th-century",
@@ -329,8 +333,6 @@
     "startup-zippar-fukushima-trial-20261116"
   ],
   "waitingIds": [
-    "classic-hp-9100a-1968",
-    "classic-jaipur-samrat-yantra-1734",
     "classic-perkins-brailler-1951",
     "classic-polaroid-sx-70-original-1972",
     "classic-qinghai-tibet-railway-permafrost-20060701",
