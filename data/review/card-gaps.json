@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 45,
+      "review": 53,
       "blocked": 0,
       "deferred": 0
     }
@@ -5545,6 +5545,150 @@
       "evidence": {
         "url": "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope_NRAO.jpg",
         "quote": "Creative Commons Attribution 4.0 International License"
+      }
+    },
+    {
+      "id": "milestone_1975_1",
+      "file": "repairs/milestone_1975_1/altair-cover.json",
+      "blob": "cdc914a423a78ba9218a6fe1f385277d249ccee0",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "计算机历史博物馆 1975 年档案记录 Altair 8800 套件登上《大众电子》一月号封面，以及盖茨和艾伦向 MITS 授权 BASIC 解释器。"
+      },
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1975/",
+        "quote": "MITS Altair 8800 kit appears in Popular Electronics"
+      }
+    },
+    {
+      "id": "milestone_1976_2",
+      "file": "repairs/milestone_1976_2/apple-one.json",
+      "blob": "9ddcc15a761671bf4d2027625a53b1017272eae5",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "计算机历史博物馆 1976 年条目说明沃兹尼亚克设计了 Apple-1 单板机，乔布斯负责推广。可核对早期电脑商店的 50 台订单。"
+      },
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1976/",
+        "quote": "Steve Wozniak completes the Apple-1"
+      }
+    },
+    {
+      "id": "milestone_1982_8",
+      "file": "repairs/milestone_1982_8/commodore-sales.json",
+      "blob": "5c73d00b179f210946a07ac48c3d644f284e966c",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "计算机历史博物馆确认 1982 年推出 Commodore 64，配备 64 KB 内存。馆方称销量超过 2200 万台，与卡片的 1700 万台不一致。请复核统计口径，勿把该链接作为原销量数字的依据。"
+      },
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1982/",
+        "quote": "it had sold more than 22 million units"
+      }
+    },
+    {
+      "id": "milestone_1982_9",
+      "file": "repairs/milestone_1982_9/sony-cdp.json",
+      "blob": "5d3f2b205a160ef37679700a809964242b4bd899",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "索尼企业史记载 CDP-101 于 1982 年 10 月 1 日推出，首发价 168000 日元。原文不能证明黑胶唱片从此退出市场。"
+      },
+      "evidence": {
+        "url": "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/2-07.html",
+        "quote": "the very first CDP-101 on the 1st of October 1982"
+      }
+    },
+    {
+      "id": "milestone_1988_16",
+      "file": "repairs/milestone_1988_16/next-cube.json",
+      "blob": "384b7bb915dc6a2188613a06eaa97db04e65e63f",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "计算机历史博物馆 1988 年条目可核实 NeXT 工作站的发布、立方体外形及磁光盘驱动器。该条目未直接证明 CERN 后来的服务器用途。"
+      },
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1988/",
+        "quote": "Apple co-founder Steve Jobs unveils the NeXT Cube"
+      }
+    },
+    {
+      "id": "milestone_1993_19",
+      "file": "repairs/milestone_1993_19/mosaic-browser.json",
+      "blob": "8cc0f3c920a6f5c7065f3b7cac39f0b97dd7a8cc",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "计算机历史博物馆 1993 年记录可核实 Mosaic 的 NCSA 开发背景和多平台版本。支持其推动万维网普及的表述。"
+      },
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1993/",
+        "quote": "Mosaic popularizes the Web"
+      }
+    },
+    {
+      "id": "milestone_1996_22",
+      "file": "repairs/milestone_1996_22/palm-pilot.json",
+      "blob": "e9c3e357749f7cab3df02e68d4c4944ffe505904",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "计算机历史博物馆 1996 年档案介绍首代 Palm 1000 和 5000、Graffiti 手写输入和串口同步功能。"
+      },
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1996/",
+        "quote": "Palm Pilot is introduced"
+      }
+    },
+    {
+      "id": "milestone_1998_25",
+      "file": "repairs/milestone_1998_25/bondi-imac.json",
+      "blob": "3fdaf7e1e5e081e01328752c588ecc9b492a2f00",
+      "ref": "453ecfe28f9066e30cb16fd46b59e90821cbdb16",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "计算机历史博物馆 1998 年条目列明邦迪蓝 iMac 配备 233 MHz G3 处理器和 15 英寸显示器。"
+      },
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1998/",
+        "quote": "Apple makes a splash with its Bondi Blue iMac"
       }
     },
     {
