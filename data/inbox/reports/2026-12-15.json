@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 12,
       "openTopics": 0,
-      "nextDayDrafts": 4,
-      "reserveGap": 6,
+      "nextDayDrafts": 5,
+      "reserveGap": 5,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 24,
+      "admitted": 26,
       "gap": 0,
-      "waiting": 6,
-      "stalled": 6,
+      "waiting": 4,
+      "stalled": 4,
       "visible": 0,
-      "pendingRelease": 24,
+      "pendingRelease": 26,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -103,6 +103,7 @@
         "intel-eurostar-antwerp-one-way-link-20261214",
         "intel-fukuoka-verbex-call-resolution-20261214",
         "intel-obayashi-yaesu-overlap-damper-20261214",
+        "intel-ontario-clean-fuels-infrastructure-20261214",
         "intel-toray-polysulfone-fiber-spinning-20261214"
       ]
     },
@@ -111,12 +112,11 @@
       "intel-eurostar-antwerp-one-way-link-20261214",
       "intel-fukuoka-verbex-call-resolution-20261214",
       "intel-obayashi-yaesu-overlap-damper-20261214",
+      "intel-ontario-clean-fuels-infrastructure-20261214",
       "intel-toray-polysulfone-fiber-spinning-20261214"
     ],
     "skipped": [],
     "stalledIds": [
-      "classic-qinghai-tibet-railway-permafrost-20060701",
-      "classic-seiko-astron-35a-19691225",
       "classic-shinkansen-zero-series-19641001",
       "classic-sinclair-zx80-1980",
       "classic-stephenson-rocket-rainhill-1829",
@@ -131,8 +131,8 @@
       "intel-south-north-water-forecast-20261212"
     ]
   },
-  "uniqueAdmitted": 52,
-  "totalAdmitted": 36,
+  "uniqueAdmitted": 54,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -155,8 +155,8 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 24,
-      "waiting": 6,
+      "admitted": 26,
+      "waiting": 4,
       "reference": 10
     }
   },
@@ -247,6 +247,8 @@
     "classic-nist-f1-cesium-fountain-19991229",
     "classic-perkins-brailler-1951",
     "classic-polaroid-sx-70-original-1972",
+    "classic-qinghai-tibet-railway-permafrost-20060701",
+    "classic-seiko-astron-35a-19691225",
     "classic-sentinel-2a-po-valley-20150627",
     "classic-sojourner-pathfinder-19970704",
     "classic-three-gorges-locks-20030616",
@@ -302,6 +304,8 @@
     "classic-nist-f1-cesium-fountain-19991229",
     "classic-perkins-brailler-1951",
     "classic-polaroid-sx-70-original-1972",
+    "classic-qinghai-tibet-railway-permafrost-20060701",
+    "classic-seiko-astron-35a-19691225",
     "classic-sentinel-2a-po-valley-20150627",
     "classic-sojourner-pathfinder-19970704",
     "classic-three-gorges-locks-20030616",
@@ -339,8 +343,6 @@
     "startup-zippar-fukushima-trial-20261116"
   ],
   "waitingIds": [
-    "classic-qinghai-tibet-railway-permafrost-20060701",
-    "classic-seiko-astron-35a-19691225",
     "classic-shinkansen-zero-series-19641001",
     "classic-sinclair-zx80-1980",
     "classic-stephenson-rocket-rainhill-1829",
