@@ -2,8 +2,8 @@
   "version": 1,
   "day": "2026-12-15",
   "summary": {
-    "total": 443,
-    "uniqueIds": 423,
+    "total": 445,
+    "uniqueIds": 425,
     "withGaps": 309,
     "withCoreGaps": 295,
     "missing": {
@@ -34,14 +34,14 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 100,
+      "review": 108,
       "blocked": 0,
       "deferred": 0
     }
   },
   "byChannel": {
     "classic": {
-      "total": 114,
+      "total": 116,
       "withGaps": 65,
       "withCoreGaps": 65,
       "missing": {
@@ -5962,6 +5962,42 @@
       }
     },
     {
+      "id": "cyberdeckarsenal-gbc24-assembled-jp",
+      "file": "repairs/cyberdeckarsenal-gbc24-assembled-jp/gbc-artists.json",
+      "blob": "08d3126c6039c5e7524e014a9d55c0a6231bfd95",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "customerType",
+        "note": "预组装版面向数字绘画创作者，供绘制时用左手操作快捷键、缩放画布和切换工具。"
+      },
+      "evidence": {
+        "url": "https://booth.pm/ja/items/9230948",
+        "quote": "絵描きのための、ダイヤル付き左手デバイスです。"
+      }
+    },
+    {
+      "id": "cyberdeckarsenal-gbc24-assembled-jp",
+      "file": "repairs/cyberdeckarsenal-gbc24-assembled-jp/gbc-retail.json",
+      "blob": "abd039c0201403dcdf9a247d81c689efca659e1d",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "stage",
+        "note": "产品已进入实体商品销售阶段。作者在 BOOTH 标注预组装版已售罄，计划 2027 年 1 月补货。不能据此认定当前有库存或推断融资轮次。"
+      },
+      "evidence": {
+        "url": "https://booth.pm/ja/items/9230948",
+        "quote": "BOOTHでは売り切れ中ですが、年内はコミックマーケット109で頒布します。"
+      }
+    },
+    {
       "id": "f03e61cf3c8e45c7",
       "file": "repairs/f03e61cf3c8e45c7/shokz-official.json",
       "blob": "51b76511e17ff35c98a020ca408efd00e2b8d56d",
@@ -6103,6 +6139,24 @@
       "evidence": {
         "url": "https://kpmg.com/pt/pt/noticias-media/comunicados-de-imprensa/2026/09/lampsy-health-vence-6a-edicao-tech-innovator-portugal-kpmg.html",
         "quote": "enviar uma chamada a pais e cuidadores"
+      }
+    },
+    {
+      "id": "lampsy-home-monitor-single-eu",
+      "file": "repairs/lampsy-home-monitor-single-eu/lampsy-lisbon.json",
+      "blob": "12b2b64dfa2b39cde0f3b526a90d92fb2cf4702a",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "location",
+        "note": "Lampsy Health, Lda. 在官方隐私声明中列出的公司地址位于葡萄牙里斯本。"
+      },
+      "evidence": {
+        "url": "https://www.lampsyhealth.com/privacy",
+        "quote": "Address: Rua da Prata, 80, 1100-420 Lisbon, Portugal."
       }
     },
     {
@@ -6769,6 +6823,78 @@
       }
     },
     {
+      "id": "sony-linkbuds-clip-wf-lc900-us",
+      "file": "repairs/sony-linkbuds-clip-wf-lc900-us/sony-us-black.json",
+      "blob": "4e7ca6c7e992421c2bb386a969da3d560c165ad5",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "索尼美国直营 Black 配色 WF-LC900/B 独立商品页可选配送并显示加入购物车。该子域尚不在脚本的索尼商店清单内，请人工核验该美国链接及库存。未核实具体地址配送，不作国行依据。"
+      },
+      "evidence": {
+        "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wflc900-b",
+        "quote": "LinkBuds Clip Truly Wireless Open Earbuds | Black"
+      }
+    },
+    {
+      "id": "sony-linkbuds-clip-wf-lc900-us",
+      "file": "repairs/sony-linkbuds-clip-wf-lc900-us/sony-us-green.json",
+      "blob": "dcc045a6ff06b104fe1516774ce71cc053ff58df",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "索尼美国直营 Green 配色 WF-LC900/G 独立商品页可选配送并显示加入购物车。该子域尚不在脚本的索尼商店清单内，请人工核验该美国链接及库存。未核实具体地址配送，不作国行依据。"
+      },
+      "evidence": {
+        "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wflc900-g",
+        "quote": "LinkBuds Clip Truly Wireless Open Earbuds | Green"
+      }
+    },
+    {
+      "id": "sony-linkbuds-clip-wf-lc900-us",
+      "file": "repairs/sony-linkbuds-clip-wf-lc900-us/sony-us-greige.json",
+      "blob": "ddd0d29220407f2ff471d0de1fdaa25441fcbde5",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "索尼美国直营 Greige 配色 WF-LC900/C 独立商品页可选配送并显示加入购物车。该子域尚不在脚本的索尼商店清单内，请人工核验该美国链接及库存。未核实具体地址配送，不作国行依据。"
+      },
+      "evidence": {
+        "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wflc900-c",
+        "quote": "LinkBuds Clip Truly Wireless Open Earbuds | Greige"
+      }
+    },
+    {
+      "id": "sony-linkbuds-clip-wf-lc900-us",
+      "file": "repairs/sony-linkbuds-clip-wf-lc900-us/sony-us-lavender.json",
+      "blob": "46a02e927b9436b0e90784cab103d542c4985c2c",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "索尼美国直营 Lavender 配色 WF-LC900/V 独立商品页可选配送并显示加入购物车。该子域尚不在脚本的索尼商店清单内，请人工核验该美国链接及库存。未核实具体地址配送，不作国行依据。"
+      },
+      "evidence": {
+        "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wflc900-v",
+        "quote": "LinkBuds Clip Truly Wireless Open Earbuds | Lavender"
+      }
+    },
+    {
       "id": "sunrising-phi-bot-x1-industrial-cn",
       "file": "repairs/sunrising-phi-bot-x1-industrial-cn/automotive-customers.json",
       "blob": "23ef54a3771ecc60ebe509c4019ac81aa357e7f7",
@@ -6802,6 +6928,24 @@
       "evidence": {
         "url": "https://www.sunrisingai.com/zh-CN/about",
         "quote": "光象科技完成数亿元Pre-A轮融资，春华资本领投"
+      }
+    },
+    {
+      "id": "sunrising-phi-bot-x1-industrial-cn",
+      "file": "repairs/sunrising-phi-bot-x1-industrial-cn/sunrising-founding.json",
+      "blob": "f32f22976ff670ca705b38735e7b7ebbcf10f099",
+      "ref": "484a193f327182ce3cc1fd0fa5df459d13703ae7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "founded",
+        "note": "光象科技官网发展历程列明成立于 2025 年 4 月，建议成立年份填 2025。"
+      },
+      "evidence": {
+        "url": "https://www.sunrisingai.com/zh-CN/about",
+        "quote": "公司成立 2025.04"
       }
     },
     {
