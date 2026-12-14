@@ -1,0 +1,24 @@
+{
+  "id": "intel-robotbrain-motion-drift-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "日本 Space Data 株式会社",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000309.000080352.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000309.000080352.html",
+    "https://robotstart.info/article/2026/10/11/382507.html",
+    "https://proceedings.mlr.press/v205/truong23a.html",
+    "https://spacedata.jp/news/202610_robotbrain"
+  ],
+  "title": "机器人走偏始于哪一步？RobotBrain 把仿真计划与实机轨迹逐段对照",
+  "lead": "日本 Space Data 公布了两项室内测试，把轮式机器人和无人机的实际动作与仿真预测放到同一画面。团队可以逐步检查偏差，工具目前用于公司内部验证。",
+  "content": "一台机器人最终停在了指定位置，途中却可能拐错角度，再靠一次位置修正绕回来。只记录终点误差，开发人员很难判断问题出现在哪一段。12月14日，日本 Space Data 公布了机器人平台 RobotBrain 的一项新进展。团队已在小型轮式机器人和室内无人机上，把原先计划的动作与实机执行记录按步骤对应起来。\n\n在轮式机器人的测试里，操作人员先在三维画面上指定目的地。机器人把移动拆成转向和直行，同时用三套方法估计自己在哪里。第一套只看车轮转了多少，第二套加入惯性测量单元的数据，第三套再用激光雷达测量与周围物体的距离。每完成一次动作，系统就用激光雷达纠正位置，再决定下一步，最后用表格列出各段预测和实际结果。\n\n无人机面对的是室内找物任务。系统依据家具高度规划路线，交由操作人员确认。测试界面同时显示机载画面、当前位置和两条轨迹，分别代表原定路线与实际飞行路线。发现目标后，系统还会在地图上标记位置。这样一来，复盘人员能分开检查无人机有没有到达预定观察点，以及到达后有没有认出物品。\n\n仿真做得细致，并不保证机器人在现实中也表现得更好。一项收录于机器人学习会议论文集的独立研究用两种仿真器、三款四足机器人比较视觉导航效果，发现增加仿真细节会拖慢训练，模型也可能过度适应模拟环境中的物理误差。这项研究没有测过 RobotBrain，但说明了保留实机对照数据的价值。\n\nSpace Data 尚未公布三套定位方法在同一路线上的误差分布，也没有给出无人机的重复找物成功率。现有演示能说明团队如何定位偏差，还不足以判断接入平台后能减少多少次任务失败。",
+  "insight": "仓库验收机器人时，可以把一次到达和多次纠偏后到达分开统计。两台车即使到站率相同，若其中一台经常在货架转角反复调整，后车等待的时间也会不同。把纠偏位置与排队时长对照，才知道该先改路线还是复查定位。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/80352/309/80352-309-4508f7770c86a486c82a89ee87561060-2596x912.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+  "imageCredit": "Space Data 株式会社经 PR TIMES 发布，左侧为实机连接界面，右侧为手机同期拍摄的轮式机器人实景。按企业条款第7条第3款限无偿新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}
