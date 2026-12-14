@@ -1,0 +1,97 @@
+{
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "classic-lowell-dunmore-ac-radio-1922",
+  "name": "洛厄尔—邓莫尔交流电收音机",
+  "title": "1922 年交流电收音机：插上墙壁之前，工程师先得让电源安静下来",
+  "gist": "用家用交流电给收音设备供电，也要压低随之而来的嗡声。",
+  "category": "无线电与家用电器",
+  "risk": "研究原型不代表现代安全合规；档案只用于说明设备史。",
+  "gap": "公开资料没有给出这批原型机的完整产量或家庭实际普及速度。",
+  "occurredAt": "1922",
+  "occurredAtBasis": "美国国家标准局公开交流供电放大器研究的年份，不等同于商业零售首发时间。",
+  "source": "NIST 历史档案、美国国家标准局 S450 原始论文与《A Century of WWV》",
+  "sourceUrl": "https://www.nist.gov/blogs/taking-measure/nists-role-early-decades-radio-1911-1933",
+  "verifiedSources": [
+    "https://www.nist.gov/blogs/taking-measure/nists-role-early-decades-radio-1911-1933",
+    "https://nvlpubs.nist.gov/nistpubs/ScientificPapers/nbsscientificpaper450vol18p345_A2b.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7339760/"
+  ],
+  "referenceUrls": [
+    "https://www.nist.gov/blogs/taking-measure/nists-role-early-decades-radio-1911-1933",
+    "https://nvlpubs.nist.gov/nistpubs/ScientificPapers/nbsscientificpaper450vol18p345_A2b.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7339760/"
+  ],
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/styles/960_x_960_limit/public/images/2020/02/13/AC%20Radio%20Lowell.jpg.webp?itok=XI9npf_g",
+  "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+  "imageCredit": "NIST，美国国家标准与技术研究院；Percival Lowell 与其交流供电收音设备档案照。按 NIST 公共资料使用说明署名。",
+  "story": {
+    "brandLine": "National Bureau of Standards · Percival D. Lowell / Francis W. Dunmore",
+    "opening": "放到客厅的收音机，不应该还需要屋里留出一个角落专门伺候蓄电池。",
+    "chapters": [
+      {
+        "kicker": "01｜电池的负担",
+        "title": "广播可以走进客厅，电源还不够方便",
+        "body": "二十世纪二十年代初，美国广播收听已经起步，但无线电接收设备通常仍依赖电池。供电子管工作的蓄电池笨重，要维护和充电，另一组干电池还会耗尽更换。洛厄尔与邓莫尔在美国国家标准局尝试使用已有的家用电网，希望让收音设备像其他家电那样接电即用。",
+        "facts": [
+          {
+            "label": "研发机构",
+            "value": "美国国家标准局（今 NIST）"
+          },
+          {
+            "label": "原有供电",
+            "value": "蓄电池和干电池"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜技术取舍",
+        "title": "安静的电源比通上电更难",
+        "body": "交流电不只是改变供电来源，也会让电路把工频噪声一起放大，听众可能听见持续嗡声。洛厄尔的公开报告记录了五级放大器：前三段处理射频，后两段处理音频；研究人员选用晶体检波并调整电路来压低干扰。报告描述仍有少量残余嗡声，并没宣称完全消失。",
+        "facts": [
+          {
+            "label": "电网频率",
+            "value": "60 赫兹"
+          },
+          {
+            "label": "论文",
+            "value": "美国国家标准局 Scientific Paper 450"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜从原型到家电",
+        "title": "能用家里电源，不等于产品已经普及",
+        "body": "研究证明可以在家用交流电条件下进行有实用价值的接收和放大。家庭用户不必照看成组电池的想法，也因此有了实体证据。但档案把实验装置、随后制造的接收机和面向消费者发售的产品分开记录。把一九二二年的论文日期写成全国开卖，会把几个阶段混成同一天。",
+        "facts": [
+          {
+            "label": "实验公开",
+            "value": "1922 年"
+          },
+          {
+            "label": "作用",
+            "value": "减少对成组电池的依赖"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜看图与看证据",
+        "title": "照片里是工程师和设备，不是销售现场",
+        "body": "NIST档案照片显示洛厄尔和他的交流供电收音装置。它适合用来确认研究设备曾经存在，而不是拿来推算听众人数、价格或哪一台先售出。电子产品史上看似平常的插头背后，有一项同样重要的任务：不要让电源的噪声抢在节目之前被听到。",
+        "facts": [
+          {
+            "label": "档案影像",
+            "value": "NIST"
+          },
+          {
+            "label": "照片人物",
+            "value": "Percival D. Lowell"
+          }
+        ]
+      }
+    ]
+  }
+}
