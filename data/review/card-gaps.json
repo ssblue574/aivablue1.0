@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 124,
+      "review": 132,
       "blocked": 0,
       "deferred": 0
     }
@@ -5857,6 +5857,24 @@
       }
     },
     {
+      "id": "berkeley-fantasticml-research-benchmark",
+      "file": "repairs/berkeley-fantasticml-research-benchmark/fantasticml-overview.json",
+      "blob": "9cb63dcd94b0263b11ddc4ab30842abf4ca81c00",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageSourceUrl",
+        "note": "伯克利 BAIR 原文的 48 项任务与参考方法总览图。直链 https://bair.berkeley.edu/static/blog/fantasticml/overview.png 。请先与站内图片比对，并独立核实许可。"
+      },
+      "evidence": {
+        "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+        "quote": "an expert-verified benchmark of 48 tasks"
+      }
+    },
+    {
       "id": "bionto-ozmo-ionjector-eye-serum-entry-jp",
       "file": "repairs/bionto-ozmo-ionjector-eye-serum-entry-jp/incorporation-date.json",
       "blob": "5cca6569cabb57847fcb58a28bb7c9fdbedbd991",
@@ -6265,6 +6283,24 @@
       "evidence": {
         "url": "https://ereader.kobo.com/en-us/products/kobo-libra-colour",
         "quote": "you can mark up and highlight your eBooks in color"
+      }
+    },
+    {
+      "id": "kobo-libra-colour-us",
+      "file": "repairs/kobo-libra-colour-us/kobo-us-reader.json",
+      "blob": "98cbe6d6c5dde1341b3683a3bd864babf467747b",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "Kobo 美国官方商店的 Libra Colour 单机页标价 259.99 美元，列有颜色选择及 Add To Cart，配件另选。该域未在自动核验名单，需复核具体颜色库存，仅作美国渠道。"
+      },
+      "evidence": {
+        "url": "https://ereader.kobo.com/en-us/products/kobo-libra-colour",
+        "quote": "Free express shipping on Clara Colour, Libra Colour and Elipsa 2E"
       }
     },
     {
@@ -6988,6 +7024,42 @@
       }
     },
     {
+      "id": "nvidia-igx-thor-component-certification-digit-warehouse",
+      "file": "repairs/nvidia-igx-thor-component-certification-digit-warehouse/robotics-editorial.json",
+      "blob": "d635f57a585bc59871acc719225247c19f1e1c95",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageSourceUrl",
+        "note": "NVIDIA 原报道的机器人专题首图，仅作报道配图，不标为 Digit 5 单机实拍。直链 https://blogs.nvidia.com/wp-content/uploads/2026/12/26gtcdc-robotics-corp-blog-1920x1080-1-1280x720.jpg 。请先与站内图片比对，并独立核实许可。"
+      },
+      "evidence": {
+        "url": "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/",
+        "quote": "Agility is also integrating Halos and IGX Thor into Digit 5’s human-detection safety system"
+      }
+    },
+    {
+      "id": "nvidia-rtx-spark-native-linux-preview",
+      "file": "repairs/nvidia-rtx-spark-native-linux-preview/spark-local-computing.json",
+      "blob": "0c4b9ff6646cbb294b82187aa511b105e52eb8d2",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "imageSourceUrl",
+        "note": "NVIDIA 本地 AI 与 RTX Spark 系统报道的原文首图。直链 https://blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-dgx-spark-station-nv-blog-1280x680-1.jpg 。请先与站内图片比对，并独立核实许可。"
+      },
+      "evidence": {
+        "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+        "quote": "experimental Ubuntu and Omarchy support comes to NVIDIA RTX Spark laptops"
+      }
+    },
+    {
       "id": "panic-playdate-us",
       "file": "repairs/panic-playdate-us/handheld-controls.json",
       "blob": "50215069d36bed035f1aaf30d6d3ca384ba49f4f",
@@ -7237,6 +7309,60 @@
       }
     },
     {
+      "id": "twelve-south-airfly-drive-tws-ot-000055-black-jp",
+      "file": "repairs/twelve-south-airfly-drive-tws-ot-000055-black-jp/airfly-black-model.json",
+      "blob": "1aabf5e10273f2afd515d01e12c1a61a31f9a0ce",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "model",
+        "note": "日本经销商列明黑色 AirFly Drive 型号 TWS-OT-000055，JAN 为 4512223698606。白色另有型号。"
+      },
+      "evidence": {
+        "url": "https://focal.co.jp/products/twelve-south-airfly-drive",
+        "quote": "型番 TWS-OT-000055 ブラック"
+      }
+    },
+    {
+      "id": "twelve-south-airfly-drive-tws-ot-000055-black-jp",
+      "file": "repairs/twelve-south-airfly-drive-tws-ot-000055-black-jp/airfly-drive-specs.json",
+      "blob": "971796a76dbf59031e56d7d900ffcb58a04fb4e8",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "无线连接为蓝牙 5.4 和 Wi-Fi，接口为 USB-A，可通过转接器接 USB-C。本体约 21 × 21 × 26 毫米，约 10 克，尺寸和重量均不含转接器。"
+      },
+      "evidence": {
+        "url": "https://focal.co.jp/products/twelve-south-airfly-drive",
+        "quote": "ワイヤレス接続：Bluetooth 5.4、Wi-Fi"
+      }
+    },
+    {
+      "id": "twelve-south-airfly-drive-tws-ot-000055-black-jp",
+      "file": "repairs/twelve-south-airfly-drive-tws-ot-000055-black-jp/airfly-japan-price.json",
+      "blob": "b569744721f6456f7304bb764fa89c9892ca2668",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "priceSourceUrl",
+        "note": "FOCALPOINT DIRECT 列明黑色 TWS-OT-000055，同页标价 7400 日元，与卡片原价一致。页面有缺货提示，仅补价格出处，不确认在售。"
+      },
+      "evidence": {
+        "url": "https://focal.co.jp/products/twelve-south-airfly-drive",
+        "quote": "¥7,400"
+      }
+    },
+    {
       "id": "ustc-tsinghua-zuchongzhi-surface-code-logical-gates",
       "file": "repairs/ustc-tsinghua-zuchongzhi-surface-code-logical-gates/campus-credit.json",
       "blob": "e3a15cc326833a6c378085ade7b361e31d05eee3",
@@ -7288,6 +7414,24 @@
       "evidence": {
         "url": "https://commons.wikimedia.org/wiki/File:USTC.jpg",
         "quote": "Teaching Building II, Library"
+      }
+    },
+    {
+      "id": "varia-orbi-pro-home-dock-jp",
+      "file": "repairs/varia-orbi-pro-home-dock-jp/orbi-dock-japan.json",
+      "blob": "9cfb9561550dc0775d2d401a375b2d6414e70b99",
+      "ref": "83c8fdd0adcca91dcb00010fb0d333fd1dd8e201",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "priceSourceUrl",
+        "note": "Kurasu 日本商品页注明 ORBI PRO 含底座，预售标价 89650 日元，预订期为 2026 年 11 月 30 日至 12 月 28 日。仅补原价出处，不能据此认定现货或确定交付日。"
+      },
+      "evidence": {
+        "url": "https://jp.kurasu.kyoto/products/varia-orbi-pro",
+        "quote": "セール価格¥89,650"
       }
     },
     {
