@@ -14869,6 +14869,47 @@
   ],
   "articles": [
     {
+      "id": "intel-dnp-atom-parcel-handling-20261214",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "大日本印刷（DNP）与株式会社アトム",
+      "sourceUrl": "https://www.dnp.co.jp/news/detail/20178875_1587.html",
+      "locales": {
+        "zh": {
+          "title": "大日本印刷与日本机器人企业アトム签约，拟用包装信息辅助人形机器人抓取",
+          "lead": "一件包裹从传送带上过来，机器人要先找到标签，再决定从哪一侧抓取。大日本印刷与アトム把商品资料、包装信息和作业要求一起纳入了人形机器人的联合开发计划。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12月14日，大日本印刷与日本机器人企业アトム签署合作备忘录。双方把制造和物流现场的搬运、拣选、上下料和检查列为实机验证对象。在零售和商业设施里，两家公司准备让机器人利用商品及包装资料，辅助识别货物、决定动作和抓取物品。大日本印刷将提供业务现场和整理实际作业数据的技术，アトム负责把这些信息与双臂双足机器人及其控制模型结合起来。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项合作有一个可以对照的起点。今年8月，日媒 ITmedia 观察了アトム的公开直播。机器人逐件拿起传送带送来的包裹，把贴有标签的一面翻到上方。记者也看到机器一度停下，有人上前协助。那次演示用的是团队自制的传送带，发生在双方签约之前。换到客户仓库，包装种类、来件间距和摆放方向都会影响机器人能否跟上输送速度。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "大日本印刷还准备把制作功能薄膜和精密成型的经验用到机器人身上。双方列出的考察项目包括外层材料是否耐磨、沾污后能否快速清洁、磨损后是否方便更换，以及能否用薄膜成型工艺制造感知接触的部件。对于反复摩擦纸箱的手部，表面材料的寿命会直接影响一班内要停机维护几次。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "合作还涉及整机与零部件的身份识别、访问权限以及软件和模型更新。按两家公司披露的进度，目前确定的是合作范围，具体试点仍在筹划。公开文件没有给出客户仓库的连续运行时长、每千件需要人工介入的次数，也没有公布触觉部件的量产日期。仅凭此前翻转包裹的直播，还无法算出一条分拣线能节省多少人力。"
+            }
+          ],
+          "insight": "国内仓库可以让同一台机器人分两轮处理同一批混装包裹，一轮只看现场图像，一轮再读取包装资料。把标签朝向正确且无需人工接手的件数除以总工时，计入清洁和换件时间，就能看出维护商品资料是否值得。"
+        }
+      },
+      "image": "/images/cards/intel-dnp-atom-parcel-handling-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/The_headquarters_of_DNP.jpg",
+      "imageCredit": "EXECUTOR 摄，东京大日本印刷市谷办公楼，后方为总部，2018年5月5日资料照。Wikimedia Commons，CC0 1.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:The_headquarters_of_DNP.jpg",
+      "admittedOn": "2026-12-15"
+    },
+    {
       "id": "intel-csa-isro-quantum-space-20261212",
       "channel": "intel",
       "kind": "headline",

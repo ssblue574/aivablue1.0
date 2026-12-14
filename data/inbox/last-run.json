@@ -1,13 +1,12 @@
 {
-  "at": "2026-12-15T01:35:59.309+08:00",
-  "accepted": 2,
+  "at": "2026-12-15T01:58:57.637+08:00",
+  "accepted": 1,
   "cards": 0,
-  "articles": 0,
-  "rejected": 8,
+  "articles": 1,
+  "rejected": 7,
   "skipped": 0,
   "acceptedIds": [
-    "classic-stephenson-rocket-rainhill-1829",
-    "classic-ti-speak-and-spell-1978"
+    "intel-dnp-atom-parcel-handling-20261214"
   ],
   "storyPatches": 0,
   "classicPatches": 0,
@@ -15,12 +14,7 @@
     {
       "file": "2026-12-15-intel-atec-hong-kong-trail-20261213.json",
       "id": "intel-atec-hong-kong-trail-20261213",
-      "reason": "图片源 HTTP 429"
-    },
-    {
-      "file": "2026-12-15-intel-dnp-atom-parcel-handling-20261214.json",
-      "id": "intel-dnp-atom-parcel-handling-20261214",
-      "reason": "图片源 HTTP 429"
+      "reason": "图片源 HTTP 404"
     },
     {
       "file": "2026-12-15-intel-ecrl-express-transit-20261212.json",
@@ -57,7 +51,7 @@
   "pendingCoverDetail": [],
   "totals": {
     "cards": 297,
-    "articles": 150,
+    "articles": 151,
     "classics": 118
   }
 }
