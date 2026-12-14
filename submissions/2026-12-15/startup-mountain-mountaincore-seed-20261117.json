@@ -1,0 +1,30 @@
+{
+  "id": "startup-mountain-mountaincore-seed-20261117",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "company": "MountAIn",
+  "founded": "2025 年",
+  "location": "法国格勒诺布尔",
+  "customerType": "工业相机厂商、嵌入式设备开发团队和视觉系统集成商",
+  "stage": "完成种子轮融资，已有合作厂商展示集成方案",
+  "occurredAt": "2026-11-17",
+  "title": "让不到 10 美元的芯片跑视觉应用，法国初创公司 MountAIn 获 730 万欧元融资",
+  "lead": "工业相机换一颗处理器，工程师往往要重新适配模型和配套软件。MountAIn 想把这部分工作交给软件平台，首批合作已涉及工业成像和芯片厂商。",
+  "content": "工业相机如果要在本地判断零件是否到位，工程师得把图像处理、模型推理和结果输出都装进设备。模型能跑起来，留给其他程序的内存却未必够用。法国格勒诺布尔初创公司 MountAIn 选择从整套视觉应用入手，帮开发团队把程序迁到算力和内存都有限的微控制器上。\n\n11 月 17 日，MountAIn 宣布获得 730 万欧元种子轮融资。参与方包括 360 Capital、Supernova Invest 和 Crédit Agricole Alpes Développement，法国公共投资银行 Bpifrance 也提供了支持。公司计划加快 MountainCore 平台的商业化，在美国和欧洲拓展业务。\n\n据公司介绍，MountainCore 可以同时适配视觉模型和配套软件，利用芯片内置的加速器，减少模型占用的内存。平台已支持多个采用 Arm 架构的微控制器系列。公司所说的低于 10 美元，指的是部分目标芯片的价格。要做出一台能长期在户外运行的相机，还得另外计算图像传感器、镜头、供电和防护外壳的成本。\n\n这家成立于 2025 年的公司已有两种不同的合作方式。工业成像厂商 Teledyne e2v 在斯图加特 VISION 展会上用 Perciva 5D 相机展示了结合二维和三维视觉的系统，其中用到了 MountainCore。视觉开发平台 Roboflow 则提供了另一条路径，开发者可把模型直接导出到 MountAIn 的 IBEX 视觉传感器。前者展示设备集成，后者让开发者有机会把手里的模型放到实机上测试。",
+  "insight": "国内设备团队若评估这类工具，可以拿同一组工件照片在两款目标芯片上做迁移测试，记录工程师实际用时、峰值内存和漏检率，再判断节省的开发费用能否覆盖平台开支。",
+  "gap": "尚未公开各合作项目的量产订单、平台授权价格以及不同芯片上的统一实测结果。",
+  "source": "MountAIn 融资公告、格勒诺布尔 Présences 报道及 EDGE AI Foundation 资料",
+  "sourceUrl": "https://www.mountainedge.ai/blog-posts/mountain-raises-7-3-million-seed-funding-ai-low-cost-chips",
+  "verifiedSources": [
+    "https://www.mountainedge.ai/blog-posts/mountain-raises-7-3-million-seed-funding-ai-low-cost-chips",
+    "https://www.presences-grenoble.fr/actualites-start-grenoble/ia-embarquee-mountain-leve-7-3-meu.htm",
+    "https://www.edgeaifoundation.org/posts/mountain_announcement",
+    "https://www.globenewswire.com/de/news-release/2026/11/17/3404553/0/en/mountain-secures-7-3-million-in-seed-funding-to-run-advanced-ai-on-chips-costing-less-than-10.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://ml.globenewswire.com/Resource/Download/98109e28-f494-4301-8771-0cdf391e10ef?size=3",
+  "imageCredit": "MountAIn 通过 GlobeNewswire 随本次融资公告提供的创始人合影，David Nahmani、Vincent Huard 和 Olivier Montfort，仅供本次新闻报道使用。",
+  "imageLicenseUrl": "https://www.globenewswire.com/de/news-release/2026/11/17/3404553/0/en/mountain-secures-7-3-million-in-seed-funding-to-run-advanced-ai-on-chips-costing-less-than-10.html"
+}
