@@ -1,0 +1,31 @@
+{
+  "id": "startup-reflection-robotics-rm1-20261209",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "company": "Reflection Robotics",
+  "founded": "2025 年",
+  "location": "美国华盛顿州西雅图",
+  "customerType": "希望复用现有机械臂的电子装配厂商和自动化集成商",
+  "stage": "种子轮已完成，首次公开 RM-1 模型及精密装配测试结果",
+  "occurredAt": "2026-12-09",
+  "title": "机械臂装主板，41 次完成 40 次，西雅图初创公司公布 RM-1 测试",
+  "lead": "Reflection Robotics 想让工人通过一次示范教会机械臂新工序。公司公布的两组装配测试里，单步操作成功率达到 99.77%，按整件统计则为 98.91%。",
+  "content": "插入内存条之前，机械臂得先把主板送到合适的位置。处理器放进插座后，还要合上固定杆。对于按成品数量交货的工厂，前面几个动作再稳，最后一步出错也会让一块板子留在工位上。12 月 9 日，西雅图初创公司 Reflection Robotics 公开了首个机器人基础模型 RM-1，并分别列出了每一步操作和整套装配流程的测试成绩。\n\n公司在测试中把主板装配拆成八步，包括打开处理器插座、安装处理器、内存和显卡，以及三次移动主板。41 次完整尝试中，40 次走完了流程。另一项测试要将电路板装进外壳，调整方向、拧上两颗螺丝，再把成品放到托盘上。这套流程有十一个动作，51 次测试全部完成。\n\n把两组结果合起来，整件装配成功了 91 次，共尝试 92 次。换成单步口径，公司记录了 883 次操作，其中两次失败。两种统计回答的问题不同。前者更接近工位能交出多少件产品，后者方便工程师定位动作问题。这些数字来自公司自测，TechCrunch 记者看到的是团队展示的装配视频。\n\n这家成立于 2025 年的公司希望让工厂沿用已有机械臂。团队称，模型先用数万小时的数据预训练，工人再为新任务示范一次，系统还要自行采集数据。公司展示了抓取处理器失败后识别错误、重新抓取的过程。支持这项研发的 1200 万美元种子轮已于今年 7 月完成，由 Cota Capital 和 Fusion Fund 共同领投。",
+  "insight": "国内电子厂试用时，可以用同一批来料分别统计首次装配合格率、自动重试后的完成率和每件耗时。重试能救回工件，也可能让后面的工位等料。",
+  "gap": "尚缺客户现场连续多班次运行的节拍、人工接管次数和换型成本。",
+  "source": "Reflection Robotics 技术报告及融资说明、TechCrunch 和 GeekWire 独立报道、WebWire 公司新闻稿",
+  "sourceUrl": "https://reflectionrobotics.co/blog/rm-1",
+  "verifiedSources": [
+    "https://reflectionrobotics.co/blog/rm-1",
+    "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
+    "https://www.geekwire.com/2026/former-nvidia-robotics-leaders-raise-12m-for-ai-that-learns-electronics-assembly-from-a-single-demo/",
+    "https://reflectionrobotics.co/blog/funding-12m",
+    "https://www.webwire.com/ViewPressRel.asp?SESSIONID=&aId=365298"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://photos.webwire.com/prmedia/81468/365298/365298-1.jpg",
+  "imageCredit": "Reflection Robotics 供图，WebWire 新闻稿所附联合创始人 Christopher Xie、Arsalan Mousavian 和 Clemens Eppner 合影，限新闻报道使用。",
+  "imageLicenseUrl": "https://www.webwire.com/ServTerms.asp"
+}
