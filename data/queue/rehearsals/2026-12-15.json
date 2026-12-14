@@ -6,62 +6,97 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 13,
-      "passed": 1
+      "eligible": 21,
+      "passed": 10
     },
     "startup": {
-      "eligible": 10,
-      "passed": 9
+      "eligible": 19,
+      "passed": 17
     },
     "flash": {
       "eligible": 0,
       "passed": 0
     },
     "classic": {
-      "eligible": 16,
-      "passed": 3
+      "eligible": 34,
+      "passed": 17
     }
   },
   "hashes": {
     "classic-apple-quicktake-100-1994": "20b1270aecfba60f48d122d15b820a604eeea9c21a30df63faace834cb8c5120",
     "intel-atec-hong-kong-trail-20261213": "fe1fca230da4ca1d0370510634734f3e728a177d0cb4124cf4ed28120cd91e48",
     "startup-anderon-rigetti-first-tapeout-20261207": "f835cbd0e70204c76307e6420fd8701e98447315da44f7f6f9f540f2124ae4a4",
-    "classic-canadarm-first-deployment-19811113": "829ffc85f2307c9dfe12493024e98a6ccd5bd6029b2f5401632901c49662d810",
-    "intel-csa-isro-quantum-space-20261212": "2abe301480bde40f3e5844d8a7bb23e5c016bce495faa7e1d4b373b6ab793dcb",
+    "classic-beckers-revolving-stereoscope-1859": "e4e16976308a38d61641795eee1e2a702941e94b22c69dec7bf8049c32f120e6",
+    "intel-bt-ciena-fibre-trial-20261214": "bdf7ae9f8af0c9f61780b5a73ae25e0ebfa8f478cdd8893424c165f0da670218",
+    "startup-burro-series-c-20261208": "63f574c2290ad30f70023faadbb01f741b7cb72bea8fbf357ecbd61a67582a63",
+    "classic-berthoud-astronomical-regulator-1768": "677065629c522c5cae17f3d4e960e417b0f52f13e42b3fedfe2f2ad74a83862a",
+    "intel-commissure-ur-contact-tasks-20261214": "ec5f726b76be5bfd3821724b1fba3b648a24b45cd2a0203e3d5f37c826333409",
     "startup-enactic-nichii-ena-20261209": "e9ecebb187de384b04d303cb797e3e849f4bf70356328691c3749c5f5a60b1d9",
-    "classic-fiskars-orange-scissors-1967": "e1b9551158edbe23016de1674c8da12ab1e29a22d46c2c435ec074c1929891c4",
-    "intel-dnp-atom-parcel-handling-20261214": "0d83294f4560792ea07c7464246738a933b82937af67e43de2548f47e2f6e934",
+    "classic-bodie-island-first-order-fresnel-18721001": "05b823454934175f40a14d2a4cc90f5db8e09ed664b48346bb34f87234b764e8",
+    "intel-csa-isro-quantum-space-20261212": "2abe301480bde40f3e5844d8a7bb23e5c016bce495faa7e1d4b373b6ab793dcb",
     "startup-hatakehotoke-moroyama-orchard-20261106": "42ebd6bcb8e06bb3a3b2a1a6e91ba7812b093d5b43680aa47dd5b3b0c084810e",
-    "classic-fordson-model-f-1917": "1a41e15030eb458f2cc092a7183873d607a4ca1ef2f98393dc4ed819a3f8d4b2",
+    "classic-canadarm-first-deployment-19811113": "829ffc85f2307c9dfe12493024e98a6ccd5bd6029b2f5401632901c49662d810",
+    "intel-dnp-atom-parcel-handling-20261214": "0d83294f4560792ea07c7464246738a933b82937af67e43de2548f47e2f6e934",
+    "startup-inspace-nova-growth-20261203": "84596ad1047390121715b66a27503f96b265a37bf33e898a0cb945866aaefa8b",
+    "classic-cristofori-grand-piano-1720": "a409c0469e2e826cd264560a408313cbfb7784ebe5436d06104d790637dc11fe",
     "intel-ecrl-express-transit-20261212": "3e02c95a20c736f4cd4d96c21fa92ebc6ce5693e73e4ab5dacfeb7dcc8ad1497",
+    "startup-journify-series-a-20261103": "e988f3622ec6839e3f5fa6df0eda52a60966ad3cb3756e689721ba67b9dde465",
+    "classic-early-brass-telegraph-instrument-1837": "4a36c25dc984f4a82d895254f93c0af3b06a823bc86dd1bde5703b18269d4516",
+    "intel-hezhou-hengqin-rail-link-20261212": "96ede9a5a5f2d50a7281c48f9a6c1c46db31ab2b7e6811f9ee59a17af57b0057",
+    "startup-kukulcan-okuma-farm-diary-20261204": "d5a62b579ce4b624026ce773001b31ce25de9da77844625adbcab69df9f20a9c",
+    "classic-fiskars-orange-scissors-1967": "e1b9551158edbe23016de1674c8da12ab1e29a22d46c2c435ec074c1929891c4",
+    "intel-india-messaging-sim-binding-20261212": "66024f89d510f05d19764db0b3a241e323323acce5f186c860eb776b8070b36b",
+    "startup-mountain-mountaincore-seed-20261117": "509f2cb8da6f17f6b5e02ed11da432dec8d675eb2f4b39d86466c089558558ac",
+    "classic-fordson-model-f-1917": "1a41e15030eb458f2cc092a7183873d607a4ca1ef2f98393dc4ed819a3f8d4b2",
+    "intel-isu-chongqing-multiview-20261212": "a868f9dea5a3dcf7c2d6c970d52bba495e7173e6aa23b9553e2596c94201c6d0",
     "startup-nipponchikudenchi-maniwa-20261124": "3b77ebf85f9872d65f82a4d870ffa09fa92bb1e859ae50bbd77c34d8eeefd400",
     "classic-hp-9100a-1968": "0f45511f7a8104db0583ad7177409e362c6b92759dc10ed56aef726947162738",
-    "intel-hezhou-hengqin-rail-link-20261212": "96ede9a5a5f2d50a7281c48f9a6c1c46db31ab2b7e6811f9ee59a17af57b0057",
-    "startup-robotruck-series-a-close-20261210": "7092b41f41cc3974de6cf1c42150d08e639090afdf09e0c64bcc836bd84aab42",
-    "classic-jaipur-samrat-yantra-1734": "d6527cfb5a4d402e82697e3fae23482c743d54fb43326d1230227d43226eaa00",
-    "intel-india-messaging-sim-binding-20261212": "66024f89d510f05d19764db0b3a241e323323acce5f186c860eb776b8070b36b",
-    "startup-space-quarters-daiq-pre-a-20261113": "bd47cce0b8522dbe31053b2bd8479a803ae652ad5c57b785a3cfeb86131394fb",
-    "classic-perkins-brailler-1951": "9c3f7fe66e723c60aa14e36bca489ebbc059123c0a3366c8c178e7c6dffca88d",
-    "intel-isu-chongqing-multiview-20261212": "a868f9dea5a3dcf7c2d6c970d52bba495e7173e6aa23b9553e2596c94201c6d0",
-    "startup-sparetech-series-b-20261110": "3af30c4be3a30013f5775992f8c82ed8a0a68ebde3755de4a42f2032e0c496f0",
-    "classic-polaroid-land-model-95-1948": "7e7b08eb40e57901531c9cdbaa52b863166bfa5c9704a0b06fe97e7e1db09b49",
     "intel-izutsuya-chef-motion-20261214": "4d170865f57c155aa95dcd269915cd2adada4d08fdb805994ec2c1d28ee75dc1",
-    "startup-sunrise-robotics-series-a-20261201": "b55015a1c43df3ba7c4c3216fe49de813c4805bf3971566caad16361c4df031e",
-    "classic-polaroid-sx-70-original-1972": "ec62a953ad0d96c4f4467705bf1e810b048d060a1dfe5ca931425c7508a3e89b",
+    "startup-ororatech-colorado-xcel-20261210": "807c7eceadb2eef061a4cf490894f16f21d8cfd516ab577ce543ea2b34c1ba92",
+    "classic-jaipur-samrat-yantra-1734": "d6527cfb5a4d402e82697e3fae23482c743d54fb43326d1230227d43226eaa00",
+    "intel-kazakhstan-artemis-standards-20261213": "e9b1b90e700aae2984d6a74a3bc3dd1a536dbf16a33911db64981c48b3b4041f",
+    "startup-plantx-ando-hazama-20261214": "b0a05bee19e0a3642c068556557abcd6029a9d3784382ff6548c617042a72227",
+    "classic-landsat-1-dallas-19720725": "c95cc1002b837dbf5259211d8f65b817e3d2912aae14e3a7534ea887199c124c",
     "intel-lausanne-tram-platform-access-20261213": "a1a6a1a1dd24c6764ced8812d35d0fefa34664326e3ac646c2ed6b2e6b2c2b0f",
-    "startup-tokuiten-hibikinada-tomato-20261201": "d4587e1a45cd6c770cafde2858fbde99ef67e303bcdc20fa90cfa9820ca8ff33",
-    "classic-qinghai-tibet-railway-permafrost-20060701": "040dba38898d9a2cb0d181441838c1533cb220fb3e141fae904aa868f65728f8",
+    "startup-qant-ionos-photonic-pilot-20261109": "43761136076ea5e8a8fbd98585bbb19f57b5acfc40c86b571aeb1f21bdc4687a",
+    "classic-lowell-dunmore-ac-radio-1922": "50d45da9afbd3fa93f3b2476e7bf94ab6b27b0f67540729cfe35e512d37a0027",
     "intel-lgdisplay-realface-gaze-20261213": "2df8233252896b0306c3d6a1e8e636c0d675fac095256ecc26c5dccb16a5025b",
-    "startup-zippar-fukushima-trial-20261116": "74d882c5277ba6cfa0367ed89b68cc1480c845dc438fcfb459240bdf4e17d1e5",
-    "classic-seiko-astron-35a-19691225": "b6f495dd4d86a1efa5d20a5cb25cc320001a4a644244568379d4fef5dffce141",
+    "startup-reflection-robotics-rm1-20261209": "c04cdd54e9941a0b36efcb393e6cd730517df892d9865746b558229ebac00954",
+    "classic-met-camera-obscura-19th-century": "52b551962eb4b3f4b8dee641e1f12d205b494ce2fae13d86c501e39bc5475d12",
     "intel-linux-llc-idle-scan-20261213": "a622d91c950f08ea256799ccac2ad6133db95cb77e5825f33e4a213eee380ed2",
-    "classic-shinkansen-zero-series-19641001": "56db188ccdf6a7a96e85f9e4ec5da0e36e74a0378b443c46000d30a5c106f89f",
+    "startup-robotruck-series-a-close-20261210": "7092b41f41cc3974de6cf1c42150d08e639090afdf09e0c64bcc836bd84aab42",
+    "classic-nishapur-horary-quadrant-10th-century": "5eee7f9a2f67a5a30245f1e407fb9636391866a289f5bd974362142337c33b16",
+    "intel-nearme-aichi-shared-routing-20261214": "0661ea5db8fd4134d5dc7f8fc8c1ed69e8c7ee07a083ee4e15a31bf3bdbaf0f3",
+    "startup-space-quarters-daiq-pre-a-20261113": "bd47cce0b8522dbe31053b2bd8479a803ae652ad5c57b785a3cfeb86131394fb",
+    "classic-nist-f1-cesium-fountain-19991229": "832e15cc79d1d9556a3fdc53b520b0104ac18d05cca9b2a4aa2c4d67d13b197f",
+    "intel-nedo-yokohama-solar-sheet-20261214": "2663a8123d82a1432149d68f91fa76daa3f47d6ebedc798d9b6c00a3bc7d22b0",
+    "startup-sparetech-series-b-20261110": "3af30c4be3a30013f5775992f8c82ed8a0a68ebde3755de4a42f2032e0c496f0",
+    "classic-nuremberg-mirror-clock-1565": "6e4c2c3e54023d512aa7ca549a720a2cf78ef7c9fb752af31ff820ed9f22513e",
     "intel-ns-train-line-numbers-20261213": "5fb0863f68d4369ff45e7cac0136eb92b4591041aa3fdf6fe67098b80f1b1263",
-    "classic-sinclair-zx80-1980": "2812abb4f72cac1709c4c8ee2961f4268fc2efa17e596c1d9314c1b872217186",
+    "startup-sunrise-robotics-series-a-20261201": "b55015a1c43df3ba7c4c3216fe49de813c4805bf3971566caad16361c4df031e",
+    "classic-passemant-paris-microscope-1750": "7491da6a07b43c2f7826d988a25834200efc2b19994db3489003c78c9f4756e9",
+    "intel-ntt-saito-evbus-monitoring-20261214": "7792b5e97ccc75dacb50cd22af348f7fdd1c533a9e1588458e2acf35d634a3f5",
+    "startup-tokuiten-hibikinada-tomato-20261201": "d4587e1a45cd6c770cafde2858fbde99ef67e303bcdc20fa90cfa9820ca8ff33",
+    "classic-perkins-brailler-1951": "9c3f7fe66e723c60aa14e36bca489ebbc059123c0a3366c8c178e7c6dffca88d",
+    "intel-ota-newmo-airport-taxi-20261214": "2b701e1ba98a385246a596b033f45e2acc46f490031e5380fb9dae0a927551bd",
+    "startup-zippar-fukushima-trial-20261116": "74d882c5277ba6cfa0367ed89b68cc1480c845dc438fcfb459240bdf4e17d1e5",
+    "classic-polaroid-land-model-95-1948": "7e7b08eb40e57901531c9cdbaa52b863166bfa5c9704a0b06fe97e7e1db09b49",
+    "intel-robotbrain-motion-drift-20261214": "ff41cc7c1c3d3c3b5ae96324e1ea4319091fa4b6669f067a964749fe85e008b4",
+    "classic-polaroid-sx-70-original-1972": "ec62a953ad0d96c4f4467705bf1e810b048d060a1dfe5ca931425c7508a3e89b",
     "intel-south-north-water-forecast-20261212": "2120bd3ee5535248017a4db9fad3dff36e24f18263a876f0402396847d86c7d1",
+    "classic-qinghai-tibet-railway-permafrost-20060701": "040dba38898d9a2cb0d181441838c1533cb220fb3e141fae904aa868f65728f8",
+    "classic-seiko-astron-35a-19691225": "b6f495dd4d86a1efa5d20a5cb25cc320001a4a644244568379d4fef5dffce141",
+    "classic-sentinel-2a-po-valley-20150627": "593b92af0682d911d961ad6399441a70d10d6ea9d58a1e3eac0ead0b81d7a6f4",
+    "classic-shinkansen-zero-series-19641001": "56db188ccdf6a7a96e85f9e4ec5da0e36e74a0378b443c46000d30a5c106f89f",
+    "classic-sinclair-zx80-1980": "2812abb4f72cac1709c4c8ee2961f4268fc2efa17e596c1d9314c1b872217186",
+    "classic-sojourner-pathfinder-19970704": "98e59ab8203d0b61d458494f2f7cc9e9e59568bd4e56b2ae19db05ae2e10c570",
     "classic-stephenson-rocket-rainhill-1829": "56e91b206f28ff6fcc41c82e40123c85cae7b7ad172d6f0e9c9dfaca5cf7c978",
     "classic-sydney-harbour-bridge-opening-19320319": "2520f33e8b0a75eefb6ebe023da5ce728a5de003ac99160e8a10759c50f0061b",
-    "classic-ti-speak-and-spell-1978": "94e00ab26133079ef622a46a0361cdce3fe40662a7fae5c32c835fa0ba3461d0"
+    "classic-three-gorges-locks-20030616": "555e2f1ce6e20482f123c580dce5d4286dd04150228be761e90a242462b4217a",
+    "classic-ti-speak-and-spell-1978": "94e00ab26133079ef622a46a0361cdce3fe40662a7fae5c32c835fa0ba3461d0",
+    "classic-tompion-quarter-repeat-table-clock-1696": "bcfd601c52d0fbed6fa21dc0fc3d50d500bdaf192ce94805457a75373e834075",
+    "classic-vlt-antu-first-light-19980525": "2364ce4bf6e50eccd17ece4ee854cd035fd44542454a1856649227d5ab391713",
+    "classic-webb-sunshield-deployment-20220104": "01efe8a33bb1525cdf0c2f297b49df714461abd0bf9ae348dbfa7225e31ced4a"
   },
   "failed": [
     {
@@ -72,9 +107,37 @@
       "reason": "图片源 HTTP 429"
     },
     {
-      "id": "intel-csa-isro-quantum-space-20261212",
+      "id": "startup-burro-series-c-20261208",
+      "channel": "startup",
+      "file": "2026-12-15-startup-burro-series-c-20261208.json",
+      "passed": false,
+      "reason": "startup-burro-series-c-20261208 A 来源只有 0 条可读（需 2 条）；不合格：https://burro.ai/burro-raises-30-million-series-c/ → blocked（来源访问受限）；https://agfundernews.com/burro-raises-30m-to-scale-swiss-army-knife-of-ag-robotics-a-great-robot-blends-into-the-background → blocked（来源访问受限）；https://www.globenewswire.com/news-release/2026/12/08/3417262/0/en/burro-raises-30-million-series-c-to-expand-physical-ai-across-agriculture-and-industrial-markets.html → blocked（来源访问受限）"
+    },
+    {
+      "id": "classic-berthoud-astronomical-regulator-1768",
+      "channel": "classic",
+      "file": "2026-12-15-classic-berthoud-astronomical-regulator-1768.json",
+      "passed": false,
+      "reason": "classic-berthoud-astronomical-regulator-1768 A 来源只有 0 条可读（需 1 条）；不合格：https://www.metmuseum.org/art/collection/search/206965 → blocked（来源访问受限）"
+    },
+    {
+      "id": "intel-dnp-atom-parcel-handling-20261214",
       "channel": "intel",
-      "file": "2026-12-15-intel-csa-isro-quantum-space-20261212.json",
+      "file": "2026-12-15-intel-dnp-atom-parcel-handling-20261214.json",
+      "passed": false,
+      "reason": "图片源 HTTP 429"
+    },
+    {
+      "id": "intel-ecrl-express-transit-20261212",
+      "channel": "intel",
+      "file": "2026-12-15-intel-ecrl-express-transit-20261212.json",
+      "passed": false,
+      "reason": "图片源 HTTP 429"
+    },
+    {
+      "id": "intel-hezhou-hengqin-rail-link-20261212",
+      "channel": "intel",
+      "file": "2026-12-15-intel-hezhou-hengqin-rail-link-20261212.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
     },
@@ -86,9 +149,9 @@
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
-      "id": "intel-dnp-atom-parcel-handling-20261214",
+      "id": "intel-india-messaging-sim-binding-20261212",
       "channel": "intel",
-      "file": "2026-12-15-intel-dnp-atom-parcel-handling-20261214.json",
+      "file": "2026-12-15-intel-india-messaging-sim-binding-20261212.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
     },
@@ -100,9 +163,9 @@
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
-      "id": "intel-ecrl-express-transit-20261212",
+      "id": "intel-isu-chongqing-multiview-20261212",
       "channel": "intel",
-      "file": "2026-12-15-intel-ecrl-express-transit-20261212.json",
+      "file": "2026-12-15-intel-isu-chongqing-multiview-20261212.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
     },
@@ -114,51 +177,9 @@
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
-      "id": "intel-hezhou-hengqin-rail-link-20261212",
-      "channel": "intel",
-      "file": "2026-12-15-intel-hezhou-hengqin-rail-link-20261212.json",
-      "passed": false,
-      "reason": "图片源 HTTP 429"
-    },
-    {
       "id": "classic-jaipur-samrat-yantra-1734",
       "channel": "classic",
       "file": "2026-12-15-classic-jaipur-samrat-yantra-1734.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
-    },
-    {
-      "id": "intel-india-messaging-sim-binding-20261212",
-      "channel": "intel",
-      "file": "2026-12-15-intel-india-messaging-sim-binding-20261212.json",
-      "passed": false,
-      "reason": "图片源 HTTP 429"
-    },
-    {
-      "id": "classic-perkins-brailler-1951",
-      "channel": "classic",
-      "file": "2026-12-15-classic-perkins-brailler-1951.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
-    },
-    {
-      "id": "intel-isu-chongqing-multiview-20261212",
-      "channel": "intel",
-      "file": "2026-12-15-intel-isu-chongqing-multiview-20261212.json",
-      "passed": false,
-      "reason": "图片源 HTTP 429"
-    },
-    {
-      "id": "classic-polaroid-land-model-95-1948",
-      "channel": "classic",
-      "file": "2026-12-15-classic-polaroid-land-model-95-1948.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
-    },
-    {
-      "id": "classic-polaroid-sx-70-original-1972",
-      "channel": "classic",
-      "file": "2026-12-15-classic-polaroid-sx-70-original-1972.json",
       "passed": false,
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
@@ -168,20 +189,6 @@
       "file": "2026-12-15-intel-lausanne-tram-platform-access-20261213.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
-    },
-    {
-      "id": "startup-tokuiten-hibikinada-tomato-20261201",
-      "channel": "startup",
-      "file": "2026-12-15-startup-tokuiten-hibikinada-tomato-20261201.json",
-      "passed": false,
-      "reason": "startup-tokuiten-hibikinada-tomato-20261201 A 来源只有 1 条可读（需 2 条）；不合格：https://www.jacom.or.jp/articles/3G8zMPFrkDQaD0yNheVKy → too-short"
-    },
-    {
-      "id": "classic-qinghai-tibet-railway-permafrost-20060701",
-      "channel": "classic",
-      "file": "2026-12-15-classic-qinghai-tibet-railway-permafrost-20060701.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
       "id": "intel-lgdisplay-realface-gaze-20261213",
@@ -198,11 +205,11 @@
       "reason": "图片源 HTTP 429"
     },
     {
-      "id": "classic-shinkansen-zero-series-19641001",
+      "id": "classic-nuremberg-mirror-clock-1565",
       "channel": "classic",
-      "file": "2026-12-15-classic-shinkansen-zero-series-19641001.json",
+      "file": "2026-12-15-classic-nuremberg-mirror-clock-1565.json",
       "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
+      "reason": "classic-nuremberg-mirror-clock-1565 A 来源只有 0 条可读（需 1 条）；不合格：https://www.metmuseum.org/art/collection/search/193609 → blocked（来源访问受限）；https://resources.metmuseum.org/resources/metpublications/pdf/European_Clocks_and_Watches_in_the_Metropolitan_Museum_of_Art.pdf → network-error（响应超过 2 MiB）"
     },
     {
       "id": "intel-ns-train-line-numbers-20261213",
@@ -212,9 +219,37 @@
       "reason": "图片源 HTTP 429"
     },
     {
-      "id": "classic-sinclair-zx80-1980",
+      "id": "classic-passemant-paris-microscope-1750",
       "channel": "classic",
-      "file": "2026-12-15-classic-sinclair-zx80-1980.json",
+      "file": "2026-12-15-classic-passemant-paris-microscope-1750.json",
+      "passed": false,
+      "reason": "classic-passemant-paris-microscope-1750 A 来源只有 0 条可读（需 1 条）；不合格：https://www.metmuseum.org/art/collection/search/207549 → blocked（来源访问受限）；https://resources.metmuseum.org/resources/metpublications/pdf/The_Wrightsman_Galleries_for_French_Decorative_Arts_The_Metropolitan_Museum_of_Art.pdf → network-error（响应超过 2 MiB）；https://www.metmuseum.org/exhibitions/listings/2004/gilt-bronze/photo-gallery → blocked（来源访问受限）"
+    },
+    {
+      "id": "startup-tokuiten-hibikinada-tomato-20261201",
+      "channel": "startup",
+      "file": "2026-12-15-startup-tokuiten-hibikinada-tomato-20261201.json",
+      "passed": false,
+      "reason": "startup-tokuiten-hibikinada-tomato-20261201 A 来源只有 1 条可读（需 2 条）；不合格：https://www.jacom.or.jp/articles/3G8zMPFrkDQaD0yNheVKy → too-short"
+    },
+    {
+      "id": "classic-perkins-brailler-1951",
+      "channel": "classic",
+      "file": "2026-12-15-classic-perkins-brailler-1951.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
+      "id": "classic-polaroid-land-model-95-1948",
+      "channel": "classic",
+      "file": "2026-12-15-classic-polaroid-land-model-95-1948.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
+      "id": "classic-polaroid-sx-70-original-1972",
+      "channel": "classic",
+      "file": "2026-12-15-classic-polaroid-sx-70-original-1972.json",
       "passed": false,
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
@@ -224,6 +259,34 @@
       "file": "2026-12-15-intel-south-north-water-forecast-20261212.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
+    },
+    {
+      "id": "classic-qinghai-tibet-railway-permafrost-20060701",
+      "channel": "classic",
+      "file": "2026-12-15-classic-qinghai-tibet-railway-permafrost-20060701.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
+      "id": "classic-seiko-astron-35a-19691225",
+      "channel": "classic",
+      "file": "2026-12-15-classic-seiko-astron-35a-19691225.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
+      "id": "classic-shinkansen-zero-series-19641001",
+      "channel": "classic",
+      "file": "2026-12-15-classic-shinkansen-zero-series-19641001.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
+      "id": "classic-sinclair-zx80-1980",
+      "channel": "classic",
+      "file": "2026-12-15-classic-sinclair-zx80-1980.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
       "id": "classic-stephenson-rocket-rainhill-1829",
@@ -251,18 +314,49 @@
   "passed": [
     "classic-apple-quicktake-100-1994",
     "startup-anderon-rigetti-first-tapeout-20261207",
-    "classic-canadarm-first-deployment-19811113",
+    "classic-beckers-revolving-stereoscope-1859",
+    "intel-bt-ciena-fibre-trial-20261214",
+    "intel-commissure-ur-contact-tasks-20261214",
     "startup-enactic-nichii-ena-20261209",
+    "classic-bodie-island-first-order-fresnel-18721001",
+    "intel-csa-isro-quantum-space-20261212",
     "startup-hatakehotoke-moroyama-orchard-20261106",
+    "classic-canadarm-first-deployment-19811113",
+    "startup-inspace-nova-growth-20261203",
+    "classic-cristofori-grand-piano-1720",
+    "startup-journify-series-a-20261103",
+    "classic-early-brass-telegraph-instrument-1837",
+    "startup-kukulcan-okuma-farm-diary-20261204",
+    "startup-mountain-mountaincore-seed-20261117",
     "startup-nipponchikudenchi-maniwa-20261124",
-    "startup-robotruck-series-a-close-20261210",
-    "startup-space-quarters-daiq-pre-a-20261113",
-    "startup-sparetech-series-b-20261110",
     "intel-izutsuya-chef-motion-20261214",
+    "startup-ororatech-colorado-xcel-20261210",
+    "intel-kazakhstan-artemis-standards-20261213",
+    "startup-plantx-ando-hazama-20261214",
+    "classic-landsat-1-dallas-19720725",
+    "startup-qant-ionos-photonic-pilot-20261109",
+    "classic-lowell-dunmore-ac-radio-1922",
+    "startup-reflection-robotics-rm1-20261209",
+    "classic-met-camera-obscura-19th-century",
+    "startup-robotruck-series-a-close-20261210",
+    "classic-nishapur-horary-quadrant-10th-century",
+    "intel-nearme-aichi-shared-routing-20261214",
+    "startup-space-quarters-daiq-pre-a-20261113",
+    "classic-nist-f1-cesium-fountain-19991229",
+    "intel-nedo-yokohama-solar-sheet-20261214",
+    "startup-sparetech-series-b-20261110",
     "startup-sunrise-robotics-series-a-20261201",
+    "intel-ntt-saito-evbus-monitoring-20261214",
+    "intel-ota-newmo-airport-taxi-20261214",
     "startup-zippar-fukushima-trial-20261116",
-    "classic-seiko-astron-35a-19691225"
+    "intel-robotbrain-motion-drift-20261214",
+    "classic-sentinel-2a-po-valley-20150627",
+    "classic-sojourner-pathfinder-19970704",
+    "classic-three-gorges-locks-20030616",
+    "classic-tompion-quarter-repeat-table-clock-1696",
+    "classic-vlt-antu-first-light-19980525",
+    "classic-webb-sunshield-deployment-20220104"
   ],
-  "checkedAt": "2026-12-14T05:43:47.810Z",
-  "run": "49221315253"
+  "checkedAt": "2026-12-14T14:44:07.729Z",
+  "run": "49311700668"
 }
