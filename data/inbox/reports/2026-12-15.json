@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 13,
+      "admitted": 15,
       "gap": 0,
-      "waiting": 7,
-      "stalled": 7,
+      "waiting": 5,
+      "stalled": 5,
       "visible": 0,
-      "pendingRelease": 13,
+      "pendingRelease": 15,
       "openTopics": 0,
       "nextDayDrafts": 5,
       "reserveGap": 5,
@@ -46,8 +46,8 @@
       "visible": 0,
       "pendingRelease": 16,
       "openTopics": 0,
-      "nextDayDrafts": 1,
-      "reserveGap": 9,
+      "nextDayDrafts": 3,
+      "reserveGap": 7,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -106,7 +106,9 @@
         "intel-obayashi-yaesu-overlap-damper-20261214",
         "intel-ontario-clean-fuels-infrastructure-20261214",
         "intel-toray-polysulfone-fiber-spinning-20261214",
-        "startup-flights-rakusoku-series-a-20261214"
+        "startup-aydi-orth-daltex-20261109",
+        "startup-flights-rakusoku-series-a-20261214",
+        "startup-second-heart-steplife-seed-20261113"
       ]
     },
     "checkedAt": null,
@@ -117,21 +119,21 @@
       "intel-obayashi-yaesu-overlap-damper-20261214",
       "intel-ontario-clean-fuels-infrastructure-20261214",
       "intel-toray-polysulfone-fiber-spinning-20261214",
-      "startup-flights-rakusoku-series-a-20261214"
+      "startup-aydi-orth-daltex-20261109",
+      "startup-flights-rakusoku-series-a-20261214",
+      "startup-second-heart-steplife-seed-20261113"
     ],
     "skipped": [],
     "stalledIds": [
       "intel-atec-hong-kong-trail-20261213",
-      "intel-ecrl-express-transit-20261212",
-      "intel-hezhou-hengqin-rail-link-20261212",
       "intel-isu-chongqing-multiview-20261212",
       "intel-linux-llc-idle-scan-20261213",
       "intel-ns-train-line-numbers-20261213",
       "intel-south-north-water-forecast-20261212"
     ]
   },
-  "uniqueAdmitted": 59,
-  "totalAdmitted": 43,
+  "uniqueAdmitted": 61,
+  "totalAdmitted": 45,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -149,8 +151,8 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 13,
-      "waiting": 7,
+      "admitted": 15,
+      "waiting": 5,
       "reference": 10
     },
     "精选": {
@@ -263,6 +265,8 @@
     "intel-commissure-ur-contact-tasks-20261214",
     "intel-csa-isro-quantum-space-20261212",
     "intel-dnp-atom-parcel-handling-20261214",
+    "intel-ecrl-express-transit-20261212",
+    "intel-hezhou-hengqin-rail-link-20261212",
     "intel-india-messaging-sim-binding-20261212",
     "intel-izutsuya-chef-motion-20261214",
     "intel-kazakhstan-artemis-standards-20261213",
@@ -325,6 +329,8 @@
     "intel-commissure-ur-contact-tasks-20261214",
     "intel-csa-isro-quantum-space-20261212",
     "intel-dnp-atom-parcel-handling-20261214",
+    "intel-ecrl-express-transit-20261212",
+    "intel-hezhou-hengqin-rail-link-20261212",
     "intel-india-messaging-sim-binding-20261212",
     "intel-izutsuya-chef-motion-20261214",
     "intel-kazakhstan-artemis-standards-20261213",
@@ -353,8 +359,6 @@
   ],
   "waitingIds": [
     "intel-atec-hong-kong-trail-20261213",
-    "intel-ecrl-express-transit-20261212",
-    "intel-hezhou-hengqin-rail-link-20261212",
     "intel-isu-chongqing-multiview-20261212",
     "intel-linux-llc-idle-scan-20261213",
     "intel-ns-train-line-numbers-20261213",
