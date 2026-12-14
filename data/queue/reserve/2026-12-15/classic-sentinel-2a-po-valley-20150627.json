@@ -1,0 +1,95 @@
+{
+  "id": "classic-sentinel-2a-po-valley-20150627",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "从瑞典扫到北非，卫星还能看清田界吗？",
+  "gist": "哨兵二号 A 星把宽幅扫描和多波段观测放在一起。",
+  "source": "欧洲空间局、美国航空航天局、欧洲中期天气预报中心、Spaceflight Now",
+  "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2/sentinel-2-delivers-first-images",
+  "verifiedSources": [
+    "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-2/sentinel-2-delivers-first-images",
+    "https://www.esa.int/media/po-valley-italy-en-375744",
+    "https://www.ecmwf.int/sites/default/files/elibrary/2015/13470-sentinels-climate-services.pdf",
+    "https://science.nasa.gov/wp-content/uploads/2023/04/FREILICH_July_SC_ESD_TAGGED.pdf?emrc=e13009",
+    "https://spaceflightnow.com/2015/06/21/europes-landsat-in-the-starting-blocks/"
+  ],
+  "occurredAt": "2015-06-27",
+  "category": "农业遥感",
+  "risk": "不同波段的空间分辨率有差异，云层还会遮挡地块。单次影像不足以确认产量。",
+  "gap": "日期为首批影像采集日，波河平原图是其中一部分。欧洲空间局在 6 月 29 日公布影像。",
+  "image": null,
+  "imageSourceUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2015/06/po_valley_italy/15492147-1-eng-GB/177712/image-thumb__177712__fit_large/Po_Valley_Italy.94094c4f.webp",
+  "coverArchiveUrl": "https://www.esa.int/media/po-valley-italy-en-375744",
+  "imageCredit": "Copernicus data (2015)/ESA，波河平原帕维亚附近红外合成实测影像。Contains modified Copernicus Sentinel data 2015，封面转码。",
+  "imageLicenseUrl": "https://ads.atmosphere.copernicus.eu/licences/ec-sentinel",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "Copernicus Sentinel-2A · 多光谱成像仪",
+    "opening": "一张覆盖整片平原的地图，放大后还能看清河岸边一块块农田吗？2015 年 6 月，欧洲空间局收到的一条长长的卫星影像，正好能拿来试一试。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "地面站接到一条长图",
+        "body": "6 月 23 日，哨兵二号 A 星升空。四天后，成像仪从瑞典开始记录，扫过中欧，越过地中海，直到阿尔及利亚。它一次横向能看约二百九十公里。意大利马泰拉地面站实时接收数据，团队从这条长图里选出了波河平原的一角。",
+        "facts": [
+          {
+            "label": "首批成像",
+            "value": "2015 年 6 月 27 日"
+          },
+          {
+            "label": "观测幅宽",
+            "value": "约 290 公里"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "把地图放大到两河交汇处",
+        "body": "封面中央是帕维亚，附近能看到提契诺河汇入波河。先沿河道认出大致位置，再看河岸两边，农田的边界把大片平原切成形状各异的小块。在这台仪器分辨率较高的波段里，每个像元对应地面约十米见方。这个尺度能分出许多地块，却看不清一株庄稼。",
+        "facts": [
+          {
+            "label": "地标",
+            "value": "提契诺河与波河交汇处"
+          },
+          {
+            "label": "较细像元边长",
+            "value": "10 米"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "叶子反射的光还有一道边",
+        "body": "成像仪把收到的光分成十三个波段，其中三个专门观察植被的红边。这里说的边，指的是从红光过渡到近红外时，植被反射率迅速上升的那一段。把这段变化分开记录，研究人员就有更多线索比较不同地块的植被状态。",
+        "facts": [
+          {
+            "label": "光谱通道",
+            "value": "13 个"
+          },
+          {
+            "label": "红边波段",
+            "value": "3 个"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "同一次经过，有些地方看不见",
+        "body": "这次观测时，欧洲北部和中部不少地方都被云遮住，意大利西北部却有晴空。今天用光学影像安排下田巡查，第一步也得先对照日期和云层。只有前后两次都看清了同一块地，才适合沿着田界比较变化，再去现场找原因。",
+        "facts": [
+          {
+            "label": "观测限制",
+            "value": "云层遮挡"
+          },
+          {
+            "label": "波河平原采集时刻",
+            "value": "协调世界时 10 时 25 分"
+          }
+        ]
+      }
+    ]
+  }
+}
