@@ -1,0 +1,101 @@
+{
+  "id": "classic-hollerith-punch-card-tabulation-18900601",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "霍列里斯打孔卡制表系统",
+  "title": "霍列里斯制表机：纸卡上的小孔怎样变成人口统计",
+  "gist": "先把调查答案化成纸卡孔位，再由电路计数、人工分拣。",
+  "category": "早期计算设备",
+  "risk": "设备只按既定编码汇总，不能自己识别录入错误，也不具备通用计算能力。",
+  "gap": "美国人口普查局和计算机历史博物馆对俄国供货协议年份记载不同，不据此断定精确签约日。",
+  "occurredAt": "1890-06-01",
+  "occurredAtBasis": "美国国家档案馆记载的1890年美国人口普查基准日，不作具体机器的制造日或开始制表日期。",
+  "source": "美国人口普查局、美国国家档案馆、史密森学会与计算机历史博物馆",
+  "sourceUrl": "https://cdn.www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+  "verifiedSources": [
+    "https://cdn.www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+    "https://www.archives.gov/publications/prologue/1996/spring/1890-census",
+    "https://americanhistory.si.edu/collections/object-groups/tabulating-equipment/from-herman-hollerith-to-ibm",
+    "https://www.census.gov/about/history/stories/monthly/2025/december-2025.html",
+    "https://www.computerhistory.org/tdih/december/15/"
+  ],
+  "referenceUrls": [
+    "https://cdn.www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+    "https://www.archives.gov/publications/prologue/1996/spring/1890-census",
+    "https://americanhistory.si.edu/collections/object-groups/tabulating-equipment/from-herman-hollerith-to-ibm",
+    "https://www.census.gov/about/history/stories/monthly/2025/december-2025.html",
+    "https://www.computerhistory.org/tdih/december/15/"
+  ],
+  "imageSourceUrl": "https://www2.census.gov/about/history/agency-history/innovations/technology/hollerith-machine/sorting-table.jpg",
+  "imageCredit": "U.S. Census Bureau，Hollerith's 1890 sorting table；馆方档案图，按多媒体使用政策署名，仅作新闻及公共信息用途。",
+  "imageLicenseUrl": "https://www.census.gov/library/multimedia-usage-policy.html",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "Herman Hollerith · 美国人口普查档案",
+    "opening": "一张卡片不是一份调查表，而是把调查表改写成触针能读懂的孔位。",
+    "chapters": [
+      {
+        "kicker": "01｜录入",
+        "title": "为什么要把调查表换成打孔卡",
+        "body": "美国一八八〇年普查之后，调查数据的汇总拖了多年。到一八九〇年，霍列里斯的办法不是让机器辨认手写文字，而是让工作人员按事先设计的模板，在纸卡的指定位置打孔。原表一条答案从此有了可供机器读取的表示方式，人仍负责解释、录入和检查原表。",
+        "facts": [
+          {
+            "label": "使用场景",
+            "value": "1890 年美国人口普查"
+          },
+          {
+            "label": "输入介质",
+            "value": "纸质打孔卡"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜读孔",
+        "title": "一张纸卡怎样拨动计数指针",
+        "body": "读卡器夹住纸卡后，弹簧金属针会在有孔的位置穿过去，接通下方触点。通电让对应计数盘向前走一步，没打孔的位置不会产生同样的计数信号。这不是可以运行任意程序的通用计算机，而是一套按卡片字段汇总记录的专用机电设备。",
+        "facts": [
+          {
+            "label": "读取方式",
+            "value": "金属触针通过孔位"
+          },
+          {
+            "label": "计数方式",
+            "value": "电路驱动计数盘"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜分拣",
+        "title": "机器算完，纸卡仍要人工归位",
+        "body": "计数器旁边另有一张带多个抽屉的分拣台。操作员按机器给出的指示把卡放进指定位置，再准备下一张。卡片能留存并供后续按别的类别汇总，但先前打错的孔不会自己纠正。配图中是美国人口普查局发布的分拣台档案，不是俄国普查的现场。",
+        "facts": [
+          {
+            "label": "配图实物",
+            "value": "1890 年分拣台"
+          },
+          {
+            "label": "人工环节",
+            "value": "打卡、归档与复核"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜跨国采用",
+        "title": "同一套原理如何用于另一场普查",
+        "body": "随后该技术被用于一八九七年的俄国人口普查。美国人口普查局档案记载，相关设备运往圣彼得堡组装维护。两家机构对订约年份的记载有差异，因此不以签约周年当作设备的发明日期。更值得记住的是转变本身：先统一输入格式，再让机器汇总。",
+        "facts": [
+          {
+            "label": "后续应用",
+            "value": "1897 年俄国人口普查"
+          },
+          {
+            "label": "材料差异",
+            "value": "订约年份不作定论"
+          }
+        ]
+      }
+    ]
+  }
+}
