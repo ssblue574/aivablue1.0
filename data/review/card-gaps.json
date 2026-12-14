@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 68,
+      "review": 76,
       "blocked": 0,
       "deferred": 0
     }
@@ -5131,6 +5131,24 @@
   ],
   "repairs": [
     {
+      "id": "0b9ccb21e3e33ee0",
+      "file": "repairs/0b9ccb21e3e33ee0/mate-collector-model.json",
+      "blob": "fc490b0003aaffe8a654cb18d880e78ef7688942",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "model",
+        "note": "采用购买指引中典藏版全网通 16GB+1TB 单机的完整型号，排除华为睿影 Z10 模块相机套装。"
+      },
+      "evidence": {
+        "url": "https://consumer.huawei.com/cn/support/content/zh-cn16126004/",
+        "quote": "HUAWEI Mate X8 典藏版 全网通版 16GB+1TB"
+      }
+    },
+    {
       "id": "0c0c267772b0b8e8",
       "file": "repairs/0c0c267772b0b8e8/imac-dual-port.json",
       "blob": "6e634eed11ae19038ad408ff70d17c5de3313ea3",
@@ -5167,6 +5185,24 @@
       }
     },
     {
+      "id": "67f006bd85b636e5",
+      "file": "repairs/67f006bd85b636e5/camerajet-launch-price.json",
+      "blob": "11b2d2d939162bcee4813f1a7ddfd9926e7abfb5",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "priceSourceUrl",
+        "note": "戴森中国公告仅证明静海蓝 CameraJet 于 2026 年 9 月 1 日在大陆发售时定价 3899 元。现有价格应标明首发口径，不能据此认定当前成交价。"
+      },
+      "evidence": {
+        "url": "https://www.dyson.cn/dyson-news-20260901-nc2-launch",
+        "quote": "售价3,899元，提供晨曦粉和静海蓝两种配色"
+      }
+    },
+    {
       "id": "988ccc0327f0d771",
       "file": "repairs/988ccc0327f0d771/wireless-case-specs.json",
       "blob": "08b160fdac85d49f0b9305eb0645a13b2e5bafc0",
@@ -5182,6 +5218,42 @@
       "evidence": {
         "url": "https://www.apple.com.cn/airpods-5/specs/",
         "quote": "单次充电续航时间最长可达 5 小时 (启用主动降噪)"
+      }
+    },
+    {
+      "id": "a8a38e772886b170",
+      "file": "repairs/a8a38e772886b170/duo-night-price.json",
+      "blob": "7da8eff05e523efb77024aa19c6a67d3f10ca873",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "chinaPrice",
+        "note": "2026-12-14 苹果中国大陆直营页 MK2N4CH/A，iPhone Duo 256GB 夜空色页面标价人民币 15999 元。多容量同页，需人工核对该配置与库存，不采用分期月供。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/buy-iphone/iphone-duo/mk2n4ch/a",
+        "quote": "夜空色 RMB 15,999"
+      }
+    },
+    {
+      "id": "a8a38e772886b170",
+      "file": "repairs/a8a38e772886b170/duo-night-store.json",
+      "blob": "f97eef12d32b9bd60717f753bf502f48a953e8fd",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "苹果中国大陆商店直达指定货号 MK2N4CH/A、256GB 夜空色选购页。可选择对应容量和颜色，未取得按收货地址的库存结果，请先核验后收录。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/buy-iphone/iphone-duo/mk2n4ch/a",
+        "quote": "购买 iPhone Duo 256GB 夜空色"
       }
     },
     {
@@ -5404,6 +5476,78 @@
       "evidence": {
         "url": "https://aqura.systems/",
         "quote": "allow fish farmers to operate with foresight and precision"
+      }
+    },
+    {
+      "id": "b2a70aa5e25392b4",
+      "file": "repairs/b2a70aa5e25392b4/p-three-combo-specs.json",
+      "blob": "9f6b8be860acedf8103bc090ab3f45807d9bca1a",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "P3C Combo 标配 5 个 0.4 毫米打印头和 AMS 3P。成型空间 256×256×260 毫米，喷嘴最高 300℃，热床最高 110℃，外形 413×538×540 毫米，含 AMS 3P 重 26.5 千克。"
+      },
+      "evidence": {
+        "url": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/",
+        "quote": "5 x 0.4 mm standard PrintTools"
+      }
+    },
+    {
+      "id": "b2a70aa5e25392b4",
+      "file": "repairs/b2a70aa5e25392b4/p-three-materials.json",
+      "blob": "963748edd564eba9441acb20f8b91df8a51d6050",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "打印过程中自动更换工具，可为细节和主体分别使用不同口径的喷嘴。AMS 3P 通过封闭料仓防潮，FlexFeed 可调节夹持力。2.85 毫米耗材仅限旁路进料。"
+      },
+      "evidence": {
+        "url": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/",
+        "quote": "The printer changes tools automatically."
+      }
+    },
+    {
+      "id": "bcc53a635a78a8ae",
+      "file": "repairs/bcc53a635a78a8ae/reno-cat-model.json",
+      "blob": "6735b2cdc8d1db2e3a5c713280f65f9aedab152b",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "model",
+        "note": "商城商品 58365 对应 Reno17 Pro 奇遇喵 12GB+512GB。原卡所列 OPPO 官网参数页标注进网设备型号 PND110。"
+      },
+      "evidence": {
+        "url": "https://www.opposhop.cn/cn/web/products/58365.html",
+        "quote": "OPPO Reno17 Pro 奇遇喵 12GB+512GB"
+      }
+    },
+    {
+      "id": "bcc53a635a78a8ae",
+      "file": "repairs/bcc53a635a78a8ae/reno-cat-specs.json",
+      "blob": "f753e171ff15db2aabd11f85320108e62202b11c",
+      "ref": "ce347db258379ef615891302e71cf00987201da9",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "奇遇喵版厚约 8.50 毫米，重约 194 克，屏幕 6.32 英寸，分辨率 2640×1216，运行内存 12GB LPDDR5X，存储 512GB UFS 3.1。棕色与白色版本厚度和重量不同。"
+      },
+      "evidence": {
+        "url": "https://www.oppo.com/cn/smartphones/series-reno/reno17-pro/specs/",
+        "quote": "约 194 克（奇遇喵）"
       }
     },
     {
