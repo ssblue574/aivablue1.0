@@ -73,15 +73,15 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 28,
+      "admitted": 30,
       "gap": 0,
-      "waiting": 2,
-      "stalled": 2,
+      "waiting": 0,
+      "stalled": 0,
       "visible": 0,
-      "pendingRelease": 28,
+      "pendingRelease": 30,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -100,6 +100,7 @@
       "passed": [],
       "failed": [],
       "untested": [
+        "classic-rijksmuseum-optical-telegraph-model-1794",
         "intel-eurostar-antwerp-one-way-link-20261214",
         "intel-fukuoka-verbex-call-resolution-20261214",
         "intel-obayashi-yaesu-overlap-damper-20261214",
@@ -109,6 +110,7 @@
     },
     "checkedAt": null,
     "eligibleIds": [
+      "classic-rijksmuseum-optical-telegraph-model-1794",
       "intel-eurostar-antwerp-one-way-link-20261214",
       "intel-fukuoka-verbex-call-resolution-20261214",
       "intel-obayashi-yaesu-overlap-damper-20261214",
@@ -117,8 +119,6 @@
     ],
     "skipped": [],
     "stalledIds": [
-      "classic-stephenson-rocket-rainhill-1829",
-      "classic-ti-speak-and-spell-1978",
       "intel-atec-hong-kong-trail-20261213",
       "intel-dnp-atom-parcel-handling-20261214",
       "intel-ecrl-express-transit-20261212",
@@ -129,8 +129,8 @@
       "intel-south-north-water-forecast-20261212"
     ]
   },
-  "uniqueAdmitted": 56,
-  "totalAdmitted": 40,
+  "uniqueAdmitted": 58,
+  "totalAdmitted": 42,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -153,8 +153,8 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 28,
-      "waiting": 2,
+      "admitted": 30,
+      "waiting": 0,
       "reference": 10
     }
   },
@@ -251,7 +251,9 @@
     "classic-shinkansen-zero-series-19641001",
     "classic-sinclair-zx80-1980",
     "classic-sojourner-pathfinder-19970704",
+    "classic-stephenson-rocket-rainhill-1829",
     "classic-three-gorges-locks-20030616",
+    "classic-ti-speak-and-spell-1978",
     "classic-tompion-quarter-repeat-table-clock-1696",
     "classic-vlt-antu-first-light-19980525",
     "classic-webb-sunshield-deployment-20220104",
@@ -310,7 +312,9 @@
     "classic-shinkansen-zero-series-19641001",
     "classic-sinclair-zx80-1980",
     "classic-sojourner-pathfinder-19970704",
+    "classic-stephenson-rocket-rainhill-1829",
     "classic-three-gorges-locks-20030616",
+    "classic-ti-speak-and-spell-1978",
     "classic-tompion-quarter-repeat-table-clock-1696",
     "classic-vlt-antu-first-light-19980525",
     "classic-webb-sunshield-deployment-20220104",
@@ -345,8 +349,6 @@
     "startup-zippar-fukushima-trial-20261116"
   ],
   "waitingIds": [
-    "classic-stephenson-rocket-rainhill-1829",
-    "classic-ti-speak-and-spell-1978",
     "intel-atec-hong-kong-trail-20261213",
     "intel-dnp-atom-parcel-handling-20261214",
     "intel-ecrl-express-transit-20261212",
