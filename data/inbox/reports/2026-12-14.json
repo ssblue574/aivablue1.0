@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 13,
-      "reserveGap": 0,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "flash": {
       "label": "发布快讯",
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 16,
-      "reserveGap": 0,
+      "nextDayDrafts": 3,
+      "reserveGap": 7,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 3,
+      "verifiedReserveGap": 7
     }
   },
   "priority": [
@@ -97,11 +97,22 @@
   "inventory": {
     "day": "2026-12-15",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-apple-quicktake-100-1994",
         "classic-canadarm-first-deployment-19811113",
+        "classic-seiko-astron-35a-19691225",
+        "intel-izutsuya-chef-motion-20261214",
+        "startup-anderon-rigetti-first-tapeout-20261207",
+        "startup-enactic-nichii-ena-20261209",
+        "startup-hatakehotoke-moroyama-orchard-20261106",
+        "startup-nipponchikudenchi-maniwa-20261124",
+        "startup-robotruck-series-a-close-20261210",
+        "startup-space-quarters-daiq-pre-a-20261113",
+        "startup-sparetech-series-b-20261110",
+        "startup-sunrise-robotics-series-a-20261201",
+        "startup-zippar-fukushima-trial-20261116"
+      ],
+      "failed": [
         "classic-fiskars-orange-scissors-1967",
         "classic-fordson-model-f-1917",
         "classic-hp-9100a-1968",
@@ -110,7 +121,6 @@
         "classic-polaroid-land-model-95-1948",
         "classic-polaroid-sx-70-original-1972",
         "classic-qinghai-tibet-railway-permafrost-20060701",
-        "classic-seiko-astron-35a-19691225",
         "classic-shinkansen-zero-series-19641001",
         "classic-sinclair-zx80-1980",
         "classic-stephenson-rocket-rainhill-1829",
@@ -123,56 +133,25 @@
         "intel-hezhou-hengqin-rail-link-20261212",
         "intel-india-messaging-sim-binding-20261212",
         "intel-isu-chongqing-multiview-20261212",
-        "intel-izutsuya-chef-motion-20261214",
         "intel-lausanne-tram-platform-access-20261213",
         "intel-lgdisplay-realface-gaze-20261213",
         "intel-linux-llc-idle-scan-20261213",
         "intel-ns-train-line-numbers-20261213",
         "intel-south-north-water-forecast-20261212",
-        "startup-anderon-rigetti-first-tapeout-20261207",
-        "startup-enactic-nichii-ena-20261209",
-        "startup-hatakehotoke-moroyama-orchard-20261106",
-        "startup-nipponchikudenchi-maniwa-20261124",
-        "startup-robotruck-series-a-close-20261210",
-        "startup-space-quarters-daiq-pre-a-20261113",
-        "startup-sparetech-series-b-20261110",
-        "startup-sunrise-robotics-series-a-20261201",
-        "startup-tokuiten-hibikinada-tomato-20261201",
-        "startup-zippar-fukushima-trial-20261116"
+        "startup-tokuiten-hibikinada-tomato-20261201"
+      ],
+      "untested": [
+        "startup-burro-series-c-20261208"
       ]
     },
-    "checkedAt": "2026-12-13T16:26:36.111Z",
+    "checkedAt": "2026-12-14T05:43:47.810Z",
     "eligibleIds": [
       "classic-apple-quicktake-100-1994",
       "classic-canadarm-first-deployment-19811113",
-      "classic-fiskars-orange-scissors-1967",
-      "classic-fordson-model-f-1917",
-      "classic-hp-9100a-1968",
-      "classic-jaipur-samrat-yantra-1734",
-      "classic-perkins-brailler-1951",
-      "classic-polaroid-land-model-95-1948",
-      "classic-polaroid-sx-70-original-1972",
-      "classic-qinghai-tibet-railway-permafrost-20060701",
       "classic-seiko-astron-35a-19691225",
-      "classic-shinkansen-zero-series-19641001",
-      "classic-sinclair-zx80-1980",
-      "classic-stephenson-rocket-rainhill-1829",
-      "classic-sydney-harbour-bridge-opening-19320319",
-      "classic-ti-speak-and-spell-1978",
-      "intel-atec-hong-kong-trail-20261213",
-      "intel-csa-isro-quantum-space-20261212",
-      "intel-dnp-atom-parcel-handling-20261214",
-      "intel-ecrl-express-transit-20261212",
-      "intel-hezhou-hengqin-rail-link-20261212",
-      "intel-india-messaging-sim-binding-20261212",
-      "intel-isu-chongqing-multiview-20261212",
       "intel-izutsuya-chef-motion-20261214",
-      "intel-lausanne-tram-platform-access-20261213",
-      "intel-lgdisplay-realface-gaze-20261213",
-      "intel-linux-llc-idle-scan-20261213",
-      "intel-ns-train-line-numbers-20261213",
-      "intel-south-north-water-forecast-20261212",
       "startup-anderon-rigetti-first-tapeout-20261207",
+      "startup-burro-series-c-20261208",
       "startup-enactic-nichii-ena-20261209",
       "startup-hatakehotoke-moroyama-orchard-20261106",
       "startup-nipponchikudenchi-maniwa-20261124",
@@ -180,7 +159,6 @@
       "startup-space-quarters-daiq-pre-a-20261113",
       "startup-sparetech-series-b-20261110",
       "startup-sunrise-robotics-series-a-20261201",
-      "startup-tokuiten-hibikinada-tomato-20261201",
       "startup-zippar-fukushima-trial-20261116"
     ],
     "skipped": [],
