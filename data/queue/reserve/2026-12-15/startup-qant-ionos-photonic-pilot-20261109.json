@@ -1,0 +1,30 @@
+{
+  "id": "startup-qant-ionos-photonic-pilot-20261109",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "company": "Q.ANT",
+  "founded": "2018 年",
+  "location": "德国斯图加特",
+  "customerType": "需要在真实硬件上评估算法的企业研发团队、科研机构和软件开发者",
+  "stage": "完成 A 轮融资，已在商业数据中心启动限额试点",
+  "occurredAt": "2026-11-09",
+  "title": "德国初创公司 Q.ANT 联手 IONOS，让开发者用自己的模型测试光子处理器",
+  "lead": "Q.ANT 把第二代光子处理器装进 IONOS 的德国数据中心。获选团队可以远程使用专属服务器，比较自己的算法在模拟环境和真实硬件上的表现。",
+  "content": "一段算法在电脑上模拟运行时，开发者能看到计算结果，却很难据此判断，把任务搬到一台装有光子芯片的服务器上，算完一次究竟要花多长时间、用多少电。11 月 9 日，德国初创公司 Q.ANT 与服务器托管商 IONOS 宣布启动联合试点，为开发者提供在实际设备上测试的机会。\n\nQ.ANT 成立于 2018 年，总部在斯图加特，去年公布了 6200 万欧元的 A 轮融资。今年 3 月，德国莱布尼茨超级计算中心接收了该公司的第二代处理器，评估项目包括运行时间、能耗和出错率。9 月，公司开放软件开发工具包，开发者可以先在软件里搭建和模拟应用。此次合作把试验设备放到了商业托管服务商的机房。\n\n参加者要向 IONOS 提交具体的使用场景，还得具备自行管理一台物理服务器的能力。通过筛选后，团队可以带着自己的数据和软件，在专属服务器上调用第二代光子处理器。试点只向有限数量的入选者免费开放，公告没有给出面向所有用户的按时计费方案。\n\n这种处理器能用光直接执行某些复杂的非线性数学运算。Q.ANT 希望开发者据此改写算法，用更少的参数完成任务。对已经在用数字处理器训练模型的团队，实际收益取决于有多少工作能交给光子芯片，以及数据进出处理器要花多少时间。双方没有公布一组足以推算所有模型节能幅度的客户测试结果。",
+  "insight": "国内算力采购团队可以要求供应商在相同输入和精度要求下，报告从读入数据到输出结果的总耗时和整机用电量。把模型改写所需的工时也记下来，才便于判断迁移是否划算。",
+  "gap": "入选团队数量、正式商用价格和同一客户任务的整机能耗对照尚未公布。",
+  "source": "Q.ANT 试点公告、Data Center Dynamics 独立报道及公司融资资料",
+  "sourceUrl": "https://qant.com/news/q-ant-and-ionos-launch-photonic-computing-pilot/",
+  "verifiedSources": [
+    "https://qant.com/news/q-ant-and-ionos-launch-photonic-computing-pilot/",
+    "https://www.datacenterdynamics.com/en/news/qant-partners-with-ionos-for-photonic-computing-pilot-program/",
+    "https://qant.com/press-releases/qant-raises-62-million-euro-to-transform-the-future-of-computing-with-photonic-processing/",
+    "https://www.globenewswire.com/fr/news-release/2026/11/09/3398482/0/en/q-ant-and-ionos-launch-photonic-computing-pilot.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://ml.globenewswire.com/Resource/Download/83030816-8cb8-43e9-8c13-a15d1b0987e6?size=3",
+  "imageCredit": "Q.ANT 供图，工作人员在 IONOS 数据中心机柜安装光子计算设备。来自 GlobeNewswire 本次试点公告的配套新闻照片，仅用于本次报道。",
+  "imageLicenseUrl": "https://www.globenewswire.com/fr/news-release/2026/11/09/3398482/0/en/q-ant-and-ionos-launch-photonic-computing-pilot.html"
+}
