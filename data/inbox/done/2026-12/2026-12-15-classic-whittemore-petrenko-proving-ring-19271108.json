@@ -1,0 +1,99 @@
+{
+  "id": "classic-whittemore-petrenko-proving-ring-19271108",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "惠特莫尔—彼得连科弹性校力环",
+  "title": "一只钢环怎样校准材料试验机：1927 年弹性校力环",
+  "gist": "用金属环可重复的弹性变形验证试验机施加了多少力。",
+  "category": "工业测量工具",
+  "risk": "历史装置的误差并不等于现代标准；未校准或曾过载的环不能当标准器。",
+  "gap": "NIST 照片没有公开图中实物的序列号或原始校准记录。",
+  "occurredAt": "1927-11-08",
+  "occurredAtBasis": "美国第一项校力环专利授权日期；不当作第一件实物的制造日期。",
+  "source": "美国国家标准与技术研究院（NIST）历史档案、专利说明与测力实验室",
+  "sourceUrl": "https://www.nist.gov/pml/quantum-measurement/mass-and-force/proving-ring/how-did-proving-ring-come-about",
+  "verifiedSources": [
+    "https://www.nist.gov/pml/quantum-measurement/mass-and-force/proving-ring/how-did-proving-ring-come-about",
+    "https://www.nist.gov/pml/quantum-measurement/mass-and-force/proving-ring/calibration-proving-ring",
+    "https://www.nist.gov/pml/quantum-measurement/mass-and-force/proving-ring/proving-ring-patent",
+    "https://www.nist.gov/image/provingringjpg-0"
+  ],
+  "referenceUrls": [
+    "https://www.nist.gov/pml/quantum-measurement/mass-and-force/proving-ring/how-did-proving-ring-come-about",
+    "https://www.nist.gov/pml/quantum-measurement/mass-and-force/proving-ring/calibration-proving-ring",
+    "https://www.nist.gov/pml/quantum-measurement/mass-and-force/proving-ring/proving-ring-patent",
+    "https://www.nist.gov/image/provingringjpg-0"
+  ],
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2016/09/22/proving_ring.jpg",
+  "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+  "imageCredit": "美国国家标准与技术研究院（NIST）官网实物档案，按站点公共资料使用说明署名，原页面无第三方著作权标注。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "National Bureau of Standards · Whittemore / Petrenko",
+    "opening": "想比较两块钢的硬度，先要知道两台机器说的同一个力究竟是不是同一个力。",
+    "chapters": [
+      {
+        "kicker": "01｜从误差追起",
+        "title": "为什么同一种试验会量出不同结果",
+        "body": "美国国家标准局的工程师彼得连科检查了多台布氏硬度试验机。他发现，让两处结果不一致的可能不是钢材本身，而是机器实际施加的力。从已知重量获得可追溯的力在实验室可行，但笨重的砝码并不适合送到工厂现场反复搬动。",
+        "facts": [
+          {
+            "label": "调查对象",
+            "value": "布氏硬度试验机"
+          },
+          {
+            "label": "历史机构",
+            "value": "美国国家标准局"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜把参考值带出去",
+        "title": "靠形变把力变成能重复读取的量",
+        "body": "工程师提出把力传递到一只金属环。每次沿同一方向加载，环都会出现小幅弹性形变。惠特莫尔建议用测微螺杆与薄簧片把形变读出来。校准后的力与形变对应关系可以随器具带到现场，校力环由此成了标准装置和待检机器之间的桥梁。",
+        "facts": [
+          {
+            "label": "测量对象",
+            "value": "受力后的弹性形变"
+          },
+          {
+            "label": "读出部件",
+            "value": "测微螺杆和薄簧片"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜专利和用途",
+        "title": "它不是用来替代材料试验的",
+        "body": "第一项专利在一九二六年九月提交，次年十一月获准。校力环并不测钢的硬度或判定材料质量，它负责先查明试验设备施加的力，便于比较不同地点的结果。厂商可以制造不同量程的装置，具体用途取决于该件所做的校准，不能只按环的外观判断。",
+        "facts": [
+          {
+            "label": "首份授权",
+            "value": "美国专利 1648375"
+          },
+          {
+            "label": "授权日期",
+            "value": "1927年11月8日"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜可追溯的边界",
+        "title": "知道形变，不等于已经得到可靠的力值",
+        "body": "NIST 至今仍用标准装置提供测力校准服务。对这类转移标准而言，应把机械结构、该件校准记录和使用环境分开核对。配图是馆方记录的实物，不是专利图；公开说明没有证明照片里的这一只就是第一件原型，也没有提供它的逐点误差记录。",
+        "facts": [
+          {
+            "label": "照片来源",
+            "value": "NIST 图像档案"
+          },
+          {
+            "label": "未声称",
+            "value": "图中实物为首件原型"
+          }
+        ]
+      }
+    ]
+  }
+}
