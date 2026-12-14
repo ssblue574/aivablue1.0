@@ -1,0 +1,23 @@
+{
+  "id": "intel-ntt-saito-evbus-monitoring-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "NTT西日本宫崎分公司",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000664.000032702.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000664.000032702.html",
+    "https://news.mynavi.jp/techplus/article/20261214-5544253/",
+    "https://www.ntt-west.co.jp/newscms/miyazaki/15629/miyazaki_n20261214a.pdf"
+  ],
+  "title": "一人能否看住两辆自动驾驶巴士？日本宫崎启动封闭场地测试",
+  "lead": "NTT西日本在宫崎县西都市用两辆电动巴士测试远程值守。试验既测车载画面传到操作员眼前要多久，也记录一人同时负责两辆车时有没有漏看异常。",
+  "content": "12月14日，NTT西日本在日本宫崎县西都市启动一项为期五天的自动驾驶电动巴士试验。两辆 Navya Mobility EVO2 在日南公司的封闭场地内运行，试验不向普通乘客开放。项目要回答的是，一个人同时照看两辆车，遇到车辆停下、需要人工判断的情况时，能否及时处理。\n\n这次测试把车辆到值守人员之间的通信分成两段。车上的摄像头画面和车辆状态信息先通过短距离无线技术 WiGig 传到路侧设备，再经 IOWN 全光网络送往远程监控点。团队还将用公共移动网络的5G或LTE连接作对照，比较信息传送的延迟与稳定性。把两段分开看，才能知道升级固定线路后，车辆移动过程中是否仍有画面不连贯的问题。\n\n操作员的任务也有明确边界。按照试验方案，车辆停下后，值守人员通过画面确认现场情况，按需要控制车门开关、暂停或重新起步。研究人员会记录操作有没有成功、耗费多长时间，再与当时的通信质量对照。试验着重考察特定环节的远程干预，不能由此推断操作员已经可以在公共道路上连续遥控两辆车行驶。\n\n项目方列出了几项验收目标，包括通信延迟不超过250毫秒、监控系统可用率至少达到99%、自动行驶率与远程干预成功率均不低于95%。这些数值仍待实测。团队还要观察值守人员的工作负荷，检查处理一辆车的异常时会不会忽略另一辆车的状态变化。\n\n对机场、工厂和主题公园的接驳业务，增加路侧设备和专用通信线路也会带来支出。NTT西日本计划把建设与运营费用纳入评估，暂未公布每辆车能节省多少人工成本，也没有给出对公众开放的时间。",
+  "insight": "国内园区可以把两辆车几乎同时请求协助的情况单独列出来，从第二辆车停下开始计时，直到操作员完成确认。即使网络延迟达标，如果第二辆车仍经常等人处理，扩大一人值守的车队规模就可能拉长接驳间隔。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/32702/664/32702-664-b8082b623d513962904344ee5d90ba11-1009x763.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C75&width=1950",
+  "imageCredit": "NTT西日本宫崎分公司经 PR TIMES 发布，试验车型 Navya Mobility EVO2 实车资料图，按企业条款第7条第3款限无偿新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}
