@@ -1,0 +1,93 @@
+{
+  "id": "classic-ingenuity-mars-hover-20210419",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "机智号飞了 39.1 秒，为什么地球上没人能替它扶稳？",
+  "gist": "火星首飞时，直升机必须自己判断高度、稳住机身，再落回地面。地面团队只能事后读数据。",
+  "source": "美国国家航空航天局、史密森尼杂志",
+  "sourceUrl": "https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+  "verifiedSources": [
+    "https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+    "https://www.smithsonianmag.com/smart-news/nasas-mars-helicopter-completes-first-historic-test-flight-another-planet-180977538/",
+    "https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/"
+  ],
+  "occurredAt": "2021-04-19",
+  "category": "无人飞行器",
+  "risk": "火星大气密度是相对地球的近似值，随地点与时段变化。",
+  "gap": "照片为毅力号部署直升机后的地面实拍，未拍摄飞行过程。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Ingenuity_Helicopter_Deployment_Successful.png",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Ingenuity_Helicopter_Deployment_Successful.png",
+  "imageCredit": "NASA/JPL，毅力号拍摄影像，Wikimedia Commons 裁切版，美国公共领域。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Ingenuity_Helicopter_Deployment_Successful.png",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "机智号 · 自主飞行",
+    "opening": "把一架小直升机升到一层楼高，悬停半分钟，再让它落下来。倘若飞行员看见它偏离航线时，飞机早已落地，遥控杆还有什么用？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "把驾驶员的工作装进机身",
+        "body": "2021 年 4 月 19 日，机智号在火星起飞。无线电信号往返地球和火星需要的时间，远远超过这次飞行的时长。地面工程师事先安排好任务，起飞后，负责制导、导航和控制的机载系统要独立执行，来不及等地球发来纠偏指令。",
+        "facts": [
+          {
+            "label": "首飞日期",
+            "value": "2021 年 4 月 19 日"
+          },
+          {
+            "label": "飞行控制",
+            "value": "机载系统自主执行"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "旋翼能推开多少空气",
+        "body": "在火星上，同一架飞机受到的重力只有地球上的三分之一左右。可旋翼要把空气向下推才能产生升力，火星近地面的大气密度却大约只有地球的百分之一。机智号靠高速旋转的桨叶获得升力，供给飞行的电能来自太阳能。",
+        "facts": [
+          {
+            "label": "能源",
+            "value": "太阳能"
+          },
+          {
+            "label": "机身总高",
+            "value": "约 49 厘米"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "三十秒和三十九秒",
+        "body": "团队选择火星当地平均太阳时中午十二点三十三分起飞，兼顾供能与飞行条件。高度计记录显示，机智号升到三米左右，在那里稳定悬停三十秒，然后下降。从离开地面到再次触地一共用了三十九点一秒，升降只占其中九秒多。",
+        "facts": [
+          {
+            "label": "悬停高度",
+            "value": "约 3 米"
+          },
+          {
+            "label": "首飞总时长",
+            "value": "39.1 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "五次试飞之后",
+        "body": "最初的计划是在三十天里最多试飞五次。机智号最终飞了七十二次，最后一次飞行发生在 2024 年 1 月 18 日，着陆时旋翼受损。对后来设计行星飞行器的人来说，这批记录让问题变得具体了，除了能否离地，还要考虑反复起降时怎样保护桨叶。",
+        "facts": [
+          {
+            "label": "计划上限",
+            "value": "5 次试飞"
+          },
+          {
+            "label": "实际飞行",
+            "value": "72 次"
+          }
+        ]
+      }
+    ]
+  }
+}
