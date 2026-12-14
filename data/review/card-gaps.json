@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 92,
+      "review": 100,
       "blocked": 0,
       "deferred": 0
     }
@@ -5200,6 +5200,150 @@
       "evidence": {
         "url": "https://www.dyson.cn/dyson-news-20260901-nc2-launch",
         "quote": "售价3,899元，提供晨曦粉和静海蓝两种配色"
+      }
+    },
+    {
+      "id": "6c66ab5519f516ab",
+      "file": "repairs/6c66ab5519f516ab/honor-white-brand.json",
+      "blob": "c78af69c3c60cbad0a0a0da721830ebfafaa528c",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "brand",
+        "note": "品牌为荣耀（HONOR），官方商城白色商品编码为 10012010009001。"
+      },
+      "evidence": {
+        "url": "https://www.honor.com/cn/shop/product/10086869344162.html",
+        "quote": "荣耀Earbuds S3 白色"
+      }
+    },
+    {
+      "id": "6c66ab5519f516ab",
+      "file": "repairs/6c66ab5519f516ab/honor-white-price.json",
+      "blob": "af9f705c97a8176c08c999d100f74df098931fa3",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "priceSourceUrl",
+        "note": "荣耀商城移动端显示白色单品标价 299 元，建议将本页作为现有价格的出处。未选收货地址，桌面端另有搭配购买限制，不据此确认独立在售。"
+      },
+      "evidence": {
+        "url": "https://www.honor.com/cn/m/product/10086869344162.html",
+        "quote": "¥299 荣耀Earbuds S3 白色"
+      }
+    },
+    {
+      "id": "83f3e9f3612ac4e9",
+      "file": "repairs/83f3e9f3612ac4e9/sony-lilac-audio.json",
+      "blob": "6e85e320fb969d27c07bf514a21e4052415ee21d",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "支持 DSEE Extreme 数字声音增强、LDAC 无线高解析音频和十段均衡器调音。"
+      },
+      "evidence": {
+        "url": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm4c/wh_1000xm4c_v.html",
+        "quote": "DSEE Extreme™ 数字声音增强引擎 LDAC 无线高解析音频 10段均衡器个性化调音"
+      }
+    },
+    {
+      "id": "83f3e9f3612ac4e9",
+      "file": "repairs/83f3e9f3612ac4e9/sony-lilac-brand.json",
+      "blob": "ab47bd2591737338b797bf24b848968c649b9c0f",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "brand",
+        "note": "品牌为索尼（Sony），据索尼中国在线商城同款商品页及网页标题。"
+      },
+      "evidence": {
+        "url": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm4c/wh_1000xm4c_v.html",
+        "quote": "WH-1000XM4C 头戴式无线降噪耳机 香芋紫"
+      }
+    },
+    {
+      "id": "83f3e9f3612ac4e9",
+      "file": "repairs/83f3e9f3612ac4e9/sony-lilac-model.json",
+      "blob": "d3af1e1980e914affa26336519451530bb1496e7",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "model",
+        "note": "型号为 WH-1000XM4C，保留末尾 C，香芋紫为配色。"
+      },
+      "evidence": {
+        "url": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm4c/wh_1000xm4c_v.html",
+        "quote": "WH-1000XM4C 头戴式无线降噪耳机 香芋紫"
+      }
+    },
+    {
+      "id": "83f3e9f3612ac4e9",
+      "file": "repairs/83f3e9f3612ac4e9/sony-lilac-page.json",
+      "blob": "1c4239491412ccb82a333527f4bf51c7744b7bc0",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "索尼中国在线商城香芋紫专页可读取，建议采用本页作为原始来源链接。页面价格和库存动态加载，未核实在售。"
+      },
+      "evidence": {
+        "url": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm4c/wh_1000xm4c_v.html",
+        "quote": "WH-1000XM4C 头戴式无线降噪耳机 香芋紫"
+      }
+    },
+    {
+      "id": "83f3e9f3612ac4e9",
+      "file": "repairs/83f3e9f3612ac4e9/sony-lilac-specs.json",
+      "blob": "2f2fe02f609cc63f3ae4d2e2a0d597ecc2ffe4e5",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "同页规格表列出 40 mm 驱动单元、约 253 g、蓝牙 6.0、支持 SBC、AAC 和 LDAC。开启降噪时连续音乐播放最长约 27 小时，实际时长随设置及使用条件变化。"
+      },
+      "evidence": {
+        "url": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm4c/wh_1000xm4c_v.html",
+        "quote": "最长约27小时连续播放音乐（开启降噪功能时）"
+      }
+    },
+    {
+      "id": "83f3e9f3612ac4e9",
+      "file": "repairs/83f3e9f3612ac4e9/sony-store-credit.json",
+      "blob": "14ba2758a8b2e2fee7ae07f7777d10b5ca75c76c",
+      "ref": "26042b8933db678fd317f04a8d23ef9430e51af2",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "source",
+        "note": "建议来源署名为索尼中国在线商城，商品页标题与香芋紫国行卡片一致。"
+      },
+      "evidence": {
+        "url": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm4c/wh_1000xm4c_v.html",
+        "quote": "WH-1000XM4C 头戴式无线降噪耳机 香芋紫"
       }
     },
     {
