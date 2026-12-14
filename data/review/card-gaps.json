@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 53,
+      "review": 61,
       "blocked": 0,
       "deferred": 0
     }
@@ -5131,6 +5131,60 @@
   ],
   "repairs": [
     {
+      "id": "0c0c267772b0b8e8",
+      "file": "repairs/0c0c267772b0b8e8/imac-dual-port.json",
+      "blob": "6e634eed11ae19038ad408ff70d17c5de3313ea3",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "蓝色双端口基础配置。M6 芯片，10 核中央处理器，10 核图形处理器，16GB 统一内存，256GB 固态硬盘，24 英寸 4.5K 显示屏，分辨率 4480 × 2520，两个雷雳 / USB 4 端口。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com.cn/imac/specs/",
+        "quote": "两个雷雳 / USB 4 端口"
+      }
+    },
+    {
+      "id": "510e035976999f0c",
+      "file": "repairs/510e035976999f0c/redmi-official.json",
+      "blob": "e9ff04fd496248c7e072aea10c58758c047e659b",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "小米商城商品编号 25768 对应 REDMI 手环 4。页面可确认名称和商品编号，未核实当前价格或库存。"
+      },
+      "evidence": {
+        "url": "https://www.mi.com/shop/buy/detail?product_id=25768",
+        "quote": "REDMI手环 4"
+      }
+    },
+    {
+      "id": "988ccc0327f0d771",
+      "file": "repairs/988ccc0327f0d771/wireless-case-specs.json",
+      "blob": "08b160fdac85d49f0b9305eb0645a13b2e5bafc0",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "AirPods 5 无线充电盒款。芯片 H2，单耳重 4.3 克，蓝牙 5.3，防护等级 IP57，单次充电开启主动降噪最长 5 小时、关闭噪声控制最长 7 小时，充电盒支持 USB-C、Apple Watch 充电器及 Qi 认证充电器。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com.cn/airpods-5/specs/",
+        "quote": "单次充电续航时间最长可达 5 小时 (启用主动降噪)"
+      }
+    },
+    {
       "id": "apple-airpods-pro-3-us",
       "file": "repairs/apple-airpods-pro-3-us/features-audio.json",
       "blob": "4c3151f0a650cdae5ce87311dea0b071f605d75f",
@@ -5425,6 +5479,60 @@
       }
     },
     {
+      "id": "c1044413aac846e3",
+      "file": "repairs/c1044413aac846e3/insta-brand.json",
+      "blob": "11a4e37a006a2e64b345306263e715fd53f44f68",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "brand",
+        "note": "品牌为 Insta360（影石），中国大陆官方商城将 X6 列为平台自营商品。"
+      },
+      "evidence": {
+        "url": "https://store.insta360.com/cn/product/x6",
+        "quote": "影石Insta360 X6"
+      }
+    },
+    {
+      "id": "c1044413aac846e3",
+      "file": "repairs/c1044413aac846e3/x-six-mainland-price.json",
+      "blob": "6b0b76f176629157e79668aa01225967b1615be1",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "chinaPrice",
+        "note": "2026-12-14，影石中国大陆自营商城的 X6 极夜黑标准套餐（无内存卡）标价人民币 3699 元。3999 元为划线参考价，300 元为优惠金额。仅核对此套装。"
+      },
+      "evidence": {
+        "url": "https://store.insta360.com/cn/product/x6",
+        "quote": "￥3,699"
+      }
+    },
+    {
+      "id": "c1044413aac846e3",
+      "file": "repairs/c1044413aac846e3/x-six-mainland-store.json",
+      "blob": "814265ef21aa5c367569feea1a28b485bbc22f6f",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "请核验影石中国大陆官方商城直达页。页面选中 X6 极夜黑标准套餐、无内存卡，标明平台自营并提供加入购物车按钮。原卡缺结构化品牌，需人工核验。"
+      },
+      "evidence": {
+        "url": "https://store.insta360.com/cn/product/x6",
+        "quote": "极夜黑标准套餐无内存卡"
+      }
+    },
+    {
       "id": "canon-eos-r5-mark-ii-body-us",
       "file": "repairs/canon-eos-r5-mark-ii-body-us/store-us.json",
       "blob": "ccf740b0008be95a91d8e0ae2d9723d479bd4622",
@@ -5455,6 +5563,42 @@
       "evidence": {
         "url": "https://link.springer.com/article/10.1007/s43673-022-00064-1",
         "quote": "This article is licensed under a Creative Commons Attribution 4.0 International License"
+      }
+    },
+    {
+      "id": "f03e61cf3c8e45c7",
+      "file": "repairs/f03e61cf3c8e45c7/shokz-official.json",
+      "blob": "51b76511e17ff35c98a020ca408efd00e2b8d56d",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "韶音中国官网 OpenRun Pro 2s 产品页，列出暗影黑配色及产品参数。仅作产品来源，页面未单独核实 S822 料号。"
+      },
+      "evidence": {
+        "url": "https://shokz.com.cn/OpenRunPro2s",
+        "quote": "OpenRun Pro 2s 运动耳机可抗汗抗水"
+      }
+    },
+    {
+      "id": "f03e61cf3c8e45c7",
+      "file": "repairs/f03e61cf3c8e45c7/shokz-specs.json",
+      "blob": "7bbd50234aafd90b273465693b1b56c11086f2a9",
+      "ref": "e49b416165b01e3ce43432c89329ba9d7038725f",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "韶音 OpenRun Pro 2s 暗影黑。重量 31±0.5 克，蓝牙 5.3，音频编码 SBC，电池容量 150 mAh，充电接口 USB-C，防护等级 IP57。"
+      },
+      "evidence": {
+        "url": "https://shokz.com.cn/OpenRunPro2s",
+        "quote": "31 ± 0.5 g"
       }
     },
     {
