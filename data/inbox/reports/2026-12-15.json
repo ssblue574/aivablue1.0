@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
-      "waiting": 3,
-      "stalled": 3,
+      "waiting": 2,
+      "stalled": 2,
       "visible": 0,
-      "pendingRelease": 17,
+      "pendingRelease": 18,
       "openTopics": 0,
       "nextDayDrafts": 5,
       "reserveGap": 5,
@@ -80,8 +80,8 @@
       "visible": 0,
       "pendingRelease": 30,
       "openTopics": 0,
-      "nextDayDrafts": 2,
-      "reserveGap": 8,
+      "nextDayDrafts": 3,
+      "reserveGap": 7,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -101,6 +101,7 @@
       "failed": [],
       "untested": [
         "classic-eso-la-silla-36-metre-first-light-19761108",
+        "classic-hoover-dam-concrete-19350529",
         "classic-rijksmuseum-optical-telegraph-model-1794",
         "intel-eurostar-antwerp-one-way-link-20261214",
         "intel-fukuoka-verbex-call-resolution-20261214",
@@ -115,6 +116,7 @@
     "checkedAt": null,
     "eligibleIds": [
       "classic-eso-la-silla-36-metre-first-light-19761108",
+      "classic-hoover-dam-concrete-19350529",
       "classic-rijksmuseum-optical-telegraph-model-1794",
       "intel-eurostar-antwerp-one-way-link-20261214",
       "intel-fukuoka-verbex-call-resolution-20261214",
@@ -128,12 +130,11 @@
     "skipped": [],
     "stalledIds": [
       "intel-atec-hong-kong-trail-20261213",
-      "intel-ns-train-line-numbers-20261213",
       "intel-south-north-water-forecast-20261212"
     ]
   },
-  "uniqueAdmitted": 63,
-  "totalAdmitted": 47,
+  "uniqueAdmitted": 64,
+  "totalAdmitted": 48,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -151,8 +152,8 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 17,
-      "waiting": 3,
+      "admitted": 18,
+      "waiting": 2,
       "reference": 10
     },
     "精选": {
@@ -275,6 +276,7 @@
     "intel-nasa-california-mur-glider-20261214",
     "intel-nearme-aichi-shared-routing-20261214",
     "intel-nedo-yokohama-solar-sheet-20261214",
+    "intel-ns-train-line-numbers-20261213",
     "intel-ntt-saito-evbus-monitoring-20261214",
     "intel-ota-newmo-airport-taxi-20261214",
     "intel-robotbrain-motion-drift-20261214",
@@ -341,6 +343,7 @@
     "intel-nasa-california-mur-glider-20261214",
     "intel-nearme-aichi-shared-routing-20261214",
     "intel-nedo-yokohama-solar-sheet-20261214",
+    "intel-ns-train-line-numbers-20261213",
     "intel-ntt-saito-evbus-monitoring-20261214",
     "intel-ota-newmo-airport-taxi-20261214",
     "intel-robotbrain-motion-drift-20261214",
@@ -363,7 +366,6 @@
   ],
   "waitingIds": [
     "intel-atec-hong-kong-trail-20261213",
-    "intel-ns-train-line-numbers-20261213",
     "intel-south-north-water-forecast-20261212"
   ],
   "heldProducts": [
