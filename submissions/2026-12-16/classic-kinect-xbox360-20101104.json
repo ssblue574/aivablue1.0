@@ -1,0 +1,95 @@
+{
+  "id": "classic-kinect-xbox360-20101104",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "初代 Kinect 拿走了手柄，却要玩家挪开沙发",
+  "gist": "一排镜头要认出人怎么动，得先看清身体离它有多远。客厅里的空地也成了游戏设备的一部分。",
+  "source": "微软、微软研究院、TechCrunch、Windows Central",
+  "sourceUrl": "https://news.microsoft.com/source/2010/11/04/the-future-of-entertainment-starts-today-as-kinect-for-xbox-360-leaps-and-lands-at-retailers-nationwide",
+  "verifiedSources": [
+    "https://news.microsoft.com/source/2010/11/04/the-future-of-entertainment-starts-today-as-kinect-for-xbox-360-leaps-and-lands-at-retailers-nationwide",
+    "https://www.microsoft.com/en-us/research/project/human-pose-estimation-for-kinect/",
+    "https://techcrunch.com/2010/11/19/video-review-the-microsoft-kinect-for-xbox-360/",
+    "https://www.microsoft.com/en-us/research/project/kinect-for-windows-sdk-beta/",
+    "https://www.windowscentral.com/ode-kinect"
+  ],
+  "occurredAt": "2010-11-04",
+  "category": "体感交互",
+  "risk": "所需空间受摆位、身高和动作幅度影响，体验者的客厅尺寸仅作个案。",
+  "gap": "日期取 Xbox 360 版北美上市日，开发工具的功能来自次年公布的资料。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Xbox-360-Kinect-Standalone.png",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Xbox-360-Kinect-Standalone.png",
+  "imageCredit": "Evan-Amos 摄，Xbox 360 Kinect 独立传感器，Vanamo Media，经 Wikimedia Commons，作者已将照片释入公共领域。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Xbox-360-Kinect-Standalone.png",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "微软 Kinect · 体感交互",
+    "opening": "在电视前出拳，手掌从脸旁伸向镜头。正面看，手掌一直挡在脸前。游戏机怎么知道你已经把胳膊伸直了？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "电视机前添了一根黑色横条",
+        "body": "2010 年 11 月 4 日，微软在北美推出 Xbox 360 用的 Kinect。已经有主机的玩家，可以按美国建议零售价一百四十九点九九美元买到传感器和随附游戏。过去手柄按键会告诉主机玩家做了什么，现在这根横条要从连续的身体动作中推断意图。",
+        "facts": [
+          {
+            "label": "适配主机",
+            "value": "Xbox 360"
+          },
+          {
+            "label": "美国独立套装建议价",
+            "value": "149.99 美元"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "给画面加上一层远近",
+        "body": "初代设备往房间里投出人眼看不见的红外光点。深度传感器取得物体远近的信息，彩色摄像头则记录外观。微软研究院展示过这中间的一步，软件在深度图上区分人体的不同部位，再估计它们在三维空间里的位置。玩家不用往手肘和膝盖上贴标记。",
+        "facts": [
+          {
+            "label": "深度感知",
+            "value": "红外光点投射"
+          },
+          {
+            "label": "动作识别",
+            "value": "无标记人体姿态估计"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "客厅里那六英尺",
+        "body": "镜头的视野有边界。站得太近，一抬手或迈步，身体的一部分就可能跑到画面外。当年的 TechCrunch 评测者家里，沙发到电视之间有六英尺多，已经接近两米。即便如此，他每次玩之前仍得把沙发推开。收起手柄容易，给全身动作让出地方难得多。",
+        "facts": [
+          {
+            "label": "评测环境",
+            "value": "电视与沙发相距六英尺多"
+          },
+          {
+            "label": "实际调整",
+            "value": "移开沙发"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "把骨架交给开发者",
+        "body": "2011 年，微软研究院公布了面向 Windows 的开发工具资料。开发者可以读取深度、彩色图像和四单元麦克风阵列的数据，也能直接跟踪视野里一两个人的骨架。今天设计挥手翻页这样的交互，仍然要分开处理两个问题，手移动到了哪里，这次移动又该不该触发翻页。",
+        "facts": [
+          {
+            "label": "开发工具",
+            "value": "Kinect for Windows SDK 测试版"
+          },
+          {
+            "label": "骨架跟踪",
+            "value": "1 至 2 人"
+          }
+        ]
+      }
+    ]
+  }
+}
