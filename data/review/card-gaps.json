@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 76,
+      "review": 84,
       "blocked": 0,
       "deferred": 0
     }
@@ -5479,6 +5479,78 @@
       }
     },
     {
+      "id": "aqura-miabot-aquaculture-pilot-uk",
+      "file": "repairs/aqura-miabot-aquaculture-pilot-uk/scotland-pilots.json",
+      "blob": "0fd9d68d1b47f99b0496f978875bbd48cf852cf1",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "stage",
+        "note": "苏格兰企业发展局于 2026 年 11 月 27 日披露，Aqura Systems 已获 210 万英镑融资，MIAbot 正在苏格兰鲑鱼养殖企业试点，尚在测试和国际商业化准备阶段。"
+      },
+      "evidence": {
+        "url": "https://www.scottish-enterprise-mediacentre.com/news/aqura-systems-raises-gbp-2-1m-for-ai-fish-farm-robot-and-appoints-norwegian-salmon-farm-veteran-as-chair",
+        "quote": "Pilot schemes are already underway with major salmon farming companies in Scotland."
+      }
+    },
+    {
+      "id": "aqura-miabot-aquaculture-pilot-uk",
+      "file": "repairs/aqura-miabot-aquaculture-pilot-uk/uk-incorporation.json",
+      "blob": "8c6b7d757bebdda5a3bd7be39eeb319be702aef3",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "founded",
+        "note": "英国公司登记处记录 AQURA SYSTEMS LIMITED（SC869555）成立于 2025 年 11 月 10 日。此为法律实体注册日。"
+      },
+      "evidence": {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/SC869555",
+        "quote": "10 November 2025"
+      }
+    },
+    {
+      "id": "aqura-miabot-aquaculture-pilot-uk",
+      "file": "repairs/aqura-miabot-aquaculture-pilot-uk/uk-registered-office.json",
+      "blob": "adb73c2d52521e62e8631cf3c591a335c3c768aa",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "location",
+        "note": "公司注册地为英国苏格兰阿伯丁，注册地址为 One Tech Hub。仅作注册地使用，不推定试点养殖场位于该市。"
+      },
+      "evidence": {
+        "url": "https://find-and-update.company-information.service.gov.uk/company/SC869555",
+        "quote": "One Tech Hub, Schoolhill, Aberdeen, Scotland"
+      }
+    },
+    {
+      "id": "ark-capture-solutions-carbon-capture-industrial-pilot-eu",
+      "file": "repairs/ark-capture-solutions-carbon-capture-industrial-pilot-eu/ark-founding-year.json",
+      "blob": "ce8cdd7a449aeeebed0efbe1872cc6fbd31c4f49",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "founded",
+        "note": "Tapio 企业资料和 Ryujin Labs 的企业档案均记载 ARK Capture Solutions 成立于 2024 年，暂未核实月日。交叉来源 https://www.ryujinlabs.org/startups/ark-capture-solutions"
+      },
+      "evidence": {
+        "url": "https://www.tapio.eco/en/solutions/marketplace/ark-capture-solutions/",
+        "quote": "ARK Capture Solutions was founded in 2024"
+      }
+    },
+    {
       "id": "b2a70aa5e25392b4",
       "file": "repairs/b2a70aa5e25392b4/p-three-combo-specs.json",
       "blob": "9f6b8be860acedf8103bc090ab3f45807d9bca1a",
@@ -5606,6 +5678,24 @@
     },
     {
       "id": "black-ai-humanoid-prototype-jp",
+      "file": "repairs/black-ai-humanoid-prototype-jp/company-registration.json",
+      "blob": "a008c6b2a78877c960a90ec41e23e19212ba5e3f",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "founded",
+        "note": "Black AI 株式会社在公司资料的设立栏列明成立于 2026 年 2 月，未列具体日期。"
+      },
+      "evidence": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000009.000183143.html",
+        "quote": "2026年02月"
+      }
+    },
+    {
+      "id": "black-ai-humanoid-prototype-jp",
       "file": "repairs/black-ai-humanoid-prototype-jp/location.json",
       "blob": "887382d49163d00cf4676a1fdeed823e996789e9",
       "ref": "de6330d06ba3f41993018176b65e738da9469a06",
@@ -5620,6 +5710,24 @@
       "evidence": {
         "url": "https://www.blackai.co.jp/",
         "quote": "東京都千代田区神田錦町"
+      }
+    },
+    {
+      "id": "black-ai-humanoid-prototype-jp",
+      "file": "repairs/black-ai-humanoid-prototype-jp/seed-round.json",
+      "blob": "12df2a28977d8c9205d55cd96b797ea09b8a1e11",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "stage",
+        "note": "Black AI 于 2026 年 11 月 25 日宣布完成由 Incubate Fund 投资的种子轮融资，正在研发人形机器人软硬件。"
+      },
+      "evidence": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000009.000183143.html",
+        "quote": "インキュベイトファンドを引受先とするシードラウンドの資金調達を実施"
       }
     },
     {
@@ -5833,6 +5941,24 @@
       "evidence": {
         "url": "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope_NRAO.jpg",
         "quote": "Creative Commons Attribution 4.0 International License"
+      }
+    },
+    {
+      "id": "lampsy-home-monitor-single-eu",
+      "file": "repairs/lampsy-home-monitor-single-eu/home-care-users.json",
+      "blob": "a461bc3e520dd74ebe81fceb0dc15155df9ce6cb",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "customerType",
+        "note": "Lampsy 面向需要在家中监测的癫痫患者家庭，通知接收者包括家长和照护者。仅说明目标用户，不评价临床效果。"
+      },
+      "evidence": {
+        "url": "https://kpmg.com/pt/pt/noticias-media/comunicados-de-imprensa/2026/09/lampsy-health-vence-6a-edicao-tech-innovator-portugal-kpmg.html",
+        "quote": "enviar uma chamada a pais e cuidadores"
       }
     },
     {
@@ -6193,6 +6319,24 @@
       "evidence": {
         "url": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
         "quote": "本社：千葉県袖ケ浦市"
+      }
+    },
+    {
+      "id": "nayuta-map-launch",
+      "file": "repairs/nayuta-map-launch/map-public-release.json",
+      "blob": "a5163a11cf0da6d50ade0ad2e0e85e8ee3b737ba",
+      "ref": "c62b49e5a511faa48337ca4849d3151770e4b008",
+      "day": "2026-12-14",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "stage",
+        "note": "NAYUTA 于 2026 年 11 月 27 日宣布免费开放 NAYUTA MAP，无需注册即可使用。此处记录产品开放阶段，不推断融资轮次或付费用户数。"
+      },
+      "evidence": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000003.000191996.html",
+        "quote": "会員登録なしで利用できます"
       }
     },
     {
