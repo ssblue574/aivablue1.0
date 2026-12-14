@@ -1,0 +1,93 @@
+{
+  "id": "classic-jacquard-card-chain-1805",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "一匹布上的花为什么能朵朵一样？答案藏在一圈打孔卡里",
+  "gist": "雅卡尔提花机把每一梭要抬起的经线记在卡片上，整圈卡片走完，下一朵花又从头开始。",
+  "source": "英国科学与工业博物馆、哥伦比亚大学、计算机历史博物馆",
+  "sourceUrl": "https://blog.scienceandindustrymuseum.org.uk/jacquard-loom/",
+  "verifiedSources": [
+    "https://blog.scienceandindustrymuseum.org.uk/jacquard-loom/",
+    "https://columbia.edu/cu/computinghistory/jacquard.html",
+    "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/"
+  ],
+  "occurredAt": "1805",
+  "category": "纺织机械",
+  "risk": "不同时期织机的选线机构和卡片尺寸有别，不能用一件展品代指所有机型。",
+  "gap": "取英国科学与工业博物馆所记设计年。配图为苏格兰国家博物馆的同类织机，非早期演示原机。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg",
+  "imageCredit": "Stephencdickson 摄，苏格兰国家博物馆雅卡尔提花机及纹板，Wikimedia Commons，CC BY-SA 4.0，封面转码版本沿用相同许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "雅卡尔提花机 · 纹板",
+    "opening": "一条织带上，第一朵花少一片叶子，后面每朵也在同一处少一片。要找错，织工除了检查丝线，还可以取下织机顶上的一串硬卡片。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "一朵花要拆成多少次动作",
+        "body": "织花时，梭子带着纬线横穿一次，纵向的经线就要按花样分出哪些抬起、哪些留下。下一梭过去，组合又变了。1801 年，雅卡尔在法国里昂演示了一台能织复杂丝绸图案的织机。到 1805 年，控制这些动作的提花装置已有了成熟的设计。",
+        "facts": [
+          {
+            "label": "早期演示",
+            "value": "1801 年，里昂"
+          },
+          {
+            "label": "设计年份",
+            "value": "1805 年"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "画师先把花画进格子",
+        "body": "以英国科学与工业博物馆介绍的制卡方法为例，设计者先在方格纸上画出花样，再把图案转到硬卡上。图纸上的空格对应一个孔，填实的格子则保留卡面。卡片进入机头，孔的位置决定这一梭要提起哪些经线。",
+        "facts": [
+          {
+            "label": "设计底稿",
+            "value": "方格纸"
+          },
+          {
+            "label": "控制部位",
+            "value": "织机上方的提花机头"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "最后一张接回第一张",
+        "body": "把纹板一张挨一张连起来，首尾相接，读卡装置就能反复读同一圈。织到花瓣尖端，下一轮又从花梗开始。换花样可以换整套卡片，但画图、打孔和排顺序仍要提前做完。只要有一张卡打错了孔，织机也会忠实地把错误重复下去。",
+        "facts": [
+          {
+            "label": "纹板连接",
+            "value": "首尾相接成环"
+          },
+          {
+            "label": "更换花样",
+            "value": "换用另一套纹板"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "从抬起经线到输入数字",
+        "body": "1837 年，英国数学家巴贝奇在分析机方案中提出用打孔卡输入程序和数据。到了 1890 年，美国人口普查又用上了霍列里斯的机电制表设备，卡片上记的是人口资料。今天给同一台机器换一套程序，就能让它做另一件事。织工当年换花样的动作，恰好能解释这个道理。",
+        "facts": [
+          {
+            "label": "分析机方案",
+            "value": "1837 年"
+          },
+          {
+            "label": "人口普查制表",
+            "value": "1890 年，美国"
+          }
+        ]
+      }
+    ]
+  }
+}
