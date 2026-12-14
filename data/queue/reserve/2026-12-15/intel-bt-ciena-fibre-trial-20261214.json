@@ -1,0 +1,24 @@
+{
+  "id": "intel-bt-ciena-fibre-trial-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "英国电信集团（BT）",
+  "sourceUrl": "https://newsroom.bt.com/bt-strengthens-cyber-resilience-by-delivering-the-uks-first-intercity-quantum-safe-connectivity-with-ciena/",
+  "verifiedSources": [
+    "https://newsroom.bt.com/bt-strengthens-cyber-resilience-by-delivering-the-uks-first-intercity-quantum-safe-connectivity-with-ciena/",
+    "https://quantumzeitgeist.com/bt-first-intercity-quantum-safe-ciena/",
+    "https://www.nist.gov/publications/module-lattice-based-key-encapsulation-mechanism-standard",
+    "https://www.nist.gov/image/opticalfiberjpg"
+  ],
+  "title": "英国电信在510公里城际光纤线路上试用后量子密钥封装",
+  "lead": "英国电信披露，曼彻斯特至克罗伊登的试验连接已将后量子密钥封装与光传输层加密结合。两地间的光纤路由长510公里，运营商尚未披露开启加密前后的吞吐量和时延对比。",
+  "content": "英国电信集团12月14日公布了一条跨城试验连接的部署情况。在其英国固定网络上，连接曼彻斯特与克罗伊登的光纤线路已经用上Ciena的Waveserver设备。英国电信将其称为英国首条具备量子安全能力的城际连接。这一说法有明确的范围，指向本次试验所覆盖的两地之间，公告没有给出全网开通时间或客户可订购的线路清单。\n\n要理解这次改造，可以把两端设备的工作拆开看。双方首先需要建立共同掌握的秘密信息，再用由此派生的密钥保护传输中的数据。美国国家标准与技术研究院在2024年发布的联邦信息处理标准第203号中规定了前一个环节使用的机制，即基于模格的密钥封装机制ML-KEM。在这条线路上，Waveserver把它和第一层高速加密结合起来。大批量业务数据仍通过光纤传输，不能据此推断两座城市之间通过量子态分发了密钥。\n\n这项工作的时间压力来自数据保密期限与网络设备更新周期之间的差距。一份今天在两座数据中心之间传输的研发档案，十几年后仍可能有商业价值。如果有人现在保存了加密流量，将来再借助更强的计算能力尝试解密，档案所有者届时更新设备，也无法追回早已被保存的副本。这解释了运营商为何会提前在长距离传输环节试用新机制。\n\n英国电信列出的应用方向包括云设施互联、金融服务和公共服务。就本次披露而言，510公里衡量的是光纤沿实际路由铺设的长度，既不能换算成设备支持的最远距离，也无法说明每秒能承载多少业务。公告还没有列出试验持续时间、满载时的往返时延和发生线路切换时的业务中断时间。对于考虑跨城容灾的企业，这些指标直接影响异地副本能否在规定时间内完成同步。",
+  "insight": "国内数据中心若要评估这类改造，值得先选一组需要长期保密的跨城备份，在相同带宽和业务负载下比较改造前后的同步耗时、切换恢复时间。两端设备能在现网配合工作，解决了部署可行性的一部分问题。只有再核对机房内部及应用端的加密范围，才能判断一份文件从写入到异地落盘还有哪些环节需要升级。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/photogallery/optical_fiber.jpg",
+  "imageCredit": "Slichter/NIST，2014年8月11日，光纤传输紫色激光的显微实拍，编号14PML027。光纤资料图，非英国电信试验线路或设备现场。依据NIST公开资料条款署名使用。",
+  "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers"
+}
