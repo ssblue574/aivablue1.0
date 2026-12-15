@@ -13,6 +13,7 @@
  */
 
 import fs from 'node:fs';
+import { imageDelivery } from './editorial-image.mjs';
 import { applies, assertEditorial, assertReceipt, editorialFields } from './editorial-policy.mjs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
@@ -71,15 +72,11 @@ const missing = (o, keys) =>
   keys.filter((k) => o[k] === undefined || o[k] === null || String(o[k]).trim() === '');
 
 /** 抓真实图 → 转 webp → 落 public/images/cards/{id}.webp */
-async function localizeImage(url, id) {
+const backoffPath='data/review/image-delay.json';
+let delivery;
+async function localizeImage(url, id, license) {
   await fsp.mkdir(IMG_DIR, { recursive: true });
-  const res = await fetch(url, {
-    headers: { 'user-agent': 'Mozilla/5.0 (compatible; AivaBot/1.0)' },
-    signal: AbortSignal.timeout(30000),
-    redirect: 'follow',
-  });
-  if (!res.ok) throw new Error(`图片源 HTTP ${res.status}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  const buf=await delivery.load(url,license);
   if (buf.length < MIN_IMG_BYTES) throw new Error(`图片过小 ${buf.length}B，疑似占位图或 logo`);
   if (buf.length > 12 * 1024 * 1024) throw new Error(`图片过大 ${buf.length}B`);
 
@@ -202,7 +199,7 @@ async function build(entry) {
     }
 
     const occurredAt = entry.occurredAt || nowISO();
-    const image = entry.image ?? await localizeImage(entry.imageSourceUrl, id);
+    const image = entry.image ?? await localizeImage(entry.imageSourceUrl, id, entry.imageLicenseUrl);
     const item = {
       id,
       channel: ch === 'flash' ? 'intel' : ch,
@@ -258,6 +255,11 @@ async function main() {
     return;
   }
 
+  const prior=await fsp.readFile(backoffPath,'utf8').then(JSON.parse).catch(e=>{if(e.code!=='ENOENT')throw e;return {}});
+  const tomorrow=new Date(Date.now()+32*3600000).toISOString().slice(0,10);
+  const hold=async d=>fsp.readFile('data/queue/rehearsals/'+d+'.json','utf8').then(t=>JSON.parse(t).mediaRetryAfter).catch(e=>{if(e.code!=='ENOENT')throw e});
+  const last=Math.max(0,...[prior.until,await hold(today()),await hold(tomorrow)].filter(Number.isSafeInteger));
+  delivery=imageDelivery({blockedUntil:last});
   const raw = await fsp.readFile(RUNTIME, 'utf8');
   const rt = JSON.parse(raw);
   rt.cards = Array.isArray(rt.cards) ? rt.cards : [];
@@ -365,10 +367,10 @@ async function main() {
         let image = entry.image ?? null;
         if (!image) {
           try {
-            image = await localizeImage(entry.imageSourceUrl, entry.id);
+            image = await localizeImage(entry.imageSourceUrl, entry.id, entry.imageLicenseUrl);
           } catch (e) {
-            rejected.push({ file, id: entry.id, reason: `经典新建取图失败：${e.message}` });
-            console.log(`REJ  ${file} :: 经典新建取图失败 ${e.message}`);
+            (e.temporary?pendingCovers:rejected).push({ file, id: entry.id, reason: `经典新建取图失败：${e.message}` });
+            console.log((e.temporary?'WAIT ':'REJ  ')+file+' :: 经典新建取图失败 '+e.message);
             continue;
           }
         }
@@ -440,12 +442,16 @@ async function main() {
       if (item.sourceUrl) seenUrls.add(urlKey(item.sourceUrl));
       console.log(`OK   ${file} -> ${item.id}`);
     } catch (e) {
-      const deferred = usesRunnerProductCover(entry) && /^合并运行器(?:抓图|保存图片)失败：/.test(e.message);
+      const deferred = e.temporary===true || usesRunnerProductCover(entry) && /^合并运行器(?:抓图|保存图片)失败：/.test(e.message);
       (deferred ? pendingCovers : rejected).push({ file, id: entry.id, reason: e.message });
       console.log(`${deferred ? 'WAIT' : 'REJ '} ${file} :: ${e.message}`);
     }
   }
 
+  if(delivery.until()>last){
+    await fsp.mkdir(path.dirname(backoffPath),{recursive:true});
+    await fsp.writeFile(backoffPath,JSON.stringify({host:'upload.wikimedia.org',until:delivery.until()})+'\n');
+  }
   if (!accepted.length) {
     console.log('本轮 0 条通过，不写库');
     if (!rejected.length && !pendingCovers.length) return;

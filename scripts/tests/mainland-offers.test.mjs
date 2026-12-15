@@ -1,6 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pageProduct, parseOffer, readOffer, productHtml, verifyEditorial} from '../editorial-policy.mjs';
+import {pageProduct, parseOffer, readOffer, productHtml, verifyEditorial, storeCandidate, sellerVerified, signalsFor} from '../editorial-policy.mjs';
+
+const storefront='https://coros.com/cn/vertix4',alias='abcd987654321';
+const shop='https://detail.youzan.com/show/goods?alias='+alias;
+const order={channel:'product',market:'中国大陆',brandCountry:'CN',brand:'COROS',model:'VERTIX 4',
+  sourceUrl:storefront,smartSourceUrl:storefront,price:{currency:'CNY',value:5499},priceSourceUrl:shop,
+  chinaPrice:{sourceUrl:shop,currency:'CNY',value:5499},purchaseLinks:[{url:shop,market:'中国大陆'}]};
+const anchor='<a href="https://shop41121337.m.youzan.com/wscgoods/detail/'+alias+'?dc_ps=981.231">立即购买</a>';
+const panel=body=>'<main id="un-main"><article>地图</article><article>自动转写</article>'+body+'</main>';
+const official=body=>signalsFor(panel(body),'COROS VERTIX 4 概览 自动转写',storefront);
+const listing={text:'COROS 高驰 （ 微信认证 ） 高驰COROS VERTIX 4旗舰探险表 ￥ 5499.00 运费： 免运费 立即购买'};
+test('仅在厂商正文明确绑定认证店同一货号时认大陆售价，拒绝脚本、推荐、换店或换款',()=>{
+  assert.equal(storeCandidate(order),alias);
+  assert.ok(sellerVerified(order,official(anchor+anchor),listing));
+  assert.equal(productHtml(storefront,panel('')),'<main> 地图  自动转写 </main>');
+  assert.equal(productHtml('https://test.org/',panel('')),panel(''));
+  for(const body of ['',anchor.replace(alias,'aaaa987654321'),anchor.replace('41121337','41121339'),
+    anchor.replace('立即购买','猜你喜欢'),'<script>'+anchor+'</script>','<!--'+anchor+'-->','<nav>'+anchor+'</nav>',
+    '<aside>'+anchor+'</aside>',anchor+anchor.replace(alias,'bbbb987654321')]){
+    assert.equal(sellerVerified(order,official(body),listing),false,body);
+  }
+  for(const text of [listing.text+' 已售罄',listing.text.replace('5499','4999'),listing.text.replace('微信认证','个人店'),
+    listing.text.replace('VERTIX 4','VERTIX 4S'),listing.text.replace('VERTIX 4','VERTIX 4 Pro'),listing.text.replace('￥','美元')])
+    assert.equal(sellerVerified(order,official(anchor),{text}),false,text);
+  for(const change of [{priceSourceUrl:shop+'&alias=other'},{sourceUrl:storefront+'.invalid'},
+    {model:'VERTIX 3'},{purchaseLinks:[]},{brand:'other'},{price:{currency:'CNY',value:4999}}])
+    assert.equal(storeCandidate({...order,...change}),undefined);
+});
 
 const url='https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/';
 const sku='010-04661-04', model='Edge Explore 3';

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createHash, randomUUID } from 'node:crypto';
-import { applies, assertEditorial, verifyEditorial, signalsFor, readOffer, productHtml } from './editorial-policy.mjs';
+import { applies, assertEditorial, verifyEditorial, signalsFor, readOffer, productHtml, storeCandidate } from './editorial-policy.mjs';
 import { lookup } from 'node:dns/promises';
 import { readFileSync } from 'node:fs';
 import { lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises';
@@ -127,7 +127,7 @@ async function getPublic(url, signal) {
     const request = transport(url, {
       signal, agent: false, family: resolved.family, autoSelectFamily: false,
       lookup: (_host, _options, callback) => callback(null, resolved.address, resolved.family),
-      headers: { 'User-Agent': 'AivaContentVerifier/1.0', Accept: 'text/html,text/plain,application/xhtml+xml', 'Accept-Encoding': 'identity' },
+      headers: { 'User-Agent': 'AivaContentVerifierBot/1.1 (+https://aivablue.netlify.app/; https://github.com/ssblue574/aivablue1.0)', Accept: 'text/html,text/plain,application/xhtml+xml', 'Accept-Encoding': 'identity' },
     }, response => {
       const status = response.statusCode;
       if (status !== 200) { response.destroy(); resolve({ status, headers: response.headers }); return; }
@@ -311,6 +311,8 @@ export async function probeWithRetry(input,request=probe,pause=ms=>new Promise(r
 export async function sources(entry, { probeSource = probeWithRetry, cache = new Map(), min = minSourcesFor(entry.channel),
   newProduct = false, policyDay, policyConfig } = {}) {
   const active = applies(entry,policyDay,policyConfig);
+  if (storeCandidate(entry) && (!active || !newProduct))
+    return {pass:false,distinctReadable:0,required:3,urls:[],reason:'认证店价必须逐稿实时查证官网与交易页'};
   if (active) {
     try { assertEditorial(entry,policyDay,policyConfig); }
     catch (e) { return { pass:false, distinctReadable:0, required:min, urls:[], reason:e.message }; }
@@ -385,7 +387,7 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
     if (entry.channel === 'product') {
       // Supplemental shop and mainland price pages cannot replace independent reporting.
       const skip = new Set([entry.chinaPrice.sourceUrl,...entry.purchaseLinks.map(link=>link.url)].map(s=>normalizeUrl(s)?.href));
-      for (const url of [entry.sourceUrl,entry.priceSourceUrl]) skip.delete(normalizeUrl(url)?.href);
+      for (const url of storeCandidate(entry)?[entry.sourceUrl]:[entry.sourceUrl,entry.priceSourceUrl]) skip.delete(normalizeUrl(url)?.href);
       count = accepted.filter(row=>!skip.has(row.input)).length;
     }
     try { await verifyEditorial(entry,policyDay,url=>cache.get(normalizeUrl(url)?.href),policyConfig); }
@@ -468,7 +470,7 @@ export function productEvidenceIssues(entry) {
   const primary = normalizeUrl(entry.sourceUrl);
   const price = normalizeUrl(entry.priceSourceUrl);
   if (!primary) issues.push('缺少有效 sourceUrl');
-  if (price?.protocol !== 'https:' || !primary || !sameSite(primary, price))
+  if (price?.protocol !== 'https:' || !primary || (!sameSite(primary, price) && !storeCandidate(entry)))
     issues.push('priceSourceUrl：需与厂商主来源同站的 HTTPS 官方价页');
   const links = distinctLinks(entry);
   if (links.size < minSourcesFor('product')) issues.push('产品来源不足 3 条');

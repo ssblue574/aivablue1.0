@@ -25,10 +25,23 @@ export async function preview({root=home,day=new Date(Date.now()+32*3600000).toI
   const plan=await stageReserve({root,day,dry:true,previewAll:true});
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'aiva-rehearsal-'));
   const rows=[],hashes={};
+  let mediaRetryAfter=0;
   try{
     const inbox=path.join(dir,'data/inbox');
     await fs.mkdir(inbox,{recursive:true});
     if(plan.staged.length){
+      // Share only a host-level retry time with the isolated rehearsal. Never
+      // accept a cached success or read images in lieu of the real checks.
+      const state='data/review/image-delay.json';
+      const delay=async(file,field)=>read(path.join(root,file)).then(x=>x[field]).catch(e=>{if(e.code!=='ENOENT')throw e});
+      const prev=new Date(Date.parse(day)-86400000).toISOString().slice(0,10);
+      mediaRetryAfter=Math.max(0,...[await delay(state,'until'),
+        await delay('data/queue/rehearsals/'+prev+'.json','mediaRetryAfter'),
+        await delay('data/queue/rehearsals/'+day+'.json','mediaRetryAfter')].filter(Number.isSafeInteger));
+      if(mediaRetryAfter>Date.now()){
+        await fs.mkdir(path.join(dir,'data/review'),{recursive:true});
+        await fs.writeFile(path.join(dir,state),JSON.stringify({until:mediaRetryAfter}));
+      }
       for(const sub of ['scripts','data/config',app+'/editorial-runtime.json',app+'/images/cards']){
         const source=path.join(root,sub),dest=path.join(dir,sub);
         await fs.mkdir(path.dirname(dest),{recursive:true});
@@ -45,6 +58,7 @@ export async function preview({root=home,day=new Date(Date.now()+32*3600000).toI
       await execute(dir,'gate-inbox');
       const gate=await read(path.join(inbox,'last-run.json'));
       if(gate.passed)await execute(dir,'merge-inbox');
+      mediaRetryAfter=await read(path.join(dir,state)).then(x=>x.until).catch(e=>{if(e.code!=='ENOENT')throw e;return 0});
       const merge=gate.passed?await read(path.join(inbox,'last-run.json')):{};
       const rt=await read(path.join(dir,app,'editorial-runtime.json'));
       const records=new Map([...rt.cards,...rt.articles].map(x=>[x.id,x]));
@@ -66,7 +80,8 @@ export async function preview({root=home,day=new Date(Date.now()+32*3600000).toI
       const group=rows.filter(x=>x.channel===k);
       return [k,{eligible:group.length,passed:group.filter(x=>x.passed).length}];
     }));
-    return {day,counts,hashes,failed:rows.filter(x=>!x.passed),skipped:plan.skipped,
+    return {day,counts,hashes,...(mediaRetryAfter>Date.now()?{mediaRetryAfter}:{}),
+      failed:rows.filter(x=>!x.passed),skipped:plan.skipped,
       passed:rows.filter(x=>x.passed).map(x=>x.id)};
   }finally{
     if(path.dirname(dir)===path.resolve(os.tmpdir())&&/^aiva-rehearsal-[\da-z]+$/i.test(path.basename(dir)))

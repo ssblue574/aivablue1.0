@@ -18,7 +18,7 @@ test('flash and explicit headline are distinct; regular intel and real-image gat
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['editorial-policy.mjs', 'product-image-policy.mjs', 'runner-product-cover.mjs', 'merge-inbox.mjs', 'inbox-validation.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
+    for (const file of ['editorial-policy.mjs', 'product-image-policy.mjs', 'runner-product-cover.mjs', 'merge-inbox.mjs', 'editorial-image.mjs', 'inbox-validation.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs']) cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     const fixture = { cards: [], articles: [], classics: [] };
     writeFileSync(rt, JSON.stringify(fixture));
     const make = (id, overrides = {}) => {
@@ -118,7 +118,7 @@ for (const active of [false,true]) test('one 80-character flash passes the full 
     mkdirSync(inbox, { recursive: true });
     mkdirSync(path.join(tmp, 'data/config'));
     cpSync('data/config/official-hosts.json', path.join(tmp, 'data/config/official-hosts.json'));
-    for (const file of ['editorial-policy.mjs', 'product-image-policy.mjs', 'runner-product-cover.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs', 'merge-inbox.mjs']) {
+    for (const file of ['editorial-policy.mjs', 'product-image-policy.mjs', 'runner-product-cover.mjs', 'product-release.mjs', 'product-discovery.mjs', 'gate-inbox.mjs', 'verify-content.mjs', 'fetch-cover.mjs', 'inbox-validation.mjs', 'merge-inbox.mjs', 'editorial-image.mjs']) {
       cpSync(path.join('scripts', file), path.join(tmp, 'scripts', file));
     }
     writeFileSync(path.join(publicDir, 'editorial-runtime.json'), '{"cards":[],"articles":[],"classics":[]}');

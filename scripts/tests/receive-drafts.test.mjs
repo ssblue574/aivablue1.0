@@ -71,6 +71,32 @@ const instrument={id:'gauge-cn',name:'ACME X 智能潜水电脑',category:'智�
 const correction={...instrument,imageSourceUrl:'https://prcdn.freetls.fastly.net/release_image/143567/100/100.jpg',
   imageLicenseUrl:'https://prtimes.jp/main/html/kiyaku',imageCredit:'署名新闻图',
   verifiedSources:[...instrument.verifiedSources.slice(0,-1),newImage]};
+test('认证渠道修复仅允许未变原始文件通过一次预检，保留退件和暂缓，不可伪造通过',async t=>{
+  const {submit,commit,write,run,receipt}=await fixture(t);
+  const url='https://coros.com/cn/vertix4',shop='https://detail.youzan.com/show/goods?alias=abcdefgh123456';
+  const ids=['store-cn','held-cn','old-cn','edited-cn','blocked-cn','wrong-cn'];
+  for(const id of ids){
+    const x={id,channel:'product',brand:'COROS',brandCountry:'CN',model:'VERTIX 4',market:'中国大陆',
+      priceSourceUrl:shop,sourceUrl:url,smartSourceUrl:url,chinaPrice:{sourceUrl:shop,value:1,currency:'CNY'},
+      purchaseLinks:[{url:shop,market:'中国大陆'}],price:{currency:'CNY',value:1}};
+    if(id==='wrong-cn')x.brand='other';
+    const raw=await submit(x);
+    const blob=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
+    await write('data/queue/receipts/'+day+'/'+id+'.json',{id,requested:day,status:'blocked',preflightVersion:2,blob,
+      reason:id==='blocked-cn'?'无图权':'priceSourceUrl：需与厂商主来源同站的 HTTPS 官方价页'});
+    if(id==='edited-cn')await submit({...x,title:'变化'});
+  }
+  await write('data/inbox/rejected/old-cn.json',{id:'old-cn'});
+  await write('data/review/holds/example.json',{items:[{id:'held-cn'}]});
+  commit();
+  assert.deepEqual((await run()).queued,[]);
+  const checked=await receipt('rechecks/store-cn');
+  assert.equal(checked.previous.blob,(await receipt('store-cn')).blob);
+  assert.equal(checked.status,'blocked');
+  for(const id of ids.slice(1))await assert.rejects(receipt('rechecks/'+id),{code:'ENOENT'});
+  await run();assert.deepEqual(await receipt('rechecks/store-cn'),checked);
+});
+
 test('同 ID 媒体更正只允许更换图证，不允许变更正文、价格、身份或混用其他稿件图片',()=>{
   checkMediaCorrection(instrument,correction);
   for(const f of [{channel:'classic'},{name:'其它'},{id:'other'},{approved:true},{story:{}},

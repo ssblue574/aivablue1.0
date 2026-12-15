@@ -38,7 +38,57 @@ export function pageProduct(url,html) {
 
 // This store puts the actual product specification tabs inside an aside.
 // Keep other sidebars, scripts and navigation out of the article extractor.
+// COROS uses several <article> elements as feature panels inside one product
+// <main>. A single panel may omit the model, ordering link, or list price.
+function productPanels(raw,html){
+  let url;
+  try{url=new URL(raw)}catch{return}
+  if(url.origin!=='https://coros.com'||url.username||url.password||
+    !/^\/(?:[a-z]{2}\/)?(?:buy\/)?[a-z0-9-]*\d[a-z0-9-]*\/?$/.test(url.pathname))return;
+  const body=html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript|template|svg|nav|footer|aside|header)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+  const parts=[...body.matchAll(/<main\s+id=["']un-main["'][^>]*>([\s\S]*?)<\/main\s*>/gi)];
+  if(parts.length===1)return parts[0][1];
+}
+
+// Only a candidate until the live first-party CTA, exact alias, product name,
+// in-stock price and certified seller have all been checked. A marketplace
+// result is never one of the three required independent sources.
+export function storeCandidate(x){
+  if(x?.channel!=='product'||x.brandCountry!=='CN'||normalize(x.brand)!=='coros'||
+    x.market!=='中国大陆'||x.price?.currency!=='CNY'||x.chinaPrice?.currency!=='CNY'||
+    !asCents(x.price.value)||x.price.value!==x.chinaPrice.value||
+    x.chinaPrice.sourceUrl!==x.priceSourceUrl||x.sourceUrl!==x.smartSourceUrl||
+    !Array.isArray(x.purchaseLinks)||!x.purchaseLinks.some(l=>l?.market==='中国大陆'&&l.url===x.priceSourceUrl))return;
+  const slug=normalize(x.model).replace(/[\s-]+/g,'');
+  if(!/^[a-z]+[a-z0-9]*\d[a-z0-9]*$/.test(slug)||x.sourceUrl!=='https://coros.com/cn/'+slug)return;
+  return /^https:\/\/detail\.youzan\.com\/show\/goods\?alias=([a-z0-9]{11,20})(?:&from_source=gbox_seo)?$/.exec(x.priceSourceUrl)?.[1];
+}
+function manufacturerButton(raw,html){
+  const panel=productPanels(raw,html);
+  if(!panel)return;
+  const aliases=[];
+  for(const [_,link] of panel.matchAll(/<a\b[^>]{0,2048}\shref=["']([^"']+)["'][^>]{0,1024}>\s*立即购买\s*<\/a>/gi)){
+    const match=link.match(/^https:\/\/shop41121337\.m\.youzan\.com\/wscgoods\/detail\/([a-z0-9]{11,20})(?:\?dc_ps=[\d.]+)?$/);
+    if(!match)return;
+    aliases.push(match[1]);
+  }
+  if(new Set(aliases).size===1)return aliases[0];
+}
+export function sellerVerified(x,official,listing){
+  const alias=storeCandidate(x);
+  if(!alias||official?.storeAlias!==alias||!official.text||!listing?.text)return false;
+  const model=normalize(x.model);
+  const offer=normalize(listing.text);
+  if(!normalize(official.text).startsWith('coros '+model+' ')||
+    !/coros 高驰\s*\(\s*微信(?:公众号)?认证\s*\)/.test(offer)||
+    /无货|缺货|售罄|已售完|下架|暂不销售|停止销售|预售|预订/.test(offer))return false;
+  const prices=[...offer.matchAll(/高驰\s*coros\s+([a-z0-9 -]+)[\u4e00-\u9fa5]{1,16}\s*¥\s*([\d,]+(?:\.\d{1,2})?)\s*(?:运费[^¥]{0,38})?立即购买/g)];
+  return prices.length>0&&prices.every(([,sku,amount])=>normalize(sku)===model&&
+    Number(amount.replaceAll(',',''))===x.price.value);
+}
 export function productHtml(url,html) {
+  const panels=productPanels(url,html);
+  if(panels)return '<main>'+panels.replace(/<\/?article\b[^>]*>/ig,' ')+'</main>';
   if(!pageProduct(url,html)) return html;
   return html.replace(/<aside>\s*(<div id="product-info">[\s\S]*?)<\/aside>/i,'$1');
 }
@@ -228,7 +278,8 @@ export function signalsFor(html, plain, url) {
     if (links.length < 1000) links.push(target.href);
   }
   if (/"@type"\s*:\s*"VideoObject"/i.test(html) && /"(?:contentUrl|embedUrl)"\s*:\s*"https:\/\/[^"]+(?:\.(?:mp4|webm|m3u8|mov)(?:[?"]|$)|\/embed\/)/i.test(html)) player = true;
-  return { text:plain, player:publicPlayer(html,url)??player, links };
+  const storeAlias=manufacturerButton(url,html);
+  return { text:plain, player:publicPlayer(html,url)??player, links, ...(storeAlias?{storeAlias}:{}) };
 }
 function videoKey(raw) {
   const u = new URL(raw);
@@ -273,12 +324,17 @@ export async function verifyEditorial(x, day, read, cfg) {
   if (x.channel === 'product') {
     const model = norm(x.model ?? '');
     const matches = s => model.length >= 2 && norm(s).includes(model);
-    await page(x.sourceUrl);
+    const manufacturer=await page(x.sourceUrl);
     const smartText = (await page(x.smartSourceUrl)).text;
     ensure(matches(smartText) && capability.test(smartText), '智能能力依据未见对应型号和技术描述');
     if (/潜水电脑/.test(x.category)) ensure(/深度传感器|水深传感器/.test(smartText)&&
       /潜水记录|潜水日志|潜水模式/.test(smartText),'缺该型号专用水深感知及记录依据');
     const quote = await page(x.chinaPrice.sourceUrl);
+    if(storeCandidate(x)){
+      ensure((await read(x.sourceUrl)).finalUrl===x.sourceUrl &&
+        (await read(x.priceSourceUrl)).finalUrl===x.priceSourceUrl &&
+        sellerVerified(x,manufacturer,quote),'官网购买按钮、认证店、商品编号、型号或人民币在售价不符');
+    }
     const priceText = quote.text.normalize('NFKC');
     const dynamic = offerPage((await read(x.chinaPrice.sourceUrl)).finalUrl);
     let confirmed = dynamic && matches(priceText) && offerMatches(quote.offer,x);

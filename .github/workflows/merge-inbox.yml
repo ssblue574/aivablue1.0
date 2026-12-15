@@ -28,6 +28,8 @@ on:
       - 'scripts/repair-cards.mjs'
       - 'scripts/editorial-policy.mjs'
       - 'scripts/runner-product-cover.mjs'
+      - 'scripts/editorial-image.mjs'
+      - 'scripts/merge-inbox.mjs'
       - 'data/review/approvals.json'
   workflow_run:
     workflows: [editorial-submission]
@@ -136,6 +138,7 @@ jobs:
             if [ -d "$dir" ]; then git add -- "$dir"; fi
           done
           git add -A -- data/review/product-gates
+          if [ -f data/review/image-delay.json ]; then git add -- data/review/image-delay.json; fi
           git add -- data/review/card-gaps.json 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-supplements.json'
           if [ -d data/review/card-repairs ]; then git add -- data/review/card-repairs; fi
           git add -A -- data/inbox data/backup data/library 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json' 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/images/cards'

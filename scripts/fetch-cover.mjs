@@ -51,7 +51,7 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
   if (!['GET','HEAD'].includes(method)) throw new Error('只支持 GET 或 HEAD');
   if (kind === 'video' && method !== 'HEAD') throw new Error('视频只允许检查响应头');
   let url = urlFor(value);
-  const localSignal = AbortSignal.timeout(8000);
+  const localSignal = AbortSignal.timeout(kind==='image'&&method==='GET'?30000:8000);
   const signal = runSignal ? AbortSignal.any([runSignal,localSignal]) : localSignal;
   const limit = kind === 'image' ? 12 * MB : 2 * MB;
   for (let hop = 0; hop <= 4; hop++) {
@@ -62,7 +62,7 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
         method, signal, agent: false, family, autoSelectFamily: false,
         lookup: (_hostname, _options, cb) => cb(null, address, family),
         headers: {
-          'User-Agent': kind === 'feed' ? 'AivaNewsReader/1.0 (+https://aivablue.netlify.app/)' : 'AivaCoverVerifier/1.0',
+          'User-Agent': kind === 'feed' ? 'AivaNewsReader/1.0 (+https://aivablue.netlify.app/)' : 'AivaCoverVerifierBot/1.1 (+https://aivablue.netlify.app/; https://github.com/ssblue574/aivablue1.0)',
           Accept: kind === 'feed' ? 'application/rss+xml,application/atom+xml,application/xml,text/xml,text/html,application/xhtml+xml' :
             kind === 'image' ? 'image/jpeg,image/png,image/webp,image/gif' : kind === 'video' ? 'video/mp4' : 'text/html,application/xhtml+xml',
           'Accept-Encoding': 'identity',

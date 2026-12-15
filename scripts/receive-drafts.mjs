@@ -13,6 +13,7 @@ import {heldIds,productPolicyIssue} from './product-release.mjs';
 import {schema} from './verify-content.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {depthInstrument} from './product-discovery.mjs';
+import {storeCandidate} from './editorial-policy.mjs';
 
 const home=fileURLToPath(new URL('../',import.meta.url));
 const upstream='refs/remotes/origin/codex/aiva-drafts';
@@ -125,13 +126,22 @@ export async function receive({root=home,day=today(),required=false}={}){
       else out.blocked.push({id,reason:'补图原件、预检状态或资格不符'});
       continue;
     }
-    const retry=media||(!parentBlob&&prior&&!old.preflightVersion&&old.blob===blob&&
+    let store=false;
+    if(!parentBlob&&prior&&old.preflightVersion===2&&old.blob===blob&&
+       old.reason==='priceSourceUrl：需与厂商主来源同站的 HTTPS 官方价页'&&originals.get(file)===blob){
+      // An eligibility check only. The unchanged original still needs both
+      // live pages, a matching checkout alias, three sources and full review.
+      const before=await git(root,'cat-file','blob',blob);
+      const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(before));
+      store=digest(before)===blob&&x?.id===id&&!!storeCandidate(x);
+    }
+    const retry=media||store||(!parentBlob&&prior&&!old.preflightVersion&&old.blob===blob&&
       old.reason==='快讯仅限已发生的技术发布会或演示');
     if(old?.blob===blob&&!retry){out.unchanged++;continue}
     if(old&&!retry){out.blocked.push({id,reason:'已登记的原件不能覆盖'});continue}
     if(retry)receipt=path.join(await ensure(root,'data/queue/receipts/'+requested+'/rechecks'),id+'.json');
     const row={id,requested,date,blob,ref,preflightVersion:2};
-    if(retry)row.previous={ref:old.ref,reason:old.reason,...(media?{blob:parentBlob}:{})};
+    if(retry)row.previous={ref:old.ref,reason:old.reason,...(media||store?{blob:old.blob}:{})};
     let raw,draft;
     try{
       check(type==='blob'&&mode==='100644'&&Number(bytes)>1&&Number(bytes)<=98304,'只接收普通 JSON 文件，最大 96 KiB');
@@ -148,7 +158,8 @@ export async function receive({root=home,day=today(),required=false}={}){
         const priorRaw=await git(root,'cat-file','blob',parentBlob);
         check(digest(priorRaw)===parentBlob,'原稿摘要有变动');
         checkMediaCorrection(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(priorRaw)),draft);
-      }else if(retry)check(draft.channel==='flash','仅复核发布演示预检误拦');
+      }else if(store)check(!!storeCandidate(draft),'缺官网授权的同款销售渠道');
+      else if(retry)check(draft.channel==='flash','仅复核发布演示预检误拦');
       check(!Object.keys(draft).some(k=>/^(_|grade$|tier$|policy$|locales$|review|bypass|override|force)/i.test(k)),'禁止携带评级、豁免或补丁');
       check(draft.channel==='classic'||draft.occurredAt<=day,'事件尚未发生');
       checkDraft(draft,date,cfg);

@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/reserve-check.yml'
       - 'scripts/rehearse-reserve.mjs'
+      - 'scripts/editorial-image.mjs'
+      - 'scripts/merge-inbox.mjs'
       - 'scripts/editorial-cadence.mjs'
       - 'scripts/verify-content.mjs'
       - 'scripts/editorial-policy.mjs'
