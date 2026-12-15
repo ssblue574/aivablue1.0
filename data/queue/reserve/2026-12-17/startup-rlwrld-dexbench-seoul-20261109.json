@@ -1,0 +1,31 @@
+{
+  "id": "startup-rlwrld-dexbench-seoul-20261109",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2024 年",
+  "location": "美国加利福尼亚州旧金山总部，在韩国首尔和日本东京设有团队",
+  "customerType": "机器人开发商与工业自动化团队，早期评测方包括 Genesis AI 和 mimic robotics",
+  "stage": "研发验证阶段，已向部分合作方开放试用",
+  "occurredAt": "2026-11-09",
+  "title": "换个杯子还能倒准水吗？RLWRLD 在首尔展示机械手的 15 道考题",
+  "lead": "RLWRLD 把货架取放、装配和餐饮服务放进同一套仿真评测。英伟达披露，多家机器人开发企业已提前试用这套名为 DexBench 的工具。",
+  "content": "机械手可以在固定位置拿起杯子，把水倒进另一只杯子。换个杯型、改一下摆放位置，或者让杯子变重，原先练熟的动作还能不能用？机器人基础模型公司 RLWRLD 把这些变化拆开，分别考察机械手处理陌生物体、不同物理条件和空间布局的能力。\n\n11 月 9 日，RLWRLD 在英伟达首尔人工智能活动上展示了 DexBench 的核心功能和研发进度。双方合作开发的这套评测覆盖零售、物流、装配和酒店餐饮四种环境，总共设置了十五项任务。除了从货架上取放商品，还要从带轮笼车里卸货、插接连接器、拧螺丝、叠盘子和倾倒液体。\n\n这些任务在模拟环境中运行。团队参照实际商品和工业设备的规格建立虚拟物体，用英伟达的 Isaac Lab Arena 组织测试，并通过 Newton 物理引擎模拟物体间的接触。开发人员可以保留同一项任务，只改变其中一个条件，观察失误集中出现在哪个环节。\n\n这家创立于 2024 年的公司已让外部团队参与验证。英伟达在技术文章中点名，Genesis AI 和 mimic robotics 正通过早期访问渠道评估这套工具。RLWRLD 在首尔披露的后续工作还包括开放训练数据、基准模型和成绩榜。现阶段试用记录能证明开发者已经接触这套测试，尚不能据此推算真实仓库里每小时能处理多少件货。",
+  "insight": "国内集成商可以把客户经常更换的包装和货架布局留作验收样本。先记录仿真里最容易失手的组合，再拿同样的实物复测，更容易判断哪里还需要人工接管。",
+  "gap": "没有披露试用方的横向成绩、实际产线节拍和付费合同。",
+  "source": "RLWRLD、英伟达技术博客与首尔活动资料、TechCrunch",
+  "sourceUrl": "https://www.rlwrld.ai/en/news/117",
+  "verifiedSources": [
+    "https://www.rlwrld.ai/en/news/117",
+    "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl",
+    "https://www.nvidia.com/en-us/on-demand/session/aidayseoul26-ad1016/",
+    "https://www.rlwrld.ai/en/contact",
+    "https://techcrunch.com/2025/04/14/rlwrld-raises-14-4m-to-build-foundation-model-for-robotics/?trk=article-ssr-frontend-pulse-little-text-block",
+    "https://prtimes.jp/main/html/rd/p/000000008.000183256.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/183256/8/183256-8-96b69af5fc509bac3bc9b534df716090-3000x2250.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+  "imageCredit": "RLWRLD 日本法人リアルワールド株式会社供图，2026 年 11 月 9 日首尔活动 DexBench 介绍现场，经 PR TIMES 发布，仅用于新闻报道。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}
