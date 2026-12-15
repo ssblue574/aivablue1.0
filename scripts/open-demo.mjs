@@ -56,6 +56,58 @@ export async function tagCommit(api,tag,request=requestPublic) {
   need(ref.object?.type==='commit'&&shaPattern.test(ref.object.sha),'未找到正式版本对应修订号');
   return ref.object.sha;
 }
+// These recordings are evidence of a presentation, not availability of a
+// finished product. Validate its file history and media type independently.
+export function publishedMovie(rel,project,md,localized=''){
+  const {body='',tag_name:tag}=rel;
+  const preview=body.match(/\[Watch the (\d{1,4})-second (?:product |technical )?demo\]\((https:\/\/github\.com\/[^)\s]+\.mp4)\)/i);
+  const root='https://github.com/'+project+'/blob/'+tag+'/';
+  if(preview&&Number(preview[1])>=5&&preview[2].startsWith(root)&&
+      /\b(?:hold|drag|type|select|press)\b/i.test(body)&&/\b(?:enter|type|generat|display|open|return)\w*\b/i.test(body)&&
+      /\b(?:in the clip|recorded example|demonstration clips)\b/i.test(md)&&
+      /\b(?:adjusting|selecting|choosing|dragging|tapping)\b/i.test(md)){
+    const file=preview[2].slice(root.length);
+    if(!unsafePath(file)&&/^[\w./-]+\.mp4$/.test(file)&&md.includes('href="'+file+'"'))
+      return {type:'release-film',path:file};
+  }
+  const link=localized.match(/\[直接打开 MP4\]\(([\w./-]+\.mp4)\)/);
+  const id=localized.match(/https:\/\/github\.com\/user-attachments\/assets\/([a-f\d-]{36})\b/i)?.[1];
+  if(link&&id&&!unsafePath(link[1])&&md.includes('(README.zh-CN.md)')&&
+    /\bVideo Walkthrough\b/i.test(md)&&/generated live (?:via|with|using) (?:our|the)/i.test(md)&&
+    /现场生成|演示生成|现场制作/.test(localized)&&/配音|字幕|音频/.test(localized)&&/导出|跳播|高亮/.test(localized))
+    return {type:'localized-film',path:link[1],id};
+}
+
+async function verifyMovie(x,movie,api,revision,tag,folder,project,page,request){
+  const history=await publicJson(api+'/commits?path='+encodeURIComponent(movie.path)+'&sha='+revision+'&per_page=6',request);
+  need(Array.isArray(history)&&history.length>0&&history.length<6&&
+    history.every(c=>beijing(c.commit?.committer?.date)===x.occurredAt),'演示材料没有可核验的同日首次公开记录');
+  const target=folder+movie.path;
+  const film=await request(target,'video',{method:'HEAD'});
+  const size=Number(film.headers?.['content-length']);
+  need(film.status===200&&film.url===target&&/^video\/mp4\b/i.test(film.headers['content-type'])&&
+    size>10000,'演示片源不可读');
+  if(movie.type==='release-film'){
+    need(!x.video&&x.eventSourceUrl===x.sourceUrl&&await tagCommit(api,tag,request)===revision,'演示发布页与版本不符，视频须有实测播放器');
+  }else{
+    const event='https://github.com/'+project+'/blob/'+revision+'/README.zh-CN.md';
+    need(x.video?.url===event&&x.eventSourceUrl===event,'需要官方同版中文视频演示页');
+    const player=await page(event);
+    const src=player.links?.find(link=>{
+      try{
+        const u=new URL(link);
+        return u.origin==='https://private-user-images.githubusercontent.com'&&!u.username&&!u.password&&
+          u.pathname.endsWith('-'+movie.id+'.mp4');
+      }catch{return false}
+    });
+    need(player.player&&src,'演示页未加载原作者同一条视频');
+    const response=await request(src,'video',{method:'HEAD'});
+    need(response.url===src&&response.status===200&&/^video\/mp4\b/i.test(response.headers['content-type'])&&
+      Number(response.headers['content-length'])===size,'播放器和源文件不一致');
+  }
+  return movie.type;
+}
+
 export async function checkOpenDemo(x,page,request=requestPublic) {
   const match=releaseUrl.exec(x.sourceUrl);
   need(match,'缺发布方正式版本页');
@@ -82,8 +134,17 @@ export async function checkOpenDemo(x,page,request=requestPublic) {
     /copyright notice and this permission notice shall be included/i.test(terms.replace(/\s+/g,' '))&&
     holder&&[holder[1],holder[2].trim(),'MIT'].every(s=>x.imageCredit?.includes(s)), '原项目图权和版权署名未核实');
   const rel=await publicJson(api+'/releases/tags/'+encodeURIComponent(tag),request);
-  need(rel.draft===false&&rel.prerelease===false&&rel.tag_name===tag&&exact(rel.html_url,x.sourceUrl)&&
-    beijing(rel.published_at)===x.occurredAt,'近两日正式发布记录与发生日不符');
+  need(rel.draft===false&&rel.tag_name===tag&&exact(rel.html_url,x.sourceUrl)&&
+    beijing(rel.published_at)===x.occurredAt,'近两日公开发布记录与发生日不符');
+  const localized=folder+'README.zh-CN.md';
+  const movie=publishedMovie(rel,project,md,x.verifiedSources.includes(localized)?(await page(localized)).text:'');
+  if(rel.prerelease!==false){
+    need(rel.prerelease===true&&movie?.type==='release-film'&&/source preview/i.test(rel.name)&&
+      /源码预览/.test(x.title+' '+x.lead)&&!/正式版|正式发售|商用上线/.test(x.title+' '+x.lead)&&
+      /(?:replayed|simulated) (?:touches|input)/i.test(rel.body)&&/回放|模拟触控/.test(x.content),
+      '预告或测试版本不能当正式发布，公开演示须说明实际限制');
+  }
+  if(movie)return verifyMovie(x,movie,api,revision,tag,folder,project,page,request);
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
     need(await tagCommit(api,tag,request)===revision,'演示与发布版本不匹配');

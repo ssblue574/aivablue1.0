@@ -1,7 +1,7 @@
 // Discovery only. Remote material is untrusted, never executed or merged.
 // One repository search per scan, public text only, bounded API budget.
 import {requestPublic} from './fetch-cover.mjs';
-import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit} from './open-demo.mjs';
+import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie} from './open-demo.mjs';
 const distinct=x=>[...new Map(x.map(row=>[row.url,row])).values()];
 const danger=/\b(?:pentest\w*|malware|exploit\w*|vulnerability|bypass|phishing|red.team|jailbreak|scraper|unblock|hack\w*|credentials?|payload|reconnaissance|offensive|weapon\w*|rifle|firearm|adult|casino|trading|cryptocurrency|cheat\w*)\b|武器|破解|免登录|绕过|漏洞|色情/i;
 const repoName=/^[a-z0-9-]+\/[a-z0-9][\w.-]{0,95}$/i;
@@ -55,13 +55,38 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         log.readme++;
         log.inspected.push({name:project,updated:p.pushed_at,day});
         if(!images(preview).length||!/\b(?:demo|example|walkthrough)\b|\.gif\b/i.test(preview))continue;
-        const rel=await publicJson(base+'/releases/latest',request);
+        let rel;
+        try {rel=await publicJson(base+'/releases/latest',request)}
+        catch(e){
+          if(e.status!==404||!/\bhref="[\w./-]+\.mp4"/i.test(preview))throw e;
+          const results=await publicJson(base+'/releases?per_page=3',request);
+          rel=results.find(r=>r.draft===false&&r.prerelease===true&&/source preview/i.test(r.name)&&
+            /(?:replayed|simulated) (?:touches|input)/i.test(r.body)&&publishedMovie(r,project,preview)?.type==='release-film');
+          if(!rel)continue;
+        }
         const published=beijing(rel.published_at),parts=releaseUrl.exec(rel.html_url);
-        if(!parts||parts[1]!==project||parts[2]!==rel.tag_name||!cutoff(day,published)||rel.draft||rel.prerelease)continue;
+        if(!parts||parts[1]!==project||parts[2]!==rel.tag_name||!cutoff(day,published)||rel.draft!==false)continue;
+        const localized=preview.includes('(README.zh-CN.md)')&&/video walkthrough/i.test(preview)?
+          await read(raw+project+'/'+p.default_branch+'/README.zh-CN.md'):'';
+        const movie=publishedMovie(rel,project,preview,localized);
+        if(rel.prerelease&&!(movie?.type==='release-film'&&/source preview/i.test(rel.name)&&
+          /(?:replayed|simulated) (?:touches|input)/i.test(rel.body)))continue;
         const rec=recording(preview,project),worked=releaseDemo(rel,preview);
-        if(!rec&&!worked)continue;
+        if(!movie&&!rec&&!worked)continue;
         let revision;
-        if(rec&&!worked){
+        if(movie){
+          if(movie.type==='localized-film'){
+            const branch=await publicJson(base+'/git/ref/heads/'+encodeURIComponent(p.default_branch),request);
+            if(branch.object?.type!=='commit'||!/^[\da-f]{40}$/.test(branch.object.sha))continue;
+            revision=branch.object.sha;
+          }else revision=await tagCommit(base,rel.tag_name,request);
+          const hist=await publicJson(base+'/commits?path='+encodeURIComponent(movie.path)+'&sha='+revision+'&per_page=6',request);
+          if(!Array.isArray(hist)||!hist.length||hist.length>=6||hist.some(c=>beijing(c.commit?.committer?.date)!==published))continue;
+          const target=raw+project+'/'+revision+'/'+movie.path;
+          const film=await request(target,'video',{method:'HEAD'});
+          if(film.status!==200||film.url!==target||!/^video\/mp4\b/i.test(film.headers['content-type'])||
+            !(Number(film.headers['content-length'])>10000))continue;
+        }else if(rec&&!worked){
           const hist=await publicJson(base+'/commits?path='+encodeURIComponent(rec.path)+'&per_page=2',request);
           if(!Array.isArray(hist)||hist.length!==1||beijing(hist[0].commit?.committer?.date)!==published)continue;
           if(rec.type==='player')revision=hist[0].sha;
@@ -69,8 +94,11 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         revision??=await tagCommit(base,rel.tag_name,request);
         if(!/^[a-f0-9]{40}$/.test(revision))continue;
         const folder=raw+project+'/'+revision+'/',readme=folder+'README.md';
-        const md=await read(readme),demo=releaseDemo(rel,md)||recording(md,project);
-        if(!demo||demo.type!==(worked||rec).type||!images(md).length)continue;
+        const md=await read(readme);
+        const zh=movie?.type==='localized-film'?await read(folder+'README.zh-CN.md'):'';
+        const demo=publishedMovie(rel,project,md,zh)||releaseDemo(rel,md)||recording(md,project);
+        if(!demo||demo.type!==(movie||worked||rec).type||!images(md).length||
+           movie&&(movie.path!==demo.path||demo.id!==movie.id))continue;
         let license;
         for(const f of ['LICENSE','LICENSE-MIT','LICENSE.md']){
           const text=await read(folder+f);
@@ -86,7 +114,10 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
           if(art.length>=2)break;
         }
         if(!art.length)continue;
-        candidates.push({project,published,url:rel.html_url,readme,license,art,type:demo.type,...(demo.root?{player:demo.root}:{}),seenOn:day});
+        candidates.push({project,published,url:rel.html_url,readme,license,art,type:demo.type,...(demo.root?{player:demo.root}:{}),
+          ...(rel.prerelease?{sourcePreview:true,replayedInput:true}:{}),
+          ...(zh?{localized:folder+'README.zh-CN.md',playerToCheck:'https://github.com/'+project+'/blob/'+revision+'/README.zh-CN.md'}:{}),
+          seenOn:day});
       } catch(e) {if(e.stop)throw e;if(e.status!==404)log.refused++}
     }
   }catch(e){log.status=e.stop||'unavailable'}

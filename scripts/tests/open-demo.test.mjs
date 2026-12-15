@@ -30,9 +30,14 @@ const rel={tag_name:'v1',html_url:url,draft:false,prerelease:false,published_at:
 const walk='Watch the short demo of drawing on Linux '+root+'#demo '+root+'demo/test.mp4';
 const gif='<img src="docs/work.gif" alt="Clicking a button to render the final frame" />';
 const license='MIT License\nCopyright (c) 2026 Author\nPermission is hereby granted, free of charge. The above copyright notice and this permission notice shall be included in all copies.';
-function check({x={},r={},md='Drag the slider to rotate.',terms=license,date=when,n=1,rev=sha,status=200,mime,tagged=false,disable=false}={}){
-  const page=async url=>url===root?{text:'Watch the demo',player:true,links:[root+'demo/test.mp4']}:{text:img+md};
+function check({x={},r={},md='Drag the slider to rotate.',terms=license,date=when,n=1,rev=sha,status=200,mime,tagged=false,disable=false,localized='',embedded,size='120000'}={}){
+  const page=async u=>u===root?{text:'Watch the demo',player:true,links:[root+'demo/test.mp4']}:
+    u===raw+'README.zh-CN.md'?{text:localized}:u.startsWith('https://github.com/')?embedded:{text:img+md};
   const request=async(url,kind,options)=>{
+    if(url.startsWith('https://private-user-images.githubusercontent.com/')){
+      assert.equal(kind,'video');assert.equal(options.method,'HEAD');
+      return {url,status,headers:{'content-type':'video/mp4','content-length':size}};
+    }
     assert.match(url,/^https:\/\/(?:author\.github\.io\/instrument|api\.github\.com\/repos\/author\/instrument|raw\.githubusercontent\.com\/author\/instrument)\//);
     let data,ct='application/json';
     if(kind==='video'||kind==='image'){
@@ -46,6 +51,32 @@ function check({x={},r={},md='Drag the slider to rotate.',terms=license,date=whe
   };
   return checkOpenDemo({...base,...x},page,request);
 }
+test('a first demonstration of a source preview must disclose simulation, match the tag, and stay a still',async()=>{
+  const body='Hold the key to open the panel. [Watch the 41-second demo](https://github.com/author/instrument/blob/v1/docs/demo.mp4) Recorded with replayed touches.';
+  const md='<a href="docs/demo.mp4">In the clip, tapping the panel types the numbers.</a>';
+  const r={prerelease:true,name:'v1 source preview',body};
+  const x={title:'源码预览版技术演示',lead:'发布输入面板',content:'使用回放触控，画面仅作演示。'};
+  assert.equal(await check({md,r,x,n:3}),'release-film');
+  for(const change of [{date:'2026-12-13T20:00:00Z'},{date:'2026-12-16T00:00:00Z'},{mime:'audio/mp4'},{n:6},{rev:'b'.repeat(40)},
+     {x:{...x,title:'正式版'}},{x:{...x,video:{url}}},{x:{...x,content:'它的操作很快'}},{r:{...r,body:body.replace('v1','v2')}},
+     {r:{...r,body:body.replace('replayed','actual')}},{r:{...r,name:'coming soon'}},{md:'An image gallery.'}])
+    await assert.rejects(check({md,r,x,...change}));
+});
+test('localized walkthrough requires a live matching publisher player and same-day source file',async()=>{
+  const id='01234567-abcd-4321-9876-123456789abc';
+  const event='https://github.com/author/instrument/blob/'+sha+'/README.zh-CN.md';
+  const src='https://private-user-images.githubusercontent.com/12/42-'+id+'.mp4';
+  const md='[中文](README.zh-CN.md) Video Walkthrough. Subtitles generated live via the editor.';
+  const localized='https://github.com/user-attachments/assets/'+id+'\n[直接打开 MP4](docs/video.mp4) 现场生成配音并导出字幕。';
+  const x={eventSourceUrl:event,video:{url:event},verifiedSources:[...base.verifiedSources,event,raw+'README.zh-CN.md']};
+  const embedded={player:true,links:[src]};
+  const r={body:'First release'};
+  assert.equal(await check({md,r,x,embedded,localized,n:2}),'localized-film');
+  for(const change of [{x:{...x,eventSourceUrl:url}},{date:'2026-12-13T21:00:00Z'},{size:'120001'},
+    {embedded:{player:false,links:[src]}},{embedded:{player:true,links:[src.replace('1234','6789')]}},
+    {embedded:{player:true,links:[src.replace('.com/','.com.invalid/')]}},{mime:'text/html'},{localized:localized.replace('docs/','../')},{md:'Just a gallery'}])
+    await assert.rejects(check({md,r,x,embedded,localized,...change}));
+});
 test('interactive HTML needs a released artifact, worked actions, pinned image and license',async()=>{
   assert.equal(beijing(when),'2026-12-15');
   assert.equal(await check({tagged:true}),'interactive');
@@ -76,6 +107,29 @@ test('animation needs action and result, and cannot pass for video',async()=>{
   await assert.rejects(check({md:gif,rev:'2'.repeat(40)}));
 });
 const item={full_name:'author/instrument',default_branch:'main',license:{spdx_id:'MIT'},pushed_at:when};
+test('scan needs a recent publisher recording before surfacing a source demonstration',async()=>{
+  const run=async (published=when,mime='video/mp4',sim='replayed touches')=>scanDemos('2026-12-15',{},async (u,kind)=>{
+    const body='Hold a key and return to the pointer. [Watch the 41-second demo](https://github.com/author/instrument/blob/v1/docs/demo.mp4) Recorded with '+sim;
+    let data='',ct='text/plain',status=200;
+    if(kind==='json'){
+      ct='application/json';
+      if(u.includes('/releases/latest'))status=404;
+      else if(u.includes('/releases?'))data=JSON.stringify([{...rel,prerelease:true,name:'source preview',body}]);
+      else if(u.includes('/commits?'))data=JSON.stringify([{commit:{committer:{date:published}}}]);
+      else data=JSON.stringify(u.includes('/search/')?{items:[item]}:{object:{type:'commit',sha}});
+    }else if(kind==='image')ct='image/png';
+    else if(kind==='video')ct=mime;
+    else data=u.endsWith('README.md')?img+'<a href="docs/demo.mp4">Demo. In the clip, tapping a key enters a number.</a>':license;
+    return {url:u,status,headers:{'content-type':ct,'content-length':'15000'},bytes:Buffer.from(data)};
+  });
+  const [lead]=(await run()).candidates;
+  assert.equal(lead.type,'release-film');
+  assert.equal(lead.replayedInput,true);
+  assert.equal(lead.player,undefined);
+  assert.equal((await run('2026-12-14T00:00:00Z')).candidates.length,0);
+  assert.equal((await run(when,'video/webm')).candidates.length,0);
+  assert.equal((await run(when,'video/mp4','planned')).candidates.length,0);
+});
 test('discovery only visits public projects and keeps evidence, never untrusted copy',async()=>{
   assert.equal(testProject({...item,description:'Malware demos'}),false);
   assert.equal(testProject({...item,fork:true}),false);
