@@ -12,6 +12,15 @@ test('大陆商城目录须与当前在售款、属性、型号、SKU 和价款�
   const line='<li><a href="'+path+'">选购</a><em>AI-Kit-1</em><span class="price">￥199.00</span></li>';
   const confirm=(x=item,html=detail,block=line,plain=text)=>wavePrice(x,signalsFor(html,plain,url),signalsFor(block,'',shelf));
   assert.ok(confirm());
+  const second=store+'/left_column/ESP32-Board-Kit.htm';
+  const row={...item,priceSourceUrl:second,chinaPrice:{value:199,sourceUrl:second}};
+  const testPage=(p,x=row)=>wavePrice(x,signalsFor(detail,text,url),signalsFor(line,'',p));
+  assert.ok(testPage(second));
+  assert.ok(!testPage(shelf));
+  assert.ok(!testPage(second,item));
+  assert.ok(!testPage(second,{...row,chinaPrice:item.chinaPrice}));
+  for(const alt of [second+'?sort=price',second.replace('.net/','.net.invalid/'),second.replace('ESP32','SEARCH')])
+    assert.ok(!testPage(alt,{...row,priceSourceUrl:alt,chinaPrice:{value:199,sourceUrl:alt}}));
   for(const patch of [{brand:'Other'},{specs:[{label:'SKU',value:'33212'}]},{price:{value:188,currency:'CNY'}},{model:'AI-Kit-1A'},{purchaseLinks:[]}])
     assert.ok(!confirm({...item,...patch}));
   for(const body of [detail.replace('normal','short_count'),detail.replace('"33":2','"33":1'),detail.replace('1.htm','2.htm'),detail+detail])

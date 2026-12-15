@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createHash, randomUUID } from 'node:crypto';
-import { applies, assertEditorial, verifyEditorial, signalsFor, readOffer, productHtml, storeCandidate } from './editorial-policy.mjs';
+import { applies, assertEditorial, verifyEditorial, signalsFor, readOffer, productHtml, storeCandidate, waveCatalogue } from './editorial-policy.mjs';
 import { lookup } from 'node:dns/promises';
 import { readFileSync } from 'node:fs';
 import { lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises';
@@ -402,7 +402,7 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
     if (entry.channel === 'product') {
       // Supplemental shop and mainland price pages cannot replace independent reporting.
       const skip = new Set([entry.chinaPrice.sourceUrl,...entry.purchaseLinks.map(link=>link.url)].map(s=>normalizeUrl(s)?.href));
-      const extraQuote=storeCandidate(entry)||entry.priceSourceUrl==='https://www.waveshare.net/left_column/new.htm';
+      const extraQuote=storeCandidate(entry)||waveCatalogue(entry.priceSourceUrl);
       for (const url of extraQuote?[entry.sourceUrl]:[entry.sourceUrl,entry.priceSourceUrl]) skip.delete(normalizeUrl(url)?.href);
       count = accepted.filter(row=>!skip.has(row.input)).length;
     }

@@ -38,8 +38,14 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
   log.inspected=[...past];
   const slice=Math.floor(now/7200000);
   const start=new Date(Date.parse(day)-2*86400000-28800000).toISOString().replace('.000Z','Z');
-  const keyword=['demo in:readme','screenshot in:readme','walkthrough in:readme',''][slice%4];
-  const query=new URLSearchParams({q:['created:>='+start,'stars:>=5','license:mit','archived:false','fork:false','is:public',keyword].join(' ').trim(),sort:'stars',order:'desc',per_page:'60'});
+  // Rotate between new projects and new releases of existing projects.
+  // A dated release is mandatory in both cases. A star count does not
+  // establish authenticity or rule out a first public demonstration.
+  const keyword=['demo in:readme stars:>=5','"demo.mp4" in:readme','"interactive demo" in:readme',
+    'walkthrough in:readme','"演示视频" in:readme','"recorded demo" in:readme',
+    '"watch the demo" in:readme','"demo.gif" in:readme'][slice%8];
+  const dateKey=slice%3===2?'pushed':'created';
+  const query=new URLSearchParams({q:[dateKey+':>='+start,'license:mit','archived:false','fork:false','is:public',keyword].join(' '),sort:dateKey==='pushed'?'updated':'stars',order:'desc',per_page:'60'});
   const candidates=[];
   try {
     const result=await publicJson('https://api.github.com/search/repositories?'+query,request);
@@ -54,7 +60,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         if(!preview)continue;
         log.readme++;
         log.inspected.push({name:project,updated:p.pushed_at,day});
-        if(!images(preview).length||!/\b(?:demo|example|walkthrough)\b|\.gif\b/i.test(preview))continue;
+        if(!images(preview).length||!/\b(?:demo|example|walkthrough)\b|\.gif\b|\.mp4\b|演示视频/i.test(preview))continue;
         let rel;
         try {rel=await publicJson(base+'/releases/latest',request)}
         catch(e){
@@ -74,7 +80,15 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const rec=recording(preview,project),worked=releaseDemo(rel,preview);
         if(!movie&&!rec&&!worked)continue;
         let revision;
-        if(movie){
+        if(worked?.type==='attachment'&&!movie){
+          revision=await tagCommit(base,rel.tag_name,request);
+          const history=await publicJson(base+'/commits?path='+encodeURIComponent(worked.path)+'&sha='+revision+'&per_page=2',request);
+          if(!Array.isArray(history)||history.length!==1||beijing(history[0].commit?.committer?.date)!==published)continue;
+          const target=raw+project+'/'+revision+'/'+worked.path;
+          const source=await request(target,'video',{method:'HEAD'});
+          if(source.url!==target||source.status!==200||!/^video\/mp4\b/i.test(source.headers['content-type'])||
+            Number(source.headers['content-length'])!==worked.size)continue;
+        }else if(movie){
           if(movie.type==='localized-film'){
             const branch=await publicJson(base+'/git/ref/heads/'+encodeURIComponent(p.default_branch),request);
             if(branch.object?.type!=='commit'||!/^[\da-f]{40}$/.test(branch.object.sha))continue;
@@ -98,7 +112,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const zh=movie?.type==='localized-film'?await read(folder+'README.zh-CN.md'):'';
         const demo=publishedMovie(rel,project,md,zh)||releaseDemo(rel,md)||recording(md,project);
         if(!demo||demo.type!==(movie||worked||rec).type||!images(md).length||
-           movie&&(movie.path!==demo.path||demo.id!==movie.id))continue;
+           movie&&(movie.path!==demo.path||demo.id!==movie.id)||
+           demo.type==='attachment'&&(demo.path!==worked.path||demo.size!==worked.size))continue;
         let license;
         for(const f of ['LICENSE','LICENSE-MIT','LICENSE.md']){
           const text=await read(folder+f);

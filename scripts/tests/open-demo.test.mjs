@@ -87,6 +87,30 @@ test('interactive HTML needs a released artifact, worked actions, pinned image a
   for(const o of [{rev:'0'.repeat(40)},{terms:'Public website.'},{status:403},{disable:true},{md:'Drag. Screenshots are excluded.'}])
     await assert.rejects(check(o));
 });
+test('signed manifest does not infer a demonstration from a download alone',async()=>{
+  const html={state:'uploaded',size:120000,name:'scene.html',browser_download_url:asset,
+    content_type:'text/html; charset=utf-8',created_at:when,updated_at:when,digest:'sha256:'+'2'.repeat(64)};
+  const video={...html,name:'scene.mp4',browser_download_url:asset.replace('.html','.mp4'),content_type:'video/mp4'};
+  const md='In this demo of synthetic tones, hear the pitch in playback.';
+  const body='Open the interactive example **scene.html**. Compare the generated tones and listen for the change in pitch.';
+  const r={assets:[html],body};
+  assert.equal(await check({r,md}),'interactive');
+  for(const patch of [{digest:undefined},{content_type:'application/zip'},{updated_at:'2026-12-11T10:00:00Z'},
+    {created_at:'2025-12-14T20:00:00Z'},{browser_download_url:asset+'?x'}, {state:'pending'}, {size:50}])
+    await assert.rejects(check({md,r:{...r,assets:[{...html,...patch}]}}));
+  await assert.rejects(check({md,r:{...r,body:body.replace('scene','myscene')}}));
+  await assert.rejects(check({md:'Demo forthcoming.',r}));
+  const example={r:{assets:[html,video],body:'In the recorded demo, 36 characters fit. Open scene.html offline to test, watch scene.mp4.'},
+    md:'Example: Press the key. With 36 characters, the text fits.'};
+  assert.equal(await check(example),'interactive');
+  await assert.rejects(check({...example,md:example.md.replace('36','35')}));
+  const clip={r:{assets:[video],body:'Turn an image into an animated file. The attached scene.mp4 is a 52-second walkthrough.'},
+    md:'Watch the 52-second demo and see presets. [video](demo/scene.mp4)'};
+  assert.equal(await check(clip),'attachment');
+  for(const patch of [{md:clip.md.replace('52','23')},{md:clip.md.replace('demo/','../')},{mime:'text/html'},
+    {date:'2026-12-10T20:00:00Z'},{n:2},{x:{video:{url}}},{r:{...clip.r,assets:[{...video,size:130000}]}}])
+    await assert.rejects(check({...clip,...patch}));
+});
 test('version-bound walkthrough requires a concrete output and a readable rendered example',()=>{
   const body='[Watch the walkthrough](https://www.youtube.com/watch?v=abcdefghijk) Run our scene, render example.mp4';
   assert.equal(releaseDemo({body},'Run the demo and preview the output').type,'worked');
@@ -129,6 +153,19 @@ test('scan needs a recent publisher recording before surfacing a source demonstr
   assert.equal((await run('2026-12-14T00:00:00Z')).candidates.length,0);
   assert.equal((await run(when,'video/webm')).candidates.length,0);
   assert.equal((await run(when,'video/mp4','planned')).candidates.length,0);
+});
+test('discovery alternates freshly created projects and recent updates without equating either to a launch',async()=>{
+  const queries=[];
+  const search=async u=>{
+    queries.push(new URL(u).searchParams.get('q'));
+    return {url:u,status:200,headers:{'content-type':'application/json'},bytes:Buffer.from('{"items":[]}')};
+  };
+  for(let i=0;i<8;i++)await scanDemos('2026-12-15',{},search,7200000*i);
+  assert.equal(queries.length,8);
+  assert.ok(queries.some(q=>q.includes('pushed:>=')));
+  assert.ok(queries.some(q=>q.includes('created:>=')&&!q.includes('stars:')));
+  assert.ok(queries.some(q=>q.includes('演示视频')));
+  assert.ok(queries.every(q=>q.includes('license:mit')&&q.includes('is:public')));
 });
 test('discovery only visits public projects and keeps evidence, never untrusted copy',async()=>{
   assert.equal(testProject({...item,description:'Malware demos'}),false);

@@ -16,9 +16,47 @@ export async function publicJson(url,request=requestPublic) {
   return JSON.parse(r.bytes.toString('utf8'));
 }
 const unsafePath=p=>!p||p.split('/').some(d=>!d||d==='..'||d==='.');
+// The release API is also a publisher manifest. In the absence of a
+// Markdown download link, require the exact attachment, a digest, a
+// same-day upload and an independently described worked example at the tag.
+function listedDemo(release,md){
+  const date=beijing(release.published_at),body=release.body||'';
+  if(!date||!releaseUrl.test(release.html_url)||release.draft!==false||
+     release.prerelease!==false||!Array.isArray(release.assets))return;
+  const prefix=release.html_url.replace('/releases/tag/','/releases/download/')+'/';
+  const assets=release.assets.filter(a=>a.state==='uploaded'&&Number.isSafeInteger(a.size)&&a.size>10000&&
+    /^[a-z0-9][\w.-]{0,99}\.(?:html|mp4)$/i.test(a.name)&&a.browser_download_url===prefix+a.name&&
+    beijing(a.created_at)===date&&beijing(a.updated_at)===date&&/^sha256:[\da-f]{64}$/.test(a.digest)&&
+    release.assets.filter(b=>b.name===a.name).length===1);
+  const hasName=name=>body.split(/[^a-z0-9._-]+/i).some(t=>t===name||t===name+'.');
+  const html=assets.find(a=>/^text\/html(?:;|$)/i.test(a.content_type)&&a.name.endsWith('.html')&&hasName(a.name));
+  if(html&&/\b(?:demo|example|walkthrough)\b/i.test(body)&&/\b(?:open|choose|try|play)\b/i.test(body)&&
+      /\b(?:offline|interactive|self-contained)\b/i.test(body)&&/\b(?:demo|example)\b/i.test(md)){
+    const listening=/\b(?:compare|play|listen)\b/i.test(body)&&/\b(?:generated|synthesized) (?:tones|sounds|samples)/i.test(body)&&
+      /\b(?:pitch|harmonic|frequency)\b/i.test(body)&&/\b(?:pitch|harmonic|frequency)\b/i.test(md)&&
+      /\b(?:hear|listen|playback)\b/i.test(md)&&/\b(?:generated|synthetic|synthesized)\b/i.test(md);
+    const shown=/\brecorded demo\b/i.test(body)&&/\b(?:fix|test|compare|measure|render|export)\b/i.test(body)&&
+      /\b(?:press|select|play|click)\b/i.test(md)&&
+      [...body.matchAll(/\b(\d{1,5} (?:characters?|pixels?|frames?|samples?|steps?))\b/gi)].some(m=>md.includes(m[1]))&&
+      assets.some(a=>a.name.endsWith('.mp4')&&a.content_type==='video/mp4'&&hasName(a.name));
+    if(listening||shown)return {type:'interactive',path:html.name};
+  }
+  for(const a of assets.filter(x=>x.content_type==='video/mp4'&&x.name.endsWith('.mp4')&&hasName(x.name))){
+    const seconds=body.match(/\b([1-9]\d{0,3})[- ]second (?:product |technical )?(?:demo|walkthrough)\b/i)?.[1];
+    if(!seconds||+seconds<5||!md.includes(seconds+'-second demo')||!/\b(?:watch|view)\b/i.test(md)||
+       !/\b(?:select|convert|turn|render|export|download)\b/i.test(body)||
+       !/\b(?:interactive|animated|recorded)\b/i.test(body))continue;
+    const path=[...md.matchAll(/\]\(([\w./-]+\.mp4)\)/gi)].map(m=>m[1])
+      .find(p=>!unsafePath(p)&&p.split('/').at(-1)===a.name);
+    if(path&&/\b(?:presets?|click|export|download|render|preview)\b/i.test(md))
+      return {type:'attachment',path,size:a.size};
+  }
+}
 export function releaseDemo(release,markdown) {
   const body=release.body||'';
   if(/\b(?:demo|walkthrough|example)\b.{0,50}(?:coming soon|next week|not yet available|to be announced)/i.test(body))return;
+  const listed=listedDemo(release,markdown);
+  if(listed)return listed;
   const example=release.assets?.find(a=>a.state==='uploaded'&&a.size>0&&/^[\w.-]+\.html$/i.test(a.name)&&
     exact(a.browser_download_url,release.html_url.replace('/releases/tag/','/releases/download/')+'/'+a.name)&&
     body.toLowerCase().includes(a.browser_download_url.toLowerCase()));
@@ -147,7 +185,17 @@ export async function checkOpenDemo(x,page,request=requestPublic) {
   if(movie)return verifyMovie(x,movie,api,revision,tag,folder,project,page,request);
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
+    need(!x.video,'附件或交互样例不能充当已验证的视频播放器');
     need(await tagCommit(api,tag,request)===revision,'演示与发布版本不匹配');
+    if(example.type==='attachment'){
+      const history=await publicJson(api+'/commits?path='+encodeURIComponent(example.path)+'&sha='+revision+'&per_page=2',request);
+      need(Array.isArray(history)&&history.length===1&&beijing(history[0].commit?.committer?.date)===x.occurredAt,
+        '录屏与新发布的附件不同日');
+      const original=folder+example.path;
+      const movie=await request(original,'video',{method:'HEAD'});
+      need(movie.status===200&&movie.url===original&&/^video\/mp4\b/i.test(movie.headers?.['content-type'])&&
+        Number(movie.headers['content-length'])===example.size,'录屏原件与版本附件不匹配');
+    }
     return example.type;
   }
   const media=recording(md,project);

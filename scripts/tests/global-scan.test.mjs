@@ -1,8 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {lanes,parseSource,classify,report,mainlandOffers,eventGroups} from '../global-scan.mjs';
+import {lanes,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
+
+test('分类目录只查价，跨目录同款冲突、重复行、未核验页面均不推荐',()=>{
+  const day='2026-12-15',host='https://www.waveshare.net/',a=host+'left_column/AI-Board-Kit.htm',b=host+'left_column/AI-Display.htm';
+  const one={url:host+'shop/AI-1.htm',model:'A',value:108};
+  const index=(first,second)=>priceIndex([[b,second],[a,first]],day);
+  assert.deepEqual(index([one],[one]),[{url:one.url,model:'A',listedCNY:108,sourceUrl:a,observedOn:day,published:null}]);
+  for(const other of [{value:109},{model:'B'},{value:0}])assert.deepEqual(index([one],[{...one,...other}]),[]);
+  assert.deepEqual(index([one,one],[]),[]);
+  assert.deepEqual(priceIndex([[a+'?q=1',[one]]],day),[]);
+  assert.deepEqual(mainlandOffers('<li><em>A</em></li>',a),[]);
+});
 
 test('图集、广告和直播预告不占快讯位，同场转载保留核查入口',()=>{
   for(const title of ['[포토] 모두의 AI 출시 행사 개최','카카오 부스에 선 방문객 모두의 AI 출시 행사',

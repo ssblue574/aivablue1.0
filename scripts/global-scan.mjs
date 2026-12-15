@@ -4,6 +4,7 @@ import path from 'node:path';
 import {requestPublic} from './fetch-cover.mjs';
 import {alternatives,referrals} from './source-fallbacks.mjs';
 import {scanDemos} from './demo-scan.mjs';
+import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const file=f=>path.join(root,'data',f);
 const read=f=>fs.readFile(file(f),'utf8').then(JSON.parse);
@@ -104,7 +105,7 @@ export function report(summary,sources){
     ...Object.entries(summary.counts).map(([k,n])=>'- ['+k+']('+k+'.json) '+n+' 条'),'',
     '## 公开替代路径','',
     '[发布演示待核清单](demo-evidence.json) '+(summary.demos?.candidates||0)+' 条。仅标记同版演示材料、原始日期、封面响应和许可入口。核实作者、实际演示步骤、配图权属和播放情况后才能投稿，二次报道与动图均不计视频。','',
-    '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条。发现日期不是上市日期。逐项核实同型号购买入口、实际标价、智能功能、市场日期及独立图权。','',
+    '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条，另有[规格核价目录](mainland-catalogue.json) '+(summary.catalogueSize||0)+' 个详情地址。目录只供查价，不能据此将旧款列为新品。按品牌型号、最近实质发布、智能功能和独立图权逐项核对。','',
     '从公开新闻页和订阅正文提取到 '+(summary.referrals||0)+' 条[商品、众筹项目和视频直达链接](referrals.json)。这些链接仍需确认型号、日期、官方账号、价格和在售状态。','',
     '原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 '+(summary.publisher||0)+' 个，仅索引有线索的有 '+(summary.index||0)+' 个。索引和官方博客不能替代原始项目页或报价。','',
     ...sources.filter(s=>s.recovered).map(s=>'- ['+s.name+']('+s.recovered.url+') · '+(s.recovered.via==='publisher'?'发布方公开渠道':'搜索索引')+'，'+s.recovered.links+' 条链接'),'',
@@ -124,6 +125,23 @@ function clean(href,base){
     if([...u.searchParams.keys()].some(k=>/token|key|secret|email|signature|session/i.test(k)))return;
     if(u.href.length<550&&u.href!==new URL(base).href)return u.href;
   }catch{}
+}
+// Keep full-line pricing out of the new-product feed. A product in more
+// than one catalogue needs the same model and price on every appearance.
+export function priceIndex(shelves,day){
+  const byUrl=new Map(),conflicts=new Set();
+  for(const [sourceUrl,rows] of [...shelves].sort(([a],[b])=>a.localeCompare(b))){
+    if(!waveCatalogue(sourceUrl))continue;
+    const seen=new Set();
+    for(const {url,model,value} of rows){
+      const prior=byUrl.get(url);
+      if(seen.has(url)||!Number.isFinite(value)||value<=0||prior&&(model!==prior.model||value!==prior.listedCNY))
+        conflicts.add(url);
+      seen.add(url);
+      if(!prior)byUrl.set(url,{model,url,listedCNY:value,sourceUrl,observedOn:day,published:null});
+    }
+  }
+  return [...byUrl.values()].filter(row=>!conflicts.has(row.url)).sort((a,b)=>a.model.localeCompare(b.model));
 }
 export function mainlandOffers(body,base){
   const rows=new Map();
@@ -240,7 +258,7 @@ async function scan(){
   await fs.mkdir(dir,{recursive:true});
   const previous=await read('queue/global/leads.json').catch(e=>{if(e.code==='ENOENT')return [];throw e});
   const keep=new Map(previous.map(classify).filter(x=>x.lanes.length&&(!x.published||x.published<=day)&&(Date.parse(day)-Date.parse(x.firstSeen))<=45*86400000).map(x=>[x.url,x]));
-  const coverage=[],todo=[...sources],hostTimes=new Map(),references=new Map(),offers=[];
+  const coverage=[],todo=[...sources],hostTimes=new Map(),references=new Map(),offers=[],shelves=new Map();
   async function worker(){
     while(todo.length){
       const s=todo.shift(),r={...s,status:'check',links:0,newLeads:0};
@@ -258,7 +276,15 @@ async function scan(){
         if(resp.status!==200){attempt.status='http-'+resp.status;continue}
         const body=resp.bytes.toString('utf8');
         if(!/html|xml|rss|atom|text\/plain/i.test(resp.headers['content-type']||'')||/captcha|just a moment|access denied|verify you are human/i.test(body.match(/<title[^>]*>([^<]+)/i)?.[1]||'')){attempt.status='restricted';continue}
-        if(route.via==='direct'&&s.catalog==='mainland')
+        if(s.catalog==='specifications'){
+          if(route.via!=='direct'||resp.url!==s.url||!waveCatalogue(resp.url)){attempt.status='unverified';continue}
+          const rows=signalsFor(body,'',resp.url).catalogue||[];
+          shelves.set(resp.url,rows);
+          attempt.links=rows.length;attempt.status=rows.length?'parsed':'no-links';
+          if(rows.length)break;
+          continue;
+        }
+        if(route.via==='direct'&&s.catalog==='mainland'&&resp.url===s.url)
           for(const offer of mainlandOffers(body,resp.url))offers.push({...offer,observedOn:day,sourceUrl:resp.url});
         const items=parseSource(body,resp.url,route.mode).filter(it=>s.name!=='SEC Form D'||/^D\s+-\s+/i.test(it.title));
         if(route.via!=='index')for(const ref of referrals(body)){
@@ -301,6 +327,9 @@ async function scan(){
   summary.remaining=coverage.length-summary.parsed-summary.publisher-summary.index;
   summary.referrals=references.size;
   summary.mainlandOffers=offers.length;
+  const catalogue=priceIndex(shelves,day);
+  summary.catalogueSize=catalogue.length;
+  if(ok)await write('mainland-catalogue',catalogue);
   summary.demos={status:demos.status,candidates:demos.candidates.length,examined:demos.examined,apiCalls:demos.apiCalls};
   if(ok)await write('mainland-offers',offers);
   if(ok)await write('referrals',[...references.values()].sort((a,b)=>a.url.localeCompare(b.url)));

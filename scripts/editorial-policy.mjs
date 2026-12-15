@@ -265,11 +265,13 @@ function publicPlayer(html,url) {
 
 // In-memory probe evidence only. Never include a remote document in a gate receipt.
 const waveStore='https://www.waveshare.net';
-const waveShelf=waveStore+'/left_column/new.htm';
+const waveShelves=new Set(['new','ESP32-Board-Kit','AI-Board-Kit','AI-Robotics','AI-Display']
+  .map(name=>waveStore+'/left_column/'+name+'.htm'));
+export const waveCatalogue=url=>waveShelves.has(url);
 const waveShop=/^https:\/\/www\.waveshare\.net\/shop\/[\w.()+-]+\.htm$/;
 const waveSeller=b=>/^(?:waveshare|微雪电子|微雪|waveshare 微雪电子)$/i.test(normalize(b));
 function catalogueData(url,html,text) {
-  if(url===waveShelf) {
+  if(waveCatalogue(url)) {
     const catalogue=[];
     for(const li of html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').matchAll(/<li\b[^>]*>([\s\S]{1,7000}?)<\/li>/gi)){
       const line=li[1];
@@ -280,7 +282,7 @@ function catalogueData(url,html,text) {
         !waveShop.test(waveStore+links[0])||/起售|元起|[售卖]罄|暂时无货|缺货|预售|下架|定金|优惠券/.test(line))continue;
       catalogue.push({url:waveStore+links[0],value:Number(prices[0][1]),model:models[0][1].trim()});
     }
-    return {catalogue};
+    return {catalogue,catalogueUrl:url};
   }
   if(!waveShop.test(url))return {};
   const fields=text.match(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌\s*Waveshare\b/i);
@@ -301,7 +303,8 @@ export function wavePrice(x,signals,listing){
   const row=signals?.variant;
   const matches=listing?.catalogue?.filter(r=>r.url===x.sourceUrl);
   return !!(row&&row.url===x.sourceUrl&&waveShop.test(row.url)&&waveSeller(x.brand)&&x.brandCountry==='CN'&&
-    x.priceSourceUrl===waveShelf&&x.chinaPrice?.sourceUrl===waveShelf&&matches?.length===1&&
+    waveCatalogue(x.priceSourceUrl)&&listing?.catalogueUrl===x.priceSourceUrl&&
+    x.chinaPrice?.sourceUrl===x.priceSourceUrl&&matches?.length===1&&
     normalize(matches[0].model)===normalize(x.model)&&normalize(row.model)===normalize(x.model)&&
     matches[0].value===x.chinaPrice.value&&x.price?.currency==='CNY'&&x.price.value===x.chinaPrice.value&&
     x.specs?.some(s=>/^(?:SKU|大陆料号|官方货号)$/i.test(s.label)&&s.value===row.sku)&&
@@ -376,9 +379,9 @@ export async function verifyEditorial(x, day, read, cfg) {
     if (/潜水电脑/.test(x.category)) ensure(/深度传感器|水深传感器/.test(smartText)&&
       /潜水记录|潜水日志|潜水模式/.test(smartText),'缺该型号专用水深感知及记录依据');
     const quote = await page(x.chinaPrice.sourceUrl);
-    const waves=waveShop.test(x.sourceUrl)||x.priceSourceUrl===waveShelf||x.chinaPrice.sourceUrl===waveShelf;
+    const waves=waveShop.test(x.sourceUrl)||waveCatalogue(x.priceSourceUrl)||waveCatalogue(x.chinaPrice.sourceUrl);
     if(waves)ensure((await read(x.sourceUrl)).finalUrl===x.sourceUrl&&
-      (await read(x.chinaPrice.sourceUrl)).finalUrl===waveShelf&&wavePrice(x,manufacturer,quote),
+      (await read(x.chinaPrice.sourceUrl)).finalUrl===x.chinaPrice.sourceUrl&&wavePrice(x,manufacturer,quote),
       '大陆商城目录、当前规格、货号、在售状态和人民币价未能逐项对齐');
     if(storeCandidate(x)){
       ensure((await read(x.sourceUrl)).finalUrl===x.sourceUrl &&
