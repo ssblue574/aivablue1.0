@@ -1,0 +1,24 @@
+{
+  "id": "intel-nagoya-station-ai-data-foundry-20261215",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "source": "STATION Ai 株式会社",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000165.000095825.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000165.000095825.html",
+    "https://newsdig.tbs.co.jp/articles/-/3159264?display=1",
+    "https://aismiley.co.jp/ai_news/station-ai-data-foundry/",
+    "https://www.projectdesign.jp/articles/news/ad4bec0a-29b7-4d2b-bd24-c9471faf504e"
+  ],
+  "title": "名古屋启用机器人训练中心，工人示范和机械臂遥控记录怎么配合？",
+  "lead": "12月15日，名古屋的 STATION Ai Data Foundry 正式启用。三家制造商选出了首批三项作业，团队将用工厂实际使用的零件和工装复原现场，检验机器人离开遥控后能否独立完成任务。",
+  "content": "一家工厂想让机器人学会熟练工的手上动作，先要解决在哪里拍的问题。把相机架到正在出货的生产线上，画面可能带出别的产品和工艺。让工程师反复调整机械臂，又会挤占生产时间。12月15日，日本名古屋启用了一处占地120平方米的试验场地，邀请制造商把选定工位用到的零部件、工装夹具和材料带到厂外。\n\n这处设施设在 STATION Ai 一楼。今年7月，运营方提出年底前启用数据采集中心。如今首批任务已经选定。团队与工厂分析伙伴走访了爱三工业、CKD 和东海理化的工厂，从需要自动化的工序中选出三项。筛选时，除了考察机器人做不做得到，还要看工人负担有多重、改动会不会拖慢前后工序，以及同一方法能否用在别的车间。\n\n在复原的工位上，团队准备同时记录两类示范。一类来自工人。技术伙伴将采集工人眼前的画面、手腕视角的视频，以及手的位置和姿态。另一类来自操作员遥控机器人时留下的动作记录。前一类能让研究人员看到人怎样靠近工件，后一类则留下机器人用自身关节和夹具完成动作的过程。\n\n两类记录为什么值得放在一起？举例来说，工人伸手取件时，手掌可能正好挡住接触点。换到腕部视角，有机会看清手在接触前怎么调整角度。但人的手指能从侧面绕过去，机器夹爪未必有同样的空间。团队计划把两类数据合起来训练模型，再让实体机器人独立操作，检查它能否完成任务。\n\n目前公布的进展止于场地启用和首批任务确定。运营方尚未公布三项作业各自的成功率、单次耗时和人工接管次数。即使机器人在复原工位上能连续完成动作，回到原厂后能否跟上生产节拍，仍要和三家企业继续验证。",
+  "insight": "国内多品种、小批量工厂可以先留出一批训练时没出现过的零件和夹具，分别测试只用遥控记录、再加入工人示范后的表现。换批后需要补录几次、工程师要调多久，直接关系到一套模型能否分摊到多个短订单上。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/95825/165/95825-165-a3e32d88bdf074dd5b17d76d05743335-3900x2925.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+  "imageCredit": "STATION Ai 株式会社经 PR TIMES 发布，名古屋 STATION Ai Data Foundry 场地实景，取自官方设施概况。依企业条款第7条第3款限无偿新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}
