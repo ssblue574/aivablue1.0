@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { receive } from '../receive-drafts.mjs';
+import { receive, checkMediaCorrection } from '../receive-drafts.mjs';
 
 const day = '2026-12-13', yesterday = '2026-12-12', tomorrow = '2026-12-14';
 const upstream = 'refs/remotes/origin/codex/aiva-drafts';
@@ -59,6 +59,48 @@ async function fixture(t) {
   const run = () => receive({ root, day, required: true });
   return { root, write, submit, commit, reserve, receipt, run };
 }
+
+const oldImage='https://original.fixture.org/media/old';
+const newImage='https://prtimes.jp/main/html/rd/p/000000100.000143567.html';
+const instrument={id:'gauge-cn',name:'ACME X 智能潜水电脑',category:'智能潜水电脑',
+  smartFeature:'深度传感器自动跟踪水深并保存潜水记录',kind:'product',line:'海外品牌',channel:'product',
+  price:{value:2500,currency:'CNY'},imageLicenseUrl:oldImage,imageCredit:'原始图片',
+  sourceUrl:'https://official.fixture.org/product/acme-x',imageSourceUrl:'https://original.fixture.org/image.jpg',
+  verifiedSources:['https://official.fixture.org/product/acme-x','https://official.fixture.org/news/acme',
+    'https://fixture.net/news/acme',oldImage]};
+const correction={...instrument,imageSourceUrl:'https://prcdn.freetls.fastly.net/release_image/143567/100/100.jpg',
+  imageLicenseUrl:'https://prtimes.jp/main/html/kiyaku',imageCredit:'署名新闻图',
+  verifiedSources:[...instrument.verifiedSources.slice(0,-1),newImage]};
+test('同 ID 媒体更正只允许更换图证，不允许变更正文、价格、身份或混用其他稿件图片',()=>{
+  checkMediaCorrection(instrument,correction);
+  for(const f of [{channel:'classic'},{name:'其它'},{id:'other'},{approved:true},{story:{}},
+    {price:{value:2000,currency:'CNY'}},{verifiedSources:correction.verifiedSources.slice(1)},
+    {imageSourceUrl:correction.imageSourceUrl.replace('/100/','/101/')},{imageLicenseUrl:newImage}])
+    assert.throws(()=>checkMediaCorrection(instrument,{...correction,...f}));
+});
+test('补图也要完整预检，保留原始 SHA；暂缓、已退件、归档和改动原稿一律不得重进',async t=>{
+  const {submit,commit,write,run,receipt}=await fixture(t);
+  const ids=['test-cn','held-cn','old-cn','changed-cn','done-cn'];
+  for(const id of ids){
+    const raw=await submit({...instrument,id});
+    const blob=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
+    await write('data/queue/receipts/'+day+'/'+id+'.json',{id,requested:day,status:'blocked',preflightVersion:2,blob,
+      reason:'常见消费品不自动发布，请复核选题'});
+    await submit({...correction,id},day,id+'--media-'+blob);
+    if(id==='changed-cn')await submit({...instrument,id,name:'原件变了'});
+  }
+  await write('data/inbox/rejected/old-cn.json',{id:'old-cn'});
+  await write('data/inbox/done/done-cn.json',{id:'done-cn'});
+  await write('data/review/holds/example.json',{items:[{id:'held-cn'}]});
+  commit();
+  const result=await run();
+  assert.deepEqual(result.queued,[]);
+  const checked=await receipt('rechecks/test-cn');
+  assert.equal(checked.previous.blob,(await receipt('test-cn')).blob);
+  assert.equal(checked.status,'blocked'); // No article or price proof in this sample.
+  for(const id of ids.slice(1))await assert.rejects(receipt('rechecks/'+id),{code:'ENOENT'});
+  await run();assert.deepEqual(await receipt('rechecks/test-cn'),checked);
+});
 
 test('演示预检修复仅复核原字节一次，保留原回执，正式退件和变更原稿均不重投', async t=>{
   const {submit,commit,write,run,reserve,receipt}=await fixture(t);

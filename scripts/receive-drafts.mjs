@@ -11,11 +11,13 @@ import {validateInbox} from './inbox-validation.mjs';
 import {checkDraft,key} from './stage-reserve.mjs';
 import {heldIds,productPolicyIssue} from './product-release.mjs';
 import {schema} from './verify-content.mjs';
+import {isDeepStrictEqual} from 'node:util';
+import {depthInstrument} from './product-discovery.mjs';
 
 const home=fileURLToPath(new URL('../',import.meta.url));
 const upstream='refs/remotes/origin/codex/aiva-drafts';
 const app='copy-of-hardwaremind-ai---global-decision-platform (3)/public';
-const pattern=/^submissions\/(\d{4}-\d\d-\d\d)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/;
+const pattern=/^submissions\/(\d{4}-\d\d-\d\d)\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:--media-([a-f0-9]{40}))?\.json$/;
 const read=file=>fs.readFile(file,'utf8').then(JSON.parse);
 const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const shift=(date,n)=>new Date(Date.parse(date)+n*86400000).toISOString().slice(0,10);
@@ -44,6 +46,25 @@ async function ensure(root,rel){
     check((await fs.lstat(dir)).isDirectory(),'目标目录异常');
   }
   return dir;
+}
+
+// A previous name-suffix false positive can also have an unusable media
+// license. Preserve that blob and allow a single evidence-only amendment.
+// The new bytes go through intake, source, policy, image and release checks.
+export function checkMediaCorrection(original, draft) {
+  check(original.channel==='product'&&depthInstrument(original),'不属于预检误拦的专用仪表');
+  const fixed=({imageSourceUrl,imageCredit,imageLicenseUrl,verifiedSources,...v})=>v;
+  check(isDeepStrictEqual(fixed(original),fixed(draft)),'补图不可变更原稿身份、正文或价格');
+  const keep=original.verifiedSources.filter(url=>url!==original.imageLicenseUrl);
+  check(keep.length>=3 && draft.verifiedSources.length===keep.length+1 &&
+    isDeepStrictEqual(draft.verifiedSources.slice(0,-1),keep),'必须保留全部非许可来源并补一条厂商图源');
+  const source=draft.verifiedSources.at(-1);
+  const pr=source.match(/^https:\/\/prtimes\.jp\/main\/html\/rd\/p\/(\d{9})\.(\d{9})\.html$/);
+  const photo=new URL(draft.imageSourceUrl);
+  check(pr && photo.origin==='https://prcdn.freetls.fastly.net' &&
+    photo.pathname.startsWith('/release_image/'+Number(pr[2])+'/'+Number(pr[1])+'/') &&
+    draft.imageLicenseUrl==='https://prtimes.jp/main/html/kiyaku' && !keep.includes(source) &&
+    original.imageSourceUrl!==draft.imageSourceUrl,'缺少同一新闻稿照片及独立授权依据');
 }
 
 export async function receive({root=home,day=today(),required=false}={}){
@@ -79,23 +100,38 @@ export async function receive({root=home,day=today(),required=false}={}){
     if(!claims.has(x.id))claims.set(x.id,new Set());
     claims.get(x.id).add(file);
   });
+  const originals=new Map();
+  for(const line of tree){
+    const [header,file]=line.split('\t');
+    const [mode,type,blob,size]=header.trim().split(/\s+/);
+    if(type==='blob'&&mode==='100644'&&Number(size)>1&&Number(size)<=98304)originals.set(file,blob);
+  }
   for(const line of tree){
     const cut=line.indexOf('\t'),file=line.slice(cut+1),match=pattern.exec(file);
     if(!match||match[2].length>155){out.blocked.push({reason:'投稿路径不符合规范'});continue}
-    const [,requested,id]=match;
+    const [,requested,id,parentBlob]=match;
     const [mode,type,blob,bytes]=line.slice(0,cut).trim().split(/\s+/);
     const date=requested<day?day:requested;
     const dir=await ensure(root,'data/queue/receipts/'+requested);
     let receipt=path.join(dir,id+'.json');
     const old=await read(receipt).catch(e=>{if(e.code!=='ENOENT')throw e});
-    const retry=old?.status==='blocked' && !old.preflightVersion && old.id===id && old.requested===requested &&
-      old.blob===blob && old.reason==='快讯仅限已发生的技术发布会或演示' &&
+    const prior=old?.status==='blocked' && old.id===id && old.requested===requested &&
       !seenIds.has(id) && claims.get(id)?.size===1 && claims.get(id).has(receipt);
+    const media=!!parentBlob&&prior&&old.preflightVersion===2&&old.reason==='常见消费品不自动发布，请复核选题' &&
+      old.blob===parentBlob && originals.get('submissions/'+requested+'/'+id+'.json')===parentBlob;
+    if(parentBlob&&!media){
+      const done=await read(path.join(dir,'rechecks',id+'.json')).catch(e=>{if(e.code!=='ENOENT')throw e});
+      if(done?.blob===blob&&done.previous?.blob===parentBlob)out.unchanged++;
+      else out.blocked.push({id,reason:'补图原件、预检状态或资格不符'});
+      continue;
+    }
+    const retry=media||(!parentBlob&&prior&&!old.preflightVersion&&old.blob===blob&&
+      old.reason==='快讯仅限已发生的技术发布会或演示');
     if(old?.blob===blob&&!retry){out.unchanged++;continue}
     if(old&&!retry){out.blocked.push({id,reason:'已登记的原件不能覆盖'});continue}
     if(retry)receipt=path.join(await ensure(root,'data/queue/receipts/'+requested+'/rechecks'),id+'.json');
     const row={id,requested,date,blob,ref,preflightVersion:2};
-    if(retry)row.previous={ref:old.ref,reason:old.reason};
+    if(retry)row.previous={ref:old.ref,reason:old.reason,...(media?{blob:parentBlob}:{})};
     let raw,draft;
     try{
       check(type==='blob'&&mode==='100644'&&Number(bytes)>1&&Number(bytes)<=98304,'只接收普通 JSON 文件，最大 96 KiB');
@@ -108,7 +144,11 @@ export async function receive({root=home,day=today(),required=false}={}){
       });
       check(draft?.id===id&&!Array.isArray(draft),'文件名与 ID 不一致');
       check(!seenIds.has(id)&&(!claims.has(id)||retry),'ID 已登记、已退件或暂缓');
-      if(retry)check(draft.channel==='flash','仅复核发布演示预检误拦');
+      if(media){
+        const priorRaw=await git(root,'cat-file','blob',parentBlob);
+        check(digest(priorRaw)===parentBlob,'原稿摘要有变动');
+        checkMediaCorrection(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(priorRaw)),draft);
+      }else if(retry)check(draft.channel==='flash','仅复核发布演示预检误拦');
       check(!Object.keys(draft).some(k=>/^(_|grade$|tier$|policy$|locales$|review|bypass|override|force)/i.test(k)),'禁止携带评级、豁免或补丁');
       check(draft.channel==='classic'||draft.occurredAt<=day,'事件尚未发生');
       checkDraft(draft,date,cfg);

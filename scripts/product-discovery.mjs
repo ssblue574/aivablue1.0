@@ -73,6 +73,15 @@ function family(title) {
   return tidy(title).replace(/\s*[(（].*$/,'').replace(/\s+(?:us|uk|eu) plug$/,'')
     .replace(/\b\d+\s?(?:gb|tb)\b/gi,'').replace(/\s+/g,' ').trim();
 }
+// A specialist dive computer is a depth/time instrument. A generic wearable,
+// phone, PC or a name alone does not qualify, even with a sports suffix.
+export function depthInstrument(x) {
+  const category=tidy(x.category),name=tidy(x.name);
+  return /^(?:智能)?(?:专业)?(?:水肺)?潜水电脑(?:表)?$/.test(category) &&
+    /潜水电脑(?:表)?$/.test(name) && !commodity.test(name) && !computers.test(name) &&
+    !/手机|手表|平板|台式机|笔记本|\bpc\b/i.test(name) &&
+    /深度传感器|水深传感器/.test(x.smartFeature) && /水深|潜水时间|潜水记录/.test(x.smartFeature);
+}
 export function discoveryOf(x) {
   const o=originOf(x);
   const title=tidy(x.name || x.title || x.model);
@@ -80,7 +89,8 @@ export function discoveryOf(x) {
   const subject=category+' '+title;
   const pathname=publicURL(x.sourceUrl || x.primary)?.pathname??'';
   const regular=commonCategory.test(category) || computers.test(category) || /\/(?:phones|smartphones|laptops|desktops)\/[^/]+\/?$/i.test(pathname)
-    || (!specialist.test(subject) && (commodity.test(subject) || computers.test(title) || /(?:手机|电脑)$/.test(title)));
+    || (!specialist.test(subject) && (commodity.test(subject) || computers.test(title) ||
+      /(?:手机|电脑)$/.test(title)&&!depthInstrument(x)));
   const use=uses.find(([,re])=>re.test(subject))?.[0] || category || '其他专用工具';
   const series=family(title) || x.id;
   const reason=regular?'常见消费品，退出自动派稿':!o.code?'品牌来源待核，未计海外':

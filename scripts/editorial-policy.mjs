@@ -265,6 +265,8 @@ export async function verifyEditorial(x, day, read, cfg) {
     await page(x.sourceUrl);
     const smartText = (await page(x.smartSourceUrl)).text;
     ensure(matches(smartText) && capability.test(smartText), '智能能力依据未见对应型号和技术描述');
+    if (/潜水电脑/.test(x.category)) ensure(/深度传感器|水深传感器/.test(smartText)&&
+      /潜水记录|潜水日志|潜水模式/.test(smartText),'缺该型号专用水深感知及记录依据');
     const quote = await page(x.chinaPrice.sourceUrl);
     const priceText = quote.text.normalize('NFKC');
     const dynamic = offerPage((await read(x.chinaPrice.sourceUrl)).finalUrl);

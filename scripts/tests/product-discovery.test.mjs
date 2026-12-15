@@ -25,6 +25,15 @@ test('当前配置国货四成、海外六成，海量海外高分选题也留�
   assert.equal(discoveryOf(lead(1,'DJI',{name:'电脑双屏切换器'})).regular,false);
 });
 
+test('水深记录仪按功能识别，电脑、普通穿戴或只在名称上冒用不能放行',()=>{
+  const device={name:'品牌 X10 智能潜水电脑',category:'智能潜水电脑',smartFeature:'深度传感器自动跟踪水深并保存潜水记录'};
+  assert.equal(discoveryOf(device).regular,false);
+  for(const change of [{smartFeature:''},{category:'电脑'},{name:'家用电脑'},{name:'手机专用潜水电脑'},
+    {sourceUrl:'https://shop.example.org/laptops/computer/'},{name:'智能手表 潜水电脑'},{category:'智能手表'}]){
+    assert.equal(discoveryOf({...device,...change}).regular,true);
+  }
+});
+
 test('top up the missing origin only and never deduct or oscillate after rounding',()=>{
   const plan=(china,overseas,unknown=0)=>balance({china,overseas,unknown},10,{maxChinaShare:0.4});
   assert.deepEqual(plan(0,0).target,{china:4,overseas:6});
