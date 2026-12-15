@@ -1,0 +1,94 @@
+{
+  "id": "classic-nist4-planck-measurement-20160621",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "天平上拿走砝码，为什么还要再测一次？",
+  "gist": "NIST-4 先用通电线圈托住砝码，再让空载线圈在磁场里运动。两次测量放在一起，才绕开了最难量准的两个数。",
+  "source": "美国国家标准与技术研究院、英国国家物理实验室",
+  "sourceUrl": "https://www.nist.gov/news-events/news/2016/06/nists-newest-watt-balance-brings-world-one-step-closer-new-kilogram",
+  "verifiedSources": [
+    "https://www.nist.gov/news-events/news/2016/06/nists-newest-watt-balance-brings-world-one-step-closer-new-kilogram",
+    "https://www.nist.gov/si-redefinition/kilogram/kilogram-kibble-balance",
+    "https://www.npl.co.uk/resources/the-si-units/kilogram",
+    "https://www.nist.gov/image/nist4wattbalancejpg"
+  ],
+  "occurredAt": "2016-06-21",
+  "category": "精密计量",
+  "risk": "十亿分之三十四指当次测量的相对不确定度，不能视为任何称量场景的误差上限。",
+  "gap": "取 NIST 公布首次测量结果的日期，千克新定义于 2019 年才生效。",
+  "image": null,
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/styles/480_x_480_limit/public/images/photogallery/nist_4_watt_balance.jpg.webp?itok=PYfLwI_K",
+  "coverArchiveUrl": "https://www.nist.gov/image/nist4wattbalancejpg",
+  "imageCredit": "J. L. Lee / NIST，NIST-4 瓦特天平，图号 16PML013，依 NIST 公开资料复用条款署名。",
+  "imageLicenseUrl": "https://www.nist.gov/copyrights-disclaimers",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "NIST-4 · 基布尔天平",
+    "opening": "把一只标准砝码放上天平，等它平衡，记下读数。接着取下砝码、关掉电流，还要让秤里的线圈走一段路。这一趟空行程，恰好能补上第一次称量缺少的信息。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先拿已知质量去测一个常数",
+        "body": "2016 年 6 月 21 日，美国国家标准与技术研究院公布了 NIST-4 瓦特天平第一次测量普朗克常数的结果，相对不确定度为十亿分之三十四。当时千克的定义仍依赖一件实物。要让各地实验室将来都能靠同一个常数复现质量单位，先得把常数量准。",
+        "facts": [
+          {
+            "label": "设备",
+            "value": "NIST-4 瓦特天平"
+          },
+          {
+            "label": "相对不确定度",
+            "value": "十亿分之三十四"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "电流多大才托得住",
+        "body": "线圈放在磁场里，通入电流就能产生力。实验人员调节电流，让电磁力恰好平衡砝码受到的重力。电流可以精确测量，可要从它算出这股力，还得知道线圈所处的磁场有多强，以及有多长的导线实际参与产生这股力。",
+        "facts": [
+          {
+            "label": "平衡对象",
+            "value": "电磁力与重力"
+          },
+          {
+            "label": "称量时记录",
+            "value": "线圈电流"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "让同一只线圈发电",
+        "body": "取下砝码，切断外加电流，再让线圈以受控速度穿过磁场，线圈两端就会出现感应电压。用激光干涉仪量出运动速度，再测电压，两者的比值就给出了刚才需要的磁场强度与有效导线长度的乘积。这样便不用分别去量这两个数。",
+        "facts": [
+          {
+            "label": "运动时记录",
+            "value": "感应电压"
+          },
+          {
+            "label": "测速工具",
+            "value": "激光干涉仪"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "把计算方向倒过来",
+        "body": "2019 年 5 月 20 日，国际单位制修订生效，普朗克常数的数值固定下来。如今，实验室可以用这类基布尔天平从电学测量反推质量。不过同一件砝码换个地方，受到的重力也会变化，实验人员仍得用重力仪测出天平所在地的重力加速度。",
+        "facts": [
+          {
+            "label": "新定义生效",
+            "value": "2019 年 5 月 20 日"
+          },
+          {
+            "label": "现场测量",
+            "value": "当地重力加速度"
+          }
+        ]
+      }
+    ]
+  }
+}
