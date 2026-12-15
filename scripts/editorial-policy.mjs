@@ -249,6 +249,17 @@ function mainlandPrice(text,value) {
       /人民币|CNY|RMB|中国大陆|售价|价格|购买|加购|\d\s*元/i.test(s));
 }
 
+// A worked demonstration accompanying the release of a specific version
+// must identify the example, executed steps and its actual output. A generic
+// "demo" link, planned session, user testimonial or release note is not enough.
+export function completedShowcase(text){
+  if(!text || /公開予定|実施予定|開催予定|予告編|デモ.{0,25}(?:開催します|実施します|中止|延期|実施せず)/i.test(text))return false;
+  const released=/(?:正式版|新バージョン|バージョン)\s*v?\d+(?:\.\d+){1,3}[^。！？]{0,140}(?:公開|リリース)しました。/i.test(text);
+  const record=/(?:デモの記録|実演の記録|操作の記録)/.test(text);
+  const worked=/デモ[：:].{1,95}(?:構築|作成|実装|生成|変換).{1,1200}(?:完了させました|実装しました|生成しました|変換しました|構築しました)/.test(text);
+  return released&&record&&worked;
+}
+
 export async function verifyEditorial(x, day, read, cfg) {
   if (!applies(x,day,cfg)) return;
   assertEditorial(x,day,cfg);
@@ -296,7 +307,8 @@ export async function verifyEditorial(x, day, read, cfg) {
     const localizedDemo=/시연회.{0,35}(?:개최했다|열었다|마쳤다)|시연했다|(?:Live-Demo|Produktpräsentation).{0,45}(?:fand statt|wurde gezeigt)|(?:präsentierte|zeigte).{0,60}(?:Live-Demo|Produktpräsentation)|デモ動画を公開しました|公開デモを実施しました|presented a live demonstration/i;
     const planned=/개최 예정|열릴 예정|wird .{0,50}(?:präsentieren|stattfinden)|公開予定|開催予告|will (?:launch|present)|upcoming (?:keynote|launch event)/i;
     const intro=eventPage.text.slice(0,300);
-    ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)) &&
+    ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)||
+      completedShowcase(eventPage.text)) &&
       !future.test(intro)&&!planned.test(intro)&&!preview.test(intro), '原文未核实已举行的技术发布会或演示');
     if (x.video) {
       const video = await page(x.video.url);

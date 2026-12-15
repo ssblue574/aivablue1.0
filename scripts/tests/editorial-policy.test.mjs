@@ -1,12 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { assertEditorial, assertReceipt, editorialFields, signalsFor } from '../editorial-policy.mjs';
+import { assertEditorial, assertReceipt, editorialFields, signalsFor, completedShowcase } from '../editorial-policy.mjs';
 import { checkDraft } from '../stage-reserve.mjs';
 import { sources } from '../verify-content.mjs';
 
 const day = '2026-12-14', old = '2026-12-13';
 const cfg = {editorialPolicy:{activeFrom:day}};
+test('软件发布实作记录须同时有正式版本、具体演示记录与已完成的输出，排除单独更新或预告',()=>{
+  const contents=['正式版1.0をオープンソースで公開しました。','デモ：サンプルを構築する','デモの記録から','設定の生成を完了させました。'];
+  assert.ok(completedShowcase(contents.join(' ')));
+  for(const skip of contents)assert.ok(!completedShowcase(contents.filter(c=>c!==skip).join(' ')));
+  for(const suffix of ['デモは実施予定','延期したデモは開催予定','デモを開催します','予告編'])
+    assert.ok(!completedShowcase(contents.join(' ')+suffix));
+});
 const price = 'https://store.fixture.cn/buy/ax12', official = 'https://maker.fixture.org/products/ax12';
 const event = 'https://maker.fixture.org/events/winter', watch = 'https://www.youtube.com/watch?v=abcdefghijk';
 const press = 'https://journal.fixture.net/ax12', review = 'https://reports.fixture.cn/ax12';
