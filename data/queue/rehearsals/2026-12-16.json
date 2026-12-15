@@ -14,7 +14,7 @@
       "passed": 15
     },
     "flash": {
-      "eligible": 0,
+      "eligible": 2,
       "passed": 0
     },
     "classic": {
@@ -24,9 +24,11 @@
   },
   "hashes": {
     "classic-akashi-kaikyo-span-19950117": "1489cfb713a3eb16155604038c53f5ee3d70c3ad8ae359d935f9def8080caa22",
+    "flash-ondo-trackpad-numpad-20261215": "7b786b2eba7baddbb3f872104a22f8fa0338c15200dbca4222c98edcb23d8c7e",
     "intel-apple-intelligence-mainland-rollout-20261214": "d970c99b20f39d765d71e80f3bcd033eedcda703ad3cbb30628cd4c62b8e8fcb",
     "startup-ashirase-indoorflow-web-20261125": "2ccad8388b734232b73ba3e98f2cb3a5c675b917c691e406c11c725cf60f0628",
     "classic-alma-antenna-transporter-2009": "5668cfdbf87779328878f2326df254a3dff7af15b05045d6e67e164460ebbc85",
+    "flash-text-to-voice-studio-subtitles-20261214": "3ee4e9b1bd0fb8f2c8f4f6851569b9e5fea1e5a9351722aa8d8d6433365c5bfd",
     "intel-bq-meeting-desktop-sync-20261214": "ed69b56705c37679a3a619eb5614846e726825a32351173599491d1b1b68142c",
     "startup-aydi-orth-daltex-20261109": "f9e2750e60ef407c78e5dbfc44c351958b4aa3ca095c1e2d12e7ad6f70d5c85b",
     "classic-embudo-streamgage-1889": "11f93351b78010ec515cbd6a430fe701e420a6b3fbae8d18b42d05bfa3bd6f27",
@@ -81,6 +83,20 @@
     "classic-xiaomi-mi-band-20140722": "c31126a91ce53c6414af82c84320f8b5c2fca585639973440803b1c064a49c95"
   },
   "failed": [
+    {
+      "id": "flash-ondo-trackpad-numpad-20261215",
+      "channel": "flash",
+      "file": "2026-12-16-flash-ondo-trackpad-numpad-20261215.json",
+      "passed": false,
+      "reason": "flash-ondo-trackpad-numpad-20261215 预告或测试版本不能当正式发布，公开演示须说明实际限制"
+    },
+    {
+      "id": "flash-text-to-voice-studio-subtitles-20261214",
+      "channel": "flash",
+      "file": "2026-12-16-flash-text-to-voice-studio-subtitles-20261214.json",
+      "passed": false,
+      "reason": "flash-text-to-voice-studio-subtitles-20261214 演示片源不可读"
+    },
     {
       "id": "startup-modern-industrials-seed-20261119",
       "channel": "startup",
@@ -159,6 +175,6 @@
     "classic-sydney-opera-shells-1962",
     "classic-xiaomi-mi-band-20140722"
   ],
-  "checkedAt": "2026-12-15T12:58:16.388Z",
-  "run": "49544709234"
+  "checkedAt": "2026-12-15T14:09:33.342Z",
+  "run": "49558519822"
 }
