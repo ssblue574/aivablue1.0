@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 0,
-      "review": 132,
+      "review": 140,
       "blocked": 0,
       "deferred": 0
     }
@@ -5167,6 +5167,42 @@
       }
     },
     {
+      "id": "331edc8effc0c0ba",
+      "file": "repairs/331edc8effc0c0ba/shelly-single-usd.json",
+      "blob": "0b24068a5ebcc90447100b19844c14b08db04792",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "price",
+        "note": "2026-12-15 美国官方商城白色单件标价 84.99 美元，页面显示 In stock。按单件商城价核验，不采用多件装单价。"
+      },
+      "evidence": {
+        "url": "https://us.shelly.com/products/shelly-presence-gen4-list",
+        "quote": "Single 1 pc $84.99 / pc"
+      }
+    },
+    {
+      "id": "331edc8effc0c0ba",
+      "file": "repairs/331edc8effc0c0ba/shelly-white-us.json",
+      "blob": "f7a10e71d994bb4587deb46375a20dd91c81d5d9",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "Shelly 美国直营页显示白色单件已选、库存可用并可加入购物车。官方知识库 https://kb.shelly.cloud/knowledge-base/shelly-presence-gen4 将 Presence Gen4 对应到 S4SN-0U61X。请复核美国单件链接。"
+      },
+      "evidence": {
+        "url": "https://us.shelly.com/products/shelly-presence-gen4-list",
+        "quote": "Add to cart - $84.99"
+      }
+    },
+    {
       "id": "510e035976999f0c",
       "file": "repairs/510e035976999f0c/redmi-official.json",
       "blob": "e9ff04fd496248c7e072aea10c58758c047e659b",
@@ -5182,6 +5218,24 @@
       "evidence": {
         "url": "https://www.mi.com/shop/buy/detail?product_id=25768",
         "quote": "REDMI手环 4"
+      }
+    },
+    {
+      "id": "675562778f44066c",
+      "file": "repairs/675562778f44066c/zu-fifty-payload.json",
+      "blob": "9203948d060835890281e2fc352c9abcd85d10a5",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "节卡 JAKA Zu50 产品参数表列明额定负载 50 千克、机身重量 160 千克、臂展 2100 毫米、重复定位精度 ±0.05 毫米、六轴、防护等级 IP65。"
+      },
+      "evidence": {
+        "url": "https://www.jaka.com/zh/productDetails/JAKA%20Zu50",
+        "quote": "额定负载 50 kg"
       }
     },
     {
@@ -5236,6 +5290,60 @@
       "evidence": {
         "url": "https://www.honor.com/cn/m/product/10086869344162.html",
         "quote": "¥299 荣耀Earbuds S3 白色"
+      }
+    },
+    {
+      "id": "6cd5b6e51936a442",
+      "file": "repairs/6cd5b6e51936a442/farmdroid-field-width.json",
+      "blob": "3cc2f3eb60f22287e007c930b240a044005d9408",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "specs",
+        "note": "FD60 轮距 4.60 至 6.70 米，最大作业宽度 6.75 米，单次最多覆盖 20 行，最小行距 25 厘米，电池容量 23.5 千瓦时。具体配置由当地合作方按田块确认。"
+      },
+      "evidence": {
+        "url": "https://farmdroid.com/products/farmdroid-fd60/",
+        "quote": "Wheel spacing adjusts from 4.60 m up to 6.70 m, and working width goes up to 6.75 m."
+      }
+    },
+    {
+      "id": "6cd5b6e51936a442",
+      "file": "repairs/6cd5b6e51936a442/farmdroid-seed-map.json",
+      "blob": "5c8a11d63f338f379e459f61abfb5d282c32057d",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "FD60 可自主播种，用 RTK GPS 记录每粒种子的位置，再按播种坐标执行株间与行间机械除草。"
+      },
+      "evidence": {
+        "url": "https://farmdroid.com/products/farmdroid-fd60/",
+        "quote": "It records the exact position of every seed with RTK GPS, then returns to those coordinates to weed."
+      }
+    },
+    {
+      "id": "6fec827d8de73777",
+      "file": "repairs/6fec827d8de73777/proscan-soil-mapping.json",
+      "blob": "02f0e5be8ac43e389e6d94138756f38e9b51573e",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "ProScan 测量土壤贯入阻力以识别压实问题，绘制土壤酸碱度差异图，并可据此制定变量施石灰方案。"
+      },
+      "evidence": {
+        "url": "https://www.veristech.com/proscan",
+        "quote": "ProScan™ assists farmers in managing soil compaction by using sensors to measure penetration resistance"
       }
     },
     {
@@ -6193,6 +6301,42 @@
       "evidence": {
         "url": "https://www.apple.com.cn/shop/buy-iphone/iphone-18-pro/mjyd4ch/a",
         "quote": "勃艮第酒红色 RMB 12,999"
+      }
+    },
+    {
+      "id": "e0845c7fd5786447",
+      "file": "repairs/e0845c7fd5786447/hub-canada-cad.json",
+      "blob": "a47f6a2e4d0d3ea4bd303e29e9964a4ed859d85e",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "price",
+        "note": "2026-12-15 SwitchBot 加拿大直营店 Hub 4 标价 149.98 加元，数量一件的预估总计与标价一致，仅作加拿大商城价。"
+      },
+      "evidence": {
+        "url": "https://ca.switch-bot.com/products/switchbot-hub-4",
+        "quote": "CA$149.98"
+      }
+    },
+    {
+      "id": "e0845c7fd5786447",
+      "file": "repairs/e0845c7fd5786447/hub-canada-store.json",
+      "blob": "b0686a567d1c2ed11ee0f03f615c0d3b755070c4",
+      "ref": "fbf59b0e7e3b0ed005dd74252c15467a55971f5c",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "purchaseLinks",
+        "note": "SwitchBot 加拿大直营 Hub 4 商品页显示单件小计及加入购物车按钮，请复核加拿大渠道和当地配送范围。"
+      },
+      "evidence": {
+        "url": "https://ca.switch-bot.com/products/switchbot-hub-4",
+        "quote": "Add to Cart"
       }
     },
     {
