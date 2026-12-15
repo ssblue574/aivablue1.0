@@ -1,0 +1,28 @@
+{
+  "id": "flash-jinbay-gendrawer-steel-demos-20261214",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Jinbay GenDrawer 钢结构和钣金工作流公开演示",
+  "occurredAt": "2026-12-14",
+  "source": "Jinbay（ジンベイ）经 PR TIMES 发布",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000170.000143568.html",
+  "title": "Jinbay 发布钢构与钣金图纸 AI 演示：先对孔位，再决定能不能下料",
+  "lead": "日本 Jinbay 于 12 月 14 日公开了 GenDrawer 的四段操作演示、输入样例和输出文件。这是既有工具的新演示，不是软件首次上市，也不是客户产线验收。",
+  "content": "第一组演示把客户原图、工厂自己画的 DXF 和部件明细摆在一起核对。厂商在虚构样例里有意让四个孔的位置偏移，工具把原图与作图数据叠起来，指出两者最大相差十毫米。标注与尺寸由系统识读，坐标等量值按程序计算；人工确认后才生成一份带依据的核对报告。\n\n第二组演示从扫描图纸读取尺寸，按这些尺寸计算坐标，输出可以继续编辑的 DXF。原扫描图可和生成图叠加检查，读不准的部分标为待确认。Jinbay 同日开放的输入和输出样例都是为演示准备的，不是客户图纸。此前该工具已在十二月初推出，新资料是为了展示两种具体工作方式。",
+  "insight": "对下料或钣金厂，演示值得看的是错在哪里、谁负责最终放行。样例可以复核步骤，不能拿来当真实生产的准确率保证，也不能替代工厂原有的图纸签核。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/143568/170/143568-170-09a51650442f7bf3b145e09569675699-2400x1260.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+  "imageCredit": "Jinbay（ジンベイ）供图，经 PR TIMES 分发，GenDrawer 12月14日官方演示素材；仅用于无偿新闻报道。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+  "eventSourceUrl": "https://prtimes.jp/main/html/rd/p/000000170.000143568.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000170.000143568.html",
+    "https://jinbay.co.jp/gendrawer/usecase/steel-plate-drafting-check",
+    "https://jinbay.co.jp/gendrawer/usecase/pdf-to-cad",
+    "https://jinbay.co.jp/news/20261202",
+    "https://news.dellows.jp/1654861/"
+  ]
+}
