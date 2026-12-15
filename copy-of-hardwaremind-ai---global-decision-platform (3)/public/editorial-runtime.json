@@ -15363,6 +15363,134 @@
   ],
   "articles": [
     {
+      "id": "flash-lidar-to-cad-room-overlay-20261215",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Mateusz Bochyński · LiDAR to CAD",
+      "sourceUrl": "https://github.com/Bochyn/LiDAR-to-CAD/releases/tag/v1.0.0",
+      "locales": {
+        "zh": {
+          "title": "LiDAR to CAD 发布交互演示，拖动滑块就能对照房间扫描和模型",
+          "lead": "北京时间 12 月 15 日，Mateusz Bochyński 随 LiDAR to CAD 1.0 公开两套建模技术演示。一个样例只有一间房，另一个把两间房连起来。用户可以在浏览器里查看墙面、门窗和插座的测量依据。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "以窗户为例，先旋转房间找到开口，再切到叠加视图，拖动滑块让原始扫描与拟合的墙面逐渐重合。点中窗户，旁边会显示对应参考图、开口尺寸和窗台高度。单间样例共设六个可查看的细节。双间样例还允许切换房间，分别查看面积和体积。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两套公开样例使用虚构数据，下载后可离线查看。工具能自动拟合矩形单间，连通户型仍需依据扫描描出共用墙，斜墙也可能需要单独建模。做定制家具前，仍要回到现场复核关键尺寸。"
+            }
+          ],
+          "insight": "验收这样的模型时，可以先挑门洞、窗台或两间房的公共墙，看图纸上的尺寸能否追溯到对应照片和扫描点。"
+        }
+      },
+      "image": "/images/cards/flash-lidar-to-cad-room-overlay-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/Bochyn/LiDAR-to-CAD/7263e32a36567cbd6e8182d7994d293477dd7a71/docs/scan-review.png",
+      "imageCredit": "© 2026 Mateusz Bochyński，LiDAR to CAD 虚拟房间示范界面，MIT 许可，原图转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/Bochyn/LiDAR-to-CAD/7263e32a36567cbd6e8182d7994d293477dd7a71/LICENSE",
+      "launch": true,
+      "eventName": "Mateusz Bochyński 发布 LiDAR to CAD 1.0 和两套交互式建模演示",
+      "eventSourceUrl": "https://github.com/Bochyn/LiDAR-to-CAD/releases/tag/v1.0.0",
+      "verifiedSources": [
+        "https://github.com/Bochyn/LiDAR-to-CAD/releases/tag/v1.0.0",
+        "https://raw.githubusercontent.com/Bochyn/LiDAR-to-CAD/7263e32a36567cbd6e8182d7994d293477dd7a71/README.md",
+        "https://mateuszbochynski.com/en/blog/iphone-lidar-to-rhino-apartment-model"
+      ],
+      "admittedOn": "2026-12-15"
+    },
+    {
+      "id": "flash-lighter-context-compress-20261214",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "Lighter 开发团队",
+      "sourceUrl": "https://github.com/416rehman/Lighter/releases/tag/v1.0.0",
+      "locales": {
+        "zh": {
+          "title": "Lighter 1.0 演示右键压缩视频，文件处理留在本机",
+          "lead": "12 月 14 日，Lighter 团队发布 1.0 版，并用一段 Windows 技术演示说明如何在本地压缩视频。用户可以直接在文件资源管理器里选中素材，从右键菜单调用本地处理工具。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示从选中一段视频开始。右键菜单里出现 Make Lighter，用户由此进入压缩流程，省去先找网页、再上传视频的步骤。项目另提供优化面板和批量处理界面，照片、音频和 PDF 也能在同一套工具中处理。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次动图展示的是 Windows 文件资源管理器。团队另外提供了 macOS 和 Linux 版本，前者通过 Finder 服务调用，后者取决于所用的文件管理器。示例无法说明所有片源能压到多小，也没有给出跨设备的处理速度对比。"
+            }
+          ],
+          "insight": "交付素材前，可先用一小段包含快速运动和细小字幕的片段试压，放大核对边缘和文字，再选择适合整批文件的设置。"
+        }
+      },
+      "image": "/images/cards/flash-lighter-context-compress-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/416rehman/Lighter/d51d2f6a3c0baf883a79cf508de0959ed91a099c/docs/screenshots/optimize.png",
+      "imageCredit": "© 2026 The Lighter Authors，Lighter 优化面板，MIT 许可，原图转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/416rehman/Lighter/d51d2f6a3c0baf883a79cf508de0959ed91a099c/LICENSE-MIT",
+      "launch": true,
+      "eventName": "Lighter 1.0 桌面软件发布与文件管理器右键操作演示",
+      "eventSourceUrl": "https://github.com/416rehman/Lighter/releases/tag/v1.0.0",
+      "verifiedSources": [
+        "https://github.com/416rehman/Lighter/releases/tag/v1.0.0",
+        "https://raw.githubusercontent.com/416rehman/Lighter/d51d2f6a3c0baf883a79cf508de0959ed91a099c/README.md"
+      ],
+      "admittedOn": "2026-12-15"
+    },
+    {
+      "id": "flash-opensky-voice-shopping-20261215",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Saad Kamal 与 Opensky 项目组",
+      "sourceUrl": "https://github.com/saadkamal/opensky/releases/tag/v0.6.0",
+      "locales": {
+        "zh": {
+          "title": "Opensky 演示语音逛网店，从找商品到加购物车用了三步",
+          "lead": "12 月 15 日，Saad Kamal 发布 Opensky 0.6.0，并在当天公开一段 Linux 桌面操作演示。用户说出想找的型号和颜色，软件在网页上找到对应商品，还能接着处理“看看评价”这样的追问。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示里，开发者先让软件在指定商店找一台粉色拍立得，打开评价，再发出加入购物车的指令。画面止于购物车，未展示支付。作者在项目说明里交代，原操作用时 73 秒，公开的 33 秒版本剪掉了等待时间，并另加配音和音乐。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这段跨页面操作使用了在线模型。新版同时支持另一种用法，利用本地 Whisper 识别内置口令。像向下滚动这样的简单动作，可以直接交给系统执行，无需向视觉模型发送屏幕截图。两种任务所需的权限和网络条件有差别。"
+            }
+          ],
+          "insight": "判断桌面助手是否省事，可以分别记录说完口令到页面响应的时间，以及多轮操作中需要手动纠错的次数。剪辑后的片长无法回答这两个问题。"
+        }
+      },
+      "image": "/images/cards/flash-opensky-voice-shopping-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/saadkamal/opensky/e98cfb50917bc0d1ec8093d3c30edcebd63d2007/docs/screenshots/command.png",
+      "imageCredit": "© 2026 Saad Kamal and Opensky contributors，Opensky 指令栏界面，MIT 许可，原图转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/saadkamal/opensky/e98cfb50917bc0d1ec8093d3c30edcebd63d2007/LICENSE",
+      "launch": true,
+      "eventName": "Opensky 0.6.0 桌面语音控制软件发布及 Linux 购物操作演示",
+      "eventSourceUrl": "https://saadkamal.github.io/opensky/",
+      "video": {
+        "url": "https://saadkamal.github.io/opensky/",
+        "title": "Shopping by voice with Opensky on Linux",
+        "source": "Saad Kamal · Opensky",
+        "occurredAt": "2026-12-15"
+      },
+      "verifiedSources": [
+        "https://github.com/saadkamal/opensky/releases/tag/v0.6.0",
+        "https://raw.githubusercontent.com/saadkamal/opensky/e98cfb50917bc0d1ec8093d3c30edcebd63d2007/README.md",
+        "https://saadkamal.github.io/opensky/"
+      ],
+      "admittedOn": "2026-12-15"
+    },
+    {
       "id": "intel-atec-hong-kong-trail-20261213",
       "channel": "intel",
       "kind": "headline",

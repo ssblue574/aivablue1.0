@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-15",
   "summary": {
-    "total": 463,
-    "uniqueIds": 443,
-    "withGaps": 312,
+    "total": 466,
+    "uniqueIds": 446,
+    "withGaps": 314,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 4,
+      "video": 6,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -98,6 +98,17 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 25,
+      "withGaps": 11,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 6,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 89,
       "withGaps": 51,
@@ -110,17 +121,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 22,
-      "withGaps": 9,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 4,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -4354,6 +4354,22 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-lidar-to-cad-room-overlay-20261215",
+      "channel": "flash",
+      "title": "LiDAR to CAD 发布交互演示，拖动滑块就能对照房间扫描和模型",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-lighter-context-compress-20261214",
+      "channel": "flash",
+      "title": "Lighter 1.0 演示右键压缩视频，文件处理留在本机",
+      "missing": [
+        "video"
       ]
     },
     {

@@ -50,22 +50,22 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 14,
       "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
-      "waiting": 0,
-      "stalled": 0,
+      "admitted": 7,
+      "gap": 3,
+      "waiting": 1,
+      "stalled": 1,
       "visible": 0,
-      "pendingRelease": 4,
+      "pendingRelease": 7,
       "openTopics": 6,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 3,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -135,12 +135,15 @@
         "intel-toray-polysulfone-fiber-spinning-20261214",
         "intel-umiaile-saga-seafloor-20261214",
         "intel-vay-austin-remote-delivery-20261214",
+        "startup-ashirase-indoorflow-web-20261125",
         "startup-aydi-orth-daltex-20261109",
         "startup-diraq-chips-award-20261124",
         "startup-energee-series-b-farm-supply-20261204",
         "startup-fishpass-mekong-field-20261207",
         "startup-flights-rakusoku-series-a-20261214",
         "startup-giga-energy-gigabase-20261209",
+        "startup-nearhuman-mdp-access-20261209",
+        "startup-payhawk-series-c-20261118",
         "startup-planet-savers-dac-20261120",
         "startup-redcliff-asteria-robotics-20261127",
         "startup-second-heart-steplife-seed-20261113",
@@ -152,13 +155,9 @@
         "intel-rocketlab-electron-102-observation-20261215",
         "startup-modern-industrials-seed-20261119"
       ],
-      "untested": [
-        "startup-ashirase-indoorflow-web-20261125",
-        "startup-nearhuman-mdp-access-20261209",
-        "startup-payhawk-series-c-20261118"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-15T05:26:22.009Z",
+    "checkedAt": "2026-12-15T07:23:39.766Z",
     "eligibleIds": [
       "classic-akashi-kaikyo-span-19950117",
       "classic-alma-antenna-transporter-2009",
@@ -213,9 +212,11 @@
       "startup-terracemile-oisix-eggplant-20261201"
     ],
     "skipped": [],
-    "stalledIds": []
+    "stalledIds": [
+      "flash-cpp-motion-guide-alpine-20261214"
+    ]
   },
-  "uniqueAdmitted": 74,
+  "uniqueAdmitted": 77,
   "totalAdmitted": 54,
   "lines": {
     "科技": {
@@ -302,12 +303,13 @@
     }
   },
   "flash": {
-    "admitted": 4,
+    "admitted": 7,
     "target": 10,
     "videoIds": [
-      "flash-jinbay-gendrawer-steel-demos-20261214"
+      "flash-jinbay-gendrawer-steel-demos-20261214",
+      "flash-opensky-voice-shopping-20261215"
     ],
-    "withVideo": 1,
+    "withVideo": 2,
     "liveVideoIds": null,
     "videoGap": 0
   },
@@ -382,7 +384,10 @@
     "flash-ideamans-mtb-build-demo-20261215",
     "flash-jinbay-gendrawer-redline-dxf-20261215",
     "flash-jinbay-gendrawer-steel-demos-20261214",
+    "flash-lidar-to-cad-room-overlay-20261215",
+    "flash-lighter-context-compress-20261214",
     "flash-linkbricks-vivi-blender-unity-demo-20261214",
+    "flash-opensky-voice-shopping-20261215",
     "garmin-descent-x10-cn",
     "garmin-edge-explore-3-cn",
     "intel-atec-hong-kong-trail-20261213",
@@ -459,7 +464,10 @@
     "flash-ideamans-mtb-build-demo-20261215",
     "flash-jinbay-gendrawer-redline-dxf-20261215",
     "flash-jinbay-gendrawer-steel-demos-20261214",
+    "flash-lidar-to-cad-room-overlay-20261215",
+    "flash-lighter-context-compress-20261214",
     "flash-linkbricks-vivi-blender-unity-demo-20261214",
+    "flash-opensky-voice-shopping-20261215",
     "garmin-descent-x10-cn",
     "garmin-edge-explore-3-cn",
     "intel-atec-hong-kong-trail-20261213",
@@ -500,7 +508,9 @@
     "startup-sunrise-robotics-series-a-20261201",
     "startup-zippar-fukushima-trial-20261116"
   ],
-  "waitingIds": [],
+  "waitingIds": [
+    "flash-cpp-motion-guide-alpine-20261214"
+  ],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
     "honor-600-pro-cn",

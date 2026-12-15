@@ -1,0 +1,26 @@
+{
+  "id": "flash-lidar-to-cad-room-overlay-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "source": "Mateusz Bochyński · LiDAR to CAD",
+  "sourceUrl": "https://github.com/Bochyn/LiDAR-to-CAD/releases/tag/v1.0.0",
+  "eventSourceUrl": "https://github.com/Bochyn/LiDAR-to-CAD/releases/tag/v1.0.0",
+  "verifiedSources": [
+    "https://github.com/Bochyn/LiDAR-to-CAD/releases/tag/v1.0.0",
+    "https://raw.githubusercontent.com/Bochyn/LiDAR-to-CAD/7263e32a36567cbd6e8182d7994d293477dd7a71/README.md",
+    "https://mateuszbochynski.com/en/blog/iphone-lidar-to-rhino-apartment-model"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/Bochyn/LiDAR-to-CAD/7263e32a36567cbd6e8182d7994d293477dd7a71/docs/scan-review.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/Bochyn/LiDAR-to-CAD/7263e32a36567cbd6e8182d7994d293477dd7a71/LICENSE",
+  "imageCredit": "© 2026 Mateusz Bochyński，LiDAR to CAD 虚拟房间示范界面，MIT 许可，原图转为 WebP。",
+  "title": "LiDAR to CAD 发布交互演示，拖动滑块就能对照房间扫描和模型",
+  "eventName": "Mateusz Bochyński 发布 LiDAR to CAD 1.0 和两套交互式建模演示",
+  "lead": "北京时间 12 月 15 日，Mateusz Bochyński 随 LiDAR to CAD 1.0 公开两套建模技术演示。一个样例只有一间房，另一个把两间房连起来。用户可以在浏览器里查看墙面、门窗和插座的测量依据。",
+  "content": "以窗户为例，先旋转房间找到开口，再切到叠加视图，拖动滑块让原始扫描与拟合的墙面逐渐重合。点中窗户，旁边会显示对应参考图、开口尺寸和窗台高度。单间样例共设六个可查看的细节。双间样例还允许切换房间，分别查看面积和体积。\n\n两套公开样例使用虚构数据，下载后可离线查看。工具能自动拟合矩形单间，连通户型仍需依据扫描描出共用墙，斜墙也可能需要单独建模。做定制家具前，仍要回到现场复核关键尺寸。",
+  "insight": "验收这样的模型时，可以先挑门洞、窗台或两间房的公共墙，看图纸上的尺寸能否追溯到对应照片和扫描点。"
+}
