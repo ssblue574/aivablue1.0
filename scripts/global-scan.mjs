@@ -28,13 +28,22 @@ const notHardware=/终止分拆|创业板|证券|股价|融资|出货量|市占�
 const eventNoise=/融资|市场份额|行业趋势|专访|发布计划|教程|往届|传闻|\b(?:funding|raises?|market share|awards?|lawsuit|rumou?rs?|review|tutorial|how to|forecast|interview|highlights from)\b/i;
 const session=/技术演示|实机演示|开源发布|实测演示|现场演示|发布仪式|開発者会議|実演|시연회|발표회|제품 공개 행사|produktpräsentation|live[- ]demo(?:nstration)?|demo day|launch demo|technical demo|developer keynote|demonstrated .{1,80} (?:at|during) /i;
 const sessionTech=/ソフトウェア|ロボット|センサー|人工知能|소프트웨어|로봇|인공지능|반도체|KI-Modell|Robotik|机器学习|智能体|算法|量子|开发套件|大模型|\b(?:robotic|quantum|processor|semiconductor|framework|artificial intelligence)\b/i;
+// Indices surface sales announcements, invitations and image galleries alongside
+// actual launch coverage. Filter those here, before journalists spend a slot on them.
+const advanceNotice=/即日起报名|将亮相|将登场|时间定了|时间敲定|届时|观看指南|将举行|将召开|将举办|发布会官宣|明[日天晚]|[月日号点]\s*(?:正式)?(?:开启|举行|举办|开幕|召开|见)|[点时]见|開催決定|開催のお知らせ|ご案内|開催します|参加者募集|配信予定|앞두고|예고|개최한다|\b(?:will (?:be |host|hold|present|demonstrate)|to (?:run|host|hold|showcase|present|demonstrate|debut|take place)|announces plans|ahead of|pr[oó]xim[oa]|invitation|inscri[cç][aã]o|akan (?:digelar|meluncur))\b/i;
+const offTopic=/图集|图赏|图说|现场图|组图|相册|被曝|造假|辟谣|传言|倒闭|涉嫌|招股|路演|概念股|股东|复盘|八卦|签约仪式|洽谈会|展台巡礼|证伪|年终盘点|\b(?:photo(?:s| gallery|s from)?|gallery|in pictures|file photos?|press invitation|projections|scandals?|lawsuits?|fraud|rumors?|trailer|fan made)\b/i;
+const localizedSession=/發表會|技術展示|現場展示|成果演示|发布演示|实操演示|直播回放|全程回放|公開デモ|デモ(?:動画|映像|ンストレーション)|リリース.{0,30}実演|출시 행사|시연(?:했다|을)|공개 시연|발표 행사|teknologi diluncurkan|\b(?:demo (?:video|replay)|(?:launch|keynote|livestream) replay|product walkthrough|demonstrated live|demonstrated its|lan[çz]amento ao vivo|d[ée]monstration (?:en direct|publique)|demonstra[çc][aã]o ao vivo|demostraci[oó]n en vivo|evento de (?:lanzamiento|lançamento)|lancement en direct|peluncuran resmi|acara peluncuran|live-präsentation|trình diễn trực tiếp)\b/i;
+const localizedTech=/機器人|軟體|智慧|晶片|生成AI|画像認識|音声認識|業務自動化|開発ツール|開発者|オープンソース|アプリ|機械学習|디바이스|플랫폼|스마트|인공지능|모두의 AI|\b(?:robotique|robotica|rob[oó]tica|rob[oô]s?|logiciel|sistemas?|teknologi|perangkat|intelig[êe]ncia artificial|intelligence artificielle|ia|ki|tecnolog[ií]a|tecnologia|technologie|technologies|platform|kecerdasan buatan|công nghệ)\b/i;
+const specialDevice=/潜水(?:仪|电脑)|(?:GPS|骑行|智能).{0,8}码表|助行|助听|康复手套|外骨骼|智能(?:琴|吉他|拐杖|头盔|魔方|乐器|训练器|眼罩|跳绳|门磁|助理|录音|骑行|呼叫器|宠物|喂食|水质|气象|码表|测距仪)|传感|毫米波雷达|控制终端|录音[卡笔]|翻译[机笔]|点读笔|电子乐器|运动分析仪|水下机器人|气体检测|空气监测|盲人导航|工业网关|机器视觉模块|加速度センサ|認識センサ|測距センサ|姿勢検出|音声認識|距離センサ|ロボットハンド|プロセッサーモジュール|\b(?:exoskeletons?|hearing aids?|assistive devices?|weather stations?|occupancy sensors?|bike computers?|smart instruments?|recorders?|smart pedals?|water monitors?|energy meters?|hubs?|training aids?|lidar)\b/i;
+const smartSignal=/機械学習|姿勢検出|音声認識|ジェスチャー|姿态识别|语音识别|离线识别|ロボットハンド|生物识别|毫米波|脑机接口|助行|外骨骼|助听|自适应|联动控制|自动识别|离线翻译|空间感知|识别传感|\b(?:adaptive|connected|machine learning|lidar)\b/i;
 export function lanes(t,src=''){
   if(useless(t))return [];
-  const out=[], concrete=hardwareItem.test(t);
+  const out=[], concrete=hardwareItem.test(t)||specialDevice.test(t);
+  const inScope=!advanceNotice.test(t)&&!offTopic.test(t);
   if(!upcoming.test(t)&&!common.test(t)&&!/荣耀(?:Magic|WIN|\d{3}系列)|小米\s*\d{2}\s*(?:Pro|系列)|Galaxy S\d+/i.test(t)){
-    if(!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t))&&
-      (launch.test(t)||session.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
-    if(concrete&&focus.test(t)&&!analysisOnly.test(t)&&!notHardware.test(t)&&
+    if(inScope&&!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t)||localizedTech.test(t))&&
+      (launch.test(t)||session.test(t)||localizedSession.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
+    if(inScope&&concrete&&(focus.test(t)||smartSignal.test(t))&&!analysisOnly.test(t)&&!notHardware.test(t)&&
       !/\bIPO\b|港股|A股|回A|港交所|证监|(?:企业|公司|集团)上市|上市(?:计划|(?:最新)?进展|辅导|申请|前夕|后首)|募资|净利|市值|财报|季报|申报稿|开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
       (launchVerb.test(t)||/certificate id:|\b[a-z]{1,12}[- ]?\d{1,5}[a-z]*\b/i.test(t.replace(/20\d\d/g,''))))out.push('product');
   }
@@ -66,6 +75,16 @@ export function classify(row){
   const {title,published}=extract(row.title,row.published);
   const social=row.via==='index'&&/X 官方账号|哔哩哔哩官方账号|YouTube 官方频道|Reddit 硬件社区|小红书/.test(row.source);
   const lanesForItem=lanes(title,row.source).filter(k=>{
+    // A report or replay dated today may still explicitly advertise a future
+    // session or refer to a much older one. Never infer a launch date from it.
+    if(k==='flash'&&published){
+      const today=Date.parse(published);
+      for(const match of title.matchAll(/(?:(20\d\d)年)?(\d{1,2})月(\d{1,2})(?:日|号)/g)){
+        const year=Number(match[1]||published.slice(0,4));
+        const offsets=(match[1]?[0]:[-1,0,1]).map(d=>Date.UTC(year+d,+match[2]-1,+match[3])-today);
+        if(!offsets.some(n=>n>=-2*86400000&&n<=0))return false;
+      }
+    }
     if(k==='flash')return published&&(!social||/官方直播|发布会回放|全程回顾|官方回放|技术演示|official launch|full keynote|product unveiling|official demo/i.test(title));
     if(k==='product')return !/full.stack development|how (we|does)|ways to make money|demos every month/i.test(title)&&
       (!social||/新款|新品|开售|首发|发售|preorder|pre-order|now shipping|now available|unveils? (?:the )?(?:new|first)/i.test(title));
@@ -104,6 +123,23 @@ function clean(href,base){
 }
 export function mainlandOffers(body,base){
   const rows=new Map();
+  if(base==='https://www.waveshare.net/left_column/new.htm'){
+    const page=body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+    for(const item of page.matchAll(/<li\b[^>]*>([\s\S]{1,7000}?)<\/li>/ig)){
+      const block=item[1];
+      const prices=[...block.matchAll(/<span\s+class=["']price["']>\s*[¥￥](\d+(?:\.\d{1,2})?)\s*<\/span>/ig)];
+      const links=[...block.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/ig)].map(x=>x[1]);
+      const model=html(block.match(/<em>([^<]+)<\/em>/i)?.[1]||'');
+      const title=html(block.match(/<h4>([\s\S]+?)<\/h4>/i)?.[1]||'');
+      if(prices.length!==1||!model||!links.length||new Set(links).size!==1||
+         !/^\/shop\/[\w().+-]+\.htm$/i.test(links[0])||useless(title)||common.test(title)||
+         !/识别|传感|机器人|语音|智能|边缘计算|雷达|联动控制|\bAI(?:oT)?\b/i.test(title))continue;
+      const url=clean(links[0],base),value=Number(prices[0][1]);
+      if(!url||!Number.isFinite(value)||value<=0)continue;
+      rows.set(url,{title:title.slice(0,180),model:model.slice(0,86),url,listedCNY:value,published:null});
+    }
+    return [...rows.values()];
+  }
   if(new URL(base).origin!=='https://www.dfrobot.com.cn')return [];
   const page=body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
   for(const block of page.split(/<div\b[^>]*\bclass=["'][^"']*\bproductBlock\b[^"']*["']/i).slice(1)){
@@ -207,10 +243,15 @@ async function scan(){
         if(!items.length)continue;
         if(route.via!=='direct')r.recovered=attempt;
         for(const it of items){
-          if(keep.has(it.url)||it.published&&it.published>day)continue;
+          if(it.published&&it.published>day)continue;
+          // Keep the original discovery date. A dated primary feed can improve
+          // a date-less listing, never refresh an old story to today.
+          const earlier=keep.get(it.url);
+          if(earlier&&(earlier.published||!it.published||route.via==='index'))continue;
           const tags=classify({...it,source:s.name,via:route.via}).lanes;
           if(!tags.length)continue;
-          keep.set(it.url,{...it,source:s.name,region:s.region,via:route.via,firstSeen:day,lanes:tags});r.newLeads++;
+          keep.set(it.url,{...it,source:s.name,region:s.region,via:route.via,firstSeen:earlier?.firstSeen||day,lanes:tags});
+          if(!earlier)r.newLeads++;
         }
         break;
        }catch(e){attempt.status=e.name==='TimeoutError'||e.name==='AbortError'?'timeout':e.code||'unavailable'}
@@ -234,7 +275,7 @@ async function scan(){
   summary.mainlandOffers=offers.length;
   if(ok)await write('mainland-offers',offers);
   if(ok)await write('referrals',[...references.values()].sort((a,b)=>a.url.localeCompare(b.url)));
-  await write('coverage',{...summary,sources:coverage});
+  await write('coverage',{...summary,checkedAt:ok?new Date().toISOString():null,sources:coverage});
   await fs.writeFile(path.join(dir,'README.md'),report(summary,coverage));
   if(!ok)throw Error('全部入口未解析到链接，保留上一次线索结果');
   console.log(JSON.stringify(summary));

@@ -1,5 +1,14 @@
 [
   {
+    "name": "微雪电子大陆新品商城",
+    "region": "CN",
+    "mode": "page",
+    "catalog": "mainland",
+    "url": "https://www.waveshare.net/left_column/new.htm",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
     "name": "DFRobot 中国新品商城",
     "region": "CN",
     "mode": "page",
@@ -271,6 +280,268 @@
     "region": "EU",
     "mode": "feed",
     "url": "https://blog.prusa3d.com/feed/",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "中国大陆传感与工业控制",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(智能 OR 联动 OR 感知) (传感器 OR 工业网关 OR 控制器 OR 监测仪) (上市 OR 开售 OR 元) when:30d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "中国大陆运动训练与辅助",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(外骨骼 OR 运动分析仪 OR 助听 OR 助盲 OR 助行 OR 智能训练器) (开售 OR 首发价 OR 定价 OR 售价) when:30d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "中国大陆创作与智能乐器",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(智能乐器 OR 智能吉他 OR 电子乐器 OR 录音卡 OR 离线翻译) (开售 OR 上市 OR 售价 OR 首发) when:30d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "海外品牌在华智能家居",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(国行 OR 进入中国 OR 中国首发) (智能门锁 OR 传感器 OR 智能窗帘 OR 智能插座 OR 可穿戴) when:30d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "大陆在售学习与无障碍产品",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(点读笔 OR 盲文 OR 助听器 OR 翻译笔 OR 语音识别 OR 陪伴机器人) (售价 OR 开售 OR 首销) 元 when:30d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "大陆品牌技术演示视频",
+    "region": "CN",
+    "mode": "check",
+    "url": null,
+    "search": "(实操演示 OR 直播回放 OR 技术演示 OR 全程回放) (技术 OR 人工智能 OR 开发者 OR 具身智能) when:3d",
+    "locale": "zh-CN&gl=CN&ceid=CN:zh-Hans",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "繁体中文产品发布与实机演示",
+    "region": "TW",
+    "mode": "check",
+    "url": null,
+    "search": "(發表會 OR 技術展示 OR 現場展示) (機器人 OR 智慧 OR 軟體 OR AI) when:3d",
+    "locale": "zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "北美官方演示视频",
+    "region": "US",
+    "mode": "check",
+    "url": null,
+    "search": "(\"demo video\" OR \"product walkthrough\" OR \"livestream replay\") (software OR AI OR robot OR hardware) when:3d",
+    "locale": "en&gl=US&ceid=US:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "美加官方新闻稿技术演示",
+    "region": "US",
+    "mode": "check",
+    "url": null,
+    "search": "site:prnewswire.com (\"demonstrated its\" OR \"live demonstration\" OR \"live demo\" OR \"launch event\") (AI OR software OR robotics) when:3d",
+    "locale": "en&gl=US&ceid=US:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "北美开发者大会与回放",
+    "region": "US",
+    "mode": "check",
+    "url": null,
+    "search": "(\"keynote replay\" OR \"launch replay\" OR \"launch demo\" OR \"developer conference\") (technology OR developer OR platform OR AI) when:3d",
+    "locale": "en&gl=US&ceid=US:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "法国技术演示与回放",
+    "region": "FR",
+    "mode": "check",
+    "url": null,
+    "search": "(\"démonstration en direct\" OR \"lancement en direct\" OR \"démonstration publique\") (IA OR robotique OR logiciel) when:3d",
+    "locale": "fr&gl=FR&ceid=FR:fr",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "西班牙及拉美技术发布",
+    "region": "ES",
+    "mode": "check",
+    "url": null,
+    "search": "(\"demostración en vivo\" OR \"evento de lanzamiento\") (IA OR robótica OR software OR tecnología) when:3d",
+    "locale": "es&gl=ES&ceid=ES:es",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "巴西技术演示与发布",
+    "region": "BR",
+    "mode": "check",
+    "url": null,
+    "search": "(\"demonstração ao vivo\" OR \"evento de lançamento\") (tecnologia OR robótica OR IA OR software) when:3d",
+    "locale": "pt-BR&gl=BR&ceid=BR:pt-419",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "韩国产品发布和技术演示",
+    "region": "KR",
+    "mode": "check",
+    "url": null,
+    "search": "(\"출시 행사\" OR \"시연했다\" OR \"공개 시연\") (AI OR 소프트웨어 OR 로봇 OR 반도체) when:3d",
+    "locale": "ko&gl=KR&ceid=KR:ko",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "日本厂商公开演示记录",
+    "region": "JP",
+    "mode": "check",
+    "url": null,
+    "search": "(デモ動画 OR デモ映像 OR 公開デモ OR 実演しました) (生成AI OR ロボット OR アプリ OR ソフトウェア) when:3d",
+    "locale": "ja&gl=JP&ceid=JP:ja",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "新加坡现场技术演示",
+    "region": "SG",
+    "mode": "check",
+    "url": null,
+    "search": "(\"live demo\" OR \"launch event\" OR \"demonstrated live\") (robotics OR AI OR software OR hardware) when:3d",
+    "locale": "en&gl=SG&ceid=SG:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "印尼新品发布会",
+    "region": "ID",
+    "mode": "check",
+    "url": null,
+    "search": "(\"acara peluncuran\" OR \"peluncuran resmi\") (kecerdasan buatan OR teknologi OR robot OR AI) when:3d",
+    "locale": "id&gl=ID&ceid=ID:id",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "澳大利亚及新西兰开发者演示",
+    "region": "AU",
+    "mode": "check",
+    "url": null,
+    "search": "(\"live demo\" OR \"technical demo\" OR \"developer keynote\") (robot OR AI OR software OR hardware) when:3d",
+    "locale": "en&gl=AU&ceid=AU:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "非洲英语区技术发售与演示",
+    "region": "ZA",
+    "mode": "check",
+    "url": null,
+    "search": "(\"launch event\" OR \"live demonstration\" OR \"technical demo\") (AI OR software OR robots OR developer) when:3d",
+    "locale": "en&gl=ZA&ceid=ZA:en",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "佳明大陆新品新闻室",
+    "region": "CN",
+    "mode": "page",
+    "url": "https://www.garmin.com.cn/news/pages/",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "矽递科技中文动态",
+    "region": "CN",
+    "mode": "feed",
+    "url": "https://www.seeedstudio.com.cn/feed/",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "SK Telecom 新闻室",
+    "region": "KR",
+    "mode": "feed",
+    "url": "https://news.sktelecom.com/feed",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "PR TIMES 原厂发布稿",
+    "region": "JP",
+    "mode": "feed",
+    "url": "https://prtimes.jp/index.rdf",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "Switch Science 上市记录",
+    "region": "JP",
+    "mode": "feed",
+    "url": "https://www.switch-science.com/collections/新商品.atom",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "CNX Software 嵌入式新品",
+    "region": "TH",
+    "mode": "feed",
+    "url": "https://www.cnx-software.com/feed/",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "树莓派官方动态",
+    "region": "UK",
+    "mode": "feed",
+    "url": "https://www.raspberrypi.com/news/feed/",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "Arduino 官方动态",
+    "region": "IT",
+    "mode": "feed",
+    "url": "https://www.arduino.cc/blog/feed",
+    "platformRows": [],
+    "tracking": []
+  },
+  {
+    "name": "Open Robotics 官方动态",
+    "region": "US",
+    "mode": "feed",
+    "url": "https://www.openrobotics.org/blog?format=rss",
     "platformRows": [],
     "tracking": []
   }

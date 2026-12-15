@@ -3,11 +3,17 @@ on:
   schedule:
     - cron: '3 */2 * * *'
   workflow_dispatch:
+  # 只用同仓主分支自动收稿成功的时间信号，实际读写始终来自 main。
+  workflow_run:
+    workflows: [merge-inbox]
+    branches: [main]
+    types: [completed]
   push:
     branches: [main]
     paths:
       - '.github/workflows/global-scan.yml'
       - 'scripts/global-scan.mjs'
+      - 'scripts/editorial-cadence.mjs'
       - 'scripts/source-fallbacks.mjs'
       - 'scripts/fetch-cover.mjs'
       - 'data/config/global-sources.json'
@@ -21,7 +27,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+        (github.run_attempt == 1 && github.event.workflow_run.run_attempt == 1 &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.path == '.github/workflows/merge-inbox.yml' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         github.event.workflow_run.head_branch == 'main' &&
+         (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_run')))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -32,10 +46,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/tests/global-scan.test.mjs
+      - name: 按北京时间核对最近一次有效记录
+        id: cadence
+        run: node scripts/editorial-cadence.mjs scan
+      - name: 验证来源识别与时间判定
+        if: steps.cadence.outputs.run == 'true'
+        run: node --test scripts/tests/editorial-cadence.test.mjs scripts/tests/global-scan.test.mjs
       - name: 逐入口核对公开订阅及可访问替代页
+        if: steps.cadence.outputs.run == 'true'
         run: node scripts/global-scan.mjs
       - name: 仅保存发现队列和采集覆盖报告
+        if: steps.cadence.outputs.run == 'true'
         run: |
           set -euo pipefail
           git config user.name aiva-bot

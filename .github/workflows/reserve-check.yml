@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/reserve-check.yml'
       - 'scripts/rehearse-reserve.mjs'
+      - 'scripts/editorial-cadence.mjs'
       - 'scripts/verify-content.mjs'
       - 'scripts/editorial-policy.mjs'
       - 'data/config/capacity.json'
@@ -13,6 +14,11 @@ on:
     - cron: '8 12 * * *'
     - cron: '19 15 * * *'
   workflow_dispatch:
+  # 只用同仓主分支自动收稿成功的时间信号，实际读写始终来自 main。
+  workflow_run:
+    workflows: [merge-inbox]
+    branches: [main]
+    types: [completed]
 
 permissions:
   contents: write
@@ -21,7 +27,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   rehearsal:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+        (github.run_attempt == 1 && github.event.workflow_run.run_attempt == 1 &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.path == '.github/workflows/merge-inbox.yml' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         github.event.workflow_run.head_branch == 'main' &&
+         (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_run')))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -32,15 +46,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: 按北京时间核对最近一次有效记录
+        id: cadence
+        run: node scripts/editorial-cadence.mjs reserve
       - name: 运行五栏排稿与预演隔离测试
-        run: node --test scripts/tests/reserve.test.mjs scripts/tests/receive-drafts.test.mjs scripts/tests/daily-supply.test.mjs scripts/tests/product-discovery.test.mjs
+        if: steps.cadence.outputs.run == 'true'
+        run: node --test scripts/tests/editorial-cadence.test.mjs scripts/tests/reserve.test.mjs scripts/tests/receive-drafts.test.mjs scripts/tests/daily-supply.test.mjs scripts/tests/product-discovery.test.mjs
       - name: 准备图片工具
+        if: steps.cadence.outputs.run == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq imagemagick webp
       - name: 在临时目录验来源、抓图、转码并试合并
+        if: steps.cadence.outputs.run == 'true'
         run: node scripts/rehearse-reserve.mjs --report
       - name: 只登记预演结果，不写入运行库
+        if: steps.cadence.outputs.run == 'true'
         run: |
           set -euo pipefail
           git add -- data/queue/rehearsals

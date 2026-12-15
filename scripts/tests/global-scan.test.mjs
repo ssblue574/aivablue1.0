@@ -12,12 +12,48 @@ test('软件发布与产品筛选独立，排除预告与评论',()=>{
   for(const t of ['Software launch event coming soon','AI 软件融资发布会','Software release','로봇 시연회 예정'])assert.ok(!lanes(t).includes('flash'),t);
 });
 
+test('收录已发生的多语种发布演示，不接收邀请、预告、画廊与旧活动重发',()=>{
+  for(const title of ['生成AIアプリ、デモ動画を公開','모두의 AI 출시 행사','AI product walkthrough','開源軟體現場展示',
+    'Démonstration en direct du logiciel','Una demostración en vivo de robótica','Demonstração ao vivo de IA','Acara peluncuran perangkat AI']){
+    assert.ok(lanes(title).includes('flash'),title);
+  }
+  for(const title of ['Raymond to run livestream demo of AI software','埃安Ray7新品发布会12月16日开启','机器人新品发布会亮相时间定了',
+    '汉芯一号芯片发布会被曝造假','[Photo] developer keynote AI','软件演示会明天举办','AI lançamento ao vivo inscrição']){
+    assert.ok(!lanes(title).some(k=>k==='product'||k==='flash'),title);
+  }
+  const day=(title,published='2026-12-15')=>classify({title,published}).lanes.includes('flash');
+  assert.equal(day('AI新软件发布会12月16日开始'),false);
+  assert.equal(day('AI新软件发布会现场，12月8日直播回放'),false);
+  assert.equal(day('AI新软件发布会现场，12月14日直播回放'),true);
+  assert.equal(day('AI新软件12月31日发布会现场','2027-01-01'),true);
+  assert.equal(day('AI新软件2025年12月31日发布会现场','2027-01-01'),false);
+});
+
+test('细分产品可发现，普通大品类不入选',()=>{
+  for(const title of ['外骨骼助行设备上市','佳明发布 Edge Explore 3 系列 GPS 智能碳骑迹码表','AI录音卡开售','Smart energy meters now available']){
+    assert.ok(lanes(title).includes('product'),title);
+  }
+  for(const title of ['配备AI助听的手机开售','含AI传感器的智能手表发布','智能相机发布','AI智能眼镜降价促销']){
+    assert.ok(!lanes(title).includes('product'),title);
+  }
+});
+
 test('商品价格与链接必须来自同一新品区块，不能推算发布日期',()=>{
   const base='https://www.dfrobot.com.cn/category-217.html';
   const card=(n,price,title,flag=1)=>'<div class="goodsItemh productBlock" data-price="￥'+price+'" data-new="'+flag+'"><a class="goodImg" href="goods-'+n+'.html"><img alt="'+title+'"/></a></div>';
   const body=card(1,'129.00','离线识别传感器')+card(2,0,'姿态识别')+card(3,3,'普通充电线')+card(4,50,'智能手机')+card(5,280,'智能手套',0);
   assert.deepEqual(mainlandOffers(body,base),[{title:'离线识别传感器',url:'https://www.dfrobot.com.cn/goods-1.html',listedCNY:129,published:null}]);
   assert.deepEqual(mainlandOffers(body,'https://other.org'),[]);
+});
+
+test('微雪新品区块限定型号与唯一价格，不从邻居商品、促销或异站复制报价',()=>{
+  const base='https://www.waveshare.net/left_column/new.htm';
+  const item=(id,ref=id,price='¥59.23',title='六轴AI机器人')=>'<li><a href="/shop/'+id+'.htm">查看</a><span class="price">'+price+'</span><em>Kit '+id+'</em><h4><a href="/shop/'+ref+'.htm">'+title+'</a></h4></li>';
+  const page=item(1)+item(2,3)+item(4,4,'')+item(5,5,'¥0')+item(6,6,'¥88','AI智能手机')+
+    item(7,7,'¥90</span><span class="price">¥200')+item(8,8,'¥50','普通数据线');
+  assert.deepEqual(mainlandOffers(page,base),[{title:'六轴AI机器人',model:'Kit 1',url:'https://www.waveshare.net/shop/1.htm',listedCNY:59.23,published:null}]);
+  assert.deepEqual(mainlandOffers(page,'https://www.waveshare.net/shop/1.htm'),[]);
+  assert.deepEqual(mainlandOffers(page,'https://www.waveshare.net.example.com/left_column/new.htm'),[]);
 });
 
 test('各地定向检索只作为索引，不冒充官方原文',()=>{
