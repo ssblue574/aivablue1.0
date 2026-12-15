@@ -1,0 +1,97 @@
+{
+  "id": "classic-olivetti-programma-101-1965",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "Olivetti Programma 101：把一套算法存进磁卡",
+  "title": "Olivetti Programma 101：把一套算法存进磁卡",
+  "gist": "把重复计算写成程序，用磁卡带走，再从纸带取结果。",
+  "category": "计算与存储",
+  "risk": "别把磁卡当成现代硬盘，也别用现代个人电脑标准倒推它的能力。",
+  "gap": "两家馆方足以核对型号、功能和年份，但未见可交叉核对的确切首售日期。",
+  "occurredAt": "1965-01-01",
+  "occurredAtBasis": "1965 年发售，精度为年；1 月 1 日仅为排序占位，不是首售日。CHM 时间线记录该机在 1964 年纽约世界博览会亮相。",
+  "source": "美国计算机历史博物馆、英国科学博物馆集团",
+  "sourceUrl": "https://www.computerhistory.org/timeline/1965/",
+  "verifiedSources": [
+    "https://www.computerhistory.org/timeline/1965/",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co62360",
+    "https://www.computerhistory.org/revolution/calculators/1/62"
+  ],
+  "referenceUrls": [
+    "https://www.computerhistory.org/timeline/1965/",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co62360",
+    "https://www.computerhistory.org/revolution/calculators/1/62"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Olivetti_Programma_101_calculating_machine_at_CHM.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Olivetti_Programma_101_calculating_machine_at_CHM.jpg",
+  "imageCredit": "Tomwsulcer 摄，美国计算机历史博物馆展出的 Olivetti Programma 101，Wikimedia Commons，CC0 1.0。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "story": {
+    "brandLine": "Olivetti · 1965 年 · 意大利",
+    "opening": "这台桌上机器最有意思的不是会开平方，而是你换一张磁卡，就能换一套算法。",
+    "chapters": [
+      {
+        "kicker": "01｜办公室里的计算机",
+        "title": "不用再为同一道题逐次按键",
+        "body": "普通计算器能算出一次结果，遇到每天都要重复的一串计算，仍要一笔笔输入。意大利奥利维蒂把可编程计算做进桌上机器：先安排一套运算步骤，再用不同数字反复执行。它在纽约世博会亮相，次年才开售。",
+        "facts": [
+          {
+            "label": "亮相",
+            "value": "1964 年纽约世界博览会"
+          },
+          {
+            "label": "开始销售",
+            "value": "1965 年"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜磁卡怎么用",
+        "title": "把算法从机器里抽出来",
+        "body": "磁卡可以保存程序和数据。譬如一间办公室每隔几天就要用同一套公式核算账目，可以保留那套步骤，下次重新读入，再换上这一期的输入。卡片拿得走、结果也能打印出来，使用者不必每次从头编程序；但磁卡的用途和容量都不能与后来的磁盘相提并论。",
+        "facts": [
+          {
+            "label": "程序与数据",
+            "value": "磁条卡读写"
+          },
+          {
+            "label": "结果输出",
+            "value": "纸带打印"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜机器里面",
+        "title": "工作存储和带走的卡分开",
+        "body": "机内逻辑采用分立晶体管，机器运行时使用声学延迟线存储。可以把前者看作运算电路，把后者看成机器工作时暂放数据的地方；外面的磁卡则负责离机保留。这套组合能做加减乘除和开平方，但不能因为它能运行程序，就把它的开放性等同于现代电脑。",
+        "facts": [
+          {
+            "label": "逻辑元件",
+            "value": "分立晶体管"
+          },
+          {
+            "label": "机内存储",
+            "value": "声学延迟线"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜为什么值得回看",
+        "title": "它改变的是人和机器的分工",
+        "body": "美国计算机历史博物馆记载，该机售出约四万台，也有设备被美国航天局用于阿波罗项目。这是应用范围的证据，并不意味着它承担了航天器的飞行控制。磁卡让一套工作方法可以被保存、重用和交接，而不是争论它算不算第一台个人电脑。",
+        "facts": [
+          {
+            "label": "销量记录",
+            "value": "约 4 万台（CHM）"
+          },
+          {
+            "label": "应用记载",
+            "value": "NASA 阿波罗项目（非飞行控制主张）"
+          }
+        ]
+      }
+    ]
+  }
+}
