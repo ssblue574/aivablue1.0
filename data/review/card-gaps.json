@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 1,
-      "review": 148,
+      "review": 149,
       "blocked": 0,
       "deferred": 0
     }
@@ -5548,6 +5548,24 @@
       "evidence": {
         "url": "https://svs.gsfc.nasa.gov/12782/",
         "quote": "Please give credit for this item to: Orbital ATK"
+      }
+    },
+    {
+      "id": "apple-airpods-pro-3-us",
+      "file": "repairs/apple-airpods-pro-3-us/airpods-mainland-magsafe.json",
+      "blob": "25e6e3a8fa1d0e4d506c5a119afe6eb9f308a684",
+      "ref": "ed5f9a7f661919b6eb7e385441ef42bb129160c7",
+      "day": "2026-12-15",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "chinaPrice",
+        "note": "2026-12-15 苹果中国大陆直营页列明 AirPods Pro 3 配 MagSafe 充电盒（USB-C），标价 1899 元，价格选项对应 MFHP4CH/A。原卡保留美国售价。页面以 RMB 标注，未核到唯一在售报价的结构化库存信息，需人工核验后再补大陆价。"
+      },
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3",
+        "quote": "RMB 1,899"
       }
     },
     {
