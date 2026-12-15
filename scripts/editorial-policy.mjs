@@ -363,7 +363,10 @@ export async function verifyEditorial(x, day, read, cfg) {
     const localizedDemo=/시연회.{0,35}(?:개최했다|열었다|마쳤다)|시연했다|(?:Live-Demo|Produktpräsentation).{0,45}(?:fand statt|wurde gezeigt)|(?:präsentierte|zeigte).{0,60}(?:Live-Demo|Produktpräsentation)|デモ動画を公開しました|公開デモを実施しました|presented a live demonstration/i;
     const planned=/개최 예정|열릴 예정|wird .{0,50}(?:präsentieren|stattfinden)|公開予定|開催予告|will (?:launch|present)|upcoming (?:keynote|launch event)/i;
     const intro=eventPage.text.slice(0,300);
-    ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)||
+    if(/^https:\/\/github\.com\/[^?#]+\/releases\/tag\//i.test(x.sourceUrl)){
+      const {checkOpenDemo}=await import('./open-demo.mjs');
+      await checkOpenDemo(x,page);
+    }else ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)||
       completedShowcase(eventPage.text)) &&
       !future.test(intro)&&!planned.test(intro)&&!preview.test(intro), '原文未核实已举行的技术发布会或演示');
     if (x.video) {

@@ -1,0 +1,95 @@
+// Discovery only. Remote material is untrusted, never executed or merged.
+// One repository search per scan, public text only, bounded API budget.
+import {requestPublic} from './fetch-cover.mjs';
+import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit} from './open-demo.mjs';
+const distinct=x=>[...new Map(x.map(row=>[row.url,row])).values()];
+const danger=/\b(?:pentest\w*|malware|exploit\w*|vulnerability|bypass|phishing|red.team|jailbreak|scraper|unblock|hack\w*|credentials?|payload|reconnaissance|offensive|weapon\w*|rifle|firearm|adult|casino|trading|cryptocurrency|cheat\w*)\b|武器|破解|免登录|绕过|漏洞|色情/i;
+const repoName=/^[a-z0-9-]+\/[a-z0-9][\w.-]{0,95}$/i;
+const raw='https://raw.githubusercontent.com/',api='https://api.github.com/repos/';
+const cutoff=(day,d)=>d&&day>=d&&Date.parse(day)-Date.parse(d)<=172800000;
+const simplePath=s=>/^[\w.-]+(?:\/[\w.-]+)*$/.test(s)&&!s.split('/').some(t=>t==='.'||t==='..');
+export function images(md){
+  if(/(?:screenshots?|images?|artwork|assets).{0,70}(?:not covered|excluded|not licensed|all rights reserved|may not be reproduced)/i.test(md))return [];
+  const entries=[...md.matchAll(/(?:\]\(|\bsrc=")([\w./-]+\.(?:webp|png|jpe?g))(?:"|\))/gi)];
+  return [...new Set(entries.map(x=>x[1]).filter(p=>simplePath(p)&&!/(?:^|[\/_.-])(?:logo|badge|favicon|icon|sponsor|star|avatar|partner|mascot|donate)(?:[\/_.-]|$)/i.test(p)))].slice(0,6);
+}
+export function testProject(item) {
+  return repoName.test(item?.full_name)&&!item.fork&&!item.archived&&!item.private&&!item.disabled&&
+    item.license?.spdx_id==='MIT'&&simplePath(item.default_branch||'')&&
+    !danger.test([item.full_name,item.description,...(item.topics||[])].join(' ').replace(/[-_]/g,' '));
+}
+export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.now()) {
+  const retained=(previous.candidates||[]).filter(r=>cutoff(day,r.published)&&releaseUrl.test(r.url));
+  const log={day,searched:0,examined:0,apiCalls:0,readme:0,refused:0,status:'ok',candidates:retained};
+  const request=async(u,kind,opt)=>{
+    if(kind==='json'&&++log.apiCalls>24)throw Object.assign(Error('budget'),{stop:'budget'});
+    const res=await fetcher(u,kind,opt);
+    if([429,403].includes(res.status))throw Object.assign(Error('restricted'),{stop:'http-'+res.status});
+    if(kind==='json'&&res.headers?.['x-ratelimit-remaining']==='0')throw Object.assign(Error('limited'),{stop:'rate-limit'});
+    return res;
+  };
+  const read=async u=>{
+    const v=await request(u,'text');
+    return v.status===200&&v.url===u&&/^text\/plain\b/i.test(v.headers['content-type'])?v.bytes.toString('utf8'):'';
+  };
+  // Do not scan the same unchanged project every two hours. Hold only
+  // publisher identifiers, timestamps and public evidence pointers.
+  const past=(previous.inspected||[]).filter(x=>cutoff(day,x.day)&&repoName.test(x.name));
+  log.inspected=[...past];
+  const slice=Math.floor(now/7200000);
+  const start=new Date(Date.parse(day)-2*86400000-28800000).toISOString().replace('.000Z','Z');
+  const keyword=['demo in:readme','screenshot in:readme','walkthrough in:readme',''][slice%4];
+  const query=new URLSearchParams({q:['created:>='+start,'stars:>=5','license:mit','archived:false','fork:false','is:public',keyword].join(' ').trim(),sort:'stars',order:'desc',per_page:'60'});
+  const candidates=[];
+  try {
+    const result=await publicJson('https://api.github.com/search/repositories?'+query,request);
+    const projects=(result.items||[]).filter(testProject).filter(p=>!past.some(x=>x.name===p.full_name&&x.updated===p.pushed_at));
+    log.searched=result.items?.length||0;
+    for(const p of projects.slice(0,21)) {
+      if(log.apiCalls>19||candidates.length>=6)break;
+      const project=p.full_name,base=api+project;
+      log.examined++;
+      try {
+        const preview=await read(raw+project+'/'+p.default_branch+'/README.md');
+        if(!preview)continue;
+        log.readme++;
+        log.inspected.push({name:project,updated:p.pushed_at,day});
+        if(!images(preview).length||!/\b(?:demo|example|walkthrough)\b|\.gif\b/i.test(preview))continue;
+        const rel=await publicJson(base+'/releases/latest',request);
+        const published=beijing(rel.published_at),parts=releaseUrl.exec(rel.html_url);
+        if(!parts||parts[1]!==project||parts[2]!==rel.tag_name||!cutoff(day,published)||rel.draft||rel.prerelease)continue;
+        const rec=recording(preview,project),worked=releaseDemo(rel,preview);
+        if(!rec&&!worked)continue;
+        let revision;
+        if(rec&&!worked){
+          const hist=await publicJson(base+'/commits?path='+encodeURIComponent(rec.path)+'&per_page=2',request);
+          if(!Array.isArray(hist)||hist.length!==1||beijing(hist[0].commit?.committer?.date)!==published)continue;
+          if(rec.type==='player')revision=hist[0].sha;
+        }
+        revision??=await tagCommit(base,rel.tag_name,request);
+        if(!/^[a-f0-9]{40}$/.test(revision))continue;
+        const folder=raw+project+'/'+revision+'/',readme=folder+'README.md';
+        const md=await read(readme),demo=releaseDemo(rel,md)||recording(md,project);
+        if(!demo||demo.type!==(worked||rec).type||!images(md).length)continue;
+        let license;
+        for(const f of ['LICENSE','LICENSE-MIT','LICENSE.md']){
+          const text=await read(folder+f);
+          if(/^MIT License\s/i.test(text)&&/Copyright/i.test(text)&&/Permission is hereby granted/i.test(text)){license=folder+f;break}
+        }
+        if(!license)continue;
+        const art=[];
+        for(const path of images(md).slice(0,4)){
+          const target=folder+path;
+          const r=await request(target,'image',{method:'HEAD'});
+          if(r.status===200&&r.url===target&&/^image\/(?:png|webp|jpeg)\b/i.test(r.headers['content-type'])&&Number(r.headers['content-length'])>3000)
+            art.push({url:target,mime:r.headers['content-type'],size:Number(r.headers['content-length'])});
+          if(art.length>=2)break;
+        }
+        if(!art.length)continue;
+        candidates.push({project,published,url:rel.html_url,readme,license,art,type:demo.type,...(demo.root?{player:demo.root}:{}),seenOn:day});
+      } catch(e) {if(e.stop)throw e;if(e.status!==404)log.refused++}
+    }
+  }catch(e){log.status=e.stop||'unavailable'}
+  log.candidates=distinct([...retained,...candidates]).sort((a,b)=>b.published.localeCompare(a.published));
+  return log;
+}

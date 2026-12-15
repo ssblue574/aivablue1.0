@@ -3,6 +3,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {requestPublic} from './fetch-cover.mjs';
 import {alternatives,referrals} from './source-fallbacks.mjs';
+import {scanDemos} from './demo-scan.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const file=f=>path.join(root,'data',f);
 const read=f=>fs.readFile(file(f),'utf8').then(JSON.parse);
@@ -36,12 +37,14 @@ const localizedSession=/發表會|技術展示|現場展示|成果演示|发布�
 const localizedTech=/機器人|軟體|智慧|晶片|生成AI|画像認識|音声認識|業務自動化|開発ツール|開発者|オープンソース|アプリ|機械学習|디바이스|플랫폼|스마트|인공지능|모두의 AI|\b(?:robotique|robotica|rob[oó]tica|rob[oô]s?|logiciel|sistemas?|teknologi|perangkat|intelig[êe]ncia artificial|intelligence artificielle|ia|ki|tecnolog[ií]a|tecnologia|technologie|technologies|platform|kecerdasan buatan|công nghệ)\b/i;
 const specialDevice=/潜水(?:仪|电脑)|(?:GPS|骑行|智能).{0,8}码表|助行|助听|康复手套|外骨骼|智能(?:琴|吉他|拐杖|头盔|魔方|乐器|训练器|眼罩|跳绳|门磁|助理|录音|骑行|呼叫器|宠物|喂食|水质|气象|码表|测距仪)|传感|毫米波雷达|控制终端|录音[卡笔]|翻译[机笔]|点读笔|电子乐器|运动分析仪|水下机器人|气体检测|空气监测|盲人导航|工业网关|机器视觉模块|加速度センサ|認識センサ|測距センサ|姿勢検出|音声認識|距離センサ|ロボットハンド|プロセッサーモジュール|\b(?:exoskeletons?|hearing aids?|assistive devices?|weather stations?|occupancy sensors?|bike computers?|smart instruments?|recorders?|smart pedals?|water monitors?|energy meters?|hubs?|training aids?|lidar)\b/i;
 const smartSignal=/機械学習|姿勢検出|音声認識|ジェスチャー|姿态识别|语音识别|离线识别|ロボットハンド|生物识别|毫米波|脑机接口|助行|外骨骼|助听|自适应|联动控制|自动识别|离线翻译|空间感知|识别传感|\b(?:adaptive|connected|machine learning|lidar)\b/i;
+const gallery=/\[图片\]|\[포토(?:뉴스)?\]|TF사진관|현장사진|포토뉴스|부스에 선|출시 행사(?:서 축사| 참석한)|부스투어|展台巡览|【(?:広告|AD|PR記事)】|사이언스게시판/i;
+const liveNotice=/생중계(?!를 마쳤다)|생방송 예정|일 열릴|출시 행사 예고|실시간 중계 예정/i;
 export function lanes(t,src=''){
   if(useless(t))return [];
   const out=[], concrete=hardwareItem.test(t)||specialDevice.test(t);
   const inScope=!advanceNotice.test(t)&&!offTopic.test(t);
   if(!upcoming.test(t)&&!common.test(t)&&!/荣耀(?:Magic|WIN|\d{3}系列)|小米\s*\d{2}\s*(?:Pro|系列)|Galaxy S\d+/i.test(t)){
-    if(inScope&&!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t)||localizedTech.test(t))&&
+    if(inScope&&!gallery.test(t)&&!liveNotice.test(t)&&!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t)||localizedTech.test(t))&&
       (launch.test(t)||session.test(t)||localizedSession.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
     if(inScope&&concrete&&(focus.test(t)||smartSignal.test(t))&&!analysisOnly.test(t)&&!notHardware.test(t)&&
       !/\bIPO\b|港股|A股|回A|港交所|证监|(?:企业|公司|集团)上市|上市(?:计划|(?:最新)?进展|辅导|申请|前夕|后首)|募资|净利|市值|财报|季报|申报稿|开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
@@ -100,6 +103,7 @@ export function report(summary,sources){
     '以下均为原始线索。同一事件可能出现在多个栏目，仍需核准原始日期、来源、价格、型号和图权。线索数量不计入已审核、已入库或已发布数量。无原始日期的线索按首次发现时间留档，不进入快讯清单。','',
     ...Object.entries(summary.counts).map(([k,n])=>'- ['+k+']('+k+'.json) '+n+' 条'),'',
     '## 公开替代路径','',
+    '[发布演示待核清单](demo-evidence.json) '+(summary.demos?.candidates||0)+' 条。仅标记同版演示材料、原始日期、封面响应和许可入口。核实作者、实际演示步骤、配图权属和播放情况后才能投稿，二次报道与动图均不计视频。','',
     '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条。发现日期不是上市日期。逐项核实同型号购买入口、实际标价、智能功能、市场日期及独立图权。','',
     '从公开新闻页和订阅正文提取到 '+(summary.referrals||0)+' 条[商品、众筹项目和视频直达链接](referrals.json)。这些链接仍需确认型号、日期、官方账号、价格和在售状态。','',
     '原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 '+(summary.publisher||0)+' 个，仅索引有线索的有 '+(summary.index||0)+' 个。索引和官方博客不能替代原始项目页或报价。','',
@@ -190,6 +194,27 @@ export function parseSource(body,base,mode){
   }
   return [...found.values()];
 }
+// Only collapse syndicated headlines in the working queue. Keep all original
+// URLs in leads and the alternative reporting attached to the selected item.
+export function eventGroups(rows) {
+  const byTitle=new Map(), output=[];
+  const clean=t=>t.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
+  for(const row of rows) {
+    const title=row.via==='index'?row.title.replace(/\s+[-|–]\s+[^|]{1,52}$/u,''):row.title;
+    const ordinal=title.match(/제\s*(\d+)\s*회(?=\s)/)?.[1];
+    const key=clean(title.replace(/제\s*\d+\s*회(?=\s)/,''));
+    const group=byTitle.get(key);
+    const prior=group?.title.match(/제\s*(\d+)\s*회(?=\s)/)?.[1];
+    if(key.length>=12&&group&&(!ordinal||!prior||ordinal===prior)&&Math.abs(Date.parse(group.published)-Date.parse(row.published))<=86400000) {
+      const links=group.related??=[];
+      if(group.url!==row.url&&!links.some(x=>x.url===row.url))
+        links.push({url:row.url,title:row.title,source:row.source,via:row.via});
+    } else {
+      const item={...row};byTitle.set(key,item);output.push(item);
+    }
+  }
+  return output;
+}
 export function fair(rows){
   const bins=new Map(),seen=new Set(),result=[];
   for(const row of rows.toSorted((a,b)=>(b.published||b.firstSeen).localeCompare(a.published||a.firstSeen))){
@@ -259,12 +284,15 @@ async function scan(){
       }
     }
   }
-  await Promise.all(Array.from({length:6},worker));
+  const priorDemos=await read('queue/global/demo-evidence.json').catch(e=>{if(e.code==='ENOENT')return {};throw e});
+  const [demos]=await Promise.all([scanDemos(day,priorDemos),...Array.from({length:6},worker)]);
+  await write('demo-evidence',demos);
   const ok=coverage.some(x=>x.status==='parsed'||x.recovered);
   const leads=[...keep.values()].sort((a,b)=>a.url.localeCompare(b.url)),counts={};
   const ages={product:30,flash:2,intel:3,startup:45,classic:45};
   for(const [k,n] of Object.entries(ages)){
-    const rows=fair(leads.filter(x=>x.lanes.includes(k)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000));
+    const eligible=leads.filter(x=>x.lanes.includes(k)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000);
+    const rows=fair(k==='flash'?eventGroups(eligible.sort((a,b)=>Number(a.via==='index')-Number(b.via==='index'))):eligible);
     counts[k]=rows.length;if(ok)await write(k,rows);
   }
   if(ok)await write('leads',leads);
@@ -273,6 +301,7 @@ async function scan(){
   summary.remaining=coverage.length-summary.parsed-summary.publisher-summary.index;
   summary.referrals=references.size;
   summary.mainlandOffers=offers.length;
+  summary.demos={status:demos.status,candidates:demos.candidates.length,examined:demos.examined,apiCalls:demos.apiCalls};
   if(ok)await write('mainland-offers',offers);
   if(ok)await write('referrals',[...references.values()].sort((a,b)=>a.url.localeCompare(b.url)));
   await write('coverage',{...summary,checkedAt:ok?new Date().toISOString():null,sources:coverage});

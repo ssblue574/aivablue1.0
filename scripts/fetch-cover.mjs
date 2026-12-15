@@ -63,7 +63,9 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
         lookup: (_hostname, _options, cb) => cb(null, address, family),
         headers: {
           'User-Agent': kind === 'feed' ? 'AivaNewsReader/1.0 (+https://aivablue.netlify.app/)' : 'AivaCoverVerifierBot/1.1 (+https://aivablue.netlify.app/; https://github.com/ssblue574/aivablue1.0)',
-          Accept: kind === 'feed' ? 'application/rss+xml,application/atom+xml,application/xml,text/xml,text/html,application/xhtml+xml' :
+          Accept: kind === 'json' && url.hostname === 'api.github.com' ? 'application/vnd.github+json' :
+            kind === 'text' ? 'text/plain' :
+            kind === 'feed' ? 'application/rss+xml,application/atom+xml,application/xml,text/xml,text/html,application/xhtml+xml' :
             kind === 'image' ? 'image/jpeg,image/png,image/webp,image/gif' : kind === 'video' ? 'video/mp4' : 'text/html,application/xhtml+xml',
           'Accept-Encoding': 'identity',
         },

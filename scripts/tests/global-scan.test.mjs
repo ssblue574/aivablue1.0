@@ -1,8 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {lanes,parseSource,classify,report,mainlandOffers} from '../global-scan.mjs';
+import {lanes,parseSource,classify,report,mainlandOffers,eventGroups} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
+
+test('图集、广告和直播预告不占快讯位，同场转载保留核查入口',()=>{
+  for(const title of ['[포토] 모두의 AI 출시 행사 개최','카카오 부스에 선 방문객 모두의 AI 출시 행사',
+    '[图片] 全民AI发布活动展台巡览','【AD】支援AIデモ動画','AI 플랫폼 베타 출시 행사 생중계'])
+    assert.ok(!lanes(title).includes('flash'),title);
+  const rows=['제2회 AI 서비스 시연회 개최… 새 기능 공개 - 국제뉴스',
+    'AI 서비스 시연회 개최… 새 기능 공개 - 포털','제3회 AI 서비스 시연회 개최… 새 기능 공개 - 포털',
+    'AI 서비스 시연회 개최… 새 로봇 공개 - 포털'].map((title,i)=>({title,published:'2026-12-15',url:'https://news.kr/'+i,via:'index'}));
+  const groups=eventGroups(rows);
+  assert.equal(groups.length,3);
+  assert.equal(groups[0].related[0].url,rows[1].url);
+  assert.equal(rows[0].related,undefined);
+});
 
 test('软件发布与产品筛选独立，排除预告与评论',()=>{
   for(const title of ['Software launch event for app developers','AI developers present live demo of new software','开发者大会现场演示大模型','로봇 시연회','ロボット実演','Robotik Live-Demo']){

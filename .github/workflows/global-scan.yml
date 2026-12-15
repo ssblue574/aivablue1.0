@@ -13,6 +13,8 @@ on:
     paths:
       - '.github/workflows/global-scan.yml'
       - 'scripts/global-scan.mjs'
+      - 'scripts/demo-scan.mjs'
+      - 'scripts/open-demo.mjs'
       - 'scripts/editorial-cadence.mjs'
       - 'scripts/source-fallbacks.mjs'
       - 'scripts/fetch-cover.mjs'
@@ -51,7 +53,7 @@ jobs:
         run: node scripts/editorial-cadence.mjs scan
       - name: 验证来源识别与时间判定
         if: steps.cadence.outputs.run == 'true'
-        run: node --test scripts/tests/editorial-cadence.test.mjs scripts/tests/global-scan.test.mjs
+        run: node --test scripts/tests/editorial-cadence.test.mjs scripts/tests/global-scan.test.mjs scripts/tests/open-demo.test.mjs
       - name: 逐入口核对公开订阅及可访问替代页
         if: steps.cadence.outputs.run == 'true'
         run: node scripts/global-scan.mjs
