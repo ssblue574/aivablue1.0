@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 14,
-      "passed": 2
+      "passed": 3
     },
     "startup": {
       "eligible": 12,
@@ -19,7 +19,7 @@
     },
     "classic": {
       "eligible": 18,
-      "passed": 8
+      "passed": 6
     }
   },
   "hashes": {
@@ -91,6 +91,13 @@
       "reason": "图片源 HTTP 429"
     },
     {
+      "id": "classic-garmin-forerunner-201-2003",
+      "channel": "classic",
+      "file": "2026-12-16-classic-garmin-forerunner-201-2003.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
       "id": "intel-govolta-ghent-paris-service-20261214",
       "channel": "intel",
       "file": "2026-12-16-intel-govolta-ghent-paris-service-20261214.json",
@@ -144,7 +151,7 @@
       "channel": "intel",
       "file": "2026-12-16-intel-lg-industrial-vla-ul3115-20261214.json",
       "passed": false,
-      "reason": "图片源 HTTP 429"
+      "reason": "intel-lg-industrial-vla-ul3115-20261214 A 来源只有 1 条可读（需 2 条）；不合格：https://www.lge.co.kr/story/newsroom/236263 → too-short；https://www.ul.com/services/safety-ai-enabled-consumer-and-commercial-robots → too-short；https://www.yna.co.kr/view/AKR20261214035000003?section=economy%2Feconomic-policy → too-short；https://www.prnewswire.com/news-releases/lg-electronics-earns-worlds-first-ul-3115-certification-for-robot-ai-software-302966217.html → blocked（来源访问受限）"
     },
     {
       "id": "classic-jacquard-card-chain-1805",
@@ -175,11 +182,11 @@
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
-      "id": "intel-rocketlab-electron-102-observation-20261215",
-      "channel": "intel",
-      "file": "2026-12-16-intel-rocketlab-electron-102-observation-20261215.json",
+      "id": "classic-mergenthaler-linotype-1886",
+      "channel": "classic",
+      "file": "2026-12-16-classic-mergenthaler-linotype-1886.json",
       "passed": false,
-      "reason": "intel-rocketlab-electron-102-observation-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://rocketlabcorp.com/missions/launches/insight-in-shining-armor/ → blocked（来源访问受限）；https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-102nd-electron-mission-and → blocked（来源访问受限）；https://rocketlabcorp.com/updates/rocket-lab-hits-100-electron-launches-fastest-commercial-rocket-to-reach-the-milestone/ → blocked（来源访问受限）；https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-101st-electron-mission/ → blocked（来源访问受限）"
+      "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
       "id": "classic-nintendo-game-watch-ball-ac01-198004",
@@ -239,7 +246,6 @@
     "startup-diraq-chips-award-20261124",
     "classic-fast-active-reflector-20160925",
     "startup-energee-series-b-farm-supply-20261204",
-    "classic-garmin-forerunner-201-2003",
     "startup-fishpass-mekong-field-20261207",
     "classic-hollerith-punch-card-tabulation-18900601",
     "startup-flights-rakusoku-series-a-20261214",
@@ -249,12 +255,12 @@
     "intel-obayashi-yaesu-overlap-damper-20261214",
     "startup-redcliff-asteria-robotics-20261127",
     "startup-second-heart-steplife-seed-20261113",
+    "intel-rocketlab-electron-102-observation-20261215",
     "startup-senxeed-cruzr-kanagawa-20261113",
-    "classic-mergenthaler-linotype-1886",
     "intel-sun-paper-yandian-cfb-order-20261214",
     "startup-terracemile-oisix-eggplant-20261201",
     "classic-rijksmuseum-optical-telegraph-model-1794"
   ],
-  "checkedAt": "2026-12-15T02:59:40.899Z",
-  "run": "49451014711"
+  "checkedAt": "2026-12-15T03:04:42.807Z",
+  "run": "49451628379"
 }
