@@ -28,13 +28,13 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 18,
-      "openTopics": 12,
-      "nextDayDrafts": 6,
-      "reserveGap": 4,
+      "openTopics": 13,
+      "nextDayDrafts": 5,
+      "reserveGap": 5,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
@@ -62,7 +62,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 3,
-      "openTopics": 6,
+      "openTopics": 8,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 7,
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 20,
       "openTopics": 15,
-      "nextDayDrafts": 8,
-      "reserveGap": 2,
+      "nextDayDrafts": 7,
+      "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     }
   },
   "priority": [
@@ -97,11 +97,8 @@
   "inventory": {
     "day": "2026-12-17",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-hatteras-lighthouse-rails-1999",
-        "classic-huygens-titan-descent-20050114",
         "classic-joides-418a-1985",
         "classic-kansai-terminal-jacking-1994",
         "classic-ntt-lasilla-19890323",
@@ -110,7 +107,6 @@
         "classic-wright-flyer-19031217",
         "intel-agc-kintone-factory-records-20261215",
         "intel-imec-high-na-curved-metal-20261214",
-        "intel-imec-silicon-gan-rf-cell-20261215",
         "intel-king-of-time-help-handoff-20261215",
         "intel-nasa-muse-spectrograph-focus-20261215",
         "intel-striemo-shiraishi-picking-20261215",
@@ -125,12 +121,16 @@
         "startup-nook-fukudasu-seed-20261215",
         "startup-polipoli-policy-ai-series-b-20261208",
         "startup-rlwrld-dexbench-seoul-20261109"
-      ]
+      ],
+      "failed": [
+        "classic-huygens-titan-descent-20050114",
+        "intel-imec-silicon-gan-rf-cell-20261215"
+      ],
+      "untested": []
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-15T23:42:59.624Z",
     "eligibleIds": [
       "classic-hatteras-lighthouse-rails-1999",
-      "classic-huygens-titan-descent-20050114",
       "classic-joides-418a-1985",
       "classic-kansai-terminal-jacking-1994",
       "classic-ntt-lasilla-19890323",
@@ -139,7 +139,6 @@
       "classic-wright-flyer-19031217",
       "intel-agc-kintone-factory-records-20261215",
       "intel-imec-high-na-curved-metal-20261214",
-      "intel-imec-silicon-gan-rf-cell-20261215",
       "intel-king-of-time-help-handoff-20261215",
       "intel-nasa-muse-spectrograph-focus-20261215",
       "intel-striemo-shiraishi-picking-20261215",
@@ -199,13 +198,13 @@
     },
     "lastSevenDays": {
       "china": 9,
-      "overseas": 14,
+      "overseas": 12,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.391304347826087
+      "shareKnown": 0.42857142857142855
     },
     "maxChinaShare": 0.4,
-    "prioritizeOverseas": false,
+    "prioritizeOverseas": true,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
       "china": 0,
@@ -257,13 +256,23 @@
     "admitted": 15,
     "target": 10
   },
-  "candidateIdsToday": 109,
-  "selectedIds": 72,
-  "assignedDistinct": 72,
+  "candidateIdsToday": 120,
+  "selectedIds": 75,
+  "assignedDistinct": 80,
   "batches": [
     {
-      "version": "current",
+      "version": "fedd7055efd0e1a2ae9eb04b9496119af0099b0eb45051287e23709b876398f8",
       "planned": 72,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 75,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -398,6 +407,8 @@
   "waitingIds": [],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
+    "garmin-edge-850-cn",
+    "garmin-forerunner-170-music-cn",
     "honor-600-pro-cn",
     "honor-700-pro-cn",
     "honor-magic-v6-cn",
