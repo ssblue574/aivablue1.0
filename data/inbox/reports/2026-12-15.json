@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 19,
+      "admitted": 21,
       "gap": 0,
-      "waiting": 2,
-      "stalled": 2,
+      "waiting": 0,
+      "stalled": 0,
       "visible": 0,
-      "pendingRelease": 19,
+      "pendingRelease": 21,
       "openTopics": 13,
       "nextDayDrafts": 17,
       "reserveGap": 0,
@@ -206,13 +206,10 @@
       "startup-terracemile-oisix-eggplant-20261201"
     ],
     "skipped": [],
-    "stalledIds": [
-      "intel-atec-hong-kong-trail-20261213",
-      "intel-south-north-water-forecast-20261212"
-    ]
+    "stalledIds": []
   },
-  "uniqueAdmitted": 72,
-  "totalAdmitted": 52,
+  "uniqueAdmitted": 74,
+  "totalAdmitted": 54,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -230,8 +227,8 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 19,
-      "waiting": 2,
+      "admitted": 21,
+      "waiting": 0,
       "reference": 10
     },
     "精选": {
@@ -278,6 +275,13 @@
       },
       "met": false
     },
+    "rehearsedNext": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
     "balanceNext": {
       "target": {
         "china": 4,
@@ -292,7 +296,13 @@
   },
   "flash": {
     "admitted": 4,
-    "target": 10
+    "target": 10,
+    "videoIds": [
+      "flash-jinbay-gendrawer-steel-demos-20261214"
+    ],
+    "withVideo": 1,
+    "liveVideoIds": null,
+    "videoGap": 0
   },
   "startup": {
     "since": "2026-12-15",
@@ -368,6 +378,7 @@
     "flash-linkbricks-vivi-blender-unity-demo-20261214",
     "garmin-descent-x10-cn",
     "garmin-edge-explore-3-cn",
+    "intel-atec-hong-kong-trail-20261213",
     "intel-bt-ciena-fibre-trial-20261214",
     "intel-commissure-ur-contact-tasks-20261214",
     "intel-csa-isro-quantum-space-20261212",
@@ -387,6 +398,7 @@
     "intel-ntt-saito-evbus-monitoring-20261214",
     "intel-ota-newmo-airport-taxi-20261214",
     "intel-robotbrain-motion-drift-20261214",
+    "intel-south-north-water-forecast-20261212",
     "startup-anderon-rigetti-first-tapeout-20261207",
     "startup-enactic-nichii-ena-20261209",
     "startup-hatakehotoke-moroyama-orchard-20261106",
@@ -443,6 +455,7 @@
     "flash-linkbricks-vivi-blender-unity-demo-20261214",
     "garmin-descent-x10-cn",
     "garmin-edge-explore-3-cn",
+    "intel-atec-hong-kong-trail-20261213",
     "intel-bt-ciena-fibre-trial-20261214",
     "intel-commissure-ur-contact-tasks-20261214",
     "intel-csa-isro-quantum-space-20261212",
@@ -462,6 +475,7 @@
     "intel-ntt-saito-evbus-monitoring-20261214",
     "intel-ota-newmo-airport-taxi-20261214",
     "intel-robotbrain-motion-drift-20261214",
+    "intel-south-north-water-forecast-20261212",
     "startup-anderon-rigetti-first-tapeout-20261207",
     "startup-enactic-nichii-ena-20261209",
     "startup-hatakehotoke-moroyama-orchard-20261106",
@@ -479,10 +493,7 @@
     "startup-sunrise-robotics-series-a-20261201",
     "startup-zippar-fukushima-trial-20261116"
   ],
-  "waitingIds": [
-    "intel-atec-hong-kong-trail-20261213",
-    "intel-south-north-water-forecast-20261212"
-  ],
+  "waitingIds": [],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
     "honor-600-pro-cn",
