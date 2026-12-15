@@ -1,0 +1,175 @@
+{
+  "id": "waveshare-esp32-s3-epaper-169-er2-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-ePaper-1.69-ER2 语音墨水屏开发板",
+  "title": "说出序号就能换图，给桌面做一枚会听指令的圆形相框",
+  "gist": "微雪把麦克风、扬声器和六色墨水屏放在一块小板上。出厂示例可用语音选图、改轮播时间，适合自己做低频更新的小桌牌。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-ePaper-1.69-ER2",
+  "category": "智能交互开发套件",
+  "price": {
+    "value": 149.48,
+    "currency": "CNY",
+    "type": "微雪中国商城带电池版在售价"
+  },
+  "source": "微雪电子 Waveshare",
+  "occurredAt": "2026-12-03",
+  "occurredAtBasis": "12 月 3 日微雪公开该型号的板载资料和小智出厂语音固件说明。12 月 7 日 CNX Software 已报道在售。前者是产品资料和配套示例的公开日，无法据此推断大陆首销日期。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/new.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-ePaper-1.69-ER2.htm",
+  "smartFeature": "麦克风采集语音，小智联网识别指令并控制相册按序号换图或定时轮播",
+  "smartSourceUrl": "https://docs.waveshare.net/ESP32-S3-ePaper-1.69-ER2/ESP-IDF/",
+  "chinaPrice": {
+    "value": 149.48,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.waveshare.net/left_column/new.htm",
+    "checkedOn": "2026-12-15"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪电子官方商城 · 带电池 36203",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-ePaper-1.69-ER2.htm",
+      "market": "中国大陆"
+    },
+    {
+      "name": "阿尔普商城 · 选择带 3.7V 锂电池版",
+      "url": "https://shop.aerpu.com/product/esp32-s3-epaper-1-69-er2/",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Waveshare 国际商城 · 选择带电池版",
+      "url": "https://www.waveshare.com/esp32-s3-epaper-1.69-er2.htm",
+      "market": "国际"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-ePaper-1.69-ER2.htm",
+    "https://www.waveshare.net/left_column/new.htm",
+    "https://docs.waveshare.net/ESP32-S3-ePaper-1.69-ER2/",
+    "https://docs.waveshare.net/ESP32-S3-ePaper-1.69-ER2/ESP-IDF/",
+    "https://github.com/waveshareteam/ESP32-S3-ePaper-1.69-ER2/commit/aa52fe2ec56469eb6fe08663329b7e6b5dd8bb00",
+    "https://www.cnx-software.com/2026/12/07/esp32-s3-watch-like-development-kit-features-1-69-inch-full-color-round-e-paper-display/",
+    "https://www.waveshare.com/about_us",
+    "https://shop.aerpu.com/product/esp32-s3-epaper-1-69-er2/",
+    "https://www.waveshare.com/esp32-s3-epaper-1.69-er2.htm"
+  ],
+  "risk": "语音对话要联网并绑定小智服务，使用前应了解音频处理和账户设置。相册需要准备存储卡和适配圆屏的图片。",
+  "gap": "未见该固件在不同唤醒频率下的统一续航实测，也没有连续语音选图的成功率数据。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-ePaper-1.69-ER2/d4b22e44d9eabe4c4291299a399ba8fdb9410d6b/docs/images/ESP32-S3-ePaper-1.69-ER2-1.webp",
+  "imageCredit": "Waveshare 微雪电子，同型号开发板原厂文档配图，Apache 2.0 许可，缩放转为 WebP。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-ePaper-1.69-ER2/d4b22e44d9eabe4c4291299a399ba8fdb9410d6b/LICENSE",
+  "features": [
+    "按键切换本地相册、局域网图片推送和小智 AI 对话",
+    "语音指定图片序号、设置轮播间隔或查询设备状态",
+    "使用板载音频、六轴传感器和实时时钟开发自定义交互"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "36203"
+    },
+    {
+      "label": "显示",
+      "value": "1.69 英寸，400 × 400，六色圆形墨水屏"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3 双核，最高 240 MHz"
+    },
+    {
+      "label": "存储",
+      "value": "32 MB Flash，8 MB PSRAM，Micro SD 卡槽"
+    },
+    {
+      "label": "无线",
+      "value": "2.4 GHz Wi-Fi，蓝牙 5 LE"
+    },
+    {
+      "label": "音频",
+      "value": "ES8311、ES7210，板载麦克风和扬声器"
+    },
+    {
+      "label": "传感器",
+      "value": "QMI8658 六轴传感器"
+    },
+    {
+      "label": "版本",
+      "value": "带 3.7V 锂电池"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 语音交互",
+    "opening": "如果桌面只需要一张偶尔更换的提示卡，语音指令可以省掉找遥控器、打开手机再选图的步骤。微雪这套开发板让人先试效果，再决定要不要继续写代码。",
+    "chapters": [
+      {
+        "kicker": "01｜圆屏",
+        "title": "给常用的几张图排个顺序",
+        "body": "设想把一周的课程表做成七张卡片，周一早上只要说出第一张，屏幕就切到当天的安排。这个例子用的是微雪给出的按序号选图功能，图片和顺序需要自己准备。屏幕直径方向只有四百个像素，四角的内容也容易被圆形边界截掉。制作提示卡时，最好把最重要的字放在中央，每张只留一个主题，用颜色区分事项。想把整张表格原样塞进这么小的显示区域，通常很难看清。",
+        "facts": [
+          {
+            "label": "屏幕形状",
+            "value": "圆形"
+          },
+          {
+            "label": "显示方式",
+            "value": "六色电子纸"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜操作",
+        "title": "说出图片编号之后会发生什么",
+        "body": "出厂程序提供三种用法。基础相册负责显示存储卡里的文件，局域网模式让另一台设备推送图片，小智对话模式则把麦克风和相册控制连起来。选中语音模式并完成联网绑定后，可以先询问卡里有多少张图，再指定从一开始的序号。设备切到指定图时会停止自动轮播，方便把课程表或提醒长时间留在眼前。这里的编号直接对应相册顺序，官方文档没有承诺能凭一句描述从照片中找出特定人物。",
+        "facts": [
+          {
+            "label": "图片索引",
+            "value": "从 1 开始"
+          },
+          {
+            "label": "指定图片后",
+            "value": "停止自动轮播"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜限制",
+        "title": "离线使用前先准备好存储卡",
+        "body": "出门展示时，现场网络和存储卡里的内容会决定哪些功能可用。按厂商说明，语音模式首次使用要接入能上网的无线网络，并在小智控制台添加设备。没有插卡也能启动语音对话，但可用图片数量会显示为零。局域网推图还需要卡内的网页资源。只打算循环显示事先设计好的标志或图案，可以先试基础相册，检查裁切、颜色和刷新时的观感，随后再决定是否需要接入在线语音服务。",
+        "facts": [
+          {
+            "label": "本地图片",
+            "value": "支持 JPG、PNG 与 24 位 BMP 等"
+          },
+          {
+            "label": "语音对话",
+            "value": "需要联网和激活"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "先核对电池，再看总预算",
+        "body": "大陆商城的同一系列有两个价格。从商品名很难一眼分辨差别，结算前应对照货号。本文对应的 36203 带三点七伏锂电池，核价时微雪新品目录和阿尔普商城规格表均列为 149.48 元。后缀为 EN 的 36204 不带电池，另一个页面开头的较低金额对应这一款。两者都属于开发用硬件，做成桌面相框还得考虑存储卡、支架和外壳，实际花费取决于手里已有的零件。",
+        "facts": [
+          {
+            "label": "本文版本",
+            "value": "36203，带电池"
+          },
+          {
+            "label": "另一版本",
+            "value": "36204，不带电池"
+          }
+        ]
+      }
+    ]
+  }
+}
