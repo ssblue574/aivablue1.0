@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, rm, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { makeProof, recordProduct, reviewProducts } from '../product-release.mjs';
+import { makeProof, recordProduct, reviewProducts, isolateOwnerHolds } from '../product-release.mjs';
 import { plan, summarize } from '../daily-release.mjs';
 
 const day = '2026-12-13';
@@ -71,6 +71,77 @@ async function fixture(t) {
     reviewProducts(cards, live, { root, readImageBlob });
   return { root, record, review, write };
 }
+
+async function holdFixture(t) {
+  const f=await fixture(t);
+  const p=product(), a=await f.record(p), b=await f.record(product(2));
+  const old={id:'already-live',kind:'product'};
+  const rt={cards:[old,a,b],articles:[{id:'news'}],classics:[{id:'old-story'}]};
+  const holdPath='data/review/holds/'+day+'-owner-approval-late.json';
+  const hold={day,sourceCommit:'f'.repeat(40),items:[{id:a.id,archive:p.archive}]};
+  const dump=async(file='runtime.json')=>JSON.parse(await readFile(path.join(f.root,file),'utf8'));
+  const live=(cards=[old])=>summarize({cards,articles:[],classics:[]});
+  const run=(data=live())=>isolateOwnerHolds('runtime.json',async()=>data,{root:f.root,readImageBlob:imageBlob});
+  await f.write('runtime.json',rt);
+  await f.write('data/review/approvals.json',[]);
+  await f.write(holdPath,hold);
+  return {...f,p,a,b,rt,old,holdPath,hold,dump,live,run};
+}
+
+test('精确暂缓只隔离尚未上线的新卡，保持原稿、凭据、清单及其他栏目，复核仍拒绝原卡',async t=>{
+  const {p,a,b,rt,old,dump,run,review,holdPath,hold,write,root}=await holdFixture(t);
+  assert.deepEqual(await run(),[a.id]);
+  assert.deepEqual(await dump(),{...rt,cards:[old,b]});
+  const doc=await dump('data/review/pending-products/'+a.id+'.json');
+  assert.deepEqual(doc.card,a);
+  assert.deepEqual(doc.proof,await dump('data/review/product-gates/'+a.id+'.json'));
+  assert.deepEqual(await readFile(path.join(root,p.archive)),p.raw);
+  assert.deepEqual(await dump(holdPath),hold);
+  assert.deepEqual(await review((await dump()).cards,[old]),{blocked:[],checked:[b.id]});
+  expectBlocked(await review(rt.cards,[old]),a.id);
+  assert.deepEqual(await run(null),[]);
+  await write(holdPath,{...hold,items:[]});
+  assert.deepEqual(await run(null),[]);
+  assert.deepEqual((await dump()).cards,[old,b]);
+});
+
+test('站长暂缓不覆盖已有暂存件，不能作用于线上、跨栏重复、来源不明或有审批冲突的卡',async t=>{
+  const {old,a,rt,write,live,run,hold,holdPath,dump}=await holdFixture(t);
+  await assert.rejects(run(null),/线上版本/);
+  await assert.rejects(run(live([old,a])),/已上线/);
+  await write(holdPath,{...hold,items:[{id:a.id,archive:'../x.json'}]});
+  await assert.rejects(run(),/精确版本/);
+  await write(holdPath,hold);
+  await write('runtime.json',{...rt,articles:[{id:a.id}]});
+  await assert.rejects(run(),/不唯一/);
+  await write('runtime.json',rt);
+  await write('data/review/approvals.d/conflict.json',{id:a.id});
+  await assert.rejects(run(),/审批记录/);
+  await write('data/review/approvals.d/conflict.json',[]);
+  const dest='data/review/pending-products/'+a.id+'.json';
+  await write(dest,{old:true});
+  await assert.rejects(run(),{code:'EEXIST'});
+  assert.deepEqual(await dump(dest),{old:true});
+  assert.deepEqual(await dump(),rt);
+});
+
+test('混合清单、证据异常、其他产品异常仍整批阻断，常规暂缓不自动移出',async t=>{
+  const {a,b,old,rt,hold,holdPath,write,run,review,dump}=await holdFixture(t);
+  await write('data/review/holds/manual.json',hold);
+  await assert.rejects(run(),/不唯一/);
+  await write(holdPath,{...hold,items:[]});
+  assert.deepEqual(await run(null),[]);
+  expectBlocked(await review(rt.cards,[old]),a.id);
+  await write('data/review/holds/manual.json',{items:[]});
+  await write(holdPath,hold);
+  await write('runtime.json',{...rt,cards:[old,a,{...b,model:'changed'}]});
+  await assert.rejects(run(),/其余产品/);
+  await write('runtime.json',rt);
+  const proof='data/review/product-gates/'+a.id+'.json';
+  await write(proof,{...await dump(proof),imageBlob:'1'.repeat(40)});
+  await assert.rejects(run(),/审核凭据/);
+  assert.deepEqual(await dump(),rt);
+});
 
 test('启用逐项新证据后仍可复核旧凭据，新价、智能依据和购买链接全部绑定原件', () => {
   const {card,raw,archive}=product(), draft=JSON.parse(raw), provenance={runId:'12345'};

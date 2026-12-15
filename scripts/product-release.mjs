@@ -132,3 +132,69 @@ export async function reviewProducts(cards,liveCards,{root=process.cwd(),readIma
   }
   return {checked,blocked};
 }
+
+// A site's explicit hold must never be treated as approval. Archive only new,
+// sealed, never-live cards covered by an unambiguous owner hold. Do this at
+// intake, never in the deploy planner. Removing the hold does not restore a card.
+export async function isolateOwnerHolds(runtimeFile,getLive,{
+  root=process.cwd(),readImageBlob=card=>imageBlobId(root,card),
+}={}) {
+  const list = async dir => (await readdir(path.join(root,dir)).catch(e=>{
+    if(e.code==='ENOENT')return []; throw e;
+  })).filter(file=>file.endsWith('.json')).sort();
+  const file = path.join(root,runtimeFile);
+  const raw = await readFile(file,'utf8');
+  const rt = JSON.parse(raw);
+  const all = [...rt.cards,...rt.articles,...rt.classics];
+  const ids = new Set(rt.cards.map(x=>x.id));
+  const pending = new Map(), counts = new Map();
+  for (const name of await list('data/review/holds')) {
+    const holdPath = 'data/review/holds/'+name;
+    const hold = await readJSON(path.join(root,holdPath));
+    assert(Array.isArray(hold.items),'暂缓清单格式错误：'+name);
+    for (const item of hold.items) {
+      if (!ids.has(item.id)) continue;
+      counts.set(item.id,(counts.get(item.id)||0)+1);
+      if (!/^\d{4}-\d\d-\d\d-owner-approval(?:-late)?\.json$/.test(name)) continue;
+      assert(hold.day===name.slice(0,10) && objectId.test(hold.sourceCommit) &&
+        idPattern.test(item.id) && item.archive==='data/inbox/done/'+hold.day.slice(0,7)+'/'+hold.day+'-'+item.id+'.json',
+        '暂缓清单缺少精确版本：'+item.id);
+      pending.set(item.id,{holdPath,sourceCommit:hold.sourceCommit,archive:item.archive,day:hold.day});
+    }
+  }
+  if (!pending.size) return [];
+  const live = await getLive();
+  assert(live?.items instanceof Map && live.cards?.length && live.fp,'无法确认线上版本');
+  const approvals = await readJSON(path.join(root,'data/review/approvals.json'));
+  assert(Array.isArray(approvals),'审批记录格式错误');
+  for(const name of await list('data/review/approvals.d')) {
+    const batch = await readJSON(path.join(root,'data/review/approvals.d',name));
+    approvals.push(...(Array.isArray(batch)?batch:[batch]));
+  }
+  const documents = [];
+  for (const [id,info] of pending) {
+    const card = rt.cards.find(c=>c.id===id);
+    assert(counts.get(id)===1 && all.filter(c=>c.id===id).length===1 &&
+      card.kind==='product' && card.admittedOn===info.day,'暂缓卡片不唯一或日期不符：'+id);
+    assert(!live.items.has(id) && !live.cards.some(c=>c.id===id),'不得移动已上线版本：'+id);
+    assert(!approvals.some(r=>r.id===id),'暂缓与审批记录同时存在，需人工复核：'+id);
+    const proof = await readJSON(path.join(root,directory,id+'.json'));
+    const archive = await readFile(path.join(root,info.archive));
+    const expected = makeProof(card,info.archive,archive,await readImageBlob(card),proof.provenance);
+    assert(equal(proof,expected),'暂缓卡片与自动审核凭据不一致：'+id);
+    documents.push({id,...info,liveFp:live.fp,runtimeSha256:sha(raw),
+      index:rt.cards.indexOf(card),proof,card});
+  }
+  const remaining = rt.cards.filter(c=>!pending.has(c.id));
+  const review = await reviewProducts(remaining,live.cards,{root,readImageBlob});
+  assert(!review.blocked.length,'其余产品仍有异常，暂停整批：'+JSON.stringify(review.blocked));
+  const dest = path.join(root,'data/review/pending-products');
+  await mkdir(dest,{recursive:true});
+  assert((await lstat(dest)).isDirectory(),'暂存路径必须是独立目录');
+  for (const doc of documents) {
+    await writeFile(path.join(dest,doc.id+'.json'),JSON.stringify(doc,null,2)+'\n',{flag:'wx'});
+  }
+  // The workflow commits the originals and the revised runtime atomically.
+  await writeFile(file,JSON.stringify({...rt,cards:remaining},null,2)+(raw.endsWith('\n')?'\n':''));
+  return [...pending.keys()];
+}

@@ -121,6 +121,9 @@ jobs:
           AIVA_RECORD_PRODUCT_GATE: '1'
         run: node scripts/merge-inbox.mjs
 
+      - name: 单独暂存站长明确暂缓、尚未上线且原件一致的产品（不解除暂缓）
+        run: node scripts/daily-release.mjs --isolate-owner-holds
+
       - name: 逐栏盘点存量缺项并核实补证
         run: node scripts/repair-cards.mjs --write
 
@@ -134,7 +137,7 @@ jobs:
           set -euo pipefail
           git config user.name "aiva-bot"
           git config user.email "aiva-bot@users.noreply.github.com"
-          for dir in data/queue/receipts data/queue/reserve; do
+          for dir in data/queue/receipts data/queue/reserve data/review/pending-products; do
             if [ -d "$dir" ]; then git add -- "$dir"; fi
           done
           git add -A -- data/review/product-gates
@@ -149,6 +152,10 @@ jobs:
           git commit -m "content: 接收投稿并登记实际审核、入库和库存 [skip netlify]"
           for attempt in 1 2 3; do
             if git push; then echo "push ok (attempt $attempt)"; exit 0; fi
+            if ! git diff --quiet HEAD^ HEAD -- data/review/pending-products; then
+              echo "::error::主库更新，须从最新审批和正式站重新核对暂存版本"
+              exit 1
+            fi
             echo "push 被拒，rebase 后重试"
             if ! git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
               git rebase --abort || true

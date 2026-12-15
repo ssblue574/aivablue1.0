@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { reviewProducts } from './product-release.mjs';
+import { reviewProducts, isolateOwnerHolds } from './product-release.mjs';
 
 const APP = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
 export const RUNTIME = path.join(APP, 'public', 'editorial-runtime.json');
@@ -369,6 +369,11 @@ async function main() {
   const mode = process.argv[2] || '--plan';
   if (mode === '--slot-state') return emit(await slotState());
   if (mode === '--plan') return plan();
+  if (mode === '--isolate-owner-holds') {
+    const moved = await isolateOwnerHolds(RUNTIME,readLive);
+    console.log('已单独暂存的未上线待审批产品',JSON.stringify(moved));
+    return;
+  }
   if (mode === '--check-products') {
     const [local,live] = await Promise.all([readLocal(),readLive()]);
     const review = await reviewProducts(local.cards,live.cards);
@@ -381,7 +386,7 @@ async function main() {
   if (mode === '--check-receipt') return checkReceipt();
   if (mode === '--check-existing') return checkReceipt({ baseOnly: true });
   if (mode === '--record-fire') return recordFire(process.argv[3]);
-  console.error('用法：node scripts/daily-release.mjs --plan | --check-products | --confirm-trigger | --wait | --check-receipt | --check-existing | --record-fire');
+  console.error('用法：node scripts/daily-release.mjs --plan | --isolate-owner-holds | --check-products | --confirm-trigger | --wait | --check-receipt | --check-existing | --record-fire');
   process.exitCode = 2;
 }
 
