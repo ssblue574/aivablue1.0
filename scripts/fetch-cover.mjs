@@ -49,6 +49,7 @@ async function publicAddress(url, signal) {
 
 export async function requestPublic(value, kind, { signal: runSignal, method = 'GET' }={}) {
   if (!['GET','HEAD'].includes(method)) throw new Error('只支持 GET 或 HEAD');
+  if (kind === 'video' && method !== 'HEAD') throw new Error('视频只允许检查响应头');
   let url = urlFor(value);
   const localSignal = AbortSignal.timeout(8000);
   const signal = runSignal ? AbortSignal.any([runSignal,localSignal]) : localSignal;
@@ -63,12 +64,16 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
         headers: {
           'User-Agent': kind === 'feed' ? 'AivaNewsReader/1.0 (+https://aivablue.netlify.app/)' : 'AivaCoverVerifier/1.0',
           Accept: kind === 'feed' ? 'application/rss+xml,application/atom+xml,application/xml,text/xml,text/html,application/xhtml+xml' :
-            kind === 'image' ? 'image/jpeg,image/png,image/webp,image/gif' : 'text/html,application/xhtml+xml',
+            kind === 'image' ? 'image/jpeg,image/png,image/webp,image/gif' : kind === 'video' ? 'video/mp4' : 'text/html,application/xhtml+xml',
           'Accept-Encoding': 'identity',
         },
       }, res => {
         const status = res.statusCode;
         if (status !== 200) { res.destroy(); return resolve({ status, headers: res.headers }); }
+        if (kind === 'video' && method === 'HEAD') {
+          res.destroy();
+          return resolve({ status, headers:res.headers, bytes:Buffer.alloc(0) });
+        }
         if (Number(res.headers['content-length']) > limit || !/^(?:identity)?$/i.test(res.headers['content-encoding'] ?? '')) {
           res.destroy();
           return reject(new Error('响应体不符合大小或编码限制'));

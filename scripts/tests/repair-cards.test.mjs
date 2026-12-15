@@ -4,7 +4,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {repairCards,safeLink} from '../repair-cards.mjs';
+import {repairCards,safeLink,checkSupplementEvidence} from '../repair-cards.mjs';
+import {requestPublic} from '../fetch-cover.mjs';
 
 const app='copy-of-hardwaremind-ai---global-decision-platform (3)/public/';
 const runtime=app+'editorial-runtime.json',supplements=app+'editorial-supplements.json';
@@ -27,6 +28,49 @@ const html=(p={})=>'<body><h1>Shure MV360</h1><p>'+quote+'</p><script type="appl
   JSON.stringify({'@type':'Product',name:'Shure MV360',brand:{name:'Shure'},model:'MV360',
     offers:{'@type':'Offer',priceCurrency:'CNY',price:'1999.00',availability:'https://schema.org/InStock',url:cn},...p})+'</script></body>';
 const response=(url,body)=>({url,status:200,headers:{'content-type':'text/html; charset=UTF-8'},bytes:Buffer.from(body)});
+
+test('已录用发布演示须同日、同发布主体、同场原文直链并能核到播放文件，只查视频响应头',async()=>{
+  const source='https://prtimes.jp/main/html/rd/p/000000123.000143568.html';
+  const target='https://jinbay.co.jp/gendrawer/usecase/check';
+  const quote='技術デモ動画4本を公開しました。';
+  const x={id:'flash-demo',kind:'flash',launch:true,eventSourceUrl:source,sourceUrl:source,
+    occurredAt:day,source:'Jinbay',verifiedSources:[source,target]};
+  const d=repair('video',{title:'図面のデモ',source:'Jinbay',url:target,occurredAt:day},x.id,source,quote);
+  const release='<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"'+day+' 09:00:00"}</script>'+
+    '<article>ジンベイ株式会社 '+quote+' <a href="'+target+'">図面</a></article>';
+  const body='<title>図面のデモ</title><button>デモを見る(2分)</button><dialog aria-label="図面のデモ"></dialog>'+
+    '<script>"video":"$49","label":"デモを見る(2分)","position":"usecase_check"\\n49:I[65033,["/_next/static/chunks/video.js"],"DRAW_VIDEO"]</script>';
+  const module='[65033,e=>{e.s(["DRAW_VIDEO",0,{src:"/videos/official.mp4"}])}]';
+  const calls=[];
+  const run=(opts={})=>checkSupplementEvidence(d,{...x,...opts.entry},day,async(url,kind,options)=>{
+    calls.push(url);
+    if(url===source)return response(url,opts.release??release);
+    if(url===target)return response(url,opts.body??body);
+    if(url==='https://jinbay.co.jp/_next/static/chunks/video.js')
+      return {...response(url,opts.module??module),headers:{'content-type':'text/javascript; charset=utf-8'}};
+    assert.equal(url,'https://jinbay.co.jp/videos/official.mp4');
+    assert.equal(kind,'video');assert.equal(options.method,'HEAD');
+    return {url,status:200,headers:{'content-type':opts.type??'video/mp4','content-length':'10743021'}};
+  });
+  await run();
+  assert.equal(calls.length,4);
+  for(const opts of [{release:release.replace(day,'2026-12-12')},{release:release.replace(target,target+'other')},
+    {entry:{launch:false}},{entry:{verifiedSources:[source]}},{body:body.replace('図面のデモ','別の動画')},
+    {body:body.replace('usecase_check','usecase_other')},{body:body.replace('/_next/static/chunks/video.js','//evil.invalid/video.js')},
+    {module:module.replace('DRAW_VIDEO','OTHER_VIDEO')},{module:module.replace('65033','62011')},
+    {type:'text/html'},{body:body.replace('aria-label','placeholder')}])await assert.rejects(run(opts));
+  await assert.rejects(requestPublic('https://jinbay.co.jp/videos/official.mp4','video'),/响应头/);
+});
+
+test('页面声明的非 UTF-8 字符集正确解码，禁止用损坏数据当引文',async()=>{
+  const q='NASA held a keynote on '+day+' 日本';
+  const data=Buffer.concat([Buffer.from('<body>NASA held a keynote on '+day+' '),Buffer.from([0x93,0xfa,0x96,0x7b]),Buffer.from('</body>')]);
+  const run=charset=>checkSupplementEvidence(repair('launch',true,article.id,article.sourceUrl,q),
+    article,day,async url=>({url,status:200,headers:{'content-type':'text/html; charset='+charset},bytes:data}));
+  await run('Shift_JIS');
+  await assert.rejects(run('utf-8'));
+  await assert.rejects(run('utf-7'));
+});
 
 async function fixture(t,opts={}){
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'aiva-card-repair-'));

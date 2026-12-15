@@ -8,6 +8,7 @@ import { promisify } from 'node:util';
 import { createHash, randomUUID } from 'node:crypto';
 import { requestPublic } from './fetch-cover.mjs';
 import { heldIds } from './product-release.mjs';
+import { publishedDemo } from './editorial-policy.mjs';
 
 const home = fileURLToPath(new URL('../',import.meta.url));
 const app = 'copy-of-hardwaremind-ai---global-decision-platform (3)/public';
@@ -259,6 +260,52 @@ function productOffer(page,x,url,market){
   check(/^https?:\/\/schema\.org\/InStock$/.test(offer.availability),'缺同款在售证据');
   return offer;
 }
+// The article must explicitly link the already verified issuer's demo. Only a
+// registered publication/host pair is allowed to cross from a wire to a vendor.
+function issuerDemo(x,url,target,quote,page){
+  return x.kind==='flash'&&x.launch===true&&x.eventSourceUrl===url&&
+    list(x.verifiedSources).includes(url)&&list(x.verifiedSources).includes(target)&&
+    /^https:\/\/prtimes\.jp\/main\/html\/rd\/p\/\d{9}\.000143568\.html$/.test(url)&&
+    /^https:\/\/jinbay\.co\.jp\/gendrawer\/usecase\/[a-z0-9-]+$/.test(target)&&
+    /Jinbay|ジンベイ/i.test(x.source)&&page.body.includes('ジンベイ株式会社')&&
+    publishedDemo.test(quote)&&!/予定|予告|中止|未公開|今後|近日/.test(quote)&&
+    page.data.some(o=>o['@type']==='NewsArticle'&&String(o.datePublished).slice(0,10)===x.occurredAt)&&
+    attributed(page,target,url);
+}
+
+// The official site inserts the video into a dialog only after a click.
+// Bind that button to its named media declaration. Never evaluate fetched code.
+async function demoPlayer(url,html,request){
+  const u=new URL(url);
+  if(u.origin!=='https://jinbay.co.jp'||!/^\/gendrawer\/usecase\/[a-z0-9-]+$/.test(u.pathname)||
+    !/<dialog\b[^>]{0,500}aria-label="[^"]*デモ[^"]*"/.test(html)||!/>デモを見る[^<]{0,20}<\/button>/.test(html))return false;
+  const raw=html.replace(/\\"/g,'"');
+  const buttons=[...raw.matchAll(/"video":"\$([0-9a-f]{1,6})","label":"デモを見る[^"]{0,20}","position":"usecase_([a-z0-9-]+)"/g)]
+    .filter(m=>m[2]===u.pathname.split('/').at(-1));
+  if(buttons.length!==1)return false;
+  const declarations=[...raw.matchAll(/(?:\\n|\n)([0-9a-f]{1,6}):I\[(\d{1,10}),(\["\/_next\/static\/chunks\/[^\]\n]{1,1400}\]),"([A-Z0-9_]{1,60}_VIDEO)"\]/g)]
+    .filter(m=>m[1]===buttons[0][1]);
+  if(declarations.length!==1)return false;
+  const [, , moduleId, paths, label]=declarations[0];
+  const chunks=JSON.parse(paths);
+  if(!Array.isArray(chunks)||!chunks.length||chunks.length>14||
+    !chunks.every(p=>typeof p==='string'&&/^\/_next\/static\/chunks\/[\w-]{1,100}\.js$/.test(p)))return false;
+  const file=u.origin+chunks.at(-1);
+  const r=await request(file,'page');
+  if(r.status!==200||r.url!==file||!r.bytes?.length||r.bytes.length>524288||
+     !/^(?:application|text)\/javascript\b/i.test(r.headers['content-type']))return false;
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
+  const start=[...text.matchAll(/(?:^|[\[,])(\d+),\w+=>\{/g)].find(m=>m[1]===moduleId);
+  if(!start)return false;
+  const module=text.slice(start.index,start.index+12000).split(/\},\d+,\w+=>\{/)[0];
+  const refs=[...module.matchAll(/"([A-Z0-9_]+_VIDEO)",0,\{src:"(\/videos\/[a-z0-9-]+\.mp4)"/g)].filter(m=>m[1]===label);
+  if(refs.length!==1)return false;
+  const media=u.origin+refs[0][2];
+  const head=await request(media,'video',{method:'HEAD'});
+  return head.status===200&&head.url===media&&/^video\/mp4\b/i.test(head.headers['content-type'])&&
+    Number(head.headers['content-length'])>1024;
+}
+
 async function verify(d,x,day,fetchPage){
   const {field:f,value:v,evidence:{url,quote}}=d;
   const u=new URL(url);
@@ -287,7 +334,8 @@ async function verify(d,x,day,fetchPage){
   check(officialSource(x,u),'视频和发布会证据须为本卡已登记的官方原文');
   const page=await fetchPage(url);
   check(page.body.includes(quote),'官方原文不含引文');
-  if(f==='launch'||f==='video'){
+  const demo=f==='video'&&issuerDemo(x,url,v.url,quote,page);
+  if(f==='launch'||(f==='video'&&!demo)){
     check((f==='video'||v===true) && date(x.occurredAt)&&x.occurredAt<=day,'发布会日期无效');
     check(/发布会|發表會|発表会|keynote|launch event|product unveiling/i.test(quote)&&
       !/预告|即将|将于|予定|upcoming|will |register|save the date|scheduled|cancell?ed|取消|未举办|未举行/i.test(quote)&&
@@ -299,9 +347,13 @@ async function verify(d,x,day,fetchPage){
   check(exact(v,'url','title','source','occurredAt')&&label(v.title)&&label(v.source)&&v.source===x.source&&
     date(v.occurredAt)&&v.occurredAt===x.occurredAt&&v.occurredAt<=day&&safeLink(v.url),'视频署名、标题、日期或链接无效');
   const target=new URL(v.url);
-  check(target.hostname===u.hostname||videoKey(v.url),'仅限官网或已支持的视频平台');
+  check(demo||target.hostname===u.hostname||videoKey(v.url),'仅限官网或已支持的视频平台');
   check((v.url===url||attributed(page,v.url,url)),'原文未明确链接该视频');
   const clip=await fetchPage(v.url);
+  if(demo){
+    check(clip.title===v.title&&await clip.verifyDemo(),'演示页标题、播放器或视频资源与原文不符');
+    return;
+  }
   check(proofOfVideo(clip,v),'视频页缺对应播放器或准确标题');
 }
 
@@ -347,11 +399,21 @@ function pageReader(request){
       try {r=await request(url,'page')}catch{throw Error('联网不可用，请重新核验来源')}
       check(r.status===200&&r.url===url&&/^text\/html\b|^application\/xhtml\+xml\b/i.test(r.headers['content-type']??''),'官方页不可读或重定向');
       check(r.bytes?.length>0&&r.bytes.length<=2097152,'官方页过大或无正文');
-      return readPage(new TextDecoder('utf8',{fatal:true}).decode(r.bytes));
+      const charset=(r.headers['content-type'].match(/charset\s*=\s*["']?([\w-]+)/i)??
+        r.bytes.toString('latin1',0,8192).match(/<meta\b[^>]*charset\s*=\s*["']?([\w-]+)/i))?.[1]??'utf-8';
+      check(/^(?:utf-?8|shift[_-]jis|windows-31j|euc-jp|gbk|gb2312|gb18030|big5|euc-kr)$/i.test(charset),'官方页编码无法核实');
+      const html=new TextDecoder(charset,{fatal:true}).decode(r.bytes);
+      return {...readPage(html),verifyDemo:()=>demoPlayer(url,html,request)};
     })());
     return cache.get(url);
   };
 }
+// Same evidence check for the offline tests and a read-only source preflight.
+export async function checkSupplementEvidence(d,x,day,request=requestPublic){
+  check(date(day)&&d.id===x.id&&safeLink(d.evidence.url),'不匹配的补录或来源');
+  return verify(d,x,day,pageReader(request));
+}
+
 export async function repairCards({root=home,day=today(),write=false,request=requestPublic}={}){
   check(date(day),'无效日期');
   const dir=await directory(root,app),review=await directory(root,'data/review',write);
