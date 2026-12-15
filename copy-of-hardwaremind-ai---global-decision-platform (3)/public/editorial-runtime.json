@@ -15363,6 +15363,46 @@
   ],
   "articles": [
     {
+      "id": "flash-cpp-motion-guide-alpine-20261214",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "Chase AI · C++ Motion Guide",
+      "sourceUrl": "https://github.com/cth9191/cpp-motion-guide/releases/tag/v1.1.0",
+      "locales": {
+        "zh": {
+          "title": "Chase AI 演示五秒飞行镜头，先在本地看清机位与地形",
+          "lead": "12 月 14 日，Chase AI 发布 C++ Motion Guide 1.1，随版本公开了一段飞越雪山的技术演示。同一条飞行路线可以输出带材质的画面和线框图，方便创作者在生成视频前检查镜头运动。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "橙色飞机沿山谷转弯，镜头连续跟随五秒。开发者给出一项可复现的修改，把示例里的镜头参数从 38 调到 32，观察同一时刻能多看到多少山谷。切到线框输出后，地形轮廓和飞行轨迹的相对位置更容易看清。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Mac 和 Windows 都能在本地运行这套场景并导出无声的 1080p MP4。示例预览无需视频生成服务的额度。若拿预览片去指导后续生成，最终画面、成本和动作能否保持一致，仍取决于所用工具。"
+            }
+          ],
+          "insight": "机位、节奏和画风可以分开试。先用低成本的运动预览定下什么时候转弯、主体占多大，再把预算用在材质和光线的迭代上。"
+        }
+      },
+      "image": "/images/cards/flash-cpp-motion-guide-alpine-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/cth9191/cpp-motion-guide/9756c70386311bf233a365c73ff816f6c626fe02/docs/assets/alpine.webp",
+      "imageCredit": "© 2026 Chase AI，Alpine 飞行场景程序渲染示例，MIT 许可，原图转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/cth9191/cpp-motion-guide/9756c70386311bf233a365c73ff816f6c626fe02/LICENSE",
+      "launch": true,
+      "eventName": "Chase AI 发布 C++ Motion Guide 1.1 并演示 Alpine 飞行场景",
+      "eventSourceUrl": "https://github.com/cth9191/cpp-motion-guide/releases/tag/v1.1.0",
+      "verifiedSources": [
+        "https://github.com/cth9191/cpp-motion-guide/releases/tag/v1.1.0",
+        "https://raw.githubusercontent.com/cth9191/cpp-motion-guide/9756c70386311bf233a365c73ff816f6c626fe02/README.md"
+      ],
+      "admittedOn": "2026-12-15"
+    },
+    {
       "id": "flash-lidar-to-cad-room-overlay-20261215",
       "channel": "intel",
       "kind": "flash",

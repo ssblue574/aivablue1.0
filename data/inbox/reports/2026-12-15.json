@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
-      "waiting": 1,
-      "stalled": 1,
+      "admitted": 8,
+      "gap": 2,
+      "waiting": 0,
+      "stalled": 0,
       "visible": 0,
-      "pendingRelease": 7,
+      "pendingRelease": 8,
       "openTopics": 6,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 3,
+      "writeNow": 2,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -212,11 +212,9 @@
       "startup-terracemile-oisix-eggplant-20261201"
     ],
     "skipped": [],
-    "stalledIds": [
-      "flash-cpp-motion-guide-alpine-20261214"
-    ]
+    "stalledIds": []
   },
-  "uniqueAdmitted": 77,
+  "uniqueAdmitted": 78,
   "totalAdmitted": 54,
   "lines": {
     "科技": {
@@ -303,7 +301,7 @@
     }
   },
   "flash": {
-    "admitted": 7,
+    "admitted": 8,
     "target": 10,
     "videoIds": [
       "flash-jinbay-gendrawer-steel-demos-20261214",
@@ -381,6 +379,7 @@
     "classic-webb-sunshield-deployment-20220104",
     "classic-whittemore-petrenko-proving-ring-19271108",
     "coros-vertix-4-cn",
+    "flash-cpp-motion-guide-alpine-20261214",
     "flash-ideamans-mtb-build-demo-20261215",
     "flash-jinbay-gendrawer-redline-dxf-20261215",
     "flash-jinbay-gendrawer-steel-demos-20261214",
@@ -461,6 +460,7 @@
     "classic-webb-sunshield-deployment-20220104",
     "classic-whittemore-petrenko-proving-ring-19271108",
     "coros-vertix-4-cn",
+    "flash-cpp-motion-guide-alpine-20261214",
     "flash-ideamans-mtb-build-demo-20261215",
     "flash-jinbay-gendrawer-redline-dxf-20261215",
     "flash-jinbay-gendrawer-steel-demos-20261214",
@@ -508,9 +508,7 @@
     "startup-sunrise-robotics-series-a-20261201",
     "startup-zippar-fukushima-trial-20261116"
   ],
-  "waitingIds": [
-    "flash-cpp-motion-guide-alpine-20261214"
-  ],
+  "waitingIds": [],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
     "honor-600-pro-cn",
