@@ -1,0 +1,24 @@
+{
+  "id": "intel-imec-high-na-curved-metal-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "imec、三星电子与 ASML",
+  "sourceUrl": "https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts",
+  "verifiedSources": [
+    "https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts",
+    "https://bits-chips.com/article/samsung-imec-and-asml-demonstrate-high-na-euv-routing-at-18nm-pitch/",
+    "https://www.electronicsbrief.com/articles/high-na-euv-curvilinear-18nm-pitch-metal0-16904019",
+    "https://semimap.ai/site/semiconductor-news-db/2026-12-14-imec-samsung-asml-na-4393/"
+  ],
+  "title": "三星、imec 与 ASML 用一次曝光印出间距 18 纳米的曲线互连",
+  "lead": "三方在晶圆上印出了弯曲的底层金属布线，并对钌线测试结构做了电学验证。多腾出 11% 的上层布线资源，则来自设计研究。",
+  "content": "芯片里的晶体管越挤越密，连接它们的线却很难跟着缩短。如果最靠近器件的一层金属只能沿平行轨道走，一根线想拐到旁边的轨道，就可能要借道上层金属，再通过连接上下两层的小孔回到底层。绕路会占掉其他电路原本可以利用的位置。\n\n12月14日，比利时微电子研究中心 imec 与三星电子、荷兰光刻设备商 ASML 公布了一项联合实验。研究团队用数值孔径为0.55的极紫外光刻技术，经过一次曝光，在晶圆上印出了能跨接多条布线轨道的曲线图案。这里的18纳米指相邻重复线路的节距，单根导线的宽度和芯片制造工艺的名称是另外两个概念。\n\n团队把曲线从电路版图一直保留到掩模和晶圆图形。公开的扫描电子显微镜照片可以用来对照设计轮廓和实际印出的弯折形状。要知道这些线能否正常导电，还要再过一道关。研究人员采用钌金属直接刻蚀工艺，在专门用来发现断路和短路的测试结构上做电学检查，报告称测到了没有这两类缺陷的18纳米节距线条。\n\n这项改动能给设计人员多大空间？在配套的设计与工艺协同优化研究中，团队把曲线引入最底层金属布线后，上一层可用于连接不同标准单元的布线资源增加了11%。把观察范围扩大到电路模块，第3至第13金属层的金属用量减少9%，第2至第12通孔层的通孔数量减少13%。\n\n这些百分比描述的是特定版图的计算结果。晶圆测试解答了细线能否印出、能否连通的问题，完整处理器还要把大量不同形状的单元接到一起。公开数据尚不足以推算量产芯片的良率，也不能直接换算成整颗芯片的性能增幅。",
+  "insight": "国内芯片设计团队评估这项工艺时，可以先拿布线最拥挤的模块重做布局。在相同面积和时序要求下，如果减少的通孔恰好落在限制时钟频率的路径上，曲线布线才更有机会转化成可测的性能收益。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.imec-int.com/_next/image?q=75&url=https%3A%2F%2Fdrupal.imec-int.com%2Fsites%2Fdefault%2Ffiles%2F2026-12%2FFigure%25201%2520-%2520Curvilinear%2520pitch%252018nm%2520M0%2520layer%2520design%2520and%2520SEM%2520image%2520after%2520High%2520NA%2520EUV%2520lithography.jpg&w=3840",
+  "imageCredit": "©imec，官方图1，左为底层金属布线设计，右为单次曝光后的晶圆扫描电镜实拍。按新闻报道许可使用原图。",
+  "imageLicenseUrl": "https://www.imec-int.com/en/terms-use-imec-pictures"
+}
