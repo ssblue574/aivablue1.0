@@ -1,0 +1,94 @@
+{
+  "id": "classic-embudo-streamgage-1889",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "四只空桶、一根绳，怎么量出一条河能浇多少地？",
+  "gist": "美国地质调查局在格兰德河架起早期测流装置。水尺能报出水位，要知道每秒流过多少水，还得把人送到河心。",
+  "source": "美国地质调查局、美国土木工程师学会",
+  "sourceUrl": "https://www.usgs.gov/news/state-news-release/first-usgs-streamgage-records-125-years-measuring-new-mexicos-vital-water",
+  "verifiedSources": [
+    "https://www.usgs.gov/news/state-news-release/first-usgs-streamgage-records-125-years-measuring-new-mexicos-vital-water",
+    "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/embudo-new-mexico-stream-gauging-station/",
+    "https://www.usgs.gov/special-topics/water-science-school/science/how-streamflow-measured",
+    "https://www.usgs.gov/media/images/streamgaging-cableway-embudo-new-mexico"
+  ],
+  "occurredAt": "1889",
+  "category": "农业水利",
+  "risk": "水位和流量的对应关系取决于具体河段，不能跨站直接套用。",
+  "gap": "年份取美国地质调查局测流项目启动年。档案照片展示该站缆道测流，拍摄时间约为 1889 年，未将其当作木筏照片。",
+  "image": null,
+  "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/Embudo-Streamgaging-1888.jpg",
+  "coverArchiveUrl": "https://www.usgs.gov/media/images/streamgaging-cableway-embudo-new-mexico",
+  "imageCredit": "美国地质调查局水资源部门（USGS），恩布多测站缆道测流档案照，公共领域。",
+  "imageLicenseUrl": "https://www.usgs.gov/media/images/streamgaging-cableway-embudo-new-mexico",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "恩布多水文站 · 河流测量",
+    "opening": "一条渠能把水引到多远，挖渠前先要问，到了农田最缺水的那几周，河里究竟有多少水可分？只拿尺子量岸边的水深，还算不出这个数。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "选一段河，反复去量",
+        "body": "1889 年，美国地质调查局在新墨西哥的恩布多开展河流测量，想摸清干旱西部的灌溉潜力。格兰德河畔这座小村也成了培训测量员的地方。要给水利工程提供依据，既要知道平常的来水量，也得记录枯水和洪水时的变化。",
+        "facts": [
+          {
+            "label": "测量河流",
+            "value": "格兰德河"
+          },
+          {
+            "label": "调查用途",
+            "value": "评估灌溉水源"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "空桶托人，绳子定位置",
+        "body": "测第一条横断面时，工程师找来四只空桶，利用浮力托起一张筏子。河面上又拉起一根横跨两岸的绳索，把筏子系在绳上。这样，测量员在河中探测水深和流速时，筏子就不会跟着水一路向下游漂走。",
+        "facts": [
+          {
+            "label": "筏子浮体",
+            "value": "4 只空桶"
+          },
+          {
+            "label": "定位装置",
+            "value": "横跨河面的绳索"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "没有流速仪怎么办",
+        "body": "起初站里没有流速仪，工程师就试制了几种浮标，观察它们随水移动的情况。后来又沿河做水准测量，求出河段的坡度，用公式推算流量。留存下来的老照片还拍到测量员乘着缆道装置悬在水面上，从河心取得读数。",
+        "facts": [
+          {
+            "label": "早期测速工具",
+            "value": "浮标"
+          },
+          {
+            "label": "水准测量用途",
+            "value": "求河段坡度"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "今天的水尺为什么能报流量",
+        "body": "把河道横断面分成许多窄条，每条的过水面积乘以平均流速，再把各条结果相加，就能求出整条河在这里的流量。今天，水文人员把多次实测流量和同时刻的水位配成一组组数据，画出本站的关系曲线。这样，水位不断更新，灌区也就能跟着估算来水量。",
+        "facts": [
+          {
+            "label": "流量计算",
+            "value": "各分段流量之和"
+          },
+          {
+            "label": "测站曲线",
+            "value": "水位与流量的关系"
+          }
+        ]
+      }
+    ]
+  }
+}
