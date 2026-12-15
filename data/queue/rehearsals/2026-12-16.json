@@ -18,8 +18,8 @@
       "passed": 0
     },
     "classic": {
-      "eligible": 16,
-      "passed": 6
+      "eligible": 18,
+      "passed": 8
     }
   },
   "hashes": {
@@ -59,10 +59,12 @@
     "classic-mergenthaler-linotype-1886": "cce4dfaf0e002b1ea46f23992ae2c9509c1b912383d1e7c03afc10b4a4f0a305",
     "intel-sun-paper-yandian-cfb-order-20261214": "92203c9c6632859436507d1461ff7b96b417f963e4ffce8afacd19a73c6c7ce9",
     "startup-terracemile-oisix-eggplant-20261201": "351c6893491ef66a5bc960defd8ef2219d8906dc0335631d10731f2e2f63ac46",
-    "classic-olivetti-programma-101-1965": "031a6281e96f7d35064facdbb087b5579a9c9e7b5b4468dbcd6ebb704bcd1657",
+    "classic-nintendo-game-watch-ball-ac01-198004": "1712d3ff041a7b66db38b27850f01b727faa23a754426b62ced49e33ba1f2021",
     "intel-toray-polysulfone-fiber-spinning-20261214": "95aa49c0a190fe9b34e07316d816644c9d6998064d0d268144f92994b1620755",
-    "classic-rijksmuseum-optical-telegraph-model-1794": "dc264b47b64637545e0be1f46cdd697ea0a9af5564a86fe3663e01a02cf771b9",
+    "classic-olivetti-programma-101-1965": "031a6281e96f7d35064facdbb087b5579a9c9e7b5b4468dbcd6ebb704bcd1657",
     "intel-vay-austin-remote-delivery-20261214": "c88b7c587864a5d32103f431e8af1dd0f1bbaeddd015ecd2b219ddc3218f960c",
+    "classic-rijksmuseum-optical-telegraph-model-1794": "dc264b47b64637545e0be1f46cdd697ea0a9af5564a86fe3663e01a02cf771b9",
+    "classic-sony-aibo-ers110-19990511": "d8498651e70885daa4c9d642bffac986b5fd6a2b41dc6e15b4eb49f07dc2eb6e",
     "classic-sydney-opera-shells-1962": "2a7fe49bfd7340bc849b45de63aa972299942178209d0040fcaa307bebac53ee",
     "classic-xiaomi-mi-band-20140722": "c31126a91ce53c6414af82c84320f8b5c2fca585639973440803b1c064a49c95"
   },
@@ -87,13 +89,6 @@
       "file": "2026-12-16-intel-fukuoka-verbex-call-resolution-20261214.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
-    },
-    {
-      "id": "classic-garmin-forerunner-201-2003",
-      "channel": "classic",
-      "file": "2026-12-16-classic-garmin-forerunner-201-2003.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
       "id": "intel-govolta-ghent-paris-service-20261214",
@@ -187,16 +182,9 @@
       "reason": "intel-rocketlab-electron-102-observation-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://rocketlabcorp.com/missions/launches/insight-in-shining-armor/ → blocked（来源访问受限）；https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-102nd-electron-mission-and → blocked（来源访问受限）；https://rocketlabcorp.com/updates/rocket-lab-hits-100-electron-launches-fastest-commercial-rocket-to-reach-the-milestone/ → blocked（来源访问受限）；https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-101st-electron-mission/ → blocked（来源访问受限）"
     },
     {
-      "id": "classic-mergenthaler-linotype-1886",
+      "id": "classic-nintendo-game-watch-ball-ac01-198004",
       "channel": "classic",
-      "file": "2026-12-16-classic-mergenthaler-linotype-1886.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
-    },
-    {
-      "id": "classic-olivetti-programma-101-1965",
-      "channel": "classic",
-      "file": "2026-12-16-classic-olivetti-programma-101-1965.json",
+      "file": "2026-12-16-classic-nintendo-game-watch-ball-ac01-198004.json",
       "passed": false,
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
@@ -208,11 +196,25 @@
       "reason": "图片源 HTTP 429"
     },
     {
+      "id": "classic-olivetti-programma-101-1965",
+      "channel": "classic",
+      "file": "2026-12-16-classic-olivetti-programma-101-1965.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
       "id": "intel-vay-austin-remote-delivery-20261214",
       "channel": "intel",
       "file": "2026-12-16-intel-vay-austin-remote-delivery-20261214.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
+    },
+    {
+      "id": "classic-sony-aibo-ers110-19990511",
+      "channel": "classic",
+      "file": "2026-12-16-classic-sony-aibo-ers110-19990511.json",
+      "passed": false,
+      "reason": "classic-sony-aibo-ers110-19990511 A 来源只有 0 条可读（需 1 条）；不合格：https://www.sony.com/en/SonyInfo/News/Press/199905/99-046/ → blocked（来源访问受限）；https://www.moma.org/collection/works/82163 → blocked（来源访问受限）；https://www.sony.com/en/SonyInfo/News/Press/199910/99-076/ → blocked（来源访问受限）"
     },
     {
       "id": "classic-sydney-opera-shells-1962",
@@ -237,6 +239,7 @@
     "startup-diraq-chips-award-20261124",
     "classic-fast-active-reflector-20160925",
     "startup-energee-series-b-farm-supply-20261204",
+    "classic-garmin-forerunner-201-2003",
     "startup-fishpass-mekong-field-20261207",
     "classic-hollerith-punch-card-tabulation-18900601",
     "startup-flights-rakusoku-series-a-20261214",
@@ -247,10 +250,11 @@
     "startup-redcliff-asteria-robotics-20261127",
     "startup-second-heart-steplife-seed-20261113",
     "startup-senxeed-cruzr-kanagawa-20261113",
+    "classic-mergenthaler-linotype-1886",
     "intel-sun-paper-yandian-cfb-order-20261214",
     "startup-terracemile-oisix-eggplant-20261201",
     "classic-rijksmuseum-optical-telegraph-model-1794"
   ],
-  "checkedAt": "2026-12-15T02:09:16.117Z",
-  "run": "49444001386"
+  "checkedAt": "2026-12-15T02:59:40.899Z",
+  "run": "49451014711"
 }
