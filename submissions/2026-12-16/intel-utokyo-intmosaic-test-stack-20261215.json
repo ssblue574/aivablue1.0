@@ -1,0 +1,24 @@
+{
+  "id": "intel-utokyo-intmosaic-test-stack-20261215",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "source": "东京大学",
+  "sourceUrl": "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00483.html",
+  "verifiedSources": [
+    "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00483.html",
+    "https://www.quantumdisciple.com/news/n-2026-12-14-researchers-test-vertical-chip-stacking-for-denser-lower-ene",
+    "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf",
+    "https://kienthuc.net.vn/nhat-ban-trinh-dien-bo-nho-xep-chong-48-lop-khong-can-tsv-post1651825.html"
+  ],
+  "title": "东京大学把48片测试芯片竖起来，内存封装原型测到单路6.4吉比特每秒",
+  "lead": "东京大学12月15日公布了IntMOSAIC原型的互连测试细节。团队用有机转接板连接48片硅测试芯片，省去了在每片存储芯片上打通孔的工序。84GB容量和每秒3.1TB带宽仍是模拟结果。",
+  "content": "把一摞平放的书竖起来排进书架，每本书的下沿都能直接碰到底板。东京大学团队在处理器上方安排存储芯片时，采用了类似的布局。研究人员把复杂的走线放到薄型有机转接板上，芯片只需在表面留出常规接点。12月15日，校方公开了组装样品和连接处的显微照片，说明哪些指标已在实物上测过。\n\n现有高带宽内存通常把多片芯片平叠，再通过贯穿硅片的垂直电极连接各层。层数增加后，怎样让信号穿过多层、怎样把靠近底部的热量带出去，都给封装设计带来压力。东京大学这套名为IntMOSAIC的方案把芯片立放，让每片都能单独连接下方的图形处理器。按团队的设计，热量也可以沿各片较短的路径传出去，省去在硅片侧壁另做布线的步骤。\n\n最值得细看的地方是样品里装了什么。团队搭起的48片组件使用专门验证电气连接的硅测试片，里面没有实际承担数据存取的存储阵列。实测单条连接的信号速率最高为每秒6.4吉比特，每传输一比特消耗约1.1皮焦耳。这两项数据描述的是封装互连，不能用来推算一台人工智能服务器能省多少电。\n\n研究人员随后把真正的存储器件代入系统模型，估算这组封装能容纳84GB内存，带宽可达每秒3.1TB。国际电子器件会议的技术摘要也列出了这组参数。单条连接能跑到多快，与大量通道在真实读写任务中能否同时保持速度，仍隔着一次完整的系统验证。\n\n团队把人工智能数据中心列为优先考虑的应用场景，下一步还要换用真实器件和数据测试。即便省掉部分硅片加工步骤，48片芯片逐一对准、组装后的检测和长时间运行中的散热表现，都会影响最终成本。校方尚未给出批量生产的良率或实际服务器的对照结果。",
+  "insight": "国内算力采购方可以把这项进展列入封装技术跟踪，暂时不宜拿模拟带宽给现有加速卡排位。等真实存储样品出现后，最有用的是在同一模型、相同精度和功耗上限下，比较持续带宽、每秒处理量和温度稳定后的性能。这样才能看出互连改进有多少转化成了可用算力。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.u-tokyo.ac.jp/content/400299621.jpg",
+  "imageCredit": "© 2026 Kosuge et al.，东京大学发布的有机转接板显微图与48片测试组件实拍，CC BY-ND。保留整图和署名，仅等比缩放及格式转换，不裁剪改作。",
+  "imageLicenseUrl": "https://www.u-tokyo.ac.jp/focus/en/press/z0508_00483.html"
+}
