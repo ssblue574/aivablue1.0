@@ -113,7 +113,7 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     if((doc._library?.tier??doc.grade)==='A')tierA.push(doc.id);
   }
   const last=await get(path.join(inbox,'last-run.json'));
-  const stalled=new Set([...(last?.pendingCoverDetail??[]),...(last?.rejectedDetail??[])].map(x=>x.id));
+  const stalled=new Set([...(last?.pendingCoverDetail??[]),...(last?.pendingSourceDetail??[]),...(last?.rejectedDetail??[])].map(x=>x.id));
   for(const p of [...await files(inbox),...await files(path.join(inbox,'pending-review'))]){
     const doc=await get(p).catch(()=>null);
     for(const x of Array.isArray(doc)?doc:[doc])if(x?.id&&!all.has(x.id)&&laneOf(x)){

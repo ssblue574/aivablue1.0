@@ -279,6 +279,7 @@ async function main() {
     ? JSON.parse(await fsp.readFile(REPORT,'utf8')) : null;
   const admittedOn=today();
   let receipt=gate;
+  const pendingSourceDetail=gate?.pendingSourceDetail??[];
 
   for (const file of files.sort()) {
     const p = path.join(INBOX, file);
@@ -291,6 +292,10 @@ async function main() {
       continue;
     }
 
+    if(gate?.items?.some(row=>row.file===file&&row.waiting===true&&row.PASS===false)){
+      console.log('WAIT '+file+' :: 原文待重新核验');
+      continue;
+    }
     // 探针只验证写入通道，不参与发布，也不占用拒绝队列
     if (entry?.channel === 'probe') {
       skipped.push(file);
@@ -461,7 +466,7 @@ async function main() {
       JSON.stringify(previous.pendingCoverDetail ?? []) === JSON.stringify(pendingCovers)) return;
     await fsp.writeFile(
       REPORT,
-      JSON.stringify({ at: nowISO(), accepted: 0, rejected: rejected.length, skipped: skipped.length, rejectedDetail: rejected, pendingCovers: pendingCovers.length, pendingCoverDetail: pendingCovers }, null, 2),
+      JSON.stringify({ at: nowISO(), accepted: 0, rejected: rejected.length, skipped: skipped.length, rejectedDetail: rejected, pendingCovers: pendingCovers.length, pendingCoverDetail: pendingCovers, ...(pendingSourceDetail.length?{pendingSourceDetail}:{}) }, null, 2),
     );
     return;
   }
@@ -557,6 +562,7 @@ async function main() {
     rejectedDetail: rejected,
     pendingCovers: pendingCovers.length,
     pendingCoverDetail: pendingCovers,
+    ...(pendingSourceDetail.length?{pendingSourceDetail}:{}),
     totals: { cards: rt.cards.length, articles: rt.articles.length, classics: (rt.classics || []).length },
   };
   await fsp.writeFile(REPORT, JSON.stringify(report, null, 2));

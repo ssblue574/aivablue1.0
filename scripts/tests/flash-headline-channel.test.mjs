@@ -139,6 +139,7 @@ for (const active of [false,true]) test('one 80-character flash passes the full 
       "  const player = '<video src=\"https://organizer.alpha-fixture.com/talk.mp4\"></video>';",
       "  const res = Readable.from([Buffer.from('<article>' + stories[i].repeat(10) + player + '</article>')]);",
       "  res.statusCode = 200; res.headers = {'content-type':'text/html; charset=utf-8'};",
+      "  if (i === 0 && process.env.AIVA_FIXTURE_BUSY === '1') { res.statusCode=429;res.headers['retry-after']='3600'; }",
       "  callback(res); return new EventEmitter();",
       "};",
       "syncBuiltinESMExports();",
@@ -156,6 +157,20 @@ for (const active of [false,true]) test('one 80-character flash passes the full 
     if (active) Object.assign(draft,{occurredAt:day,title:'新型机器设备技术发布会现场演示',eventName:'机器设备技术发布会',
       launch:true,eventSourceUrl:urls[0],video:{url:urls[0],source:'组织方',title:'实机演示',occurredAt:day}});
     writeFileSync(path.join(inbox, id+'.json'), JSON.stringify(draft));
+    if(active){
+      const rerun=()=>execFileSync(process.execPath,['--require','./fixture-net.cjs','scripts/gate-inbox.mjs'],
+        {cwd:tmp,encoding:'utf8',env:{...process.env,AIVA_FIXTURE_BUSY:'1'}});
+      assert.match(rerun(),/WAIT /);
+      const report=path.join(inbox,'last-run.json'),before=JSON.parse(readFileSync(report));
+      assert.equal(before.passed,0);
+      assert.equal(before.rejected,0);
+      assert.equal(before.items[0].PASS,false);
+      assert.ok(before.pendingSourceDetail[0].retryAt>Date.now()+3500000);
+      assert.match(rerun(),/退避/);
+      assert.equal(readFileSync(path.join(inbox,id+'.json'),'utf8'),JSON.stringify(draft));
+      before.pendingSourceDetail[0].retryAt=0;
+      writeFileSync(report,JSON.stringify(before));
+    }
     const gate = execFileSync(process.execPath, ['--require', './fixture-net.cjs', 'scripts/gate-inbox.mjs'], {cwd:tmp,encoding:'utf8'});
     assert.match(gate, /1 通过 \/ 0 退回/);
     execFileSync(process.execPath, ['scripts/merge-inbox.mjs'], {cwd:tmp,encoding:'utf8'});

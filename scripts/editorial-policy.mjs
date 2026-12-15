@@ -361,7 +361,8 @@ export async function verifyEditorial(x, day, read, cfg) {
   assertEditorial(x,day,cfg);
   const page = async url => {
     const result = await read(url);
-    ensure(result?.result === 'pass' && result.signals?.text, '新字段证据页未实际读到 '+url);
+    if(result?.result!=='pass'||!result.signals?.text)
+      throw Object.assign(Error('新字段证据页未实际读到 '+url),{unreadableUrl:url});
     const final = detail(result.finalUrl);
     ensure(new URL(final).hostname.replace(/^www\./,'') === new URL(url).hostname.replace(/^www\./,''), '证据网址跨站重定向');
     return result.signals;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { assertEditorial, assertReceipt, editorialFields, signalsFor, completedShowcase } from '../editorial-policy.mjs';
 import { checkDraft } from '../stage-reserve.mjs';
-import { sources } from '../verify-content.mjs';
+import { sources,networkHold } from '../verify-content.mjs';
 
 const day = '2026-12-14', old = '2026-12-13';
 const cfg = {editorialPolicy:{activeFrom:day}};
@@ -32,6 +32,7 @@ const flash = () => ({
 const validate = draft => assertEditorial(draft,day,cfg);
 const probe = (draft,overrides={}) => sources(draft,{policyDay:day,policyConfig:cfg,newProduct:draft.channel==='product',
   probeSource:async u=>{
+    if(overrides[u.href]?.result)return {...overrides[u.href],finalUrl:u.href};
     const text = overrides[u.href] ?? ({
       [official]:'AX-12 模型识别样品并自动分析光谱', [price]:'AX-12 中国大陆售价 1,299 元 加入购物车',
       [event]:'团队在技术演示会上现场演示了新设备', [watch]:'光谱仪技术演示回顾'
@@ -40,6 +41,28 @@ const probe = (draft,overrides={}) => sources(draft,{policyDay:day,policyConfig:
       u.href===watch?'<video src="https://media.fixture.net/demo.mp4"></video>':'');
     return {result:text?'pass':'blocked',finalUrl:u.href,status:200,normalized:text+u.href,hash:u.href,signals:signalsFor(html,text,u.href)};
   }});
+test('仅来源超时或限流暂缓，未核实不能入库，拒绝、缺字段和错误明价仍拒稿',async()=>{
+  const retryAt=Date.now()+90*60000;
+  for(const url of [price,product().imageLicenseUrl,official]){
+    for(const response of [{result:'timeout'},{result:'blocked',status:429,retryAt},{result:'http-error',status:503},{result:'network-error',reason:'read ECONNRESET'}]){
+      const r=await probe(product(),{[url]:response});
+      assert.equal(r.pass,false);
+      assert.equal(r.temporary,true,JSON.stringify(r));
+      if(response.retryAt)assert.equal(r.retryAt,retryAt);
+      else assert.ok(r.retryAt>Date.now());
+    }
+    for(const response of [{result:'blocked',status:403},{result:'http-error',status:404},{result:'network-error',reason:'non-public IP'}]){
+      const r=await probe(product(),{[url]:response});
+      assert.equal(r.pass,false);
+      assert.ok(!r.temporary);
+    }
+  }
+  assert.deepEqual(networkHold([{result:'timeout'}],2),{});
+  assert.deepEqual(networkHold([{result:'timeout'}],0),{});
+  const r=await probe(product(),{[price]:'AX-12 中国大陆售价 1,299 美元', [press]:{result:'timeout'}});
+  assert.equal(r.pass,false);
+  assert.ok(!r.temporary);
+});
 test('以北京投递日启用，历史记录和其它栏目不追溯',()=>{
   const x = product(); delete x.smartFeature;
   assert.deepEqual(editorialFields(x,old,cfg),{});

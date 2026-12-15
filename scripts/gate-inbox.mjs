@@ -108,6 +108,8 @@ async function main() {
   const productImages = await productImageIndex(root, runtime.cards);
   const cache = new Map();
   const items = [];
+  const previous=await fsp.readFile(RECEIPT,'utf8').then(JSON.parse).catch(e=>{if(e.code!=='ENOENT')throw e;return {}});
+  const pendingSourceDetail=[];
 
   for (const file of files) {
     let data, bytes;
@@ -120,6 +122,16 @@ async function main() {
       continue;
     }
     const list = Array.isArray(data) ? data : [data];
+    const filename=path.basename(file);
+    const digest=createHash('sha256').update(bytes).digest('hex');
+    const delay=previous.pendingSourceDetail?.find(r=>r.file===filename&&r.candidateSha256===digest);
+    if(delay&&delay.retryAt>Date.now()){
+      pendingSourceDetail.push(delay);
+      items.push({file:filename,id:delay.id,PASS:false,waiting:true,reasons:[delay.reason]});
+      console.log('WAIT '+filename+' :: 按证据站点退避时间暂缓，未计入通过');
+      continue;
+    }
+    let network;
     const reasons = [];
     for (const entry of list) {
       if (!object(entry)) {
@@ -161,11 +173,18 @@ async function main() {
       const E = lengthGate(effective, type);
       if (text(entry.id)) seen.add(entry.id);
       const gates = { A, B, C, D, E };
+      if(list.length===1&&!A.pass&&A.temporary===true&&Number.isFinite(A.retryAt)&&B.pass&&C.pass&&D.pass&&E.pass)
+        network={file:filename,id:entry.id,candidateSha256:digest,retryAt:A.retryAt};
       if (Object.values(gates).every(g => g.pass) && B.sha256 && !productImages.has(B.sha256)) productImages.set(B.sha256, entry.id);
       if (!Object.values(gates).every((g) => g.pass)) reasons.push(...explain(gates).map((r) => `${entry.id || '(无 id)'} ${r}`));
     }
 
-    if (reasons.length) {
+    if(network&&reasons.length){
+      network.reason=reasons.join('；');
+      pendingSourceDetail.push(network);
+      items.push({file:filename,id:network.id,PASS:false,waiting:true,reasons});
+      console.log('WAIT '+filename+' :: 原文暂不可读，稍后重新核验 '+network.reason);
+    }else if (reasons.length) {
       await quarantine(file, reasons);
       console.log(`REJ ${path.basename(file)}`);
       for (const r of reasons) console.log(`    ${r}`);
@@ -180,7 +199,7 @@ async function main() {
   }
 
   const passed = items.filter((i) => i.PASS).length;
-  const rejected = items.length - passed;
+  const rejected = items.length - passed - pendingSourceDetail.length;
   const receipt = {
     policyDay,
     at: beijingNow(),
@@ -188,12 +207,17 @@ async function main() {
     total: items.length,
     passed,
     rejected,
+    ...(pendingSourceDetail.length?{pendingSourceDetail}:{}),
     note: rejected ? '不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt'
+      : pendingSourceDetail.length ? '部分来源暂不可读，原件保留待重新审核，不计入通过'
       : items.some(item => item.imageVerification === 'runner-fetch-pending')
         ? '编辑闸门通过；产品或快讯配图尚待运行器取图、转码，结果请查合并回执' : '全部通过，可以合并',
     items,
   };
-  if (!dry) await fsp.writeFile(RECEIPT, JSON.stringify(receipt, null, 2) + '\n');
+  const unchanged=!passed&&!rejected&&pendingSourceDetail.length&&previous.policyDay===policyDay&&
+    JSON.stringify(pendingSourceDetail)===JSON.stringify(previous.pendingSourceDetail)&&
+    JSON.stringify(items)===JSON.stringify(previous.items);
+  if (!dry&&!unchanged) await fsp.writeFile(RECEIPT, JSON.stringify(receipt, null, 2) + '\n');
   console.log(`\n闸门：${passed} 通过 / ${rejected} 退回（共 ${items.length}）${dry ? '［试跑，未移动文件］' : ''}`);
   if (process.env.GITHUB_OUTPUT) await fsp.appendFile(process.env.GITHUB_OUTPUT, `left=${passed}\n`);
 }

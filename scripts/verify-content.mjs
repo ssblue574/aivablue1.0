@@ -214,7 +214,15 @@ async function probe(input, budget = timeLimit) {
     for (let i = 0; i <= 4; i++) {
       const response = await getPublic(url, signal);
       const status = response.status;
-      if (status === 403 || status === 429) return failed('blocked', status, '来源访问受限');
+      if (status === 403 || status === 429) {
+        const result=failed('blocked', status, '来源访问受限');
+        const raw=response.headers['retry-after'];
+        if(status===429&&raw){
+          const ms=/^[0-9]+$/.test(raw)?Date.now()+1000*Number(raw):Date.parse(raw);
+          if(Number.isFinite(ms))result.retryAt=ms;
+        }
+        return result;
+      }
       if ([301, 302, 303, 307, 308].includes(status) && response.headers.location) {
         const next = normalizeUrl(new URL(response.headers.location, url).href);
         if (!next || i === 4) return failed('redirect-error', status, '无效链接或重定向过多');
@@ -297,12 +305,19 @@ const sourceLinks = entry => [entry.sourceUrl, entry.primaryUrl, ...stringsFrom(
 
 // One bounded retry against the same URL and with identical content checks.
 // Rate limits, access refusals, non-public URLs and short pages are final.
-export async function probeWithRetry(input,request=probe,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))) {
-  const first=await request(input,timeLimit);
-  const transient=first.result==='timeout' ||
+export function temporarySource(first){
+  return first.result==='timeout' ||
     (first.result==='http-error'&&[502,503,504].includes(first.status)) ||
     (first.result==='network-error'&&/ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up/i.test(first.reason??''));
-  if(!transient)return first;
+}
+export function networkHold(rows,needed=1){
+  const later=rows.filter(p=>temporarySource(p)||(p.result==='blocked'&&p.status===429));
+  if(needed<1||later.length<needed)return {};
+  return {temporary:true,retryAt:Math.max(Date.now()+30*60000,...later.map(p=>p.retryAt||0))};
+}
+export async function probeWithRetry(input,request=probe,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))) {
+  const first=await request(input,timeLimit);
+  if(!temporarySource(first))return first;
   await pause(900);
   // A distant publisher may respond slowly. Allow extra time only after a timeout.
   return request(input,first.result==='timeout'?timeLimit*2:timeLimit);
@@ -357,7 +372,7 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
       const page = await cache.get(u.href);
       const final = normalizeUrl(page.finalUrl);
       if (page.result !== 'pass' && !(key === 'imageLicenseUrl' && page.pdf))
-        return fail('依据不可读（'+page.result+(page.status?' HTTP '+page.status:'')+'）');
+        return {...fail('依据不可读（'+page.result+(page.status?' HTTP '+page.status:'')+'）'),...networkHold([page])};
       if (final?.protocol !== 'https:' || !sameSite(u, final)) return fail('未能确认跳转后的依据站点');
       if (key === 'imageLicenseUrl' && accepted.some(a => a.finalUrl === final.href || a.canonical === final.href))
         return fail('不可用产品来源页代替授权页');
@@ -392,9 +407,13 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
       count = accepted.filter(row=>!skip.has(row.input)).length;
     }
     try { await verifyEditorial(entry,policyDay,url=>cache.get(normalizeUrl(url)?.href),policyConfig); }
-    catch (e) { return { pass:false, distinctReadable:count, required:min, urls:results, reason:e.message }; }
+    catch (e) {
+      const unavailable=results.filter(p=>p.input===normalizeUrl(e.unreadableUrl)?.href);
+      return { pass:false,distinctReadable:count,required:min,urls:results,reason:e.message,...networkHold(unavailable) };
+    }
   }
-  return { pass: count >= min, distinctReadable: count, required: min, urls: results };
+  return { pass: count >= min, distinctReadable: count, required: min, urls: results,
+    ...networkHold(results,min-count) };
 }
 
 export async function image(entry, root, { product = category(entry) === 'product', productImages } = {}) {
