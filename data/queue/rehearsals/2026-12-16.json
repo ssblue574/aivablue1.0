@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 14,
-      "passed": 3
+      "passed": 2
     },
     "startup": {
       "eligible": 12,
@@ -19,7 +19,7 @@
     },
     "classic": {
       "eligible": 21,
-      "passed": 10
+      "passed": 11
     }
   },
   "hashes": {
@@ -122,6 +122,13 @@
       "reason": "图片源 HTTP 429"
     },
     {
+      "id": "intel-leo-group31-spectrum-20261214",
+      "channel": "intel",
+      "file": "2026-12-16-intel-leo-group31-spectrum-20261214.json",
+      "passed": false,
+      "reason": "图片源 HTTP 429"
+    },
+    {
       "id": "startup-modern-industrials-seed-20261119",
       "channel": "startup",
       "file": "2026-12-16-startup-modern-industrials-seed-20261119.json",
@@ -134,13 +141,6 @@
       "file": "2026-12-16-intel-lg-industrial-vla-ul3115-20261214.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
-    },
-    {
-      "id": "classic-hzmb-e30-immersion-20170307",
-      "channel": "classic",
-      "file": "2026-12-16-classic-hzmb-e30-immersion-20170307.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
       "id": "classic-ingenuity-mars-hover-20210419",
@@ -206,6 +206,13 @@
       "reason": "图片源 HTTP 429"
     },
     {
+      "id": "classic-nintendo-game-watch-ball-ac01-198004",
+      "channel": "classic",
+      "file": "2026-12-16-classic-nintendo-game-watch-ball-ac01-198004.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
       "id": "classic-olivetti-programma-101-1965",
       "channel": "classic",
       "file": "2026-12-16-classic-olivetti-programma-101-1965.json",
@@ -218,13 +225,6 @@
       "file": "2026-12-16-classic-sony-aibo-ers110-19990511.json",
       "passed": false,
       "reason": "classic-sony-aibo-ers110-19990511 A 来源只有 0 条可读（需 1 条）；不合格：https://www.sony.com/en/SonyInfo/News/Press/199905/99-046/ → blocked（来源访问受限）；https://www.moma.org/collection/works/82163 → blocked（来源访问受限）；https://www.sony.com/en/SonyInfo/News/Press/199910/99-076/ → blocked（来源访问受限）"
-    },
-    {
-      "id": "classic-sydney-opera-shells-1962",
-      "channel": "classic",
-      "file": "2026-12-16-classic-sydney-opera-shells-1962.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
       "id": "classic-xiaomi-mi-band-20140722",
@@ -248,19 +248,19 @@
     "startup-flights-rakusoku-series-a-20261214",
     "startup-giga-energy-gigabase-20261209",
     "classic-hollerith-punch-card-tabulation-18900601",
-    "intel-leo-group31-spectrum-20261214",
     "classic-hoover-dam-concrete-19350529",
     "startup-planet-savers-dac-20261120",
+    "classic-hzmb-e30-immersion-20170307",
     "intel-obayashi-yaesu-overlap-damper-20261214",
     "startup-redcliff-asteria-robotics-20261127",
     "startup-second-heart-steplife-seed-20261113",
     "startup-senxeed-cruzr-kanagawa-20261113",
     "intel-sun-paper-yandian-cfb-order-20261214",
     "startup-terracemile-oisix-eggplant-20261201",
-    "classic-nintendo-game-watch-ball-ac01-198004",
     "classic-nist4-planck-measurement-20160621",
-    "classic-rijksmuseum-optical-telegraph-model-1794"
+    "classic-rijksmuseum-optical-telegraph-model-1794",
+    "classic-sydney-opera-shells-1962"
   ],
-  "checkedAt": "2026-12-15T03:57:23.457Z",
-  "run": "49458865260"
+  "checkedAt": "2026-12-15T04:18:19.724Z",
+  "run": "49461663562"
 }
