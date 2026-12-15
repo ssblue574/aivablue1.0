@@ -98,7 +98,9 @@ export async function tagCommit(api,tag,request=requestPublic) {
 // finished product. Validate its file history and media type independently.
 export function publishedMovie(rel,project,md,localized=''){
   const {body='',tag_name:tag}=rel;
-  const preview=body.match(/\[Watch the (\d{1,4})-second (?:product |technical )?demo\]\((https:\/\/github\.com\/[^)\s]+\.mp4)\)/i);
+  const normal=body.replace(/[\u00a0\u202f]/g,' ');
+  const preview=normal.match(/\[Watch the (\d{1,4})-second (?:product |technical )?demo\]\((https:\/\/github\.com\/[^)\s]+\.mp4)\)/i)||
+    normal.match(/\[Full demo\s*·\s*(\d{1,4})s\]\((https:\/\/github\.com\/[^)\s]+\.mp4)\)/i);
   const root='https://github.com/'+project+'/blob/'+tag+'/';
   if(preview&&Number(preview[1])>=5&&preview[2].startsWith(root)&&
       /\b(?:hold|drag|type|select|press)\b/i.test(body)&&/\b(?:enter|type|generat|display|open|return)\w*\b/i.test(body)&&
@@ -116,15 +118,32 @@ export function publishedMovie(rel,project,md,localized=''){
     return {type:'localized-film',path:link[1],id};
 }
 
-async function verifyMovie(x,movie,api,revision,tag,folder,project,page,request){
+// A download in a pinned public repository is not a player. GitHub serves
+// .mp4 files as octet-stream. In that case corroborate the same regular
+// file and exact byte count in the immutable, non-truncated Git tree.
+// Player responses (including embeds) still require actual video/mp4.
+export async function sourceFilmSize(project,revision,path,request=requestPublic){
+  if(!/^[a-z0-9-]+\/[a-z0-9][\w.-]*$/i.test(project)||!shaPattern.test(revision)||
+      unsafePath(path)||!/^[\w./-]+\.mp4$/.test(path))return;
+  const target='https://raw.githubusercontent.com/'+project+'/'+revision+'/'+path;
+  const film=await request(target,'video',{method:'HEAD'});
+  const size=Number(film.headers?.['content-length']);
+  if(film.status!==200||film.url!==target||!Number.isSafeInteger(size)||size<=10000)return;
+  const type=film.headers?.['content-type']||'';
+  if(/^video\/mp4(?:;|$)/i.test(type))return size;
+  if(!/^application\/octet-stream(?:;|$)/i.test(type))return;
+  const tree=await publicJson('https://api.github.com/repos/'+project+'/git/trees/'+revision+'?recursive=1',request);
+  if(tree?.truncated!==false||tree.sha!==revision||!Array.isArray(tree.tree))return;
+  const found=tree.tree.filter(row=>row.path===path);
+  if(found.length===1&&found[0].type==='blob'&&found[0].mode==='100644'&&
+    shaPattern.test(found[0].sha)&&found[0].size===size)return size;
+}
+async function verifyMovie(x,movie,api,revision,tag,project,page,request){
   const history=await publicJson(api+'/commits?path='+encodeURIComponent(movie.path)+'&sha='+revision+'&per_page=6',request);
   need(Array.isArray(history)&&history.length>0&&history.length<6&&
     history.every(c=>beijing(c.commit?.committer?.date)===x.occurredAt),'演示材料没有可核验的同日首次公开记录');
-  const target=folder+movie.path;
-  const film=await request(target,'video',{method:'HEAD'});
-  const size=Number(film.headers?.['content-length']);
-  need(film.status===200&&film.url===target&&/^video\/mp4\b/i.test(film.headers['content-type'])&&
-    size>10000,'演示片源不可读');
+  const size=await sourceFilmSize(project,revision,movie.path,request);
+  need(size,'演示节目文件与发布者的原始版本或字节数未能吻合');
   if(movie.type==='release-film'){
     need(!x.video&&x.eventSourceUrl===x.sourceUrl&&await tagCommit(api,tag,request)===revision,'演示发布页与版本不符，视频须有实测播放器');
   }else{
@@ -182,7 +201,7 @@ export async function checkOpenDemo(x,page,request=requestPublic) {
       /(?:replayed|simulated) (?:touches|input)/i.test(rel.body)&&/回放|模拟触控/.test(x.content),
       '预告或测试版本不能当正式发布，公开演示须说明实际限制');
   }
-  if(movie)return verifyMovie(x,movie,api,revision,tag,folder,project,page,request);
+  if(movie)return verifyMovie(x,movie,api,revision,tag,project,page,request);
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
     need(!x.video,'附件或交互样例不能充当已验证的视频播放器');
@@ -191,10 +210,7 @@ export async function checkOpenDemo(x,page,request=requestPublic) {
       const history=await publicJson(api+'/commits?path='+encodeURIComponent(example.path)+'&sha='+revision+'&per_page=2',request);
       need(Array.isArray(history)&&history.length===1&&beijing(history[0].commit?.committer?.date)===x.occurredAt,
         '录屏与新发布的附件不同日');
-      const original=folder+example.path;
-      const movie=await request(original,'video',{method:'HEAD'});
-      need(movie.status===200&&movie.url===original&&/^video\/mp4\b/i.test(movie.headers?.['content-type'])&&
-        Number(movie.headers['content-length'])===example.size,'录屏原件与版本附件不匹配');
+      need(await sourceFilmSize(project,revision,example.path,request)===example.size,'录屏原件与版本附件不匹配');
     }
     return example.type;
   }

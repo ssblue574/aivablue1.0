@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {beijing,checkOpenDemo,releaseDemo,recording} from '../open-demo.mjs';
+import {beijing,checkOpenDemo,releaseDemo,recording,sourceFilmSize} from '../open-demo.mjs';
 import {images,scanDemos,testProject} from '../demo-scan.mjs';
 import {fullFirstFrame} from '../runner-product-cover.mjs';
 test('only a complete full-canvas first frame qualifies as a demo still',()=>{
@@ -51,12 +51,32 @@ function check({x={},r={},md='Drag the slider to rotate.',terms=license,date=whe
   };
   return checkOpenDemo({...base,...x},page,request);
 }
+test('generic download headers require an exact, full publisher tree match and never establish playability',async()=>{
+  const path='docs/clip.mp4',row={path,sha:'b'.repeat(40),type:'blob',mode:'100644',size:6800000};
+  const run=(change={},file={},mime='application/octet-stream',target=path)=>sourceFilmSize('author/instrument',sha,target,async(u,kind,opt)=>{
+    if(kind==='video'){
+      assert.equal(u,raw+path);assert.equal(opt.method,'HEAD');
+      return {url:u,status:200,headers:{'content-length':String(row.size),'content-type':mime}};
+    }
+    assert.equal(u,'https://api.github.com/repos/author/instrument/git/trees/'+sha+'?recursive=1');
+    return {url:u,status:200,headers:{'content-type':'application/json'},
+      bytes:Buffer.from(JSON.stringify({sha,truncated:false,tree:[{...row,...file}],...change}))};
+  });
+  assert.equal(await run(),row.size);
+  for(const h of [{truncated:true},{sha:'b'.repeat(40)},{tree:[row,row]},{tree:[]}])assert.equal(await run(h),undefined);
+  for(const f of [{type:'tree'},{mode:'120000'},{size:10201},{path:'demo.mp4'},{sha:'not-a-hash'}])assert.equal(await run({},f),undefined);
+  assert.equal(await run({},{} , 'text/html'),undefined);
+  assert.equal(await run({},{} , 'video/mp4','../clip.mp4'),undefined);
+});
 test('a first demonstration of a source preview must disclose simulation, match the tag, and stay a still',async()=>{
   const body='Hold the key to open the panel. [Watch the 41-second demo](https://github.com/author/instrument/blob/v1/docs/demo.mp4) Recorded with replayed touches.';
   const md='<a href="docs/demo.mp4">In the clip, tapping the panel types the numbers.</a>';
   const r={prerelease:true,name:'v1 source preview',body};
   const x={title:'源码预览版技术演示',lead:'发布输入面板',content:'使用回放触控，画面仅作演示。'};
   assert.equal(await check({md,r,x,n:3}),'release-film');
+  const revised=body.replace('Watch the 41-second demo','Full\u00a0demo\u00a0·\u00a041s');
+  assert.equal(await check({md,r:{...r,body:revised},x,n:3}),'release-film');
+  await assert.rejects(check({md,r:{...r,body:revised.replace('v1','main')},x,n:3}));
   for(const change of [{date:'2026-12-13T20:00:00Z'},{date:'2026-12-16T00:00:00Z'},{mime:'audio/mp4'},{n:6},{rev:'b'.repeat(40)},
      {x:{...x,title:'正式版'}},{x:{...x,video:{url}}},{x:{...x,content:'它的操作很快'}},{r:{...r,body:body.replace('v1','v2')}},
      {r:{...r,body:body.replace('replayed','actual')}},{r:{...r,name:'coming soon'}},{md:'An image gallery.'}])

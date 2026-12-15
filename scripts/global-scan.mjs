@@ -5,6 +5,7 @@ import {requestPublic} from './fetch-cover.mjs';
 import {alternatives,referrals} from './source-fallbacks.mjs';
 import {scanDemos} from './demo-scan.mjs';
 import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
+import {evidenceVersion} from './editorial-cadence.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const file=f=>path.join(root,'data',f);
 const read=f=>fs.readFile(file(f),'utf8').then(JSON.parse);
@@ -313,7 +314,7 @@ async function scan(){
   const priorDemos=await read('queue/global/demo-evidence.json').catch(e=>{if(e.code==='ENOENT')return {};throw e});
   const [demos]=await Promise.all([scanDemos(day,priorDemos),...Array.from({length:6},worker)]);
   await write('demo-evidence',demos);
-  const ok=coverage.some(x=>x.status==='parsed'||x.recovered);
+  const ok=coverage.some(x=>x.catalog!=='specifications'&&(x.status==='parsed'||x.recovered));
   const leads=[...keep.values()].sort((a,b)=>a.url.localeCompare(b.url)),counts={};
   const ages={product:30,flash:2,intel:3,startup:45,classic:45};
   for(const [k,n] of Object.entries(ages)){
@@ -333,7 +334,7 @@ async function scan(){
   summary.demos={status:demos.status,candidates:demos.candidates.length,examined:demos.examined,apiCalls:demos.apiCalls};
   if(ok)await write('mainland-offers',offers);
   if(ok)await write('referrals',[...references.values()].sort((a,b)=>a.url.localeCompare(b.url)));
-  await write('coverage',{...summary,checkedAt:ok?new Date().toISOString():null,sources:coverage});
+  await write('coverage',{...summary,evidenceVersion:await evidenceVersion('scan'),checkedAt:ok?new Date().toISOString():null,sources:coverage});
   await fs.writeFile(path.join(dir,'README.md'),report(summary,coverage));
   if(!ok)throw Error('全部入口未解析到链接，保留上一次线索结果');
   console.log(JSON.stringify(summary));

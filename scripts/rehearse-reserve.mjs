@@ -8,6 +8,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {stageReserve} from './stage-reserve.mjs';
+import {evidenceVersion} from './editorial-cadence.mjs';
 import {createHash} from 'node:crypto';
 const home=fileURLToPath(new URL('../',import.meta.url));
 const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
@@ -94,7 +95,7 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
     const dir=path.join(home,'data/queue/rehearsals');
     await fs.mkdir(dir,{recursive:true});
     await fs.writeFile(path.join(dir,result.day+'.json'),JSON.stringify({
-      ...result,checkedAt:new Date().toISOString(),run:process.env.GITHUB_RUN_ID??null
+      ...result,evidenceVersion:await evidenceVersion('reserve'),checkedAt:new Date().toISOString(),run:process.env.GITHUB_RUN_ID??null
     },null,2)+'\n');
   }
   console.log('rehearsal-result',JSON.stringify(result));

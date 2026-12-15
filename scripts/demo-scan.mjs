@@ -1,7 +1,7 @@
 // Discovery only. Remote material is untrusted, never executed or merged.
 // One repository search per scan, public text only, bounded API budget.
 import {requestPublic} from './fetch-cover.mjs';
-import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie} from './open-demo.mjs';
+import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie,sourceFilmSize} from './open-demo.mjs';
 const distinct=x=>[...new Map(x.map(row=>[row.url,row])).values()];
 const danger=/\b(?:pentest\w*|malware|exploit\w*|vulnerability|bypass|phishing|red.team|jailbreak|scraper|unblock|hack\w*|credentials?|payload|reconnaissance|offensive|weapon\w*|rifle|firearm|adult|casino|trading|cryptocurrency|cheat\w*)\b|武器|破解|免登录|绕过|漏洞|色情/i;
 const repoName=/^[a-z0-9-]+\/[a-z0-9][\w.-]{0,95}$/i;
@@ -84,10 +84,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
           revision=await tagCommit(base,rel.tag_name,request);
           const history=await publicJson(base+'/commits?path='+encodeURIComponent(worked.path)+'&sha='+revision+'&per_page=2',request);
           if(!Array.isArray(history)||history.length!==1||beijing(history[0].commit?.committer?.date)!==published)continue;
-          const target=raw+project+'/'+revision+'/'+worked.path;
-          const source=await request(target,'video',{method:'HEAD'});
-          if(source.url!==target||source.status!==200||!/^video\/mp4\b/i.test(source.headers['content-type'])||
-            Number(source.headers['content-length'])!==worked.size)continue;
+          if(await sourceFilmSize(project,revision,worked.path,request)!==worked.size)continue;
         }else if(movie){
           if(movie.type==='localized-film'){
             const branch=await publicJson(base+'/git/ref/heads/'+encodeURIComponent(p.default_branch),request);
@@ -96,10 +93,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
           }else revision=await tagCommit(base,rel.tag_name,request);
           const hist=await publicJson(base+'/commits?path='+encodeURIComponent(movie.path)+'&sha='+revision+'&per_page=6',request);
           if(!Array.isArray(hist)||!hist.length||hist.length>=6||hist.some(c=>beijing(c.commit?.committer?.date)!==published))continue;
-          const target=raw+project+'/'+revision+'/'+movie.path;
-          const film=await request(target,'video',{method:'HEAD'});
-          if(film.status!==200||film.url!==target||!/^video\/mp4\b/i.test(film.headers['content-type'])||
-            !(Number(film.headers['content-length'])>10000))continue;
+          if(!await sourceFilmSize(project,revision,movie.path,request))continue;
         }else if(rec&&!worked){
           const hist=await publicJson(base+'/commits?path='+encodeURIComponent(rec.path)+'&per_page=2',request);
           if(!Array.isArray(hist)||hist.length!==1||beijing(hist[0].commit?.committer?.date)!==published)continue;
