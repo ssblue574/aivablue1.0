@@ -19,7 +19,7 @@
     },
     "classic": {
       "eligible": 18,
-      "passed": 6
+      "passed": 8
     }
   },
   "hashes": {
@@ -126,13 +126,6 @@
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
-      "id": "intel-leo-group31-spectrum-20261214",
-      "channel": "intel",
-      "file": "2026-12-16-intel-leo-group31-spectrum-20261214.json",
-      "passed": false,
-      "reason": "图片源 HTTP 429"
-    },
-    {
       "id": "startup-modern-industrials-seed-20261119",
       "channel": "startup",
       "file": "2026-12-16-startup-modern-industrials-seed-20261119.json",
@@ -140,18 +133,11 @@
       "reason": "startup-modern-industrials-seed-20261119 A 来源只有 1 条可读（需 2 条）；不合格：https://www.inddist.com/technology-software/news/22978792/distribution-software-developer-announces-6m-in-seed-funding → blocked（来源访问受限）；https://app.dealroom.co/companies/modern_industrials → blocked（来源访问受限）；https://pitchbook.com/profiles/company/1305657-64 → blocked（来源访问受限）"
     },
     {
-      "id": "classic-ingenuity-mars-hover-20210419",
-      "channel": "classic",
-      "file": "2026-12-16-classic-ingenuity-mars-hover-20210419.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
-    },
-    {
       "id": "intel-lg-industrial-vla-ul3115-20261214",
       "channel": "intel",
       "file": "2026-12-16-intel-lg-industrial-vla-ul3115-20261214.json",
       "passed": false,
-      "reason": "intel-lg-industrial-vla-ul3115-20261214 A 来源只有 1 条可读（需 2 条）；不合格：https://www.lge.co.kr/story/newsroom/236263 → too-short；https://www.ul.com/services/safety-ai-enabled-consumer-and-commercial-robots → too-short；https://www.yna.co.kr/view/AKR20261214035000003?section=economy%2Feconomic-policy → too-short；https://www.prnewswire.com/news-releases/lg-electronics-earns-worlds-first-ul-3115-certification-for-robot-ai-software-302966217.html → blocked（来源访问受限）"
+      "reason": "图片源 HTTP 429"
     },
     {
       "id": "classic-jacquard-card-chain-1805",
@@ -182,16 +168,16 @@
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
+      "id": "intel-rocketlab-electron-102-observation-20261215",
+      "channel": "intel",
+      "file": "2026-12-16-intel-rocketlab-electron-102-observation-20261215.json",
+      "passed": false,
+      "reason": "intel-rocketlab-electron-102-observation-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://rocketlabcorp.com/missions/launches/insight-in-shining-armor/ → blocked（来源访问受限）；https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-102nd-electron-mission-and → blocked（来源访问受限）；https://rocketlabcorp.com/updates/rocket-lab-hits-100-electron-launches-fastest-commercial-rocket-to-reach-the-milestone/ → blocked（来源访问受限）；https://rocketlabcorp.com/updates/mission-success-rocket-lab-launches-101st-electron-mission/ → blocked（来源访问受限）"
+    },
+    {
       "id": "classic-mergenthaler-linotype-1886",
       "channel": "classic",
       "file": "2026-12-16-classic-mergenthaler-linotype-1886.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
-    },
-    {
-      "id": "classic-nintendo-game-watch-ball-ac01-198004",
-      "channel": "classic",
-      "file": "2026-12-16-classic-nintendo-game-watch-ball-ac01-198004.json",
       "passed": false,
       "reason": "经典新建取图失败：图片源 HTTP 429"
     },
@@ -251,16 +237,18 @@
     "startup-flights-rakusoku-series-a-20261214",
     "classic-hoover-dam-concrete-19350529",
     "startup-giga-energy-gigabase-20261209",
+    "intel-leo-group31-spectrum-20261214",
+    "classic-ingenuity-mars-hover-20210419",
     "startup-planet-savers-dac-20261120",
     "intel-obayashi-yaesu-overlap-damper-20261214",
     "startup-redcliff-asteria-robotics-20261127",
     "startup-second-heart-steplife-seed-20261113",
-    "intel-rocketlab-electron-102-observation-20261215",
     "startup-senxeed-cruzr-kanagawa-20261113",
     "intel-sun-paper-yandian-cfb-order-20261214",
     "startup-terracemile-oisix-eggplant-20261201",
+    "classic-nintendo-game-watch-ball-ac01-198004",
     "classic-rijksmuseum-optical-telegraph-model-1794"
   ],
-  "checkedAt": "2026-12-15T03:04:42.807Z",
-  "run": "49451628379"
+  "checkedAt": "2026-12-15T03:21:54.889Z",
+  "run": "49454058982"
 }
