@@ -4,7 +4,7 @@
   "summary": {
     "total": 457,
     "uniqueIds": 437,
-    "withGaps": 311,
+    "withGaps": 310,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 3,
+      "video": 2,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -33,7 +33,7 @@
       "stage": 11
     },
     "repairStatus": {
-      "applied": 0,
+      "applied": 1,
       "review": 148,
       "blocked": 0,
       "deferred": 0
@@ -100,10 +100,10 @@
     },
     "flash": {
       "total": 20,
-      "withGaps": 8,
+      "withGaps": 7,
       "withCoreGaps": 5,
       "missing": {
-        "video": 3,
+        "video": 2,
         "imageSourceUrl": 5,
         "imageCredit": 5,
         "imageLicenseUrl": 5
@@ -4365,14 +4365,6 @@
       ]
     },
     {
-      "id": "flash-jinbay-gendrawer-steel-demos-20261214",
-      "channel": "flash",
-      "title": "Jinbay 发布钢构与钣金图纸 AI 演示：先对孔位，再决定能不能下料",
-      "missing": [
-        "video"
-      ]
-    },
-    {
       "id": "flash-hithium-eco-day-power-dock-20261212",
       "channel": "flash",
       "title": "海辰储能在深圳技术发布会上展示光伏电站改造方案，推出 10 兆瓦时储能舱",
@@ -6389,6 +6381,26 @@
       "evidence": {
         "url": "https://shokz.com.cn/OpenRunPro2s",
         "quote": "31 ± 0.5 g"
+      }
+    },
+    {
+      "id": "flash-jinbay-gendrawer-steel-demos-20261214",
+      "file": "repairs/flash-jinbay-gendrawer-steel-demos-20261214/demo-player-20261215.json",
+      "blob": "992ffc1ab4a55d567d1a03f737cd39967a95dd71",
+      "ref": "b628779f07e14f8cd667cc18f4cda48fe66362ff",
+      "day": "2026-12-15",
+      "status": "applied",
+      "field": "video",
+      "evidence": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000170.000143568.html",
+        "quote": "デモ動画4本と、入力サンプル（架空の図面・DXF・明細など）・出力例を公開しました。"
+      },
+      "targetHash": "7a6d99056ff21aad4ac8ad00d228cebf9a9da7de0ec02901943b2f645072ca12",
+      "value": {
+        "url": "https://jinbay.co.jp/gendrawer/usecase/steel-plate-drafting-check",
+        "source": "Jinbay（ジンベイ）经 PR TIMES 发布",
+        "occurredAt": "2026-12-14",
+        "title": "作図チェックツール｜客先図面とDXF・部品明細をAIで照合｜ジンベイ GenDrawer | ジンベイ株式会社"
       }
     },
     {
