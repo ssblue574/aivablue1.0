@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 14,
-      "passed": 2
+      "passed": 3
     },
     "startup": {
       "eligible": 12,
@@ -19,7 +19,7 @@
     },
     "classic": {
       "eligible": 21,
-      "passed": 11
+      "passed": 10
     }
   },
   "hashes": {
@@ -108,16 +108,16 @@
       "reason": "图片源 HTTP 429"
     },
     {
+      "id": "classic-garmin-forerunner-201-2003",
+      "channel": "classic",
+      "file": "2026-12-16-classic-garmin-forerunner-201-2003.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
+    },
+    {
       "id": "intel-kalgoorlie-flow-storage-selection-20261214",
       "channel": "intel",
       "file": "2026-12-16-intel-kalgoorlie-flow-storage-selection-20261214.json",
-      "passed": false,
-      "reason": "图片源 HTTP 429"
-    },
-    {
-      "id": "intel-leo-group31-spectrum-20261214",
-      "channel": "intel",
-      "file": "2026-12-16-intel-leo-group31-spectrum-20261214.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
     },
@@ -134,6 +134,13 @@
       "file": "2026-12-16-intel-lg-industrial-vla-ul3115-20261214.json",
       "passed": false,
       "reason": "图片源 HTTP 429"
+    },
+    {
+      "id": "classic-hzmb-e30-immersion-20170307",
+      "channel": "classic",
+      "file": "2026-12-16-classic-hzmb-e30-immersion-20170307.json",
+      "passed": false,
+      "reason": "经典新建取图失败：图片源 HTTP 429"
     },
     {
       "id": "classic-ingenuity-mars-hover-20210419",
@@ -199,13 +206,6 @@
       "reason": "图片源 HTTP 429"
     },
     {
-      "id": "classic-nintendo-game-watch-ball-ac01-198004",
-      "channel": "classic",
-      "file": "2026-12-16-classic-nintendo-game-watch-ball-ac01-198004.json",
-      "passed": false,
-      "reason": "经典新建取图失败：图片源 HTTP 429"
-    },
-    {
       "id": "classic-olivetti-programma-101-1965",
       "channel": "classic",
       "file": "2026-12-16-classic-olivetti-programma-101-1965.json",
@@ -246,21 +246,21 @@
     "startup-fishpass-mekong-field-20261207",
     "classic-fast-active-reflector-20160925",
     "startup-flights-rakusoku-series-a-20261214",
-    "classic-garmin-forerunner-201-2003",
     "startup-giga-energy-gigabase-20261209",
     "classic-hollerith-punch-card-tabulation-18900601",
+    "intel-leo-group31-spectrum-20261214",
     "classic-hoover-dam-concrete-19350529",
     "startup-planet-savers-dac-20261120",
-    "classic-hzmb-e30-immersion-20170307",
     "intel-obayashi-yaesu-overlap-damper-20261214",
     "startup-redcliff-asteria-robotics-20261127",
     "startup-second-heart-steplife-seed-20261113",
     "startup-senxeed-cruzr-kanagawa-20261113",
     "intel-sun-paper-yandian-cfb-order-20261214",
     "startup-terracemile-oisix-eggplant-20261201",
+    "classic-nintendo-game-watch-ball-ac01-198004",
     "classic-nist4-planck-measurement-20160621",
     "classic-rijksmuseum-optical-telegraph-model-1794"
   ],
-  "checkedAt": "2026-12-15T03:37:21.257Z",
-  "run": "49456179739"
+  "checkedAt": "2026-12-15T03:57:23.457Z",
+  "run": "49458865260"
 }
