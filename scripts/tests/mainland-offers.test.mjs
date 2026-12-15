@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {pageProduct, parseOffer, readOffer, productHtml, verifyEditorial} from '../editorial-policy.mjs';
+
+const url='https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/';
+const sku='010-04661-04', model='Edge Explore 3';
+const html='<title>Garmin Edge Explore 3 | 导航</title><span id="skuCode">010-04661-04</span>'+
+  '<script>var P_title = "Edge Explore 3"; var P_gpn = "010-04661-04"; var G_locale = "zh_CN"; '+
+  'var G_api_promotion = "https://www.garmin.com.cn/_js/api_products-promotion/cn/product/?";</script>';
+const now=Date.parse('2026-12-15T02:23:34Z');
+const buy={buttonClass:'btn-addtocart',buttonTitle:'加入购物车',
+  link:'https://buy.garmin.com.cn/webstore/addProductToCartLink?gpn='+sku};
+const row={gpn:sku,currencyFormat:'¥',price:3190,pricePromotion:null,gecButton:buy};
+function payload(change={},override={}){
+  return 'callback('+JSON.stringify({environment:'production_cn',dataGenerationDate:'261215|102315',products:[{...row,...change}],...override})+')';
+}
+const p={model,sku};
+const offer=parseOffer(p,payload(),now);
+
+test('公开报价只读取固定同站接口，料号、标题、内页及人民币下单动作四项相符',async()=>{
+  const requests=[];
+  const get=async u=>{requests.push(u.href);return {status:200,headers:{'content-type':'application/json; charset=utf-8'},bytes:Buffer.from(payload())};};
+  assert.deepEqual(pageProduct(url,html),p);
+  const body=html+'<aside>广告</aside><aside> <div id="product-info">规格</div></aside>';
+  assert.equal(productHtml(url,body),html+'<aside>广告</aside><div id="product-info">规格</div>');
+  assert.equal(productHtml('https://example.org/',body),body);
+  assert.deepEqual(await readOffer(url,html,get,now),
+    {...p,market:'中国大陆',currency:'CNY',value:3190,observedOn:'2026-12-15'});
+  for (const u of [url.replace('www.', 'foo.'),url.replace('.cn/','.cn.evil.org/'),url.replace('https','http'),url.replace('products/','news/')])
+    assert.equal(await readOffer(u,html,get,now),undefined);
+  for (const page of [html+html,html.replace('010-04661-04','010-04661-05'),html.replace('zh_CN','zh_TW'),
+    html.replace('Garmin Edge Explore 3','Garmin Edge Explore 3 Plus'),html.replace('https://www.', 'https://elsewhere.')])
+    assert.equal(await readOffer(url,page,get,now),undefined);
+  assert.deepEqual(requests,['https://www.garmin.com.cn/_js/api_products-promotion/cn/product/?gpns='+sku+'&locale=zh_CN&callback=callback']);
+});
+test('报价不执行代码，拒绝跨型号、撤柜、错币、多款、过期、未来和非官方结算入口',()=>{
+  assert.equal(parseOffer(p,payload({pricePromotion:2888}),now)?.value,2888);
+  for(const change of [{currencyFormat:'$'},{price:0},{price:3190.135},{pricePromotion:-1},{pricePromotion:4000},
+    {gpn:'010-04661-05'},{gecButton:null},{gecButton:{...buy,buttonTitle:'到货通知'}},
+    {gecButton:{...buy,link:buy.link+'7'}},{gecButton:{...buy,link:buy.link.replace('buy.', 'malicious.')}}])
+    assert.equal(parseOffer(p,payload(change),now),undefined);
+  for(const v of [{products:[]},{products:[row,row]},{environment:'demo'},{dataGenerationDate:'261213|102015'},
+    {dataGenerationDate:'261215|202315'},{dataGenerationDate:'261115|xy'}])
+    assert.equal(parseOffer(p,payload({},v),now),undefined);
+  assert.equal(parseOffer(p,payload()+';process.exit(1)',now),undefined);
+});
+test('已核实的动态商城必须严格匹配稿件型号、品牌和实价，通用文字不可兜底',async()=>{
+  const day='2026-12-15';
+  const item={name:'骑行码表',brand:'Garmin',channel:'product',category:'骑行工具',model,occurredAt:day,
+    sourceUrl:url,priceSourceUrl:url,smartSourceUrl:url,smartFeature:'依据路段、爬升高度和车辆类型自动规划骑行路线',
+    chinaPrice:{value:3190,currency:'CNY',sourceUrl:url,checkedOn:day},
+    purchaseLinks:[{market:'中国大陆',name:'品牌直营',url}],verifiedSources:[url,'https://example.org/a','https://example.org/b']};
+  const check=(entry,o)=>verifyEditorial(entry,day,async()=>({result:'pass',finalUrl:url,
+    signals:{text:'Edge Explore 3 和 Edge Explore 3 Plus 自动规划，售价 3190 元或 3990 元，加入购物车',offer:o}}),
+    {editorialPolicy:{activeFrom:day}});
+  await check(item,offer);
+  await assert.rejects(check(item,null),/实价/);
+  for(const extra of [{brand:'其他'},{model:model+' Plus'},{chinaPrice:{...item.chinaPrice,value:3990}}])
+    await assert.rejects(check({...item,...extra},offer),/实价/);
+});

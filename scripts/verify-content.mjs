@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createHash, randomUUID } from 'node:crypto';
-import { applies, assertEditorial, verifyEditorial, signalsFor } from './editorial-policy.mjs';
+import { applies, assertEditorial, verifyEditorial, signalsFor, readOffer, productHtml } from './editorial-policy.mjs';
 import { lookup } from 'node:dns/promises';
 import { readFileSync } from 'node:fs';
 import { lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises';
@@ -239,7 +239,7 @@ async function probe(input, budget = timeLimit) {
       }
       const charset = (ct.match(/charset\s*=\s*["']?([\w-]+)/i) ?? bytes.toString('latin1', 0, 8192).match(/<meta\b[^>]*charset\s*=\s*["']?([\w-]+)/i))?.[1] ?? 'utf-8';
       const html = new TextDecoder(charset).decode(bytes);
-      let plain = /^text\/plain/i.test(ct) ? html.trim() : stripHtml(html);
+      let plain = /^text\/plain/i.test(ct) ? html.trim() : stripHtml(productHtml(url,html));
       let chars = [...plain.replace(/\s+/gu, '')].length;
       if (chars < 200) {
         const embedded = embeddedArticle(html);
@@ -251,8 +251,11 @@ async function probe(input, budget = timeLimit) {
         return failed('blocked', status, '页面返回拦截或验证界面，不计为正文');
       }
       const normalized = plain.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      const signals = signalsFor(html,plain,url);
+      const offer = await readOffer(url,html,target=>getPublic(target,signal));
+      if(offer) signals.offer=offer;
       return { result: chars >= 200 ? 'pass' : 'too-short', status, chars, finalUrl: url.href,
-        signals: signalsFor(html,plain,url),
+        signals,
         assetLinks: coverMetadata(html, url.href), canonical: canonicalFrom(html, url), hash: createHash('sha256').update(normalized).digest('hex'), normalized };
     }
     return failed('redirect-error', null, '重定向过多');

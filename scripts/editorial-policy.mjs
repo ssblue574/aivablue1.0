@@ -9,6 +9,81 @@ function config() {
   catch (e) { if (e.code === 'ENOENT') return {}; throw e; }
 }
 const defaults = config();
+
+// Read the same public first-party quotation as the product page. No evaluation
+// of scripts, redirects, cookies, adding to the cart or buying a product.
+const cn = 'https://www.garmin.com.cn';
+const base = cn + '/_js/api_products-promotion/cn/product/?';
+const normalize = s => String(s??'').normalize('NFKC').replace(/[®™]/g,'').trim().toLowerCase().replace(/\s+/gu,' ');
+export function offerPage(url) {
+  try {
+    const u=new URL(url);
+    return u.origin===cn&&!u.username&&!u.password&&/^\/products\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(u.pathname);
+  } catch { return false; }
+}
+export function pageProduct(url,html) {
+  if (!offerPage(url)) return;
+  const variable = name => {
+    const values = [...html.matchAll(new RegExp('\\bvar\\s+'+name+'\\s*=\\s*"([^"<>\\\\]{1,170})"\\s*;', 'g'))];
+    return values.length===1?values[0][1]:undefined;
+  };
+  const sku=variable('P_gpn'), model=variable('P_title');
+  const title=html.match(/<title\b[^>]*>([^<>|]+)(?:\||<\/title>)/i)?.[1];
+  const shown=[...html.matchAll(/<span\s+id=["']skuCode["']\s*>\s*([^<]+?)\s*<\/span>/gi)];
+  if (!/^010-[0-9A-Z]{5}-[0-9A-Z]{2}$/.test(sku)||shown.length!==1||shown[0][1]!==sku||
+      variable('G_locale')!=='zh_CN'||variable('G_api_promotion')!==base||
+      !model||normalize(title)!==normalize('Garmin '+model)) return;
+  return {sku,model};
+}
+
+// This store puts the actual product specification tabs inside an aside.
+// Keep other sidebars, scripts and navigation out of the article extractor.
+export function productHtml(url,html) {
+  if(!pageProduct(url,html)) return html;
+  return html.replace(/<aside>\s*(<div id="product-info">[\s\S]*?)<\/aside>/i,'$1');
+}
+
+function asCents(value) {
+  return typeof value==='number' && value>0 && Number.isSafeInteger(Math.round(value*100)) && Math.round(value*100)/100===value;
+}
+
+export function parseOffer(product, payload, now=Date.now()) {
+  // Only the literal callback(JSON) envelope is accepted. No expressions.
+  const raw=payload.trim().match(/^callback\((\{[\s\S]*\})\);?$/)?.[1];
+  if(!raw) return;
+  let data;
+  try { data=JSON.parse(raw); } catch { return; }
+  if(data?.environment!=='production_cn'||!Array.isArray(data.products)||data.products.length!==1) return;
+  const dt=/^(\d\d)(\d\d)(\d\d)\|(\d\d)(\d\d)(\d\d)$/.exec(data.dataGenerationDate);
+  if(!dt) return;
+  const clock='20'+dt[1]+'-'+dt[2]+'-'+dt[3]+'T'+dt[4]+':'+dt[5]+':'+dt[6];
+  const at=Date.parse(clock+'+08:00');
+  if(!Number.isFinite(at)||new Date(at+28800000).toISOString().slice(0,19)!==clock||at>now+300000||at<now-86400000) return;
+  const row=data.products[0], btn=row?.gecButton;
+  if(row?.gpn!==product.sku||row.currencyFormat!=='¥'||!asCents(row.price)||
+     btn?.buttonClass!=='btn-addtocart'||btn.buttonTitle!=='加入购物车'||
+     btn.link!=='https://buy.garmin.com.cn/webstore/addProductToCartLink?gpn='+product.sku) return;
+  const price=row.pricePromotion??row.price;
+  if(!asCents(price)||price>row.price) return;
+  return {...product,currency:'CNY',market:'中国大陆',value:price,observedOn:clock.slice(0,10)};
+}
+
+export async function readOffer(url, html, get, now=Date.now()) {
+  const product=pageProduct(url,html);
+  if (!product) return;
+  const endpoint=new URL(base+'gpns='+product.sku+'&locale=zh_CN&callback=callback');
+  const r=await get(endpoint);
+  if(r?.status!==200 || !/^application\/json(?:;|$)/i.test(r.headers?.['content-type']??'') ||
+     !Buffer.isBuffer(r.bytes)||r.bytes.length>32768) return;
+  return parseOffer(product,new TextDecoder('utf-8',{fatal:true}).decode(r.bytes),now);
+}
+
+export function offerMatches(offer,x) {
+  return !!offer && /^(?:garmin|佳明|garmin 佳明|佳明 garmin)$/i.test(normalize(x.brand)) &&
+    normalize(offer.model)===normalize(x.model) && offer.market==='中国大陆' &&
+    offer.currency==='CNY' && offer.value===x.chinaPrice?.value;
+}
+
 const ensure = (ok, why) => { if (!ok) throw Error(why); };
 const date = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) &&
   new Date(v).toISOString().slice(0,10) === v;
@@ -190,9 +265,11 @@ export async function verifyEditorial(x, day, read, cfg) {
     await page(x.sourceUrl);
     const smartText = (await page(x.smartSourceUrl)).text;
     ensure(matches(smartText) && capability.test(smartText), '智能能力依据未见对应型号和技术描述');
-    const priceText = (await page(x.chinaPrice.sourceUrl)).text.normalize('NFKC');
-    let confirmed = false;
-    for (const m of priceText.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
+    const quote = await page(x.chinaPrice.sourceUrl);
+    const priceText = quote.text.normalize('NFKC');
+    const dynamic = offerPage((await read(x.chinaPrice.sourceUrl)).finalUrl);
+    let confirmed = dynamic && matches(priceText) && offerMatches(quote.offer,x);
+    if (!dynamic) for (const m of priceText.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
       if (Number(m[0].replace(/,/g,'')) !== x.chinaPrice.value) continue;
       const s = priceText.slice(Math.max(m.index-350,0),m.index+350);
       if (matches(s) && mainlandPrice(s,x.chinaPrice.value)) { confirmed=true; break; }
@@ -203,6 +280,11 @@ export async function verifyEditorial(x, day, read, cfg) {
       const purchase = await page(link.url), text = purchase.text;
       const final = detail((await read(link.url)).finalUrl);
       ensure(!seen.has(final), '购买渠道重定向后重复'); seen.add(final);
+      if (offerPage(final)) {
+        ensure(link.market==='中国大陆'&&matches(text)&&offerMatches(purchase.offer,x),
+          '厂商大陆商城的型号、在售价或下单状态无法确认');
+        continue;
+      }
       ensure(matches(text) && /立即购买|现在购买|直接购买|在线购买|购买(?:本品|商品)|加入购物车|立即下单|立即抢购|立即订购|立即预订|立即选购|加入购物袋|加购|add to (?:cart|bag)|buy now|カート/i.test(text), '购买链接未见对应型号或下单入口');
       if (link.market === '中国大陆') ensure(/中国大陆|人民币|CNY|RMB|[¥￥]\s*\d|\d\s*元/i.test(text) && /购买|购物|下单|选购|加购|订购|抢购|预订/.test(text), '购买链接无法确认大陆市场');
     }
