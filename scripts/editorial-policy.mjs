@@ -49,6 +49,13 @@ const future = /即将|预告|拟于|将(?:于|在|会|举行|举办|发布|演�
 const productFields = ['smartFeature','smartSourceUrl','chinaPrice','purchaseLinks'];
 const flashFields = ['launch','eventName','eventSourceUrl','video'];
 
+// Natural language often puts the object between the verb and "demo".
+// A demo on a product page is evidence only when the publisher explicitly
+// reports it as a completed public release, not a program or an invitation.
+const recordedDemo = /(?:已|正式|首次|对外)?公开(?:了|发布了?)?[^。！？\n]{0,36}(?:软件|产品|功能|操作|实机|技术|系统)演示(?:视频|录像|实录)?|(?:演示视频|操作演示|实机演示)(?:已|正式)?(?:上线|公开|发布)/;
+const publishedDemo = /(?:デモ動画|実演動画|操作デモ)[^。！？\n]{0,90}を(?:一般)?公開(?:しました|いたしました|した[。！\s]|したことを)|(?:released|published|premiered) (?:a |an |its |the |our )?(?:[a-z0-9-]+ ){0,5}(?:demo video|video demonstration|product walkthrough)\b/i;
+const preview = /将(?:在|于|会|要|公开|举行|举办|发布|演示)|即将|计划公开|预计公开|拟公开|公开预告|尚未公开|将于|公開予定|公開します|実施予定|開催予告|近日公開|予告編|will (?:launch|present|release|premiere)|upcoming (?:keynote|launch event)/i;
+
 export function editorialFields(entry, day, cfg) {
   if (!applies(entry,day,cfg)) return {};
   const keys = entry.channel === 'product' ? productFields : flashFields;
@@ -86,8 +93,9 @@ export function assertEditorial(x, day, cfg = defaults) {
     ensure(evidence.size >= 3, '产品至少需三条来源');
   } else {
     const headline = [x.title,x.lead].join(' ');
-    ensure(x.launch === true && clean(x.eventName,4) && event.test(headline) &&
-      tech.test(x.eventName+' '+headline) && !future.test(headline+' '+x.eventName), '快讯仅限已发生的技术发布会或演示');
+    ensure(x.launch === true && clean(x.eventName,4) && (event.test(headline)||recordedDemo.test(headline)) &&
+      tech.test(x.eventName+' '+headline) && !future.test(headline+' '+x.eventName) &&
+      !preview.test(headline+' '+x.eventName), '快讯仅限已发生的技术发布会或演示');
     cited(x.eventSourceUrl);
     if (x.video !== undefined) {
       const v = x.video;
@@ -203,8 +211,9 @@ export async function verifyEditorial(x, day, read, cfg) {
     await page(x.sourceUrl);
     const localizedDemo=/시연회.{0,35}(?:개최했다|열었다|마쳤다)|시연했다|(?:Live-Demo|Produktpräsentation).{0,45}(?:fand statt|wurde gezeigt)|(?:präsentierte|zeigte).{0,60}(?:Live-Demo|Produktpräsentation)|デモ動画を公開しました|公開デモを実施しました|presented a live demonstration/i;
     const planned=/개최 예정|열릴 예정|wird .{0,50}(?:präsentieren|stattfinden)|公開予定|開催予告|will (?:launch|present)|upcoming (?:keynote|launch event)/i;
-    ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)) &&
-      !future.test(eventPage.text.slice(0,300))&&!planned.test(eventPage.text.slice(0,300)), '原文未核实已举行的技术发布会或演示');
+    const intro=eventPage.text.slice(0,300);
+    ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)) &&
+      !future.test(intro)&&!planned.test(intro)&&!preview.test(intro), '原文未核实已举行的技术发布会或演示');
     if (x.video) {
       const video = await page(x.video.url);
       ensure(video.player && (videoKey(x.video.url) === videoKey(x.eventSourceUrl) ||

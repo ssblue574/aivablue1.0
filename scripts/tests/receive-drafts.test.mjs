@@ -60,6 +60,29 @@ async function fixture(t) {
   return { root, write, submit, commit, reserve, receipt, run };
 }
 
+test('演示预检修复仅复核原字节一次，保留原回执，正式退件和变更原稿均不重投', async t=>{
+  const {submit,commit,write,run,reserve,receipt}=await fixture(t);
+  const raw={};
+  const demo=id=>({...draft(id),channel:'flash',kind:'flash',coverMode:'runner',title:'设备控制软件演示',lead:'开发者公开了四段软件操作演示。',launch:true,eventName:'软件演示',eventSourceUrl:draft(id).sourceUrl});
+  const ids=['demo-safe','demo-rejected','demo-changed','demo-future','demo-other'];
+  for(const id of ids)raw[id]=await submit({...demo(id),...(id==='demo-future'?{occurredAt:tomorrow}:{})});
+  const ref=commit();
+  const reason='快讯仅限已发生的技术发布会或演示';
+  for(const id of ids)await write('data/queue/receipts/'+day+'/'+id+'.json',{
+    id,status:'blocked',requested:day,date:day,ref,reason:id==='demo-other'?'其它退回':reason,
+    blob:createHash('sha1').update('blob '+raw[id].length+'\0').update(raw[id]).digest('hex')});
+  await write('data/inbox/rejected/demo-rejected.json',demo('demo-rejected'));
+  await submit({...demo('demo-changed'),title:'新软件公开演示'});
+  commit();
+  const got=await run();
+  assert.deepEqual(got.queued,['demo-safe'],JSON.stringify(got));
+  assert.deepEqual(await reserve('demo-safe'),raw['demo-safe']);
+  assert.equal((await receipt('demo-safe')).status,'blocked');
+  assert.equal((await receipt('rechecks/demo-safe')).status,'queued');
+  assert.equal((await receipt('rechecks/demo-future')).status,'blocked');
+  assert.equal((await run()).queued.length,0);
+  for(const id of ids.slice(1))await assert.rejects(reserve(id),{code:'ENOENT'});
+});
 test('没有投稿分支时，例行轮询空跑，指定收稿则报告缺失', async t => {
   const { root, run } = await fixture(t);
   assert.deepEqual(await receive({ root, day }), { day, queued: [], blocked: [], unchanged: 0 });

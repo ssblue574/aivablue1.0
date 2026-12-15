@@ -90,6 +90,15 @@ test('外文公开技术演示须有完成表述，预告不能过审',async()=>
   for(const s of ['시연회 개최 예정','Das Team wird eine Live-Demo präsentieren','開発ツールの公開デモを公開予定','Upcoming launch event'])
     assert.equal((await probe(x,{[event]:s})).pass,false);
 });
+test('厂商发布实机操作演示可核验，预告、普通产品说明和已存在的视频列表不行',async()=>{
+  const x={...flash(),title:'智能排版软件展示操作步骤',lead:'开发者公开了四段在应用内的操作演示，附上可复核的输入样例。',eventName:'智能排版软件公开演示'};
+  delete x.video; x.verifiedSources=[event];
+  for(const s of ['企業は、デモ動画4本と、入力サンプル・出力例を公開しました。','The vendor published its new product demo video.'])
+    assert.equal((await probe(x,{[event]:s})).pass,true);
+  for(const s of ['デモ動画4本を近日公開予定','動画一覧と製品の紹介','The vendor will release a demo video.','デモ動画を公開します'])
+    assert.equal((await probe(x,{[event]:s})).pass,false);
+  assert.throws(()=>validate({...x,lead:'开发者将公开四段操作演示'}));
+});
 test('公开播放器核对页面编号与可播放状态，拒绝登录墙、串片和空壳',async()=>{
   const yt=(id,status,formats)=>'<script>var ytInitialPlayerResponse = '+JSON.stringify({playabilityStatus:{status},videoDetails:{videoId:id,title:'demo'},streamingData:{formats}})+';</script>';
   const play=html=>signalsFor(html,'demo',watch).player;

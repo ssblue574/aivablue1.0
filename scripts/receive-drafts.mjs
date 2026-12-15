@@ -32,7 +32,7 @@ async function indexFiles(dir,visit) {
     if(f.isDirectory()&&!['reports'].includes(f.name))await indexFiles(file,visit);
     if(!f.isFile()||!f.name.endsWith('.json')||f.name==='last-run.json')continue;
     const doc=await read(file).catch(e=>{if(e instanceof SyntaxError)return null;throw e});
-    for(const x of Array.isArray(doc)?doc:[doc])if(x?.id)visit(x);
+    for(const x of Array.isArray(doc)?doc:[doc])if(x?.id)visit(x,file);
   }
 }
 
@@ -70,7 +70,15 @@ export async function receive({root=home,day=today(),required=false}={}){
     if(fold(x.title).length>=10)titles.add(fold(x.title));
   }
   [...runtime.cards,...runtime.articles,...(runtime.classics??[])].forEach(note);
-  for(const dir of ['inbox','library','queue/reserve','queue/receipts'])await indexFiles(path.join(data,dir),note);
+  for(const dir of ['inbox','library','queue/reserve'])await indexFiles(path.join(data,dir),note);
+  // A receipt is not an admission. Track it separately so an unchanged original
+  // stopped by a previous headline parser can go through the entire pipeline once.
+  // A hold, formal rejection, previous staging or any other ID claim still wins.
+  const claims=new Map();
+  await indexFiles(path.join(data,'queue/receipts'),(x,file)=>{
+    if(!claims.has(x.id))claims.set(x.id,new Set());
+    claims.get(x.id).add(file);
+  });
   for(const line of tree){
     const cut=line.indexOf('\t'),file=line.slice(cut+1),match=pattern.exec(file);
     if(!match||match[2].length>155){out.blocked.push({reason:'投稿路径不符合规范'});continue}
@@ -78,11 +86,16 @@ export async function receive({root=home,day=today(),required=false}={}){
     const [mode,type,blob,bytes]=line.slice(0,cut).trim().split(/\s+/);
     const date=requested<day?day:requested;
     const dir=await ensure(root,'data/queue/receipts/'+requested);
-    const receipt=path.join(dir,id+'.json');
+    let receipt=path.join(dir,id+'.json');
     const old=await read(receipt).catch(e=>{if(e.code!=='ENOENT')throw e});
-    if(old?.blob===blob){out.unchanged++;continue}
-    if(old){out.blocked.push({id,reason:'已登记的原件不能覆盖'});continue}
-    const row={id,requested,date,blob,ref};
+    const retry=old?.status==='blocked' && !old.preflightVersion && old.id===id && old.requested===requested &&
+      old.blob===blob && old.reason==='快讯仅限已发生的技术发布会或演示' &&
+      !seenIds.has(id) && claims.get(id)?.size===1 && claims.get(id).has(receipt);
+    if(old?.blob===blob&&!retry){out.unchanged++;continue}
+    if(old&&!retry){out.blocked.push({id,reason:'已登记的原件不能覆盖'});continue}
+    if(retry)receipt=path.join(await ensure(root,'data/queue/receipts/'+requested+'/rechecks'),id+'.json');
+    const row={id,requested,date,blob,ref,preflightVersion:2};
+    if(retry)row.previous={ref:old.ref,reason:old.reason};
     let raw,draft;
     try{
       check(type==='blob'&&mode==='100644'&&Number(bytes)>1&&Number(bytes)<=98304,'只接收普通 JSON 文件，最大 96 KiB');
@@ -94,7 +107,8 @@ export async function receive({root=home,day=today(),required=false}={}){
         return v;
       });
       check(draft?.id===id&&!Array.isArray(draft),'文件名与 ID 不一致');
-      check(!seenIds.has(id),'ID 已登记、已退件或暂缓');
+      check(!seenIds.has(id)&&(!claims.has(id)||retry),'ID 已登记、已退件或暂缓');
+      if(retry)check(draft.channel==='flash','仅复核发布演示预检误拦');
       check(!Object.keys(draft).some(k=>/^(_|grade$|tier$|policy$|locales$|review|bypass|override|force)/i.test(k)),'禁止携带评级、豁免或补丁');
       check(draft.channel==='classic'||draft.occurredAt<=day,'事件尚未发生');
       checkDraft(draft,date,cfg);
