@@ -1,13 +1,22 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {commonsPreview,imageDelivery,retryTime} from '../editorial-image.mjs';
+import {commonsPreview,imageDelivery,retryTime,sourceForArticle} from '../editorial-image.mjs';
 const image=n=>{
   const prefix=createHash('md5').update(n).digest('hex');
   return ['https://upload.wikimedia.org/wikipedia/commons/'+prefix[0]+'/'+prefix.slice(0,2)+'/'+encodeURIComponent(n),
     'https://commons.wikimedia.org/wiki/File%3A'+encodeURIComponent(n)];
 };
 const [src,license]=image('车站_大楼.jpg');
+test('图片地址尾随的查看器标记仅可从授权页和散列均匹配的原件剥离',()=>{
+  const suffix=')\n【turn1234view0】<<ImageDisplayed>>';
+  assert.equal(sourceForArticle(src,license),src);
+  assert.equal(sourceForArticle(src+suffix,license),src);
+  assert.throws(()=>sourceForArticle(src+suffix,license+'2'));
+  assert.throws(()=>sourceForArticle(src+suffix+'more',license));
+  assert.throws(()=>sourceForArticle('https://example.org/cover.jpg'+suffix,license));
+  assert.throws(()=>sourceForArticle(src.replace('.jpg','s.jpg')+suffix,license));
+});
 const mock=url=>({url,status:200,headers:{'content-type':'image/jpeg'},bytes:Buffer.from('test')});
 
 test('只取同名同路径的标准图，原图权和文件名都要正确',()=>{

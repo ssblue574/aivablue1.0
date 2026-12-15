@@ -5,6 +5,14 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {requestPublic} from './fetch-cover.mjs';
 
 export const mediaHost='upload.wikimedia.org';
+// Remove only the known copy-from-viewer suffix, after independently verifying
+// both the MD5 directory and the exact Commons license filename. Preserve raw JSON.
+export function sourceForArticle(raw,license){
+  if(typeof raw!=='string'||!/(?:【turn|ImageDisplayed|[\r\n])/.test(raw))return raw;
+  const match=raw.match(/^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/[^/?#\\\s]+\.(?:jpe?g|png))\)\r?\n【turn\d+view\d+】<<ImageDisplayed>>$/i);
+  if(!match||!commonsPreview(match[1],license))throw Error('图片链接混有引用标记且无法与授权页唯一对应');
+  return match[1];
+}
 export function commonsPreview(source,license) {
   const u=new URL(source);
   if(u.hostname!==mediaHost)return;

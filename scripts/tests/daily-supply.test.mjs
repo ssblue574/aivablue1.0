@@ -1,7 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { reconcile,dashboard } from '../supply-report.mjs';
+import { reconcile,dashboard,flashVideos } from '../supply-report.mjs';
+
+test('视频按同场同日的今日快讯 ID 计数，原稿与补证只算一次，其他栏和旧文不凑数',()=>{
+  const day='2026-12-15',video={url:'https://event.org/demo',title:'软件发布',source:'主办方',occurredAt:day};
+  const x={kind:'flash',id:'a',launch:true,occurredAt:day,video};
+  const rt={articles:[x,{...x,id:'b',video:null},{...x,id:'c',kind:'headline'},{...x,id:'d'},
+    {...x,id:'e',launch:false},{...x,id:'f',occurredAt:'2026-12-14'}]};
+  const extra={items:{a:{video},b:{video},c:{video},g:{video}}};
+  const ids=['a','b','c','e','f','g'];
+  assert.deepEqual(flashVideos(rt,extra,ids),['a','b']);
+  assert.deepEqual(flashVideos(rt,null,ids),['a']);
+});
 import {rehearsalStatus} from '../supply-report.mjs';
 import {createHash} from 'node:crypto';
 test('预演结论只用于同日、同一ID、相同字节的备稿，缺记录不算通过',()=>{

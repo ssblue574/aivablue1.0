@@ -13,7 +13,7 @@
  */
 
 import fs from 'node:fs';
-import { imageDelivery } from './editorial-image.mjs';
+import { imageDelivery, sourceForArticle } from './editorial-image.mjs';
 import { applies, assertEditorial, assertReceipt, editorialFields } from './editorial-policy.mjs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
@@ -175,6 +175,7 @@ async function build(entry) {
   }
 
   if (ch === 'intel' || ch === 'startup' || ch === 'flash') {
+    entry={...entry,imageSourceUrl:sourceForArticle(entry.imageSourceUrl,entry.imageLicenseUrl)};
     const miss = missing(entry, ['title', 'lead', 'content', 'insight', 'source']);
     if (miss.length) throw new Error(`文章缺字段：${miss.join(', ')}`);
 

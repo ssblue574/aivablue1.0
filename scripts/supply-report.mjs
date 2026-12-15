@@ -57,17 +57,31 @@ async function files(dir){
   try {return (await fs.readdir(dir,{withFileTypes:true})).filter(d=>d.isFile()&&d.name.endsWith('.json')&&d.name!=='last-run.json').map(d=>path.join(dir,d.name)).sort()}
   catch(e){if(e.code==='ENOENT')return [];throw e}
 }
+export function flashVideos(runtime,supplements,admitted){
+  const approved=new Set(admitted),result=new Set();
+  for(const x of runtime?.articles??[]){
+    if(!approved.has(x.id)||laneOf(x)!=='flash'||x.launch!==true)continue;
+    const v=x.video??supplements?.items?.[x.id]?.video;
+    if(v&&v.source&&v.title&&v.occurredAt===x.occurredAt&&/^https:\/\/[^/]+\/[^?#\s]+/i.test(v.url))result.add(x.id);
+  }
+  return [...result].sort();
+}
 async function online(){
-  const r=await fetch('https://aivablue.netlify.app/editorial-runtime.json',{signal:AbortSignal.timeout(12000),cache:'no-store'});
-  if(!r.ok)throw Error('site unavailable');
-  return ids(await r.json());
+  const read=async file=>{
+    const r=await fetch('https://aivablue.netlify.app/'+file+'.json',{signal:AbortSignal.timeout(12000),cache:'no-store'});
+    if(!r.ok)throw Error('site unavailable');
+    return r.json();
+  };
+  const [site,extra]=await Promise.all([read('editorial-runtime'),read('editorial-supplements').catch(()=>null)]);
+  return {ids:ids(site),site,extra};
 }
 export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const data=path.join(root,'data'),inbox=path.join(data,'inbox');
   const r=await promisify(execFile)(process.execPath,[fileURLToPath(new URL('line-quota.mjs',import.meta.url)),day,'--json'],{cwd:root,windowsHide:true});
   const q=JSON.parse(r.stdout),rt=await get(path.join(root,runtime)),all=ids(rt);
   const cfg=await get(path.join(data,'config/capacity.json'));
-  const live=await getLive().catch(()=>null);
+  const site=await getLive().catch(()=>null);
+  const live=site instanceof Set?site:(site?.ids??null);
   const held=[];
   for(const file of await files(path.join(data,'review/holds'))){
     const record=await get(file);
@@ -128,6 +142,9 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     totalAdmitted+=s.in;
   }
   const actual=unique(q.ids);
+  const extra=await get(path.join(root,path.dirname(runtime),'editorial-supplements.json'));
+  const videos=flashVideos(rt,extra,actual);
+  const visibleVideos=site?.site&&site.extra?flashVideos(site.site,site.extra,actual):null;
   const excluded=new Set([...all,...held,...inFlight,...next.map(x=>x.id)]);
   for(const file of await files(path.join(inbox,'rejected'))){
     const x=await get(file).catch(()=>null);
@@ -148,7 +165,8 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     const target=progress.channels.product.target;
     productDiscovery.nextDay=productMix(next.filter(x=>laneOf(x)==='product'));
     productDiscovery.balanceToday=balance(productDiscovery.today,target,cfg.productDiscovery);
-    productDiscovery.balanceNext=balance(productDiscovery.nextDay,target,cfg.productDiscovery);
+    productDiscovery.rehearsedNext=productMix(next.filter(x=>laneOf(x)==='product'&&outcomes.passed.includes(x.id)));
+    productDiscovery.balanceNext=balance(productDiscovery.rehearsedNext,target,cfg.productDiscovery);
   }
   const batches=versions.map(({version,rows})=>{
     const batch=unique(rows.map(x=>x.id).filter(Boolean));
@@ -164,7 +182,8 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const inventory={day:tomorrow,rehearsal:outcomes,checkedAt:rehearsal?.checkedAt??null,eligibleIds:unique(next.map(x=>x.id)),skipped:preview.skipped,
     stalledIds:unique(inFlight.filter(id=>stalled.has(id)))};
   return {day,policy:'quality-first',...progress,inventory,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,
-    flash:{admitted:q.supplementary.flash,target:cfg.daily.flash},
+    flash:{admitted:q.supplementary.flash,target:cfg.daily.flash,videoIds:videos,
+      withVideo:videos.length,liveVideoIds:visibleVideos,videoGap:Math.max(0,1-videos.length)},
     startup:{since:day,admitted:q.supplementary.startup,target:cfg.daily.startup},
     candidateIdsToday:present?candidates.size:null,selectedIds:plan?.selected?.length??null,
     assignedDistinct:selected?.length??null,batches,
@@ -180,10 +199,10 @@ export function dashboard(r) {
   const out=['# Aiva 五栏产出日报','',
     r.day+' 北京时间 · 已入库 **'+r.uniqueAdmitted+'** · 正式站可见 **'+(r.liveIds?.length??'未核实')+
       '** · 待发布 **'+(r.awaitingReleaseIds?.length??'未核实')+'**','',
-    '| 栏目 | 今日目标 | 入库 | 可见 | 待发 | 缺口 | 在途 | 其中滞留 | 现在需补 | 次日备稿 | 次日待补 |',
+    '| 栏目 | 今日目标 | 入库 | 可见 | 待发 | 缺口 | 在途 | 其中滞留 | 现在需补 | 次日预演通过 | 次日待补 |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ...Object.values(r.channels).map(c=>'| '+[c.label,c.target,c.admitted,c.visible??'未核实',
-      c.pendingRelease??'未核实',c.gap,c.waiting,c.stalled,c.writeNow,c.nextDayDrafts,c.reserveGap].join(' | ')+' |'),
+      c.pendingRelease??'未核实',c.gap,c.waiting,c.stalled,c.writeNow,c.rehearsed??0,c.verifiedReserveGap??c.target].join(' | ')+' |'),
     '',r.priority.length?'优先补稿顺序为 '+r.priority.map(k=>r.channels[k].label).join('、')+'。':'五栏入库数量均已达标，优质稿继续接收。',
     '',r.inventory.day+' 备稿中，'+(r.inventory.rehearsal?.passed.length??0)+' 篇通过实图和来源预演，'+(r.inventory.rehearsal?.failed.length??0)+' 篇预演失败，'+(r.inventory.rehearsal?.untested.length??0)+' 篇尚待预演，另有 '+r.inventory.skipped.length+' 篇未通过静态预检。失败稿不抵扣缺口。','',
     '按实际预演通过量还需准备 '+Object.values(r.channels).map(c=>c.label+' '+(c.verifiedReserveGap??'待查')).join('、')+'。','',
@@ -192,7 +211,7 @@ export function dashboard(r) {
     out.push('## 产品选题','',
       '按品牌归属计算，国货目标 '+Math.round(100*mix.maxChinaShare)+'%，海外目标 '+Math.round(100*(1-mix.maxChinaShare))+'%。科技线包含在内，常规手机电脑等不参与自动选题。','',
       '| 范围 | 国货 | 海外 | 未核实 | 国货待补 | 海外待补 |','|---|---:|---:|---:|---:|---:|');
-    for(const [label,m,b] of [['今日入库',mix.today,mix.balanceToday],['次日备稿',mix.nextDay,mix.balanceNext]])
+    for(const [label,m,b] of [['今日入库',mix.today,mix.balanceToday],['次日预演通过',mix.rehearsedNext,mix.balanceNext]])
       out.push('| '+[label,m.china,m.overseas,m.unknown,b.gap.china,b.gap.overseas].join(' | ')+' |');
     out.push('','配比按实际数量加稿。已合格的全部保留，达到每日数量后继续补缺少的一方。','');
     for (const [label,b] of [['今天',mix.balanceToday],['次日',mix.balanceNext]]) {
@@ -201,6 +220,8 @@ export function dashboard(r) {
     }
     out.push('','配比缺口和栏目数量缺口有重叠，两者不相加。品牌归属待核的产品单列。','');
   }
+  if(r.flash?.withVideo!=null)out.push('## 发布快讯视频','',
+    '今日入库快讯中有 '+r.flash.withVideo+' 条已附核验视频。正式站带视频的快讯数为 '+(r.flash.liveVideoIds?.length??'未核实')+'。视频补证与原稿只计一次。','');
   out.push('## 查验记录','',
     '[逐项数据](/data/inbox/reports/'+r.day+'.json) · [收稿回执](/data/queue/receipts) · [备稿库存](/data/queue/reserve) · [暂缓清单](/data/review/holds)',
     '', '北京时间 09:00 和 21:00 各检查一次，满足审核并积累至少 10 个不同内容 ID 才能触发。一天最多两次，错过时段顺延。正式站数字以生成本报时的实际查询为准。',
@@ -225,9 +246,9 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
   console.log(raw);
   if(process.env.GITHUB_STEP_SUMMARY){
     const msg=['### '+report.day+' 当日入库 '+report.uniqueAdmitted+' 条',
-      '| 栏目 | 目标 | 入库 | 缺口 | 在途 | 滞留 | 应补 | 已上线 | 次日备稿 | 次日待补 |',
+      '| 栏目 | 目标 | 入库 | 缺口 | 在途 | 滞留 | 应补 | 已上线 | 次日预演通过 | 次日待补 |',
       '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
-      ...Object.values(report.channels).map(n=>'| '+[n.label,n.target,n.admitted,n.gap,n.waiting,n.stalled,n.writeNow,n.visible??'未核实',n.nextDayDrafts,n.reserveGap].join(' | ')+' |'),
+      ...Object.values(report.channels).map(n=>'| '+[n.label,n.target,n.admitted,n.gap,n.waiting,n.stalled,n.writeNow,n.visible??'未核实',n.rehearsed,n.verifiedReserveGap].join(' | ')+' |'),
       '', '- 优先补稿 '+(report.priority.map(k=>report.channels[k].label).join('、')||'各栏已达目标，合格继续'),
       ...['balanceToday','balanceNext'].flatMap((key,i)=>{
         const b=report.productDiscovery[key];
