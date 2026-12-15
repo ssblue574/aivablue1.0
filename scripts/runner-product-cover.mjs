@@ -72,6 +72,25 @@ async function encodeWebp(input, output, edge, quality) {
   }
 }
 
+// ImageMagick may decode the entire animation even with source.webp[0].
+// An official demo cover needs only the original first frame. Never crop,
+// synthesize a background, or increase decoder resource limits.
+export function fullFirstFrame(source,d){
+  if(d?.format!=='webp'||source.length<30||source.toString('ascii',12,16)!=='VP8X'||!(source[20]&2))return false;
+  for(let p=12;p+8<=source.length;){
+    const n=source.readUInt32LE(p+4),o=p+8,end=o+n+(n%2);
+    if(end>source.length)break;
+    if(source.toString('ascii',p,p+4)==='ANMF'){
+      if(n<=16||source.readUIntLE(o,3)||source.readUIntLE(o+3,3)||
+        source.readUIntLE(o+6,3)+1!==d.width||source.readUIntLE(o+9,3)+1!==d.height)
+        throw Error('发布演示首帧未覆盖完整画布');
+      return true;
+    }
+    p=end;
+  }
+  throw Error('发布演示的动画封装不完整');
+}
+
 export async function prepareRunnerProductCover(entry, index, { request = requestPublic } = {}) {
   const issue = runnerProductCoverIssue(entry);
   if (!usesRunnerProductCover(entry) || issue || !idPattern.test(entry.id)) throw new Error(issue ?? '无效产品抓图任务');
@@ -115,8 +134,16 @@ export async function prepareRunnerProductCover(entry, index, { request = reques
   try {
     const input = path.join(work,'source.' + d.format), output = path.join(work,'result.webp');
     await writeFile(input, source, { flag:'wx' });
+    let still=input;
+    if(entry.channel==='flash'&&fullFirstFrame(source,d)){
+      still=path.join(work,'frame.webp');
+      await exec('webpmux',['-get','frame','1',input,'-o',still],{timeout:5000});
+      const bytes=await readFile(still),frame=dimensions(bytes);
+      if(!usableDimensions(frame)||frame.format!=='webp'||frame.width!==d.width||frame.height!==d.height||
+        fullFirstFrame(bytes,frame))throw Error('原片首帧无法独立解码');
+    }
     const bytes = await boundedWebp(async (edge,quality)=>{
-      await encodeWebp(input,output,edge,quality);
+      await encodeWebp(still,output,edge,quality);
       return readFile(output);
     });
     const result = dimensions(bytes);

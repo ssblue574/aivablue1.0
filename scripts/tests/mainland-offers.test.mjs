@@ -1,6 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pageProduct, parseOffer, readOffer, productHtml, verifyEditorial, storeCandidate, sellerVerified, signalsFor} from '../editorial-policy.mjs';
+import {pageProduct, parseOffer, readOffer, productHtml, verifyEditorial, storeCandidate, sellerVerified, signalsFor,wavePrice} from '../editorial-policy.mjs';
+
+test('大陆商城目录须与当前在售款、属性、型号、SKU 和价款逐项相符',()=>{
+  const store='https://www.waveshare.net',path='/shop/AI-Kit-1.htm',url=store+path,shelf=store+'/left_column/new.htm';
+  const item={sourceUrl:url,model:'AI-Kit-1',priceSourceUrl:shelf,brand:'Waveshare',brandCountry:'CN',
+    price:{value:199,currency:'CNY'},chinaPrice:{value:199,sourceUrl:shelf},specs:[{label:'SKU',value:'33211'}],purchaseLinks:[{market:'中国大陆',url}]};
+  const text='型号 AI-Kit-1 SKU 33211 品牌 Waveshare 版本选择 加入购物车 立即购买';
+  const variant={attr_ids:[33],skus:[{path_url:path,attrs:{33:2},sku_status_key:'normal'}],current:{33:2},current_path:path};
+  const detail='<textarea id="sku-attr-data">'+JSON.stringify(variant)+'</textarea><a class="new-buy-now">立即购买</a>';
+  const line='<li><a href="'+path+'">选购</a><em>AI-Kit-1</em><span class="price">￥199.00</span></li>';
+  const confirm=(x=item,html=detail,block=line,plain=text)=>wavePrice(x,signalsFor(html,plain,url),signalsFor(block,'',shelf));
+  assert.ok(confirm());
+  for(const patch of [{brand:'Other'},{specs:[{label:'SKU',value:'33212'}]},{price:{value:188,currency:'CNY'}},{model:'AI-Kit-1A'},{purchaseLinks:[]}])
+    assert.ok(!confirm({...item,...patch}));
+  for(const body of [detail.replace('normal','short_count'),detail.replace('"33":2','"33":1'),detail.replace('1.htm','2.htm'),detail+detail])
+    assert.ok(!confirm(item,body));
+  for(const block of [line+line,line.replace('1.htm','1-EN.htm'),line.replace('199','198'),line.replace('选购','预售'),line.replace('1</em>','1-EN</em>')])
+    assert.ok(!confirm(item,detail,block));
+  assert.ok(!confirm(item,detail,line,text.replace('立即购买','')));
+});
 
 const storefront='https://coros.com/cn/vertix4',alias='abcd987654321';
 const shop='https://detail.youzan.com/show/goods?alias='+alias;

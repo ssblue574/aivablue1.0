@@ -387,7 +387,8 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
     if (entry.channel === 'product') {
       // Supplemental shop and mainland price pages cannot replace independent reporting.
       const skip = new Set([entry.chinaPrice.sourceUrl,...entry.purchaseLinks.map(link=>link.url)].map(s=>normalizeUrl(s)?.href));
-      for (const url of storeCandidate(entry)?[entry.sourceUrl]:[entry.sourceUrl,entry.priceSourceUrl]) skip.delete(normalizeUrl(url)?.href);
+      const extraQuote=storeCandidate(entry)||entry.priceSourceUrl==='https://www.waveshare.net/left_column/new.htm';
+      for (const url of extraQuote?[entry.sourceUrl]:[entry.sourceUrl,entry.priceSourceUrl]) skip.delete(normalizeUrl(url)?.href);
       count = accepted.filter(row=>!skip.has(row.input)).length;
     }
     try { await verifyEditorial(entry,policyDay,url=>cache.get(normalizeUrl(url)?.href),policyConfig); }
