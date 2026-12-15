@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
+      "admitted": 5,
+      "gap": 5,
       "waiting": 0,
       "stalled": 0,
       "visible": 3,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 26,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -222,8 +222,8 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 81,
-  "totalAdmitted": 55,
+  "uniqueAdmitted": 82,
+  "totalAdmitted": 56,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -231,7 +231,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 3,
+      "admitted": 4,
       "waiting": 0,
       "reference": 18
     },
@@ -256,20 +256,20 @@
     "through": "2026-12-15",
     "today": {
       "china": 1,
-      "overseas": 3,
+      "overseas": 4,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.25
+      "shareKnown": 0.2
     },
     "lastSevenDays": {
       "china": 9,
-      "overseas": 13,
+      "overseas": 14,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.4090909090909091
+      "shareKnown": 0.391304347826087
     },
     "maxChinaShare": 0.4,
-    "prioritizeOverseas": true,
+    "prioritizeOverseas": false,
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
       "china": 0,
@@ -285,7 +285,7 @@
       },
       "gap": {
         "china": 3,
-        "overseas": 3
+        "overseas": 2
       },
       "met": false
     },
@@ -403,6 +403,7 @@
     "garmin-descent-x10-cn",
     "garmin-edge-850-cn",
     "garmin-edge-explore-3-cn",
+    "garmin-forerunner-170-music-cn",
     "intel-atec-hong-kong-trail-20261213",
     "intel-bt-ciena-fibre-trial-20261214",
     "intel-commissure-ur-contact-tasks-20261214",
@@ -524,7 +525,8 @@
     "startup-zippar-fukushima-trial-20261116"
   ],
   "awaitingReleaseIds": [
-    "garmin-edge-850-cn"
+    "garmin-edge-850-cn",
+    "garmin-forerunner-170-music-cn"
   ],
   "waitingIds": [],
   "heldProducts": [
