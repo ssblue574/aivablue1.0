@@ -1,0 +1,97 @@
+{
+  "day": "2026-12-17",
+  "counts": {
+    "product": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "intel": {
+      "eligible": 6,
+      "passed": 5
+    },
+    "startup": {
+      "eligible": 11,
+      "passed": 11
+    },
+    "flash": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "classic": {
+      "eligible": 8,
+      "passed": 7
+    }
+  },
+  "hashes": {
+    "classic-hatteras-lighthouse-rails-1999": "ccc6a07391817627db8b863e5293b1f9b9c5885fe005ddf5214d3480aa623d22",
+    "intel-agc-kintone-factory-records-20261215": "5c2eca35cad8312996b9f955868ae5255e8a22215080ad87d76ff03e62a8f493",
+    "startup-amogy-equinix-jurong-20261215": "b1772bfe196565fbdeed9eec11f0b186fff4f9c9b808752329b6839bfd3dfdc8",
+    "classic-huygens-titan-descent-20050114": "2353d35d5d59462de2d6a4999eeba1507f4d6d7b6cdadb3d69101080db0ae57f",
+    "intel-imec-high-na-curved-metal-20261214": "78f093d06c5e1ea0754d05bc1ae1b961f45764be25011823bfccaf1c2e4cf9d7",
+    "startup-circular-grain-tremi-dbu-20261201": "09083484fcf579570a2a4d65acc8884defd02a9449df9467a02c2c8583ac2a27",
+    "classic-joides-418a-1985": "7848977fb64ebae7ff6f3accb15caca950cc1475ecc4bc2a8eab44370c976c4b",
+    "intel-imec-silicon-gan-rf-cell-20261215": "1393681269de7cc4b28e1dd3f97571f20c3ba032dd080cf15649a6c93a63cbde",
+    "startup-enerkite-ek100-funding-20261214": "69ea24a9ee11c32a75c754e6beb1760675a013b4d873e1500ed7baef3efc929d",
+    "classic-kansai-terminal-jacking-1994": "b8b615eec9433b77a3ffb3d17bf9745756e999261605b590ce932fc325493b25",
+    "intel-king-of-time-help-handoff-20261215": "cca94ea972616464ccc036a4e2a84d82536ea5c9bfa5cfd7e303d8d71a26fa5f",
+    "startup-farmqa-cnh-fieldops-20261105": "3f02d68439a28d3c910a4a78ac1aa30b6293f434aa6b0689ecefdfa7897316b9",
+    "classic-ntt-lasilla-19890323": "8f3139080aca23879fb8f120271c35f85df976853603e481b299c4fc856677df",
+    "intel-nasa-muse-spectrograph-focus-20261215": "f881e59922fb264096a1e93cc96d2819b34401501962eab090e479a0e16104bc",
+    "startup-halter-cattle-series-f-20261215": "7c6c6793e5c3270bd6a1aacf944f182f0a5d6b18afbe04696e5401b64964c8d1",
+    "classic-promontory-steam-replicas-19790510": "95d9836d1afbd9fef9ef3571e78dadca59eba01c233690cf4d7e3e7aa90b0ad2",
+    "intel-striemo-shiraishi-picking-20261215": "047f206c8dbd91fdf1e7ac1984711c679a94b72c0366ac8f74ddcca6502521ff",
+    "startup-leacron-leafnow-rice-20261207": "e9feac09e797e03ff9ab79db1d1480e8ffc33ee0e6a6b2a09300237ec864d83f",
+    "classic-sthelens-seismic-spider-2004": "3dc51f0f285460272507a784868b463da736f33b69b7d398c436b666fc22ff42",
+    "startup-melt-knoxlabs-contactglove3-pro-20261202": "9747834fe24925d7ac3e97d6196dbf872d37bf8e4a332d0c290b040747224b89",
+    "classic-wright-flyer-19031217": "305342ad72e7a672b723101f3a6728a4a2aaf3be95e6e6372def6b8d109c717b",
+    "startup-naturenix-bangkok-series-a-20261120": "adee95eb59368b192e385610053bede06e7d125efd06d76f41f661cc995b74b2",
+    "startup-nook-fukudasu-seed-20261215": "153fb98cbc98aeeee401b71844862ba601717b89d23feba03cd99563aecb6cf1",
+    "startup-polipoli-policy-ai-series-b-20261208": "3ec693eed978981de7f0a5040aedce4c6d8a95aeb1895b1f5377673b8af9cd40",
+    "startup-rlwrld-dexbench-seoul-20261109": "a435ae78a7cdc46bdc10602ba5bf7a7b9449faeb8ff20eb6d4a432274ddeec9c"
+  },
+  "failed": [
+    {
+      "id": "classic-huygens-titan-descent-20050114",
+      "channel": "classic",
+      "file": "2026-12-17-classic-huygens-titan-descent-20050114.json",
+      "passed": false,
+      "reason": "classic-huygens-titan-descent-20050114 A 来源只有 0 条可读（需 1 条）；不合格：https://www.esa.int/media-advisories/news-media/media/media-advisories/n-3-2005-europe-reaches-new-frontier-huygens-lands-on-titan → too-short；https://www.jpl.nasa.gov/images/pia03569-pinpointing-huygens-landing-site/ → blocked（来源访问受限）；https://www.jpl.nasa.gov/images/pia06998-cassini-snaps-image-of-esas-huygens-probe/ → blocked（来源访问受限）"
+    },
+    {
+      "id": "intel-imec-silicon-gan-rf-cell-20261215",
+      "channel": "intel",
+      "file": "2026-12-17-intel-imec-silicon-gan-rf-cell-20261215.json",
+      "passed": false,
+      "reason": "intel-imec-silicon-gan-rf-cell-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://semimap.ai/site/semiconductor-news-db/2026-12-15-imec-si-gan-5-9w-8b4f/ → blocked（来源访问受限）"
+    }
+  ],
+  "skipped": [],
+  "passed": [
+    "classic-hatteras-lighthouse-rails-1999",
+    "intel-agc-kintone-factory-records-20261215",
+    "startup-amogy-equinix-jurong-20261215",
+    "intel-imec-high-na-curved-metal-20261214",
+    "startup-circular-grain-tremi-dbu-20261201",
+    "classic-joides-418a-1985",
+    "startup-enerkite-ek100-funding-20261214",
+    "classic-kansai-terminal-jacking-1994",
+    "intel-king-of-time-help-handoff-20261215",
+    "startup-farmqa-cnh-fieldops-20261105",
+    "classic-ntt-lasilla-19890323",
+    "intel-nasa-muse-spectrograph-focus-20261215",
+    "startup-halter-cattle-series-f-20261215",
+    "classic-promontory-steam-replicas-19790510",
+    "intel-striemo-shiraishi-picking-20261215",
+    "startup-leacron-leafnow-rice-20261207",
+    "classic-sthelens-seismic-spider-2004",
+    "startup-melt-knoxlabs-contactglove3-pro-20261202",
+    "classic-wright-flyer-19031217",
+    "startup-naturenix-bangkok-series-a-20261120",
+    "startup-nook-fukudasu-seed-20261215",
+    "startup-polipoli-policy-ai-series-b-20261208",
+    "startup-rlwrld-dexbench-seoul-20261109"
+  ],
+  "evidenceVersion": "0002b51f6d18fd86984cea3b27cc7d23177dfb182b0ec3ac5464155fdb02f7eb",
+  "checkedAt": "2026-12-15T23:42:59.624Z",
+  "run": "49676207041"
+}
