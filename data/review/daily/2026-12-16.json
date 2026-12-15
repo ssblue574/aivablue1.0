@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-16",
+  "runs": [
+    {
+      "at": "2026-12-16T04:05:48.512+08:00",
+      "slot": "BJ-09",
+      "runId": "49635196712",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 2,
+        "articles": 36,
+        "classics": 20
+      },
+      "products": {
+        "checked": [],
+        "blocked": [
+          {
+            "id": "garmin-forerunner-170-music-cn",
+            "reason": "在暂缓清单中"
+          },
+          {
+            "id": "garmin-edge-850-cn",
+            "reason": "在暂缓清单中"
+          }
+        ]
+      },
+      "live": {
+        "cards": 300,
+        "articles": 169,
+        "classics": 118
+      },
+      "liveFp": "dff536276bce8ed9"
+    }
+  ],
+  "main": {
+    "counts": {
+      "cards": 322,
+      "articles": 205,
+      "classics": 138
+    },
+    "fp": "54665206f0319c50"
+  },
+  "mainSha": "352e4c18ce5657b4114355f7adad7e60b97e179e"
+}
