@@ -1,0 +1,22 @@
+{
+  "id": "intel-imec-silicon-gan-rf-cell-20261215",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "source": "比利时微电子研究中心 imec",
+  "sourceUrl": "https://www.imec-int.com/en/press/imecs-rf-gan-silicon-hemts-demonstrate-record-power-density-6g-infrastructure-applications",
+  "verifiedSources": [
+    "https://www.imec-int.com/en/press/imecs-rf-gan-silicon-hemts-demonstrate-record-power-density-6g-infrastructure-applications",
+    "https://semimap.ai/site/semiconductor-news-db/2026-12-15-imec-si-gan-5-9w-8b4f/"
+  ],
+  "title": "硅基氮化镓晶体管在 13 GHz 连续工作，imec 测得每毫米输出 5.9 瓦",
+  "lead": "在 200 毫米硅晶圆上制作的射频功率单元，能否兼顾高频输出和效率？imec 给出了 28 伏下的连续波测试数据，完整基站功放仍待验证。",
+  "content": "评价一颗射频晶体管，看到每毫米5.9瓦，先得弄清楚量的是哪一段长度。12月15日，比利时微电子研究中心 imec 公布了一组面向下一代无线基础设施的测试数据。样品用了六段各宽50微米的栅指，总栅宽是300微米。按这个宽度换算，测试单元在该工作点的射频输出约为1.77瓦。\n\n这组数据来自一颗在200毫米硅衬底上制造的氮化镓高电子迁移率晶体管。研究人员在28伏、13吉赫兹条件下施加连续波信号，测得按总栅宽归一化的输出功率为每毫米5.9瓦，同时测得的功率附加效率为46.5%。这一效率衡量的是输出与输入射频功率之差占器件所消耗直流功率的比例，统计范围只到被测器件。\n\n选择硅衬底的吸引力在制造端。高频大功率放大器常用碳化硅衬底上的氮化镓器件。换用硅，有望利用现有大尺寸硅晶圆加工条件，但硅的散热等特性给高功率工作带来困难。尤其当工作频率超过10吉赫兹，设计人员还得让缩小后的晶体管承受较高电压。\n\n这次样品的栅长为120纳米。团队在栅极和源极引入与之相连的场板，让电场在器件内分布得更均匀，同时配合表面钝化、低损耗集成工艺和三层铜互连。栅长描述的是器件沿电流方向的尺寸，与计算输出功率时所用的总栅宽不同。\n\n从单元测试走到可交付的功率放大器，中间还缺几步。研究团队把集成无源元件、开发工艺设计套件列为接下来的任务。此次披露的连续波结果集中在一个频点，尚不能回答同时放大多个频率的调制信号时会产生多少失真，也没有给出整套功放长时间运行的散热成本。",
+  "insight": "对国内通信设备厂商，更有采购价值的指标是满足同一失真上限时，每瓦有效射频输出要付出多少供电和散热成本。若放大复杂信号需要大幅降低输出，单管连续波测试中的效率优势就可能缩小。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.imec-int.com/_next/image?q=75&url=https%3A%2F%2Fdrupal.imec-int.com%2Fsites%2Fdefault%2Ffiles%2F2026-12%2F28V%2520GaN%2520HEMTs%2520on%2520200mm%2520Si%2520Substrate%2520for%25206G%252000001.jpg&w=3840",
+  "imageCredit": "©imec，研究机构发布的 200 毫米硅衬底上 28 伏氮化镓高电子迁移率晶体管新闻照片，按新闻报道许可使用原图。",
+  "imageLicenseUrl": "https://www.imec-int.com/en/terms-use-imec-pictures"
+}
