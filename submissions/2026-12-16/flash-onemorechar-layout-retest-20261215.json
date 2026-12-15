@@ -1,0 +1,28 @@
+{
+  "id": "flash-onemorechar-layout-retest-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "source": "RWuilin · OneMoreChar",
+  "sourceUrl": "https://github.com/RWuilin/OneMoreChar/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/RWuilin/OneMoreChar/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/RWuilin/OneMoreChar/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/README.md",
+    "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/README.zh-CN.md",
+    "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/demo/index.html",
+    "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/TESTING.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/docs/console-en.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/LICENSE",
+  "imageCredit": "© 2026 OneMoreChar contributors，OneMoreChar 内置示例英文操作界面截图，MIT 许可。",
+  "title": "OneMoreChar 公开演示逐字加长标签，第 37 个字符把编辑按钮挤出边界",
+  "eventName": "RWuilin 发布 OneMoreChar 0.1.0 布局越界与复测演示",
+  "lead": "12 月 15 日，开发者 RWuilin 发布 OneMoreChar 0.1.0 和中英文交互演示。在项目组录制的示例中，页面宽度为 390 个 CSS 像素，标签放下 36 个字符时编辑按钮还在容器内，多加一个字符，按钮就向右越界了 6.86 个 CSS 像素。",
+  "content": "用 Chrome 或 Edge 打开发行页提供的 OneMoreChar.html，切到中文，点击「演示 +1」。标签会逐字变长，界面同时列出当前超出边界的距离和首次越界时的字符数。点击宽度旁的「对比」，可以查看同一段文字在不同宽度下从哪里开始挤压按钮。选中一行，页面就会重现那一组输入。\n\n保留这段文字，选择「换行」或「省略」，打开「原尺寸对照」便能并排检查按钮的位置。点「修复并复测」可切换主画面，再把当前输入和内置组件导出为 Playwright 测试。离线演示仅操作这个示例组件。要检查自己的页面，需另用命令行工具，启动本地开发服务，并选择无需登录即可直接打开的页面。",
+  "insight": "第 37 个字符是这次录制环境中的临界点，字体和窗口宽度都会改变结果。复测时保留触发问题的原文与宽度，才能看清布局调整是否让按钮回到容器内。"
+}
