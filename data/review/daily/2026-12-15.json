@@ -36,6 +36,43 @@
         "classics": 78
       },
       "liveFp": "a03592de6ced59a6"
+    },
+    {
+      "at": "2026-12-15T21:12:56.259+08:00",
+      "slot": "BJ-21",
+      "runId": "49548168947",
+      "attempt": "1",
+      "upstreamId": 49548103304,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 114 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 4,
+        "articles": 70,
+        "classics": 40
+      },
+      "products": {
+        "checked": [
+          "coros-vertix-4-cn",
+          "garmin-descent-x10-cn",
+          "garmin-edge-explore-3-cn",
+          "dfrobot-fp01-sen0736-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 256,
+        "articles": 99,
+        "classics": 78
+      },
+      "liveFp": "a03592de6ced59a6"
     }
   ],
   "main": {
@@ -46,5 +83,5 @@
     },
     "fp": "dff536276bce8ed9"
   },
-  "mainSha": "517087da273a25022b342c309a1e88dc8a914880"
+  "mainSha": "8d222c061720686da8b6bdfec9f40f407c8186a4"
 }
