@@ -1,0 +1,26 @@
+{
+  "id": "flash-wheelaccord-offline-finder-20261214",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-14",
+  "source": "AtsukiMC · Wheel Accord",
+  "sourceUrl": "https://github.com/AtsukiMC/wheelaccord/releases/tag/v0.3.0",
+  "eventSourceUrl": "https://github.com/AtsukiMC/wheelaccord/releases/tag/v0.3.0",
+  "verifiedSources": [
+    "https://github.com/AtsukiMC/wheelaccord/releases/tag/v0.3.0",
+    "https://raw.githubusercontent.com/AtsukiMC/wheelaccord/02f9b0a6a0ea50f9dd497795f4aa9857d92cdd6e/README.md",
+    "https://raw.githubusercontent.com/AtsukiMC/wheelaccord/02f9b0a6a0ea50f9dd497795f4aa9857d92cdd6e/docs/finder.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/AtsukiMC/wheelaccord/02f9b0a6a0ea50f9dd497795f4aa9857d92cdd6e/docs/finder.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/AtsukiMC/wheelaccord/02f9b0a6a0ea50f9dd497795f4aa9857d92cdd6e/LICENSE",
+  "imageCredit": "© 2026 AtsukiMC，Wheel Accord 离线查询器 Windows x64 示例界面，MIT 许可，原图转为 WebP。",
+  "title": "Wheel Accord 公开演示离线查询器，切换 Python 版本就能看出哪个包缺安装文件",
+  "eventName": "AtsukiMC 发布 Wheel Accord 0.3.0 离线安装包查询技术演示",
+  "lead": "12 月 14 日，开发者 AtsukiMC 随 Wheel Accord 0.3.0 发布了一项可在浏览器中操作的技术演示。用同一份软件依赖清单切换 Python 版本，开发者可以看到哪些包有匹配的预编译文件，再决定是否调整版本。",
+  "content": "下载发行页里的 wheelaccord-finder.html，用启用 JavaScript 的浏览器打开，不用安装 Python，也无需上传项目文件。页面预置了 NumPy、pandas 和 requests 三个包。在 Windows x64 环境选中 CPython 3.13，NumPy 1.26.4 一行显示叉号，另两行打勾。点选 3.12，三行都能匹配，清单里的版本号保持原样。\n\n如果项目必须保留 Python 3.13，可以查看把 NumPy 升到 2.1.0 的建议。勾选确认后，工具把修改写入另一份清单，供开发者对照原件。演示采用 12 月 13 日采集的离线数据，覆盖 974 个项目。问号表示数据未收录该名称或版本，不能由此断定没有安装包。",
+  "insight": "找到匹配的预编译文件，只说明文件标签和 Python 版本要求相符。升级 NumPy 涉及跨主版本变更，采用新清单前还要在隔离环境里安装并跑项目测试。"
+}
