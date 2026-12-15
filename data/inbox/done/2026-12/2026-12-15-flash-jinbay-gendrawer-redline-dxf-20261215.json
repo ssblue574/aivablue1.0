@@ -1,0 +1,27 @@
+{
+  "id": "flash-jinbay-gendrawer-redline-dxf-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Jinbay GenDrawer 零部件图纸手写批注转 DXF 公开演示",
+  "occurredAt": "2026-12-15",
+  "source": "Jinbay（ジンベイ）经 PR TIMES 发布",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000171.000143568.html",
+  "eventSourceUrl": "https://prtimes.jp/main/html/rd/p/000000171.000143568.html",
+  "title": "Jinbay 公开演示 GenDrawer 改图：按红笔批注加宽安装板，保留原孔位",
+  "lead": "12 月 15 日，日本 Jinbay 面向零部件厂商公开演示了图纸软件 GenDrawer 如何把手写修改意见落实到 DXF 文件。设计人员可以逐项核对改动，再决定是否采用修订版。",
+  "content": "演示用的是一张虚构的轴承安装板图纸。设计人员上传原始 DXF 文件和一张带红笔批注的图，软件把每条批注的位置、修改要求和对应操作列在一起。其中一条要求把板子向右延长 30 毫米，同时保持孔位不动。软件把右边缘外移，板宽从 200 毫米变为 230 毫米。四角孔的直径则按另一条批注从 11 毫米改为 14 毫米。\n\n核对时，设计人员可以把新旧两版图叠在一起，检查有没有漏改或误改，再用原来的 CAD 软件打开修订文件。Jinbay 此次公开了原图和批注图两份输入样例，也接受企业提交一至三组自有图纸申请免费诊断。",
+  "insight": "验收这类工具时，除了量板宽，还要核对四个孔的中心坐标。孔径要变、孔位要保留，正好能检验软件能否区分两种指令。厂商样例的结果还不能说明它对不同笔迹的识别准确率。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/143568/171/143568-171-2b77e652cb90000b68e2b4009bdb160f-2400x1260.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+  "imageCredit": "Jinbay（ジンベイ）提供，GenDrawer 轴承安装板图纸修改核对界面截图，经 PR TIMES 分发，仅用于无偿新闻报道。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000171.000143568.html",
+    "https://jinbay.co.jp/gendrawer/usecase/redline-to-cad",
+    "https://monoist.itmedia.co.jp/mn/articles/2612/07/news052.html",
+    "https://physical-ai-times.com/news/e30e3f854819/"
+  ]
+}
