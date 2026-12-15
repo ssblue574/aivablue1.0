@@ -1,8 +1,11 @@
 name: daily-release
 
-# UTC 01/13 对应北京时间早晚九点。每个时段一次检查，同一时段只允许一次触发。
+# 北京时间 08:53/20:53 提前排队，到 09:00/21:00 才开始发布检查。
+# 整点 cron 和同小时收稿成功是备用入口，所有入口共用同一发布槽位。
 on:
   schedule:
+    - cron: '53 0 * * *'
+    - cron: '53 12 * * *'
     - cron: '0 1 * * *'
     - cron: '0 13 * * *'
   workflow_dispatch: {} # 仅核对
@@ -36,7 +39,7 @@ jobs:
     permissions:
       contents: write
     env:
-      RELEASE_SCHEDULE: ${{ github.event.schedule }}
+      RELEASE_SCHEDULE: ${{ (github.event.schedule == '53 0 * * *' && '0 1 * * *') || (github.event.schedule == '53 12 * * *' && '0 13 * * *') || github.event.schedule }}
       RELEASE_VERIFY_ONLY: ${{ (github.event_name != 'schedule' && github.event_name != 'workflow_run') || github.run_attempt != 1 }}
     outputs:
       date: ${{ steps.pin.outputs.date }}
@@ -51,6 +54,31 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Setup Node
+        id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 提前启动的任务等到北京时间整点
+        if: github.event_name == 'schedule' && github.run_attempt == 1 && (github.event.schedule == '53 0 * * *' || github.event.schedule == '53 12 * * *')
+        env:
+          QUEUE_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          current=$(date -u +%s)
+          utc_day=$(date -u -d "@$current" +%F)
+          case "$QUEUE_SCHEDULE" in
+            '53 0 * * *') target_hour=01 ;;
+            '53 12 * * *') target_hour=13 ;;
+            *) exit 1 ;;
+          esac
+          target=$(date -u -d "$utc_day $target_hour:00:00" +%s)
+          wait_seconds=$((target - current))
+          if (( wait_seconds > 0 && wait_seconds <= 420 )); then
+            sleep "$wait_seconds"
+          fi
+
       - name: 固定北京时间日期及最新主库
         id: pin
         run: |
@@ -60,12 +88,6 @@ jobs:
           echo "date=$day" >> "$GITHUB_OUTPUT"
           echo "RELEASE_DATE=$day" >> "$GITHUB_ENV"
           echo "RELEASE_MAIN_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-
-      - name: Setup Node
-        id: node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
 
       - name: 已有有效决策的同一窗口不重复检查
         id: slot
