@@ -6,6 +6,7 @@
  * 额度按当日回执里的 触发预留和观测到的正式部署取大值；检查本身不花额度。
  */
 import fsp from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -29,17 +30,43 @@ export function beijingNow(now = Date.now()) {
   return new Date(now + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00');
 }
 
-export function runContext(env = process.env, now = Date.now()) {
+// A completed main inbox run is only a clock signal. Never use its checkout,
+// artifacts, actor-supplied fields or code. Stale deliveries cannot change slots.
+function inboxSignal(env, date, now, payload) {
+  if (env.GITHUB_EVENT_NAME !== 'workflow_run' || env.GITHUB_REF !== 'refs/heads/main' ||
+      !env.GITHUB_REPOSITORY || env.RELEASE_SCHEDULE) return null;
+  let event;
+  try { event = payload ?? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')); }
+  catch { return null; }
+  const w = event?.workflow_run;
+  if (event?.action !== 'completed' || w?.name !== 'merge-inbox' ||
+      w.path !== '.github/workflows/merge-inbox.yml' || w.head_branch !== 'main' ||
+      w.head_repository?.full_name !== env.GITHUB_REPOSITORY ||
+      event.repository?.full_name !== env.GITHUB_REPOSITORY ||
+      (w.repository && w.repository.full_name !== env.GITHUB_REPOSITORY) || w.run_attempt !== 1 ||
+      !['workflow_run','schedule'].includes(w.event) || w.status !== 'completed' ||
+      w.conclusion !== 'success' || !Number.isSafeInteger(w.id) || w.id < 1 ||
+      !/^\d{4}-\d\d-\d\dT(01|13):[0-5]\d:[0-5]\dZ$/.test(w.updated_at)) return null;
+  const time = Date.parse(w.updated_at);
+  if (!Number.isFinite(time) || time > now ||
+      new Date(time).toISOString().replace('.000Z','Z') !== w.updated_at ||
+      beijingNow(time).slice(0,10) !== date) return null;
+  return { slot: 'BJ-' + beijingNow(time).slice(11,13), upstreamId: w.id };
+}
+
+export function runContext(env = process.env, now = Date.now(), payload) {
   const date = env.RELEASE_DATE || beijingNow(now).slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
       new Date(date).toISOString().slice(0, 10) !== date) throw new Error('非法的北京时间日期');
   const schedule = (env.RELEASE_SCHEDULE || '').trim().replace(/\s+/g, ' ');
-  const valid = Object.hasOwn(SLOTS, schedule);
+  const valid = Object.hasOwn(SLOTS, schedule) && env.GITHUB_EVENT_NAME === 'schedule';
+  const signal = inboxSignal(env, date, now, payload);
   return {
-    date, slot: valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual'),
+    date, slot: signal?.slot ?? (valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual')),
+    ...(signal && { upstreamId: signal.upstreamId }),
     runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
     mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
-    verifyOnly: !valid || env.GITHUB_EVENT_NAME !== 'schedule' || env.GITHUB_RUN_ATTEMPT !== '1' ||
+    verifyOnly: (!valid && !signal) || env.GITHUB_RUN_ATTEMPT !== '1' ||
       !env.GITHUB_RUN_ID || env.RELEASE_VERIFY_ONLY === 'true' || env.RELEASE_FORCE_PUBLISH === 'true',
   };
 }
@@ -65,11 +92,16 @@ export function summarize(rt) {
   const items = new Map();
   const fields = ['name','gist','source','sourceUrl','occurredAt','image','market','price','category',
     'state','risk','gap','imageCredit','imageSourceUrl','imageLicenseUrl','story','specs','priceSourceUrl',
-    'brand','model','features','marketDate','channels','locales','founded','location','customerType','stage'];
+    'brand','model','features','marketDate','channels','locales','founded','location','customerType','stage',
+    'brandCountry','smartFeature','smartSourceUrl','purchaseLinks','launch','eventName','eventSourceUrl','video','videoUrl'];
   for (const key of collections) {
     for (const item of rt[key]) {
       if (typeof item?.id !== 'string' || !item.id.trim()) throw new Error('运行库中存在无 ID 条目');
       const content = Object.fromEntries(fields.map(field => [field, item[field]]));
+      if (item.chinaPrice) {
+        const { value, currency, sourceUrl } = item.chinaPrice;
+        content.chinaPrice = { value, currency, sourceUrl };
+      }
       items.set(item.id.trim(), { key, value: JSON.stringify(canonicalJson(content)) });
     }
   }
@@ -136,8 +168,9 @@ async function emit(kv) {
   process.stdout.write(lines);
   if (process.env.GITHUB_OUTPUT) await fsp.appendFile(process.env.GITHUB_OUTPUT, lines);
 }
-function stamp(ctx) {
-  return { at: beijingNow(), slot: ctx.slot, runId: ctx.runId, attempt: ctx.attempt };
+function stamp(ctx, at = Date.now()) {
+  return { at: beijingNow(at), slot: ctx.slot, runId: ctx.runId, attempt: ctx.attempt,
+    ...(ctx.upstreamId && { upstreamId: ctx.upstreamId }) };
 }
 
 /** 每天最多上线两次；额度按北京时间当日回执计，不跨日结转。 */
@@ -165,8 +198,20 @@ function sameHour(at, ctx) {
   return Number.isFinite(time) && inWindow(ctx, time);
 }
 function occupied(receipt, ctx) {
-  return receipt.runs.some(r => isReserved(r) && (r.slot === ctx.slot || sameHour(r.at, ctx))) ||
+  return receipt.runs.some(r => (isReserved(r) && (r.slot === ctx.slot || sameHour(r.at, ctx))) ||
+    (r.stage === 'plan' && r.slot === ctx.slot && sameHour(r.at, ctx) &&
+      ['no-change','hold-thin','hold-products','hold-unreadable','hold-no-hook','budget-exhausted'].includes(r.action))) ||
     observedProductionDeploys(receipt, ctx.date).some(r => sameHour(r.publishedAt, ctx));
+}
+
+export async function slotState({ ctx = runContext(), now = Date.now, getReceipt = readReceipt,
+  event = process.env.GITHUB_EVENT_NAME } = {}) {
+  if (event === 'workflow_run' && (ctx.verifyOnly || !ctx.upstreamId)) {
+    throw new Error('无效的主库收稿完成信号');
+  }
+  if (!inWindow(ctx, now())) return { skip: false };
+  const receipt = await getReceipt(ctx.date);
+  return { skip: Boolean(receipt && occupied(receipt, ctx)) };
 }
 
 /** 只计主库新增及实质更新，移除、重排、同 ID 跨栏目镜像不计。 */
@@ -207,7 +252,7 @@ export async function plan({
   } else if (!inWindow(ctx, now())) {
     action = 'hold-window'; reason = '已错过北京时间本次发布时段，顺延到下一时段';
   } else if (occupied(receipt, ctx)) {
-    action = 'slot-used'; reason = '本时段已有触发记录或正式部署';
+    action = 'slot-used'; reason = '本时段已有有效决策或正式部署';
   } else if (!live) {
     action = 'hold-unreadable'; reason = '无法读取线上版本，不能确认待发件数';
   } else if (same) {
@@ -227,7 +272,7 @@ export async function plan({
   receipt.main = { counts: local.counts, fp: local.fp };
   if (ctx.mainSha) receipt.mainSha = ctx.mainSha;
   receipt.runs.push({
-    ...stamp(ctx), stage: action === 'verify-only' ? 'verify' : 'plan', action, method, reason,
+    ...stamp(ctx, now()), stage: action === 'verify-only' ? 'verify' : 'plan', action, method, reason,
     hookConfigured, budget, pending: pending?.per ?? null,
     products,
     live: live?.counts ?? null, liveFp: live?.fp ?? null, ...(err ? { error: err } : {}),
@@ -322,6 +367,7 @@ async function waitForLive() {
 
 async function main() {
   const mode = process.argv[2] || '--plan';
+  if (mode === '--slot-state') return emit(await slotState());
   if (mode === '--plan') return plan();
   if (mode === '--check-products') {
     const [local,live] = await Promise.all([readLocal(),readLive()]);

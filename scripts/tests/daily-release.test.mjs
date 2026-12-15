@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { plan, runContext, checkReceipt, summarize, observedProductionDeploys, confirmTrigger, pendingDelta, inWindow } from '../daily-release.mjs';
+import { plan, runContext, checkReceipt, summarize, observedProductionDeploys, confirmTrigger, pendingDelta, inWindow, slotState } from '../daily-release.mjs';
 
 const day = '2026-12-09';
 const baseContext = { date: day, slot: 'BJ-09', runId: '100', attempt: '1' };
@@ -51,6 +51,67 @@ test('只有定时首轮、匹配当日北京时间 09 或 21 点才能发，旧
   assert.throws(() => runContext({ RELEASE_DATE: '2026-02-30' }), /非法/);
 });
 
+const identity = {full_name: 'team/repo'};
+const signalEnv = { GITHUB_RUN_ID:'2', GITHUB_RUN_ATTEMPT:'1', GITHUB_EVENT_NAME:'workflow_run',
+  GITHUB_REF:'refs/heads/main', GITHUB_REPOSITORY:identity.full_name };
+const signal = { action:'completed', repository:identity, workflow_run:{name:'merge-inbox',id:45,
+  status:'completed',conclusion:'success',head_branch:'main',head_repository:identity,repository:identity,
+  run_attempt:1,path:'.github/workflows/merge-inbox.yml',event:'workflow_run',updated_at:day+'T01:01:09Z'} };
+
+test('收稿首轮成功只提供北京时间同日同一窗口信号，沿用原门槛和二次校验', async () => {
+  for (const [event,h] of [['workflow_run',1],['schedule',13]]) {
+    const clock = morning+(h-1)*3600000+85000;
+    const ctx = runContext(signalEnv,clock,{...signal,workflow_run:{...signal.workflow_run,event,
+      updated_at:new Date(clock-10000).toISOString().replace('.000Z','Z')}});
+    assert.equal(ctx.upstreamId,45);
+    assert.equal(ctx.verifyOnly,false);
+    assert.equal(ctx.slot, h===1?'BJ-09':'BJ-21');
+    const {receipt,decision}=await runPlan({ctx,clock,items:11});
+    assert.equal(decision.action,'trigger');
+    assert.equal(receipt.runs.at(-1).upstreamId,45);
+    await confirmTrigger({ctx,now:()=>clock,getReceipt:async()=>receipt,
+      getLocal:async()=>snapshot(Array.from({length:11},(_,i)=>'c'+i)),getLive:async()=>snapshot(['c0'])});
+    assert.equal((await runPlan({ctx,clock,items:10})).decision.action,'hold-thin');
+    assert.equal((await runPlan({ctx,clock:clock+3600000,items:11})).decision.action,'hold-window');
+    assert.equal((await runPlan({ctx,clock,items:15,runs:receipt.runs})).decision.action,'slot-used');
+  }
+});
+test('外仓、手动、重跑、未来、跨日与错误时段信号不可作为时钟', async () => {
+  const now=morning+120000;
+  for(const info of [{event:'push'},{event:'workflow_dispatch'},{run_attempt:2},{name:'merge'},
+    {path:'.github/workflows/fake.yml'},{id:0},{conclusion:'failure'},{status:'queued'},
+    {head_branch:'codex/aiva-drafts'},{head_repository:{full_name:'fork/repo'}},{repository:{full_name:'fork/repo'}},
+    {updated_at:day+'T00:10:20Z'},{updated_at:day+'T01:11:00Z'},{updated_at:'2026-12-08T01:02:00Z'}]){
+    const ctx=runContext(signalEnv,now,{...signal,workflow_run:{...signal.workflow_run,...info}});
+    assert.equal(ctx.verifyOnly,true);
+    await assert.rejects(slotState({ctx,event:'workflow_run'}),/无效/);
+  }
+  for(const env of [{GITHUB_RUN_ATTEMPT:'2'},{RELEASE_FORCE_PUBLISH:'true'},
+    {GITHUB_REF:'refs/heads/fork'},{GITHUB_EVENT_NAME:'workflow_dispatch'},{RELEASE_SCHEDULE:'0 1 * * *'}]){
+    assert.ok(runContext({...signalEnv,...env},now,signal).verifyOnly);
+  }
+});
+test('每个时段仅一次有效决策，先到的不足十件也等下一窗口，越时和人工核对不占用',async()=>{
+  const ctx = runContext(signalEnv,morning+120000,signal);
+  const skip=async runs=>(await slotState({ctx,now:()=>morning+120000,getReceipt:async()=>({runs,date:day}),event:'workflow_run'})).skip;
+  for(const opts of [{items:3},{same:true},{items:14},{items:11,hookConfigured:false},{liveFails:true}]){
+    const {receipt}=await runPlan(opts);
+    assert.equal(await skip(receipt.runs),true);
+    assert.equal((await runPlan({ctx,clock:morning+120000,runs:receipt.runs,items:30})).decision.action,'slot-used');
+  }
+  assert.equal(await skip([{...previous,slot:'BJ-09',at:day+'T09:00:00+08:00',action:'hold-window'},
+    {...previous,stage:'verify',slot:'BJ-09',at:day+'T09:00:00+08:00',action:'verify-only'}]),false);
+});
+test('发布演示和实价变更属于读者可见更新，复核日期不计新增',()=>{
+  const item=fields=>summarize({cards:[{id:'a',...fields}],articles:[],classics:[]});
+  const price={currency:'CNY',value:128,sourceUrl:'https://example.org/a'};
+  const a=item({chinaPrice:price});
+  assert.equal(pendingDelta(item({chinaPrice:{...price,checkedOn:day}}),a).total,0);
+  for(const f of [{chinaPrice:{...price,value:129}},{video:{url:'https://example.org/demo'}},
+    {purchaseLinks:[{url:'https://example.org/shop'}]},{smartFeature:'控制器按湿度改变送风'}]){
+    assert.equal(pendingDelta(item({chinaPrice:price,...f}),a).total,1);
+  }
+});
 test('满 10 个 ID 才发，未满、缺 Hook、线上不可读不发布', async () => {
   for (const [params, expected] of [[{items: 10},'hold-thin'],[{items: 11},'trigger'],
      [{items: 11,hookConfigured:false},'hold-no-hook'],[{items: 11, liveFails:true},'hold-unreadable']]) {
@@ -130,7 +191,11 @@ test('工作流无 push 触发，先入库触发回执，末尾 always 缺失检
   assert.match(triggers, /0 1 \* \* \*[\s\S]*0 13 \* \* \*/);
   assert.match(yaml, /push_main_with_retry[\s\S]*--confirm-trigger[\s\S]*curl --silent/);
   assert.match(yaml, /commit_release_receipt "chore: 日批触发回执 [^\n]+\n\s*push_main_with_retry[\s\S]*curl --silent/);
-  assert.match(yaml, /id: receipt_after\n\s+if: always\(\)\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
+  assert.match(yaml, /id: receipt_after\n\s+if: always\(\) && steps.slot.outputs.skip != 'true'\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
+  assert.match(triggers,/workflow_run:\s+workflows: \[merge-inbox\]\s+branches: \[main\]\s+types: \[completed\]/);
+  assert.match(yaml,/github.event.workflow_run.head_repository.full_name == github.repository/);
+  assert.match(yaml,/--slot-state[\s\S]*github.event_name == 'workflow_run' && github.run_attempt == 1 && steps.slot.outputs.skip == 'false'[\s\S]*steps.plan.outputs.action == 'trigger'/);
+  assert.doesNotMatch(yaml,/ref:.*workflow_run/);
   assert.match(yaml, /alert:\n\s+needs: release\n\s+if: failure\(\)/);
 });
 
@@ -295,7 +360,7 @@ test('昨天、预览、失败、其他站和伪造格式均不消费当日额�
   }
 });
 
-test('工作流没有手动强发和推送绕行入口，只能定时首轮调用 Hook', () => {
+test('工作流没有手动强发和推送绕行入口，定时首轮和可信自动时钟共用同一 Hook', () => {
   assert.doesNotMatch(yaml, /\[publish\]|--allow-empty|force_publish|RELEASE_FORCE_PUBLISH|push-fallback/);
   assert.match(yaml, /github.event_name == 'schedule' && github.run_attempt == 1/);
   assert.match(yaml, /--record-fire dispatch-unknown/);

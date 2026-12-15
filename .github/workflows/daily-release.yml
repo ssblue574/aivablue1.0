@@ -6,6 +6,11 @@ on:
     - cron: '0 1 * * *'
     - cron: '0 13 * * *'
   workflow_dispatch: {} # 仅核对
+  # 定时队列可能整小时延误。主库自动收稿成功只提供同一时段的时钟信号。
+  workflow_run:
+    workflows: [merge-inbox]
+    branches: [main]
+    types: [completed]
 
 concurrency:
   group: daily-release
@@ -16,14 +21,23 @@ permissions:
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+        (github.run_attempt == 1 && github.event.workflow_run.run_attempt == 1 &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.path == '.github/workflows/merge-inbox.yml' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         github.event.workflow_run.head_branch == 'main' &&
+         (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_run') &&
+         (contains(github.event.workflow_run.updated_at, 'T01:') || contains(github.event.workflow_run.updated_at, 'T13:'))))
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
       contents: write
     env:
       RELEASE_SCHEDULE: ${{ github.event.schedule }}
-      RELEASE_VERIFY_ONLY: ${{ github.event_name != 'schedule' || github.run_attempt != 1 }}
+      RELEASE_VERIFY_ONLY: ${{ (github.event_name != 'schedule' && github.event_name != 'workflow_run') || github.run_attempt != 1 }}
     outputs:
       date: ${{ steps.pin.outputs.date }}
       main_counts: ${{ steps.plan.outputs.mainCounts }}
@@ -53,6 +67,10 @@ jobs:
         with:
           node-version: '20'
 
+      - name: 已有有效决策的同一窗口不重复检查
+        id: slot
+        run: node scripts/daily-release.mjs --slot-state
+
       - name: 手动只核对时检查已有回执
         id: manual_receipt
         if: env.RELEASE_VERIFY_ONLY == 'true'
@@ -60,16 +78,18 @@ jobs:
 
       - name: 决策（比对主库与线上）
         id: plan
+        if: steps.slot.outputs.skip != 'true'
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: node scripts/daily-release.mjs --plan
 
       - name: 核对本轮已生成回执
         id: receipt_before
+        if: steps.slot.outputs.skip != 'true'
         run: node scripts/daily-release.mjs --check-receipt
 
       - name: 写入运行摘要
-        if: always()
+        if: always() && steps.slot.outputs.skip != 'true'
         env:
           DAY: ${{ steps.pin.outputs.date }}
           SLOT: ${{ steps.plan.outputs.slot }}
@@ -106,7 +126,10 @@ jobs:
 
       - name: 触发部署（计入当日发布预算）
         id: fire
-        if: github.event_name == 'schedule' && github.run_attempt == 1 && steps.plan.outputs.action == 'trigger'
+        if: >-
+          ((github.event_name == 'schedule' && github.run_attempt == 1) ||
+           (github.event_name == 'workflow_run' && github.run_attempt == 1 && steps.slot.outputs.skip == 'false')) &&
+          steps.plan.outputs.action == 'trigger'
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |
@@ -158,7 +181,7 @@ jobs:
 
       - name: 回执缺失检查
         id: receipt_after
-        if: always()
+        if: always() && steps.slot.outputs.skip != 'true'
         run: node scripts/daily-release.mjs --check-receipt
 
       - name: 整理失败步骤
@@ -169,6 +192,7 @@ jobs:
           PIN: ${{ steps.pin.outcome }}
           NODE: ${{ steps.node.outcome }}
           MANUAL_RECEIPT: ${{ steps.manual_receipt.outcome }}
+          SLOT_STATE: ${{ steps.slot.outcome }}
           PLAN: ${{ steps.plan.outcome }}
           RECEIPT_BEFORE: ${{ steps.receipt_before.outcome }}
           FIRE: ${{ steps.fire.outcome }}
@@ -177,7 +201,7 @@ jobs:
           RECEIPT_AFTER: ${{ steps.receipt_after.outcome }}
         run: |
           failed=()
-          for name in CHECKOUT PIN NODE MANUAL_RECEIPT PLAN RECEIPT_BEFORE FIRE WAIT PERSIST RECEIPT_AFTER; do
+          for name in CHECKOUT PIN NODE SLOT_STATE MANUAL_RECEIPT PLAN RECEIPT_BEFORE FIRE WAIT PERSIST RECEIPT_AFTER; do
             if [[ "${!name}" == "failure" ]]; then failed+=("$name"); fi
           done
           echo "failed_steps=${failed[*]}" >> "$GITHUB_OUTPUT"
