@@ -18,7 +18,7 @@ const normalize = s => String(s??'').normalize('NFKC').replace(/[®™]/g,'').tr
 export function offerPage(url) {
   try {
     const u=new URL(url);
-    return u.origin===cn&&!u.username&&!u.password&&/^\/products\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(u.pathname);
+    return u.origin===cn&&!u.username&&!u.password&&/^\/products\/[a-z0-9-]+\/[a-z0-9-]+\/?$/.test(u.pathname);
   } catch { return false; }
 }
 export function pageProduct(url,html) {

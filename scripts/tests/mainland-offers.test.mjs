@@ -21,6 +21,7 @@ test('公开报价只读取固定同站接口，料号、标题、内页及人�
   const requests=[];
   const get=async u=>{requests.push(u.href);return {status:200,headers:{'content-type':'application/json; charset=utf-8'},bytes:Buffer.from(payload())};};
   assert.deepEqual(pageProduct(url,html),p);
+  assert.deepEqual(pageProduct(url.slice(0,-1),html),p);
   const body=html+'<aside>广告</aside><aside> <div id="product-info">规格</div></aside>';
   assert.equal(productHtml(url,body),html+'<aside>广告</aside><div id="product-info">规格</div>');
   assert.equal(productHtml('https://example.org/',body),body);
@@ -50,10 +51,11 @@ test('已核实的动态商城必须严格匹配稿件型号、品牌和实价�
     sourceUrl:url,priceSourceUrl:url,smartSourceUrl:url,smartFeature:'依据路段、爬升高度和车辆类型自动规划骑行路线',
     chinaPrice:{value:3190,currency:'CNY',sourceUrl:url,checkedOn:day},
     purchaseLinks:[{market:'中国大陆',name:'品牌直营',url}],verifiedSources:[url,'https://example.org/a','https://example.org/b']};
-  const check=(entry,o)=>verifyEditorial(entry,day,async()=>({result:'pass',finalUrl:url,
-    signals:{text:'Edge Explore 3 和 Edge Explore 3 Plus 自动规划，售价 3190 元或 3990 元，加入购物车',offer:o}}),
+  const check=(entry,o,text='Edge Explore 3、Edge Explore 3 Plus 自动规划骑行路线')=>verifyEditorial(entry,day,async()=>({result:'pass',finalUrl:url,
+    signals:{text,offer:o}}),
     {editorialPolicy:{activeFrom:day}});
   await check(item,offer);
+  await assert.rejects(check(item,null,'Edge Explore 3 和 Edge Explore 3 Plus 自动规划，售价 3190 元或 3990 元，加入购物车'),/实价/);
   await assert.rejects(check(item,null),/实价/);
   for(const extra of [{brand:'其他'},{model:model+' Plus'},{chinaPrice:{...item.chinaPrice,value:3990}}])
     await assert.rejects(check({...item,...extra},offer),/实价/);
