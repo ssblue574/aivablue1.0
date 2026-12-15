@@ -1,0 +1,27 @@
+{
+  "id": "flash-tidal-kit-inspect-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "source": "Aero123421 · Tidal Kit",
+  "sourceUrl": "https://github.com/Aero123421/tidal-kit/releases/tag/v2.0.0",
+  "eventSourceUrl": "https://github.com/Aero123421/tidal-kit/releases/tag/v2.0.0",
+  "verifiedSources": [
+    "https://github.com/Aero123421/tidal-kit/releases/tag/v2.0.0",
+    "https://raw.githubusercontent.com/Aero123421/tidal-kit/7928495c5b28f91a6332783d4a16f5ebc4cf3c80/README.md",
+    "https://raw.githubusercontent.com/Aero123421/tidal-kit/7928495c5b28f91a6332783d4a16f5ebc4cf3c80/docs/INSPECT.md",
+    "https://raw.githubusercontent.com/Aero123421/tidal-kit/7928495c5b28f91a6332783d4a16f5ebc4cf3c80/examples/inspect_map.zig"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/Aero123421/tidal-kit/7928495c5b28f91a6332783d4a16f5ebc4cf3c80/docs/inspect.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/Aero123421/tidal-kit/7928495c5b28f91a6332783d4a16f5ebc4cf3c80/LICENSE",
+  "imageCredit": "© 2026 Tidal Kit contributors，Inspect 自绘步道地图对比界面截图，MIT 许可，原图转为 WebP。",
+  "title": "Tidal Kit 公开演示在终端比对两张地图，拖动分界线查看步道改道",
+  "eventName": "Tidal Kit 2.0.0 Inspect 图像比对技术演示",
+  "lead": "北京时间 12 月 15 日，Tidal Kit 项目组随 2.0.0 开发套件发布了 Inspect 交互演示。在终端里拖动分界线，就能看到红色步道在哪一段转向内陆。示例用代码绘制同一张虚构地图的两个版本，共有 16735 个像素发生变化。",
+  "content": "在 Linux x86-64 环境下，核验并解压完整开发包，进入项目目录运行 sh demo.sh inspect。把分界线拖过弯道，按 d 键，地图底色变暗，改动的部分以黄色显示。按右方括号键可跳到一处变化，再按加号放大。工具先比较原图，再把结果缩放到终端窗口，细小的差异也会计入总数。\n\n换用命令行检查模式，还能看到容差如何影响结果。对这组地图把阈值设为 198，有 72 个像素被标出。调到 199，计数归零。程序逐一比较红、绿、蓝三个通道，只要其中一个通道的差值超过阈值，就把该像素计一次。开发者可以换入自己的两张 PNG 截图，读取程序输出的 JSON 结果。单独下载的离线指南可浏览示例，运行上述命令需要开发包。",
+  "insight": "计数归零只说明差值都落在设定范围内。用它检查界面改版时，可以先定位变化最集中的区域，再决定哪些颜色偏差可以接受，避免把细线移位一起过滤掉。"
+}

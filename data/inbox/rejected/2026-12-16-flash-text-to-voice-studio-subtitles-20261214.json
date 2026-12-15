@@ -1,0 +1,33 @@
+{
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "flash-text-to-voice-studio-subtitles-20261214",
+  "occurredAt": "2026-12-14",
+  "source": "TideSparrow · Text to Voice Studio",
+  "sourceUrl": "https://github.com/TideSparrow/TextToVoiceStudio/releases/tag/v0.1.3",
+  "eventSourceUrl": "https://github.com/TideSparrow/TextToVoiceStudio/blob/41cbd186a404a0add5979c4fbf04ce41ad386253/README.zh-CN.md",
+  "verifiedSources": [
+    "https://github.com/TideSparrow/TextToVoiceStudio/releases/tag/v0.1.3",
+    "https://github.com/TideSparrow/TextToVoiceStudio/blob/41cbd186a404a0add5979c4fbf04ce41ad386253/README.zh-CN.md",
+    "https://raw.githubusercontent.com/TideSparrow/TextToVoiceStudio/41cbd186a404a0add5979c4fbf04ce41ad386253/README.md",
+    "https://raw.githubusercontent.com/TideSparrow/TextToVoiceStudio/41cbd186a404a0add5979c4fbf04ce41ad386253/README.zh-CN.md"
+  ],
+  "imageSourceUrl": "https://raw.githubusercontent.com/TideSparrow/TextToVoiceStudio/41cbd186a404a0add5979c4fbf04ce41ad386253/docs/screenshots/studio-light.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/TideSparrow/TextToVoiceStudio/41cbd186a404a0add5979c4fbf04ce41ad386253/LICENSE",
+  "imageCredit": "© 2026 TideSparrow，Text to Voice Studio 浅色编辑界面，MIT 许可，原图缩放转为 WebP。",
+  "title": "点一句就能听这一句，Text to Voice Studio 公开中文配音演示",
+  "eventName": "Text to Voice Studio 0.1.3 发布及中文配音与字幕同步技术演示",
+  "lead": "12 月 14 日，TideSparrow 发布 Text to Voice Studio 0.1.3，并在当天公开软件演示视频。作者介绍，片中的中文配音和字幕由软件内置的 MCP 服务现场生成。",
+  "content": "做一段讲解录音，改完中间一句，往往还得重新找它在音轨上的位置。这款工具在朗读时保留每句话的起止时间。编辑者可以在预览栏点选刚改过的那一句，直接听发音，播放时正文也会逐句高亮。\n\n制作完成后，除了分别导出 MP3 音频和 SRT、VTT 字幕，还能把声音、文稿和播放器放进一个独立网页文件。收件人断网也能打开成品，点击段落回听。合成环节仍要连接微软的 Edge 语音服务，涉及未公开材料时需先确认能否交给外部服务处理。",
+  "insight": "做培训课件时，可以先用一段含人名和数字的短稿试读，再把导出的网页复制到另一台电脑上断网回放，核对读音、断句和字幕时间。",
+  "video": {
+    "url": "https://github.com/TideSparrow/TextToVoiceStudio/blob/41cbd186a404a0add5979c4fbf04ce41ad386253/README.zh-CN.md",
+    "title": "Text to Voice Studio 中文配音与同步字幕演示",
+    "source": "TideSparrow",
+    "occurredAt": "2026-12-14"
+  }
+}

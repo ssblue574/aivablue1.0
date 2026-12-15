@@ -1,0 +1,26 @@
+{
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "flash-ondo-trackpad-numpad-20261215",
+  "occurredAt": "2026-12-15",
+  "source": "Savikov · Ondo 项目组",
+  "sourceUrl": "https://github.com/savikov/ondo/releases/tag/v0.7.0",
+  "eventSourceUrl": "https://github.com/savikov/ondo/releases/tag/v0.7.0",
+  "verifiedSources": [
+    "https://github.com/savikov/ondo/releases/tag/v0.7.0",
+    "https://raw.githubusercontent.com/savikov/ondo/8de7bae6d0e61f003a89396bf476763957d6ade9/README.md",
+    "https://raw.githubusercontent.com/savikov/ondo/8de7bae6d0e61f003a89396bf476763957d6ade9/docs/guide.md"
+  ],
+  "imageSourceUrl": "https://raw.githubusercontent.com/savikov/ondo/8de7bae6d0e61f003a89396bf476763957d6ade9/docs/media/desktop.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/savikov/ondo/8de7bae6d0e61f003a89396bf476763957d6ade9/LICENSE",
+  "imageCredit": "© 2026 Trackpad Zones contributors，Ondo 数字面板界面，MIT 许可，提取演示图首帧转为 WebP。",
+  "title": "按住两枚键，触控板变数字键盘，Ondo 公开源码预览版技术演示",
+  "eventName": "Ondo 0.7.0 源码预览版发布及触控分区输入软件演示",
+  "lead": "北京时间 12 月 15 日，Ondo 项目组发布 0.7.0 源码预览版，公开一段 41 秒的操作演示。在 Mac 上，按住 fn 和 Control 可调出触控面板，松开就回到指针操作。",
+  "content": "配套短片用骑行日志展示了录入过程。用户把里程填成 129.5，轻点退格再补一个 6，就地改成 129.6。默认模式下，每次点按都写进当前输入框。另一种模式先在面板内暂存整串数字，松开按键才提交，按 Esc 可以丢弃这串输入。\n\n项目组说明，录制使用原生界面和触控回放，指针及点击高亮经后期添加，拍摄时没有向系统发送真实快捷键。此次提供的是源代码，需要 macOS 13 或更高版本、开发工具和签名身份，未附可直接安装的公证版应用。",
+  "insight": "两种模式的撤销方式值得先看清。直接输入时按 Esc 只收起面板，已写进表格的数字仍在。录入需要复核的长编号，先暂存再提交更容易发现错位。"
+}

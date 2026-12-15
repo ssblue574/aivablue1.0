@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "summary": {
-    "total": 471,
-    "uniqueIds": 451,
-    "withGaps": 317,
+    "total": 525,
+    "uniqueIds": 505,
+    "withGaps": 320,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 9,
+      "video": 12,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -41,7 +41,7 @@
   },
   "byChannel": {
     "classic": {
-      "total": 118,
+      "total": 136,
       "withGaps": 65,
       "withCoreGaps": 65,
       "missing": {
@@ -99,18 +99,18 @@
       }
     },
     "flash": {
-      "total": 28,
-      "withGaps": 14,
+      "total": 31,
+      "withGaps": 17,
       "withCoreGaps": 5,
       "missing": {
-        "video": 9,
+        "video": 12,
         "imageSourceUrl": 5,
         "imageCredit": 5,
         "imageLicenseUrl": 5
       }
     },
     "intel": {
-      "total": 89,
+      "total": 107,
       "withGaps": 51,
       "withCoreGaps": 51,
       "missing": {
@@ -124,7 +124,7 @@
       }
     },
     "startup": {
-      "total": 52,
+      "total": 67,
       "withGaps": 13,
       "withCoreGaps": 13,
       "missing": {
@@ -4354,6 +4354,30 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-drifter-pitch-timbre-20261214",
+      "channel": "flash",
+      "title": "两个同样高的音，为什么一个更亮？Drifter07 公开交互听辨演示",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-onemorechar-layout-boundary-20261215",
+      "channel": "flash",
+      "title": "多打一个字，编辑按钮就越界了，OneMoreChar 演示如何找到临界点",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-tidal-kit-inspect-20261215",
+      "channel": "flash",
+      "title": "Tidal Kit 公开演示在终端比对两张地图，拖动分界线查看步道改道",
+      "missing": [
+        "video"
       ]
     },
     {

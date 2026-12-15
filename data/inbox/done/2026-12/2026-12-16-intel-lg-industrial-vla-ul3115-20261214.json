@@ -1,0 +1,25 @@
+{
+  "id": "intel-lg-industrial-vla-ul3115-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "LG电子韩国新闻室",
+  "sourceUrl": "https://www.lge.co.kr/story/newsroom/236263",
+  "verifiedSources": [
+    "https://www.lge.co.kr/story/newsroom/236263",
+    "https://www.ul.com/services/safety-ai-enabled-consumer-and-commercial-robots",
+    "https://www.yna.co.kr/view/AKR20261214035000003?section=economy%2Feconomic-policy",
+    "https://www.koreatimes.co.kr/amp/business/companies/20261214/lg-electronics-earns-global-safety-certification-for-robot-ai",
+    "https://www.prnewswire.com/news-releases/lg-electronics-earns-worlds-first-ul-3115-certification-for-robot-ai-software-302966217.html"
+  ],
+  "title": "LG工业机器人模型获UL 3115认证，验证数据来自洗衣机产线",
+  "lead": "LG电子12月14日宣布，应用于工业机器人的视觉语言动作模型及其开发、运行流程获得UL Solutions认证。评估采用了美国田纳西州洗衣机厂的现场数据，认证范围没有延伸到所有搭载这类模型的机器人整机。",
+  "content": "在洗衣机生产线上，机器人需要把摄像头里的物体和收到的指令对应起来，再生成一连串可以执行的动作。LG电子12月14日披露，用于制造工序的这套视觉语言动作模型已取得UL 3115认证。按LG的说法，这是该认证首次颁给面向工业机器人的人工智能软件。韩国联合通讯社和《韩国时报》当天均报道了获证范围。\n\n这次评估有一部分证据来自美国田纳西州。LG在那里把CLOiD机器人放进洗衣机工厂的实际生产流程，完成了初步概念验证。公司英文公告说明，模型建立在英伟达开放模型Isaac GR00T 1.7基础上，配合LG自己的感知、动作规划和导航系统运行。这意味着现场结果对应的是一套具体的软件组合和工作环境，不能单独归到基础模型名下。\n\nLG把检查分成了几个环节。开发时，团队设置比日常使用更苛刻的条件，观察模型能否认对作业对象并给出合适的动作。运行时，机器人在执行前还会检查模型给出的动作，发现任务可能失败时尝试恢复。公司把产线验证结果交给评估机构，但公开资料没有列出测试覆盖了多少种工件、多少次动作需要重新执行，以及哪些情况最后仍要由工人接手。\n\nUL Solutions对这套评估框架的说明解释了为什么还要看开发过程。除了模型面对变化时的可靠性，评估范围还包括数据管理、隐私保护、文档记录以及软件从开发到运行期间由谁负责。模型更新以后，企业能否追溯现场使用的版本和验证依据，也是理解这类认证价值的关键。\n\nLG提出，经过适应不同机器人和作业环境的追加训练，工业模型还有机会用于家庭或商业场所。工厂的零件和工位相对固定，家庭里的物体摆放和人员活动则随时可能变化。此次公告没有给出家庭场景的同等验证结果，也没有公布在这条洗衣机产线上长期连续生产的节拍和人工干预率。",
+  "insight": "国内工厂采购具身智能设备时，可以要求供应商把证书覆盖的软件版本、现场试用版本和最终交付版本列在同一张表里，再用本厂常见的工件混放、来料偏移等情形复测。比较每千次作业需要多少次人工干预、恢复一次会耽误多久，才能判断模型更新是否真的减少了停线时间。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/66%EB%85%84_%EB%85%B8%ED%95%98%EC%9A%B0%EC%97%90_AI_%EA%B2%B0%ED%95%A9%ED%95%9C_%E3%80%8E%EC%A0%9C%EC%A1%B0_AI%E3%80%8F_%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8C%A9%ED%86%A0%EB%A6%AC_%EC%82%AC%EC%97%85_2030%EB%85%84_%EC%A1%B0_%EB%8B%A8%EC%9C%84_%EC%9C%A1%EC%84%B1.jpg",
+  "imageCredit": "LG电子（LGEPR）经 Flickr 发布，平泽数字园区智能工厂业务介绍资料照，右为此次代表LG接受认证的Song Si-yong（송시용）。非授证现场或田纳西产线。CC BY 2.0，Wikimedia Commons 核验，封面可裁切转码。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3A66%EB%85%84_%EB%85%B8%ED%95%98%EC%9A%B0%EC%97%90_AI_%EA%B2%B0%ED%95%A9%ED%95%9C_%E3%80%8E%EC%A0%9C%EC%A1%B0_AI%E3%80%8F_%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8C%A9%ED%86%A0%EB%A6%AC_%EC%82%AC%EC%97%85_2030%EB%85%84_%EC%A1%B0_%EB%8B%A8%EC%9C%84_%EC%9C%A1%EC%84%B1.jpg"
+}

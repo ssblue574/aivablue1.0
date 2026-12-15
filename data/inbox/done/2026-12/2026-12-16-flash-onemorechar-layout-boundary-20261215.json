@@ -1,0 +1,26 @@
+{
+  "id": "flash-onemorechar-layout-boundary-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "source": "RWuilin · OneMoreChar",
+  "sourceUrl": "https://github.com/RWuilin/OneMoreChar/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/RWuilin/OneMoreChar/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/RWuilin/OneMoreChar/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/README.md",
+    "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/README.zh-CN.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/docs/console-en.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/RWuilin/OneMoreChar/c3ca8a4066dc736658a3134502876eeddc44a5eb/LICENSE",
+  "imageCredit": "© 2026 OneMoreChar contributors，OneMoreChar 标签长度和按钮越界对照界面，MIT 许可，原图缩放转为 WebP。",
+  "title": "多打一个字，编辑按钮就越界了，OneMoreChar 演示如何找到临界点",
+  "eventName": "OneMoreChar 0.1.0 网页布局检测软件发布及交互式技术演示",
+  "lead": "12 月 15 日，OneMoreChar 发布0.1.0 版，公开中英文录屏和交互式软件演示。它逐字加长一段标签，记下按钮第一次被挤出容器时的输入，再把这条输入用于回归测试。",
+  "content": "在作者录制的例子里，页面宽度为 390 个 CSS 像素。标签写到 36 个字符时刚好放得下，增加到 37 个时，编辑按钮的右边缘越界了 6.86 像素。演示允许把同一段文字换成折行或省略显示，再并排查看修复前后的差别。\n\n网页还可以切换中文、英文和表情符号混排的样本。换字体或调整可用宽度，临界位置也会变。项目提供的本地工具能把复现问题的输入保存为 Playwright 测试，供团队改完页面后再次核对。",
+  "insight": "做移动端界面时，把出现问题的那串文字、屏幕宽度和字体一起留下，比单独保存一张截屏更容易复现。这个例子只检查横向右侧越界。"
+}
