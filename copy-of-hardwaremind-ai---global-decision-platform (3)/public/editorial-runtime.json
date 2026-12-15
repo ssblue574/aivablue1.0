@@ -15192,6 +15192,47 @@
   ],
   "articles": [
     {
+      "id": "flash-ideamans-mtb-build-demo-20261215",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Ideamans（アイデアマンズ株式会社）经 PR TIMES 发布",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000016.000168082.html",
+      "locales": {
+        "zh": {
+          "title": "Ideamans 发布 mtb 1.0，演示用 AI 把静态网页变成可维护的企业站",
+          "lead": "12 月 15 日，Ideamans 随开源工具 mtb 1.0 公开了一次建站技术演示。团队用一个虚构企业的 48 页静态网站，展示怎样把页面交给 Movable Type 管理。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示人员先给 Claude Code 提供原网站、图文素材和一份权限需求，再分三次要求它整理设计文档、在 Movable Type 中实现站点、编写日后的维护手册。mtb 负责把命令行里的操作交给内容管理系统。演示记录列出了生成的模板、栏目和账号权限，读者可以据此查看自动化具体做了哪些事。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队还演示了交接后的更新流程。拿到一份 Word 稿和配图后，系统把内容登记为草稿，留给编辑核对。厂商披露的约一小时建站时间来自这次样例，未包含真实客户验收、线上迁移和长期维护。开源工具与商业扩展的功能范围也有差别。"
+            }
+          ],
+          "insight": "对运营团队，值得复现的是第二次更新。把稿件换成自己的长文、表格和多张图片，检查模板、权限和草稿状态能否保持一致，再决定把哪些步骤交给工具。"
+        }
+      },
+      "image": "/images/cards/flash-ideamans-mtb-build-demo-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/168082/16/168082-16-9826624edd1e04d4851518b956c580ae-1600x900.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+      "imageCredit": "Ideamans 株式会社，mtb 1.0 官方建站演示图，经 PR TIMES 发布，限新闻报道用途。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "launch": true,
+      "eventName": "Ideamans 发布 mtb 1.0 并公开企业网站迁移实作演示",
+      "eventSourceUrl": "https://prtimes.jp/main/html/rd/p/000000016.000168082.html",
+      "verifiedSources": [
+        "https://prtimes.jp/main/html/rd/p/000000016.000168082.html",
+        "https://www.mtbcli.com/guide/install",
+        "https://github.com/ideamans/mtb"
+      ],
+      "admittedOn": "2026-12-15"
+    },
+    {
       "id": "flash-jinbay-gendrawer-redline-dxf-20261215",
       "channel": "intel",
       "kind": "flash",
