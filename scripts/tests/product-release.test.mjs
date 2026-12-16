@@ -278,6 +278,29 @@ test('达到发布件数仍须整批通过，十张合格产品不能夹带一�
   assert.equal(decision.method, 'none');
   assert.ok(!receipt.runs.some(r => r.action === 'trigger'));
 });
+test('同一天追加暂缓只影响新稿来源，保留旧快照和逐项对照，全部仍暂缓',async t=>{
+  const {ownerQueue}=await import('../supply-report.mjs');
+  const {a,b,root,run,write,hold,holdPath,dump,review}=await holdFixture(t);
+  assert.deepEqual(await run(),[a.id]);
+  const original=await dump('data/review/pending-products/'+a.id+'.json');
+  const next='e'.repeat(40);
+  const two={...hold,sourceCommit:next,items:[{...hold.items[0],sourceCommit:hold.sourceCommit},
+    {id:b.id,archive:product(2).archive,sourceCommit:next}]};
+  await write(holdPath,two);
+  assert.deepEqual(await run(),[b.id]);
+  assert.deepEqual(await dump('data/review/pending-products/'+a.id+'.json'),original);
+  const board=()=>ownerQueue(root,day,new Set(),new Set());
+  assert.deepEqual((await board()).waiting.map(x=>[x.id,x.sourceCommit]),[[a.id,hold.sourceCommit],[b.id,next]]);
+  assert.equal((await review([a,b])).blocked.length,2);
+  for(const bad of [null,'',123,[hold.sourceCommit],next]){
+    await write(holdPath,{...two,items:[{...two.items[0],sourceCommit:bad},two.items[1]]});
+    const state=await board();
+    assert.deepEqual(state.check,[a.id]);
+    assert.deepEqual(state.waiting.map(x=>x.id),[b.id]);
+  }
+  await write(holdPath,{...two,sourceCommit:null});
+  assert.equal((await board()).waiting.length,0);
+});
 test('逐版待确认独立列出，原始字节变更、审批冲突和已上线均不得显示为可确认',async t=>{
   const {ownerQueue,dashboard}=await import('../supply-report.mjs');
   const {p,a,root,run,write,hold,holdPath}=await holdFixture(t);

@@ -4,7 +4,7 @@ import {execFile} from 'node:child_process';
 import {productMix,balance} from './product-discovery.mjs';
 import {stageReserve} from './stage-reserve.mjs';
 import {promisify,isDeepStrictEqual as equal} from 'node:util';
-import {makeProof} from './product-release.mjs';
+import {makeProof,holdSource} from './product-release.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -80,19 +80,20 @@ export async function ownerQueue(root,day,all,live){
     const {id}=row;
     if(check.includes(id))continue;
     try{
+      const sourceCommit=holdSource(hold,row);
       // Reconstruct all paths, never follow a path from a submission.
-      if(!/^\d{4}-\d\d-\d\d$/.test(hold.day)||!/^[a-f0-9]{40}$/.test(hold.sourceCommit)||
+      if(!/^\d{4}-\d\d-\d\d$/.test(hold.day)||!sourceCommit||
         approved.has(id)||all.has(id)||live?.has(id))throw Error('conflict');
       const archive='data/inbox/done/'+hold.day.slice(0,7)+'/'+hold.day+'-'+id+'.json';
       const saved=await get(path.join(dir,'pending-products',id+'.json'));
       const proof=await get(path.join(dir,'product-gates',id+'.json'));
       if(row.archive!==archive||saved?.id!==id||saved.archive!==archive||saved.holdPath!==file||
-        saved.day!==hold.day||saved.sourceCommit!==hold.sourceCommit||saved.card?.admittedOn!==hold.day||
+        saved.day!==hold.day||saved.sourceCommit!==sourceCommit||saved.card?.admittedOn!==hold.day||
         saved.card.id!==id||!equal(proof,saved.proof)||proof?.id!==id)throw Error('no exact snapshot');
       const raw=await fs.readFile(path.join(root,archive));
       if(!equal(makeProof(saved.card,archive,raw,proof.imageBlob,proof.provenance),proof))throw Error('version mismatch');
       const {brandCountry,chinaPrice,purchaseLinks}=saved.card;
-      waiting.push({id,day:hold.day,sourceCommit:hold.sourceCommit,archive,version:proof.candidateSha256,
+      waiting.push({id,day:hold.day,sourceCommit,archive,version:proof.candidateSha256,
         country:/^[A-Z]{2}$/.test(brandCountry)?brandCountry:null,
         cny:Number.isFinite(chinaPrice?.value)&&chinaPrice.currency==='CNY'?chinaPrice.value:null,
         links:Array.isArray(purchaseLinks)?purchaseLinks.length:0,live:live?false:null});

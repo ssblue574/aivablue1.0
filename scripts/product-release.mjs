@@ -13,6 +13,15 @@ const directory = 'data/review/product-gates';
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const archivePattern = /^data\/inbox\/done\/\d{4}-\d\d\/[a-z0-9][a-z0-9._-]*\.json$/i;
 const objectId = /^[a-f0-9]{40}$/;
+// A later hold can be appended to the same file. Earlier cards retain
+// the exact commit at which their isolated copy was sealed. No commit
+// reference here ever grants publication or overrides an active hold.
+export function holdSource(hold,item) {
+  const commit=Object.hasOwn(item,'sourceCommit')?item.sourceCommit:hold.sourceCommit;
+  if(typeof hold.sourceCommit!=='string'||!objectId.test(hold.sourceCommit)||
+     typeof commit!=='string'||!objectId.test(commit)) return null;
+  return commit;
+}
 const sha = raw => createHash('sha256').update(raw).digest('hex');
 function canonical(x) {
   if (Array.isArray(x)) return x.map(canonical);
@@ -156,10 +165,11 @@ export async function isolateOwnerHolds(runtimeFile,getLive,{
       if (!ids.has(item.id)) continue;
       counts.set(item.id,(counts.get(item.id)||0)+1);
       if (!/^\d{4}-\d\d-\d\d-owner-approval(?:-late)?\.json$/.test(name)) continue;
-      assert(hold.day===name.slice(0,10) && objectId.test(hold.sourceCommit) &&
+      const sourceCommit=holdSource(hold,item);
+      assert(hold.day===name.slice(0,10) && sourceCommit &&
         idPattern.test(item.id) && item.archive==='data/inbox/done/'+hold.day.slice(0,7)+'/'+hold.day+'-'+item.id+'.json',
         '暂缓清单缺少精确版本：'+item.id);
-      pending.set(item.id,{holdPath,sourceCommit:hold.sourceCommit,archive:item.archive,day:hold.day});
+      pending.set(item.id,{holdPath,sourceCommit,archive:item.archive,day:hold.day});
     }
   }
   if (!pending.size) return [];
