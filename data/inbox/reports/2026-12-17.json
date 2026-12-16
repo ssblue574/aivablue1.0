@@ -50,8 +50,8 @@
       "reserveGap": 7,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 3,
+      "verifiedReserveGap": 7
     },
     "flash": {
       "label": "发布快讯",
@@ -67,8 +67,8 @@
       "reserveGap": 9,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "classic": {
       "label": "精选",
@@ -80,8 +80,8 @@
       "visible": 0,
       "pendingRelease": 15,
       "openTopics": 0,
-      "nextDayDrafts": 1,
-      "reserveGap": 9,
+      "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -97,21 +97,23 @@
     "day": "2026-12-18",
     "rehearsal": {
       "passed": [
+        "flash-usesdelta-codecov-inputs-20261217",
         "intel-amd-hyperloom-radeon-qwen-20261215",
         "intel-brazil-inmet-forecast-room-20261215",
-        "intel-uk-hs2-civil-progress-20261216"
-      ],
-      "failed": [],
-      "untested": [
-        "classic-crossness-beam-engines-18650404",
-        "flash-usesdelta-codecov-inputs-20261217",
+        "intel-uk-hs2-civil-progress-20261216",
         "startup-netbox-labs-series-c-20261214",
         "startup-rhinos-library-cleaning-20261208",
         "startup-semiqon-vtt-cooling-20261216"
+      ],
+      "failed": [],
+      "untested": [
+        "classic-buffalo-dart-elevator-1842",
+        "classic-crossness-beam-engines-18650404"
       ]
     },
-    "checkedAt": "2026-12-16T17:36:04.455Z",
+    "checkedAt": "2026-12-16T19:21:37.761Z",
     "eligibleIds": [
+      "classic-buffalo-dart-elevator-1842",
       "classic-crossness-beam-engines-18650404",
       "flash-usesdelta-codecov-inputs-20261217",
       "intel-amd-hyperloom-radeon-qwen-20261215",
@@ -598,14 +600,37 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 3,
+        "subjects": {
+          "US": 1,
+          "KR": 1,
+          "FI": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "KR": 1
+        },
+        "exposed": {
+          "US": 1,
+          "KR": 1,
+          "FI": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "netboxlabs.com",
+            1
+          ],
+          [
+            "newswire.co.kr",
+            1
+          ],
+          [
+            "vttresearch.com",
+            1
+          ]
+        ]
       }
     }
   },
