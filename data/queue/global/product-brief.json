@@ -2,20 +2,20 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 93,
+    "raw": 94,
     "groups": 78,
-    "merged": 15,
+    "merged": 16,
     "firstSeen": 22,
-    "reportToday": 2,
+    "reportToday": 1,
     "catalogueToday": 0,
     "samePage": 1,
     "withFields": 6,
-    "verify": 3,
+    "verify": 2,
     "other": 6,
     "undated": 2,
     "index": 25,
     "older": 11,
-    "hold": 27,
+    "hold": 28,
     "covered": 4,
     "priceConflicts": 2,
     "pages": 37,
@@ -39,20 +39,20 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 93,
+        "raw": 94,
         "groups": 78,
-        "merged": 15,
+        "merged": 16,
         "firstSeen": 22,
-        "reportToday": 2,
+        "reportToday": 1,
         "catalogueToday": 0,
         "samePage": 1,
         "withFields": 6,
-        "verify": 3,
+        "verify": 2,
         "other": 6,
         "undated": 2,
         "index": 25,
         "older": 11,
-        "hold": 27,
+        "hold": 28,
         "covered": 4,
         "priceConflicts": 2,
         "pages": 37,
@@ -90,33 +90,6 @@
     }
   ],
   "groups": [
-    {
-      "id": "0aa4ead3cb996191dde7",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "1,911 Parcels an Hour: X Square Robot Brings High-Speed Logistics Technology to CES Debut",
-          "url": "https://www.prnewswire.com/news-releases/1-911-parcels-an-hour-x-square-robot-brings-high-speed-logistics-technology-to-ces-debut-302968695.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-16",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
     {
       "id": "411325b58d7a9e4bc7a8",
       "model": "元力星星",
@@ -209,6 +182,36 @@
           ]
         }
       ],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "a12ea5df08ea9ff072e1",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞到下一段",
+          "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "reference",
+          "originalReportDate": "2026-12-16"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1173/1173752.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -480,8 +483,8 @@
         }
       ],
       "targets": [
-        "https://www.ithome.com/1/041/923.htm",
-        "https://news.mydrivers.com/1/1173/1173378.htm"
+        "https://news.mydrivers.com/1/1173/1173378.htm",
+        "https://www.ithome.com/1/041/923.htm"
       ],
       "indexOnly": false,
       "latestReport": "2026-12-15",
@@ -494,6 +497,21 @@
       "releaseDate": null,
       "queue": "other",
       "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-15"
+          },
+          "prices": [
+            {
+              "value": 179,
+              "currency": "CNY",
+              "basis": "定价"
+            }
+          ]
+        },
         {
           "url": "https://www.ithome.com/1/041/923.htm",
           "articleDate": "2026-12-15",
@@ -510,21 +528,6 @@
               "basis": "到手价"
             }
           ]
-        },
-        {
-          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-          "articleDate": "2026-12-15",
-          "event": {
-            "type": "媒体报道开售",
-            "on": "2026-12-15"
-          },
-          "prices": [
-            {
-              "value": 179,
-              "currency": "CNY",
-              "basis": "定价"
-            }
-          ]
         }
       ],
       "unverifiedPrices": [],
@@ -535,46 +538,16 @@
           "variant": null,
           "items": [
             {
-              "url": "https://www.ithome.com/1/041/923.htm",
-              "value": 198.8
-            },
-            {
               "url": "https://news.mydrivers.com/1/1173/1173378.htm",
               "value": 179
+            },
+            {
+              "url": "https://www.ithome.com/1/041/923.htm",
+              "value": 198.8
             }
           ]
         }
       ]
-    },
-    {
-      "id": "a4830fd89946fb293a84",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞",
-          "url": "https://news.mydrivers.com/1/1173/1173752.htm",
-          "source": "快科技",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": null,
-          "event": "reference",
-          "originalReportDate": "2026-12-16"
-        }
-      ],
-      "targets": [
-        "https://news.mydrivers.com/1/1173/1173752.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
     },
     {
       "id": "fd236b948ac34d4ed369",
@@ -1479,6 +1452,15 @@
           "event": "announcement"
         },
         {
+          "title": "“甜点”压在高配平价 来酷发布行者ONE外骨骼机器人 - 驱动之家",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9XcFhKOWgyZDRqTXZnNkJhcjcwOXg3ZWlTRjJDUTBLemJrdEQ2WWt6MEVOWXVzSl9zNnRmakxsX29Jam5LMWVkWnFnenVEa25jYlYxYUtuS0k?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "announcement"
+        },
+        {
           "title": "不到2公斤 15秒穿上 来酷发布行者ONE外骨骼机器人 - 驱动之家",
           "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5WWExpMVVSYWVPOHFlVkhhVzBZbzg3cU1NYUxOQXFqRFRFNUFwWUNLc2ZJM3VEXzdkOU1vZmRKbVRnOEdEc3ZkSXB2ZWZ0MHdGa0xOSkp3dm4?oc=5",
           "source": "中国大陆运动训练与辅助",
@@ -2016,6 +1998,33 @@
       "headlineCNY": [],
       "eventHints": [
         "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "0aa4ead3cb996191dde7",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "1,911 Parcels an Hour: X Square Robot Brings High-Speed Logistics Technology to CES Debut",
+          "url": "https://www.prnewswire.com/news-releases/1-911-parcels-an-hour-x-square-robot-brings-high-speed-logistics-technology-to-ces-debut-302968695.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "preview"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "preview"
       ],
       "releaseDate": null,
       "queue": "hold",
@@ -2804,6 +2813,22 @@
       }
     },
     {
+      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "10分钟",
+          "500米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
       "day": "2026-12-16",
       "attempts": 1,
@@ -3089,6 +3114,36 @@
       }
     },
     {
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "7.9mm",
+          "24GHz",
+          "10分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 179,
+            "currency": "CNY",
+            "basis": "定价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-15"
+        }
+      }
+    },
+    {
       "url": "https://www.ithome.com/1/041/923.htm",
       "day": "2026-12-16",
       "attempts": 1,
@@ -3122,52 +3177,6 @@
         "status": "headers-ok",
         "mime": "image/png",
         "bytes": 357436
-      }
-    },
-    {
-      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "7.9mm",
-          "24GHz",
-          "10分钟"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": null,
-        "reportedPrices": [
-          {
-            "value": 179,
-            "currency": "CNY",
-            "basis": "定价"
-          }
-        ],
-        "eventHint": {
-          "type": "媒体报道开售",
-          "on": "2026-12-15"
-        }
-      }
-    },
-    {
-      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
-        "articleDate": "2026-12-16",
-        "specs": [
-          "10分钟",
-          "500米"
-        ],
-        "features": [],
-        "image": null
       }
     },
     {
