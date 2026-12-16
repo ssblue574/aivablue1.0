@@ -9,15 +9,15 @@
     "reportToday": 1,
     "verify": 3,
     "other": 2,
-    "undated": 7,
+    "undated": 5,
     "index": 29,
-    "older": 7,
+    "older": 9,
     "hold": 7,
     "priceConflicts": 1,
-    "pages": 8,
-    "readable": 8,
-    "nativePrice": 1,
-    "nativeSpecs": 5,
+    "pages": 16,
+    "readable": 16,
+    "nativePrice": 3,
+    "nativeSpecs": 10,
     "priceHints": 0,
     "specHints": 0
   },
@@ -36,15 +36,15 @@
         "reportToday": 1,
         "verify": 3,
         "other": 2,
-        "undated": 7,
+        "undated": 5,
         "index": 29,
-        "older": 7,
+        "older": 9,
         "hold": 7,
         "priceConflicts": 1,
-        "pages": 8,
-        "readable": 8,
-        "nativePrice": 1,
-        "nativeSpecs": 5,
+        "pages": 16,
+        "readable": 16,
+        "nativePrice": 3,
+        "nativeSpecs": 10,
         "priceHints": 0,
         "specHints": 0
       },
@@ -353,20 +353,21 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-10-28"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display"
       ],
       "indexOnly": false,
-      "latestReport": null,
+      "latestReport": "2026-10-28",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "undated"
+      "queue": "older"
     },
     {
       "id": "e963c5847ba5508a9e67",
@@ -380,20 +381,21 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-11-10"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot"
       ],
       "indexOnly": false,
-      "latestReport": null,
+      "latestReport": "2026-11-10",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "undated"
+      "queue": "older"
     },
     {
       "id": "410206ddaa358456599b",
@@ -1214,7 +1216,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
         }
       ],
       "targets": [
@@ -1268,7 +1271,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-02",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-02"
         }
       ],
       "targets": [
@@ -1780,6 +1784,208 @@
         "conflict": true,
         "model": "RDK S100P 地瓜机器人AI智能开发套件(128 TOPS AI算力,欧标插头)",
         "sku": "DFR1303"
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com.cn/goods-4346.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)-AI 人工智能-DFRobot创客商城",
+        "articleDate": null,
+        "specs": [
+          "37×37mm",
+          "3.3V",
+          "5V",
+          "0.5米",
+          "2米",
+          "2.54mm",
+          "5FPS",
+          "10FPS",
+          "3.01mm",
+          "37mm",
+          "30mm",
+          "3.2mm"
+        ],
+        "features": [
+          "动作感知"
+        ],
+        "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
+        "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
+        "sku": "SEN0670",
+        "price": {
+          "value": 169,
+          "currency": "CNY",
+          "basis": "商品页标价"
+        }
+      }
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Echo Show 16: smart display with Fire TV, night vision camera",
+        "articleDate": "2026-10-28",
+        "specs": [],
+        "features": [
+          "无线连接"
+        ],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ring announces Ring Robotics, ushering in a new era of security",
+        "articleDate": "2026-11-10",
+        "specs": [],
+        "features": [
+          "无线连接"
+        ],
+        "image": null
+      }
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      }
+    },
+    {
+      "url": "https://www.garmin.com.cn/products/wearables/descent-x10/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Garmin Descent X10 | 水肺潜水电脑 | 智能穿戴 | Garmin 佳明官方网站",
+        "articleDate": null,
+        "specs": [
+          "2.1英寸",
+          "50小时",
+          "26mm",
+          "100米",
+          "56.4x72.2x20.2mm",
+          "360mm",
+          "90g",
+          "130g",
+          "320x240像素",
+          "120MB",
+          "10分钟",
+          "3分钟"
+        ],
+        "features": [
+          "深度测量",
+          "无线连接"
+        ],
+        "image": "https://www.garmin.com.cn/m/cn/g/products/descent-x10-cf-lg.jpg",
+        "sku": "010-04686-10",
+        "model": "Descent X10",
+        "priceCheck": "unverified"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
+        "articleDate": "2026-12-05",
+        "specs": [
+          "16MB",
+          "32MB",
+          "2.4GHz",
+          "1W",
+          "400MHz",
+          "40MHz",
+          "5V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "8MB",
+          "8MHz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Garmin Edge Explore 3 | 自行车码表 | 骑行装备 | 运动休闲 | Garmin 佳明官方网站",
+        "articleDate": null,
+        "specs": [
+          "16小时",
+          "48小时",
+          "53.8x104.5x18.0mm",
+          "118.8g",
+          "360x640像素",
+          "32GB",
+          "200小时",
+          "1GB",
+          "13GB"
+        ],
+        "features": [
+          "环境感应",
+          "无线连接"
+        ],
+        "image": "https://www.garmin.com.cn/m/cn/g/products/edge-explore3-cf-lg.jpg",
+        "sku": "010-04661-04",
+        "model": "Edge Explore 3",
+        "price": {
+          "value": 3190,
+          "currency": "CNY",
+          "basis": "官方同料号在售报价",
+          "observedOn": "2026-12-16"
+        }
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "TNY-360 V2 – An ESP32-S3 quadruped robot with 200Hz closed-loop control and modified MG996R servos - CNX Software",
+        "articleDate": "2026-12-02",
+        "specs": [
+          "360V",
+          "200Hz",
+          "240MHz",
+          "8MB",
+          "16MB",
+          "10cm",
+          "3MP",
+          "3W",
+          "6.7V",
+          "5V",
+          "3.3V",
+          "11.1V"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
       }
     }
   ]

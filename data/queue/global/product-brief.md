@@ -19,10 +19,8 @@
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [Gravity：AI视觉姿势&手势传感器（I2C/UART）](<https://www.dfrobot.com.cn/goods-4346.html>) | 2026-12-14 | 待查 | 资料 |
-| 日期待查 | [Amazon introduces the all-new Echo Show 16—our most advanced, versatile smart di](<https://www.aboutamazon.com/news/devices/echo-show-16-smart-display>) | 2026-12-13 | 待查 | 发布措辞 |
-| 日期待查 | [Ring announces Ring Robotics, ushering in a new era of security](<https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot>) | 2026-12-13 | 待查 | 发布措辞 |
 
-另有 29 组仅索引、7 组旧报道、7 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 29 组仅索引、9 组旧报道、7 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 **标题报价冲突**　来酷 行者 ONE 有 6 条，出现 6999 / 7999 元，须确认规格、市场与优惠条件。
 
@@ -40,11 +38,19 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [Arduino VENTUNO Q](<https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm>) | ok | 目录 CNY 2624.99 | 12 | 有链接 | — |
 | [EDGE101工业级ESP32物联网可编程控制器 含4G CAT1,RS485/CAN/以太网 ](<https://www.dfrobot.com.cn/goods-4361.html>) | ok | CNY 469 · 商品页标价 | 12 | 有链接 | — |
 | [RDK S100P 地瓜机器人AI智能开发套件 128 TOPS AI算力,欧标插头 ](<https://www.dfrobot.com.cn/goods-4356.html>) | ok | 型号或价格冲突 | 8 | 有链接 | — |
+| [Gravity:AI视觉姿势&手势传感器 I2C/UART ](<https://www.dfrobot.com.cn/goods-4346.html>) | ok | CNY 169 · 商品页标价 | 12 | 有链接 | — |
+| [Echo Show 16: smart display with Fire TV, night ](<https://www.aboutamazon.com/news/devices/echo-show-16-smart-display>) | ok | 待查 | 0 | 待查 | — |
+| [Ring announces Ring Robotics, ushering in a new ](<https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot>) | ok | 待查 | 0 | 待查 | — |
+| [来酷外骨骼机器人 行者ONE](<https://item.lenovo.com.cn/product/1059036.html>) | ok | 待查 | 0 | 待查 | — |
+| [Descent X10](<https://www.garmin.com.cn/products/wearables/descent-x10/>) | ok | 待查 | 12 | 有链接 | — |
+| [M5Stack CoreP4X – An ESP32-P4X IoT controller wi](<https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/>) | ok | 待查 | 12 | 有链接 | — |
+| [Edge Explore 3](<https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/>) | ok | CNY 3190 · 官方同料号在售报价 | 9 | 有链接 | — |
+| [TNY-360 V2 – An ESP32-S3 quadruped robot with 20](<https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/>) | ok | 待查 | 12 | 有链接 | — |
 
 ## 近七天对照
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 规格 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 63 | 55 | 8 | 1 | 5 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-16 | 63 | 55 | 16 | 3 | 10 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
