@@ -96,6 +96,18 @@ test('细分产品可发现，普通大品类不入选',()=>{
   }
 });
 
+test('带限定词的设备与真实目录页可检索，活动、普通眼镜和搜索结果不享受目录例外',()=>{
+  for(const title of ['小米智能屏显开关 2 开售','极米记得 AI 眼镜 MemoMind One 中框版本发售','全新AI翻译眼镜亮相'])
+    assert.ok(lanes(title).includes('product'),title);
+  for(const title of ['智能家居开关选购攻略','AI 眼镜将在明年发布','近视眼镜开售','AI 眼镜股份公司上市','智能触控开关新品限时优惠'])
+    assert.ok(!lanes(title).includes('product'),title);
+  const robot={title:'Amazing Hand - オープンソースロボットハンド（左手）',published:'2026-12-14',
+    source:'Switch Science 上市记录',via:'direct',url:'https://www.switch-science.com/products/10975'};
+  assert.ok(classify(robot).lanes.includes('product'));
+  for(const change of [{via:'index'},{source:'其他'},{published:null},{url:'https://example.org/products/10975'},{title:robot.title+' 教程'}])
+    assert.ok(!classify({...robot,...change}).lanes.includes('product'));
+});
+
 test('商品价格与链接必须来自同一新品区块，不能推算发布日期',()=>{
   const base='https://www.dfrobot.com.cn/category-217.html';
   const card=(n,price,title,flag=1)=>'<div class="goodsItemh productBlock" data-price="￥'+price+'" data-new="'+flag+'"><a class="goodImg" href="goods-'+n+'.html"><img alt="'+title+'"/></a></div>';

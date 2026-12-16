@@ -39,11 +39,11 @@ const advanceNotice=/即日起报名|将亮相|将登场|时间定了|时间敲�
 const offTopic=/图集|图赏|图说|现场图|组图|相册|被曝|造假|辟谣|传言|倒闭|涉嫌|招股|路演|概念股|股东|复盘|八卦|签约仪式|洽谈会|展台巡礼|证伪|年终盘点|\b(?:photo(?:s| gallery|s from)?|gallery|in pictures|file photos?|press invitation|projections|scandals?|lawsuits?|fraud|rumors?|trailer|fan made)\b/i;
 const localizedSession=/發表會|技術展示|現場展示|成果演示|发布演示|实操演示|直播回放|全程回放|公開デモ|デモ(?:動画|映像|ンストレーション)|リリース.{0,30}実演|출시 행사|시연(?:했다|을)|공개 시연|발표 행사|teknologi diluncurkan|\b(?:demo (?:video|replay)|(?:launch|keynote|livestream) replay|product walkthrough|demonstrated live|demonstrated its|lan[çz]amento ao vivo|d[ée]monstration (?:en direct|publique)|demonstra[çc][aã]o ao vivo|demostraci[oó]n en vivo|evento de (?:lanzamiento|lançamento)|lancement en direct|peluncuran resmi|acara peluncuran|live-präsentation|trình diễn trực tiếp)\b/i;
 const localizedTech=/機器人|軟體|智慧|晶片|生成AI|画像認識|音声認識|業務自動化|開発ツール|開発者|オープンソース|アプリ|機械学習|디바이스|플랫폼|스마트|인공지능|모두의 AI|\b(?:robotique|robotica|rob[oó]tica|rob[oô]s?|logiciel|sistemas?|teknologi|perangkat|intelig[êe]ncia artificial|intelligence artificielle|ia|ki|tecnolog[ií]a|tecnologia|technologie|technologies|platform|kecerdasan buatan|công nghệ)\b/i;
-const specialDevice=/潜水(?:仪|电脑)|(?:GPS|骑行|智能).{0,8}码表|助行|助听|康复手套|外骨骼|智能(?:琴|吉他|拐杖|头盔|魔方|乐器|训练器|眼罩|跳绳|门磁|助理|录音|骑行|呼叫器|宠物|喂食|水质|气象|码表|测距仪)|传感|毫米波雷达|控制终端|录音[卡笔]|翻译[机笔]|点读笔|电子乐器|运动分析仪|水下机器人|气体检测|空气监测|盲人导航|工业网关|机器视觉模块|加速度センサ|認識センサ|測距センサ|姿勢検出|音声認識|距離センサ|ロボットハンド|プロセッサーモジュール|\b(?:exoskeletons?|hearing aids?|assistive devices?|weather stations?|occupancy sensors?|bike computers?|smart instruments?|recorders?|smart pedals?|water monitors?|energy meters?|hubs?|training aids?|lidar)\b/i;
-const smartSignal=/機械学習|姿勢検出|音声認識|ジェスチャー|姿态识别|语音识别|离线识别|ロボットハンド|生物识别|毫米波|脑机接口|助行|外骨骼|助听|自适应|联动控制|自动识别|离线翻译|空间感知|识别传感|\b(?:adaptive|connected|machine learning|lidar)\b/i;
+const specialDevice=/潜水(?:仪|电脑)|(?:GPS|骑行|智能).{0,8}码表|助行|助听|康复手套|外骨骼|智能(?:屏显|触控|墙壁|场景)开关|(?:^|[^a-z])ai\s*(?:显示|翻译|音频)?眼镜|智能(?:琴|吉他|拐杖|头盔|魔方|乐器|训练器|眼罩|跳绳|门磁|助理|录音|骑行|呼叫器|宠物|喂食|水质|气象|码表|测距仪)|传感|毫米波雷达|控制终端|录音[卡笔]|翻译[机笔]|点读笔|电子乐器|运动分析仪|水下机器人|气体检测|空气监测|盲人导航|工业网关|机器视觉模块|加速度センサ|認識センサ|測距センサ|姿勢検出|音声認識|距離センサ|ロボットハンド|プロセッサーモジュール|\b(?:exoskeletons?|hearing aids?|assistive devices?|weather stations?|occupancy sensors?|bike computers?|smart instruments?|recorders?|smart pedals?|water monitors?|energy meters?|hubs?|training aids?|lidar)\b/i;
+const smartSignal=/(?:^|[^a-z])ai\s*(?:显示|翻译|音频)?眼镜|機械学習|姿勢検出|音声認識|ジェスチャー|姿态识别|语音识别|离线识别|ロボットハンド|生物识别|毫米波|脑机接口|助行|外骨骼|助听|自适应|联动控制|自动识别|离线翻译|空间感知|识别传感|\b(?:adaptive|connected|machine learning|lidar)\b/i;
 const gallery=/\[图片\]|\[포토(?:뉴스)?\]|TF사진관|현장사진|포토뉴스|부스에 선|출시 행사(?:서 축사| 참석한)|부스투어|展台巡览|【(?:広告|AD|PR記事)】|사이언스게시판/i;
 const liveNotice=/생중계(?!를 마쳤다)|생방송 예정|일 열릴|출시 행사 예고|실시간 중계 예정/i;
-export function lanes(t,src=''){
+export function lanes(t,src='',namedCatalogue=false){
   if(useless(t))return [];
   const out=[], concrete=hardwareItem.test(t)||specialDevice.test(t);
   const inScope=!advanceNotice.test(t)&&!offTopic.test(t);
@@ -52,7 +52,7 @@ export function lanes(t,src=''){
       (launch.test(t)||session.test(t)||localizedSession.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
     if(inScope&&concrete&&(focus.test(t)||smartSignal.test(t))&&!analysisOnly.test(t)&&!notHardware.test(t)&&
       !/\bIPO\b|港股|A股|回A|港交所|证监|(?:企业|公司|集团)上市|上市(?:计划|(?:最新)?进展|辅导|申请|前夕|后首)|募资|净利|市值|财报|季报|申报稿|开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
-      (launchVerb.test(t)||/certificate id:|\b[a-z]{1,12}[- ]?\d{1,5}[a-z]*\b/i.test(t.replace(/20\d\d/g,''))))out.push('product');
+      (namedCatalogue||launchVerb.test(t)||/certificate id:|\b[a-z]{1,12}[- ]?\d{1,5}[a-z]*\b/i.test(t.replace(/20\d\d/g,''))))out.push('product');
   }
   if(src==='SEC Form D')return /^D\s+-\s+/i.test(t)?['startup']:[];
   if(/初创|创业公司|种子轮|轮融资|天使轮|孵化|融资|\b(?:startup\w*|funding|raises?|venture capital|seed round|series [a-e]|accelerator|crowdfund\w*)\b/i.test(t) || /Kickstarter|Indiegogo|Product Hunt|BackerKit|Show HN|YC$/.test(src))out.push('startup');
@@ -81,7 +81,12 @@ function extract(label,stamp){
 export function classify(row){
   const {title,published}=extract(row.title,row.published);
   const social=row.via==='index'&&/X 官方账号|哔哩哔哩官方账号|YouTube 官方频道|Reddit 硬件社区|小红书/.test(row.source);
-  const lanesForItem=lanes(title,row.source).filter(k=>{
+  // A named store listing can lack both a launch verb and a model number.
+  // Keep the two variants as separate URLs, even inside a shared review group.
+  const namedCatalogue=row.source==='Switch Science 上市记录'&&row.via==='direct'&&!!published&&
+    /^https:\/\/www\.switch-science\.com\/products\/\d{3,10}$/.test(row.url)&&
+    /^[a-z][a-z\d .-]{1,32}\s+[-–]\s+(?:オープンソース)?ロボットハンド[（(][左右]手[）)]$/i.test(title);
+  const lanesForItem=lanes(title,row.source,namedCatalogue).filter(k=>{
     // A report or replay dated today may still explicitly advertise a future
     // session or refer to a much older one. Never infer a launch date from it.
     if(k==='flash'&&published){

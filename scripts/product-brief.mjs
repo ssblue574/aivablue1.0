@@ -16,6 +16,12 @@ function identity(row){
   const s=cleanTitle(row);
   // Only pre-verified product IDs. A search result never supplies a price,
   // market, launch date or arbitrary target URL.
+  if(['https://www.ithome.com/1/041/923.htm','https://news.mydrivers.com/1/1173/1173378.htm'].includes(row.url)&&
+    /小米智能屏显开关\s*2(?![a-z0-9])/.test(s)&&/双开四键|四控开关/.test(s)&&!variants.test(s))
+    return ['xiaomi:display-switch-2:four-keys','小米智能屏显开关 2 · 双开四键'];
+  if(/^https:\/\/www\.switch-science\.com\/products\/1097[56]$/.test(row.url)&&
+    /^amazing hand - オープンソースロボットハンド\([左右]手\)$/.test(s))
+    return ['seeed:amazing-hand:pair','Amazing Hand · 左右手分列'];
   if((/\b(?:pudu|普渡)\s*d9\s+humanoid\b/.test(s)||/普渡机器人.{0,25}升级版\s*d9人形机器人/.test(s))&&
     /gitex/.test(s)&&/upgraded|升级版/.test(s)&&row.published==='2026-12-11')
     return ['pudu:d9:gitex-2026','PUDU D9 升级款'];
@@ -65,9 +71,12 @@ function future(title,published){
 export function productEvent(row){
   const s=cleanTitle(row);
   if(future(s,row.published)||/即将|将于|预告|明日|明天|计划发布|予定|予告|\b(?:will launch|set to launch|coming soon|upcoming|teases?)\b/.test(s))return 'preview';
+  if(/研修を.{0,12}(?:提供開始|開催|開始)|研修(?:プログラム|サービス)の?提供|(?:特設|公式)(?:web)?サイトを(?:公開|開設)|企業データベース|(?:眼镜|科技|机器人)日报|(?:培训课程|培训班)(?:上线|开课|开班)|\b(?:training course|training workshop|database website)\b/.test(s))return 'context';
   if(/^首发[|｜]|适配板|世界模型|技术适配|\b(?:workstations?|mini pcs?|desktop computers?|on-device model)\b|涨停|港股|创业板|(?:公司|企业).{0,6}上市|财报|招股|融资|股价|(?:a|A)\s*股|对话|访谈|专访|还值|行业交付|[?？]$|出展|成果発表会|论坛|机箱|镁合金外骨骼|デモを|公開デモ|モデル更新|调度大脑|\b(?:control models|datasets?|ai models?|software|course|tutorial|interview|stock|funding)\b/i.test(s))return 'context';
   if(/固件|功能更新|新增功能|系统升级|\b(?:firmware|updates?|upgrade)\b/.test(s))return 'update';
   if(/预售|预订|预定|予約|\bpre-?order/.test(s))return 'preorder';
+  if(/(?:中框|方框|圆框|配色|颜色)(?:版|版本)(?:正式)?(?:发售|开售|上市)/.test(s))return 'variant';
+  if(row.source==='Switch Science 上市记录'&&row.via==='direct'&&/^https:\/\/www\.switch-science\.com\/products\/\d{3,10}$/.test(row.url))return 'catalogue';
   if(/开售|发售|上市|発売|到货|\b(?:on sale|now available|ships?)\b/.test(s))return 'sale';
   if(/发布|首发|推出|亮相|発表|公開|\b(?:announc\w*|launch\w*|introduc\w*|unveil\w*|debut\w*|releas\w*)\b/.test(s))return 'announcement';
   return 'reference';
@@ -104,7 +113,7 @@ export function groupProducts(rows,day){
     g.eventHints=unique(g.links.map(x=>x.event));
     g.releaseDate=null;
     const fresh=g.latestReport&&g.latestReport<=day&&Date.parse(day)-Date.parse(g.latestReport)<=2*DAY;
-    g.queue=!eligible.length&&!g.indexOnly?'hold':g.indexOnly?'index':!g.latestReport?'undated':
+    g.queue=!eligible.length&&(!g.indexOnly||g.eventHints.every(x=>['preview','context'].includes(x)))?'hold':g.indexOnly?'index':!g.latestReport?'undated':
       !fresh?'older':eligible.some(x=>x.reportDate===g.latestReport&&x.event==='announcement')?'verify':'other';
     if(g.queue==='hold')g.targets=[];
   }
@@ -113,7 +122,7 @@ export function groupProducts(rows,day){
     b.firstSeen.localeCompare(a.firstSeen)||a.id.localeCompare(b.id));
 }
 
-const events={announcement:'发布措辞',sale:'区域销售',update:'更新',preorder:'预售',preview:'预告',context:'背景',reference:'资料'};
+const events={variant:'新规格发售',catalogue:'商店目录',announcement:'发布措辞',sale:'区域销售',update:'更新',preorder:'预售',preview:'预告',context:'背景',reference:'资料'};
 const categories={verify:'优先查发布原文',other:'近期报道',undated:'日期待查',index:'仅索引',older:'历史线索',hold:'预告或非产品',covered:'近期投稿关联'};
 const escape=s=>short(s).replace(/[\\|[\]()*_#~<>\x60]/g,' ').replace(/@/g,'＠');
 const dateText=s=>s||'待查';
@@ -150,6 +159,19 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
       url:p.url,articleDate:p.native.articleDate||g.links.find(x=>x.url===p.url)?.reportDate||null,
       event:p.native.eventHint||null,prices:p.native.reportedPrices||[]}));
     g.unverifiedPrices=related.filter(p=>p.native.conflict||p.apify?.status==='conflict').map(p=>p.url);
+    // Compare equivalent claims only. A list price and a discounted quote
+    // or two different variants are not competing claims.
+    const byBasis=new Map();
+    for(const e of g.evidence)for(const q of e.prices){
+      const key=JSON.stringify([q.currency,q.basis,q.variant||null]);
+      if(!byBasis.has(key))byBasis.set(key,[]);
+      byBasis.get(key).push({url:e.url,value:q.value});
+    }
+    for(const [key,items] of byBasis){
+      const [currency,basis,variant]=JSON.parse(key);
+      if(unique(items.map(x=>x.url)).length<2||unique(items.map(x=>x.value)).length<2)continue;
+      (g.reportedPriceConflicts??=[]).push({currency,basis,variant,items});
+    }
     if(g.relatedSubmission)continue;
     const dates=g.links.filter(x=>!x.index&&!['preview','context'].includes(x.event))
       .map(x=>x.originalReportDate||x.reportDate).filter(Boolean);
@@ -188,7 +210,7 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
   const counts={raw:rows.length,groups:groups.length,merged:rows.length-groups.length,
     firstSeen:groups.filter(g=>g.firstSeen===day).length,reportToday:groups.filter(g=>!['hold','index','covered'].includes(g.queue)&&g.latestReport===day).length,
     ...Object.fromEntries(Object.keys(categories).map(k=>[k,groups.filter(g=>g.queue===k).length])),
-    priceConflicts:groups.filter(g=>g.headlineCNY.length>1).length,
+    priceConflicts:groups.filter(g=>g.headlineCNY.length>1||g.reportedPriceConflicts?.length).length,
     pages:pages.length,readable:pages.filter(p=>p.status==='ok').length,
     nativePrice:pages.filter(p=>p.native?.price&&!p.native.conflict).length,
     nativeCNY:pages.filter(p=>p.native?.price?.currency==='CNY'&&!p.native.conflict).length,
@@ -259,6 +281,10 @@ export function briefMarkdown(b){
     for(const g of covered.slice(0,12))out.push('- '+escape(g.model||g.links[0].title).slice(0,70)+' · '+escape(g.relatedSubmission));
   }
   for(const g of groups.filter(g=>g.headlineCNY.length>1))out.push('','**标题报价冲突**　'+escape(g.model||g.links[0].title)+' 有 '+g.links.length+' 条，出现 '+g.headlineCNY.join(' / ')+' 元，须确认规格、市场与优惠条件。');
+  for(const g of groups)for(const clash of g.reportedPriceConflicts||[]){
+    const amounts=unique(clash.items.map(x=>x.value)).join(' / ');
+    out.push('','**原文报价冲突**　'+escape(g.model||g.links[0].title)+' 的'+escape(clash.basis)+'为 '+clash.currency+' '+amounts+'，请核对下方来源，不采用其中任何一条作在售价。');
+  }
   const sources=groups.filter(g=>g.evidence?.length);
   if(sources.length){
     out.push('','## 发布、开售与报价依据','','这里记录原文说法，供逐项核对。预售和建议零售价不等于当前在售价。','');
@@ -278,11 +304,11 @@ export function briefMarkdown(b){
   for(const p of pages){
     const data=p.native,quote=data?.price;
     const label=escape(data?.model||data?.title||new URL(p.url).hostname).slice(0,48);
-    const price=data?.conflict?'型号或价格冲突':quote?quote.currency+' '+quote.value+' · '+quote.basis:p.listing?'目录 CNY '+p.listing.value:'待查';
+    const price=data?.conflict?'型号或价格冲突':quote?quote.currency+' '+quote.value+' · '+quote.basis:data?.availability==='out-of-stock'?'缺货，仅留标价':data?.availability==='unverified'?'库存待核':p.listing?'目录 CNY '+p.listing.value:'待查';
     const extra=[data?.conflict&&'需核对货号或金额',data?.priceCheck==='unverified'&&'在售价待核',
       p.firecrawl&&'规格 '+statusLabel(p.firecrawl.status),p.apify&&'价格 '+statusLabel(p.apify.status),
       ...(p.apify?.conditions||[])].filter(Boolean);
-    const sku=data?.sku?' · '+escape(data.sku):data?.productId?' · 商品 '+escape(data.productId):'';
+    const sku=data?.sku?' · '+escape(data.sku)+(data.supplierSku?' / '+escape(data.supplierSku):''):data?.productId?' · 商品 '+escape(data.productId):'';
     const facts=[...(data?.features||[]).slice(0,3),...(data?.specs||[]).slice(0,4)].map(escape).join('、');
     const check=p.imageCheck?.status==='headers-ok'?'响应正常':p.imageCheck?'响应待核':'查源';
     const image=data?.image&&/^https:\/\/[^|<>\s\\]+$/.test(data.image)?'['+check+'](<'+data.image+'>)':'待查';

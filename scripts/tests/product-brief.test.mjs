@@ -60,6 +60,20 @@ test('同日新见的旧原文明示旧日，保留检索时间、原报告时�
   assert.equal(b.counts.firstSeen,1);
 });
 
+test('培训课程与专题网站留底，新镜框与新设备分开标注，索引不会意外提升背景稿',()=>{
+  const titles=['Unitree G1 ロボットの実機で開発まで進む研修を国内で提供開始',
+    'AI ロボット 関連企業データベースの特設サイトを公開','机器人培训课程上线'];
+  const candidates=titles.flatMap((title,i)=>['direct','index'].map(via=>({
+    firstSeen:day,published:day,source:'公开稿',via,title:title+' '+via,url:'https://example.org/'+i+'/'+via})));
+  for(const g of groupProducts(candidates,day)){
+    assert.equal(g.queue,'hold');
+    assert.equal(g.targets.length,0);
+  }
+  assert.equal(productEvent({title:'体幹研修用ロボットを発表'}),'announcement');
+  assert.equal(productEvent({title:'极米记得 AI 眼镜 MemoMind One 中框版本发售'}),'variant');
+  assert.equal(productEvent({title:'AI 眼镜标准版开售'}),'sale');
+});
+
 test('商品页限定货号和正文，日元与人民币分离，不从导航、推荐商品或模糊币种造价',async()=>{
   const html='<title>FP01 传感器 - DFRobot</title><h1>FP01 传感器</h1><p>温湿度传感器 5G 24小时送达</p>'+
     '<font id="ECS_SHOPPRICE">￥129.00 </font><div>货号</div><div class="content2">SEN0736</div>'+
@@ -71,11 +85,35 @@ test('商品页限定货号和正文，日元与人民币分离，不从导航�
   assert.equal(n.price.currency,'CNY');
   assert.equal((await nativeFields(df,html+'<span id="ECS_SHOPPRICE">￥5</span>')).price,undefined);
   assert.equal((await nativeFields(df,html,{value:139})).conflict,true);
-  const product={'@type':'Product',name:'FP01',sku:'11505',offers:{'@type':'Offer',url:jp+'?variant=45',priceCurrency:'JPY',price:4411}};
+  const product={'@type':'Product',name:'FP01',sku:'11505',offers:{'@type':'Offer',url:jp+'?variant=45',priceCurrency:'JPY',price:4411,availability:'https://schema.org/InStock'}};
   const store=p=>'<title>FP01 商品</title>'+'.'.repeat(80)+'<script type="application/ld+json">'+JSON.stringify(p)+'</script>';
   assert.equal((await nativeFields(jp,store(product))).price.currency,'JPY');
   assert.equal((await nativeFields(jp,store({...product,offers:[product.offers,product.offers]}))).price,undefined);
   assert.equal((await nativeFields(url,body)).specs.length,0);
+});
+
+test('左右手同组分货号，缺货、无库存信号或库存冲突时不列作可购价、不消耗补查额度',async()=>{
+  const rows=['左手','右手'].map((side,i)=>({title:'Amazing Hand - オープンソースロボットハンド（'+side+'）',
+    source:'Switch Science 上市记录',url:'https://www.switch-science.com/products/'+(10975+i),firstSeen:day,
+    published:'2026-12-14',via:'direct'}));
+  const markup=(row,availability,n=0)=>{
+    const sku=row.url.split('/').at(-1);
+    const p={'@type':'Product',sku,name:row.title,offers:{'@type':'Offer',price:20302,priceCurrency:'JPY',url:row.url,availability}};
+    return '<title>'+row.title+'</title><script type="application/ld+json">'+JSON.stringify(p)+'</script>'+
+      '商品コード: SEEED-'+sku+' 在庫数: '+n+' ステータス 差動制御 '+'.'.repeat(62);
+  };
+  let requests=0;
+  const b=await productBrief({day,rows,keys,pause:noPause,post:async()=>{requests++},
+    get:async u=>response(u,200,markup(rows.find(r=>r.url===u),'http://schema.org/OutOfStock'))});
+  assert.equal(b.groups.length,1);
+  assert.deepEqual(b.groups[0].eventHints,['catalogue']);
+  assert.equal(b.counts.nativePrice,0);
+  assert.equal(requests,0);
+  assert.deepEqual(b.pages.map(p=>p.native.supplierSku),['SEEED-10975','SEEED-10976']);
+  assert.deepEqual(b.pages.map(p=>p.native.reportedPrices[0].variant),['左手','右手']);
+  assert.match(briefMarkdown(b),/左手 日本店标价（缺货） JPY 20302/);
+  assert.equal((await nativeFields(rows[0].url,markup(rows[0],'https://schema.org/InStock'))).price,undefined);
+  assert.equal((await nativeFields(rows[0].url,markup(rows[0],undefined,1))).availability,'unverified');
 });
 
 test('阻断外域、查询参数、索引、限制页和换型号跳转，不向平台转发非商品网址',async()=>{
@@ -159,7 +197,7 @@ test('同一发布的新闻和原厂报道归在一起，厂商原文的事件�
 
 test('发售历史与实时价格分开，首发优惠、建议零售价和境外预售不充当在售价',async()=>{
   const original='<title>产品历史价格</title><span id="pubtime_baidu">2026/11/23 19:04:06</span>'+
-    '来酷行者 ONE 穿戴设备 将于 11 月 28 日发售，定价为 7999 元，首发价 6999 元。';
+    '<div id="paragraph">来酷行者 ONE 穿戴设备 将于 11 月 28 日发售，定价为 7999 元，首发价 6999 元。'+'.'.repeat(35)+'</div>';
   const a=await nativeFields(story,original);
   assert.equal(a.articleDate,'2026-11-23');
   assert.deepEqual(a.reportedPrices.map(p=>[p.basis,p.value]),[['定价',7999],['首发价',6999]]);
@@ -246,6 +284,31 @@ test('报价只在稿件正文提取，不采相邻新闻、上代价或商品�
   assert.equal(n.price,undefined);
   const chinese=await nativeFields(story,'<title>音箱开售</title><div class="post_content" id="paragraph"><p>智能音箱今日开售，到手价 599 元。支持全屋控制和无线连接，发布会同时展示一系列智能设备。'+'.'.repeat(55)+'</p><p class="ad-tips">其他商品售价 9,990 元</p></div>');
   assert.deepEqual(chinese.reportedPrices.map(x=>[x.value,x.basis]),[[599,'到手价']]);
+  const framed=await nativeFields(story,'<title>AI 眼镜中框版本开售</title><div id="paragraph"><div class="tougao-user">感谢用户</div>'+
+    '<p>中框版本零售价 2999 元。</p><dir>广告售价 100 元</dir>'+'.'.repeat(62)+'</div><p>推荐商品售价 999 元</p>');
+  assert.deepEqual(framed.reportedPrices.map(x=>[x.value,x.basis]),[[2999,'零售价']]);
+});
+
+test('两篇稿件同款同口径价格有分歧时列原文，不用到手价或众筹价消除冲突',async()=>{
+  const it='https://www.ithome.com/1/041/923.htm',news='https://news.mydrivers.com/1/1173/1173378.htm';
+  const rows=[{title:'小米智能屏显开关 2（双开四键）开售',url:it},{title:'小米智能屏显开关2开售：四控开关',url:news}]
+    .map(x=>({...x,firstSeen:day,via:'direct',published:'2026-12-15'}));
+  const story='<title>小米智能屏显开关 2 开售</title><div id="paragraph">定价 198.8 元，到手价 178.92 元，控制智能家居自动化场景。'+'.'.repeat(62)+'</div>';
+  const release='<title>小米智能屏显开关2开售</title><div class="news_bt1_left"> 2026-12-15 10:43:18</div>'+
+    '<div class="news_info">今天正式现货开售，定价179元，相比众筹时的159元稍贵。'+'.'.repeat(60)+'</div><p>其他商品定价1999元</p>';
+  const b=await productBrief({day,rows,get:async u=>response(u,200,u===it?story:release)});
+  assert.equal(b.groups.length,1);
+  assert.equal(b.groups[0].releaseDate,null);
+  assert.equal(b.counts.nativeCNY,0);
+  assert.equal(b.counts.priceConflicts,1);
+  assert.deepEqual(b.groups[0].reportedPriceConflicts[0].items.map(x=>x.value).sort((a,b)=>a-b),[179,198.8]);
+  assert.match(briefMarkdown(b),/原文报价冲突/);
+  const n=b.pages.find(p=>p.url===news).native;
+  assert.equal(n.eventHint.on,'2026-12-15');
+  assert.deepEqual(n.reportedPrices.map(x=>x.value),[179]);
+  assert.equal(await nativeFields(news,release.replace('news_info','nav')),undefined);
+  assert.equal(productTarget(news+'?redirect=1'),undefined);
+  assert.equal(groupProducts([rows[0],{...rows[1],title:'小米智能屏显开关2 Pro开售：四控开关'}],day).length,2);
 });
 
 test('近期投稿可减少同款跨站补查，保留出处，不把系列当同货号，不拦截独立更新',async()=>{

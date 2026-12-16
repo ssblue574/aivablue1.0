@@ -11,7 +11,7 @@ const shops=[
   [/^https:\/\/item\.lenovo\.com\.cn\/product\/\d{4,15}\.html$/,'lenovo'],
   [/^https:\/\/www\.switch-science\.com\/products\/\d{3,10}$/,'switch-science'],
 ];
-const news=/^https:\/\/(?:www\.pudurobotics\.com\/en\/news\/[a-z0-9-]{3,160}|www\.huaweicloud\.com\/news\/20\d\d\/\d{12,20}\.html|geoshake\.org\/geoshake-t1-pro|www\.ithome\.com\/\d+\/\d+\/\d+\.htm|www\.aboutamazon\.com\/news\/devices\/[\w-]+|prtimes\.jp\/main\/html\/rd\/p\/\d+\.\d+\.html|www\.(?:cnx-software|gizmochina)\.com\/20\d\d\/\d\d\/\d\d\/[\w-]+\/|www\.lg\.com\/global\/newsroom\/news\/[\w-]+\/[\w-]+\/|www\.garmin\.com\.cn\/news\/garmin\/[\w-]+\/|www\.aqara\.com\/en\/[\w-]+\/)$/;
+const news=/^https:\/\/(?:www\.pudurobotics\.com\/en\/news\/[a-z0-9-]{3,160}|www\.huaweicloud\.com\/news\/20\d\d\/\d{12,20}\.html|geoshake\.org\/geoshake-t1-pro|news\.mydrivers\.com\/\d+\/\d+\/\d+\.htm|www\.ithome\.com\/\d+\/\d+\/\d+\.htm|www\.aboutamazon\.com\/news\/devices\/[\w-]+|prtimes\.jp\/main\/html\/rd\/p\/\d+\.\d+\.html|www\.(?:cnx-software|gizmochina)\.com\/20\d\d\/\d\d\/\d\d\/[\w-]+\/|www\.lg\.com\/global\/newsroom\/news\/[\w-]+\/[\w-]+\/|www\.garmin\.com\.cn\/news\/garmin\/[\w-]+\/|www\.aqara\.com\/en\/[\w-]+\/)$/;
 // Explicitly associated brand pages with separately verified paths. No fuzzy
 // slug generation. If the page model changes, the old association is unusable.
 const matching=new Map([
@@ -92,7 +92,8 @@ function functionality(text){
     ['语音控制',/语音控制|voice control/i],
     ['离线识别',/离线.{0,12}识别|オフライン.{0,14}認識|offline recognition/i],
     ['眼动追踪',/eye tracking|眼动追踪/i],
-    ['智能家居控制',/全屋控制|家居联动|smart home control/i],
+    ['差动控制',/差動制御|差动控制/i],
+    ['智能家居控制',/全屋控制|家居联动|智能家居自动化|smart home control/i],
     ['多传感器融合',/sensor fusion|多传感器融合/i],
     ['掌静脉识别',/掌静脉|静脉掌纹|手のひら静脈|palm vein/i],
     ['无线连接',/蓝牙|bluetooth|wi-?fi/i]
@@ -215,8 +216,13 @@ export async function nativeFields(url,html,listing,get){
   if(!title||challenge.test(title+' '+html.slice(0,600))||/^(?:404|forbidden|error|sign in|login|not found)\b/i.test(title))return;
   if(store==='xiaomi')return miListing(html,url,title);
   if(url.startsWith('https://www.pudurobotics.com/en/news/'))return puduArticle(html,url,title);
-  const articlePart=url.startsWith('https://www.ithome.com/')?
-    html.split(/<div\b[^>]*\bid=["']paragraph["'][^>]*>/i)[1]?.split(/<p\b[^>]*class=["']ad-tips|<div\b[^>]*class=["']newserror/i)[0]:null;
+  const it=url.startsWith('https://www.ithome.com/'),drivers=url.startsWith('https://news.mydrivers.com/');
+  const articlePart=it?
+    html.split(/<div\b[^>]*\bid=["']paragraph["'][^>]*>/i)[1]
+      ?.replace(/<div\b[^>]*class=["']tougao-user["'][^>]*>[\s\S]*?<\/div\s*>|<dir\b[^>]*>[\s\S]*?<\/dir\s*>/ig,' ')
+      .split(/<p\b[^>]*class=["']ad-tips|<div\b[^>]*class=["']newserror|<\/div\s*>/i)[0]:
+    drivers?html.match(/<div\b[^>]*class=["']news_info["'][^>]*>([\s\S]*?)<\/div\s*>/i)?.[1]:null;
+  if((it||drivers)&&!articlePart?.trim())return;
   const post=url.startsWith('https://www.gizmochina.com/')?
     html.split(/<div\b[^>]*class=["']td-post-content[ "'\x09][^>]*>/i)[1]?.split(/<div\b[^>]*class=["']td-post-(?:source|next|related)/i)[0]:null;
   const press=url.startsWith('https://prtimes.jp/')?
@@ -226,7 +232,8 @@ export async function nativeFields(url,html,listing,get){
   const nodes=jsonItems(html);
   if(catalogueByUrl.has(url))return internationalItem(url,title,html,nodes);
   const article=nodes.find(n=>['Article','NewsArticle','BlogPosting'].includes(n['@type']));
-  const stamp=html.match(/class=["']news-detail-date["'][^>]*>[\s\S]{0,80}?<span>(20\d\d-\d\d-\d\d)<\/span>/i)?.[1]||
+  const stamp=drivers?html.match(/class=["']news_bt1_left["'][^>]*>\s*(20\d\d-\d\d-\d\d)\s+\d\d:\d\d:\d\d/i)?.[1]:
+    html.match(/class=["']news-detail-date["'][^>]*>[\s\S]{0,80}?<span>(20\d\d-\d\d-\d\d)<\/span>/i)?.[1]||
     article?.datePublished||html.match(/<meta\b[^>]*property=["']article:published_time["'][^>]*content=["']([^"']+)["']/i)?.[1]||
     html.match(/id=["']pubtime_baidu["']>\s*(\d{4}\/\d\d\/\d\d)/)?.[1]?.replaceAll('/','-');
   let detail=plain;
@@ -245,9 +252,9 @@ export async function nativeFields(url,html,listing,get){
         /联合发布.{0,90}硬件“[^”]{2,26}”在发布会上亮相/.test(plain))
         result.eventHint={type:'厂商宣布亮相',on:result.articleDate};
     }
-    if(url.startsWith('https://www.ithome.com/')||matching.has(url)){
+    if(it||drivers||matching.has(url)){
       const prices=[];
-      for(const match of plain.matchAll(/(官方建议零售价|建议零售价|到手价|定价|首发价|预售价|售价)\s*(?:为|是|:)?\s*(\d{1,3}(?:,\d{3})+|\d{2,7})(?:\.(\d{1,2}))?\s*元(?!起)/g)){
+      for(const match of plain.matchAll(/(官方建议零售价|建议零售价|到手价|定价|首发价|预售价|零售价|售价)\s*(?:为|是|:)?\s*(\d{1,3}(?:,\d{3})+|\d{2,7})(?:\.(\d{1,2}))?\s*元(?!起)/g)){
         const value=Number(match[2].replaceAll(',','')+'.'+(match[3]||'0'));
         const segment=plain.slice(Math.max(0,match.index-65),match.index);
         const variant=matching.has(url)?segment.match(/\b(Edge Explore 3(?: Plus)?|Descent X10)\s*(?:GPS\s*)?智能(?:碳骑迹码表|专业潜水电脑)[^,，。]{0,15}$/i)?.[1]:null;
@@ -255,7 +262,7 @@ export async function nativeFields(url,html,listing,get){
           prices.push({value,currency:'CNY',basis:match[1],...(variant?{variant}:{})});
       }
       if(prices.length&&prices.length<=4)result.reportedPrices=prices;
-      if(result.articleDate&&/今日(?:正式)?开售/.test(plain))
+      if(result.articleDate&&/今[日天](?:正式)?(?:现货)?开售/.test(plain))
         result.eventHint={type:'媒体报道开售',on:result.articleDate};
       const held=plain.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日[,，][^。]{1,36}新品发布会[^。]{0,40}举行/);
       if(held&&result.articleDate&&/优龙机器人发布如影系列/.test(title)){
@@ -321,10 +328,22 @@ export async function nativeFields(url,html,listing,get){
     if(products.length!==1||!p.name||!compact(title).includes(compact(p.name))||String(p.sku)!==url.split('/').at(-1))return;
     result.model=label(p.name).slice(0,115);
     result.sku=String(p.sku);
+    const supplier=plain.match(/商品コード\s*:\s*([A-Z0-9][A-Z0-9_-]{2,35})\b/i)?.[1];
+    if(supplier)result.supplierSku=supplier;
     const offer=p.offers;
+    const empty=/在庫数\s*:\s*0(?!\d)|売り切れ/.test(plain.slice(0,plain.indexOf('ステータス')>0?plain.indexOf('ステータス'):2000));
+    result.availability=empty||/^https?:\/\/schema\.org\/(?:OutOfStock|SoldOut|Discontinued)$/.test(offer?.availability)?'out-of-stock':
+      /^https?:\/\/schema\.org\/InStock$/.test(offer?.availability)?'in-stock':'unverified';
     if(offer?.['@type']==='Offer'&&offer.priceCurrency==='JPY'&&validMoney(Number(offer.price))&&
-      (offer.url===url||String(offer.url).split('?')[0]===url&&/\?variant=\d+$/.test(offer.url)))
-      result.price={value:Number(offer.price),currency:'JPY',basis:'日本店标价'};
+      (offer.url===url||String(offer.url).split('?')[0]===url&&/\?variant=\d+$/.test(offer.url))){
+      const quote={value:Number(offer.price),currency:'JPY',basis:'日本店标价'};
+      if(result.availability==='in-stock')result.price=quote;
+      else{
+        const variant=result.model.match(/[（(]([左右]手)[）)]$/)?.[1];
+        result.reportedPrices=[{...quote,basis:result.availability==='out-of-stock'?'日本店标价（缺货）':'日本店标价（库存待核）',
+          ...(variant?{variant}:{})}];
+      }
+    }
   }else if(store==='waveshare'){
     const variant=signalsFor(html,plain,url).variant;
     const model=plain.match(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌/i);
@@ -481,6 +500,7 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     if(cache?.native?.image&&checkedImage(cache.native.image,url)!==cache.native.image)
       cache={...cache,native:{...cache.native,image:null},imageCheck:undefined};
     const update=cache?.status==='ok'&&((url.startsWith('https://prtimes.jp/')&&!cache.native?.salesDates)||
+      (storeOf(url)==='switch-science'&&!cache.native?.availability)||
       (url.includes('/baseus-energeek-pro-gd31-')&&!cache.native?.reportedPrices));
     const old=cache&&cache.attempts<2&&(update||isTransient(cache.status)||cache.native?.priceCheck==='unverified'&&!cache.apify&&!cache.firecrawl);
     if(cache&&!old){
@@ -527,6 +547,7 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     if(providers[provider]!=='按需启用'||signal.aborted)return;
     const p=pages.find(page=>{
       if(!storeOf(page.url)||page.status!=='ok'||page[provider]||!page.native?.model||page.native.conflict)return false;
+      if(storeOf(page.url)==='switch-science'&&page.native.availability!=='in-stock')return false;
       if(last?.checked?.[provider]?.includes(page.url)||recent.some(d=>d.checked?.[provider]?.includes(page.url)))return false;
       return provider==='firecrawl'?storeOf(page.url)!=='xiaomi'&&page.native.specs.length<4:!page.native.price;
     });
