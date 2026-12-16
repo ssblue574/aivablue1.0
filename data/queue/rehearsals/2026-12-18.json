@@ -1,0 +1,40 @@
+{
+  "day": "2026-12-18",
+  "counts": {
+    "product": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "intel": {
+      "eligible": 3,
+      "passed": 3
+    },
+    "startup": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "flash": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "classic": {
+      "eligible": 0,
+      "passed": 0
+    }
+  },
+  "hashes": {
+    "intel-amd-hyperloom-radeon-qwen-20261215": "a686e577ad0b6113782a0425601c7429f92d45338b452850bd6105310e959b8c",
+    "intel-brazil-inmet-forecast-room-20261215": "1f53ccaa1b69e09cf9cd4af8a9299a63906e77b1f5e01ee158dc1d787ae3e9a9",
+    "intel-uk-hs2-civil-progress-20261216": "9e355e94759b51705ab68480e0b4a9920af53e44f07ae166edcaed6d6bf13738"
+  },
+  "failed": [],
+  "skipped": [],
+  "passed": [
+    "intel-amd-hyperloom-radeon-qwen-20261215",
+    "intel-brazil-inmet-forecast-room-20261215",
+    "intel-uk-hs2-civil-progress-20261216"
+  ],
+  "evidenceVersion": "22d2058e8dd0bac9f669436ac0f7150dc5ef9542436402232edbb29cf27ffaff",
+  "checkedAt": "2026-12-16T17:36:04.455Z",
+  "run": "49861030386"
+}
