@@ -1,0 +1,25 @@
+{
+  "id": "intel-adobe-generative-edit-controls-20261216",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-16",
+  "source": "Adobe、TechCrunch、The Verge",
+  "sourceUrl": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+  "verifiedSources": [
+    "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+    "https://helpx.adobe.com/lightroom/desktop/edit-photos/turn-generative-ai-features-off-or-on.html",
+    "https://helpx.adobe.com/photoshop/desktop/generative-ai/turn-generative-ai-features-off-or-on.html",
+    "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+    "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai"
+  ],
+  "title": "Photoshop 和 Lightroom 可关闭生成式 AI，选主体和蒙版仍能用",
+  "lead": "Adobe 把生成式工具的开关放进应用偏好设置。它能减少编辑时误用生成式填充的机会，但不会清除来稿里已有的生成记录，也管不到第三方插件。",
+  "content": "12月16日，Adobe 开始向 Photoshop 桌面版和网页版，以及 Lightroom 桌面版、Classic 版和网页版提供关闭生成式 AI 的设置。对既要给商品图补背景、又要处理纪实照片的摄影团队，这项更新让两种工作可以采用不同的工具配置。桌面端对应的版本是 Photoshop 28.1、Lightroom 10.1 和 Lightroom Classic 16.1。\n\n更新后，生成式功能默认仍然开启。以 Photoshop 桌面版为例，用户可以在偏好设置中找到生成式 AI 一栏，取消勾选“启用生成式 AI 功能”。生成式填充和生成式扩展等入口会保留在原来的位置，呈灰色，无法点击。编辑可以借此看出哪些工具会调用生成模型。需要恢复时，在同一位置重新勾选即可。\n\nLightroom 桌面版把这个选项放在偏好设置的常规页面。按 Adobe 帮助文档的说明，修改之后需要重启应用才能生效。用户再打开照片时，生成式移除等工具会按所在位置变灰或隐藏。两款应用对入口的处理方式不同，如果只凭工具栏里有没有某个图标判断设置是否生效，很容易得出错误结论。\n\n以一张需要提亮人物面部的现场照片为例，摄影师仍然可以在 Photoshop 中选择主体，或在 Lightroom 中用蒙版限定调整区域，再手动改变曝光。这里用到的自动识别能力不依赖生成式模型。要把画面边缘向外扩展并让软件补出原图没有拍到的背景，才会碰到这次被关闭的生成式扩展功能。\n\n还有两处边界会影响交付。其一，导入的素材可能已经经过生成式处理，关闭开关不会清除文件里已有的相关元数据。其二，已安装的第三方插件仍然可以提供自己的生成式功能。Adobe 把供企业管理员集中管理的选项列为后续开发方向。现阶段，团队仍需逐一核对实际使用的应用和插件，收稿时也要保留原始文件以供比对。",
+  "insight": "这个开关适合用来减少误操作，单凭设置截图无法证明照片从拍摄到交付都没有用过生成式工具。对有纪实要求的编辑部，验收时更有用的证据是能否调出拍摄原件、重现关键调整，并解释成片与原片之间每一处内容差异。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Adobe_HQ.jpg",
+  "imageCredit": "Coolcaesar / Wikimedia Commons，Adobe 圣何塞总部资料照片，2006年9月17日，CC BY-SA 3.0，仅缩放转码",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Adobe_HQ.jpg"
+}
