@@ -1,8 +1,60 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {merchantLinks,cnMap,djiOffer,sportHome,collectPrices} from '../merchant-prices.mjs';
 import {lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
+
+test('大陆核价目录只认官方栏目和同页主规格，不能用推荐套餐或邻款的价格',async()=>{
+  const base='https://store.dji.com/cn/product/',url=base+'dji-romo-p-2-water-tank-version';
+  const meta={'@context':'https://schema.org/','@type':'Product',name:'DJI ROMO P2 扫拖机器人（水箱版）',url,
+    brand:{'@type':'Brand',name:'DJI'},offers:{'@type':'Offer',price:'5999',priceCurrency:'CNY',
+      availability:'https://schema.org/InStock',url}};
+  const money=price=>'<div class="style__money-wrapper"><span class="normal-price">¥'+price+'</span></div>';
+  const make=(m=meta)=>'<link rel="canonical" href="'+url+'"/><script type="application/ld+json">'+JSON.stringify(m)+'</script>'+
+    '<h1>'+meta.name+'</h1>'+money(5999)+'<div data-test-locator="eventBenefitBlock">'+money(4299)+'</div>'+
+    '<button id="gtm_ShopNow"><span>加入购物车</span></button>';
+  assert.deepEqual(djiOffer(url,make()),{model:meta.name,value:5999});
+  const page=make();
+  for(const invalid of [page.replace('¥5999','¥4299'),page.replace('¥5999','¥5999 ¥6599'),
+    page.replace('gtm_ShopNow','FakeButton'),page.replace('<button','<button disabled'),
+    page.replace('加入购物车','即将开售'),page.replace('InStock','OutOfStock'),page.replace('CNY','USD'),
+    page.replace('ROMO P2','ROMO A2'),page.replace('水箱版','上下水版'),page.replace('price":"5999','price":"4299'),
+    page.replace('/cn/product/','/us/product/'),make({...meta,offers:{...meta.offers,url:url+'-b'}}),
+    page.replace(money(5999),''),page+page,'<!--'+page+'-->','<template>'+page+'</template>'])
+    assert.equal(djiOffer(url,invalid),undefined);
+  const map='<urlset>'+[url,url,url+'?discount=1',base+'dji-romo-filter',base+'dji-mic-charging-case',
+    url.replace('dji.com','dji.com.invalid')].map(x=>'<url><loc>'+x+'</loc></url>').join('')+'</urlset>';
+  assert.deepEqual(merchantLinks(cnMap,map),[url]);
+  assert.deepEqual(merchantLinks(cnMap,map.slice(0,-9)),[]);
+  assert.deepEqual(merchantLinks(cnMap+'?mirror=1',map),[]);
+  const day='2026-12-16',now=Date.parse(day+'T04:08:11Z');
+  const read=async(status=200,target=url)=>collectPrices({source:cnMap,day,now,urls:[url,url],pause:async()=>{},
+    get:async u=>({url:target,status,headers:{'content-type':'text/html'},bytes:Buffer.from(page)})});
+  const res=await read();
+  assert.equal(res.checked,1);assert.equal(res.rows[0].listedCNY,5999);
+  assert.equal(res.rows[0].published,null);
+  assert.equal((await read(200,url+'?coupon=1')).rows.length,0);
+  assert.equal((await read(429)).blocked,429);
+});
+test('运动商店核价仅走同地区公开报价，轮查可去重、限量、遇限停下且不沿用旧价',async()=>{
+  const rel='/products/wearables/echo-10/',url=sportHome.slice(0,-1)+rel;
+  const link='<a href="'+rel+'">产品</a>';
+  assert.deepEqual(merchantLinks(sportHome,link+link+'<a href="//other.test'+rel+'">bad</a>'),[url]);
+  assert.deepEqual(merchantLinks(sportHome,'<script>'+link+'</script>'),[]);
+  const urls=[1,2,3,4,5,6,7].map(i=>url.replace('-10/','-'+i+'/'));
+  const day='2026-12-16',now=Date.parse(day+'T04:00:00Z'),calls=[];
+  const sample=async(status,clock=now)=>collectPrices({source:sportHome,day,now:clock,
+    urls:urls.concat([urls[0],'https://example.com/','https://www.garmin.com.cn/products/test/x/']),
+    pause:async()=>{},covered:new Set([urls[0]]),get:async u=>{calls.push(u);return {status,url:u}}});
+  assert.equal((await sample(403)).checked,1);
+  assert.equal((await sample(404)).checked,3);
+  const first=calls.slice(-3);
+  const next=await sample(404,now+7200000);
+  assert.equal(new Set([...first,...calls.slice(-3)]).size,6);
+  assert.ok(calls.every(u=>urls.includes(u)&&u!==urls[0]));
+  assert.equal(next.rows.length,0);assert.equal(next.unverified,3);
+});
 
 test('品牌订阅源只接收原站硬件，必须有 published，单货号价格不受摘要或多规格报价影响',()=>{
   const base='https://shop.m5stack.com/collections/all-products.atom';

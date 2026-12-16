@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deflateSync } from 'node:zlib';
+import { deflateSync, gzipSync } from 'node:zlib';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { dimensions, metadata, probeCover, requestPublic, main } from '../fetch-cover.mjs';
+import { feedBytes, dimensions, metadata, probeCover, requestPublic, main } from '../fetch-cover.mjs';
 
 const one='https://news.acme.com/story', two='https://press.acme.net/release';
 const home1='https://news.acme.com/', home2='https://press.acme.net/';
@@ -44,6 +44,20 @@ function replay(map,trace=[]) {
     return map.get(url);
   };
 }
+
+test('feed decompression only accepts complete public HTML/XML within the same byte limit',()=>{
+  const headers={'content-encoding':'gzip','content-type':'text/html; charset=UTF-8'};
+  const text=Buffer.from('<html>同款含税标价 3999 元</html>');
+  const wire=gzipSync(text);
+  assert.deepEqual(feedBytes(wire,headers),text);
+  assert.deepEqual(feedBytes(text,{}),text);
+  assert.throws(()=>feedBytes(wire.subarray(0,-2),headers));
+  assert.throws(()=>feedBytes(wire,{...headers,'content-type':'image/png'}));
+  assert.throws(()=>feedBytes(wire,{...headers,'content-encoding':'gzip, gzip'}));
+  const large=Buffer.alloc(2097153);
+  assert.throws(()=>feedBytes(gzipSync(large),headers));
+  assert.throws(()=>feedBytes(large,{}));
+});
 
 test('head metadata: relative, escaped, duplicate, comments, scripts, OG priority',()=>{
   assert.deepEqual(metadata('<head>'+tw(k)+'<!--'+og(hp)+'--><script>'+og(hp)+'</script>'+

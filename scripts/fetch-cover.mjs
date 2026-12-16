@@ -4,6 +4,7 @@ import { lookup } from 'node:dns/promises';
 import { readFile, writeFile, rename, rm, lstat } from 'node:fs/promises';
 import { get as httpGet } from 'node:http';
 import { get as httpsGet } from 'node:https';
+import { gunzipSync } from 'node:zlib';
 import { isIP } from 'node:net';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -47,6 +48,20 @@ async function publicAddress(url, signal) {
   return addresses.find(a => a.family === 4) ?? addresses[0];
 }
 
+// Some public catalogues always gzip HTML even after an identity request.
+// Bound both wire and inflated bytes. Do not relax media, code or JSON reads.
+function compressedFeed(kind,method,headers){
+  const enc=(headers['content-encoding']||'').toLowerCase();
+  if(!enc||enc==='identity')return false;
+  if(method==='GET'&&kind==='feed'&&enc==='gzip'&&
+    /^(?:text\/(?:html|xml)|application\/(?:xml|atom\+xml|rss\+xml|xhtml\+xml))(?:;|$)/i.test(headers['content-type']||''))return true;
+  throw Error('响应体不符合大小或编码限制');
+}
+export function feedBytes(bytes,headers){
+  if(!Buffer.isBuffer(bytes)||bytes.length>2*MB)throw Error('响应体过大');
+  return compressedFeed('feed','GET',headers)?gunzipSync(bytes,{maxOutputLength:2*MB}):bytes;
+}
+
 export async function requestPublic(value, kind, { signal: runSignal, method = 'GET' }={}) {
   if (!['GET','HEAD'].includes(method)) throw new Error('只支持 GET 或 HEAD');
   if (kind === 'video' && method !== 'HEAD') throw new Error('视频只允许检查响应头');
@@ -76,7 +91,10 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
           res.destroy();
           return resolve({ status, headers:res.headers, bytes:Buffer.alloc(0) });
         }
-        if (Number(res.headers['content-length']) > limit || !/^(?:identity)?$/i.test(res.headers['content-encoding'] ?? '')) {
+        let compressed;
+        try { compressed=compressedFeed(kind,method,res.headers); }
+        catch(e){ res.destroy();return reject(e); }
+        if (Number(res.headers['content-length']) > limit) {
           res.destroy();
           return reject(new Error('响应体不符合大小或编码限制'));
         }
@@ -88,7 +106,14 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
           else chunks.push(chunk);
         });
         res.on('error', reject);
-        res.on('end', () => resolve({ status, headers: res.headers, bytes: Buffer.concat(chunks) }));
+        res.on('end', () => {
+          try {
+            const bytes=Buffer.concat(chunks);
+            if(!compressed)return resolve({status,headers:res.headers,bytes});
+            const plain=feedBytes(bytes,res.headers);
+            resolve({status,headers:{...res.headers,'content-encoding':'identity','content-length':String(plain.length)},bytes:plain});
+          } catch(e) { reject(e); }
+        });
       });
       request.on('error', reject);
     });
