@@ -110,6 +110,25 @@ async function fixture(t,opts={}){
   return {run,write,read,submit,root,calls,snapshot};
 }
 
+test('只在盘点中识别经同版发布和双语原文核过的中文播放页，补件入口不接受任意语言参数',async t=>{
+  const release='https://github.com/Creator/Demo/releases/tag/v1.0',root='https://creator.github.io/Demo/';
+  const raw='https://raw.githubusercontent.com/Creator/Demo/'+'c'.repeat(40)+'/';
+  const clip={source:'Creator',title:'演示视频',occurredAt:day,url:root+'?lang=zh-CN'};
+  const original={...article,kind:'flash',channel:'flash',launch:true,admittedOn:day,video:clip,
+    sourceUrl:release,eventSourceUrl:release,verifiedSources:[release,clip.url,raw+'README.md',raw+'README.zh-CN.md']};
+  assert.equal(safeLink(clip.url),false);
+  const items=[{}, {admittedOn:undefined},{eventSourceUrl:root},{verifiedSources:[release,clip.url]},
+    {video:{...clip,occurredAt:'2026-12-11'}},{video:{...clip,title:''}},
+    ...[clip.url+'&next=a',root+'?lang=en',clip.url.replace('creator','elsewhere'),clip.url.replace('/Demo/','/Other/')]
+      .map(url=>({video:{...clip,url},verifiedSources:[...original.verifiedSources,url]}))];
+  const articles=items.map((patch,i)=>({...original,...patch,id:'replay-'+i}));
+  const f=await fixture(t,{runtime:{articles,cards:[],classics:[]}});
+  const r=await f.run({write:false});
+  assert.equal(r.summary.missing.video,articles.length-1);
+  assert.ok(!r.items.find(v=>v.id==='replay-0')?.missing.includes('video'));
+  assert.equal(f.calls.length,0);
+});
+
 test('scan both content views, deduplicate mirrored classics, report real missing assets; dry means no writes',async t=>{
   const classic={id:'archive_1961',kind:'classic',name:'Clock',occurredAt:'1961',image:'/images/cards/old.webp',imageStatus:'real',
     imageSourceUrl:'https://www.nasa.gov/photo/档案.jpg?w=1024&h=512'};

@@ -89,6 +89,20 @@ function existingUrl(s){
     return !u.username&&!u.password&&!u.port&&safeLink(u.origin+'/');
   }catch{return false}
 }
+// Inventory only: preserve a published language selector that was verified
+// against the signed-off release. This never broadens repair or fetch URLs.
+function releasedPlayer(x,v){
+  if(x.kind!=='flash'||x.launch!==true||!v||v!==x.video||v.occurredAt!==x.occurredAt||
+    !date(x.admittedOn)||x.admittedOn<x.occurredAt||x.sourceUrl!==x.eventSourceUrl)return false;
+  const release=/^https:\/\/github\.com\/([a-z0-9-]+)\/([a-z0-9][\w.-]{0,95})\/releases\/tag\/[\w.+-]{1,96}$/i.exec(x.sourceUrl);
+  if(!release)return false;
+  const root='https://'+release[1].toLowerCase()+'.github.io/'+release[2]+'/';
+  const evidence=list(x.verifiedSources);
+  if(!safeLink(root)||v.url!==root+'?lang=zh-CN'||!evidence.includes(v.url)||!evidence.includes(x.sourceUrl))return false;
+  const prefix='https://raw.githubusercontent.com/'+release[1]+'/'+release[2]+'/';
+  return evidence.some(u=>typeof u==='string'&&u.startsWith(prefix)&&/^[a-f0-9]{40}\/README\.zh-CN\.md$/.test(u.slice(prefix.length))&&
+    evidence.includes(u.replace(/README\.zh-CN\.md$/,'README.md')));
+}
 const validLink = x => text(x?.name) && existingUrl(x?.url);
 const hasCny = x => mainland(x.chinaPrice) || (x.market==='中国大陆' && mainland(x.price));
 const hasBuy = x => [...list(x.channels),...list(x.purchaseLinks)].some(validLink);
@@ -154,7 +168,7 @@ async function inspect(dir,{x,channel},extra,held){
     need('purchaseLinks',hasBuy(x)||list(extra.purchaseLinks).some(validLink));
   }
   const video=x.video??extra.video;
-  if((extra.launch??x.launch)===true)need('video',safeLink(x.videoUrl)||safeLink(video?.url)&&text(video.title)&&text(video.source)&&date(video.occurredAt));
+  if((extra.launch??x.launch)===true)need('video',safeLink(x.videoUrl)||(safeLink(video?.url)||releasedPlayer(x,video))&&text(video.title)&&text(video.source)&&date(video.occurredAt));
   // A launch is a positive classification, not a universal requirement.
   return {id:x.id,channel,title:x.name||zh?.title||x.title||x.id,missing,...(held?{held:true}:{})};
 }
