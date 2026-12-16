@@ -13,7 +13,7 @@ const stamp=ms=>new Date(ms+28800000).toISOString().slice(0,10);
 // Compare only trusted code/configuration, not the changing commit SHA.
 export async function evidenceVersion(kind){
   if(!Object.hasOwn(minutes,kind))throw Error('unknown kind');
-  const shared=['editorial-cadence','editorial-policy','open-demo','fetch-cover'];
+  const shared=['editorial-cadence','editorial-policy','open-demo','demo-package','fetch-cover'];
   const extra=kind==='scan'?['global-scan','demo-scan','source-fallbacks','product-brief','product-pages']:
     ['rehearse-reserve','stage-reserve','gate-inbox','inbox-validation','merge-inbox',
       'editorial-image','verify-content','product-release','product-image-policy','runner-product-cover'];

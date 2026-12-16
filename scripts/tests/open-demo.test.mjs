@@ -320,3 +320,46 @@ test('only a submitted event or same revision and player leaves the discovery qu
     assert.deepEqual(result.candidates,leads.slice(2));
   }finally{await fs.rm(root,{recursive:true,force:true})}
 });
+test('a browser walkthrough requires a verified export, matching files and consecutive controls',async()=>{
+  const {packagedDemo,verifyPackage}=await import('../demo-package.mjs');
+  const published=(name,type)=>({name,state:'uploaded',created_at:when,updated_at:when,
+    size:53983,digest:'sha256:'+sha.padEnd(64,'a'),content_type:type,
+    browser_download_url:url.replace('/tag/','/download/')+'/'+name});
+  const dist=published('demo-browser.zip','application/zip');
+  const r={...rel,body:'First public release. Download demo-browser.zip and SHA256SUMS.txt. Walkthrough: docs/tour.html. Import, undo and PNG export verified.',
+    assets:[dist,published('SHA256SUMS.txt','text/plain')]};
+  const md='[Walkthrough](docs/tour.html) [input](files/before.svg) [actual export](files/finish.png)';
+  const prove=(m=md,f=dist)=>packagedDemo({...r,assets:[f,r.assets[1]]},m,'files/finish.png',beijing);
+  const proof=prove();
+  assert.equal(proof.type,'worked-export');
+  assert.equal(prove(md.replace('before.svg','../before.svg')),undefined);
+  assert.equal(prove(md,{...dist,digest:''}),undefined);
+  assert.equal(prove(md,{...dist,updated_at:'2026-12-05T00:00:00Z'}),undefined);
+  assert.equal(prove(md,{...dist,browser_download_url:'https://elsewhere.test/demo-browser.zip'}),undefined);
+  const html='<button data-step="0">导入</button><button data-step="1">编辑</button><button data-step="2">导出</button> 真实导出 "before.svg" "finish.png"';
+  const run=(body=html,input='<svg/>',draft={},history=true)=>verifyPackage({...base,content:'图解中导入和导出',...draft},
+    proof,'files/finish.png',async p=>p===proof.path?body:input,async()=>history);
+  assert.equal(await run(),proof.type);
+  await assert.rejects(run(html.replace('"1"','"3"')),/连续/);
+  await assert.rejects(run(html.replace('finish.png','other.png')),/连续/);
+  await assert.rejects(run(html,'<svg><image href="file"/></svg>'),/独立原图/);
+  await assert.rejects(run(html,undefined,{video:{}}),/视频/);
+  await assert.rejects(run(html,undefined,{},false),/首次/);
+});
+test('offline simulator ties the controls and before/after values to the signed release',async()=>{
+  const {packagedDemo,verifyPackage}=await import('../demo-package.mjs');
+  const file='docs/result.png',html={...rel.assets[0],content_type:'text/html',size:54356,
+    digest:'sha256:'+'f'.repeat(64),created_at:when,updated_at:when};
+  const r={...rel,body:'scene.html 交互演示，点「模拟换号」从 A2 变为 C8。',assets:[html]};
+  const md='[下载]('+asset+') [预览](app/preview.html) [data](app/demo-data.js) 模拟「模拟换号」 A2 到 C8 ![C8](docs/result.png)';
+  const proof=packagedDemo(r,md,file,beijing);
+  assert.equal(proof.type,'offline-sample');
+  assert.equal(packagedDemo({...r,prerelease:true},md,file,beijing),undefined);
+  assert.equal(packagedDemo(r,md.replace('到 C8','到 C4'),file,beijing),undefined);
+  const run=(sample,content='模拟换号 A2 到 C8',ui='<button>模拟换号</button>')=>
+    verifyPackage({...base,content},proof,file,async path=>path===proof.sample?sample:ui,async()=>true);
+  assert.equal(await run('模拟换号 A2 C8'),proof.type);
+  await assert.rejects(run('模拟换号 A2 C9'),/示例数据/);
+  await assert.rejects(run('模拟换号 A2 C8','模拟换号 A2 C6'),/示例数据/);
+  await assert.rejects(run('模拟换号 A2 C8',undefined,'<!-- <button>模拟换号</button> -->'),/示例数据/);
+});

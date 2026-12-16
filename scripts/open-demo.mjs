@@ -1,6 +1,7 @@
 // Only public, inert text and HEAD metadata are used. Release notes alone
 // are never proof of a demonstration. Never run an example or fetch a binary.
 import { requestPublic } from './fetch-cover.mjs';
+import {packagedDemo,verifyPackage,textAsset} from './demo-package.mjs';
 export const releaseUrl=/^https:\/\/github\.com\/([a-z0-9-]+\/[\w.-]+)\/releases\/tag\/([\w.+-]{1,96})$/i;
 const shaPattern=/^[a-f0-9]{40}$/;
 const exact=(a,b)=>typeof a==='string'&&a.toLowerCase()===b.toLowerCase();
@@ -345,6 +346,15 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic) {
   if(reported)return verifyReported(x,reported,rel,md,revision,page,request);
   const guide=guidedDemo(rel,md,file);
   if(guide)return verifyGuide(x,guide,api,tag,revision,folder,file,request);
+  const bundle=packagedDemo(rel,md,file,beijing);
+  if(bundle){
+    need(await tagCommit(api,tag,request)===revision,'演示包与版本标签不匹配');
+    const history=async p=>{
+      const rows=await publicJson(api+'/commits?path='+encodeURIComponent(p)+'&sha='+revision+'&per_page=2',request);
+      return Array.isArray(rows)&&rows.length===1&&shaPattern.test(rows[0].sha)&&beijing(rows[0].commit?.committer?.date)===x.occurredAt;
+    };
+    return verifyPackage(x,bundle,file,p=>textAsset(folder+p,request),history);
+  }
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
     need(!x.video,'附件或交互样例不能充当已验证的视频播放器');

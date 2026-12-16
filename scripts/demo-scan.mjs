@@ -2,7 +2,8 @@
 // One repository search per scan, public text only, bounded API budget.
 import {requestPublic} from './fetch-cover.mjs';
 import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie,sourceFilmSize,reportedFilm,guidedDemo} from './open-demo.mjs';
-const guideOf=(rel,md)=>images(md).map(file=>({file,guide:guidedDemo(rel,md,file)})).find(row=>row.guide);
+import {packagedDemo} from './demo-package.mjs';
+const guideOf=(rel,md)=>images(md).map(file=>({file,guide:guidedDemo(rel,md,file)||packagedDemo(rel,md,file,beijing)})).find(row=>row.guide);
 const distinct=x=>[...new Map(x.map(row=>[row.url,row])).values()];
 const danger=/\b(?:pentest\w*|malware|exploit\w*|vulnerability|bypass|phishing|red.team|jailbreak|scraper|unblock|hack\w*|credentials?|payload|reconnaissance|offensive|weapon\w*|rifle|firearm|adult|casino|trading|cryptocurrency|cheat\w*)\b|武器|破解|免登录|绕过|漏洞|色情/i;
 const repoName=/^[a-z0-9-]+\/[a-z0-9][\w.-]{0,95}$/i;
@@ -95,7 +96,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         if(!preview)continue;
         log.readme++;
         log.inspected.push({name:project,updated:p.pushed_at,day});
-        if(!images(preview).length||!/\b(?:demo|example|walkthrough)\b|\.gif\b|\.mp4\b|演示视频/i.test(preview))continue;
+        if(!images(preview).length||!/\b(?:demo|example|walkthrough)\b|\.gif\b|\.mp4\b|(?:交互|图解|实机)演示|演示视频/i.test(preview))continue;
         let rel;
         try {rel=await publicJson(base+'/releases/latest',request)}
         catch(e){
