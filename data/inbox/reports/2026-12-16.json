@@ -39,18 +39,18 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 15,
+      "admitted": 16,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 15,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 34,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     },
     "flash": {
@@ -67,8 +67,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "classic": {
       "label": "精选",
@@ -115,6 +115,7 @@
         "flash-paihuo-script-replay-20261215",
         "flash-pinchscope-radio-width-20261215",
         "flash-stepcoda-dual-difficulty-20261216",
+        "flash-swoop-voice-corrections-20261216",
         "flash-unlisted-request-review-20261216",
         "flash-x-garden-draft-review-20261216",
         "intel-agc-kintone-factory-records-20261215",
@@ -131,6 +132,7 @@
         "startup-amogy-equinix-jurong-20261215",
         "startup-circular-grain-tremi-dbu-20261201",
         "startup-enerkite-ek100-funding-20261214",
+        "startup-farmqa-cnh-fieldops-20261105",
         "startup-hakuou-autofork-series-a-20261216",
         "startup-halter-cattle-series-f-20261215",
         "startup-leacron-leafnow-rice-20261207",
@@ -143,14 +145,11 @@
       "failed": [
         "classic-huygens-titan-descent-20050114",
         "intel-imec-silicon-gan-rf-cell-20261215",
-        "startup-farmqa-cnh-fieldops-20261105",
         "startup-slip-robotics-heavy-loads-20261210"
       ],
-      "untested": [
-        "flash-swoop-voice-corrections-20261216"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-16T07:37:00.638Z",
+    "checkedAt": "2026-12-16T08:02:27.107Z",
     "eligibleIds": [
       "classic-dji-agras-mg-1s-20161124",
       "classic-hatteras-lighthouse-rails-1999",
@@ -187,6 +186,7 @@
       "startup-amogy-equinix-jurong-20261215",
       "startup-circular-grain-tremi-dbu-20261201",
       "startup-enerkite-ek100-funding-20261214",
+      "startup-farmqa-cnh-fieldops-20261105",
       "startup-hakuou-autofork-series-a-20261216",
       "startup-halter-cattle-series-f-20261215",
       "startup-leacron-leafnow-rice-20261207",
@@ -199,7 +199,7 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 65,
+  "uniqueAdmitted": 66,
   "totalAdmitted": 40,
   "lines": {
     "科技": {
@@ -605,8 +605,9 @@
     },
     "startup": {
       "today": {
-        "total": 15,
+        "total": 16,
         "subjects": {
+          "DE": 1,
           "JP": 10,
           "AE": 1,
           "AU": 1,
@@ -619,6 +620,7 @@
           "JP": 10
         },
         "exposed": {
+          "DE": 1,
           "JP": 10,
           "AE": 1,
           "AU": 1,
@@ -634,6 +636,10 @@
             7
           ],
           [
+            "bmwiventures.com",
+            1
+          ],
+          [
             "diraq.com",
             1
           ],
@@ -644,16 +650,13 @@
           [
             "gigaenergy.com",
             1
-          ],
-          [
-            "globenewswire.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 54,
+        "total": 55,
         "subjects": {
+          "DE": 5,
           "JP": 32,
           "AE": 1,
           "AU": 1,
@@ -661,7 +664,6 @@
           "GB": 3,
           "NL": 1,
           "FR": 1,
-          "DE": 4,
           "KR": 1,
           "CH": 4
         },
@@ -672,6 +674,7 @@
           "CH": 2
         },
         "exposed": {
+          "DE": 5,
           "JP": 33,
           "AE": 1,
           "AU": 1,
@@ -679,7 +682,6 @@
           "GB": 3,
           "NL": 1,
           "FR": 1,
-          "DE": 4,
           "KR": 1,
           "CH": 4
         },
@@ -704,15 +706,15 @@
             1
           ],
           [
-            "business.esa.int",
+            "bmwiventures.com",
             1
           ]
         ]
       },
       "next": {
-        "total": 11,
+        "total": 12,
         "subjects": {
-          "US": 2,
+          "US": 3,
           "DE": 2,
           "JP": 6,
           "NZ": 1
@@ -724,13 +726,14 @@
           "JP": 5
         },
         "exposed": {
-          "US": 2,
+          "US": 3,
           "DE": 2,
           "JP": 6,
           "NZ": 1
         },
         "concentrated": [
-          "JP"
+          "JP",
+          "US"
         ],
         "topSources": [
           [
@@ -746,11 +749,11 @@
             1
           ],
           [
-            "hakuou.co.jp",
+            "farmqa.com",
             1
           ],
           [
-            "halterhq.com",
+            "hakuou.co.jp",
             1
           ]
         ]
@@ -772,7 +775,7 @@
   },
   "startup": {
     "since": "2026-12-16",
-    "admitted": 15,
+    "admitted": 16,
     "target": 10
   },
   "candidateIdsToday": 120,
@@ -858,6 +861,7 @@
     "intel-umiaile-saga-seafloor-20261214",
     "intel-vay-austin-remote-delivery-20261214",
     "startup-ashirase-indoorflow-web-20261125",
+    "startup-assemblean-manufacturing-series-a-20261215",
     "startup-aydi-orth-daltex-20261109",
     "startup-diraq-chips-award-20261124",
     "startup-energee-series-b-farm-supply-20261204",
@@ -940,7 +944,8 @@
   "awaitingReleaseIds": [
     "flash-formloop-calendar-replay-20261215",
     "intel-hyderabad-sintered-magnets-20261214",
-    "intel-uk-hydrogen-kilns-har3-20261215"
+    "intel-uk-hydrogen-kilns-har3-20261215",
+    "startup-assemblean-manufacturing-series-a-20261215"
   ],
   "waitingIds": [],
   "heldProducts": [
