@@ -1,0 +1,24 @@
+{
+  "id": "intel-gemini-decision-2-claims-20261215",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "source": "Google DeepMind、TrueStandard、IT之家",
+  "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+  "verifiedSources": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+    "https://truestandard.ai/releases/gemini-decision-2",
+    "https://www.ithome.com/1/042/530.htm"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Outside_Googleplex_in_Mountain_View%2C_California.jpg",
+  "imageCredit": "David Nagle 摄，2017 年 8 月 12 日 Google 山景城总部外景资料照。Wikimedia Commons，CC BY-SA 4.0，裁切转码沿用相同许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3AOutside_Googleplex_in_Mountain_View%2C_California.jpg",
+  "title": "Gemini Decision 2 做题进步了，核对原文为什么会多错七条？",
+  "lead": "Google 在 12 月 15 日发布新版判断模型。TrueStandard 随后拿相同材料重测两代模型，发现考试题、截图判断和逐句查证给出的升级理由并不相同。",
+  "content": "一家编辑部把产品发布稿交给模型，希望它发现文中凭空多出的价格、地区或适用条件。这和让模型从四个选项里选出一道考试题的答案，看起来都只需点一下鼠标。12 月 16 日，TrueStandard 公布的一组对照结果，却显示两类任务对模型变化的反应差别很大。\n\n测试人员先让两代模型回答同一组 600 道考试题。新版答对的比例为 81.8%，上一代为 70.5%。换成查证 108 个英文陈述时，问题会明确写出什么情况算是、什么情况算否。沿用原有问法，上一代判对 107 条，新版判对 100 条。样本里有 56 条得到材料支持，其余 52 条含有问题，有些只额外添加了一个原因、数字或适用范围。\n\n换一批样本，结论又变了。测试者给两个模型分别选用更适合自己的提问方式和判定阈值，再核对 632 条新陈述，两者都判对了 502 条。两组测试所用的材料和设置不同，不能把差距收窄完全归功于改写问题。它们能提醒使用者，已经上线的提示词和阈值也需要随版本一起测。\n\n这和模型的工作方式有关。Google 表示，用户把文本、图片、音视频或 PDF 与预先写好的问题一起交给接口，它会直接为选项返回概率分数。业务系统还要决定多少分可以自动通过，哪些情况必须转给人看。Google AI Studio 已提供相关接口，企业端处于公开预览阶段。厂商标出的输入价是每百万词元 0.10 美元，输出词元不收费。\n\n如果打算用它给中文稿件做初筛，试验时可以保留一组原文，再有意把价格里的起售条件、活动的结束日期和地区限制逐个改掉。先记录哪类错误被放行，再记录多少正确陈述被送回重审。这样得到的工作量估算，比把英文小样本的正确率直接套在中文生产流程上更有用。",
+  "insight": "最值得保留的回归样本，是看起来顺理成章、原文却没说过的那半句话。模型更新后应单列这些漏检，决定哪些字段仍需人工复核。",
+  "gap": "这组英文对照没有给出中文商品价格和适用地区的独立误放率。"
+}
