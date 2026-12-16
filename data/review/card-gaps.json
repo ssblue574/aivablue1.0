@@ -13,7 +13,7 @@
       "sourceUrl": 91,
       "image": 188,
       "imageCredit": 265,
-      "chinaPrice": 156,
+      "chinaPrice": 155,
       "purchaseLinks": 156,
       "brandCountry": 161,
       "features": 161,
@@ -33,7 +33,7 @@
       "stage": 11
     },
     "repairStatus": {
-      "applied": 1,
+      "applied": 2,
       "review": 150,
       "blocked": 0,
       "deferred": 0
@@ -58,7 +58,7 @@
       "withGaps": 47,
       "withCoreGaps": 34,
       "missing": {
-        "chinaPrice": 43,
+        "chinaPrice": 42,
         "purchaseLinks": 30,
         "image": 26,
         "imageSourceUrl": 34,
@@ -1247,8 +1247,7 @@
         "brand",
         "model",
         "brandCountry",
-        "features",
-        "chinaPrice"
+        "features"
       ]
     },
     {
@@ -5805,6 +5804,26 @@
       "evidence": {
         "url": "https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/",
         "quote": "double-tap a window to fill the screen, or flick to tile it into place"
+      }
+    },
+    {
+      "id": "apple-pencil-pro-mx2d3-us",
+      "file": "repairs/apple-pencil-pro-mx2d3-us/20261216-mx2d3ch-price.json",
+      "blob": "2391658593807fc7012d4e0adec75dfe3d910a10",
+      "ref": "7991da4f740e6efc59224e94648a763b17518ee1",
+      "day": "2026-12-16",
+      "status": "applied",
+      "field": "chinaPrice",
+      "evidence": {
+        "url": "https://www.apple.com.cn/shop/product/mx2d3ch/a",
+        "quote": "Apple Pencil Pro RMB 999 添加到购物袋"
+      },
+      "targetHash": "bd20bc093c64914b6d22a28bedd7928814d4e3b6064d99949520c5024ca23c39",
+      "value": {
+        "value": 999,
+        "currency": "CNY",
+        "sourceUrl": "https://www.apple.com.cn/shop/product/mx2d3ch/a",
+        "checkedOn": "2026-12-16"
       }
     },
     {
