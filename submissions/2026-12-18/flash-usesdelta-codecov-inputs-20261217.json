@@ -1,0 +1,28 @@
+{
+  "id": "flash-usesdelta-codecov-inputs-20261217",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "UsesDelta v0.1.0 软件发布与 Codecov 升级检查交互演示",
+  "occurredAt": "2026-12-17",
+  "source": "Xiexie-zi · UsesDelta",
+  "sourceUrl": "https://github.com/Xiexie-zi/usesdelta/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/Xiexie-zi/usesdelta/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/Xiexie-zi/usesdelta/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/Xiexie-zi/usesdelta/15659d10c07d5c99b64c77d0ae65c1492ebf0eb8/README.md",
+    "https://raw.githubusercontent.com/Xiexie-zi/usesdelta/15659d10c07d5c99b64c77d0ae65c1492ebf0eb8/README.zh-CN.md",
+    "https://raw.githubusercontent.com/Xiexie-zi/usesdelta/15659d10c07d5c99b64c77d0ae65c1492ebf0eb8/docs/case-study.md",
+    "https://raw.githubusercontent.com/Xiexie-zi/usesdelta/15659d10c07d5c99b64c77d0ae65c1492ebf0eb8/src/examples.mjs"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/Xiexie-zi/usesdelta/15659d10c07d5c99b64c77d0ae65c1492ebf0eb8/docs/preview.png",
+  "imageCredit": "© 2026 UsesDelta contributors，UsesDelta v0.1.0 内置 Codecov 示例的版本对比界面截图，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/Xiexie-zi/usesdelta/15659d10c07d5c99b64c77d0ae65c1492ebf0eb8/LICENSE",
+  "title": "UsesDelta 公开演示 GitHub Actions 升级检查，点击行号定位失效参数",
+  "lead": "北京时间 12 月 17 日，开发者 Xiexie-zi 发布开源软件 UsesDelta v0.1.0，用可离线操作的示例演示如何找出工作流里仍在使用的旧参数。",
+  "content": "下载发布页上的 UsesDelta.html，用现代浏览器打开，右上角可切换至简体中文。内置示例对比了 Codecov 组件从 v3.1.6 升至 v4.0.1 前后的输入声明。新版已移除 gcov 和 gcov_include，示例工作流却还在传入这两个参数。点击报告中的 coverage.yml:10 就能定位到 gcov 所在行。删掉这一行再比较，受影响的参数从两项减到一项，剩下的是设置源码目录的 gcov_include。\n\n浏览器版无需安装，断网也能试用内置示例。联网后可以粘贴公开的 GitHub 拉取请求链接，私有文件则可选择本地 YAML 模式。工具只核对声明和常见的静态引用，对动态表达式、文件改名等情况覆盖有限，无法预测整条工作流能否运行成功。",
+  "insight": "维护者可以先从自家工作流实际使用的参数查起。作者用固定版本复查 DDNet 的一次升级时发现，上游移除了 17 个输入项，下游只用到其中两项，却分散在六处。按参数分组、逐行定位，有助于避免只改第一处就漏掉其余调用。"
+}
