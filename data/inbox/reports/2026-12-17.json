@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 14,
+      "admitted": 17,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 14,
+      "pendingRelease": 17,
       "openTopics": 0,
       "nextDayDrafts": 3,
       "reserveGap": 7,
@@ -118,7 +118,7 @@
   "publication": {
     "nextCheck": "2026-12-17T09:00:00+08:00",
     "threshold": 10,
-    "pending": 74,
+    "pending": 77,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -127,8 +127,8 @@
     },
     "targetDay": "2026-12-17"
   },
-  "uniqueAdmitted": 59,
-  "totalAdmitted": 29,
+  "uniqueAdmitted": 62,
+  "totalAdmitted": 32,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -146,7 +146,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 14,
+      "admitted": 17,
       "waiting": 0,
       "reference": 10
     },
@@ -332,15 +332,17 @@
     },
     "intel": {
       "today": {
-        "total": 14,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "NL": 1,
           "JP": 6,
           "AU": 1
         },
         "exposed": {
+          "NL": 1,
           "JP": 6,
           "AU": 1
         },
@@ -371,16 +373,16 @@
         ]
       },
       "lastSevenDays": {
-        "total": 77,
+        "total": 80,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "NL": 3,
           "JP": 27,
           "AU": 2,
           "IN": 2,
           "GB": 1,
-          "NL": 2,
           "CN": 4,
           "KR": 1,
           "CA": 2,
@@ -389,11 +391,11 @@
           "CH": 2
         },
         "exposed": {
+          "NL": 3,
           "JP": 27,
           "AU": 2,
           "IN": 2,
           "GB": 1,
-          "NL": 2,
           "CN": 4,
           "KR": 1,
           "CA": 2,
@@ -630,6 +632,7 @@
     "flash-x-garden-draft-review-20261216",
     "intel-agc-kintone-factory-records-20261215",
     "intel-australia-humid-heat-trends-20261215",
+    "intel-cornell-crystal-gp-tc-20261216",
     "intel-fastdesk-erp-retest-20261215",
     "intel-gemini-decision-2-claims-20261215",
     "intel-imec-high-na-curved-metal-20261214",
@@ -638,7 +641,9 @@
     "intel-nasa-muse-spectrograph-focus-20261215",
     "intel-nvidia-nemotron-35-decision-20261215",
     "intel-osaka-sif-perovskite-facade-20261215",
+    "intel-rotterdam-zoo-water-sensors-20261216",
     "intel-salzgitter-syngas-pilot-20261215",
+    "intel-soft-robot-gripper-codesign-20261216",
     "intel-striemo-shiraishi-picking-20261215",
     "intel-umc-silicon-box-panel-interposer-20261216",
     "intel-yorii-catl-grid-storage-20261215",
@@ -692,6 +697,7 @@
     "flash-x-garden-draft-review-20261216",
     "intel-agc-kintone-factory-records-20261215",
     "intel-australia-humid-heat-trends-20261215",
+    "intel-cornell-crystal-gp-tc-20261216",
     "intel-fastdesk-erp-retest-20261215",
     "intel-gemini-decision-2-claims-20261215",
     "intel-imec-high-na-curved-metal-20261214",
@@ -700,7 +706,9 @@
     "intel-nasa-muse-spectrograph-focus-20261215",
     "intel-nvidia-nemotron-35-decision-20261215",
     "intel-osaka-sif-perovskite-facade-20261215",
+    "intel-rotterdam-zoo-water-sensors-20261216",
     "intel-salzgitter-syngas-pilot-20261215",
+    "intel-soft-robot-gripper-codesign-20261216",
     "intel-striemo-shiraishi-picking-20261215",
     "intel-umc-silicon-box-panel-interposer-20261216",
     "intel-yorii-catl-grid-storage-20261215",

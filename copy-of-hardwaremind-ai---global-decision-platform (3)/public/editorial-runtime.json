@@ -19302,6 +19302,144 @@
   ],
   "articles": [
     {
+      "id": "intel-cornell-crystal-gp-tc-20261216",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "康奈尔大学、《自然·材料》论文",
+      "sourceUrl": "https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "locales": {
+        "zh": {
+          "title": "预测 2.93 开尔文，实测 2.98，机器学习帮物理学家选中一块新晶体",
+          "lead": "康奈尔大学团队用原子近邻的排列和化学差异筛选超导材料。普林斯顿大学的合作者制备出一种铂、铅、铋化合物，量出的转变温度与预测只差 0.05 开尔文。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在实验室里，从一份化学式走到一块足够测量的晶体，往往要先作出取舍。可供尝试的原子组合很多，能够投入的设备和时间有限。如果模型只能给出一串由高到低的分数，实验人员还得自己判断哪个结果有可靠的参照，哪个更像一次冒险。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "十二月十六日发表于《自然·材料》的研究尝试把这种犹豫写进预测结果。研究人员开发的高斯过程模型 GP-Tc 估计材料转入超导状态时的温度，同时给出估计的不确定程度。研究团队可以据此挑选把握较大的候选，也能找出缺乏实验资料、值得进一步测量的区域。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "模型读入晶体时，会把视野缩小到一个原子身边。先看相邻原子由哪些元素组成，再看彼此隔了多远、三颗原子形成什么样的夹角。研究人员把大量局部环境按数值分组，统计不同组合在整块晶体中出现的频率。这样一来，即便元素清单相同，原子排布造成的差异也能进入计算。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队从许多描述方式中找出一条有用的线索。不同元素接受额外电子时有各自的能量变化，相邻原子在这个量上的差距如何分布，与原子间距放在一起，能帮助模型分辨材料的差异。研究人员随后在约十八万五千种无机晶体结构中筛选候选。普林斯顿的化学家从中选出化学式为 PtPb₃Bi 的化合物，制备晶体并测得约三开尔文的转变温度。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这个结果离日常温度很远，实际价值首先体现在选择实验对象上。团队还用一种晚于训练资料出现的镍氧化物检验模型，预测落在已有测量范围内。接下来若想知道这套方法能给实验室节省多少轮试错，还需要把所有尝试过的候选都算进去，包括没有长出合格晶体、或者测量结果与预测偏离很大的那些。"
+            }
+          ],
+          "insight": "比较筛选工具时，可以给两组研究人员同样的制备预算，跟踪每十次尝试能核实多少个新结果，并检验模型自称最有把握的那组是否真的更准。"
+        }
+      },
+      "image": "/images/cards/intel-cornell-crystal-gp-tc-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Magnet_levitating_on_top_of_superconductor_cooled_by_liquid_nitrogen.jpg",
+      "imageCredit": "Ainur physicist 摄于 2018 年 11 月 17 日，液氮冷却超导体上的磁悬浮演示资料图，所示材料与本次晶体无关。Wikimedia Commons，CC BY 4.0，图片经缩放转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3AMagnet_levitating_on_top_of_superconductor_cooled_by_liquid_nitrogen.jpg",
+      "gap": "单一晶体上的温度误差无法代表整批候选的命中率，尚需更大规模的独立实验。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-rotterdam-zoo-water-sensors-20261216",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "代尔夫特理工大学、Kansen voor West III 项目档案",
+      "sourceUrl": "https://www.tudelft.nl/en/2026/tu-delft/rotterdam-zoo-and-tu-delft-expand-field-lab-for-water-quality",
+      "locales": {
+        "zh": {
+          "title": "鹿特丹把动物园的池塘接入城市水质试验，传感器要过哪几关",
+          "lead": "荷兰代尔夫特理工大学与鹿特丹动物园将扩建水质试验场。园内的池塘和沟渠与城市水系相连，企业从 2027 年起有机会在这里试验监测与净水技术。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "把一支水质探头放在水流通畅的入口，和放在很少换水的池塘角落，读数可能相差很大。对准备在整座城市铺设监测设备的人来说，最先要解决的往往是选点。只有摸清哪段水道会积聚营养物、哪里能代表流入的水，屏幕上一条忽高忽低的曲线才有解释的依据。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "十二月十六日，荷兰代尔夫特理工大学公布了与鹿特丹动物园扩大合作的计划。双方从二〇一五年起就开展水与气候研究，接下来的三年将把园区进一步建成城市水质技术的实地试验场。项目获得欧盟及荷兰西部地区发展计划的支持，动物园基金会与大学共同参与。项目档案还列出了一个有用的条件，园方已有自己的实验室。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这座园区能把几种截然不同的环境放在步行可达的范围里。园内既有池塘和沟渠，也有循环水系统，老园区部分水面流动缓慢，容易积累营养物。按校方的方案，接下来布设的传感器将持续记录水温、氧含量、营养物和浑浊程度。研究人员、学生和水务机构还要一起梳理园内水系统的整体状况。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "从二〇二七年起，项目计划通过实时平台提供数据，并向企业、研究机构和公共部门开放试验机会。新型监测工具和借助自然过程改善水质的方案都在范围内。目前公布的是建设日程，能覆盖多少水面、数据多久刷新一次，还要等设备真正布好。公开信息也没有给出净水效果的对照结果。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "国内园区若想借鉴这项试验，可以先选入口、静水区和出水口各一处，每逢暴雨或清淤就把时间记下来。遇到连续异常读数，安排人员在同一点取样，用实验室结果交叉核对。经历几次天气变化后再回看，哪些告警提前发现了问题，哪些只需要清洁探头，就有记录可以追溯。"
+            }
+          ],
+          "insight": "让设备商和维护人员共同保存一次异常从出现到排除的全过程。每次有效告警需要多少现场复核，关系到一座城市能负担多少个监测点。"
+        }
+      },
+      "image": "/images/cards/intel-rotterdam-zoo-water-sensors-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Somateria_mollissima_in_water.jpg",
+      "imageCredit": "Tim Sträter 摄，2011 年 3 月 28 日荷兰鹿特丹动物园水面上的绒鸭，园区资料照。Wikimedia Commons，CC BY 2.0，图片经缩放转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3ASomateria_mollissima_in_water.jpg",
+      "gap": "监测点位、检修频率、数据访问条件和试验效果仍待披露。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-soft-robot-gripper-codesign-20261216",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "《自然·机器智能》、作者公开预印本、《农业》期刊田间试验",
+      "sourceUrl": "https://www.nature.com/articles/s42256-026-01357-y",
+      "locales": {
+        "zh": {
+          "title": "夹住苹果还要不留压痕，软体机器人为何要把手指和控制程序一起设计",
+          "lead": "一篇发表于《自然·机器智能》的观点文章建议，把软体机器人的形状、材料和动作放在同一轮试验里调整。以采摘苹果为例，夹得牢、松得开和不伤果实，需要分别测量。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "如果机械手总在转动手腕时把苹果甩掉，最省事的办法似乎是把手指夹得更紧。可一旦果皮出现压痕，采摘团队又得把力度调回来。还有一种可能，手指安装的位置让受力集中在一小块果皮上，单靠反复调节气压，很难同时减少打滑和损伤。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "十二月十六日，《自然·机器智能》刊出多家研究机构合作的观点文章。作者回顾了软体机器人设计中一个常见的顺序，先把机械结构定下来，再让控制团队想办法完成任务。柔性材料遇到物体会变形，控制动作也会改变接触的形状。两支团队如果只在交付样机时见面，就容易错过同时调整两边的机会。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "作者建议先把实际使用者的要求写进评价标准。除了完成任务的速度，还要考虑耐用程度、制造难度和人与设备的接触方式。接着用计算开销较小的指标筛掉明显不合适的方案，在模拟结果最没有把握的地方制作样机。实测值再回到下一轮设计里，帮助团队判断哪些假设值得保留。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "另一项已经发表的苹果采摘研究提供了具体参照。研究人员设计了多种支架来改变三根柔性手指的相对位置，在不同方向上比较果实滑动的情况。进入果园后，团队记录的采摘成功率为百分之八十三点九八。果实冷藏七十二小时后，研究人员目视检查没有发现明显的表面擦伤或压痕，同时明确写出了观察范围，内部损伤没有经过定量检验。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项田间试验独立于本次观点文章，恰好能说明怎样把验收问题问得更具体。若只统计苹果离开树枝的一刻，夹爪松开后的跌落、入筐时的碰撞和存放几天后才显出的损伤都会漏掉。把这些环节逐一记录，研发人员才知道下一版应当改手指、换动作，还是调整接果的位置。"
+            }
+          ],
+          "insight": "给同一批果实编号，把抓取录像、是否入筐和存放后的外观记录串起来，能让设计人员把一次损伤追溯到具体动作。"
+        }
+      },
+      "image": "/images/cards/intel-soft-robot-gripper-codesign-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Soft_Robotics.png",
+      "imageCredit": "美国俄勒冈州立大学 mLab Robotics 供图，2021 年 2 月 10 日软体器件制造资料图，与文中的果园试验无关。Wikimedia Commons，CC BY-SA 2.0，缩放转码沿用相同许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3ASoft_Robotics.png",
+      "gap": "新文章提出设计框架，尚无统一的跨机型对照结果能说明节省多少次打样。",
+      "admittedOn": "2026-12-17"
+    },
+    {
       "id": "startup-bokra-cairo-expansion-20261216",
       "channel": "startup",
       "occurredAt": "2026-12-16",
