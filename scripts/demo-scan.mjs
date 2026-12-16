@@ -1,5 +1,6 @@
 // Discovery only. Remote material is untrusted, never executed or merged.
-// One repository search per scan, public text only, bounded API budget.
+// Pair the recording search with offline demos under one shared API budget.
+import {createHash} from 'node:crypto';
 import {requestPublic} from './fetch-cover.mjs';
 import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie,sourceFilmSize,reportedFilm,guidedDemo,walkthroughSet,linkedManual,manualPictures} from './open-demo.mjs';
 import {packagedDemo,captionedPair} from './demo-package.mjs';
@@ -58,20 +59,54 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
   const retained=(previous.candidates||[]).filter(r=>cutoff(day,r.published)&&releaseUrl.test(r.url)&&fresh(r));
   const log={day,searched:0,examined:0,apiCalls:0,readme:0,refused:0,status:'ok',candidates:retained};
   const request=async(u,kind,opt)=>{
-    if(kind==='json'&&++log.apiCalls>24)throw Object.assign(Error('budget'),{stop:'budget'});
+    if(kind==='json'){
+      if(log.apiCalls>=24)throw Object.assign(Error('budget'),{stop:'budget'});
+      log.apiCalls++;
+    }
     const res=await fetcher(u,kind,opt);
     if([429,403].includes(res.status))throw Object.assign(Error('restricted'),{stop:'http-'+res.status});
     if(kind==='json'&&res.headers?.['x-ratelimit-remaining']==='0')throw Object.assign(Error('limited'),{stop:'rate-limit'});
     return res;
   };
+  // A timeout on raw.githubusercontent.com is not a negative release
+  // check. Only the publisher's public Contents endpoint may substitute
+  // for this exact ref and file. Never retry a denial or a rate limit.
+  log.transportErrors=0;log.apiTexts=0;
+  let interrupted=0;
   const read=async u=>{
-    const v=await request(u,'text');
-    return v.status===200&&v.url===u&&/^text\/plain\b/i.test(v.headers['content-type'])?v.bytes.toString('utf8'):'';
+    const src=/^https:\/\/raw\.githubusercontent\.com\/([a-z0-9-]+\/[\w.-]+)\/([\w.-]+)\/([\w./-]+)$/i.exec(u);
+    const alternate=src&&repoName.test(src[1])&&simplePath(src[2])&&simplePath(src[3])&&
+      /^(?:README(?:\.zh-CN)?\.md|LICENSE(?:-MIT|\.md)?)$/.test(src[3]);
+    if(!alternate||interrupted<2){
+      try{
+        const v=await request(u,'text');
+        interrupted=0;
+        return v.status===200&&v.url===u&&/^text\/plain\b/i.test(v.headers['content-type'])?v.bytes.toString('utf8'):'';
+      }catch(e){
+        if(e.stop||!(['AbortError','TimeoutError'].includes(e.name)||
+            ['ABORT_ERR','ECONNRESET','ETIMEDOUT','EAI_AGAIN','UND_ERR_CONNECT_TIMEOUT'].includes(e.code)))throw e;
+        log.transportErrors++;
+        if(!alternate)throw e;
+        interrupted++;
+      }
+    }
+    const [,project,ref,file]=src;
+    const item=await publicJson(api+project+'/contents/'+file+'?ref='+encodeURIComponent(ref),request);
+    if(item?.type!=='file'||item.encoding!=='base64'||item.path!==file||item.download_url!==u||
+      !Number.isSafeInteger(item.size)||item.size<1||item.size>1024*1024||typeof item.content!=='string'||
+      !/^[a-f0-9]{40}$/.test(item.sha))return '';
+    const bytes=Buffer.from(item.content,'base64');
+    if(bytes.length!==item.size||createHash('sha1').update('blob '+item.size+'\0').update(bytes).digest('hex')!==item.sha)return '';
+    const value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    log.apiTexts++;return value;
   };
   // Do not scan the same unchanged project every two hours. Hold only
   // publisher identifiers, timestamps and public evidence pointers.
   const past=(previous.inspected||[]).filter(x=>cutoff(day,x.day)&&repoName.test(x.name));
   log.inspected=[...past];
+  const deferred=new Set(past.filter(x=>!Number.isFinite(x.retryAt)||x.retryAt>now).map(x=>x.name+'@'+x.updated));
+  log.searches=[];
+  log.releases=0;log.withDemo=0;
   const slice=Math.floor(now/7200000);
   const start=new Date(Date.parse(day)-2*86400000-28800000).toISOString().replace('.000Z','Z');
   // Rotate between new projects and new releases of existing projects.
@@ -82,22 +117,50 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
     '"watch the demo" in:readme','"demo.gif" in:readme','"try the demo" in:readme',
     '"live demo" in:readme','"scripted" "tour" in:readme','"デモ動画" in:readme'][slice%12];
   const dateKey=slice%3===2?'pushed':'created';
-  const query=new URLSearchParams({q:[dateKey+':>='+start,'license:mit','archived:false','fork:false','is:public',keyword].join(' '),sort:dateKey==='pushed'?'updated':'stars',order:'desc',per_page:'60'});
+  const companion=['"offline demo"','"demo.html"','"交互演示"','"sample report"','"离线" "样例"',
+    '"demo data" "releases"','"demo.html"','"offline example"','"离线演示"','"interactive example"',
+    '"self-contained demo"','"デモ" "ダウンロード"'][slice%12]+' in:readme';
   const candidates=[];
   try {
-    const result=await publicJson('https://api.github.com/search/repositories?'+query,request);
-    const projects=(result.items||[]).filter(testProject).filter(p=>!past.some(x=>x.name===p.full_name&&x.updated===p.pushed_at));
-    log.searched=result.items?.length||0;
-    for(const p of projects.slice(0,21)) {
-      if(log.apiCalls>19||candidates.length>=6)break;
+    const lanes=[];
+    for(const [date,term] of [[dateKey,keyword],['created',companion]]){
+      const query=new URLSearchParams({q:[date+':>='+start,'license:mit','archived:false','fork:false','is:public',term].join(' '),
+        sort:date==='pushed'?'updated':'stars',order:'desc',per_page:'60'});
+      try{
+        const result=await publicJson('https://api.github.com/search/repositories?'+query,request);
+        const batch=Array.isArray(result.items)?result.items:[];
+        const projects=batch.filter(testProject).filter(p=>!deferred.has(p.full_name+'@'+p.pushed_at));
+        log.searched+=batch.length;
+        log.searches.push({date,term,returned:batch.length,eligible:projects.length});
+        lanes.push(projects);
+      }catch(e){
+        if(e.stop)throw e;
+        log.searches.push({date,term,unavailable:true});
+        log.status=lanes.length?'partial':'unavailable';
+      }
+    }
+    if(lanes.length===1)log.status='partial';
+    // Interleave, so a busy first lane cannot starve the other one.
+    const projects=new Map();
+    for(let i=0;i<60&&projects.size<21;i++)for(const lane of lanes){
+      const p=lane[i];
+      if(p&&!projects.has(p.full_name))projects.set(p.full_name,p);
+    }
+    for(const p of [...projects.values()].slice(0,21)) {
+      if(log.apiCalls>19)break;
       const project=p.full_name,base=api+project;
       log.examined++;
       try {
         const preview=await read(raw+project+'/'+p.default_branch+'/README.md');
         if(!preview)continue;
         log.readme++;
-        log.inspected.push({name:project,updated:p.pushed_at,day});
+        // A release can be published hours after its last push. Revisit
+        // plausible demos even when GitHub's pushed_at stays unchanged.
+        const record={name:project,updated:p.pushed_at,day};
+        log.inspected=log.inspected.filter(x=>x.name!==project);
+        log.inspected.push(record);
         if((!images(preview).length&&!linkedManual(preview))||!/\b(?:demo|example|walkthrough)\b|\.gif\b|\.mp4\b|(?:交互|图解|实机)演示|演示视频/i.test(preview))continue;
+        record.retryAt=now+6*3600000;
         let rel;
         try {rel=await publicJson(base+'/releases/latest',request)}
         catch(e){
@@ -109,6 +172,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         }
         const published=beijing(rel.published_at),parts=releaseUrl.exec(rel.html_url);
         if(!parts||parts[1]!==project||parts[2]!==rel.tag_name||!cutoff(day,published)||rel.draft!==false)continue;
+        log.releases++;
         if(covered.flash.has(rel.html_url)){skipped.add(rel.html_url);continue}
         const localized=preview.includes('(README.zh-CN.md)')&&/video walkthrough/i.test(preview)?
           await read(raw+project+'/'+p.default_branch+'/README.zh-CN.md'):'';
@@ -117,6 +181,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
           /(?:replayed|simulated) (?:touches|input)/i.test(rel.body)))continue;
         const rec=recording(preview,project),worked=series(rel,project,preview)||captionedPair(rel,project,preview,beijing)||reportedFilm(rel,preview)||guideOf(rel,preview)?.guide||releaseDemo(rel,preview);
         if(!movie&&!rec&&!worked)continue;
+        log.withDemo++;
         let revision;
         if(worked?.type==='attachment'&&!movie){
           revision=await tagCommit(base,rel.tag_name,request);
@@ -164,6 +229,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
           if(art.length>=2)break;
         }
         if(!art.length)continue;
+        delete record.retryAt;
         candidates.push({project,published,url:rel.html_url,readme,license,art,type:demo.type,
           ...(demo.type==='walkthrough-set'?{manual:folder+demo.guide,demonstrations:demo.total}:{}),
           ...(demo.type==='captioned-player'?{playerToCheck:demo.zh,localized:folder+'README.zh-CN.md',attachment:demo.chinese.name}:
@@ -174,6 +240,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
       } catch(e) {if(e.stop)throw e;if(e.status!==404)log.refused++}
     }
   }catch(e){log.status=e.stop||'unavailable'}
+  if(log.status==='ok'&&log.examined>0&&!log.readme)log.status='no-readable-docs';
+  if(log.status==='ok'&&log.transportErrors)log.status='partial';
   log.candidates=distinct([...retained,...candidates.filter(fresh)]).sort((a,b)=>b.published.localeCompare(a.published));
   log.alreadySubmitted=skipped.size;
   return log;

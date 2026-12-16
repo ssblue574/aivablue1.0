@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {beijing,checkOpenDemo,releaseDemo,recording,sourceFilmSize} from '../open-demo.mjs';
 import {images,scanDemos,testProject} from '../demo-scan.mjs';
@@ -301,11 +302,52 @@ test('discovery alternates freshly created projects and recent updates without e
     return {url:u,status:200,headers:{'content-type':'application/json'},bytes:Buffer.from('{"items":[]}')};
   };
   for(let i=0;i<8;i++)await scanDemos('2026-12-15',{},search,7200000*i);
-  assert.equal(queries.length,8);
+  assert.equal(queries.length,16);
+  assert.ok(queries.some(q=>q.includes('offline demo')));
+  assert.ok(queries.some(q=>q.includes('demo.html')));
   assert.ok(queries.some(q=>q.includes('pushed:>=')));
   assert.ok(queries.some(q=>q.includes('created:>=')&&!q.includes('stars:')));
   assert.ok(queries.some(q=>q.includes('演示视频')));
   assert.ok(queries.every(q=>q.includes('license:mit')&&q.includes('is:public')));
+});
+test('rotate two searches fairly under the public budget and recheck late releases without a push',async()=>{
+  const data=(url,obj,status=200)=>({status,url,headers:{'content-type':'application/json'},bytes:Buffer.from(JSON.stringify(obj))});
+  const start=7200000*10,seen=[],first=Array.from({length:50},(_,i)=>({...item,full_name:'first/tool'+i}));
+  let late=false,queries=0;
+  const get=async(url,kind)=>{
+    if(url.includes('/search/'))return data(url,{items:++queries%2===0?[first[0],item]:first});
+    if(kind==='text'&&url.endsWith('README.md')){
+      seen.push(url);
+      return {url,status:200,headers:{'content-type':'text/plain'},bytes:Buffer.from(img+'Example: Drag the slider.')};
+    }
+    if(url.includes('/releases/latest'))return late&&url.includes(item.full_name)?data(url,rel):data(url,{},404);
+    if(kind==='image')return {status:200,url,headers:{'content-type':'image/png','content-length':'12345'}};
+    if(kind==='json')return data(url,{object:{type:'commit',sha}});
+    return {status:200,url,headers:{'content-type':'text/plain'},bytes:Buffer.from(license)};
+  };
+  const before=await scanDemos('2026-12-15',{},get,start);
+  assert.equal(before.searches.length,2);
+  assert.ok(before.apiCalls<=24&&before.examined<=21);
+  assert.equal(new Set(seen).size,seen.length);
+  assert.equal(seen.filter(u=>u.includes(item.full_name)).length,1);
+  assert.ok(seen.findIndex(u=>u.includes(item.full_name))<4);
+  assert.equal(before.candidates.length,0);
+  late=true;
+  const after=await scanDemos('2026-12-15',before,get,start+6*3600000);
+  assert.equal(after.candidates.length,1);
+  assert.equal(after.inspected.filter(p=>p.name===item.full_name).length,1);
+  assert.equal(after.candidates[0].url,rel.html_url);
+  assert.ok(after.apiCalls<=24&&after.examined<=21);
+});
+test('a failed companion search keeps the other lane, a denied request ends all collection',async()=>{
+  let n=0;
+  const one=await scanDemos('2026-12-15',{},async u=>({status:++n===2?503:200,url:u,headers:{'content-type':'application/json'},bytes:Buffer.from('{"items":[]}')}));
+  assert.equal(one.status,'partial');
+  assert.equal(one.searches.length,2);
+  assert.equal(one.searches[1].unavailable,true);
+  const stopped=await scanDemos('2026-12-15',{},async url=>({url,status:403,headers:{}}));
+  assert.equal(stopped.status,'http-403');
+  assert.equal(stopped.apiCalls,1);
 });
 test('discovery only visits public projects and keeps evidence, never untrusted copy',async()=>{
   assert.equal(testProject({...item,description:'Malware demos'}),false);
@@ -441,4 +483,53 @@ test('localized player needs original tag, captions, both digests, selector, liv
   await assert.rejects(run({js:'another.js'}),/切换/);
   await assert.rejects(run({target:en}),/双语/);
   await assert.rejects(run({info:{...player,clips:[]}}),/双语/);
+});
+test('discovery switches only on interruption, reading exact publisher text with a Git blob checksum',async()=>{
+  const run=async (mutation={},mode='timeout')=>{
+    const calls=[];
+    const request=async (u,kind)=>{
+      const json=value=>({url:u,status:200,headers:{'content-type':'application/json'},bytes:Buffer.from(JSON.stringify(value))});
+      if(u.includes('/search/'))return json({items:[item,item]});
+      if(kind==='text'){
+        if(mode==='blocked')return {url:u,status:403,headers:{}};
+        if(mode==='missing')return {url:u,status:404,headers:{}};
+        throw Object.assign(Error('connection closed'),{code:'ECONNRESET'});
+      }
+      calls.push(u);
+      const body=Buffer.from('Non-demo project');
+      return json({type:'file',path:'README.md',size:body.length,encoding:'base64',content:body.toString('base64'),
+        sha:createHash('sha1').update('blob '+body.length+'\0').update(body).digest('hex'),
+        download_url:'https://raw.githubusercontent.com/author/instrument/main/README.md',...mutation});
+    };
+    return [await scanDemos('2026-12-15',{},request),calls];
+  };
+  const [good,calls]=await run();
+  assert.equal(good.readme,1);
+  assert.equal(good.transportErrors,1);
+  assert.equal(good.apiTexts,1);
+  assert.equal(good.status,'partial');
+  assert.deepEqual(calls,['https://api.github.com/repos/author/instrument/contents/README.md?ref=main']);
+  for(const changed of [{type:'symlink'},{size:99},{path:'other'},{sha:'0'.repeat(40)},
+    {download_url:'https://raw.githubusercontent.com/author/instrument/other/README.md'}]){
+    const [bad]=await run(changed);
+    assert.equal(bad.readme,0);
+    assert.equal(bad.status,'no-readable-docs');
+  }
+  for(const mode of ['blocked','missing']){
+    const [stopped,extra]=await run({},mode);
+    assert.equal(stopped.status,mode==='blocked'?'http-403':'no-readable-docs');
+    assert.equal(extra.length,0);
+  }
+});
+test('a raw transport failure cannot exceed the shared 24-call discovery limit',async()=>{
+  let json=0,timeouts=0;
+  const result=await scanDemos('2026-12-15',{},async(url,kind)=>{
+    if(kind==='text'){timeouts++;throw Object.assign(Error('timeout'),{name:'AbortError'})}
+    json++;
+    const projects=Array.from({length:40},(_,i)=>({...item,full_name:'maker/demo'+i}));
+    return {status:200,url,headers:{'content-type':'application/json'},bytes:Buffer.from(JSON.stringify({items:projects}))};
+  });
+  assert.equal(timeouts,2);
+  assert.ok(json<=24&&result.apiCalls===json&&result.examined<=21);
+  assert.equal(result.status,'no-readable-docs');
 });
