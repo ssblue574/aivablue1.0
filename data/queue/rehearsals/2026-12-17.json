@@ -10,12 +10,12 @@
       "passed": 10
     },
     "startup": {
-      "eligible": 11,
+      "eligible": 12,
       "passed": 11
     },
     "flash": {
-      "eligible": 0,
-      "passed": 0
+      "eligible": 1,
+      "passed": 1
     },
     "classic": {
       "eligible": 8,
@@ -24,6 +24,7 @@
   },
   "hashes": {
     "classic-hatteras-lighthouse-rails-1999": "ccc6a07391817627db8b863e5293b1f9b9c5885fe005ddf5214d3480aa623d22",
+    "flash-jinbay-survey-coordinate-check-20261216": "1b9b5a4c97541b388da65eda86f18e3c0a81a351ac404fd35881682478f7460c",
     "intel-agc-kintone-factory-records-20261215": "5c2eca35cad8312996b9f955868ae5255e8a22215080ad87d76ff03e62a8f493",
     "startup-amogy-equinix-jurong-20261215": "b1772bfe196565fbdeed9eec11f0b186fff4f9c9b808752329b6839bfd3dfdc8",
     "classic-huygens-titan-descent-20050114": "2353d35d5d59462de2d6a4999eeba1507f4d6d7b6cdadb3d69101080db0ae57f",
@@ -52,7 +53,8 @@
     "intel-striemo-shiraishi-picking-20261215": "047f206c8dbd91fdf1e7ac1984711c679a94b72c0366ac8f74ddcca6502521ff",
     "startup-polipoli-policy-ai-series-b-20261208": "3ec693eed978981de7f0a5040aedce4c6d8a95aeb1895b1f5377673b8af9cd40",
     "intel-yorii-catl-grid-storage-20261215": "2a768a47904e561725add7313f1dcffafb7ddd4c1460d1a7e9ffd6ef1447d43a",
-    "startup-rlwrld-dexbench-seoul-20261109": "a435ae78a7cdc46bdc10602ba5bf7a7b9449faeb8ff20eb6d4a432274ddeec9c"
+    "startup-rlwrld-dexbench-seoul-20261109": "a435ae78a7cdc46bdc10602ba5bf7a7b9449faeb8ff20eb6d4a432274ddeec9c",
+    "startup-slip-robotics-heavy-loads-20261210": "7551943aae0018d1f09eefa76e0bcc8a840bc96c67fe32875823e30046dd01aa"
   },
   "failed": [
     {
@@ -68,11 +70,19 @@
       "file": "2026-12-17-intel-imec-silicon-gan-rf-cell-20261215.json",
       "passed": false,
       "reason": "intel-imec-silicon-gan-rf-cell-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://semimap.ai/site/semiconductor-news-db/2026-12-15-imec-si-gan-5-9w-8b4f/ → blocked（来源访问受限）"
+    },
+    {
+      "id": "startup-slip-robotics-heavy-loads-20261210",
+      "channel": "startup",
+      "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
+      "passed": false,
+      "reason": "The operation was aborted"
     }
   ],
   "skipped": [],
   "passed": [
     "classic-hatteras-lighthouse-rails-1999",
+    "flash-jinbay-survey-coordinate-check-20261216",
     "intel-agc-kintone-factory-records-20261215",
     "startup-amogy-equinix-jurong-20261215",
     "intel-australia-humid-heat-trends-20261215",
@@ -101,7 +111,7 @@
     "intel-yorii-catl-grid-storage-20261215",
     "startup-rlwrld-dexbench-seoul-20261109"
   ],
-  "evidenceVersion": "7b180f61a21c3c153e78996744875f4a30c8cc2d27fceaefd8a3610b81e388e6",
-  "checkedAt": "2026-12-16T01:40:49.112Z",
-  "run": "49694611380"
+  "evidenceVersion": "61a51f9c9be73eead133f18ef90fe665bd5b8056c49772e1c06a22f95039f477",
+  "checkedAt": "2026-12-16T02:41:32.977Z",
+  "run": "49703272245"
 }
