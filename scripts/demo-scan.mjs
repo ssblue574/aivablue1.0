@@ -19,8 +19,41 @@ export function testProject(item) {
     item.license?.spdx_id==='MIT'&&simplePath(item.default_branch||'')&&
     !danger.test([item.full_name,item.description,...(item.topics||[])].join(' ').replace(/[-_]/g,' '));
 }
-export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.now()) {
-  const retained=(previous.candidates||[]).filter(r=>cutoff(day,r.published)&&releaseUrl.test(r.url));
+// Index the submitted version, never a brand or a whole project. This is
+// discovery-only, not approval. Never execute submitted content or use it as
+// a fetch target. Keep the actual queues and original manuscripts untouched.
+export function coveredSources(drafts){
+  const flash=new Set(),product=new Set(),players=new Set();
+  for(const x of drafts){
+    if(!x||typeof x!=='object')continue;
+    const add=(set,url)=>{if(typeof url==='string'&&url.startsWith('https://')&&url.length<=2048)set.add(url)};
+    if(x.channel==='flash'){
+      add(flash,x.sourceUrl);add(flash,x.eventSourceUrl);
+      const match=/^https:\/\/raw\.githubusercontent\.com\/([\w.-]+\/[\w.-]+\/[a-f0-9]{40}\/)/.exec(x.imageSourceUrl||'');
+      if(match)for(const url of [x.eventSourceUrl,x.video?.url]){
+        if(typeof url==='string'&&url.startsWith('https://')&&url.length<=2048)players.add(match[1]+'\n'+url);
+      }
+    }else if(x.channel==='product'){
+      add(product,x.sourceUrl);
+      if(Array.isArray(x.purchaseLinks))for(const link of x.purchaseLinks)add(product,link?.url);
+    }
+  }
+  return {flash,product,players};
+}
+
+export function coveredDemo(row,covered){
+  if(covered.flash.has(row.url))return true;
+  const src=/^https:\/\/raw\.githubusercontent\.com\/([\w.-]+\/[\w.-]+\/[a-f0-9]{40}\/)README\.md$/.exec(row.readme||'');
+  return !!(src&&row.player&&covered.players.has(src[1]+'\n'+row.player));
+}
+
+export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.now(),covered=coveredSources([])) {
+  const skipped=new Set();
+  const fresh=r=>{
+    if(!coveredDemo(r,covered))return true;
+    skipped.add(r.url);return false;
+  };
+  const retained=(previous.candidates||[]).filter(r=>cutoff(day,r.published)&&releaseUrl.test(r.url)&&fresh(r));
   const log={day,searched:0,examined:0,apiCalls:0,readme:0,refused:0,status:'ok',candidates:retained};
   const request=async(u,kind,opt)=>{
     if(kind==='json'&&++log.apiCalls>24)throw Object.assign(Error('budget'),{stop:'budget'});
@@ -44,7 +77,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
   // establish authenticity or rule out a first public demonstration.
   const keyword=['demo in:readme stars:>=5','"demo.mp4" in:readme','"interactive demo" in:readme',
     'walkthrough in:readme','"演示视频" in:readme','"recorded demo" in:readme',
-    '"watch the demo" in:readme','"demo.gif" in:readme'][slice%8];
+    '"watch the demo" in:readme','"demo.gif" in:readme','"try the demo" in:readme',
+    '"live demo" in:readme','"scripted" "tour" in:readme','"デモ動画" in:readme'][slice%12];
   const dateKey=slice%3===2?'pushed':'created';
   const query=new URLSearchParams({q:[dateKey+':>='+start,'license:mit','archived:false','fork:false','is:public',keyword].join(' '),sort:dateKey==='pushed'?'updated':'stars',order:'desc',per_page:'60'});
   const candidates=[];
@@ -73,6 +107,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         }
         const published=beijing(rel.published_at),parts=releaseUrl.exec(rel.html_url);
         if(!parts||parts[1]!==project||parts[2]!==rel.tag_name||!cutoff(day,published)||rel.draft!==false)continue;
+        if(covered.flash.has(rel.html_url)){skipped.add(rel.html_url);continue}
         const localized=preview.includes('(README.zh-CN.md)')&&/video walkthrough/i.test(preview)?
           await read(raw+project+'/'+p.default_branch+'/README.zh-CN.md'):'';
         const movie=publishedMovie(rel,project,preview,localized);
@@ -133,6 +168,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
       } catch(e) {if(e.stop)throw e;if(e.status!==404)log.refused++}
     }
   }catch(e){log.status=e.stop||'unavailable'}
-  log.candidates=distinct([...retained,...candidates]).sort((a,b)=>b.published.localeCompare(a.published));
+  log.candidates=distinct([...retained,...candidates.filter(fresh)]).sort((a,b)=>b.published.localeCompare(a.published));
+  log.alreadySubmitted=skipped.size;
   return log;
 }

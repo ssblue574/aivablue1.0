@@ -3,7 +3,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {requestPublic} from './fetch-cover.mjs';
 import {alternatives,referrals} from './source-fallbacks.mjs';
-import {scanDemos} from './demo-scan.mjs';
+import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
 import {productBrief,briefMarkdown} from './product-brief.mjs';
 import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
@@ -109,7 +109,7 @@ export function report(summary,sources){
       ['[智能硬件核查清单](product-brief.md) · '+summary.productBrief.groups+' 组，归并 '+summary.productBrief.merged+' 条，'+summary.productBrief.verify+' 组优先查证，'+summary.productBrief.priceConflicts+' 组标题报价冲突。仅供复核。','']:
       summary.productBrief?['智能硬件补查本轮未完成，原始队列独立保存。上一次核查清单须按日期使用。','']:[]),
     '## 公开替代路径','',
-    '[发布演示待核清单](demo-evidence.json) '+(summary.demos?.candidates||0)+' 条。仅标记同版演示材料、原始日期、封面响应和许可入口。核实作者、实际演示步骤、配图权属和播放情况后才能投稿，二次报道与动图均不计视频。','',
+    '[发布演示待核清单](demo-evidence.json) '+(summary.demos?.candidates||0)+' 条，本次另排除已投稿的同一发布或同版同播放器演示 '+(summary.demos?.alreadySubmitted||0)+' 条。仅标记同版演示材料、原始日期、封面响应和许可入口。核实作者、实际演示步骤、配图权属和播放情况后才能投稿，二次报道与动图均不计视频。','',
     '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条，另有[规格核价目录](mainland-catalogue.json) '+(summary.catalogueSize||0)+' 个详情地址。目录只供查价，不能据此将旧款列为新品。按品牌型号、最近实质发布、智能功能和独立图权逐项核对。','',
     '从公开新闻页和订阅正文提取到 '+(summary.referrals||0)+' 条[商品、众筹项目和视频直达链接](referrals.json)。这些链接仍需确认型号、日期、官方账号、价格和在售状态。','',
     '原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 '+(summary.publisher||0)+' 个，仅索引有线索的有 '+(summary.index||0)+' 个。索引和官方博客不能替代原始项目页或报价。','',
@@ -304,6 +304,24 @@ export function fair(rows){
   }
   return result;
 }
+export async function recentSubmissions(day,base=file('queue/reserve')){
+  const entries=[];
+  for(let offset=-2;offset<=1;offset++){
+    const stamp=new Date(Date.parse(day)+offset*86400000).toISOString().slice(0,10);
+    const dir=path.join(base,stamp);
+    const files=await fs.readdir(dir,{withFileTypes:true}).catch(e=>{if(e.code==='ENOENT')return [];throw e});
+    for(const entry of files){
+      if(!entry.isFile()||!/^[a-z0-9][a-z0-9_-]*\.json$/.test(entry.name))continue;
+      const p=path.join(dir,entry.name);
+      if((await fs.lstat(p)).size>256*1024)continue;
+      let draft;
+      try{draft=JSON.parse(await fs.readFile(p,'utf8'))}catch{continue}
+      if(draft?.id+'.json'===entry.name)entries.push(draft);
+    }
+  }
+  return coveredSources(entries);
+}
+
 async function scan(){
   const {sources}=await read('config/global-sources.json');
   sources.push(...await read('config/official-feeds.json').catch(e=>{if(e.code==='ENOENT')return [];throw e}));
@@ -370,14 +388,15 @@ async function scan(){
     }
   }
   const priorDemos=await read('queue/global/demo-evidence.json').catch(e=>{if(e.code==='ENOENT')return {};throw e});
-  const [demos]=await Promise.all([scanDemos(day,priorDemos),...Array.from({length:6},worker)]);
+  const seenDrafts=await recentSubmissions(day);
+  const [demos]=await Promise.all([scanDemos(day,priorDemos,requestPublic,Date.now(),seenDrafts),...Array.from({length:6},worker)]);
   await write('demo-evidence',demos);
   const ok=coverage.some(x=>x.catalog!=='specifications'&&(x.status==='parsed'||x.recovered));
   const leads=[...keep.values()].sort((a,b)=>a.url.localeCompare(b.url)),counts={};
   let productRows=[];
   const ages={product:30,flash:2,intel:3,startup:45,classic:45};
   for(const [k,n] of Object.entries(ages)){
-    const eligible=leads.filter(x=>x.lanes.includes(k)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000);
+    const eligible=leads.filter(x=>x.lanes.includes(k)&&!seenDrafts[k]?.has(x.url)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000);
     const rows=fair(k==='flash'?eventGroups(eligible.sort((a,b)=>Number(a.via==='index')-Number(b.via==='index'))):eligible);
     if(k==='product')productRows=rows;
     counts[k]=rows.length;if(ok)await write(k,rows);
@@ -391,7 +410,7 @@ async function scan(){
   const catalogue=priceIndex(shelves,day);
   summary.catalogueSize=catalogue.length;
   if(ok)await write('mainland-catalogue',catalogue);
-  summary.demos={status:demos.status,candidates:demos.candidates.length,examined:demos.examined,apiCalls:demos.apiCalls};
+  summary.demos={status:demos.status,candidates:demos.candidates.length,alreadySubmitted:demos.alreadySubmitted,examined:demos.examined,apiCalls:demos.apiCalls};
   if(ok)await write('mainland-offers',offers);
   if(ok){
     // Verify only after the original product queue is materialized. A provider
@@ -401,7 +420,8 @@ async function scan(){
       const previous=await optional('queue/global/product-brief.json');
       const daily=await optional('inbox/reports/'+day+'.json');
       const priorOffers=catalogue.map(x=>({...x,kind:'catalogue'}));
-      const brief=await productBrief({day,rows:productRows,offers:[...offers,...priorOffers],previous,report:daily,
+      const unusedOffers=[...offers,...priorOffers].filter(item=>!seenDrafts.product.has(item.url));
+      const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,
         keys:{firecrawl:process.env.FIRECRAWL_API_KEY,apify:process.env.APIFY_TOKEN}});
       const markdown=briefMarkdown(brief);
       await write('product-brief',brief);

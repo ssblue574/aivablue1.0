@@ -293,3 +293,30 @@ test('discovery only visits public projects and keeps evidence, never untrusted 
   assert.deepEqual(third.candidates,first.candidates);
   assert.equal((await scanDemos('2026-12-18',first,rate)).candidates.length,0);
 });
+test('only a submitted event or same revision and player leaves the discovery queue',async()=>{
+  const {recentSubmissions}=await import('../global-scan.mjs');
+  const fs=await import('node:fs/promises');
+  const os=await import('node:os');
+  const path=await import('node:path');
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'aiva-submitted-'));
+  const put=async(day,id,x)=>{
+    await fs.mkdir(path.join(root,day),{recursive:true});
+    await fs.writeFile(path.join(root,day,id+'.json'),JSON.stringify({id,...x}));
+  };
+  try{
+    const player='https://example.org/film',shop='https://example.org/shop',catalogue='https://example.org/list';
+    await put('2026-12-14','one',{channel:'flash',sourceUrl:url,imageSourceUrl:raw+'a.png',eventSourceUrl:player});
+    await put('2026-12-16','two',{channel:'product',sourceUrl:shop,priceSourceUrl:catalogue,purchaseLinks:[{url:shop+'/cn'}]});
+    await put('2026-12-12','old',{channel:'flash',sourceUrl:url+'b'});
+    await put('2026-12-15','other',{channel:'intel',sourceUrl:url+'b'});
+    await put('2026-12-15','wrong',{channel:'flash',id:'else',sourceUrl:url+'b'});
+    const known=await recentSubmissions('2026-12-15',root);
+    assert.deepEqual([...known.product],[shop,shop+'/cn']);
+    const repeat={published:'2026-12-14',url,player,readme:raw+'README.md'};
+    const leads=[repeat,{...repeat,url:url+'a'},{...repeat,url:url+'b',player:player+'/different'},
+      {...repeat,url:url+'c',readme:raw.replace(sha,'b'.repeat(40))+'README.md'}];
+    const result=await scanDemos('2026-12-15',{candidates:leads},async()=>({status:429}),Date.now(),known);
+    assert.equal(result.alreadySubmitted,2);
+    assert.deepEqual(result.candidates,leads.slice(2));
+  }finally{await fs.rm(root,{recursive:true,force:true})}
+});
