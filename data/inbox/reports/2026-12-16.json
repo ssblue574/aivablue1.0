@@ -46,7 +46,7 @@
       "visible": 15,
       "pendingRelease": 1,
       "openTopics": 34,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -148,7 +148,9 @@
         "intel-imec-silicon-gan-rf-cell-20261215",
         "startup-slip-robotics-heavy-loads-20261210"
       ],
-      "untested": []
+      "untested": [
+        "startup-circujar-food-jar-return-20261125"
+      ]
     },
     "checkedAt": "2026-12-16T08:58:44.234Z",
     "eligibleIds": [
@@ -185,6 +187,7 @@
       "intel-striemo-shiraishi-picking-20261215",
       "intel-yorii-catl-grid-storage-20261215",
       "startup-amogy-equinix-jurong-20261215",
+      "startup-circujar-food-jar-return-20261125",
       "startup-circular-grain-tremi-dbu-20261201",
       "startup-enerkite-ek100-funding-20261214",
       "startup-farmqa-cnh-fieldops-20261105",
@@ -779,10 +782,20 @@
     "admitted": 16,
     "target": 10
   },
-  "candidateIdsToday": 120,
+  "candidateIdsToday": 149,
   "selectedIds": 75,
-  "assignedDistinct": 80,
+  "assignedDistinct": 90,
   "batches": [
+    {
+      "version": "af61cf8c48d907c89e87819effdd9c142cd5d0ec831574f6576e674f185baa3a",
+      "planned": 75,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "fedd7055efd0e1a2ae9eb04b9496119af0099b0eb45051287e23709b876398f8",
       "planned": 72,
