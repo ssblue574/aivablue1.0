@@ -1,6 +1,169 @@
 {
   "cards": [
     {
+      "id": "arduino-ventuno-q-abx00181-eu",
+      "name": "Arduino VENTUNO Q（ABX00181）机器人视觉开发板",
+      "gist": "一块板分工处理画面识别和实时控制。12 月发布的 Debian 13 测试版给已有机器人项目多了一种迁移选择。大陆订货页标价 2550 元。",
+      "source": "Arduino 官方商城及开发团队",
+      "sourceUrl": "https://store.arduino.cc/products/ventuno-q",
+      "occurredAt": "2026-12-02",
+      "priceSourceUrl": "https://store.arduino.cc/products/ventuno-q",
+      "brand": "Arduino",
+      "brandCountry": "IT",
+      "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+      "model": "ABX00181",
+      "features": [
+        "在本地运行语义分割，给画面中的不同区域标记类别",
+        "用独立微控制器执行定时任务并驱动外接执行器",
+        "可在原有 Ubuntu 和新发布的 Debian 13 测试镜像之间更换系统"
+      ],
+      "image": "/images/cards/arduino-ventuno-q-abx00181-eu.webp",
+      "market": "欧盟",
+      "price": {
+        "value": 419.55,
+        "currency": "EUR",
+        "type": "Arduino 欧洲官方商城含税标价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "机器人边缘视觉开发板",
+      "state": "在售",
+      "risk": "Debian 目前为公开测试版。App Lab 和 linux-config 还不能配置 MIPI-CSI 摄像头，切换系统会覆盖板上原有环境。",
+      "gap": "未实测中文场景识别、长期负载温度和端到端时延。大陆页面列出订货库存，现货为零，保修与交期需以销售方确认为准。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/content/hardware/ventuno/boards/ventuno-q/datasheet/assets/featured.png",
+      "imageCredit": "© Arduino，VENTUNO Q（ABX00181）官方数据手册封面图，来源 Arduino Documentation。按 CC BY-SA 4.0 许可缩放并转为 WebP，图片沿用相同许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/LICENSE.md",
+      "story": {
+        "brandLine": "Arduino · 机器人原型",
+        "opening": "一张摄像头画面需要时间来识别，轮子却要按固定节奏接收指令。做小车的人要同时安排这两种工作。",
+        "chapters": [
+          {
+            "kicker": "01｜分工",
+            "title": "识别画面时，谁来管车轮",
+            "body": "假设你在给室内巡检小车做原型。车头的摄像头不断传回画面，程序需要区分地面和墙面。与此同时，控制器要定时读取反馈、向电机驱动器发送指令。如果两件事挤在同一段程序里，一次耗时稍长的图像处理就可能拖慢控制循环。VENTUNO Q 把两类任务分给两颗芯片。高通处理器运行 Linux 和视觉模型，另一颗 STM32 微控制器负责有时间要求的输入输出。两边仍要约定结果什么时候有效、过期如何处理，这部分工作留给开发者。",
+            "facts": [
+              {
+                "label": "视觉侧",
+                "value": "Dragonwing IQ8"
+              },
+              {
+                "label": "控制侧",
+                "value": "STM32H5F5"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜先看结果",
+            "title": "把分割结果叠回原图",
+            "body": "想知道小车到底看见了什么，可以从 Arduino 的语义分割示例入手。它从 USB 摄像头读取画面，在板载神经网络处理器上运行 SegFormer 模型，用不同颜色覆盖模型判定的区域，并在窗口里列出常见类别。把摄像头对准明暗交界处，观察地面边界有没有跟着阴影移动，就能找到值得再测的地方。官方教程用 Ubuntu 环境展示结果。颜色表示模型对像素类别的判断，不能直接给出物体到车轮的距离。",
+            "facts": [
+              {
+                "label": "输入",
+                "value": "外接 USB 摄像头"
+              },
+              {
+                "label": "输出",
+                "value": "按类别着色的分割画面"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜更新",
+            "title": "这次新增的系统适合谁",
+            "body": "12 月 2 日，Arduino 发布了这块板的首个 Debian 13 公开测试镜像。已经用 Debian 打包视觉程序的团队，可以把原有依赖带到同一套发行版里验证。测试镜像包含图形与神经网络加速支持，也保留了 Linux 端与微控制器通信的 Arduino Bridge。对手上已有一套能稳定运行的 Ubuntu 工程的人，换系统前要先备份。新镜像会替换板上环境，而且 App Lab 里的刷写功能还没开放，MIPI-CSI 摄像头在 App Lab 和 linux-config 中也暂不受支持。",
+            "facts": [
+              {
+                "label": "发布日",
+                "value": "2026 年 12 月 2 日"
+              },
+              {
+                "label": "出厂环境",
+                "value": "仍预装 Ubuntu"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜购买",
+            "title": "在国内下单，先看库存一栏",
+            "body": "认准 ABX00181 这个料号，它对应 16 GB 内存和 64 GB 存储。12 月 16 日核对时，中电港 iCEasy 自营页显示活动价 2550 元，现货库存为零，另列 25 件订货库存。页面可以加购，赶项目进度的人还要单独确认发货时间、发票和保修。Arduino 欧洲商城的含税标价为 419.55 欧元。做视觉项目时，电源和摄像头也要另备。官方示例与模型下载涉及海外服务，在工作地点先核对网络可达性，能少走一次返工。",
+            "facts": [
+              {
+                "label": "大陆标价",
+                "value": "2550 元，订货渠道"
+              },
+              {
+                "label": "另备",
+                "value": "电源、摄像头"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "原厂料号",
+          "value": "ABX00181"
+        },
+        {
+          "label": "视觉处理",
+          "value": "Qualcomm Dragonwing IQ8（QCS8275）"
+        },
+        {
+          "label": "实时控制",
+          "value": "STM32H5F5，最高 250 MHz"
+        },
+        {
+          "label": "神经网络处理器",
+          "value": "最高 40 dense TOPS"
+        },
+        {
+          "label": "内存与存储",
+          "value": "16 GB LPDDR5、64 GB eMMC"
+        },
+        {
+          "label": "通信",
+          "value": "Wi-Fi 6、蓝牙 5.3、2.5 Gb 以太网"
+        },
+        {
+          "label": "扩展",
+          "value": "CAN-FD、USB 3.2、M.2 NVMe"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "板上的神经网络处理器可以运行语义分割模型，按像素识别摄像头画面中的场景类别，并将结果叠加显示。",
+      "smartSourceUrl": "https://store.arduino.cc/products/ventuno-q",
+      "chinaPrice": {
+        "value": 2550,
+        "currency": "CNY",
+        "type": "在售价",
+        "checkedOn": "2026-12-16",
+        "sourceUrl": "https://www.iceasy.com/product/32H"
+      },
+      "purchaseLinks": [
+        {
+          "name": "中电港 iCEasy 自营 · ABX00181 订货",
+          "url": "https://www.iceasy.com/product/32H",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Arduino 官方商城 · ABX00181",
+          "market": "欧盟",
+          "url": "https://store.arduino.cc/products/ventuno-q"
+        }
+      ],
+      "verifiedSources": [
+        "https://store.arduino.cc/products/ventuno-q",
+        "https://blog.arduino.cc/2026/12/02/arduino-ventuno-q-now-runs-debian-the-first-beta-is-here/",
+        "https://docs.arduino.cc/hardware/ventuno-q/",
+        "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/content/hardware/ventuno/boards/ventuno-q/tutorials/ai-workflows/segformer-seg/segformer-seg.md",
+        "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+        "https://www.iceasy.com/product/32H",
+        "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/content/hardware/ventuno/boards/ventuno-q/datasheet/en-datasheet.md"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
       "id": "classic-sydney-opera-shells-1962",
       "name": "悉尼歌剧院高低不同的屋顶，怎样用同一套曲率造出来？",
       "gist": "把屋顶想成从同一个球面切下来的片段，工地就能成批预制混凝土肋，连贴砖也有了规律。",

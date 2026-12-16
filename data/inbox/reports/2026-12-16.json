@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 28,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -128,7 +128,7 @@
       ],
       "untested": []
     },
-    "checkedAt": "2026-12-16T00:11:21.239Z",
+    "checkedAt": "2026-12-16T00:15:11.141Z",
     "eligibleIds": [
       "classic-hatteras-lighthouse-rails-1999",
       "classic-joides-418a-1985",
@@ -157,8 +157,8 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 58,
-  "totalAdmitted": 38,
+  "uniqueAdmitted": 59,
+  "totalAdmitted": 39,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -166,7 +166,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 18
     },
@@ -191,17 +191,17 @@
     "through": "2026-12-16",
     "today": {
       "china": 0,
-      "overseas": 0,
+      "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": null
+      "shareKnown": 0
     },
     "lastSevenDays": {
       "china": 9,
-      "overseas": 12,
+      "overseas": 13,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.42857142857142855
+      "shareKnown": 0.4090909090909091
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -220,7 +220,7 @@
       },
       "gap": {
         "china": 4,
-        "overseas": 6
+        "overseas": 5
       },
       "met": false
     },
@@ -290,6 +290,7 @@
   "plannedInLibrary": 0,
   "plannedExplicitA": 0,
   "admittedIds": [
+    "arduino-ventuno-q-abx00181-eu",
     "classic-akashi-kaikyo-span-19950117",
     "classic-alma-antenna-transporter-2009",
     "classic-embudo-streamgage-1889",
@@ -351,6 +352,7 @@
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
+    "arduino-ventuno-q-abx00181-eu",
     "classic-akashi-kaikyo-span-19950117",
     "classic-alma-antenna-transporter-2009",
     "classic-embudo-streamgage-1889",
