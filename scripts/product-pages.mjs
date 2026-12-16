@@ -18,12 +18,41 @@ const matching=new Map([
   ['https://www.garmin.com.cn/news/garmin/garmin-descent-x10/','https://www.garmin.com.cn/products/wearables/descent-x10/'],
   ['https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/','https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/']
 ]);
+// Verified direct links, never a derived URL from a SKU. Compare the on-page
+// SKU and amount with the product metadata. An overseas quote is never CNY.
+const foreign=new Map([
+  ['https://www.dfrobot.com.cn/goods-4361.html',{sku:'DFR1283',url:'https://www.dfrobot.com/product-3152.html'}],
+  ['https://www.dfrobot.com.cn/goods-4346.html',{sku:'SEN0670',url:'https://www.dfrobot.com/product-3135.html'}],
+  ['https://www.dfrobot.com.cn/goods-4356.html',{sku:'DFR1303',url:'https://www.dfrobot.com/product-3154.html'}]
+]);
+const catalogueByUrl=new Map([...foreign.values()].map(x=>[x.url,x.sku]));
+function internationalItem(url,title,html,nodes){
+  const sku=catalogueByUrl.get(url);
+  const items=nodes.filter(x=>x['@type']==='Product');
+  const item=items[0];
+  if(items.length!==1||item.sku!==sku||item.brand?.name!=='DFRobot'||!item.name)return;
+  const pair=html.match(/<div\b[^>]*class=["']product-prices[^"']*["'][^>]*>([\s\S]{1,600}?)<\/div>\s*<div\b[^>]*class=["']product-sku["'][^>]*>SKU:\s*([a-z0-9]+)\s*<\/div>/i);
+  if(pair?.[2]!==sku)return;
+  const amount=label(visible(pair[1])).match(/^\$\s*(\d+(?:\.\d{1,2})?)$/);
+  const description=label(item.description).slice(0,1200);
+  const result={title,model:label(item.name).slice(0,117),sku,articleDate:null,features:functionality(description),
+    specs:measurements(description),image:null,market:'国际站'};
+  const offer=item.offers;
+  if(amount&&validMoney(+amount[1])&&offer?.['@type']==='Offer'&&offer.url===url&&offer.priceCurrency==='USD'&&
+    offer.availability==='https://schema.org/InStock'&&Number(offer.price)===+amount[1]){
+    result.price={value:+amount[1],currency:'USD',basis:'国际站同货号标价'};
+  }
+  // A document date can disprove novelty but cannot establish a launch date.
+  const demo=nodes.find(x=>x['@type']==='VideoObject'&&compact(x.name)===compact(item.name));
+  if(demo&&date(demo.uploadDate))result.documentDate=date(demo.uploadDate);
+  return result;
+}
 const storeOf=url=>shops.find(([pattern])=>pattern.test(url))?.[1];
 export function productTarget(url){
   if(typeof url!=='string'||url.length>300||/[\s\\]/.test(url))return;
-  if((storeOf(url)||news.test(url))&&new URL(url).href===url)return url;
+  if((storeOf(url)||catalogueByUrl.has(url)||news.test(url))&&new URL(url).href===url)return url;
 }
-export const shopForArticle=url=>matching.get(url);
+export const shopForArticle=url=>matching.get(url)||foreign.get(url)?.url;
 const label=s=>String(s??'').normalize('NFKC').replace(/&amp;/g,'&').replace(/&nbsp;|&#160;/gi,' ')
   .replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/[\p{C}<>]/gu,' ').replace(/\s+/g,' ').trim();
 const compact=s=>label(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
@@ -82,22 +111,52 @@ function jsonItems(html){
   }
   return nodes;
 }
+function checkedImage(raw,url){
+  if(!raw||raw.length>450)return;
+  try{
+    const u=new URL(raw,url);
+    if(u.protocol!=='https:'||u.port||u.username||u.password||u.hash||
+      !/(^|\.)(dfrobot\.com\.cn|waveshare\.net|garmin\.com\.cn|lg\.com|lefile\.cn|shopify\.com|aboutamazon\.com|ithome\.com|prtimes\.jp|geoshake\.org|prcdn\.freetls\.fastly\.net|gizmochina\.com|cnx-software\.com|aqara\.com|cdn\.pudutech\.com)$/i.test(u.hostname)||
+      /\/(?:logo|default|favicon)[./_-]/i.test(u.pathname))return;
+    if([...u.searchParams.keys()].some(k=>!/^(?:v|width|height|fit|format|auto|q|imageView2\/[\dwh/]+|x-bce-process)$/i.test(k)))return;
+    if(/token|signature|session|secret|password|authorization|@/i.test(u.href))return;
+    return u.href;
+  }catch{}
+}
 function imageLink(html,url){
   const img=html.match(/<img\b[^>]{0,1100}\b(?:id=["']img_url["']|class=["']cloudzoom["'])[^>]*>/i)?.[0];
   const fallback=img?.match(/\ssrc=["']([^"']+)["']/i)?.[1]||html.match(/<img\b[^>]*\bdata-original=["'](https:\/\/img\.ithome\.com\/newsuploadfiles\/[^"']+)["']/i)?.[1];
   for(const raw of [...metadata(html,url),fallback]){
-    if(!raw||raw.length>450)continue;
-    try{
-      const u=new URL(raw,url);
-      if(u.protocol!=='https:'||u.port||u.username||u.password||u.hash||
-        !/(^|\.)(dfrobot\.com\.cn|waveshare\.net|garmin\.com\.cn|lg\.com|lefile\.cn|shopify\.com|aboutamazon\.com|ithome\.com|prtimes\.jp|geoshake\.org|prcdn\.freetls\.fastly\.net|gizmochina\.com|cnx-software\.com|aqara\.com)$/i.test(u.hostname)||
-        /\/(?:logo|default|favicon)[./_-]/i.test(u.pathname))continue;
-      if([...u.searchParams.keys()].some(k=>!/^(?:v|width|height|fit|format|auto|q|imageView2\/[\dwh/]+|x-bce-process)$/i.test(k)))continue;
-      if(/token|signature|session|secret|password|authorization|@/i.test(u.href))continue;
-      return u.href;
-    }catch{}
+    const value=checkedImage(raw,url);
+    if(value)return value;
   }
   return null;
+}
+
+// Only sample the response headers of selected public images. This neither
+// checks the image content nor grants a license. Never log the response body.
+export async function reviewImages(groups,pages,head){
+  if(!head)return;
+  const seen=new Set(),jobs=[];
+  const candidates=new Set(groups.filter(g=>['verify','other','undated'].includes(g.queue)).flatMap(g=>g.targets));
+  for(const p of pages){
+    if(jobs.length===3)break;
+    const src=p.native?.image;
+    if(!src||!candidates.has(p.url)||p.status!=='ok'||p.imageCheck||p.native?.conflict||checkedImage(src,p.url)!==src)continue;
+    const host=new URL(src).hostname;
+    if(seen.has(host))continue;
+    seen.add(host);
+    jobs.push((async()=>{
+      try{
+        const r=await head(src,'image',{method:'HEAD',signal:AbortSignal.timeout(8500)});
+        const mime=(r.headers?.['content-type']||'').split(';')[0].trim().toLowerCase();
+        const bytes=Number(r.headers?.['content-length']||0);
+        const ok=r.status===200&&r.url===src&&/^image\/(?:jpeg|png|gif|webp|avif)$/.test(mime)&&bytes>=10000&&bytes<=12582912;
+        p.imageCheck=ok?{status:'headers-ok',mime,bytes}:{status:'unconfirmed'};
+      }catch{p.imageCheck={status:'unconfirmed'}}
+    })());
+  }
+  await Promise.all(jobs);
 }
 
 // Read the publisher's JSON embedded on the public news page. Ignore redirects,
@@ -143,6 +202,13 @@ function miListing(html,url,title){
   return result;
 }
 
+// Explicit sales language only. Never use an article timestamp or a platform
+// “last updated” date to infer availability, even if the listed day has passed.
+function salesDates(text){
+  return distinct([...text.matchAll(/\b(20\d\d)年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:\([日月火水木金土](?:・祝)?\))?\s*(?:より|から|起|に|正式|国内で|全国で|\s){0,5}(?:発売|販売(?:を)?開始|开售|发售|上市)/g)]
+    .map(m=>date(m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'))).filter(Boolean)).sort().slice(0,6);
+}
+
 export async function nativeFields(url,html,listing,get){
   const store=storeOf(url);
   const title=label(html.match(/<title\b[^>]*>([^<>]{1,500})<\/title>/i)?.[1]).slice(0,175);
@@ -153,9 +219,12 @@ export async function nativeFields(url,html,listing,get){
     html.split(/<div\b[^>]*\bid=["']paragraph["'][^>]*>/i)[1]?.split(/<p\b[^>]*class=["']ad-tips|<div\b[^>]*class=["']newserror/i)[0]:null;
   const post=url.startsWith('https://www.gizmochina.com/')?
     html.split(/<div\b[^>]*class=["']td-post-content[ "'\x09][^>]*>/i)[1]?.split(/<div\b[^>]*class=["']td-post-(?:source|next|related)/i)[0]:null;
-  const plain=label(visible(articlePart||post||html)).slice(0,60000);
+  const press=url.startsWith('https://prtimes.jp/')?
+    html.match(/<article\b[^>]*id=["']js-heatmap-subject-area["'][^>]*>([\s\S]*?)<\/article>/i)?.[1]:null;
+  const plain=label(visible(articlePart||post||press||html)).slice(0,60000);
   if(plain.length<60)return;
   const nodes=jsonItems(html);
+  if(catalogueByUrl.has(url))return internationalItem(url,title,html,nodes);
   const article=nodes.find(n=>['Article','NewsArticle','BlogPosting'].includes(n['@type']));
   const stamp=html.match(/class=["']news-detail-date["'][^>]*>[\s\S]{0,80}?<span>(20\d\d-\d\d-\d\d)<\/span>/i)?.[1]||
     article?.datePublished||html.match(/<meta\b[^>]*property=["']article:published_time["'][^>]*content=["']([^"']+)["']/i)?.[1]||
@@ -168,6 +237,7 @@ export async function nativeFields(url,html,listing,get){
   const result={title,articleDate:store?null:date(stamp),specs:measurements(detail),features:functionality(detail),image:imageLink(html,url)};
   if(!store){
     // Never treat an announcement or media price as a live store offer.
+    if(url.startsWith('https://prtimes.jp/'))result.salesDates=salesDates(plain);
     const headline=url.startsWith('https://www.huaweicloud.com/news/');
     if(headline&&result.articleDate){
       const stamp=plain.match(/(?:中国,|中国，)[^,，]{1,8}[,，](20\d\d)年(\d{1,2})月(\d{1,2})日\]\s*今天[,，]/);
@@ -193,6 +263,10 @@ export async function nativeFields(url,html,listing,get){
         const lag=Date.parse(result.articleDate)-Date.parse(on);
         if(on&&lag>=0&&lag<=7*86400000)result.eventHint={type:'媒体报道发布会',on};
       }
+    }
+    if(url.startsWith('https://www.gizmochina.com/')&&/^Baseus launches 200W\b/i.test(title)){
+      const price=plain.match(/charging station in China, the EnerGeek Pro GD31\s*(?:\([^)]{1,90}\))?, priced at (\d{2,5}) yuan\b/i);
+      if(price&&validMoney(+price[1]))result.reportedPrices=[{value:+price[1],currency:'CNY',basis:'媒体报道大陆标价'}];
     }
     if(url.startsWith('https://www.gizmochina.com/')&&/^Xiaomi (?:AI Glasses|Smart Speaker 2) Pro launches\b/i.test(title)){
       const price=plain.match(/Xiaomi (AI Glasses|Smart Speaker 2) Pro (?:retails|is priced) at (\d{1,3}(?:,\d{3})+|\d{2,6}) yuan\b/i);
@@ -403,8 +477,12 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     if(accepted.has(url))continue;
     accepted.add(url);
     const listing=listingFor(url,offers,day);
-    const cache=prior?.pages?.find(x=>x.url===url&&x.day===day);
-    const old=cache&&cache.attempts<2&&(isTransient(cache.status)||cache.native?.priceCheck==='unverified'&&!cache.apify&&!cache.firecrawl);
+    let cache=prior?.pages?.find(x=>x.url===url&&x.day===day);
+    if(cache?.native?.image&&checkedImage(cache.native.image,url)!==cache.native.image)
+      cache={...cache,native:{...cache.native,image:null},imageCheck:undefined};
+    const update=cache?.status==='ok'&&((url.startsWith('https://prtimes.jp/')&&!cache.native?.salesDates)||
+      (url.includes('/baseus-energeek-pro-gd31-')&&!cache.native?.reportedPrices));
+    const old=cache&&cache.attempts<2&&(update||isTransient(cache.status)||cache.native?.priceCheck==='unverified'&&!cache.apify&&!cache.firecrawl);
     if(cache&&!old){
       pages.push(cache);
       continue;

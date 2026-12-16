@@ -266,6 +266,74 @@ test('近期投稿可减少同款跨站补查，保留出处，不把系列当�
   assert.equal(update.counts.readable,1);
 });
 
+test('同稿开售日冲突和单个未来销售日均隔离，稿件日期不得充当开售日',async()=>{
+  const u='https://prtimes.jp/main/html/rd/p/000000003.000196044.html';
+  const title='Tradeisland AIロボット 日本発売';
+  const article=dates=>'<title>'+title+'</title><meta property="article:published_time" content="'+day+'">'+
+    '<article id="js-heatmap-subject-area"><h1>'+title+'</h1>'+dates+' 専用ソフトウェアと技術支援付き。'.repeat(6)+'</article><aside>2028年2月1日発売</aside>';
+  const run=dates=>productBrief({day,rows:[{title,url:u,firstSeen:day,published:day}],get:async()=>response(u,200,article(dates))});
+  const b=await run('2027年12月21日（火）発売。2026年12月21日（月）より販売を開始いたします。');
+  assert.equal(b.counts.hold,1);
+  assert.equal(b.counts.reportToday,0);
+  assert.equal(b.counts.salesReview,1);
+  assert.deepEqual(b.groups[0].salesReview.dates,['2026-12-21','2027-12-21']);
+  assert.equal(b.groups[0].releaseDate,null);
+  assert.match(briefMarkdown(b),/开售日期不一致/);
+  assert.equal((await run('2026年12月17日に発売')).groups[0].queue,'hold');
+  assert.equal((await run('2026年12月16日発売 2026年2月30日発売')).counts.other,1);
+  assert.equal((await run('2026年12月15日に発売。2026年12月15日より販売開始')).counts.salesReview,0);
+});
+
+test('图链只对优先候选检查响应头，限同域、二进制大小和图片类型，不记重定向响应',async()=>{
+  const rows=['a','b','c','d','e','f','g'].map((id,i)=>({title:'智能控制器 '+i,firstSeen:day,published:day,
+    url:'https://www.gizmochina.com/2026/12/16/device-'+id+'/'}));
+  const urls=['https://www.dfrobot.com.cn/1.png','https://www.dfrobot.com.cn/2.png','https://www.ithome.com/3.png',
+    'https://www.gizmochina.com/4.jpg','https://www.lg.com/5.png','https://www.ithome.com/6.png?token=abc','https://unsafe.invalid/7.png'];
+  const pages=rows.map(({url},i)=>({url,day,status:'ok',attempts:1,native:{title:'智能设备',specs:[],image:urls[i]}}));
+  const seen=[];
+  const head=async(url,kind,o)=>{
+    seen.push([url,kind,o.method]);
+    return {status:200,url:url.includes('3.png')?url+'/changed':url,
+      headers:{'content-type':url.includes('4.jpg')?'text/html':'image/png','content-length':56000}};
+  };
+  const b=await productBrief({day,rows,head,previous:{day,schema:1,pages,days:[{day,usage:{firecrawl:0,apify:0}}]}});
+  assert.equal(seen.length,3);
+  assert.equal(new Set(seen.map(v=>new URL(v[0]).hostname)).size,3);
+  assert.ok(seen.every(v=>urls.slice(0,5).includes(v[0])&&v[1]==='image'&&v[2]==='HEAD'));
+  assert.equal(b.counts.imageChecked,3);
+  assert.equal(b.counts.imageHeaders,b.pages.filter(p=>p.imageCheck&&![urls[2],urls[3]].includes(p.native.image)).length);
+  const after=await productBrief({day,rows,head,previous:b});
+  assert.equal(new Set(seen.map(v=>v[0])).size,seen.length);
+  assert.equal(after.counts.imageChecked,5);
+  assert.equal(after.counts.imageHeaders,3);
+  assert.doesNotMatch(briefMarkdown(after),/changed|unsafe\.invalid|token=abc/);
+});
+
+test('国际商店只认可 JSON、正文与供应商货号一致的明价，演示上传只用来排除旧产品',async()=>{
+  const home='https://www.dfrobot.com.cn/goods-4346.html',global='https://www.dfrobot.com/product-3135.html';
+  const model='Gravity AI Pose Detection Sensor',sku='SEN0670';
+  const offer={'@type':'Offer',url:global,price:29.9,priceCurrency:'USD',availability:'https://schema.org/InStock'};
+  const make=(offers,code=sku)=>'<title>'+model+'</title><script type="application/ld+json">'+JSON.stringify([
+    {'@type':'Product',name:model,sku:code,brand:{name:'DFRobot'},offers},
+    {'@type':'VideoObject',name:model,uploadDate:'2026-08-19T16:00:00Z'}])+'</script>'+
+    '<div class="product-prices d-flex">$29.90</div> <div class="product-sku">SKU: '+code+'</div>'+'-'.repeat(80);
+  const cn='<title>AI姿态传感器</title><h1>AI姿态传感器</h1><font id="ECS_SHOPPRICE">￥169</font>'+
+    '<div>货号</div><div class="content2">'+sku+'</div><p>用户评价 简介 姿态识别 3.3V 240ms -20°C 浏览历史</p>';
+  const inputs={day,rows:[{url:home,title:'AI 传感器',firstSeen:day}],get:async u=>response(u,200,u===home?cn:make(offer))};
+  const b=await productBrief(inputs);
+  assert.equal(b.counts.nativePrice,2);
+  assert.equal(b.counts.nativeCNY,1);
+  assert.equal(b.groups[0].crossCheck.match,true);
+  assert.equal(b.groups[0].queue,'older');
+  assert.equal(b.groups[0].latestReport,null);
+  assert.equal(b.groups[0].releaseDate,null);
+  assert.match(briefMarkdown(b),/国际站 USD 29.9/);
+  assert.equal((await nativeFields(global,make({...offer,price:100}))).price,undefined);
+  assert.equal((await nativeFields(global,make({...offer,url:home}))).price,undefined);
+  assert.equal((await nativeFields(global,make({...offer,availability:'https://schema.org/OutOfStock'}))).price,undefined);
+  assert.equal(await nativeFields(global,make(offer,'DFR1303')),undefined);
+});
+
 test('服务错误保持原站可读，按次计入配额，每轮各一次、每日各二次，限流后当日停用',async()=>{
   let calls=0,previous={};
   const post=async(endpoint)=>{

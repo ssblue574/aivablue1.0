@@ -434,6 +434,7 @@ async function scan(){
       const priorOffers=catalogue.map(x=>({...x,kind:'catalogue'}));
       const unusedOffers=[...offers,...priorOffers].filter(item=>!seenDrafts.product.has(item.url));
       const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:seenDrafts.product,
+        head:requestPublic,
         keys:{firecrawl:process.env.FIRECRAWL_API_KEY,apify:process.env.APIFY_TOKEN}});
       const markdown=briefMarkdown(brief);
       await write('product-brief',brief);
