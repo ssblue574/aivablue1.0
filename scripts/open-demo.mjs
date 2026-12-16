@@ -216,7 +216,95 @@ async function verifyReported(x,film,rel,md,revision,page,request){
   return film.type;
 }
 
-export async function checkOpenDemo(x,page,request=requestPublic) {
+
+// Some projects illustrate a newly delivered workflow with labelled controls.
+// Match a real three-step sequence in both documents. The new screenshot,
+// program/demo and release tag must all belong to the same commit.
+export function guidedDemo(rel,md,file) {
+  const match=releaseUrl.exec(rel.html_url),day=beijing(rel.published_at);
+  if(!day||!match||rel.draft!==false||rel.prerelease!==false||rel.tag_name!==match[2]||
+     !file||unsafePath(file)||!/^[\w./-]+\.(?:png|jpe?g|webp)$/i.test(file))return;
+  const body=rel.body||'',project=match[1];
+  if(/\b(?:coming soon|planned demo|not yet available|unreleased|will demonstrate)\b/i.test(body))return;
+  const plain=t=>t.replace(/\*+/g,'').replace(/\s+/g,' ');
+  const a=plain(body),b=plain(md);
+  const root='https://'+project.split('/')[0].toLowerCase()+'.github.io/'+project.split('/')[1]+'/';
+  const destination=[...body.matchAll(/\[Try [^\]\n]{2,60}\]\((https:\/\/[^\s)]+)\)/g)]
+    .map(m=>m[1]).find(url=>url.startsWith(root)&&/^#[\w-]{2,55}$/.test(url.slice(root.length))&&md.includes(']('+file+')]('+url+')'));
+  if(destination&&/\b(?:demo|fictional|sample|example)\b/i.test(a)&&
+    /\b(?:choose|click|select|press)\b.{1,180}\b(?:see|view|show|watch|result)\b/i.test(a)){
+    const steps=[...body.matchAll(/\*\*([a-z][a-z\d -]{1,36} → [a-z][a-z\d -]{1,36} → [a-z][a-z\d -]{1,36})\*\*/gi)]
+      .map(m=>m[1]).find(s=>b.includes(s)&&new Set(s.split(' → ')).size===3);
+    const assets=rel.assets?.filter(x=>x.state==='uploaded'&&/^text\/html(?:;|$)/.test(x.content_type)&&
+      /^[a-z][\w.-]{1,80}\.html$/i.test(x.name)&&Number.isSafeInteger(x.size)&&x.size>10000&&
+      beijing(x.created_at)===day&&beijing(x.updated_at)===day&&/^sha256:[\da-f]{64}$/.test(x.digest)&&
+      x.browser_download_url===rel.html_url.replace('/releases/tag/','/releases/download/')+'/'+x.name&&
+      (md.includes(']('+x.browser_download_url+')')||md.includes('](https://github.com/'+project+'/releases/latest/download/'+x.name+')')));
+    if(steps&&assets?.length===1)
+      return {type:'guided-example',path:assets[0].name,steps:steps.split(' → '),anchor:destination.slice(root.length)};
+  }
+  // Updated footage at an old filename is evidence only for a first shown
+  // control with a brand-new, matching still. Never count it as a video player.
+  const sequence=a.match(/\bdemonstrates? (?:the )?(?:live )?([a-z0-9-]{2,18} → [a-z0-9-]{2,18} → [a-z0-9-]{2,18})\b/i)?.[1];
+  if(!sequence||new Set(sequence.split(' → ')).size!==3||!b.includes(sequence)||
+     !/\bregenerated\b.{0,120}\bdemo video\b/i.test(a)||!/\b(?:adds|introduces)\b/i.test(a)||
+     !/scripted (?:UI )?tour/i.test(b)||!/\btour\b.{0,32}\binjects events/i.test(a))return;
+  const change=sequence.split(' → ')[1];
+  const still=md.split('\n').some(line=>line.includes(change+']('+file+')'));
+  const paths=[...md.matchAll(/\[.{0,24}Watch the ([1-9]\d{0,3})-second demo[^\n]{0,200}?\]\(([\w./-]+\.mp4)\)/ig)];
+  if(still&&paths.length===1&&Number(paths[0][1])>=5&&!unsafePath(paths[0][2])&&md.includes('href="'+paths[0][2]+'"'))
+    return {type:'recorded-tour',path:paths[0][2],change};
+}
+async function verifyGuide(x,guide,api,tag,revision,folder,file,request){
+  need(!x.video&&x.eventSourceUrl===x.sourceUrl&&await tagCommit(api,tag,request)===revision,
+    '交互样例或操作录制不能充当视频播放器，须核对原版');
+  const history=async p=>publicJson(api+'/commits?path='+encodeURIComponent(p)+'&sha='+revision+'&per_page=2',request);
+  const art=await history(file);
+  need(Array.isArray(art)&&art.length===1&&art[0].sha===revision&&beijing(art[0].commit?.committer?.date)===x.occurredAt,
+    '未取得本次发布首次新增的演示界面图');
+  const doc=await publicJson(api+'/commits/'+revision,request);
+  const touched=(name,modes)=>doc.files?.some(r=>r.filename===name&&modes.includes(r.status)&&shaPattern.test(r.sha));
+  need(doc.sha===revision&&touched(file,['added'])&&touched(guide.path,['added','modified']),
+    '配图和演示材料未随本版同时发布');
+  if(guide.type==='guided-example'){
+    const resp=await request(folder+guide.path,'text');
+    const body=resp.bytes?.toString('utf8')||'';
+    const ui=body.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
+    const buttons=[...ui.matchAll(/<button\b[^>]{0,1000}>\s*([^<]{1,80})\s*<\/button>/gi)].map(m=>m[1].trim());
+    need(resp.status===200&&resp.url===folder+guide.path&&/^text\/plain\b/i.test(resp.headers['content-type']||'')&&
+      body.includes(guide.anchor)&&guide.steps.every(s=>buttons.includes(s)),'同版操作样例未见对应的控件和入口');
+  } else {
+    need(/模拟(?:输入|操作|按键)|脚本(?:输入|驱动|操作|模拟)/.test(x.content||'')&&x.content.includes(guide.change),
+      '脚本演示必须披露模拟操作和本版新增功能');
+    const historyRows=await history(guide.path);
+    need(historyRows[0]?.sha===revision&&beijing(historyRows[0]?.commit?.committer?.date)===x.occurredAt&&
+      await sourceFilmSize(releaseUrl.exec(x.sourceUrl)[1],revision,guide.path,request),'录制材料没有在本版实际更新');
+  }
+  return guide.type;
+}
+
+// Secondary license, release API and media probes run *after* HTML checking.
+// Propagate only genuine transport outages to the existing gate retry queue.
+// A bad tag, stale recording, forbidden URL or malformed response still fails.
+export async function checkOpenDemo(x,page,fetcher=requestPublic) {
+  const request=async (...args)=>{
+    let response;
+    try { response=await fetcher(...args); }
+    catch(e){
+      const temporary=['TimeoutError','AbortError'].includes(e?.name)||
+        ['ABORT_ERR','ECONNRESET','EAI_AGAIN','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT'].includes(e?.code);
+      if(!temporary)throw e;
+      throw Object.assign(Error('演示证据请求暂时中断，待完整复核'),{demoProbe:{result:'timeout'}});
+    }
+    if([429,502,503,504].includes(response.status)){
+      const status=response.status,delay=response.headers?.['retry-after'];
+      const retryAt=typeof delay==='string'&&/^\d+$/.test(delay)?Date.now()+Number(delay)*1000:Date.parse(delay);
+      const demoProbe={result:status===429?'blocked':'http-error',status};
+      if(Number.isSafeInteger(retryAt)&&retryAt>Date.now())demoProbe.retryAt=retryAt;
+      throw Object.assign(Error('演示证据服务暂不可用 HTTP '+status),{demoProbe});
+    }
+    return response;
+  };
   const match=releaseUrl.exec(x.sourceUrl);
   need(match,'缺发布方正式版本页');
   const [,project,tag]=match;
@@ -255,6 +343,8 @@ export async function checkOpenDemo(x,page,request=requestPublic) {
   if(movie)return verifyMovie(x,movie,api,revision,tag,project,page,request);
   const reported=reportedFilm(rel,md);
   if(reported)return verifyReported(x,reported,rel,md,revision,page,request);
+  const guide=guidedDemo(rel,md,file);
+  if(guide)return verifyGuide(x,guide,api,tag,revision,folder,file,request);
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
     need(!x.video,'附件或交互样例不能充当已验证的视频播放器');

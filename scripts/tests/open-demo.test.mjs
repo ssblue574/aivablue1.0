@@ -51,6 +51,52 @@ function check({x={},r={},md='Drag the slider to rotate.',terms=license,date=whe
   };
   return checkOpenDemo({...base,...x},page,request);
 }
+test('a public walkthrough needs matching controls, an exact tag and newly added art, with no fake player',async()=>{
+  const file='docs/ui.png',p='Viewer.html',pose=root+'#blur',q='Select clip → Fill shape → View output';
+  const title='[Try the example]('+pose+') Choose **'+q+'** to see a sample result.';
+  const guide='[![Panel]('+file+')]('+pose+') '+q+' [Try]('+url.replace('tag','download')+'/'+p+')';
+  const still={status:'added',filename:file,sha},edition={filename:p,status:'modified',sha};
+  const doc=q.split(' → ').map(s=>'<button>'+s+'</button>').join('')+' #blur';
+  const a={name:p,state:'uploaded',size:40000,digest:'sha256:'+'f'.repeat(64),content_type:'text/html',
+    created_at:when,updated_at:when,browser_download_url:url.replace('tag','download')+'/'+p};
+  const run=({body=title,md=guide,source=doc,asset=a,cover=still,work=edition,count=1,video,content='',old=false}={})=>
+    checkOpenDemo({...base,video,content},async()=>({text:md}),async(u,kind,opt)=>{
+      let data,mime='application/json';
+      if(kind==='text'){mime='text/plain';data=u===base.imageLicenseUrl?license:source}
+      else if(kind==='video'){assert.equal(opt.method,'HEAD');mime='video/mp4'}
+      else if(u.includes('/releases/tags/'))data={...rel,body,assets:[asset]};
+      else if(u.includes('/git/ref/'))data={object:{type:'commit',sha}};
+      else if(u.includes('/commits?'))data=Array.from({length:count},()=>({sha:old?'c'.repeat(40):sha,commit:{committer:{date:when}}}));
+      else if(u.endsWith('/commits/'+sha))data={sha,files:[cover,work]};
+      else throw Error('unexpected URL '+u);
+      return {status:200,url:u,headers:{'content-type':mime,'content-length':'41000'},bytes:Buffer.from(kind==='text'?data:JSON.stringify(data||{}))};
+    });
+  assert.equal(await run(),'guided-example');
+  for(const edit of [{md:guide.replace('Select','Ignore')},{body:title.replace('#blur','#fake')},
+    {source:'<script>'+doc+'</script>'},{source:doc.replace('Fill shape','Other')},{asset:{...a,digest:''}},
+    {cover:{...still,status:'modified'}},{count:2},{old:true},{work:{...edition,filename:'other'}},{video:{url:root}}])
+    await assert.rejects(run(edit));
+  const tour={body:'Adds demo modes, regenerated demo video. Demonstrates the live red → blue → green. The tour injects events.',
+    md:'![Panel blue](docs/ui.png) scripted UI tour red → blue → green <a href="clip.mp4">demo</a> [Watch the 12-second demo](clip.mp4)',
+    work:{...edition,filename:'clip.mp4'},content:'脚本模拟操作，切到 blue'};
+  assert.equal(await run(tour),'recorded-tour');
+  for(const edit of [{content:'切到 blue'},{old:true},{md:tour.md.replace('blue →','yellow →')},{body:tour.body.replace('demo video','guide')},
+    {work:{...edition,filename:'old.mp4'}},{cover:{...still,status:'modified'}},{video:{url:root}}])
+    await assert.rejects(run({...tour,...edit}));
+});
+test('secondary demo outages defer only transient probes, never an invalid license, denied URL or broken proof',async()=>{
+  const run=fn=>checkOpenDemo(base,async()=>({text:img}),fn);
+  for(const status of [429,502,503,504]){
+    await assert.rejects(run(async()=>({status,headers:{'retry-after':'3600'}})),
+      e=>e.demoProbe?.status===status && e.demoProbe.retryAt>Date.now()+3500000);
+  }
+  for(const code of ['ABORT_ERR','ETIMEDOUT','ECONNRESET'])
+    await assert.rejects(run(async()=>{throw Object.assign(Error('request interrupted'),{code})}),e=>e.demoProbe?.result==='timeout');
+  await assert.rejects(run(async()=>{throw new DOMException('aborted','AbortError')}),e=>e.demoProbe?.result==='timeout');
+  for(const status of [200,403,404])await assert.rejects(run(async url=>({url,status,bytes:Buffer.from('wrong'),
+    headers:{'content-type':'text/plain'}})),e=>!e.demoProbe);
+  await assert.rejects(run(async()=>{throw Error('bad URL')}),e=>!e.demoProbe);
+});
 test('同版录制样片需同日附件摘要、同版操作页、播放器、视频报告和源文件同时吻合',async()=>{
   const digest='f'.repeat(64),source=root+'assets/example.mp4',report=root+'assets/example.report.json';
   const watch=root+'app/render.html';

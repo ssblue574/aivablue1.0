@@ -1,7 +1,8 @@
 // Discovery only. Remote material is untrusted, never executed or merged.
 // One repository search per scan, public text only, bounded API budget.
 import {requestPublic} from './fetch-cover.mjs';
-import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie,sourceFilmSize,reportedFilm} from './open-demo.mjs';
+import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie,sourceFilmSize,reportedFilm,guidedDemo} from './open-demo.mjs';
+const guideOf=(rel,md)=>images(md).map(file=>({file,guide:guidedDemo(rel,md,file)})).find(row=>row.guide);
 const distinct=x=>[...new Map(x.map(row=>[row.url,row])).values()];
 const danger=/\b(?:pentest\w*|malware|exploit\w*|vulnerability|bypass|phishing|red.team|jailbreak|scraper|unblock|hack\w*|credentials?|payload|reconnaissance|offensive|weapon\w*|rifle|firearm|adult|casino|trading|cryptocurrency|cheat\w*)\b|武器|破解|免登录|绕过|漏洞|色情/i;
 const repoName=/^[a-z0-9-]+\/[a-z0-9][\w.-]{0,95}$/i;
@@ -77,7 +78,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const movie=publishedMovie(rel,project,preview,localized);
         if(rel.prerelease&&!(movie?.type==='release-film'&&/source preview/i.test(rel.name)&&
           /(?:replayed|simulated) (?:touches|input)/i.test(rel.body)))continue;
-        const rec=recording(preview,project),worked=reportedFilm(rel,preview)||releaseDemo(rel,preview);
+        const rec=recording(preview,project),worked=reportedFilm(rel,preview)||guideOf(rel,preview)?.guide||releaseDemo(rel,preview);
         if(!movie&&!rec&&!worked)continue;
         let revision;
         if(worked?.type==='attachment'&&!movie){
@@ -104,7 +105,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const folder=raw+project+'/'+revision+'/',readme=folder+'README.md';
         const md=await read(readme);
         const zh=movie?.type==='localized-film'?await read(folder+'README.zh-CN.md'):'';
-        const demo=publishedMovie(rel,project,md,zh)||reportedFilm(rel,md)||releaseDemo(rel,md)||recording(md,project);
+        const guided=guideOf(rel,md);
+        const demo=publishedMovie(rel,project,md,zh)||reportedFilm(rel,md)||guided?.guide||releaseDemo(rel,md)||recording(md,project);
         if(!demo||demo.type!==(movie||worked||rec).type||!images(md).length||
            movie&&(movie.path!==demo.path||demo.id!==movie.id)||
            demo.type==='attachment'&&(demo.path!==worked.path||demo.size!==worked.size))continue;
@@ -115,7 +117,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         }
         if(!license)continue;
         const art=[];
-        for(const path of images(md).slice(0,4)){
+        for(const path of (guided?.guide===demo?[guided.file]:images(md).slice(0,4))){
           const target=folder+path;
           const r=await request(target,'image',{method:'HEAD'});
           if(r.status===200&&r.url===target&&/^image\/(?:png|webp|jpeg)\b/i.test(r.headers['content-type'])&&Number(r.headers['content-length'])>3000)

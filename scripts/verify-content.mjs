@@ -409,6 +409,7 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
     try { await verifyEditorial(entry,policyDay,url=>cache.get(normalizeUrl(url)?.href),policyConfig); }
     catch (e) {
       const unavailable=results.filter(p=>p.input===normalizeUrl(e.unreadableUrl)?.href);
+      if(entry.channel==='flash' && e.demoProbe)unavailable.push(e.demoProbe);
       return { pass:false,distinctReadable:count,required:min,urls:results,reason:e.message,...networkHold(unavailable) };
     }
   }
