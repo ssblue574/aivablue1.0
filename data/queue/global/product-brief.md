@@ -1,6 +1,6 @@
 # 智能硬件核查清单 · 2026-12-16
 
-按北京时间统计。94 条原始线索合并为 78 组，减少 16 条重复。今天首次看到 22 组，报道日期为今天且通过初筛的直链 1 组，目录日期为今天的 0 组。
+按北京时间统计。95 条原始线索合并为 79 组，减少 16 条重复。今天首次看到 23 组，报道日期为今天且通过初筛的直链 2 组，目录日期为今天的 0 组。
 原站可读 35 / 37 页，其中 1 页列出人民币价且未发现冲突、27 页有功能线索、19 页有至少四项数值线索、26 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 1 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
 图片响应头抽查通过 14 / 14。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
@@ -16,6 +16,7 @@
 | 优先查发布原文 | [Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan a](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 2026-12-14 | 2026-12-14 | 发布措辞 |
 | 近期报道 | [硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞到下一段](<https://news.mydrivers.com/1/1173/1173752.htm>) | 2026-12-16 | 2026-12-16 | 资料 |
 | 近期报道 | [M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B](<https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b>) | 2026-12-16 | 2026-12-14 | 商店目录 |
+| 近期报道 | [Plug and Play and tech2b Partner to Drive the AI Center of Excellence for Physic](<https://www.prnewswire.com/news-releases/plug-and-play-and-tech2b-partner-to-drive-the-ai-center-of-excellence-for-physical-and-industrial-ai-in-upper-austria-302966197.html>) | 2026-12-16 | 2026-12-16 | 资料 |
 | 近期报道 | [GeoShake T1 Pro](<https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/>) | 2026-12-15 | 2026-12-14 | 资料 |
 | 近期报道 | [极米记得 AI 眼镜 MemoMind One 中框版本发售：无摄像头设计，2999 元](<https://www.ithome.com/1/042/025.htm>) | 2026-12-15 | 2026-12-15 | 新规格发售 |
 | 近期报道 | [Amazing Hand · 左右手分列](<https://www.switch-science.com/products/10975>) | 2026-12-15 | 2026-12-14 | 商店目录 |
@@ -119,6 +120,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 94 | 78 | 35 | 9 | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-16 | 95 | 79 | 35 | 9 | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
