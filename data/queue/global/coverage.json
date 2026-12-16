@@ -2,19 +2,19 @@
   "day": "2026-12-16",
   "entries": 191,
   "attempted": 144,
-  "parsed": 125,
+  "parsed": 126,
   "checkOnly": 47,
   "counts": {
-    "product": 96,
+    "product": 102,
     "flash": 35,
-    "intel": 2449,
-    "startup": 621,
-    "classic": 108
+    "intel": 2519,
+    "startup": 667,
+    "classic": 110
   },
   "publisher": 9,
-  "index": 42,
-  "remaining": 15,
-  "referrals": 448,
+  "index": 43,
+  "remaining": 13,
+  "referrals": 449,
   "mainlandOffers": 12,
   "storeChecks": [
     {
@@ -22,15 +22,15 @@
       "found": 11,
       "checks": [
         {
-          "url": "https://store.dji.com/cn/product/dji-mic",
+          "url": "https://store.dji.com/cn/product/dji-mic-mini",
           "status": "详情页重定向"
         },
         {
-          "url": "https://store.dji.com/cn/product/dji-mic-2",
+          "url": "https://store.dji.com/cn/product/dji-mic-mini-2",
           "status": "详情页重定向"
         },
         {
-          "url": "https://store.dji.com/cn/product/dji-mic-3",
+          "url": "https://store.dji.com/cn/product/dji-mic-mini-2s",
           "status": "详情页重定向"
         }
       ],
@@ -43,59 +43,59 @@
       "found": 9,
       "checks": [
         {
-          "url": "https://www.garmin.com.cn/products/wearables/forerunner-970-blue/",
-          "status": "报价型号、时效或在售状态不符"
-        },
-        {
-          "url": "https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/",
+          "url": "https://www.garmin.com.cn/products/wearables/approach-s72-47-citron/",
           "status": "页面型号或地区不符"
         },
         {
-          "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-          "status": "已核价"
+          "url": "https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/",
+          "status": "页面型号或地区不符"
+        },
+        {
+          "url": "https://www.garmin.com.cn/products/wearables/enduro-4/",
+          "status": "报价型号、时效或在售状态不符"
         }
       ],
       "checked": 3,
-      "verified": 1,
-      "unverified": 2
+      "verified": 0,
+      "unverified": 3
     }
   ],
   "demos": {
-    "status": "ok",
+    "status": "unavailable",
     "candidates": 0,
-    "alreadySubmitted": 1,
-    "examined": 21,
-    "apiCalls": 13
+    "alreadySubmitted": 0,
+    "examined": 0,
+    "apiCalls": 2
   },
   "localStock": 1,
   "productBrief": {
     "status": "ok",
-    "raw": 96,
-    "groups": 80,
-    "merged": 16,
-    "firstSeen": 24,
-    "reportToday": 2,
+    "raw": 102,
+    "groups": 85,
+    "merged": 17,
+    "firstSeen": 29,
+    "reportToday": 5,
     "catalogueToday": 0,
     "samePage": 1,
     "withFields": 6,
-    "verify": 2,
-    "other": 7,
+    "verify": 3,
+    "other": 9,
     "undated": 2,
     "index": 26,
     "older": 11,
-    "hold": 28,
+    "hold": 30,
     "covered": 4,
     "priceConflicts": 2,
-    "pages": 37,
-    "readable": 35,
+    "pages": 38,
+    "readable": 36,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 26,
-    "imageChecked": 14,
-    "imageHeaders": 14,
+    "nativeImages": 27,
+    "imageChecked": 15,
+    "imageHeaders": 15,
     "salesReview": 1,
     "nativeFeatures": 27,
-    "nativeSpecs": 19,
+    "nativeSpecs": 20,
     "priceHints": 0,
     "specHints": 0,
     "providers": {
@@ -107,9 +107,9 @@
       "apify": 0
     }
   },
-  "catalogueSize": 765,
+  "catalogueSize": 764,
   "evidenceVersion": "508bedb7cc219d029d7738520105f8fee28c924a18dead767d98eff7510dde2a",
-  "checkedAt": "2026-12-16T10:08:50.706Z",
+  "checkedAt": "2026-12-16T12:50:15.883Z",
   "sources": [
     {
       "name": "FCC",
@@ -210,7 +210,7 @@
       ],
       "status": "parsed",
       "links": 20,
-      "newLeads": 1,
+      "newLeads": 7,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -235,7 +235,7 @@
       ],
       "status": "http-403",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -249,7 +249,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Abusinesswire.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 95,
+          "links": 96,
           "status": "parsed"
         }
       ],
@@ -257,7 +257,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Abusinesswire.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 95,
+        "links": 96,
         "status": "parsed"
       }
     },
@@ -400,15 +400,15 @@
         "S19"
       ],
       "status": "parsed",
-      "links": 41,
-      "newLeads": 0,
+      "links": 43,
+      "newLeads": 4,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.producthunt.com/feed",
           "mode": "feed",
           "via": "direct",
-          "links": 41,
+          "links": 43,
           "status": "parsed"
         }
       ]
@@ -426,7 +426,7 @@
       ],
       "status": "parsed",
       "links": 7,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -451,7 +451,7 @@
       ],
       "status": "no-links",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -465,7 +465,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 35,
+          "links": 36,
           "status": "parsed"
         }
       ],
@@ -473,7 +473,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 35,
+        "links": 36,
         "status": "parsed"
       }
     },
@@ -490,15 +490,15 @@
         "S13"
       ],
       "status": "parsed",
-      "links": 58,
-      "newLeads": 6,
+      "links": 60,
+      "newLeads": 9,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.ithome.com/rss/",
           "mode": "feed",
           "via": "direct",
-          "links": 58,
+          "links": 60,
           "status": "parsed"
         }
       ]
@@ -541,15 +541,15 @@
         "S15"
       ],
       "status": "parsed",
-      "links": 42,
-      "newLeads": 0,
+      "links": 49,
+      "newLeads": 4,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://post.smzdm.com/",
           "mode": "page",
           "via": "direct",
-          "links": 42,
+          "links": 49,
           "status": "parsed"
         }
       ]
@@ -724,7 +724,7 @@
         "S23"
       ],
       "status": "parsed",
-      "links": 70,
+      "links": 68,
       "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
@@ -732,7 +732,7 @@
           "url": "https://www.ifa-berlin.com/",
           "mode": "page",
           "via": "direct",
-          "links": 70,
+          "links": 68,
           "status": "parsed"
         }
       ]
@@ -938,8 +938,8 @@
       "tracking": [
         "S07"
       ],
-      "status": "parsed",
-      "links": 2,
+      "status": "http-403",
+      "links": 0,
       "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
@@ -947,10 +947,31 @@
           "url": "https://www.mi.com/",
           "mode": "page",
           "via": "direct",
-          "links": 2,
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "page",
+          "url": "https://www.mi.com/global/discover/",
+          "via": "publisher",
+          "links": 0,
+          "status": "http-403"
+        },
+        {
+          "mode": "feed",
+          "url": "https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+          "via": "index",
+          "links": 100,
           "status": "parsed"
         }
-      ]
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 100,
+        "status": "parsed"
+      }
     },
     {
       "name": "华为",
@@ -1012,7 +1033,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 8,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1035,7 +1056,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1058,7 +1079,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1250,7 +1271,7 @@
       "tracking": [],
       "status": "not-feed",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 4,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1294,7 +1315,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1316,15 +1337,15 @@
       ],
       "tracking": [],
       "status": "parsed",
-      "links": 17,
-      "newLeads": 5,
+      "links": 18,
+      "newLeads": 2,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.tmtpost.com/rss.xml",
           "mode": "feed",
           "via": "direct",
-          "links": 17,
+          "links": 18,
           "status": "parsed"
         }
       ]
@@ -1536,14 +1557,14 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 27,
       "manual": "按公司法定名称查 EDGAR 的 Form D 原件",
       "attempts": [
         {
           "mode": "feed",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D&owner=include&count=40&output=atom",
           "via": "publisher",
-          "links": 23,
+          "links": 27,
           "status": "parsed"
         }
       ],
@@ -1551,7 +1572,7 @@
         "mode": "feed",
         "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D&owner=include&count=40&output=atom",
         "via": "publisher",
-        "links": 23,
+        "links": 27,
         "status": "parsed"
       }
     },
@@ -1762,7 +1783,7 @@
       ],
       "status": "parsed",
       "links": 30,
-      "newLeads": 0,
+      "newLeads": 6,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1785,7 +1806,7 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -1817,14 +1838,14 @@
       ],
       "status": "check",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20(%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%96%B0%E5%93%81%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA)%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 56,
+          "links": 65,
           "status": "parsed"
         }
       ],
@@ -1832,7 +1853,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20(%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%96%B0%E5%93%81%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA)%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 56,
+        "links": 65,
         "status": "parsed"
       }
     },
@@ -1884,10 +1905,17 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Acustoms.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 0,
-          "status": "http-429"
+          "links": 96,
+          "status": "parsed"
         }
-      ]
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=site%3Acustoms.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "via": "index",
+        "links": 96,
+        "status": "parsed"
+      }
     },
     {
       "name": "National Farm Machinery Show",
@@ -2036,7 +2064,7 @@
         "S05"
       ],
       "status": "parsed",
-      "links": 1465,
+      "links": 1466,
       "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
@@ -2044,7 +2072,7 @@
           "url": "https://openai.com/news/rss.xml",
           "mode": "feed",
           "via": "direct",
-          "links": 1465,
+          "links": 1466,
           "status": "parsed"
         }
       ]
@@ -2202,7 +2230,7 @@
       "tracking": [],
       "status": "http-403",
       "links": 0,
-      "newLeads": 2,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2237,7 +2265,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 18,
-      "newLeads": 1,
+      "newLeads": 3,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2299,7 +2327,7 @@
       "platformRows": [],
       "tracking": [],
       "status": "parsed",
-      "links": 9,
+      "links": 8,
       "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
@@ -2307,7 +2335,7 @@
           "url": "https://techau.com.au/feed/",
           "mode": "feed",
           "via": "direct",
-          "links": 9,
+          "links": 8,
           "status": "parsed"
         }
       ]
@@ -2371,7 +2399,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 15,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -2526,14 +2554,14 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 3,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%AE%9E%E6%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%E5%A4%A7%E4%BC%9A)%20(%E6%99%BA%E8%83%BD%E4%BD%93%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%A4%A7%E6%A8%A1%E5%9E%8B)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 40,
+          "links": 42,
           "status": "parsed"
         }
       ],
@@ -2541,7 +2569,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%AE%9E%E6%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%E5%A4%A7%E4%BC%9A)%20(%E6%99%BA%E8%83%BD%E4%BD%93%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%A4%A7%E6%A8%A1%E5%9E%8B)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 40,
+        "links": 42,
         "status": "parsed"
       }
     },
@@ -2556,14 +2584,14 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 2,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E5%8F%91%E5%B8%83%E6%B4%BB%E5%8A%A8%20OR%20%E5%8F%91%E5%B8%83%E4%BB%AA%E5%BC%8F)%20(%E6%99%BA%E8%83%BD%20OR%20%E8%8A%AF%E7%89%87%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%BC%80%E6%BA%90)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 48,
+          "links": 50,
           "status": "parsed"
         }
       ],
@@ -2571,7 +2599,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E5%8F%91%E5%B8%83%E6%B4%BB%E5%8A%A8%20OR%20%E5%8F%91%E5%B8%83%E4%BB%AA%E5%BC%8F)%20(%E6%99%BA%E8%83%BD%20OR%20%E8%8A%AF%E7%89%87%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%BC%80%E6%BA%90)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 48,
+        "links": 50,
         "status": "parsed"
       }
     },
@@ -2586,14 +2614,14 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 2,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E5%8F%91%E4%BB%B7%20OR%20%E4%B8%8A%E5%B8%82)%20(%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%20OR%20%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E6%88%92%E6%8C%87%20OR%20%E6%9C%BA%E6%A2%B0%E8%87%82%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA)%20%E5%85%83%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 42,
+          "links": 43,
           "status": "parsed"
         }
       ],
@@ -2601,7 +2629,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E5%8F%91%E4%BB%B7%20OR%20%E4%B8%8A%E5%B8%82)%20(%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%20OR%20%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E6%88%92%E6%8C%87%20OR%20%E6%9C%BA%E6%A2%B0%E8%87%82%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA)%20%E5%85%83%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 42,
+        "links": 43,
         "status": "parsed"
       }
     },
@@ -2653,7 +2681,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22live%20demo%22%20OR%20%22developer%20keynote%22%20OR%20%22launch%20event%22)%20(AI%20OR%20robotics%20OR%20software%20OR%20hardware)%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 47,
+          "links": 44,
           "status": "parsed"
         }
       ],
@@ -2661,7 +2689,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%22live%20demo%22%20OR%20%22developer%20keynote%22%20OR%20%22launch%20event%22)%20(AI%20OR%20robotics%20OR%20software%20OR%20hardware)%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 47,
+        "links": 44,
         "status": "parsed"
       }
     },
@@ -2683,7 +2711,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22live%20demonstration%22%20OR%20%22launch%20event%22%20OR%20%22demo%20day%22)%20(AI%20OR%20robots%20OR%20computing)%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
           "via": "index",
-          "links": 43,
+          "links": 42,
           "status": "parsed"
         }
       ],
@@ -2691,7 +2719,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%22live%20demonstration%22%20OR%20%22launch%20event%22%20OR%20%22demo%20day%22)%20(AI%20OR%20robots%20OR%20computing)%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en",
         "via": "index",
-        "links": 43,
+        "links": 42,
         "status": "parsed"
       }
     },
@@ -2736,7 +2764,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%EB%B0%9C%ED%91%9C%ED%9A%8C%20OR%20%EC%8B%9C%EC%97%B0%ED%9A%8C)%20(%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20OR%20%EB%A1%9C%EB%B4%87%20OR%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5)%20when%3A3d&hl=ko&gl=KR&ceid=KR:ko",
           "via": "index",
-          "links": 40,
+          "links": 42,
           "status": "parsed"
         }
       ],
@@ -2744,7 +2772,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%EB%B0%9C%ED%91%9C%ED%9A%8C%20OR%20%EC%8B%9C%EC%97%B0%ED%9A%8C)%20(%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20OR%20%EB%A1%9C%EB%B4%87%20OR%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5)%20when%3A3d&hl=ko&gl=KR&ceid=KR:ko",
         "via": "index",
-        "links": 40,
+        "links": 42,
         "status": "parsed"
       }
     },
@@ -2759,14 +2787,14 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 3,
+      "newLeads": 4,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E7%99%BA%E8%A1%A8%E4%BC%9A%20OR%20%E5%AE%9F%E6%BC%94)%20(%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%20OR%20%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%20OR%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC)%20when%3A3d&hl=ja&gl=JP&ceid=JP:ja",
           "via": "index",
-          "links": 49,
+          "links": 51,
           "status": "parsed"
         }
       ],
@@ -2774,7 +2802,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E7%99%BA%E8%A1%A8%E4%BC%9A%20OR%20%E5%AE%9F%E6%BC%94)%20(%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%20OR%20%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%20OR%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC)%20when%3A3d&hl=ja&gl=JP&ceid=JP:ja",
         "via": "index",
-        "links": 49,
+        "links": 51,
         "status": "parsed"
       }
     },
@@ -2934,7 +2962,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 12,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3102,7 +3130,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 10,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -3251,7 +3279,7 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
@@ -3348,7 +3376,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E5%9B%BD%E8%A1%8C%20OR%20%E8%BF%9B%E5%85%A5%E4%B8%AD%E5%9B%BD%20OR%20%E4%B8%AD%E5%9B%BD%E9%A6%96%E5%8F%91)%20(%E6%99%BA%E8%83%BD%E9%97%A8%E9%94%81%20OR%20%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E7%AA%97%E5%B8%98%20OR%20%E6%99%BA%E8%83%BD%E6%8F%92%E5%BA%A7%20OR%20%E5%8F%AF%E7%A9%BF%E6%88%B4)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 14,
+          "links": 15,
           "status": "parsed"
         }
       ],
@@ -3356,7 +3384,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E5%9B%BD%E8%A1%8C%20OR%20%E8%BF%9B%E5%85%A5%E4%B8%AD%E5%9B%BD%20OR%20%E4%B8%AD%E5%9B%BD%E9%A6%96%E5%8F%91)%20(%E6%99%BA%E8%83%BD%E9%97%A8%E9%94%81%20OR%20%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E7%AA%97%E5%B8%98%20OR%20%E6%99%BA%E8%83%BD%E6%8F%92%E5%BA%A7%20OR%20%E5%8F%AF%E7%A9%BF%E6%88%B4)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 14,
+        "links": 15,
         "status": "parsed"
       }
     },
@@ -3378,7 +3406,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E7%82%B9%E8%AF%BB%E7%AC%94%20OR%20%E7%9B%B2%E6%96%87%20OR%20%E5%8A%A9%E5%90%AC%E5%99%A8%20OR%20%E7%BF%BB%E8%AF%91%E7%AC%94%20OR%20%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%20OR%20%E9%99%AA%E4%BC%B4%E6%9C%BA%E5%99%A8%E4%BA%BA)%20(%E5%94%AE%E4%BB%B7%20OR%20%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E9%94%80)%20%E5%85%83%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 17,
+          "links": 19,
           "status": "parsed"
         }
       ],
@@ -3386,7 +3414,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E7%82%B9%E8%AF%BB%E7%AC%94%20OR%20%E7%9B%B2%E6%96%87%20OR%20%E5%8A%A9%E5%90%AC%E5%99%A8%20OR%20%E7%BF%BB%E8%AF%91%E7%AC%94%20OR%20%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%20OR%20%E9%99%AA%E4%BC%B4%E6%9C%BA%E5%99%A8%E4%BA%BA)%20(%E5%94%AE%E4%BB%B7%20OR%20%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E9%94%80)%20%E5%85%83%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 17,
+        "links": 19,
         "status": "parsed"
       }
     },
@@ -3408,7 +3436,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E5%AE%9E%E6%93%8D%E6%BC%94%E7%A4%BA%20OR%20%E7%9B%B4%E6%92%AD%E5%9B%9E%E6%94%BE%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA%20OR%20%E5%85%A8%E7%A8%8B%E5%9B%9E%E6%94%BE)%20(%E6%8A%80%E6%9C%AF%20OR%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%20OR%20%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
           "via": "index",
-          "links": 24,
+          "links": 26,
           "status": "parsed"
         }
       ],
@@ -3416,7 +3444,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E5%AE%9E%E6%93%8D%E6%BC%94%E7%A4%BA%20OR%20%E7%9B%B4%E6%92%AD%E5%9B%9E%E6%94%BE%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA%20OR%20%E5%85%A8%E7%A8%8B%E5%9B%9E%E6%94%BE)%20(%E6%8A%80%E6%9C%AF%20OR%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%20OR%20%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "via": "index",
-        "links": 24,
+        "links": 26,
         "status": "parsed"
       }
     },
@@ -3438,7 +3466,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E7%99%BC%E8%A1%A8%E6%9C%83%20OR%20%E6%8A%80%E8%A1%93%E5%B1%95%E7%A4%BA%20OR%20%E7%8F%BE%E5%A0%B4%E5%B1%95%E7%A4%BA)%20(%E6%A9%9F%E5%99%A8%E4%BA%BA%20OR%20%E6%99%BA%E6%85%A7%20OR%20%E8%BB%9F%E9%AB%94%20OR%20AI)%20when%3A3d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
           "via": "index",
-          "links": 34,
+          "links": 27,
           "status": "parsed"
         }
       ],
@@ -3446,7 +3474,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E7%99%BC%E8%A1%A8%E6%9C%83%20OR%20%E6%8A%80%E8%A1%93%E5%B1%95%E7%A4%BA%20OR%20%E7%8F%BE%E5%A0%B4%E5%B1%95%E7%A4%BA)%20(%E6%A9%9F%E5%99%A8%E4%BA%BA%20OR%20%E6%99%BA%E6%85%A7%20OR%20%E8%BB%9F%E9%AB%94%20OR%20AI)%20when%3A3d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
         "via": "index",
-        "links": 34,
+        "links": 27,
         "status": "parsed"
       }
     },
@@ -3468,7 +3496,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22demo%20video%22%20OR%20%22product%20walkthrough%22%20OR%20%22livestream%20replay%22)%20(software%20OR%20AI%20OR%20robot%20OR%20hardware)%20when%3A3d&hl=en&gl=US&ceid=US:en",
           "via": "index",
-          "links": 6,
+          "links": 5,
           "status": "parsed"
         }
       ],
@@ -3476,7 +3504,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%22demo%20video%22%20OR%20%22product%20walkthrough%22%20OR%20%22livestream%20replay%22)%20(software%20OR%20AI%20OR%20robot%20OR%20hardware)%20when%3A3d&hl=en&gl=US&ceid=US:en",
         "via": "index",
-        "links": 6,
+        "links": 5,
         "status": "parsed"
       }
     },
@@ -3491,7 +3519,7 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
@@ -3521,7 +3549,7 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
@@ -3558,7 +3586,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22d%C3%A9monstration%20en%20direct%22%20OR%20%22lancement%20en%20direct%22%20OR%20%22d%C3%A9monstration%20publique%22)%20(IA%20OR%20robotique%20OR%20logiciel)%20when%3A3d&hl=fr&gl=FR&ceid=FR:fr",
           "via": "index",
-          "links": 3,
+          "links": 2,
           "status": "parsed"
         }
       ],
@@ -3566,7 +3594,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%22d%C3%A9monstration%20en%20direct%22%20OR%20%22lancement%20en%20direct%22%20OR%20%22d%C3%A9monstration%20publique%22)%20(IA%20OR%20robotique%20OR%20logiciel)%20when%3A3d&hl=fr&gl=FR&ceid=FR:fr",
         "via": "index",
-        "links": 3,
+        "links": 2,
         "status": "parsed"
       }
     },
@@ -3648,7 +3676,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22%EC%B6%9C%EC%8B%9C%20%ED%96%89%EC%82%AC%22%20OR%20%22%EC%8B%9C%EC%97%B0%ED%96%88%EB%8B%A4%22%20OR%20%22%EA%B3%B5%EA%B0%9C%20%EC%8B%9C%EC%97%B0%22)%20(AI%20OR%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20OR%20%EB%A1%9C%EB%B4%87%20OR%20%EB%B0%98%EB%8F%84%EC%B2%B4)%20when%3A3d&hl=ko&gl=KR&ceid=KR:ko",
           "via": "index",
-          "links": 50,
+          "links": 49,
           "status": "parsed"
         }
       ],
@@ -3656,7 +3684,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%22%EC%B6%9C%EC%8B%9C%20%ED%96%89%EC%82%AC%22%20OR%20%22%EC%8B%9C%EC%97%B0%ED%96%88%EB%8B%A4%22%20OR%20%22%EA%B3%B5%EA%B0%9C%20%EC%8B%9C%EC%97%B0%22)%20(AI%20OR%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20OR%20%EB%A1%9C%EB%B4%87%20OR%20%EB%B0%98%EB%8F%84%EC%B2%B4)%20when%3A3d&hl=ko&gl=KR&ceid=KR:ko",
         "via": "index",
-        "links": 50,
+        "links": 49,
         "status": "parsed"
       }
     },
@@ -3671,14 +3699,14 @@
       "tracking": [],
       "status": "check",
       "links": 0,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据",
       "attempts": [
         {
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%E3%83%87%E3%83%A2%E5%8B%95%E7%94%BB%20OR%20%E3%83%87%E3%83%A2%E6%98%A0%E5%83%8F%20OR%20%E5%85%AC%E9%96%8B%E3%83%87%E3%83%A2%20OR%20%E5%AE%9F%E6%BC%94%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F)%20(%E7%94%9F%E6%88%90AI%20OR%20%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%20OR%20%E3%82%A2%E3%83%97%E3%83%AA%20OR%20%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2)%20when%3A3d&hl=ja&gl=JP&ceid=JP:ja",
           "via": "index",
-          "links": 16,
+          "links": 15,
           "status": "parsed"
         }
       ],
@@ -3686,7 +3714,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%E3%83%87%E3%83%A2%E5%8B%95%E7%94%BB%20OR%20%E3%83%87%E3%83%A2%E6%98%A0%E5%83%8F%20OR%20%E5%85%AC%E9%96%8B%E3%83%87%E3%83%A2%20OR%20%E5%AE%9F%E6%BC%94%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F)%20(%E7%94%9F%E6%88%90AI%20OR%20%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%20OR%20%E3%82%A2%E3%83%97%E3%83%AA%20OR%20%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2)%20when%3A3d&hl=ja&gl=JP&ceid=JP:ja",
         "via": "index",
-        "links": 16,
+        "links": 15,
         "status": "parsed"
       }
     },
@@ -3708,7 +3736,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22live%20demo%22%20OR%20%22launch%20event%22%20OR%20%22demonstrated%20live%22)%20(robotics%20OR%20AI%20OR%20software%20OR%20hardware)%20when%3A3d&hl=en&gl=SG&ceid=SG:en",
           "via": "index",
-          "links": 45,
+          "links": 44,
           "status": "parsed"
         }
       ],
@@ -3716,7 +3744,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%22live%20demo%22%20OR%20%22launch%20event%22%20OR%20%22demonstrated%20live%22)%20(robotics%20OR%20AI%20OR%20software%20OR%20hardware)%20when%3A3d&hl=en&gl=SG&ceid=SG:en",
         "via": "index",
-        "links": 45,
+        "links": 44,
         "status": "parsed"
       }
     },
@@ -3738,10 +3766,17 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22acara%20peluncuran%22%20OR%20%22peluncuran%20resmi%22)%20(kecerdasan%20buatan%20OR%20teknologi%20OR%20robot%20OR%20AI)%20when%3A3d&hl=id&gl=ID&ceid=ID:id",
           "via": "index",
-          "links": 0,
-          "status": "no-links"
+          "links": 1,
+          "status": "parsed"
         }
-      ]
+      ],
+      "recovered": {
+        "mode": "feed",
+        "url": "https://news.google.com/rss/search?q=(%22acara%20peluncuran%22%20OR%20%22peluncuran%20resmi%22)%20(kecerdasan%20buatan%20OR%20teknologi%20OR%20robot%20OR%20AI)%20when%3A3d&hl=id&gl=ID&ceid=ID:id",
+        "via": "index",
+        "links": 1,
+        "status": "parsed"
+      }
     },
     {
       "name": "澳大利亚及新西兰开发者演示",
@@ -3791,7 +3826,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=(%22launch%20event%22%20OR%20%22live%20demonstration%22%20OR%20%22technical%20demo%22)%20(AI%20OR%20software%20OR%20robots%20OR%20developer)%20when%3A3d&hl=en&gl=ZA&ceid=ZA:en",
           "via": "index",
-          "links": 41,
+          "links": 40,
           "status": "parsed"
         }
       ],
@@ -3799,7 +3834,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=(%22launch%20event%22%20OR%20%22live%20demonstration%22%20OR%20%22technical%20demo%22)%20(AI%20OR%20software%20OR%20robots%20OR%20developer)%20when%3A3d&hl=en&gl=ZA&ceid=ZA:en",
         "via": "index",
-        "links": 41,
+        "links": 40,
         "status": "parsed"
       }
     },
@@ -3874,15 +3909,15 @@
       "platformRows": [],
       "tracking": [],
       "status": "parsed",
-      "links": 195,
-      "newLeads": 9,
+      "links": 196,
+      "newLeads": 2,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://prtimes.jp/index.rdf",
           "mode": "feed",
           "via": "direct",
-          "links": 195,
+          "links": 196,
           "status": "parsed"
         }
       ]
@@ -4100,15 +4135,15 @@
       "storeChecks": {
         "checks": [
           {
-            "url": "https://store.dji.com/cn/product/dji-mic",
+            "url": "https://store.dji.com/cn/product/dji-mic-mini",
             "status": "详情页重定向"
           },
           {
-            "url": "https://store.dji.com/cn/product/dji-mic-2",
+            "url": "https://store.dji.com/cn/product/dji-mic-mini-2",
             "status": "详情页重定向"
           },
           {
-            "url": "https://store.dji.com/cn/product/dji-mic-3",
+            "url": "https://store.dji.com/cn/product/dji-mic-mini-2s",
             "status": "详情页重定向"
           }
         ],
@@ -4141,21 +4176,21 @@
       "storeChecks": {
         "checks": [
           {
-            "url": "https://www.garmin.com.cn/products/wearables/forerunner-970-blue/",
-            "status": "报价型号、时效或在售状态不符"
-          },
-          {
-            "url": "https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/",
+            "url": "https://www.garmin.com.cn/products/wearables/approach-s72-47-citron/",
             "status": "页面型号或地区不符"
           },
           {
-            "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-            "status": "已核价"
+            "url": "https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/",
+            "status": "页面型号或地区不符"
+          },
+          {
+            "url": "https://www.garmin.com.cn/products/wearables/enduro-4/",
+            "status": "报价型号、时效或在售状态不符"
           }
         ],
         "checked": 3,
-        "verified": 1,
-        "unverified": 2
+        "verified": 0,
+        "unverified": 3
       }
     },
     {
@@ -4165,33 +4200,19 @@
       "url": "https://www.honor.com/cn/news/",
       "platformRows": [],
       "tracking": [],
-      "status": "timeout",
-      "links": 0,
-      "newLeads": 8,
+      "status": "parsed",
+      "links": 231,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.honor.com/cn/news/",
           "mode": "page",
           "via": "direct",
-          "links": 0,
-          "status": "timeout"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Ahonor.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-          "via": "index",
-          "links": 100,
+          "links": 231,
           "status": "parsed"
         }
-      ],
-      "recovered": {
-        "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Ahonor.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-        "via": "index",
-        "links": 100,
-        "status": "parsed"
-      }
+      ]
     },
     {
       "name": "Apple Newsroom",
@@ -4284,33 +4305,19 @@
       "url": "https://www.microsoft.com/en-us/research/feed/",
       "platformRows": [],
       "tracking": [],
-      "status": "timeout",
-      "links": 0,
-      "newLeads": 5,
+      "status": "parsed",
+      "links": 10,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.microsoft.com/en-us/research/feed/",
           "mode": "feed",
           "via": "direct",
-          "links": 0,
-          "status": "timeout"
-        },
-        {
-          "mode": "feed",
-          "url": "https://news.google.com/rss/search?q=site%3Amicrosoft.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-          "via": "index",
-          "links": 100,
+          "links": 10,
           "status": "parsed"
         }
-      ],
-      "recovered": {
-        "mode": "feed",
-        "url": "https://news.google.com/rss/search?q=site%3Amicrosoft.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
-        "via": "index",
-        "links": 100,
-        "status": "parsed"
-      }
+      ]
     },
     {
       "name": "Mozilla Hacks",
@@ -4468,7 +4475,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 90,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -4545,7 +4552,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 72,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -4566,7 +4573,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 24,
-      "newLeads": 0,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -4587,7 +4594,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 50,
-      "newLeads": 1,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -4628,15 +4635,15 @@
       "platformRows": [],
       "tracking": [],
       "status": "parsed",
-      "links": 19,
-      "newLeads": 0,
+      "links": 20,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://petapixel.com/feed/",
           "mode": "feed",
           "via": "direct",
-          "links": 19,
+          "links": 20,
           "status": "parsed"
         }
       ]
@@ -4650,7 +4657,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 48,
-      "newLeads": 0,
+      "newLeads": 9,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -4685,7 +4692,7 @@
           "mode": "feed",
           "url": "https://news.google.com/rss/search?q=site%3Awindowscentral.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
           "via": "index",
-          "links": 57,
+          "links": 55,
           "status": "parsed"
         }
       ],
@@ -4693,7 +4700,7 @@
         "mode": "feed",
         "url": "https://news.google.com/rss/search?q=site%3Awindowscentral.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
         "via": "index",
-        "links": 57,
+        "links": 55,
         "status": "parsed"
       }
     },
@@ -4706,7 +4713,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 28,
-      "newLeads": 0,
+      "newLeads": 5,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -4790,7 +4797,7 @@
       "tracking": [],
       "status": "parsed",
       "links": 20,
-      "newLeads": 2,
+      "newLeads": 6,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
@@ -4810,7 +4817,7 @@
       "platformRows": [],
       "tracking": [],
       "status": "parsed",
-      "links": 17,
+      "links": 18,
       "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
@@ -4818,7 +4825,7 @@
           "url": "https://www.gsmarena.com/rss-news-reviews.php",
           "mode": "feed",
           "via": "direct",
-          "links": 17,
+          "links": 18,
           "status": "parsed"
         }
       ]
@@ -4894,15 +4901,15 @@
       "platformRows": [],
       "tracking": [],
       "status": "parsed",
-      "links": 68,
-      "newLeads": 3,
+      "links": 70,
+      "newLeads": 1,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {
           "url": "https://www.digitimes.com/rss/daily.xml",
           "mode": "feed",
           "via": "direct",
-          "links": 68,
+          "links": 70,
           "status": "parsed"
         }
       ]
@@ -4916,7 +4923,7 @@
       "tracking": [],
       "status": "unavailable",
       "links": 0,
-      "newLeads": 2,
+      "newLeads": 0,
       "manual": "查主办方或厂商原文，授权平台仅使用可访问的正式接口",
       "attempts": [
         {

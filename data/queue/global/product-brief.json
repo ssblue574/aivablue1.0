@@ -2,32 +2,32 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 96,
-    "groups": 80,
-    "merged": 16,
-    "firstSeen": 24,
-    "reportToday": 2,
+    "raw": 102,
+    "groups": 85,
+    "merged": 17,
+    "firstSeen": 29,
+    "reportToday": 5,
     "catalogueToday": 0,
     "samePage": 1,
     "withFields": 6,
-    "verify": 2,
-    "other": 7,
+    "verify": 3,
+    "other": 9,
     "undated": 2,
     "index": 26,
     "older": 11,
-    "hold": 28,
+    "hold": 30,
     "covered": 4,
     "priceConflicts": 2,
-    "pages": 37,
-    "readable": 35,
+    "pages": 38,
+    "readable": 36,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 26,
-    "imageChecked": 14,
-    "imageHeaders": 14,
+    "nativeImages": 27,
+    "imageChecked": 15,
+    "imageHeaders": 15,
     "salesReview": 1,
     "nativeFeatures": 27,
-    "nativeSpecs": 19,
+    "nativeSpecs": 20,
     "priceHints": 0,
     "specHints": 0
   },
@@ -39,32 +39,32 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 96,
-        "groups": 80,
-        "merged": 16,
-        "firstSeen": 24,
-        "reportToday": 2,
+        "raw": 102,
+        "groups": 85,
+        "merged": 17,
+        "firstSeen": 29,
+        "reportToday": 5,
         "catalogueToday": 0,
         "samePage": 1,
         "withFields": 6,
-        "verify": 2,
-        "other": 7,
+        "verify": 3,
+        "other": 9,
         "undated": 2,
         "index": 26,
         "older": 11,
-        "hold": 28,
+        "hold": 30,
         "covered": 4,
         "priceConflicts": 2,
-        "pages": 37,
-        "readable": 35,
+        "pages": 38,
+        "readable": 36,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 26,
-        "imageChecked": 14,
-        "imageHeaders": 14,
+        "nativeImages": 27,
+        "imageChecked": 15,
+        "imageHeaders": 15,
         "salesReview": 1,
         "nativeFeatures": 27,
-        "nativeSpecs": 19,
+        "nativeSpecs": 20,
         "priceHints": 0,
         "specHints": 0
       },
@@ -90,6 +90,36 @@
     }
   ],
   "groups": [
+    {
+      "id": "bc19898ab961c5231705",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+          "url": "https://www.ithome.com/1/043/078.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "announcement",
+          "originalReportDate": "2026-12-16"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/043/078.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "411325b58d7a9e4bc7a8",
       "model": "元力星星",
@@ -185,6 +215,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "9c43346fec5226cd0fb2",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "Ultrahuman drops the Dune Part 3 edition of its Ring Pro smart ring",
+          "url": "https://www.techradar.com/health-fitness/following-ringconns-lord-of-the-rings-collab-ultrahuman-joins-in-with-the-dune-part-3-edition-of-its-pro-smart-ring",
+          "source": "TechRadar",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "a12ea5df08ea9ff072e1",
       "model": null,
       "firstSeen": "2026-12-16",
@@ -251,6 +308,33 @@
           "prices": []
         }
       ],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f72fcde9edd823b25f97",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "Samsung DeX found its true calling on a pair of smart glasses and my tiny Galaxy Z Flip 7",
+          "url": "https://www.digitaltrends.com/phones/samsung-dex-found-its-true-calling-inside-a-pair-of-smart-glasses-and-my-tiny-galaxy-z-flip-7/",
+          "source": "Digital Trends",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -822,6 +906,15 @@
       "model": null,
       "firstSeen": "2026-12-16",
       "links": [
+        {
+          "title": "ZoomlionのZ01ヒューマノイドロボットとRobotOpsプラットフォームがロボカップ・アジア太平洋長沙招待大会2026（RoboCup Asia-Pacific Changsha Invitational 2026）を支える - jp.acrofan.com",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBDX3BLVXcyWVdoMXJlbkg5U3ZjRld5OXk2WTFJalBnVWVHSTZtUHRSRkcwc0RVbXlPeWptcEdPN3ZudXAxTXVxRURFSEhpRFlGRndINDVXSjNua2c?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "reference"
+        },
         {
           "title": "ZoomlionのZ01ヒューマノイドロボットとRobotOpsプラットフォームがロボカップ・アジア太平洋長沙招待大会2026（RoboCup Asia-Pacific Changsha Invitational 2026）を支える - PR Newswire",
           "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPQl9yWTFyLWpFeE5tR1FMZTVGRHdnS3QtRi1Telh1WVlUMm92cEhLWDVoY1dMVGRHbUtySFRIbGJPbGpZOU1GblM4Y0pzY0R0M3E5TWNVakFTeVNFRWVIdkcyTFdneW5udEhlX3IzZHp6Ujg2TUNYWFpLc2V5UTVYTkY3ejNaUkFWcjAxMXNSQ2xoWVVhamREYkJBcElvVHJfdHVTcXNpaDAwbFdLMEZ4QlVSRFdWbU4tU0V3X19oVTJVWHMwU1VCaQ?oc=5",
@@ -2113,6 +2206,60 @@
       "unverifiedPrices": []
     },
     {
+      "id": "1de98affc4593636d3ad",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "交付期限仅剩二十多天！海外人形机器人 NEO 能否如期交付？",
+          "url": "https://www.leiphone.com/category/ai/TyZOGf8KhOrylF7M.html",
+          "source": "雷峰网",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "2ef9f4fb2fabb43f7d9c",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "字节投的机器人公司，要上市了 - 36Kr",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9mV3NZSGw1Z0xtb2RwNDFlUXNMXzMwdzJ2UU91bk4xQjV6X1lZSnBBTTF0ZVcxNEpaZnpjeWJQdzRKM0NMY1JDOWQ3SGpmQQ?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-11-17",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "410206ddaa358456599b",
       "model": null,
       "firstSeen": "2026-12-16",
@@ -2784,6 +2931,29 @@
     }
   ],
   "pages": [
+    {
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "70kg",
+          "25cm",
+          "-30°C",
+          "55°C"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 505950
+      }
+    },
     {
       "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
       "day": "2026-12-16",
