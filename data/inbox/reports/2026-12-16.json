@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 0,
+      "gap": 10,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 0,
       "openTopics": 28,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 10,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -172,8 +172,8 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 65,
-  "totalAdmitted": 40,
+  "uniqueAdmitted": 63,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -181,12 +181,12 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 1,
+      "admitted": 0,
       "waiting": 0,
       "reference": 18
     },
     "国货自有": {
-      "admitted": 1,
+      "admitted": 0,
       "waiting": 0,
       "reference": 12
     },
@@ -205,18 +205,18 @@
     "since": "2026-12-10",
     "through": "2026-12-16",
     "today": {
-      "china": 1,
-      "overseas": 1,
+      "china": 0,
+      "overseas": 0,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.5
+      "shareKnown": null
     },
     "lastSevenDays": {
-      "china": 10,
-      "overseas": 13,
+      "china": 9,
+      "overseas": 12,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.43478260869565216
+      "shareKnown": 0.42857142857142855
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -234,8 +234,8 @@
         "overseas": 6
       },
       "gap": {
-        "china": 3,
-        "overseas": 5
+        "china": 4,
+        "overseas": 6
       },
       "met": false
     },
@@ -259,7 +259,7 @@
     }
   },
   "ownerReview": {
-    "today": 1,
+    "today": 3,
     "waiting": [
       {
         "id": "arduino-ventuno-q-abx00181-eu",
@@ -269,6 +269,28 @@
         "version": "a007a702f68b2781f75ddd41b902308c377c064cac6feff4a85b8db6dc867b3a",
         "country": "IT",
         "cny": 2550,
+        "links": 2,
+        "live": false
+      },
+      {
+        "id": "nvidia-jetson-agx-thor-developer-kit-us",
+        "day": "2026-12-16",
+        "sourceCommit": "220e7b2a4e35873ba0035e74cb0985c80f108548",
+        "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-agx-thor-developer-kit-us.json",
+        "version": "50935c44eda6f11af88d63f4579c0c47aa078c224680b8dd01ac3c773059e766",
+        "country": "US",
+        "cny": 42155,
+        "links": 3,
+        "live": false
+      },
+      {
+        "id": "waveshare-esp32-s3-audio-board-32184-cn",
+        "day": "2026-12-16",
+        "sourceCommit": "220e7b2a4e35873ba0035e74cb0985c80f108548",
+        "archive": "data/inbox/done/2026-12/2026-12-16-waveshare-esp32-s3-audio-board-32184-cn.json",
+        "version": "8dbf6486fcd0fb44ce917ecda02d33d54aaf05f47529a474544a1eeb65caed28",
+        "country": "CN",
+        "cny": 98.98,
         "links": 2,
         "live": false
       },
@@ -403,7 +425,6 @@
     "intel-toray-polysulfone-fiber-spinning-20261214",
     "intel-umiaile-saga-seafloor-20261214",
     "intel-vay-austin-remote-delivery-20261214",
-    "nvidia-jetson-agx-thor-developer-kit-us",
     "startup-ashirase-indoorflow-web-20261125",
     "startup-aydi-orth-daltex-20261109",
     "startup-diraq-chips-award-20261124",
@@ -418,8 +439,7 @@
     "startup-redcliff-asteria-robotics-20261127",
     "startup-second-heart-steplife-seed-20261113",
     "startup-senxeed-cruzr-kanagawa-20261113",
-    "startup-terracemile-oisix-eggplant-20261201",
-    "waveshare-esp32-s3-audio-board-32184-cn"
+    "startup-terracemile-oisix-eggplant-20261201"
   ],
   "liveIds": [
     "classic-akashi-kaikyo-span-19950117",
@@ -486,9 +506,7 @@
     "startup-terracemile-oisix-eggplant-20261201"
   ],
   "awaitingReleaseIds": [
-    "flash-formloop-calendar-replay-20261215",
-    "nvidia-jetson-agx-thor-developer-kit-us",
-    "waveshare-esp32-s3-audio-board-32184-cn"
+    "flash-formloop-calendar-replay-20261215"
   ],
   "waitingIds": [],
   "heldProducts": [
@@ -509,8 +527,10 @@
     "honor-win2-depl-cn",
     "honor-x70-pro-max-cn",
     "honor-x80-pro-max-cn",
+    "nvidia-jetson-agx-thor-developer-kit-us",
     "seeed-wio-tracker-l2-100026809-us",
-    "seeed-xiao-robot-kit-global"
+    "seeed-xiao-robot-kit-global",
+    "waveshare-esp32-s3-audio-board-32184-cn"
   ],
   "note": "channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。"
 }

@@ -1,0 +1,187 @@
+{
+  "id": "nvidia-jetson-agx-thor-developer-kit-us",
+  "holdPath": "data/review/holds/2026-12-16-owner-approval.json",
+  "sourceCommit": "220e7b2a4e35873ba0035e74cb0985c80f108548",
+  "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-agx-thor-developer-kit-us.json",
+  "day": "2026-12-16",
+  "liveFp": "8ffe31854bea575c",
+  "runtimeSha256": "27fc76a94ee3dd0206ff7ef4e9cdd1cfd17b359d2c7745cd8ca2e3c3ee666206",
+  "index": 0,
+  "proof": {
+    "id": "nvidia-jetson-agx-thor-developer-kit-us",
+    "mode": "automatic-inbox-v1",
+    "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-agx-thor-developer-kit-us.json",
+    "candidateSha256": "50935c44eda6f11af88d63f4579c0c47aa078c224680b8dd01ac3c773059e766",
+    "cardSha256": "2f90eb6019c5dacc28c38e7f167e34cdba740d189cb6a5fe31584811d11df0c8",
+    "imageBlob": "baae0c72e8cb498e9467cc3fc1c7c4ed1c431051",
+    "provenance": {
+      "runId": "49704424455"
+    }
+  },
+  "card": {
+    "id": "nvidia-jetson-agx-thor-developer-kit-us",
+    "name": "英伟达 Jetson AGX Thor 机器人开发套件",
+    "gist": "第三方项目 ThorInfer 让 Jetson AGX Thor 在特定仿真任务中每秒完成约 36 次动作推理。这个数字能帮研发团队评估算力需求，实际反应还要计入采集、传输和执行时间。",
+    "source": "NVIDIA、ThorInfer 项目、中电港 iCEasy、微雪电子",
+    "sourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+    "occurredAt": "2026-12-15",
+    "priceSourceUrl": "https://developer.nvidia.com/embedded/faq",
+    "brand": "NVIDIA",
+    "brandCountry": "US",
+    "brandOriginUrl": "https://www.nvidia.com/en-us/contact/",
+    "model": "Jetson AGX Thor Developer Kit",
+    "features": [
+      "在本机处理语言和视觉输入并生成动作序列",
+      "借助多实例 GPU 技术划分不同计算任务的资源",
+      "通过相机和网络接口接入机器人传感器"
+    ],
+    "image": "/images/cards/nvidia-jetson-agx-thor-developer-kit-us.webp",
+    "market": "美国",
+    "price": {
+      "value": 5499,
+      "currency": "USD",
+      "type": "NVIDIA 美国官方建议零售价"
+    },
+    "channel": "intel",
+    "kind": "product",
+    "category": "机器人 · 边缘推理开发套件",
+    "state": "在售",
+    "risk": "结果来自开发者的特定模型与仿真环境，功耗、相机接入和控制程序都会改变实机表现。",
+    "gap": "还缺独立团队在实体机械臂上的端到端延迟复测。",
+    "imageStatus": "real",
+    "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/12662/554/12662-554-f7efc5b1bb9f5fdf6f6f1d4ce2924a68-1280x680.png",
+    "imageCredit": "NVIDIA 提供的 Jetson Thor 新闻图，后方为开发套件，前方为单独展示的模组。来源 PR TIMES，仅作新闻报道。",
+    "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+    "story": {
+      "brandLine": "英伟达 · 机器人开发",
+      "opening": "让机械臂把一只杯子放到托盘上，中途有人挪动了托盘。机器人要多久才能看懂变化，重新算出接下来该怎么走？拆开这个过程，才能看清四万多元的开发套件能帮上哪部分忙。",
+      "chapters": [
+        {
+          "kicker": "01｜时间",
+          "title": "一秒钟里，有多少次机会重新想一遍",
+          "body": "如果实验要求每秒更新三十次动作方案，每轮留给整个系统的时间平均只有三十三毫秒左右。相机要出图，模型要读懂指令，再把下一段动作交给控制器。任何一环耽搁了，都可能错过这一轮。十二月十五日，第三方开发者公开了为英伟达这款套件设计的推理软件 ThorInfer。他们把注意力放在中间那一步，测量同一块板子运行特定模型时，生成一段动作方案要花多久。",
+          "facts": [
+            {
+              "label": "公开日期",
+              "value": "2026 年 12 月 15 日"
+            },
+            {
+              "label": "测试模型",
+              "value": "π0.5 的 LIBERO 版本"
+            }
+          ]
+        },
+        {
+          "kicker": "02｜对照",
+          "title": "两组结果之间，差了一张空图",
+          "body": "开发者把设备调到同一种性能模式，固定输入和计算步数，各跑两百轮取平均。原先用作比较的程序一次推理要五十二毫秒左右。新程序保留三张图的位置，花了三十二点二毫秒。把其中一张跳过，时间又缩短到二十七点八毫秒。这里容易误会的是第三张图。测试任务里，那个位置本来就用零填充，没有提供额外的场景信息。真要从第三台相机读画面，就不能照搬省去空图后的成绩。",
+          "facts": [
+            {
+              "label": "三图模式",
+              "value": "32.2 毫秒"
+            },
+            {
+              "label": "跳过补零图",
+              "value": "27.8 毫秒"
+            }
+          ]
+        },
+        {
+          "kicker": "03｜边界",
+          "title": "每秒算三十六次，机械臂跟得上吗",
+          "body": "把一秒钟除以单次推理时间，就得到了每秒约三十六次的数字。这个换算只回答了模型的速度。沿用前面每秒三十轮的例子，假设各个步骤排队执行，最快那组平均只给其余环节留下五毫秒多一点。相机曝光、传输和电机响应合起来会花多少，光看这张表还不知道。对准备把模型装上真机的团队，值得多记录的是从相机拍到变化到控制器收到新动作的总耗时，尤其要看最慢的几轮。",
+          "facts": [
+            {
+              "label": "统计方式",
+              "value": "200 次推理的平均值"
+            },
+            {
+              "label": "测试模式",
+              "value": "MAXN"
+            }
+          ]
+        },
+        {
+          "kicker": "04｜选型",
+          "title": "先确认要买的是整套开发设备",
+          "body": "英伟达的价目表把开发套件和单独的计算模组分开列。核价时，微雪大陆目录给套件标出 42155 元，中电港自营的同款报价为 42399 元。后者页面写着现货为零，可以订货，预计交期七到十个工作日。两处页面的报价都不能当成到手总成本，实验所需的机械臂和采集设备还要另行安排。已经有开发平台的团队，可以先拿自己的典型输入测出瓶颈在哪一步，再决定这笔预算该投给计算还是采集。",
+          "facts": [
+            {
+              "label": "原厂建议零售价",
+              "value": "5499 美元"
+            },
+            {
+              "label": "微雪大陆货号",
+              "value": "32303"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "label": "微雪货号",
+        "value": "32303"
+      },
+      {
+        "label": "中电港料号",
+        "value": "945-14070-0080-000"
+      },
+      {
+        "label": "内存",
+        "value": "128 GB"
+      },
+      {
+        "label": "GPU 架构",
+        "value": "NVIDIA Blackwell"
+      },
+      {
+        "label": "CPU",
+        "value": "14 核 Arm Neoverse-V3AE"
+      },
+      {
+        "label": "功耗范围",
+        "value": "40 至 130 W"
+      }
+    ],
+    "line": "海外品牌",
+    "smartFeature": "接收相机画面与语言指令，在设备上运行视觉语言动作模型并推理下一段动作。",
+    "smartSourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+    "chinaPrice": {
+      "value": 42155,
+      "currency": "CNY",
+      "sourceUrl": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "checkedOn": "2026-12-16"
+    },
+    "purchaseLinks": [
+      {
+        "name": "微雪电子大陆商城 · 32303，42155 元",
+        "url": "https://www.waveshare.net/shop/Jetson-AGX-Thor-Developer-Kit.htm",
+        "market": "中国大陆"
+      },
+      {
+        "name": "中电港 iCEasy 自营 · 42399 元，需订货",
+        "url": "https://www.iceasy.com/supply/detail/1950144336908992513",
+        "market": "中国大陆"
+      },
+      {
+        "name": "Waveshare 国际商城 · 开发套件 32303",
+        "url": "https://www.waveshare.com/jetson-agx-thor-developer-kit.htm",
+        "market": "国际"
+      }
+    ],
+    "verifiedSources": [
+      "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+      "https://developer.nvidia.com/embedded/faq",
+      "https://www.nvidia.com/en-us/contact/",
+      "https://forums.developer.nvidia.com/t/open-source-thorinfer-native-sm110-fp8-runtime-for-openpi-0-5-on-jetson-agx-thor-27-8-ms-36-0-hz-in-maxn/392418",
+      "https://raw.githubusercontent.com/VeryHappyBeaver/ThorInfer/25bba5374cb3844dbfe9ed9469e01b65825b6e4f/README.md",
+      "https://prtimes.jp/main/html/rd/p/000000554.000012662.html",
+      "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "https://www.waveshare.net/shop/Jetson-AGX-Thor-Developer-Kit.htm",
+      "https://www.iceasy.com/supply/detail/1950144336908992513",
+      "https://www.waveshare.com/jetson-agx-thor-developer-kit.htm"
+    ],
+    "admittedOn": "2026-12-16"
+  }
+}
