@@ -1,0 +1,24 @@
+{
+  "id": "intel-lento-robot-decision-20261214",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "source": "正行创新、清华大学、无问芯穹等研究团队",
+  "sourceUrl": "https://huggingface.co/RLinf/Lento-1.0",
+  "verifiedSources": [
+    "https://huggingface.co/RLinf/Lento-1.0",
+    "https://arxiv.org/html/2612.18627v1",
+    "https://tech.ifeng.com/c/8yqhQ9dIGDs",
+    "https://www.bjnews.com.cn/detail/1797312623129799.html"
+  ],
+  "title": "Lento 1.0 开放权重，机械臂平均 0.89 秒做一次决策，完成一轮要 70.8 秒",
+  "lead": "正行创新等团队开放了机器人模型和推理工具。四组桌面实验显示，Lento 的决策等待时间更短，但遇到光照变化时，抓取仍会出错。",
+  "content": "把指定物品从一堆杂物中拿出来放到盘子里，机械臂要先找到目标，选好落爪位置，抓起后还得确认东西是否在手里。模型判断下一步该做什么，只占整个过程的一部分。正行创新联合清华大学、无问芯穹于12月14日开源 Lento 1.0 和推理工具 RUAInfer，开发者可以下载模型权重核查这段等待时间。\n\n团队在12月11日提交的预印本里交代了训练方法。研究人员以 Qwen3.8-27B 为底座，用约6600条仿真操作轨迹训练模型。在这轮针对机器人任务的训练中，模型没有使用真实机械臂采集的数据。它通过一组基础动作接口指挥机械臂移动，观察执行结果，再决定是否需要纠正位置。\n\n论文报告的两组速度数据来自不同设备。仿真中，相邻动作之间的等待时间中位数为0.57秒，使用一张 B300。真实的 Franka 单臂实验用了八张 H100，剔除每轮第一次动作的预热和网络上传抖动后，稳定运行阶段每步平均耗时0.89秒，中位数为0.97秒。\n\n在同一张真机测试表中，对照模型 GPT-6 Astra 每步平均耗时11.10秒。常被引用的12.5倍差距来自这两项平均数。把机械臂实际移动等时间也算进去，Lento 和对照模型跑完一轮任务平均分别需要70.8秒和165.9秒，整轮耗时的差距缩小到约2.3倍。\n\n速度之外，实验还显示了任务成功率的差别。四组任务各做十次，Lento 在多物体挑选中十次全对，换灯光后只成功七次，更换桌布和按不同指令操作各成功八次。合计四十次中，Lento 成功三十三次，对照模型成功三十九次。每组只有十次尝试，结果还不足以预测生产线上连续多班运行的表现。",
+  "insight": "国内分拣团队复测时，值得把失败后重新抓取、人工接管和网络等待全部计时，再按每小时正确交付的件数比较。灯光改变后少成功三次，可能抵消省下的决策时间，尤其是在一次误抓就要人工复位的工位上。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://arxiv.org/html/2612.18627v1/figs/fig_real_zero_shot.jpg",
+  "imageCredit": "Yixian Zhang、Yi Nie、Zuojun Li 等，Lento 1.0 论文图9，Franka 单臂实机操作连续画面，arXiv:2612.18627v1，CC BY 4.0，原图。",
+  "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+}
