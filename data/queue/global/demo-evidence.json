@@ -1,11 +1,11 @@
 {
   "day": "2026-12-16",
   "searched": 120,
-  "examined": 21,
-  "apiCalls": 9,
-  "readme": 21,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1941,12 +1941,6 @@
       "retryAt": 1797424145067
     },
     {
-      "name": "FFatTiger/simple-intelligent-ui",
-      "updated": "2026-12-16T05:39:27Z",
-      "day": "2026-12-16",
-      "retryAt": 1797424145067
-    },
-    {
       "name": "karong060429/hyperchem-automation",
       "updated": "2026-12-15T10:59:31Z",
       "day": "2026-12-16"
@@ -2137,6 +2131,12 @@
       "name": "2497436958-code/project-orchestrator",
       "updated": "2026-12-14T07:57:50Z",
       "day": "2026-12-16"
+    },
+    {
+      "name": "FFatTiger/simple-intelligent-ui",
+      "updated": "2026-12-16T07:04:34Z",
+      "day": "2026-12-16",
+      "retryAt": 1797428019190
     }
   ],
   "searches": [
@@ -2144,13 +2144,13 @@
       "date": "created",
       "term": "walkthrough in:readme",
       "returned": 60,
-      "eligible": 41
+      "eligible": 34
     },
     {
       "date": "created",
       "term": "\"sample report\" in:readme",
       "returned": 60,
-      "eligible": 46
+      "eligible": 37
     }
   ],
   "releases": 0,
