@@ -1,5 +1,6 @@
 // Check publisher examples as inert text. Never fetch a ZIP, run HTML,
 // evaluate scripts, or accept a cover from a different tag as its output.
+import {createHash} from 'node:crypto';
 const validPath=p=>typeof p==='string'&&p.length<200&&/^[\w.-]+(?:\/[\w.-]+)*$/.test(p)&&!p.split('/').some(x=>x==='.'||x==='..');
 const need=(cond,msg)=>{if(!cond)throw Error(msg)};
 const escapeRe=s=>s.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
@@ -14,12 +15,54 @@ export function releasedFiles(rel,day,beijing){
     /^sha256:[a-f0-9]{64}$/.test(a.digest)&&Number.isSafeInteger(a.size)&&a.size>0&&
     day===beijing(a.created_at)&&day===beijing(a.updated_at));
 }
+// Accept an offline demonstration only if the versioned source text
+// is byte-for-byte the public release attachment. Inspect it as data:
+// do not follow its links, render its markup or execute any JavaScript.
+function offlineReplay(rel,md,file,assets){
+  const notices=rel.body||'';
+  if(!/\b(?:offline|standalone)\b|离线/i.test(md)||!/\b(?:sample|fictional|simulated|synthetic)\b|模拟|虚构|样稿/i.test(md)||
+    !/\b(?:replay|click|select|choose|preview|step by step)\b|点击|回放|逐步|选择/i.test(md)||
+    !md.split('\n').some(l=>(l.includes(']('+file+')')||l.includes('src="'+file+'"'))&&
+      /replay|jump|sample|fictional|steps?|simulated|示例|模拟|演示|回放/i.test(l)))return;
+  const demos=assets.filter(a=>/^(?:[\w-]+[-_])?(?:demo|replay|example)(?:[-_][\w-]+)?\.html$/i.test(a.name)&&
+    /^text\/html(?:;|$)/i.test(a.content_type)&&a.size>10000&&a.size<=1024*1024);
+  if(demos.length!==1)return;
+  const demo=demos[0];
+  if(rel.assets.filter(a=>a.name===demo.name).length!==1)return;
+  const local=labelLinks(md,'.html').filter(m=>/demo|example|replay|演示|回放/i.test(m[1]));
+  const companion=notices.includes(demo.name)&&md.includes(demo.name)&&local.length===1&&
+    /(?:offline|离线)/i.test(notices)&&/simulat|example|模拟|演示/i.test(notices);
+  const direct=md.includes(']('+demo.browser_download_url+')')&&/\bREADME(?:\.md)?\b/i.test(notices)&&
+    /\bfictional (?:data|records|examples)\b.{0,48}\b(?:disabled?|disables|read.only)\b/i.test(md);
+  if(!companion&&!direct)return;
+  const path=companion?local[0][2]:demo.name;
+  if(validPath(path))return {type:'offline-replay',path,asset:demo.name,size:demo.size,digest:demo.digest,version:rel.tag_name};
+}
+function verifyReplay(x,proof,body,plain){
+  const hash='sha256:'+createHash('sha256').update(body).digest('hex');
+  need(hash===proof.digest&&Buffer.byteLength(body)===proof.size,'公开演示包与原始文本的长度或校验值不一致');
+  const copy=x.content||'';
+  const labels=[...new Set([...copy.matchAll(/「([^」\n]{3,48})」/g)].map(m=>m[1]))];
+  need(!/<(?:iframe|embed|object|base)\b|<script\b[^>]{0,700}\bsrc\s*=/i.test(body)&&
+    /<script\b/i.test(body)&&/<!doctype html\b/i.test(body)&&new RegExp('(?:^|[^a-zA-Z0-9.])'+escapeRe(proof.version)+'(?![a-zA-Z0-9.])').test(body)&&
+    (plain.match(/<button\b/gi)||[]).length>=2&&/(?:\.onclick\s*=|addEventListener\(\s*['"]click['"])/.test(body)&&
+    /(?:interactive demo|offline demo|离线演示|交互演示)/i.test(body)&&
+    /(?:fictional|simulated|synthetic|模拟|自编)/i.test(body)&&
+    /(?:[\w$]+|[\w$]+\})\s*=\s*\{\s*"[\w-]+"\s*:\s*\[/.test(body)&&
+    /离线/.test(copy)&&/虚构|模拟|自编/.test(copy)&&labels.length>=2&&labels.every(l=>body.includes(l))&&
+    labels.some(l=>body.includes(JSON.stringify(l)))&&labels.some(l=>l.length>=4),
+    '演示需有可核实的交互控件、模拟记录和两处与稿件相符的内容');
+  return proof.type;
+}
 export function packagedDemo(rel,md,file,beijing){
   const day=beijing(rel.published_at),body=rel.body||'';
-  if(!day||rel.draft!==false||rel.prerelease!==false||!validPath(file)||
-     !md.includes(']('+file+')')||!rel.html_url.endsWith('/releases/tag/'+rel.tag_name)||
+  if(!day||typeof rel.tag_name!=='string'||!rel.tag_name||rel.draft!==false||rel.prerelease!==false||!validPath(file)||
+     !(md.includes(']('+file+')')||md.includes('src="'+file+'"'))||!rel.html_url.endsWith('/releases/tag/'+rel.tag_name)||
      /coming soon|not yet available|planned demo|预告|即将发布|稍后上传|尚未开放/i.test(body))return;
   const assets=releasedFiles(rel,day,beijing);
+  const replay=offlineReplay(rel,md,file,assets);
+  if(replay)return replay;
+  if(!md.includes(']('+file+')'))return;
   // Walk-through: original input + actual exported result, linked
   // from the public distribution and the same version of its documentation.
   const walk=labelLinks(md,'.html').find(m=>/walkthrough|图解演示|操作演示|分步演示/i.test(m[1])&&body.includes(m[2]));
@@ -55,6 +98,10 @@ export async function verifyPackage(x,proof,file,read,history){
   need(x.eventSourceUrl===x.sourceUrl&&!x.video,'操作示例或图解不能充当视频或外部播放器');
   need(await history(file),'配图并非本次演示首次发布');
   const body=await read(proof.path),plain=clearHTML(body),copy=x.content||'';
+  if(proof.type==='offline-replay'){
+    need(await history(proof.path,true),'离线演示历史与公开发布日不一致');
+    return verifyReplay(x,proof,body,plain);
+  }
   if(proof.type==='offline-sample'){
     const sample=await read(proof.sample);
     const buttons=[...plain.matchAll(/<button\b[^>]{0,900}>\s*([^<]{1,80})\s*<\/button>/gi)].map(m=>m[1].trim());

@@ -438,9 +438,11 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
   const bundle=packagedDemo(rel,md,file,beijing);
   if(bundle){
     need(await tagCommit(api,tag,request)===revision,'演示包与版本标签不匹配');
-    const history=async p=>{
-      const rows=await publicJson(api+'/commits?path='+encodeURIComponent(p)+'&sha='+revision+'&per_page=2',request);
-      return Array.isArray(rows)&&rows.length===1&&shaPattern.test(rows[0].sha)&&beijing(rows[0].commit?.committer?.date)===x.occurredAt;
+    const history=async (p,iterations=false)=>{
+      const limit=iterations?12:2;
+      const rows=await publicJson(api+'/commits?path='+encodeURIComponent(p)+'&sha='+revision+'&per_page='+limit,request);
+      return Array.isArray(rows)&&rows.length>0&&rows.length<limit&&
+        rows.every(c=>shaPattern.test(c?.sha)&&beijing(c?.commit?.committer?.date)===x.occurredAt);
     };
     return verifyPackage(x,bundle,file,p=>textAsset(folder+p,request),history);
   }

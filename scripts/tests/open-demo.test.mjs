@@ -17,6 +17,45 @@ test('only a complete full-canvas first frame qualifies as a demo still',()=>{
   b[38]=0;b[44]=0;assert.throws(()=>fullFirstFrame(b,dims),/画布/);
   b[20]=0;assert.equal(fullFirstFrame(b,dims),false);
 });
+test('offline replays must match publisher bytes, UI, sample, original date, cover and copy',async()=>{
+  const body='<!doctype html><title>v1</title><button>Next</button><button>Previous</button>Interactive demo · simulated input'+
+    '<script>const sample={"steps":["Station North","Station East"]};next.onclick=()=>move();throw Error("never run this")</script>'+
+    '<!--'+'a'.repeat(10500)+'-->';
+  const target=url.replace('/tag/','/download/')+'/station-demo.html';
+  const md=img.replace('panel','Sample replay')+'[Offline demo](demo/index.html) · Click to step through the sample in station-demo.html.';
+  const copy='离线演示用模拟数据从「Station North」移到「Station East」。';
+  const run=async({article={},markup=body,source=markup,text=md,notes='Open station-demo.html offline. Simulated station changes.',
+    filename='demo/index.html',change={},other=[],stale=false,full=false,wrongFile=false,oldImage=false}={})=>{
+    const doc={name:'station-demo.html',state:'uploaded',size:Buffer.byteLength(markup),content_type:'text/html; charset=utf-8',
+      digest:'sha256:'+createHash('sha256').update(markup).digest('hex'),browser_download_url:target,created_at:when,updated_at:when,...change};
+    const manifest={...rel,body:notes,assets:[doc,...other]};
+    const get=async(u,kind)=>{
+      const out=(s,ct='text/plain')=>({status:200,url:u,bytes:Buffer.from(s),headers:{'content-type':ct}});
+      if(kind==='text'){
+        if(u===raw+'LICENSE')return out(license);
+        assert.equal(u,raw+filename);
+        return {...out(source),url:wrongFile?u+'?redirect':u};
+      }
+      assert.equal(kind,'json');
+      const commit=(old=false)=>({sha,commit:{committer:{date:old?'2026-12-13T12:00:00Z':when}}});
+      const response=u.includes('/releases/tags/')?manifest:u.includes('/git/ref/')?{object:{type:'commit',sha}}:
+        u.endsWith('per_page=2')?[commit(oldImage)]:full?Array.from({length:12},()=>commit()):[commit(),commit(stale)];
+      return out(JSON.stringify(response),'application/json');
+    };
+    return checkOpenDemo({...base,content:copy,...article},async()=>({text}),get);
+  };
+  assert.equal(await run(),'offline-replay');
+  assert.equal(await run({text:'<img alt="fictional dashboard" src="docs/ui.png"> [station-demo.html]('+target+') '+
+    'Try offline. Choose one. The demo uses fictional records and disables changes.',notes:'See README for deployment.',filename:'station-demo.html'}),'offline-replay');
+  for(const opts of [{article:{video:{url}}},{article:{content:copy.replace('North','West')}},{article:{content:copy.replace('模拟','真实')}},
+    {article:{eventSourceUrl:root}},{change:{size:11004}},{change:{digest:'sha256:'+'a'.repeat(64)}},{source:body.replace('v1','v2')},
+    {change:{updated_at:'2026-12-13T08:01:00Z'}},{change:{content_type:'application/octet-stream'}},
+    {text:md.replace('Sample replay','logo')},{text:md.replace('demo/index.html','../demo/index.html')},
+    {notes:'Planned demo coming soon.'},{stale:true},{full:true},{oldImage:true},{wrongFile:true},
+    {markup:body.replace('.onclick','.unused')},{markup:body.replace('<script>','<script src="elsewhere">')},
+    {markup:body.replace('v1','v2')},{markup:body.replace('simulated','actual')},{other:[{name:'station-demo.html'}]}])
+    await assert.rejects(run(opts));
+});
 const sha='a'.repeat(40);
 const raw='https://raw.githubusercontent.com/author/instrument/'+sha+'/';
 const url='https://github.com/author/instrument/releases/tag/v1';
