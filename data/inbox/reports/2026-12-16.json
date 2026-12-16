@@ -33,7 +33,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -46,7 +46,7 @@
       "visible": 15,
       "pendingRelease": 3,
       "openTopics": 34,
-      "nextDayDrafts": 13,
+      "nextDayDrafts": 14,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -63,12 +63,12 @@
       "visible": 9,
       "pendingRelease": 1,
       "openTopics": 8,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
-      "verifiedReserveGap": 0
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "classic": {
       "label": "精选",
@@ -109,16 +109,7 @@
         "classic-sthelens-seismic-spider-2004",
         "classic-wright-flyer-19031217",
         "classic-zybach-center-pivot-19520722",
-        "flash-baudlens-uart-stop-bit-20261216",
-        "flash-forwardscribe-pdf-export-20261216",
         "flash-jinbay-survey-coordinate-check-20261216",
-        "flash-opendive-voice-desktop-20261216",
-        "flash-paihuo-script-replay-20261215",
-        "flash-pinchscope-radio-width-20261215",
-        "flash-stepcoda-dual-difficulty-20261216",
-        "flash-swoop-voice-corrections-20261216",
-        "flash-unlisted-request-review-20261216",
-        "flash-x-garden-draft-review-20261216",
         "intel-agc-kintone-factory-records-20261215",
         "intel-australia-humid-heat-trends-20261215",
         "intel-fastdesk-erp-retest-20261215",
@@ -129,6 +120,7 @@
         "intel-nvidia-nemotron-35-decision-20261215",
         "intel-osaka-sif-perovskite-facade-20261215",
         "intel-striemo-shiraishi-picking-20261215",
+        "intel-umc-silicon-box-panel-interposer-20261216",
         "intel-yorii-catl-grid-storage-20261215",
         "startup-amogy-equinix-jurong-20261215",
         "startup-circujar-food-jar-return-20261125",
@@ -146,15 +138,24 @@
       ],
       "failed": [
         "classic-huygens-titan-descent-20050114",
+        "flash-baudlens-uart-stop-bit-20261216",
+        "flash-forwardscribe-pdf-export-20261216",
+        "flash-opendive-voice-desktop-20261216",
+        "flash-paihuo-script-replay-20261215",
+        "flash-pinchscope-radio-width-20261215",
+        "flash-stepcoda-dual-difficulty-20261216",
+        "flash-swoop-voice-corrections-20261216",
+        "flash-unlisted-request-review-20261216",
+        "flash-x-garden-draft-review-20261216",
         "intel-esa-crew-transport-preparation-20261215",
         "intel-imec-silicon-gan-rf-cell-20261215",
         "startup-slip-robotics-heavy-loads-20261210"
       ],
       "untested": [
-        "intel-umc-silicon-box-panel-interposer-20261216"
+        "startup-orbit-fab-daedalus-grasp-20261203"
       ]
     },
-    "checkedAt": "2026-12-16T12:50:58.560Z",
+    "checkedAt": "2026-12-16T13:41:48.460Z",
     "eligibleIds": [
       "classic-dji-agras-mg-1s-20161124",
       "classic-hatteras-lighthouse-rails-1999",
@@ -168,16 +169,7 @@
       "classic-sthelens-seismic-spider-2004",
       "classic-wright-flyer-19031217",
       "classic-zybach-center-pivot-19520722",
-      "flash-baudlens-uart-stop-bit-20261216",
-      "flash-forwardscribe-pdf-export-20261216",
       "flash-jinbay-survey-coordinate-check-20261216",
-      "flash-opendive-voice-desktop-20261216",
-      "flash-paihuo-script-replay-20261215",
-      "flash-pinchscope-radio-width-20261215",
-      "flash-stepcoda-dual-difficulty-20261216",
-      "flash-swoop-voice-corrections-20261216",
-      "flash-unlisted-request-review-20261216",
-      "flash-x-garden-draft-review-20261216",
       "intel-agc-kintone-factory-records-20261215",
       "intel-australia-humid-heat-trends-20261215",
       "intel-fastdesk-erp-retest-20261215",
@@ -201,6 +193,7 @@
       "startup-melt-knoxlabs-contactglove3-pro-20261202",
       "startup-naturenix-bangkok-series-a-20261120",
       "startup-nook-fukudasu-seed-20261215",
+      "startup-orbit-fab-daedalus-grasp-20261203",
       "startup-polipoli-policy-ai-series-b-20261208",
       "startup-rlwrld-dexbench-seoul-20261109"
     ],
@@ -564,7 +557,7 @@
         ]
       },
       "next": {
-        "total": 11,
+        "total": 12,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
