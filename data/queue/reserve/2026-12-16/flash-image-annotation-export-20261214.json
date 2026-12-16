@@ -1,0 +1,26 @@
+{
+  "id": "flash-image-annotation-export-20261214",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-14",
+  "sourceUrl": "https://github.com/fukaichgong/image-annotation/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/fukaichgong/image-annotation/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/fukaichgong/image-annotation/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/README.md",
+    "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/docs/VERIFICATION.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/examples/annotation-export.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/LICENSE",
+  "imageCredit": "© 2026 fukaichgong and contributors，图片标注助手的原创测试图与箭头导出示例，MIT 许可，原图转为 WebP。",
+  "source": "fukaichgong · Image Annotation",
+  "title": "改箭头前先留一份草稿，图片标注助手公开五步操作演示",
+  "eventName": "图片标注助手 v0.1.0 首次公开发布与浏览器标注演示",
+  "lead": "12 月 14 日，开发者 fukaichgong 发布开源图片标注助手 v0.1.0。随浏览器版一同公开的五步图解，把一张原始测试图和加上箭头后实际导出的图片放在一起，方便使用者自己核对。",
+  "content": "打开图解，第一步是导入项目自带的矢量示例图。画面中有几个不同颜色的区块。使用者可以拖出箭头或方框，也可以在选定位置添加编号和文字。图解里的成品是一次真实导出的 960 × 600 像素 PNG，可以检查箭头尖端是否完整。中间的移动、撤销和保存步骤则配有操作说明。\\n\\n如果同事改了意见，能否再调整箭头取决于留下了什么文件。独立版把可编辑的标注留在当前浏览器中，保存后要在同一站点重新打开。导出的 PNG 只保留合成画面，换台电脑拿到它，无法直接选中原来的箭头继续移动。",
+  "insight": "交付截图时可以把 PNG 发给对方，同时保留原图和本机草稿。需要多人轮流修改的团队，还要单独确认跨设备同步和并发编辑能力。"
+}

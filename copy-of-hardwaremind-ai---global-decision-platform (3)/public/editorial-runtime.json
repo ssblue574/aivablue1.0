@@ -17143,6 +17143,80 @@
   ],
   "articles": [
     {
+      "id": "flash-glassdesk-gate-change-20261215",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "vb2250158 · GlassDesk",
+      "sourceUrl": "https://github.com/vb2250158/GlassDesk/releases/tag/v1.2",
+      "locales": {
+        "zh": {
+          "title": "换登机口时，眼镜里会显示什么？GlassDesk 公开演示桌面布局",
+          "lead": "12 月 15 日，开发者 vb2250158 发布 GlassDesk 1.2，提供可离线打开的浏览器交互样例和 Android 演示应用。没有智能眼镜，也能在手机上模拟通知出现前后，哪些信息会挡在视野中央。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "示例把时间、电量和登机牌放进一块竖向画布。拖动组件靠近边缘时，参考线会提示对齐位置。打开安全区，中间的色带标出应该尽量留空的区域。使用者可以关掉自动吸附，微调登机牌的位置，再切换到实时预览检查遮挡。\\n\\n点按“模拟换口”，登机口会从 B12 变为 B16。默认五秒后提醒收起，新的登机口和登机时间仍保留在卡片上。整个过程使用本机示例数据，没有连接眼镜，也没有接收真实航班通知。浏览器版将布局保存在本地，隐私模式可能影响下次读取。"
+            }
+          ],
+          "insight": "设计通知时，值得分开检查提醒出现的几秒和消失后的常驻信息。这个原型能帮助比较布局，实际佩戴时的亮度、清晰度和视野边界还得用真机确认。"
+        }
+      },
+      "image": "/images/cards/flash-glassdesk-gate-change-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/docs/during.png",
+      "imageCredit": "© 2026 vb2250158，GlassDesk 独立交互演示中的模拟登机口变更，MIT 许可，原图转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/LICENSE",
+      "launch": true,
+      "eventName": "GlassDesk 1.2 交互原型软件发布与公开演示",
+      "eventSourceUrl": "https://github.com/vb2250158/GlassDesk/releases/tag/v1.2",
+      "verifiedSources": [
+        "https://github.com/vb2250158/GlassDesk/releases/tag/v1.2",
+        "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/README.md",
+        "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/CHANGELOG.md"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
+      "id": "flash-image-annotation-export-20261214",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "fukaichgong · Image Annotation",
+      "sourceUrl": "https://github.com/fukaichgong/image-annotation/releases/tag/v0.1.0",
+      "locales": {
+        "zh": {
+          "title": "改箭头前先留一份草稿，图片标注助手公开五步操作演示",
+          "lead": "12 月 14 日，开发者 fukaichgong 发布开源图片标注助手 v0.1.0。随浏览器版一同公开的五步图解，把一张原始测试图和加上箭头后实际导出的图片放在一起，方便使用者自己核对。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "打开图解，第一步是导入项目自带的矢量示例图。画面中有几个不同颜色的区块。使用者可以拖出箭头或方框，也可以在选定位置添加编号和文字。图解里的成品是一次真实导出的 960 × 600 像素 PNG，可以检查箭头尖端是否完整。中间的移动、撤销和保存步骤则配有操作说明。\\n\\n如果同事改了意见，能否再调整箭头取决于留下了什么文件。独立版把可编辑的标注留在当前浏览器中，保存后要在同一站点重新打开。导出的 PNG 只保留合成画面，换台电脑拿到它，无法直接选中原来的箭头继续移动。"
+            }
+          ],
+          "insight": "交付截图时可以把 PNG 发给对方，同时保留原图和本机草稿。需要多人轮流修改的团队，还要单独确认跨设备同步和并发编辑能力。"
+        }
+      },
+      "image": "/images/cards/flash-image-annotation-export-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/examples/annotation-export.png",
+      "imageCredit": "© 2026 fukaichgong and contributors，图片标注助手的原创测试图与箭头导出示例，MIT 许可，原图转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/LICENSE",
+      "launch": true,
+      "eventName": "图片标注助手 v0.1.0 首次公开发布与浏览器标注演示",
+      "eventSourceUrl": "https://github.com/fukaichgong/image-annotation/releases/tag/v0.1.0",
+      "verifiedSources": [
+        "https://github.com/fukaichgong/image-annotation/releases/tag/v0.1.0",
+        "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/README.md",
+        "https://raw.githubusercontent.com/fukaichgong/image-annotation/a047f122c7259f9bb03151b97b748ad054b817f3/docs/VERIFICATION.md"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
       "id": "flash-masktake-live-follow-20261215",
       "channel": "intel",
       "kind": "flash",

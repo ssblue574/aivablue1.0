@@ -1,0 +1,26 @@
+{
+  "id": "flash-glassdesk-gate-change-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "sourceUrl": "https://github.com/vb2250158/GlassDesk/releases/tag/v1.2",
+  "eventSourceUrl": "https://github.com/vb2250158/GlassDesk/releases/tag/v1.2",
+  "verifiedSources": [
+    "https://github.com/vb2250158/GlassDesk/releases/tag/v1.2",
+    "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/README.md",
+    "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/CHANGELOG.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/docs/during.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/vb2250158/GlassDesk/e4a80c7d2f0a3b2cb63b1a9869f328d7af1160c7/LICENSE",
+  "imageCredit": "© 2026 vb2250158，GlassDesk 独立交互演示中的模拟登机口变更，MIT 许可，原图转为 WebP。",
+  "source": "vb2250158 · GlassDesk",
+  "title": "换登机口时，眼镜里会显示什么？GlassDesk 公开演示桌面布局",
+  "eventName": "GlassDesk 1.2 交互原型软件发布与公开演示",
+  "lead": "12 月 15 日，开发者 vb2250158 发布 GlassDesk 1.2，提供可离线打开的浏览器交互样例和 Android 演示应用。没有智能眼镜，也能在手机上模拟通知出现前后，哪些信息会挡在视野中央。",
+  "content": "示例把时间、电量和登机牌放进一块竖向画布。拖动组件靠近边缘时，参考线会提示对齐位置。打开安全区，中间的色带标出应该尽量留空的区域。使用者可以关掉自动吸附，微调登机牌的位置，再切换到实时预览检查遮挡。\\n\\n点按“模拟换口”，登机口会从 B12 变为 B16。默认五秒后提醒收起，新的登机口和登机时间仍保留在卡片上。整个过程使用本机示例数据，没有连接眼镜，也没有接收真实航班通知。浏览器版将布局保存在本地，隐私模式可能影响下次读取。",
+  "insight": "设计通知时，值得分开检查提醒出现的几秒和消失后的常驻信息。这个原型能帮助比较布局，实际佩戴时的亮度、清晰度和视野边界还得用真机确认。"
+}
