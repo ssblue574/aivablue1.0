@@ -2,7 +2,7 @@
 
 按北京时间统计。69 条原始线索合并为 59 组，减少 10 条重复。今天首次看到 9 组，报道日期为今天且通过初筛的直链 2 组。
 原站可读 26 / 28 页，其中 2 页列出人民币价且未发现冲突、17 页有功能线索、11 页有至少四项数值线索、19 页有图片链接。分项可重叠。
-图片响应头抽查通过 6 / 6。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
+图片响应头抽查通过 7 / 7。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 当日收稿报告快照显示入库 2，可见 0，距产品合计目标差 8。按品牌还缺国货 3、海外 5。 [当日日报](../../inbox/reports/2026-12-16.json)
@@ -67,7 +67,7 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [华为云携手任意门、元汐发布多场景交互AI硬件解决方案-华为云](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) | 可读 | 待查 | 200毫秒、7×24小时 | 待查 | — |
 | [华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家](<https://www.ithome.com/1/042/144.htm>) | 可读 | 待查 | 无线连接、1.73英寸、10毫米 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto>) | — |
 | [Baseus launches 200W 6-in-1 desktop charging sta](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 可读 | 待查 | 200W、245W、120.8x76.5x66mm、80cm | [响应正常](<https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png>) | — |
-| [Unitree G1をどう使えばいいか分からない企業へ、二足歩行ロボットの実機で開発まで進む研修](<https://prtimes.jp/main/html/rd/p/000000023.000170120.html>) | 可读 | 待查 | 2時間、24時間 | [查源](<https://prcdn.freetls.fastly.net/release_image/170120/23/170120-23-4f9811908480e460326a30d7e645a77e-1920x1005.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260>) | — |
+| [Unitree G1をどう使えばいいか分からない企業へ、二足歩行ロボットの実機で開発まで進む研修](<https://prtimes.jp/main/html/rd/p/000000023.000170120.html>) | 可读 | 待查 | 2時間、24時間 | [响应正常](<https://prcdn.freetls.fastly.net/release_image/170120/23/170120-23-4f9811908480e460326a30d7e645a77e-1920x1005.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260>) | — |
 | [GeoShake T1 Pro earthquake monitoring sensor fea](<https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/>) | 可读 | 待查 | 无线连接、4.5Hz、400MHz、32MB、2.4GHz | [响应正常](<https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg>) | — |
 | [GeoShake T1 Pro](<https://geoshake.org/geoshake-t1-pro>) | 可读 | 待查 | 无线连接、24V、2.4GHz、5V、11.1V | [响应正常](<https://geoshake.org/assets/t1-pro/og.jpg>) | — |
 | [Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe ビボモエ 」日本発](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) | 可读 | 待查 | 15.5cm、330g、155mm | [查源](<https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260>) | — |
