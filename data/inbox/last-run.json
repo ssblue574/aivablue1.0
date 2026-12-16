@@ -1,21 +1,18 @@
 {
-  "at": "2026-12-16T13:07:41.916+08:00",
-  "accepted": 1,
-  "cards": 1,
-  "articles": 0,
-  "rejected": 0,
-  "skipped": 0,
-  "acceptedIds": [
-    "garmin-edge-1060-cn"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
-  "rejectedDetail": [],
-  "pendingCovers": 0,
-  "pendingCoverDetail": [],
-  "totals": {
-    "cards": 321,
-    "articles": 212,
-    "classics": 138
-  }
+  "policyDay": "2026-12-16",
+  "at": "2026-12-16T13:27:17+08:00",
+  "dry": false,
+  "total": 1,
+  "passed": 0,
+  "rejected": 1,
+  "note": "不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt",
+  "items": [
+    {
+      "file": "2026-12-16-raspberry-pi-ai-hat-plus-2-uk.json",
+      "PASS": false,
+      "reasons": [
+        "raspberry-pi-ai-hat-plus-2-uk priceSourceUrl 依据不可读（blocked HTTP 403）"
+      ]
+    }
+  ]
 }

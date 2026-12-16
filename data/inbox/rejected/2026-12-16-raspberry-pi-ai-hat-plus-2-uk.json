@@ -1,0 +1,158 @@
+{
+  "id": "raspberry-pi-ai-hat-plus-2-uk",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "英国",
+  "state": "在售",
+  "brand": "Raspberry Pi",
+  "model": "Raspberry Pi AI HAT+ 2",
+  "brandCountry": "GB",
+  "name": "树莓派 AI HAT+ 2 本地推理扩展板",
+  "title": "画面里只有三颗球，树莓派为什么曾经数出四颗？",
+  "gist": "把追踪小球的模型放到树莓派上跑，既能看见轨迹，也能查清是哪一帧把一颗球认了两遍。",
+  "category": "智能运动 · 本地视觉推理",
+  "source": "Raspberry Pi、cybdarren 的 GolfBallTracker4 项目、微雪电子",
+  "sourceUrl": "https://www.raspberrypi.com/products/ai-hat-plus-2/",
+  "brandOriginUrl": "https://www.raspberrypi.com/terms-and-conditions/",
+  "price": {
+    "value": 200,
+    "currency": "USD",
+    "type": "英国厂商全球官网美元标价"
+  },
+  "priceSourceUrl": "https://www.raspberrypi.com/products/ai-hat-plus-2/",
+  "occurredAt": "2026-12-12",
+  "occurredAtBasis": "北京时间 12 月 12 日，开发者 cybdarren 公开提交 GolfBallTracker4 的首个版本，包含为 Hailo-10H 编译的识别模型、追踪程序和实机记录。此次新增的是第三方应用，扩展板此前已上市。",
+  "smartSourceUrl": "https://www.raspberrypi.com/products/ai-hat-plus-2/",
+  "smartFeature": "在板上运行视觉模型，从输入画面识别目标，配合树莓派上的软件将连续位置绘成轨迹。",
+  "chinaPrice": {
+    "value": 1599,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+    "checkedOn": "2026-12-16"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪电子大陆商城 · 货号 33785，1599 元",
+      "url": "https://www.waveshare.net/shop/Raspberry-Pi-AI-HAT-Plus-2.htm",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Waveshare 国际商城 · 货号 33785",
+      "url": "https://www.waveshare.com/product/ai/raspberry-pi-ai-hat-plus-2.htm",
+      "market": "国际"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.raspberrypi.com/products/ai-hat-plus-2/",
+    "https://www.raspberrypi.com/terms-and-conditions/",
+    "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html",
+    "https://github.com/cybdarren/GolfBallTracker4/commit/2f147c2a4636aa02850aba377dca02d7522df664",
+    "https://raw.githubusercontent.com/cybdarren/GolfBallTracker4/a22cfbb35c338477d0f7525801c6cd240a9ce943/README.md",
+    "https://raw.githubusercontent.com/cybdarren/GolfBallTracker4/a22cfbb35c338477d0f7525801c6cd240a9ce943/tests/data/pi_three_static_balls.jsonl",
+    "https://raw.githubusercontent.com/cybdarren/GolfBallTracker4/a22cfbb35c338477d0f7525801c6cd240a9ce943/tests/test_tracking.py",
+    "https://www.waveshare.net/shop/Raspberry-Pi-AI-HAT-Plus-2.htm",
+    "https://www.waveshare.com/product/ai/raspberry-pi-ai-hat-plus-2.htm",
+    "https://www.waveshare.net/left_column/AI-Board-Kit.htm"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/raspberrypi/documentation/691dd2728542b8fe9942d92e195616a04547ee27/documentation/asciidoc/accessories/ai-hat-plus/images/ai-hat-plus-2-hero.jpg",
+  "imageCredit": "Raspberry Pi 官方文档，AI HAT+ 2 安装在树莓派 5 上，CC BY-SA 4.0，配图转为 WebP。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/raspberrypi/documentation/691dd2728542b8fe9942d92e195616a04547ee27/LICENSE.md",
+  "risk": "样本只有三颗静止球。画面上每秒移动的像素数无法直接换成球速或飞行距离。",
+  "gap": "尚缺不同光照、遮挡和高速击球场景下与专业仪器同步对照的测试。",
+  "features": [
+    "在 Hailo-10H 上完成视觉模型推理，把识别结果交给主板",
+    "使用板载内存运行兼容的语言或视觉语言模型",
+    "搭配第三方追踪程序给球编号，叠加运动轨迹并局部放大"
+  ],
+  "specs": [
+    {
+      "label": "微雪货号",
+      "value": "33785"
+    },
+    {
+      "label": "对应主板",
+      "value": "Raspberry Pi 5"
+    },
+    {
+      "label": "推理芯片",
+      "value": "Hailo-10H"
+    },
+    {
+      "label": "峰值算力",
+      "value": "40 TOPS（INT4）"
+    },
+    {
+      "label": "板载独立内存",
+      "value": "8 GB"
+    }
+  ],
+  "story": {
+    "brandLine": "树莓派 · 运动视觉",
+    "opening": "把三颗球放在练习垫上，先不挥杆。连这时都数不准，等球动起来，屏幕上一条漂亮的轨迹又说明了什么？一份公开的实机记录让人有机会逐帧找答案。",
+    "chapters": [
+      {
+        "kicker": "01｜练习场",
+        "title": "第 323 帧里多出了一颗球",
+        "body": "12 月 12 日，开发者 cybdarren 公开了一套用树莓派追踪高尔夫球的程序。代码里留着一段很适合做入门练习的资料。镜头下的三颗球静置了十五秒，文件逐帧记下检测框的位置和当时的跟踪编号。\n\n翻到第 323 帧，两只检测框几乎叠在一起，左上角只相差几个像素，保存下来的编号却从三个变成四个。数过全部四百五十行，里面有十三行出现四条轨迹。原始记录暴露了重复计数的麻烦，不能据此断言更新后的程序还会犯同一个错。",
+        "facts": [
+          {
+            "label": "记录时长",
+            "value": "15 秒，共 450 帧"
+          },
+          {
+            "label": "原始记录",
+            "value": "13 帧含四个跟踪编号"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜判断",
+        "title": "怎样让同一颗球沿用原来的号码",
+        "body": "检测模型在每一帧里框出疑似的球，跟踪程序还得决定这一帧的球和上一帧哪一个相同。球移动得快，相邻两帧的框可能完全碰不到。开发者用此前的运动估算下一处位置，再按球的大小限定查找范围。\n\n对已经见过的球，分数稍低的检测结果也能用来接续轨迹。要开一个新编号，门槛就高一些。程序还会合并重叠的跟踪结果。随项目公开的回放测试会重新读取检测框，要求全程只出现三个编号，至少百分之九十八的画面同时显示三颗球。这是测试要求，并非实战命中率。",
+        "facts": [
+          {
+            "label": "继续跟踪",
+            "value": "检测分数至少 0.20"
+          },
+          {
+            "label": "新建轨迹",
+            "value": "检测分数至少 0.35"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜分工",
+        "title": "扩展板负责识别，主板把位置连起来",
+        "body": "树莓派 AI HAT+ 2 装在树莓派 5 上，板载 8 GB 独立内存。这个项目把专门识别高尔夫球的模型交给扩展板上的 Hailo 芯片运行。树莓派接过检测结果，给球分配编号，在画面上叠加轨迹、速度读数和局部放大的小窗口。\n\n手头已有树莓派的人，可以先用录好的片段观察两球靠近时编号会不会交换。镜头拉近，同一段移动就会跨过更多像素。画面里速度的单位是每秒像素，想知道出球时速，还要测定距离并校准拍摄角度。",
+        "facts": [
+          {
+            "label": "模型输入",
+            "value": "640 × 640 像素"
+          },
+          {
+            "label": "速度单位",
+            "value": "像素每秒"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜预算",
+        "title": "1599 元买到哪一部分",
+        "body": "微雪电子大陆商城把这块板列为货号 33785，12 月 16 日的目录价为 1599 元。国际商城同一货号标价251.99 美元，树莓派官网给出的则是200 美元。给国内练习场做试验，预算宜按实际购买渠道单独核算，别把三种报价混在一起。\n\n照片里下层的树莓派主板、拍摄设备和电源需要另备。程序由独立开发者维护，项目还要求安装对应的运行库，其中一个安装包需要登录开发者网站获取。只想在每次挥杆后直接看到距离和球速的人，购买前值得先和现成的练习设备做一番比较。",
+        "facts": [
+          {
+            "label": "大陆目录价",
+            "value": "1599 元，12 月 16 日核对"
+          },
+          {
+            "label": "供货范围",
+            "value": "扩展板及安装配件，主板另购"
+          }
+        ]
+      }
+    ]
+  }
+}
