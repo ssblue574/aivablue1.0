@@ -459,7 +459,15 @@ export async function verifyEditorial(x, day, read, cfg) {
     const intro=eventPage.text.slice(0,300);
     if(/^https:\/\/github\.com\/[^?#]+\/releases\/tag\//i.test(x.sourceUrl)){
       const {checkOpenDemo}=await import('./open-demo.mjs');
-      await checkOpenDemo(x,page);
+      const result=await checkOpenDemo(x,page,undefined,async url=>{
+        // Player-only pages never count as articles. This reader is reachable
+        // only after verifying a matching release and both original tracks.
+        const r=await read(url);
+        if(r?.result==='too-short'&&r.status===200&&r.finalUrl===url&&
+          r.signals?.player===true&&r.signals?.clips?.length===1&&x.video?.url===url)return r.signals;
+        return page(url);
+      });
+      if(result?.type==='captioned-player'&&result.url===x.video?.url)return;
     }else ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)||
       completedShowcase(eventPage.text)||await interactiveLaunch(x,eventPage,page)) &&
       !future.test(intro)&&!planned.test(intro)&&!preview.test(intro), '原文未核实已举行的技术发布会或演示');

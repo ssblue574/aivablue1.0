@@ -2,7 +2,7 @@
 // One repository search per scan, public text only, bounded API budget.
 import {requestPublic} from './fetch-cover.mjs';
 import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie,sourceFilmSize,reportedFilm,guidedDemo} from './open-demo.mjs';
-import {packagedDemo} from './demo-package.mjs';
+import {packagedDemo,captionedPair} from './demo-package.mjs';
 const guideOf=(rel,md)=>images(md).map(file=>({file,guide:guidedDemo(rel,md,file)||packagedDemo(rel,md,file,beijing)})).find(row=>row.guide);
 const distinct=x=>[...new Map(x.map(row=>[row.url,row])).values()];
 const danger=/\b(?:pentest\w*|malware|exploit\w*|vulnerability|bypass|phishing|red.team|jailbreak|scraper|unblock|hack\w*|credentials?|payload|reconnaissance|offensive|weapon\w*|rifle|firearm|adult|casino|trading|cryptocurrency|cheat\w*)\b|武器|破解|免登录|绕过|漏洞|色情/i;
@@ -114,7 +114,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const movie=publishedMovie(rel,project,preview,localized);
         if(rel.prerelease&&!(movie?.type==='release-film'&&/source preview/i.test(rel.name)&&
           /(?:replayed|simulated) (?:touches|input)/i.test(rel.body)))continue;
-        const rec=recording(preview,project),worked=reportedFilm(rel,preview)||guideOf(rel,preview)?.guide||releaseDemo(rel,preview);
+        const rec=recording(preview,project),worked=captionedPair(rel,project,preview,beijing)||reportedFilm(rel,preview)||guideOf(rel,preview)?.guide||releaseDemo(rel,preview);
         if(!movie&&!rec&&!worked)continue;
         let revision;
         if(worked?.type==='attachment'&&!movie){
@@ -142,7 +142,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const md=await read(readme);
         const zh=movie?.type==='localized-film'?await read(folder+'README.zh-CN.md'):'';
         const guided=guideOf(rel,md);
-        const demo=publishedMovie(rel,project,md,zh)||reportedFilm(rel,md)||guided?.guide||releaseDemo(rel,md)||recording(md,project);
+        const demo=captionedPair(rel,project,md,beijing)||publishedMovie(rel,project,md,zh)||reportedFilm(rel,md)||guided?.guide||releaseDemo(rel,md)||recording(md,project);
         if(!demo||demo.type!==(movie||worked||rec).type||!images(md).length||
            movie&&(movie.path!==demo.path||demo.id!==movie.id)||
            demo.type==='attachment'&&(demo.path!==worked.path||demo.size!==worked.size))continue;
@@ -162,7 +162,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         }
         if(!art.length)continue;
         candidates.push({project,published,url:rel.html_url,readme,license,art,type:demo.type,
-          ...(demo.type==='reported-film'?{playerToCheck:demo.root,attachment:demo.file}:demo.root?{player:demo.root}:{}),
+          ...(demo.type==='captioned-player'?{playerToCheck:demo.zh,localized:folder+'README.zh-CN.md',attachment:demo.chinese.name}:
+            demo.type==='reported-film'?{playerToCheck:demo.root,attachment:demo.file}:demo.root?{player:demo.root}:{}),
           ...(rel.prerelease?{sourcePreview:true,replayedInput:true}:{}),
           ...(zh?{localized:folder+'README.zh-CN.md',playerToCheck:'https://github.com/'+project+'/blob/'+revision+'/README.zh-CN.md'}:{}),
           seenOn:day});

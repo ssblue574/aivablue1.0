@@ -75,3 +75,53 @@ export async function verifyPackage(x,proof,file,read,history){
   }
   return proof.type;
 }
+
+// Language selectors can render a real film on an otherwise nearly empty
+// page. Keep the 200-character rule for every article and primary source.
+// Only a versioned, hash-checked dual-language screencast can use this path.
+export function captionedPair(rel,project,md,beijing){
+  if(!rel||rel.draft!==false||rel.prerelease!==false||!project||!rel.tag_name||
+    rel.html_url!=='https://github.com/'+project+'/releases/tag/'+rel.tag_name)return;
+  const day=beijing(rel.published_at),body=rel.body||'';
+  const root='https://'+project.split('/')[0].toLowerCase()+'.github.io/'+project.split('/')[1]+'/';
+  const en=root+'?lang=en',zh=root+'?lang=zh-CN';
+  if(!day||!body.includes(']('+en+')')||!body.includes(']('+zh+')')||!md.includes(en)||
+    !/\bwatch the [1-9]\d{0,3}-second demo\b/i.test(body)||!/\bcaptions\b/i.test(body)||
+    !/\bfictional account\b/i.test(body)||!/\bsimulated AI responses\b/i.test(md)||
+    /coming soon|not yet available|will publish|unreleased/i.test(body))return;
+  const assets=releasedFiles(rel,day,beijing).filter(a=>a.size>10000&&a.content_type==='video/mp4'&&
+    /^[\w-]+-(?:en|zh-CN)\.mp4$/.test(a.name));
+  const english=assets.find(a=>a.name.endsWith('-en.mp4'));
+  const chinese=assets.find(a=>a.name.endsWith('-zh-CN.mp4'));
+  if(assets.length!==2||!english||!chinese||english.name.replace(/-en\.mp4$/,'-zh-CN.mp4')!==chinese.name||
+    english.digest===chinese.digest||!md.includes(']('+english.browser_download_url+')'))return;
+  return {type:'captioned-player',root,zh,en,english,chinese};
+}
+export async function verifyPair(x,pair,zhText,manifest,script,player,request){
+  const {root,zh,english,chinese}=pair;
+  need(x.video?.url===zh&&x.eventSourceUrl===x.sourceUrl&&player?.player===true&&
+    player.clips?.length===1&&player.clips[0]===root+english.name&&player.links?.includes(zh)&&
+    player.links?.includes(english.browser_download_url),'发布演示必须为本版本的中英双语播放器');
+  need(zhText.includes(zh)&&zhText.includes(']('+chinese.browser_download_url+')')&&
+    /虚构(?:账号|账户|帐户)/.test(x.content||'')&&/模拟.{0,5}AI|AI.{0,6}模拟/.test(x.content||''),'须注明演示账号与 AI 输出为模拟');
+  const lines=manifest.trim().split(/\r?\n/).map(l=>l.trim().split(/\s+/));
+  const prefix=english.name.replace(/en\.mp4$/,'');
+  const control=js=>js.includes("new URLSearchParams(location.search).get('lang') === 'zh-CN'")&&
+    js.includes("? 'zh-CN' : 'en'")&&js.includes("const base = '"+prefix+"' + lang;")&&
+    js.includes("player.src = base + '.mp4';")&&/\bselectVideo\(\);/.test(js);
+  need(control(script)&&lines.length===2&&[english,chinese].every(f=>lines.some(([hash,name])=>name===f.name&&
+    'sha256:'+hash===f.digest)),'播放器选项、影片或版本摘要不符');
+  const page=await request(zh,'page'),html=clearHTML(page.bytes?.toString('utf8')||'');
+  const scripts=[...(page.bytes?.toString('utf8')||'').replace(/<!--[\s\S]*?-->/g,'')
+    .matchAll(/<script\b[^>]{0,320}\bsrc="(player\.js(?:\?v=\d{1,6})?)"[^>]*>/gi)];
+  need(page.status===200&&page.url===zh&&/^text\/html\b/i.test(page.headers['content-type']||'')&&
+    /<video\b[^>]*\bcontrols\b/i.test(html)&&scripts.length===1,'发布方页面未加载指定播放器');
+  const jsURL=root+scripts[0][1],live=await request(jsURL,'page');
+  need(live.status===200&&live.url===jsURL&&/^(?:text|application)\/javascript\b/i.test(live.headers['content-type']||'')&&
+    live.bytes?.length<65536&&control(live.bytes.toString('utf8')),'在线播放器不能切换到已核实的中文版本');
+  const url=root+chinese.name;
+  const film=await request(url,'video',{method:'HEAD'});
+  need(film.status===200&&film.url===url&&/^video\/mp4\b/i.test(film.headers['content-type']||'')&&
+    Number(film.headers['content-length'])===chinese.size,'中文影片已失效或与原版附件字节数不符');
+  return {type:'captioned-player',url:zh};
+}

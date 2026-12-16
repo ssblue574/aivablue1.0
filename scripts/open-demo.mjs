@@ -1,7 +1,7 @@
 // Only public, inert text and HEAD metadata are used. Release notes alone
 // are never proof of a demonstration. Never run an example or fetch a binary.
 import { requestPublic } from './fetch-cover.mjs';
-import {packagedDemo,verifyPackage,textAsset} from './demo-package.mjs';
+import {packagedDemo,verifyPackage,textAsset,captionedPair,verifyPair} from './demo-package.mjs';
 export const releaseUrl=/^https:\/\/github\.com\/([a-z0-9-]+\/[\w.-]+)\/releases\/tag\/([\w.+-]{1,96})$/i;
 const shaPattern=/^[a-f0-9]{40}$/;
 const exact=(a,b)=>typeof a==='string'&&a.toLowerCase()===b.toLowerCase();
@@ -287,7 +287,7 @@ async function verifyGuide(x,guide,api,tag,revision,folder,file,request){
 // Secondary license, release API and media probes run *after* HTML checking.
 // Propagate only genuine transport outages to the existing gate retry queue.
 // A bad tag, stale recording, forbidden URL or malformed response still fails.
-export async function checkOpenDemo(x,page,fetcher=requestPublic) {
+export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page) {
   const request=async (...args)=>{
     let response;
     try { response=await fetcher(...args); }
@@ -334,6 +334,17 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic) {
   need(rel.draft===false&&rel.tag_name===tag&&exact(rel.html_url,x.sourceUrl)&&
     beijing(rel.published_at)===x.occurredAt,'近两日公开发布记录与发生日不符');
   const localized=folder+'README.zh-CN.md';
+  const pair=captionedPair(rel,project,md,beijing);
+  if(pair){
+    need(x.verifiedSources.includes(localized)&&x.verifiedSources.includes(pair.zh)&&x.video?.url===pair.zh&&
+      await tagCommit(api,tag,request)===revision,'需核实同版本中文说明与演示播放器');
+    const zh=(await page(localized)).text;
+    const manifest=await textAsset(folder+'demo/videos.sha256',request);
+    const script=await textAsset(folder+'demo/player.js',request);
+    const art=await publicJson(api+'/commits?path='+encodeURIComponent(file)+'&sha='+revision+'&per_page=2',request);
+    need(Array.isArray(art)&&art.length===1&&beijing(art[0].commit?.committer?.date)===x.occurredAt,'封面与演示首发日期不符');
+    return verifyPair(x,pair,zh,manifest,script,await readPlayer(pair.zh),request);
+  }
   const movie=publishedMovie(rel,project,md,x.verifiedSources.includes(localized)?(await page(localized)).text:'');
   if(rel.prerelease!==false){
     need(rel.prerelease===true&&movie?.type==='release-film'&&/source preview/i.test(rel.name)&&

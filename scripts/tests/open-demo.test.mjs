@@ -363,3 +363,39 @@ test('offline simulator ties the controls and before/after values to the signed 
   await assert.rejects(run('模拟换号 A2 C8','模拟换号 A2 C6'),/示例数据/);
   await assert.rejects(run('模拟换号 A2 C8',undefined,'<!-- <button>模拟换号</button> -->'),/示例数据/);
 });
+test('localized player needs original tag, captions, both digests, selector, live clip and simulation disclosure',async()=>{
+  const {captionedPair,verifyPair}=await import('../demo-package.mjs');
+  const zh=root+'?lang=zh-CN',en=root+'?lang=en';
+  const video=(suffix,ch)=>({name:'Demo-'+suffix+'.mp4',content_type:'video/mp4',state:'uploaded',created_at:when,updated_at:when,
+    size:435789,digest:'sha256:'+ch.repeat(64),browser_download_url:url.replace('/tag/','/download/')+'/Demo-'+suffix+'.mp4'});
+  const a=video('en','a'),b=video('zh-CN','b');
+  const r={...rel,body:'[Watch the 60-second demo]('+en+') [中文字幕]('+zh+'). Fictional account with captions.',assets:[a,b]};
+  const docs=en+' Simulated AI responses. [Download]('+a.browser_download_url+')';
+  const proof=captionedPair(r,'author/instrument',docs,beijing);
+  assert.equal(proof.zh,zh);
+  assert.equal(captionedPair({...r,assets:[a]},'author/instrument',docs,beijing),undefined);
+  assert.equal(captionedPair({...r,body:r.body.replace(zh,'https://other.test/')},'author/instrument',docs,beijing),undefined);
+  assert.equal(captionedPair({...r,assets:[a,{...b,digest:a.digest}]},'author/instrument',docs,beijing),undefined);
+  const text=zh+' [下载]('+b.browser_download_url+')';
+  const digest=[a,b].map(i=>i.digest.slice(7)+'  '+i.name).join('\n');
+  const code="const flag = new URLSearchParams(location.search).get('lang') === 'zh-CN'; const lang = flag ? 'zh-CN' : 'en'; const base = 'Demo-' + lang; player.src = base + '.mp4'; selectVideo();";
+  const player={player:true,clips:[root+a.name],links:[zh,a.browser_download_url]};
+  const run=({media=b.size,sums=digest,js=code,info=player,copy='虚构账户和模拟 AI 回复',format='video/mp4',target=zh}={})=>
+    verifyPair({...base,video:{url:target},content:copy},proof,text,sums,code,info,async(u,kind,options)=>{
+      if(kind==='video'){
+        assert.equal(u,root+b.name);assert.equal(options.method,'HEAD');
+        return {status:200,url:u,headers:{'content-length':String(media),'content-type':format}};
+      }
+      const script=u===root+'player.js?v=4';
+      return {url:u,status:200,headers:{'content-type':script?'application/javascript':'text/html'},
+        bytes:Buffer.from(script?js:'<script src="player.js?v=4"></script><video controls></video>')};
+    });
+  assert.equal((await run()).url,zh);
+  await assert.rejects(run({media:b.size+4}),/字节/);
+  await assert.rejects(run({format:'application/octet-stream'}),/中文影片/);
+  await assert.rejects(run({sums:digest.replace('bbb','baa')}),/摘要/);
+  await assert.rejects(run({copy:'真实账号'}),/模拟/);
+  await assert.rejects(run({js:'another.js'}),/切换/);
+  await assert.rejects(run({target:en}),/双语/);
+  await assert.rejects(run({info:{...player,clips:[]}}),/双语/);
+});
