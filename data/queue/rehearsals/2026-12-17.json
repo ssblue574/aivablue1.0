@@ -6,8 +6,8 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 13,
-      "passed": 11
+      "eligible": 14,
+      "passed": 12
     },
     "startup": {
       "eligible": 14,
@@ -15,7 +15,7 @@
     },
     "flash": {
       "eligible": 10,
-      "passed": 10
+      "passed": 1
     },
     "classic": {
       "eligible": 13,
@@ -70,11 +70,26 @@
     "intel-striemo-shiraishi-picking-20261215": "047f206c8dbd91fdf1e7ac1984711c679a94b72c0366ac8f74ddcca6502521ff",
     "startup-polipoli-policy-ai-series-b-20261208": "3ec693eed978981de7f0a5040aedce4c6d8a95aeb1895b1f5377673b8af9cd40",
     "classic-zybach-center-pivot-19520722": "975073535c198d8b7c2d9b2f1d407ec11d764a7c52989c48e0c6e57e7858e36b",
-    "intel-yorii-catl-grid-storage-20261215": "2a768a47904e561725add7313f1dcffafb7ddd4c1460d1a7e9ffd6ef1447d43a",
+    "intel-umc-silicon-box-panel-interposer-20261216": "173e0619b1a6d4b9d0b13817635b0a92aede3fdc50f457b635e8a8b910d7b252",
     "startup-rlwrld-dexbench-seoul-20261109": "a435ae78a7cdc46bdc10602ba5bf7a7b9449faeb8ff20eb6d4a432274ddeec9c",
+    "intel-yorii-catl-grid-storage-20261215": "2a768a47904e561725add7313f1dcffafb7ddd4c1460d1a7e9ffd6ef1447d43a",
     "startup-slip-robotics-heavy-loads-20261210": "7551943aae0018d1f09eefa76e0bcc8a840bc96c67fe32875823e30046dd01aa"
   },
   "failed": [
+    {
+      "id": "flash-baudlens-uart-stop-bit-20261216",
+      "channel": "flash",
+      "file": "2026-12-17-flash-baudlens-uart-stop-bit-20261216.json",
+      "passed": false,
+      "reason": "flash-baudlens-uart-stop-bit-20261216 DNS 指向非公网地址"
+    },
+    {
+      "id": "flash-forwardscribe-pdf-export-20261216",
+      "channel": "flash",
+      "file": "2026-12-17-flash-forwardscribe-pdf-export-20261216.json",
+      "passed": false,
+      "reason": "flash-forwardscribe-pdf-export-20261216 DNS 指向非公网地址"
+    },
     {
       "id": "classic-huygens-titan-descent-20050114",
       "channel": "classic",
@@ -90,11 +105,60 @@
       "reason": "intel-esa-crew-transport-preparation-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration → too-short；https://media.esa.int/global/public/document/official-documents-pdf-/2026/12/imm26-resolution.pdf → unreadable（PDF 需单独核阅许可条款）"
     },
     {
+      "id": "flash-opendive-voice-desktop-20261216",
+      "channel": "flash",
+      "file": "2026-12-17-flash-opendive-voice-desktop-20261216.json",
+      "passed": false,
+      "reason": "flash-opendive-voice-desktop-20261216 DNS 指向非公网地址"
+    },
+    {
+      "id": "flash-paihuo-script-replay-20261215",
+      "channel": "flash",
+      "file": "2026-12-17-flash-paihuo-script-replay-20261215.json",
+      "passed": false,
+      "reason": "flash-paihuo-script-replay-20261215 DNS 指向非公网地址"
+    },
+    {
+      "id": "flash-pinchscope-radio-width-20261215",
+      "channel": "flash",
+      "file": "2026-12-17-flash-pinchscope-radio-width-20261215.json",
+      "passed": false,
+      "reason": "flash-pinchscope-radio-width-20261215 DNS 指向非公网地址"
+    },
+    {
       "id": "intel-imec-silicon-gan-rf-cell-20261215",
       "channel": "intel",
       "file": "2026-12-17-intel-imec-silicon-gan-rf-cell-20261215.json",
       "passed": false,
       "reason": "intel-imec-silicon-gan-rf-cell-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://semimap.ai/site/semiconductor-news-db/2026-12-15-imec-si-gan-5-9w-8b4f/ → blocked（来源访问受限）"
+    },
+    {
+      "id": "flash-stepcoda-dual-difficulty-20261216",
+      "channel": "flash",
+      "file": "2026-12-17-flash-stepcoda-dual-difficulty-20261216.json",
+      "passed": false,
+      "reason": "flash-stepcoda-dual-difficulty-20261216 DNS 指向非公网地址"
+    },
+    {
+      "id": "flash-swoop-voice-corrections-20261216",
+      "channel": "flash",
+      "file": "2026-12-17-flash-swoop-voice-corrections-20261216.json",
+      "passed": false,
+      "reason": "flash-swoop-voice-corrections-20261216 DNS 指向非公网地址"
+    },
+    {
+      "id": "flash-unlisted-request-review-20261216",
+      "channel": "flash",
+      "file": "2026-12-17-flash-unlisted-request-review-20261216.json",
+      "passed": false,
+      "reason": "flash-unlisted-request-review-20261216 DNS 指向非公网地址"
+    },
+    {
+      "id": "flash-x-garden-draft-review-20261216",
+      "channel": "flash",
+      "file": "2026-12-17-flash-x-garden-draft-review-20261216.json",
+      "passed": false,
+      "reason": "flash-x-garden-draft-review-20261216 DNS 指向非公网地址"
     },
     {
       "id": "startup-slip-robotics-heavy-loads-20261210",
@@ -107,40 +171,31 @@
   "skipped": [],
   "passed": [
     "classic-dji-agras-mg-1s-20161124",
-    "flash-baudlens-uart-stop-bit-20261216",
     "intel-agc-kintone-factory-records-20261215",
     "startup-amogy-equinix-jurong-20261215",
     "classic-hatteras-lighthouse-rails-1999",
-    "flash-forwardscribe-pdf-export-20261216",
     "intel-australia-humid-heat-trends-20261215",
     "startup-circujar-food-jar-return-20261125",
     "flash-jinbay-survey-coordinate-check-20261216",
     "startup-circular-grain-tremi-dbu-20261201",
     "classic-joides-418a-1985",
-    "flash-opendive-voice-desktop-20261216",
     "intel-fastdesk-erp-retest-20261215",
     "startup-enerkite-ek100-funding-20261214",
     "classic-kansai-terminal-jacking-1994",
-    "flash-paihuo-script-replay-20261215",
     "intel-imec-high-na-curved-metal-20261214",
     "startup-farmqa-cnh-fieldops-20261105",
     "classic-ntt-lasilla-19890323",
-    "flash-pinchscope-radio-width-20261215",
     "startup-hakuou-autofork-series-a-20261216",
     "classic-paranal-4lgsf-20160426",
-    "flash-stepcoda-dual-difficulty-20261216",
     "intel-king-of-time-help-handoff-20261215",
     "startup-halter-cattle-series-f-20261215",
     "classic-paw-paw-tunnel-1850",
-    "flash-swoop-voice-corrections-20261216",
     "intel-lento-robot-decision-20261214",
     "startup-leacron-leafnow-rice-20261207",
     "classic-pebble-watch-20120411",
-    "flash-unlisted-request-review-20261216",
     "intel-nasa-muse-spectrograph-focus-20261215",
     "startup-melt-knoxlabs-contactglove3-pro-20261202",
     "classic-promontory-steam-replicas-19790510",
-    "flash-x-garden-draft-review-20261216",
     "intel-nvidia-nemotron-35-decision-20261215",
     "startup-naturenix-bangkok-series-a-20261120",
     "classic-sthelens-seismic-spider-2004",
@@ -150,10 +205,11 @@
     "intel-striemo-shiraishi-picking-20261215",
     "startup-polipoli-policy-ai-series-b-20261208",
     "classic-zybach-center-pivot-19520722",
-    "intel-yorii-catl-grid-storage-20261215",
-    "startup-rlwrld-dexbench-seoul-20261109"
+    "intel-umc-silicon-box-panel-interposer-20261216",
+    "startup-rlwrld-dexbench-seoul-20261109",
+    "intel-yorii-catl-grid-storage-20261215"
   ],
-  "evidenceVersion": "a22fd1fe615804a35dcec9a97b320606833a985d4a51cfb12dad23b885fa1f5b",
-  "checkedAt": "2026-12-16T12:50:58.560Z",
-  "run": "49800200684"
+  "evidenceVersion": "86376e69756a47a0548b6fafa31d3482e0e7868825302e70d5883f43903608b3",
+  "checkedAt": "2026-12-16T13:41:48.460Z",
+  "run": "49809783547"
 }
