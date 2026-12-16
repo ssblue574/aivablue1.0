@@ -26,15 +26,15 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 18,
+      "visible": 18,
+      "pendingRelease": 0,
       "openTopics": 13,
       "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 5,
-      "verifiedReserveGap": 5
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
@@ -43,8 +43,8 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 15,
+      "visible": 15,
+      "pendingRelease": 0,
       "openTopics": 34,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -60,8 +60,8 @@
       "gap": 1,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 9,
+      "visible": 9,
+      "pendingRelease": 0,
       "openTopics": 8,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -77,8 +77,8 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 20,
+      "visible": 20,
+      "pendingRelease": 0,
       "openTopics": 15,
       "nextDayDrafts": 7,
       "reserveGap": 3,
@@ -106,10 +106,15 @@
         "classic-sthelens-seismic-spider-2004",
         "classic-wright-flyer-19031217",
         "intel-agc-kintone-factory-records-20261215",
+        "intel-australia-humid-heat-trends-20261215",
+        "intel-fastdesk-erp-retest-20261215",
         "intel-imec-high-na-curved-metal-20261214",
         "intel-king-of-time-help-handoff-20261215",
+        "intel-lento-robot-decision-20261214",
         "intel-nasa-muse-spectrograph-focus-20261215",
+        "intel-osaka-sif-perovskite-facade-20261215",
         "intel-striemo-shiraishi-picking-20261215",
+        "intel-yorii-catl-grid-storage-20261215",
         "startup-amogy-equinix-jurong-20261215",
         "startup-circular-grain-tremi-dbu-20261201",
         "startup-enerkite-ek100-funding-20261214",
@@ -126,15 +131,9 @@
         "classic-huygens-titan-descent-20050114",
         "intel-imec-silicon-gan-rf-cell-20261215"
       ],
-      "untested": [
-        "intel-australia-humid-heat-trends-20261215",
-        "intel-fastdesk-erp-retest-20261215",
-        "intel-lento-robot-decision-20261214",
-        "intel-osaka-sif-perovskite-facade-20261215",
-        "intel-yorii-catl-grid-storage-20261215"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-16T00:39:00.473Z",
+    "checkedAt": "2026-12-16T01:27:33.888Z",
     "eligibleIds": [
       "classic-hatteras-lighthouse-rails-1999",
       "classic-joides-418a-1985",
@@ -261,7 +260,9 @@
       "flash-sceneproof-render-report-20261216"
     ],
     "withVideo": 1,
-    "liveVideoIds": [],
+    "liveVideoIds": [
+      "flash-sceneproof-render-report-20261216"
+    ],
     "videoGap": 0
   },
   "startup": {
@@ -364,8 +365,7 @@
     "startup-senxeed-cruzr-kanagawa-20261113",
     "startup-terracemile-oisix-eggplant-20261201"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "classic-akashi-kaikyo-span-19950117",
     "classic-alma-antenna-transporter-2009",
     "classic-embudo-streamgage-1889",
@@ -429,6 +429,7 @@
     "startup-senxeed-cruzr-kanagawa-20261113",
     "startup-terracemile-oisix-eggplant-20261201"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
