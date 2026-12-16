@@ -1,0 +1,96 @@
+{
+  "id": "classic-pebble-watch-20120411",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "初代 Pebble 手表想多戴几年，难处藏在电池和蓝牙里",
+  "gist": "换根表带很容易，换电池却可能伤到屏幕。等到厂商退出，连手表和手机之间的连接也要有人接手。",
+  "source": "Pebble 创始人埃里克·米吉科夫斯基、Kickstarter、Wareable、Ars Technica、iFixit、谷歌开源博客",
+  "sourceUrl": "https://ericmigi.com/blog/success-and-failure-at-pebble/",
+  "verifiedSources": [
+    "https://ericmigi.com/blog/success-and-failure-at-pebble/",
+    "https://www.kickstarter.com/projects/getpebble/pebble-e-paper-watch-for-iphone-and-android",
+    "https://www.wareable.com/smartwatches/pebble-smartwatch-revisited-legacy-7440",
+    "https://arstechnica.com/gadgets/2013/04/hands-on-with-the-pebble-watch-a-handy-device-with-a-lot-of-potential/",
+    "https://www.ifixit.com/News/4360/pebble-teardown",
+    "https://opensource.googleblog.com/2025/01/see-code-that-powered-pebble-smartwatches.html"
+  ],
+  "occurredAt": "2012-04-11",
+  "category": "智能穿戴",
+  "risk": "拆解结论仅适用于当时受测的初代样机，源码缺项指谷歌发布时的版本。",
+  "gap": "日期取初代众筹启动日，照片拍于2013年，首批发货时间另列。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Pebble_Smart_Watch.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Pebble_Smart_Watch.jpg",
+  "imageCredit": "Genoist 摄，Pebble Smart Watch，2013年8月15日，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用原许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Pebble_Smart_Watch.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "初代 Pebble · 智能手表的使用寿命",
+    "opening": "一块表放了几年，充上电，屏幕又亮了。换了新手机以后，它还能像当初一样，在来电时轻轻振一下，告诉你是谁打来的吗？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "把掏手机的动作省下来",
+        "body": "2012年4月11日，Pebble团队在众筹平台Kickstarter上推出一款能连接安卓手机和苹果手机的手表。那时要做的取舍很具体。电话来了，手机留在背包里，手表靠蓝牙接收来电信息，再用振动马达提醒你。低头看清是谁，就能决定要不要腾出手。",
+        "facts": [
+          {
+            "label": "众筹开始",
+            "value": "2012年4月11日"
+          },
+          {
+            "label": "提醒方式",
+            "value": "腕上振动和屏幕显示"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "黑白屏旁的四个按钮",
+        "body": "首批手表在2013年1月开始发货。表盘只有横向144、纵向168个像素，显示黑白画面。机身四个按键分别负责返回、向上、选择和向下。进入音乐界面，手指就能按键暂停播放或切到下一首。真正播放歌曲的还是口袋里的手机。",
+        "facts": [
+          {
+            "label": "屏幕分辨率",
+            "value": "144×168像素"
+          },
+          {
+            "label": "实体按键",
+            "value": "4枚"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "表带好换，电池却难取",
+        "body": "初代产品用的是可以拆下的标准表带，磨坏了很容易换。拆解团队iFixit发现，表壳前部却靠大量胶黏剂密封，屏幕周围还有一圈边框，想把壳分开又保住屏幕相当困难。打开之后，电池、主板和振动马达又靠纤细的焊接点连在一起。",
+        "facts": [
+          {
+            "label": "外部耗材",
+            "value": "可拆卸表带"
+          },
+          {
+            "label": "内部连接",
+            "value": "电池与主板等焊接相连"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "表还能走，通知还能来吗",
+        "body": "2016年，原公司停止运营，志愿者接手了维持手表功能的工作。2025年1月，谷歌公开了大部分Pebble操作系统源码，但发布包里缺少部分芯片支持代码和蓝牙协议栈，无法直接编译链接。今天挑一块想戴很多年的手表，除了问哪里能换电池，还值得问一句，配套软件停更后，谁来维持它和新手机的连接？",
+        "facts": [
+          {
+            "label": "原公司停止运营",
+            "value": "2016年"
+          },
+          {
+            "label": "源码公开",
+            "value": "2025年1月27日"
+          }
+        ]
+      }
+    ]
+  }
+}
