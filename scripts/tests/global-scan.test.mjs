@@ -176,6 +176,17 @@ test('图集、广告和直播预告不占快讯位，同场转载保留核查�
   assert.equal(rows[0].related,undefined);
 });
 
+test('展前邀请不能进入已发生的演示，现场演示和实际硬件发布保留',()=>{
+  const scheduled='Acme smart sensor will demonstrate a live demo at CES';
+  assert.ok(!lanes(scheduled).includes('flash'));
+  const day='2026-12-16';
+  const future=classify({title:'X Square Robot Brings High-Speed Logistics Technology to CES Debut',published:day,via:'direct'});
+  assert.ok(future.lanes.includes('intel'));
+  assert.ok(!future.lanes.includes('flash'));
+  assert.ok(lanes('Acme smart sensor live demo at CES').includes('flash'));
+  assert.ok(lanes('Acme smart sensor X3 debuts at CES').includes('product'));
+});
+
 test('软件发布与产品筛选独立，排除预告与评论',()=>{
   for(const title of ['Software launch event for app developers','AI developers present live demo of new software','开发者大会现场演示大模型','로봇 시연회','ロボット実演','Robotik Live-Demo']){
     assert.ok(lanes(title).includes('flash'),title);

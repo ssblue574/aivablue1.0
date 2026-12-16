@@ -73,9 +73,18 @@ function future(title,published){
   return false;
 }
 
+// An invitation or plan to exhibit at a trade show is not evidence that
+// the product has launched. Keep an independent launch or sale in the title.
+export function showPreview(title){
+  if(/\b(?:announc(?:es?|ed)|launch(?:es|ed)?|unveil(?:s|ed)?|now available|now shipping|on sale)\b/i.test(title)&&
+     !/\b(?:will|plans? to|set to)\s+(?:announce|launch|unveil)\b/i.test(title))return false;
+  return /\b(?:brings?|bringing)\b.{0,125}\bto (?:its |a )?(?:ces|mwc|ifa|computex)(?: 20\d\d)? debut\b/i.test(title)||
+    /\b(?:will|plans? to|set to) (?:demonstrate|showcase|exhibit|debut|make (?:its |a )?(?:ces|mwc|ifa|computex)(?: 20\d\d)? debut)\b/i.test(title);
+}
+
 export function productEvent(row){
   const s=cleanTitle(row);
-  if(future(s,row.published)||/即将|将于|预告|明日|明天|计划发布|予定|予告|\b(?:will launch|set to launch|coming soon|upcoming|teases?)\b/.test(s))return 'preview';
+  if(showPreview(s)||future(s,row.published)||/即将|将于|预告|明日|明天|计划发布|予定|予告|\b(?:will launch|set to launch|coming soon|upcoming|teases?)\b/.test(s))return 'preview';
   if(/消息称.{0,50}下月|传闻|据传/.test(s))return 'preview';
   if(/\b(?:space robot legend|smart (?:gaming )?monitor)\b|给机器人造关节的.{0,20}要上市|机器人公司[a-z\d .-]{1,32}上市/.test(s))return 'context';
   if(row.via==='direct'&&brandStore(row.url))return 'catalogue';
@@ -255,6 +264,19 @@ const statusLabel=s=>({
   conflict:'条件冲突',review:'待复核',unavailable:'无法读取',oversize:'超过大小限制'
 })[s]||(s?.startsWith('paused-')?'暂停 '+s.slice(7):s);
 
+function providerLabel(result){
+  const {apiStatus,json,targetStatus,urlMatches,status}=result;
+  const notes=[];
+  if(Number.isInteger(apiStatus))notes.push('API HTTP '+apiStatus+(json===true?' JSON':''));
+  if(Number.isInteger(targetStatus))notes.push('目标页 HTTP '+targetStatus);
+  if(urlMatches===true)notes.push('同址');
+  else if(urlMatches===false)notes.push('地址变化');
+  if(status==='unverified-destination')notes.push('目标未核实');
+  else if(status?.startsWith('paused-')&&apiStatus)notes.push('服务当日暂停');
+  else notes.push(statusLabel(status));
+  return notes.join(' · ');
+}
+
 export function briefMarkdown(b){
   const {day,counts:c,groups,pages,providers,days}=b;
   const {editorial,usage}=days.at(-1);
@@ -324,7 +346,7 @@ export function briefMarkdown(b){
     const label=escape(data?.model||data?.title||new URL(p.url).hostname).slice(0,48);
     const price=data?.conflict?'型号或价格冲突':quote?quote.currency+' '+quote.value+' · '+quote.basis:data?.availability==='out-of-stock'?'缺货，仅留标价':data?.availability==='unverified'?'库存待核':p.listing?'目录 '+(p.listing.currency||'CNY')+' '+p.listing.value:'待查';
     const extra=[data?.conflict&&'需核对货号或金额',data?.priceCheck==='unverified'&&'在售价待核',
-      p.firecrawl&&'规格 '+statusLabel(p.firecrawl.status),p.apify&&'价格 '+statusLabel(p.apify.status),
+      p.firecrawl&&'规格 '+providerLabel(p.firecrawl),p.apify&&'价格 '+providerLabel(p.apify),
       ...(p.apify?.conditions||[])].filter(Boolean);
     const sku=data?.sku?' · '+escape(data.sku)+(data.supplierSku?' / '+escape(data.supplierSku):''):data?.productId?' · 商品 '+escape(data.productId):'';
     const doc=data?.documentUrl&&/^https:\/\/docs\.m5stack\.com\/en\/products\/sku\/[A-Z0-9_-]{2,35}$/i.test(data.documentUrl)?
@@ -332,7 +354,7 @@ export function briefMarkdown(b){
     const facts=[...(data?.features||[]).slice(0,3),...(data?.specs||[]).slice(0,4)].map(escape).join('、');
     const check=p.imageCheck?.status==='headers-ok'?'响应正常':p.imageCheck?'响应待核':'查源';
     const image=data?.image&&/^https:\/\/[^|<>\s\\]+$/.test(data.image)?'['+(data.imageOrigin==='catalogue'?'目录图 · ':'')+check+'](<'+data.image+'>)':'待查';
-    out.push('| ['+label+'](<'+p.url+'>)'+sku+doc+' | '+statusLabel(p.status)+' | '+price+' | '+(facts||'待查')+' | '+image+' | '+(extra.join('，')||'—')+' |');
+    out.push('| ['+label+'](<'+p.url+'>)'+sku+doc+' | '+(/^http-\d{3}$/.test(p.status)?'原站 HTTP '+p.status.slice(5):statusLabel(p.status))+' | '+price+' | '+(facts||'待查')+' | '+image+' | '+(extra.join('，')||'—')+' |');
   }
   out.push('','## 近七天对照','',
     '| 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |',

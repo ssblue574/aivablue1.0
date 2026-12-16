@@ -395,14 +395,19 @@ const firecrawlBody=url=>({
   location:currencyOf(url)==='JPY'?{country:'JP',languages:['ja-JP']}:{country:'CN',languages:['zh-CN']}
 });
 
+function destination(provider,reply){
+  const fire=provider==='firecrawl';
+  const data=fire?reply?.data:reply;
+  return {data,status:fire?data?.metadata?.statusCode:data?.fetch?.httpStatusCode,
+    final:fire?data?.metadata?.url:data?.fetch?.loadedUrl};
+}
+
 export function supplement(provider,page,reply){
   const {url,native}=page;
   if(!storeOf(url)||productTarget(url)!==url||!native?.model)return {status:'out-of-scope'};
   const fire=provider==='firecrawl';
-  const data=fire?reply?.data:reply;
-  const status=fire?data?.metadata?.statusCode:data?.fetch?.httpStatusCode;
-  const final=fire?data?.metadata?.url:data?.fetch?.loadedUrl;
-  if((fire&&!reply?.success)||status!==200||final!==url)return {status:'unverified-destination'};
+  const {data,status,final}=destination(provider,reply);
+  if((fire&&reply?.success!==true)||status!==200||final!==url)return {status:'unverified-destination'};
   const title=data?.metadata?.title,md=data?.markdown;
   if(typeof md!=='string'||typeof title!=='string'||challenge.test(title+' '+md.slice(0,300)))return {status:'unavailable'};
   if(!compact(native.model)||compact(native.title)!==compact(title)||!compact(md).includes(compact(native.model)))
@@ -460,23 +465,33 @@ async function ask(provider,key,page,post,signal){
     if(!apify)headers['Content-Type']='application/json';
     const response=await post(endpoints[provider]+query,{method:apify?'GET':'POST',redirect:'error',headers,
       ...(apify?{}:{body:JSON.stringify(firecrawlBody(url))}),signal:AbortSignal.any([signal,AbortSignal.timeout(26000)])});
-    if(!response.ok){
+    // API HTTP status and the destination page status are independent. Keep
+    // only bounded diagnostics, never the returned URL, error body or headers.
+    const apiStatus=response.status;
+    if(apiStatus!==200||response.redirected){
       await response.body?.cancel();
-      return {status:[401,402,403,429].includes(response.status)?'paused-'+response.status:'api-error'};
+      return {apiStatus,status:[401,402,403,429].includes(apiStatus)?'paused-'+apiStatus:'api-error'};
     }
-    if(!response.headers.get('content-type')?.includes('application/json')||Number(response.headers.get('content-length'))>1500000){
+    if(!/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type')||'')||Number(response.headers.get('content-length'))>1500000){
       await response.body?.cancel();
-      return {status:'invalid-response'};
+      return {apiStatus,status:'invalid-response'};
     }
     let bytes=0;
     const chunks=[];
     for await(const chunk of response.body){
       bytes+=chunk.length;
-      if(bytes>1500000)return {status:'oversize'};
+      if(bytes>1500000)return {apiStatus,status:'oversize'};
       chunks.push(chunk);
     }
-    const value=supplement(provider,page,JSON.parse(Buffer.concat(chunks).toString('utf8')));
-    return JSON.stringify(value).includes(key)?{status:'invalid-response'}:value;
+    let reply;
+    try{reply=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return {apiStatus,status:'invalid-response'}}
+    if(!reply||typeof reply!=='object'||Array.isArray(reply))return {apiStatus,status:'invalid-response'};
+    const {status,final}=destination(provider,reply);
+    const evidence={apiStatus,json:true};
+    if(Number.isInteger(status)&&status>=100&&status<=599)evidence.targetStatus=status;
+    if(typeof final==='string')evidence.urlMatches=final===url;
+    const value=supplement(provider,page,reply);
+    return JSON.stringify(value).includes(key)?{apiStatus,status:'invalid-response'}:{...value,...evidence};
   }catch{return {status:'request-failed'}}
 }
 

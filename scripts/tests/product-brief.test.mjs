@@ -271,6 +271,8 @@ test('无密钥不调用，后续接入只填缺口，不重复计数，不把�
   assert.equal(two.counts.specHints,1);
   assert.equal(two.counts.priceHints,1);
   assert.equal(two.counts.nativePrice,0);
+  assert.match(briefMarkdown(two),/规格 API HTTP 200 JSON · 目标页 HTTP 200 · 同址 · 待复核/);
+  assert.match(briefMarkdown(two),/价格 API HTTP 200 JSON · 目标页 HTTP 200 · 同址 · 待复核/);
   assert.doesNotMatch(JSON.stringify(two)+briefMarkdown(two),/sample-one|sample-two|private text/);
   const tomorrow=await productBrief({day:'2026-12-17',rows,keys,get:request,post,previous:two});
   assert.equal(posts.length,2);
@@ -499,6 +501,63 @@ test('国际商店只认可 JSON、正文与供应商货号一致的明价，演
   assert.equal((await nativeFields(global,make({...offer,url:home}))).price,undefined);
   assert.equal((await nativeFields(global,make({...offer,availability:'https://schema.org/OutOfStock'}))).price,undefined);
   assert.equal(await nativeFields(global,make(offer,'DFR1303')),undefined);
+});
+
+test('原站拒绝、服务 HTTP 拒绝、服务返回目标页拒绝三种情况分开，不留响应正文',async()=>{
+  const blocked=await productBrief({day,rows,keys,get:async()=>response(url,403),post:()=>assert.fail('blocked origin')});
+  assert.match(briefMarkdown(blocked),/原站 HTTP 403/);
+  assert.deepEqual(blocked.days.at(-1).usage,{firecrawl:0,apify:0});
+  const post=async endpoint=>{
+    if(endpoint.includes('firecrawl'))return Response.json({error:'private error text'},{status:403});
+    return Response.json({...apify(),fetch:{loadedUrl:url,httpStatusCode:403},details:'private error text'});
+  };
+  const b=await productBrief({day,rows,keys,get,post});
+  assert.equal(b.pages[0].status,'ok');
+  assert.deepEqual(b.pages[0].firecrawl,{apiStatus:403,status:'paused-403'});
+  assert.deepEqual(b.pages[0].apify,{apiStatus:200,json:true,targetStatus:403,urlMatches:true,status:'unverified-destination'});
+  assert.deepEqual(b.days.at(-1).paused,['firecrawl']);
+  assert.equal(b.counts.priceHints,0);
+  const text=briefMarkdown(b);
+  assert.match(text,/规格 API HTTP 403 · 服务当日暂停/);
+  assert.match(text,/价格 API HTTP 200 JSON · 目标页 HTTP 403 · 同址 · 目标未核实/);
+  assert.doesNotMatch(text+JSON.stringify(b),/private error text|sample-one|sample-two/);
+});
+
+test('只记录可验证的 JSON 响应及有限目标信息，不接受登录 HTML、错误格式、重定向或异址',async()=>{
+  for(const reply of [
+    new Response('<html>sign in</html>',{headers:{'Content-Type':'text/html'}}),
+    new Response('invalid',{headers:{'Content-Type':'application/json'}}),
+    new Response(JSON.stringify(apify()),{headers:{'Content-Type':'application/jsonp'}}),
+    Response.json([apify()]),Response.json(null),
+    {...Response.json(apify()),status:200,redirected:true,body:null},
+    Response.json(apify(),{status:202})
+  ]){
+    const b=await productBrief({day,rows,keys:{apify:keys.apify},get,post:async()=>reply});
+    assert.equal(b.pages[0].apify.apiStatus,reply.status);
+    assert.equal(b.pages[0].apify.json,undefined);
+    assert.equal(b.counts.priceHints,0);
+  }
+  const fake='https://example.org/sign-in?token=do-not-persist';
+  const b=await productBrief({day,rows,keys,get,post:async e=>Response.json(e.includes('firecrawl')?firecrawl(fake):apify(fake))});
+  for(const k of Object.keys(keys)){
+    assert.deepEqual(b.pages[0][k],{apiStatus:200,json:true,targetStatus:200,urlMatches:false,status:'unverified-destination'});
+  }
+  assert.doesNotMatch(briefMarkdown(b)+JSON.stringify(b),/do-not-persist/);
+  assert.equal(b.counts.specHints+b.counts.priceHints,0);
+});
+
+test('参展计划保留为预告，真实首发和独立发售不受影响',async()=>{
+  const items=['1,911 Parcels an Hour: X Square Robot Brings High-Speed Logistics Technology to CES Debut',
+    'Acme will make its CES debut','X3 smart robot will demonstrate navigation at MWC',
+    'Acme smart sensor set to exhibit at IFA'];
+  const b=await productBrief({day,rows:items.map((title,i)=>({title,firstSeen:day,published:day,url:story+'-'+i}))});
+  assert.equal(b.counts.hold,items.length);
+  assert.equal(b.counts.reportToday,0);
+  assert.ok(b.groups.every(g=>g.eventHints.includes('preview')&&g.targets.length===0));
+  for(const title of ['Acme launches a smart robot ahead of CES','Sensor debuts at CES',
+    'Company unveils smart robot today and will demonstrate it at CES'])
+    assert.equal(productEvent({title}),'announcement',title);
+  assert.equal(productEvent({title:'Robot now available and will showcase skills at CES'}),'sale');
 });
 
 test('服务错误保持原站可读，按次计入配额，每轮各一次、每日各二次，限流后当日停用',async()=>{

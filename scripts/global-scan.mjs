@@ -6,7 +6,7 @@ import {requestPublic} from './fetch-cover.mjs';
 import {alternatives,referrals} from './source-fallbacks.mjs';
 import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
-import {productBrief,briefMarkdown} from './product-brief.mjs';
+import {productBrief,briefMarkdown,showPreview} from './product-brief.mjs';
 import {puduContent} from './product-pages.mjs';
 import {brandFeed,catalogueEntries,catalogueLanes} from './brand-catalogue.mjs';
 import {merchantLinks,collectPrices,localStock} from './merchant-prices.mjs';
@@ -51,7 +51,7 @@ export function lanes(t,src='',namedCatalogue=false){
   const out=[], concrete=hardwareItem.test(t)||specialDevice.test(t);
   const inScope=!advanceNotice.test(t)&&!offTopic.test(t);
   if(!upcoming.test(t)&&!common.test(t)&&!/荣耀(?:Magic|WIN|\d{3}系列)|小米\s*\d{2}\s*(?:Pro|系列)|Galaxy S\d+/i.test(t)){
-    if(inScope&&!gallery.test(t)&&!liveNotice.test(t)&&!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t)||localizedTech.test(t))&&
+    if(inScope&&!showPreview(t)&&!gallery.test(t)&&!liveNotice.test(t)&&!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t)||localizedTech.test(t))&&
       (launch.test(t)||session.test(t)||localizedSession.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
     if(inScope&&concrete&&(focus.test(t)||smartSignal.test(t))&&!analysisOnly.test(t)&&!notHardware.test(t)&&
       !/\bIPO\b|港股|A股|回A|港交所|证监|(?:企业|公司|集团)上市|上市(?:计划|(?:最新)?进展|辅导|申请|前夕|后首)|募资|净利|市值|财报|季报|申报稿|开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
