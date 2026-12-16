@@ -16,6 +16,11 @@ test('品牌订阅源只接收原站硬件，必须有 published，单货号价�
   const [row]=parse(entry);
   assert.equal(row.published,'2026-12-12');
   assert.equal(row.catalogueQuote.value,21);
+  const image='https://cdn.shopify.com/s/files/1/0056/7689/2250/files/photo.webp?v=1797069129';
+  const thumbnail=src=>entry.replace('<summary>','<summary><img width="200" src="'+src+'">');
+  assert.equal(parse(thumbnail(image))[0].catalogueQuote.image,image);
+  for(const other of [image+'#extra',image+'&token=untrusted',image.replace('0056','0057'),image.replace('cdn.shopify.com','example.org')])
+    assert.equal(parse(thumbnail(other))[0].catalogueQuote.image,undefined);
   assert.deepEqual(classify({...row,source:s,via:'direct'}).lanes,['product']);
   assert.deepEqual(classify({...row,source:s,via:'index'}).lanes,[]);
   for(const changed of [entry+entry,entry.replace('shop.m5stack.com','example.org'),entry.replace('m5stack-store','reseller'),

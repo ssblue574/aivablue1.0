@@ -216,13 +216,16 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
   const checked=Object.fromEntries(Object.keys(usage).map(k=>[k,unique([...(prior?.checked?.[k]||[]),
     ...pages.filter(p=>p[k]&&!/^(?:paused-|request-failed|api-error)/.test(p[k].status)).map(p=>p.url)])]));
   const current=groups.filter(g=>!['hold','index','covered'].includes(g.queue));
+  const fields=(g,detailOnly)=>pages.some(p=>g.targets.includes(p.url)&&p.status==='ok'&&p.native?.price&&
+    !p.native.conflict&&p.native.image&&p.native.features?.length&&p.native.specs?.length>=4&&
+    (!detailOnly||p.native.imageOrigin!=='catalogue'));
   const counts={raw:rows.length,groups:groups.length,merged:rows.length-groups.length,
     firstSeen:groups.filter(g=>g.firstSeen===day).length,
     reportToday:current.filter(g=>g.links.some(x=>!x.index&&!['context','preview','catalogue'].includes(x.event)&&
       (x.originalReportDate||x.reportDate)===day)).length,
     catalogueToday:current.filter(g=>g.links.some(x=>!x.index&&x.event==='catalogue'&&x.reportDate===day)).length,
-    samePage:current.filter(g=>pages.some(p=>g.targets.includes(p.url)&&p.status==='ok'&&p.native?.price&&!p.native.conflict&&
-      p.native.image&&p.native.features?.length&&p.native.specs?.length>=4)).length,
+    samePage:current.filter(g=>fields(g,true)).length,
+    withFields:current.filter(g=>fields(g,false)).length,
     ...Object.fromEntries(Object.keys(categories).map(k=>[k,groups.filter(g=>g.queue===k).length])),
     priceConflicts:groups.filter(g=>g.headlineCNY.length>1||g.reportedPriceConflicts?.length).length,
     pages:pages.length,readable:pages.filter(p=>p.status==='ok').length,
@@ -258,7 +261,7 @@ export function briefMarkdown(b){
   const out=['# 智能硬件核查清单 · '+day,'',
     '按北京时间统计。'+c.raw+' 条原始线索合并为 '+c.groups+' 组，减少 '+c.merged+' 条重复。今天首次看到 '+c.firstSeen+' 组，报道日期为今天且通过初筛的直链 '+c.reportToday+' 组，目录日期为今天的 '+c.catalogueToday+' 组。',
     '原站可读 '+c.readable+' / '+c.pages+' 页，其中 '+c.nativeCNY+' 页列出人民币价且未发现冲突、'+c.nativeFeatures+' 页有功能线索、'+c.nativeSpecs+' 页有至少四项数值线索、'+c.nativeImages+' 页有图片链接。分项可重叠。',
-    '其中 '+c.samePage+' 组有同一商品页同时列出未冲突的价格、功能线索、至少四个数值和图片链接。含历史商品，仅供查证，不能据此认定为今日新品。',
+    '在 '+c.withFields+' 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 '+c.samePage+' 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。',
     '图片响应头抽查通过 '+c.imageHeaders+' / '+c.imageChecked+'。只核对链接、格式和文件大小，不代表图片内容或授权已核实。',
     '标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。',''];
   if(editorial)out.push('当日收稿报告快照显示入库 '+editorial.admitted+'，可见 '+(editorial.visible??'未核')+'，距产品合计目标差 '+editorial.gap+'。'+
@@ -328,7 +331,7 @@ export function briefMarkdown(b){
       ' · [同货号文档入口](<'+data.documentUrl+'>)':'';
     const facts=[...(data?.features||[]).slice(0,3),...(data?.specs||[]).slice(0,4)].map(escape).join('、');
     const check=p.imageCheck?.status==='headers-ok'?'响应正常':p.imageCheck?'响应待核':'查源';
-    const image=data?.image&&/^https:\/\/[^|<>\s\\]+$/.test(data.image)?'['+check+'](<'+data.image+'>)':'待查';
+    const image=data?.image&&/^https:\/\/[^|<>\s\\]+$/.test(data.image)?'['+(data.imageOrigin==='catalogue'?'目录图 · ':'')+check+'](<'+data.image+'>)':'待查';
     out.push('| ['+label+'](<'+p.url+'>)'+sku+doc+' | '+statusLabel(p.status)+' | '+price+' | '+(facts||'待查')+' | '+image+' | '+(extra.join('，')||'—')+' |');
   }
   out.push('','## 近七天对照','',

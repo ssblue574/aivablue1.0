@@ -1,5 +1,25 @@
 // Feed entries are catalogue notices, not global launches. A public single-SKU
 // product page must separately agree on the model, stock status and USD amount.
+// Storefronts sometimes use a local CDN path instead of the tenant URL.
+// Only the product store itself and its verified Shopify account are eligible.
+const tenants=new Map([
+  ['shop.m5stack.com','0056/7689/2250'],['us.shelly.com','0887/9941/2565'],
+  ['www.switch-science.com','0514/0719/2262']
+]);
+export function shopImage(raw,url){
+  if(typeof raw!=='string'||raw.length>410||/[\s\\@#]|secret|signature|token|password|authorization|session/i.test(raw))return;
+  try{
+    const store=new URL(url),tenant=tenants.get(store.hostname),u=new URL(raw,store);
+    if(!tenant||store.protocol!=='https:'||u.protocol!=='https:'||u.port||u.username||u.password)return;
+    const base=u.origin===store.origin?'/cdn/shop/':u.hostname==='cdn.shopify.com'?'/s/files/1/'+tenant+'/':null;
+    if(!base||!u.pathname.startsWith(base)||!/^(?:files|products)\/[\w.-]{1,260}\.(?:jpe?g|png|avif|webp)$/i.test(u.pathname.slice(base.length)))return;
+    if(/\/(?:logo|default|favicon|placeholder)(?:[._-]|$)/i.test(u.pathname))return;
+    for(const [key,value] of u.searchParams)
+      if(!/^(v|width|height)$/.test(key)||!/^\d{1,14}$/.test(value))return;
+    return u.href;
+  }catch{}
+}
+
 const stores=[
   {source:'M5Stack 官方商城上架记录',feed:'https://shop.m5stack.com/collections/all-products.atom',
     product:/^https:\/\/shop\.m5stack\.com\/products\/[a-z0-9-]{3,135}$/,vendor:'M5Stack-Store',
@@ -41,6 +61,13 @@ export function catalogueEntries(xml,base,decode){
     const price=variant&&one(variant,/<s:price\s+currency=["']USD["']>([\d.]+)<\/s:price>/g);
     if(sku&&money(price)&&(variant.match(/<s:price\b/gi)||[]).length===1)
       row.catalogueQuote={kind:'brand',url,sourceUrl:base,model:title,sku,currency:'USD',value:Number(price)};
+    if(row.catalogueQuote){
+      const summary=one(item,/<summary\b[^>]*>([\s\S]*?)<\/summary>/ig);
+      // Catalogue thumbnails never replace a verified primary product photo.
+      const src=summary?.match(/<img\b[^>]*\ssrc=["']([^"']+)["']/i)?.[1];
+      const image=src&&shopImage(src.replaceAll('&amp;','&'),url);
+      if(image)row.catalogueQuote.image=image;
+    }
     rows.set(url,row);
   }
   return [...rows.values()].filter(row=>!duplicates.has(row.url));

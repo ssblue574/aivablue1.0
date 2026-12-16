@@ -2,7 +2,7 @@
 // arbitrary host, redirect, account page, or an access restriction to a provider.
 import {requestPublic,metadata} from './fetch-cover.mjs';
 import {pageProduct,readOffer,signalsFor} from './editorial-policy.mjs';
-import {brandStore,catalogueDetail} from './brand-catalogue.mjs';
+import {brandStore,catalogueDetail,shopImage} from './brand-catalogue.mjs';
 
 const shops=[
   [/^https:\/\/www\.mi\.com\/shop\/buy\/detail\?product_id=(?:25988|26029)$/,'xiaomi'],
@@ -121,6 +121,7 @@ function jsonItems(html){
 function checkedImage(raw,url){
   if(!raw||raw.length>450)return;
   try{
+    if(brandStore(url)||storeOf(url)==='switch-science')return shopImage(raw,url);
     const u=new URL(raw,url);
     if(u.protocol!=='https:'||u.port||u.username||u.password||u.hash||
       !/(^|\.)(dfrobot\.com\.cn|waveshare\.net|garmin\.com\.cn|lg\.com|lefile\.cn|shopify\.com|aboutamazon\.com|ithome\.com|prtimes\.jp|geoshake\.org|prcdn\.freetls\.fastly\.net|gizmochina\.com|cnx-software\.com|aqara\.com|cdn\.pudutech\.com)$/i.test(u.hostname)||
@@ -149,7 +150,7 @@ export async function reviewImages(groups,pages,head){
   for(const p of pages){
     if(jobs.length===3)break;
     const src=p.native?.image;
-    if(!src||!candidates.has(p.url)||p.status!=='ok'||p.imageCheck||p.native?.conflict||checkedImage(src,p.url)!==src)continue;
+    if(!src||(!candidates.has(p.url)&&!(p.listing?.kind==='brand'&&p.native.price))||p.status!=='ok'||p.imageCheck||p.native?.conflict||checkedImage(src,p.url)!==src)continue;
     const host=new URL(src).hostname;
     if(seen.has(host))continue;
     seen.add(host);
@@ -340,6 +341,7 @@ export async function nativeFields(url,html,listing,get){
     if(products.length!==1||!p.name||!compact(title).includes(compact(p.name))||String(p.sku)!==url.split('/').at(-1))return;
     result.model=label(p.name).slice(0,115);
     result.sku=String(p.sku);
+    result.image=checkedImage(p.image,url)||result.image||null;
     const supplier=plain.match(/商品コード\s*:\s*([A-Z0-9][A-Z0-9_-]{2,35})\b/i)?.[1];
     if(supplier)result.supplierSku=supplier;
     const offer=p.offers;
@@ -521,8 +523,14 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
       cache={...cache,listing,native:{...cache.native,conflict:true}};
     if(cache?.native?.image&&checkedImage(cache.native.image,url)!==cache.native.image)
       cache={...cache,native:{...cache.native,image:null},imageCheck:undefined};
+    if(cache?.status==='ok'&&listing?.kind==='brand'&&cache.native?.price&&!cache.native.conflict&&
+       cache.native.sku===listing.sku&&(!cache.native.image||cache.native.imageOrigin==='catalogue')){
+      const image=shopImage(listing.image,url);
+      if(image&&image!==cache.native.image)
+        cache={...cache,listing,native:{...cache.native,image,imageOrigin:'catalogue'},imageCheck:undefined};
+    }
     const update=cache?.status==='ok'&&((url.startsWith('https://prtimes.jp/')&&!cache.native?.salesDates)||
-      (storeOf(url)==='switch-science'&&!cache.native?.availability)||
+      (storeOf(url)==='switch-science'&&(!cache.native?.availability||!cache.native.image))||
       (url.includes('/baseus-energeek-pro-gd31-')&&!cache.native?.reportedPrices));
     const old=cache&&cache.attempts<2&&(update||isTransient(cache.status)||cache.native?.priceCheck==='unverified'&&!cache.apify&&!cache.firecrawl);
     if(cache&&!old){
@@ -548,6 +556,10 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
       hosts.set(host,reserved+1);
       if(reserved)await pause(1400);
       const result=await inspect(page,url=>get(url,'feed',{signal}));
+      if(page.listing?.kind==='brand'&&result.native?.price&&!result.native.image&&!result.native.conflict){
+        const image=shopImage(page.listing.image,page.url);
+        if(image)Object.assign(result.native,{image,imageOrigin:'catalogue'});
+      }
       if(cache?.status==='ok'&&result.status!=='ok'){
         pages.push({...cache,attempts:page.attempts,refreshStatus:result.status});
       }else pages.push({...page,...result});

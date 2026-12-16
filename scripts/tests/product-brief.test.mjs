@@ -25,7 +25,7 @@ test('商城、货号和单个销售规格都吻合才能记美元价，版本�
   const url='https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b';
   const model='AtomS3R AI Chatbot Kit v1B',sku='K147-V1B';
   const offer={'@type':'Offer',sku,price:'21.00',priceCurrency:'USD',url:url+'?variant=567',availability:'https://schema.org/InStock'};
-  const p={'@type':'Product',name:model,url,brand:{name:'M5Stack-Store'},sku,offers:[offer],image:'https://cdn.shopify.com/s/files/1/test.webp',
+  const p={'@type':'Product',name:model,url,brand:{name:'M5Stack-Store'},sku,offers:[offer],image:'https://cdn.shopify.com/s/files/1/0056/7689/2250/files/test.webp',
     description:'Custom wake words. Speech recognition. Specifications Specification Parameter 240MHz 8MB 2.4 GHz 1W 5V Package Size 8kg. Product Change 2026.12.4 Released AtomS3R AI Chatbot v1B (SKU:K147-V1B)'};
   const quote={kind:'brand',url,sourceUrl:'https://shop.m5stack.com/collections/all-products.atom',model,sku,value:21,currency:'USD',observedOn:day};
   const html=data=>'<title>'+model+' | M5Stack-Store</title><script type="application/ld+json">'+JSON.stringify(data)+'</script>'+
@@ -45,6 +45,21 @@ test('商城、货号和单个销售规格都吻合才能记美元价，版本�
   assert.equal(first.groups[0].releaseDate,null);
   assert.equal(first.groups[0].latestReport,'2026-12-12');
   assert.match(briefMarkdown(first),/事件 2026-12-04，目录 2026-12-12/);
+  const photo='https://cdn.shopify.com/s/files/1/0056/7689/2250/files/edition.webp?v=1234567';
+  const noImage=async u=>response(u,200,html({...p,image:null}));
+  const cached=await productBrief({day,rows,offers:[quote],get:noImage});
+  const improved=await productBrief({day,rows,offers:[{...quote,image:photo}],previous:cached,
+    get:async()=>{throw Error('not needed')}});
+  assert.equal(improved.pages[0].attempts,1);
+  assert.equal(improved.counts.withFields,1);
+  assert.equal(improved.counts.samePage,0);
+  assert.match(briefMarkdown(improved),/目录图 · 查源/);
+  const mismatched=await productBrief({day,rows,offers:[{...quote,sku:'K147',image:photo}],previous:cached});
+  assert.equal(mismatched.counts.withFields,0);
+  const original=await productBrief({day,rows,offers:[{...quote,image:photo}],get});
+  assert.equal(original.pages[0].native.image,p.image);
+  const fresh=await productBrief({day,rows,offers:[{...quote,image:photo}],get:noImage});
+  assert.equal(fresh.pages[0].native.image,photo);
   const current=await productBrief({day,rows:[{...rows[0],published:day}],offers:[quote],get});
   assert.equal(current.counts.reportToday,0);
   assert.equal(current.counts.catalogueToday,1);
@@ -61,6 +76,19 @@ test('商城、货号和单个销售规格都吻合才能记美元价，版本�
     [{...offer,priceCurrency:'EUR'}],[{...offer,url:url+'-pro?variant=567'}]])
     assert.equal((await nativeFields(url,html({...p,offers:o}),quote)).price,undefined);
   assert.equal(await nativeFields(url,html(p).replace('href="https://docs.m5stack.com','href="https://wrong.example.org'),quote),undefined);
+});
+
+test('产品图库只允许该商店和已核验的关联空间，拒绝其他租户、令牌和非图片',async()=>{
+  const {shopImage}=await import('../brand-catalogue.mjs');
+  const url='https://us.shelly.com/products/shelly-blu-gateway-gen3';
+  const src='https://us.shelly.com/cdn/shop/files/BLU-Gen3.webp?v=1';
+  assert.equal(shopImage(src,url),src);
+  assert.equal(shopImage('/cdn/shop/files/BLU-Gen3.webp?v=1',url),src);
+  const cdn='https://cdn.shopify.com/s/files/1/0887/9941/2565/files/gateway.png?width=820';
+  assert.equal(shopImage(cdn,url),cdn);
+  for(const bad of [cdn.replace('0887','0056'),src+'&token=123',src.replace('https:','http:'),src.replace('webp','json'),
+    src.replace('us.shelly.com','shop.m5stack.com'),src.replace('BLU-Gen3','logo'),src.replace('/files/','/files/../../')])
+    assert.equal(shopImage(bad,url),undefined);
 });
 
 test('美区单规格网关核对卖方、库存和本体参数，排除相邻商品与多规格区间',async()=>{
