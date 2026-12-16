@@ -2,22 +2,25 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 63,
+    "raw": 64,
     "groups": 55,
-    "merged": 8,
+    "merged": 9,
     "firstSeen": 4,
-    "reportToday": 1,
-    "verify": 3,
+    "reportToday": 0,
+    "verify": 2,
     "other": 2,
-    "undated": 5,
+    "undated": 4,
     "index": 29,
     "older": 9,
-    "hold": 7,
+    "hold": 9,
     "priceConflicts": 1,
-    "pages": 16,
-    "readable": 16,
-    "nativePrice": 3,
-    "nativeSpecs": 10,
+    "pages": 23,
+    "readable": 23,
+    "nativePrice": 5,
+    "nativeCNY": 4,
+    "nativeImages": 18,
+    "nativeFeatures": 17,
+    "nativeSpecs": 15,
     "priceHints": 0,
     "specHints": 0
   },
@@ -29,22 +32,25 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 63,
+        "raw": 64,
         "groups": 55,
-        "merged": 8,
+        "merged": 9,
         "firstSeen": 4,
-        "reportToday": 1,
-        "verify": 3,
+        "reportToday": 0,
+        "verify": 2,
         "other": 2,
-        "undated": 5,
+        "undated": 4,
         "index": 29,
         "older": 9,
-        "hold": 7,
+        "hold": 9,
         "priceConflicts": 1,
-        "pages": 16,
-        "readable": 16,
-        "nativePrice": 3,
-        "nativeSpecs": 10,
+        "pages": 23,
+        "readable": 23,
+        "nativePrice": 5,
+        "nativeCNY": 4,
+        "nativeImages": 18,
+        "nativeFeatures": 17,
+        "nativeSpecs": 15,
         "priceHints": 0,
         "specHints": 0
       },
@@ -56,49 +62,35 @@
         "firecrawl": [],
         "apify": []
       },
+      "paused": [],
       "editorial": {
-        "admitted": 0,
+        "admitted": 1,
         "visible": 0,
         "waiting": 0,
-        "gap": 10,
+        "gap": 9,
         "balanceGap": {
           "china": 4,
-          "overseas": 6
+          "overseas": 5
         }
       }
     }
   ],
   "groups": [
     {
-      "id": "796cca5479c62c9c044a",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "MINIX Launches ER949-AI Ultra Mini Workstation with Integrated Hardware Monitoring Display",
-          "url": "https://www.techpowerup.com/355849/minix-launches-er949-ai-ultra-mini-workstation-with-integrated-hardware-monitoring-display",
-          "source": "TechPowerUp",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-16",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify"
-    },
-    {
-      "id": "b33eb4862dc9c467fba0",
-      "model": null,
+      "id": "411325b58d7a9e4bc7a8",
+      "model": "元力星星",
       "firstSeen": "2026-12-15",
       "links": [
+        {
+          "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案 · “元力星星”",
+          "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
+          "source": "华为云新闻报道",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-15",
+          "event": "announcement",
+          "originalReportDate": "2026-12-15"
+        },
         {
           "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案，首款终端“元力星星”亮相",
           "url": "https://www.ithome.com/1/042/144.htm",
@@ -111,6 +103,7 @@
         }
       ],
       "targets": [
+        "https://www.huaweicloud.com/news/2026/20261215104146222.html",
         "https://www.ithome.com/1/042/144.htm"
       ],
       "indexOnly": false,
@@ -120,7 +113,19 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "verify"
+      "queue": "verify",
+      "evidence": [
+        {
+          "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "厂商宣布亮相",
+            "on": "2026-12-15"
+          },
+          "prices": []
+        }
+      ],
+      "unverifiedPrices": []
     },
     {
       "id": "25776a36c0f29b4f152e",
@@ -148,11 +153,13 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "verify"
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
-      "id": "4d0dcdc36276fe023cd9",
-      "model": null,
+      "id": "73e3ab1dc6c7de1476fe",
+      "model": "GeoShake T1 Pro",
       "firstSeen": "2026-12-15",
       "links": [
         {
@@ -167,7 +174,8 @@
         }
       ],
       "targets": [
-        "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/"
+        "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
+        "https://geoshake.org/geoshake-t1-pro"
       ],
       "indexOnly": false,
       "latestReport": "2026-12-14",
@@ -176,7 +184,30 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "other"
+      "queue": "other",
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
+      "unverifiedPrices": []
     },
     {
       "id": "c9581b53d3f47efe5c9d",
@@ -204,34 +235,9 @@
         "sale"
       ],
       "releaseDate": null,
-      "queue": "other"
-    },
-    {
-      "id": "db8167110437cab237c9",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "Raspberry Pi Smart Display Module - CM5转英特尔SDM适配板 支持M.2 NVMe硬盘",
-          "url": "https://www.waveshare.net/shop/Raspberry-Pi-Smart-Display-Module.htm",
-          "source": "微雪电子大陆新品商城",
-          "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": null,
-          "event": "reference"
-        }
-      ],
-      "targets": [
-        "https://www.waveshare.net/shop/Raspberry-Pi-Smart-Display-Module.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "undated"
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "fd236b948ac34d4ed369",
@@ -258,7 +264,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated"
+      "queue": "undated",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "3348c64950e1e7e6d10f",
@@ -285,7 +293,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated"
+      "queue": "undated",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "626819c786d6b9a3b2c2",
@@ -312,7 +322,11 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated"
+      "queue": "undated",
+      "evidence": [],
+      "unverifiedPrices": [
+        "https://www.dfrobot.com.cn/goods-4356.html"
+      ]
     },
     {
       "id": "e870634a8190fcfd189e",
@@ -339,7 +353,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated"
+      "queue": "undated",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "77393cd83cc8f739ccf2",
@@ -367,7 +383,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "e963c5847ba5508a9e67",
@@ -395,7 +413,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "410206ddaa358456599b",
@@ -409,7 +429,7 @@
           "index": true,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-15",
-          "event": "reference"
+          "event": "context"
         }
       ],
       "targets": [],
@@ -417,10 +437,12 @@
       "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
-        "reference"
+        "context"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "535dbdfe577b94bde379",
@@ -445,7 +467,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "a602d08d6712be072ab3",
@@ -470,7 +494,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "040da6a37c5fa894c5c4",
@@ -497,7 +523,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "1448c410e4d2613a75d2",
@@ -522,7 +550,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "18d58d28401dab03cd8a",
@@ -547,7 +577,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "1afe4ef04388cb988cee",
@@ -572,7 +604,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "1e229ca3a7ca4bad76d0",
@@ -597,7 +631,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "2c9ad0fa1c3ee0f4da56",
@@ -622,7 +658,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "5cfe500988f50e33e376",
@@ -647,7 +685,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "6002ca953aef6141ac12",
@@ -672,7 +712,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "76ce3275ad248530e4d2",
@@ -697,7 +739,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "8b90e6e6df5572292b6c",
@@ -724,7 +768,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "d6a6fd8ff8cc173822c7",
@@ -749,7 +795,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "e1d4a695ecfd1a63f8d7",
@@ -774,7 +822,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "e84b26996e724c90efc4",
@@ -799,7 +849,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "efa73cdade9b7c83441f",
@@ -824,7 +876,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "1cb37bd9f2d2e546f58c",
@@ -849,7 +903,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "2c269921db8ca7bfe7c2",
@@ -874,7 +930,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "2d1e4d86ce95f324a8e2",
@@ -899,7 +957,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "2f2de54c87839d5ad7bb",
@@ -924,7 +984,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "4fa51952034ecb596d3d",
@@ -987,7 +1049,9 @@
         }
       ],
       "targets": [
-        "https://item.lenovo.com.cn/product/1059036.html"
+        "https://item.lenovo.com.cn/product/1059036.html",
+        "https://www.ithome.com/1/031/160.htm",
+        "https://www.ithome.com/1/034/015.htm"
       ],
       "indexOnly": true,
       "latestReport": null,
@@ -1000,7 +1064,42 @@
         "sale"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/031/160.htm",
+          "articleDate": "2026-11-23",
+          "event": null,
+          "prices": [
+            {
+              "value": 7999,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 6999,
+              "currency": "CNY",
+              "basis": "首发价"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ithome.com/1/034/015.htm",
+          "articleDate": "2026-11-28",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-11-28"
+          },
+          "prices": [
+            {
+              "value": 6999,
+              "currency": "CNY",
+              "basis": "售价"
+            }
+          ]
+        }
+      ],
+      "unverifiedPrices": []
     },
     {
       "id": "7856630f7ebb8a49ec52",
@@ -1014,7 +1113,7 @@
           "index": true,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-08",
-          "event": "announcement"
+          "event": "context"
         }
       ],
       "targets": [],
@@ -1022,10 +1121,12 @@
       "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
-        "announcement"
+        "context"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "7c75ec8af23799138489",
@@ -1050,7 +1151,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "8ff6b94fbc80b7774fef",
@@ -1075,7 +1178,9 @@
         "sale"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "b25abf9fea3ae073591e",
@@ -1100,7 +1205,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "dc86990e0aa18659fc0e",
@@ -1125,7 +1232,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "eabb6eaf2e1915702b01",
@@ -1150,7 +1259,9 @@
         "sale"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "eae1b8e4cb5019d09566",
@@ -1175,7 +1286,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "index"
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "05dc298f10a29ebcd52c",
@@ -1193,6 +1306,7 @@
         }
       ],
       "targets": [
+        "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
         "https://www.garmin.com.cn/products/wearables/descent-x10/"
       ],
       "indexOnly": false,
@@ -1202,7 +1316,22 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [
+        {
+          "url": "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
+          "articleDate": "2026-11-18",
+          "event": null,
+          "prices": [
+            {
+              "value": 2580,
+              "currency": "CNY",
+              "basis": "官方建议零售价"
+            }
+          ]
+        }
+      ],
+      "unverifiedPrices": []
     },
     {
       "id": "1d3f7d94cb1477e9c599",
@@ -1230,7 +1359,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "30835d89eb2c3152c8f2",
@@ -1248,6 +1379,7 @@
         }
       ],
       "targets": [
+        "https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/",
         "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/"
       ],
       "indexOnly": false,
@@ -1257,7 +1389,29 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [
+        {
+          "url": "https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/",
+          "articleDate": "2026-11-17",
+          "event": null,
+          "prices": [
+            {
+              "value": 3190,
+              "currency": "CNY",
+              "basis": "官方建议零售价",
+              "variant": "Edge Explore 3"
+            },
+            {
+              "value": 3990,
+              "currency": "CNY",
+              "basis": "官方建议零售价",
+              "variant": "Edge Explore 3 Plus"
+            }
+          ]
+        }
+      ],
+      "unverifiedPrices": []
     },
     {
       "id": "a936a46b0d5b5e2ea372",
@@ -1285,7 +1439,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "de28e287e2c641d378cd",
@@ -1322,7 +1478,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "d408f99eaae08f2d70a6",
@@ -1347,7 +1505,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "e7dbc2fa69a2626892f9",
@@ -1372,7 +1532,36 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older"
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "796cca5479c62c9c044a",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "MINIX Launches ER949-AI Ultra Mini Workstation with Integrated Hardware Monitoring Display",
+          "url": "https://www.techpowerup.com/355849/minix-launches-er949-ai-ultra-mini-workstation-with-integrated-hardware-monitoring-display",
+          "source": "TechPowerUp",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "0459770baea77b83f83e",
@@ -1397,7 +1586,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "hold"
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "36562376c66bc388c602",
@@ -1422,7 +1613,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "hold"
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "49d903d9c4c998f7ced6",
@@ -1447,7 +1640,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "hold"
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "81726c3ce888ee8df643",
@@ -1490,7 +1685,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "hold"
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "a23c32867ad6d30b9e01",
@@ -1515,7 +1712,9 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "hold"
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "db01d1867158e6cb9451",
@@ -1540,7 +1739,36 @@
         "context"
       ],
       "releaseDate": null,
-      "queue": "hold"
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "db8167110437cab237c9",
+      "model": null,
+      "firstSeen": "2026-12-15",
+      "links": [
+        {
+          "title": "Raspberry Pi Smart Display Module - CM5转英特尔SDM适配板 支持M.2 NVMe硬盘",
+          "url": "https://www.waveshare.net/shop/Raspberry-Pi-Smart-Display-Module.htm",
+          "source": "微雪电子大陆新品商城",
+          "index": false,
+          "firstSeen": "2026-12-15",
+          "reportDate": null,
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "e2918566d77d0af34ac5",
@@ -1565,10 +1793,32 @@
         "preview"
       ],
       "releaseDate": null,
-      "queue": "hold"
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
     }
   ],
   "pages": [
+    {
+      "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案-华为云",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "200毫秒",
+          "7×24小时"
+        ],
+        "features": [],
+        "image": null,
+        "eventHint": {
+          "type": "厂商宣布亮相",
+          "on": "2026-12-15"
+        }
+      }
+    },
     {
       "url": "https://www.ithome.com/1/042/144.htm",
       "day": "2026-12-16",
@@ -1644,6 +1894,51 @@
       }
     },
     {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
       "day": "2026-12-16",
       "attempts": 1,
@@ -1658,26 +1953,6 @@
         ],
         "features": [],
         "image": "https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
-      }
-    },
-    {
-      "url": "https://www.waveshare.net/shop/Raspberry-Pi-Smart-Display-Module.htm",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Raspberry Pi Smart Display Module - CM5转英特尔SDM适配板 无需外部线缆或电源 支持M.2 NVMe硬盘",
-        "articleDate": null,
-        "specs": [
-          "2.4G",
-          "5CM"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://www.waveshare.net/photo/development-board/Raspberry-Pi-Smart-Display-Module/Raspberry-Pi-Smart-Display-Module-1.jpg",
-        "model": "Raspberry Pi Smart Display Module",
-        "sku": "35984"
       }
     },
     {
@@ -1867,6 +2142,99 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/031/160.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家",
+        "articleDate": "2026-11-23",
+        "specs": [
+          "1.8kg",
+          "900W",
+          "3000mAh",
+          "3小时",
+          "12英寸"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png",
+        "reportedPrices": [
+          {
+            "value": 7999,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 6999,
+            "currency": "CNY",
+            "basis": "首发价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/034/015.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "联想来酷外骨骼机器人行者 ONE 开售:穿戴式助行设备、1.8kg 镁合金机身,6999 元 - IT之家",
+        "articleDate": "2026-11-28",
+        "specs": [
+          "1.8kg",
+          "900W",
+          "2×3000mAh",
+          "8小时",
+          "3小时",
+          "32GB",
+          "1TB",
+          "16GB",
+          "512GB",
+          "31.5英寸",
+          "100Hz"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/53604267-d691-412d-997e-bbbdae81313d.jpg?x-bce-process=image/format,f_auto",
+        "reportedPrices": [
+          {
+            "value": 6999,
+            "currency": "CNY",
+            "basis": "售价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-11-28"
+        }
+      }
+    },
+    {
+      "url": "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Garmin 佳明发布 Descent X10 智能专业潜水电脑 | 最新动态 | Garmin 佳明官方网站",
+        "articleDate": null,
+        "specs": [
+          "2.1英寸",
+          "100米",
+          "50小时"
+        ],
+        "features": [
+          "深度测量"
+        ],
+        "image": "https://www.garmin.com.cn/m/cn/g/news/news_descentX10-cover.jpg",
+        "reportedPrices": [
+          {
+            "value": 2580,
+            "currency": "CNY",
+            "basis": "官方建议零售价"
+          }
+        ]
+      }
+    },
+    {
       "url": "https://www.garmin.com.cn/products/wearables/descent-x10/",
       "day": "2026-12-16",
       "attempts": 1,
@@ -1924,6 +2292,37 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Garmin 佳明发布 Edge Explore 3 系列 GPS 智能碳骑迹码表 | 最新动态 | Garmin 佳明官方网站",
+        "articleDate": null,
+        "specs": [
+          "16小时",
+          "14小时",
+          "48小时"
+        ],
+        "features": [],
+        "image": "https://www.garmin.com.cn/m/cn/g/news/news_edge-explore3-cover.jpg",
+        "reportedPrices": [
+          {
+            "value": 3190,
+            "currency": "CNY",
+            "basis": "官方建议零售价",
+            "variant": "Edge Explore 3"
+          },
+          {
+            "value": 3990,
+            "currency": "CNY",
+            "basis": "官方建议零售价",
+            "variant": "Edge Explore 3 Plus"
+          }
+        ]
       }
     },
     {
@@ -1986,6 +2385,83 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/11505",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "240ms",
+          "3.3V",
+          "60cm",
+          "20cm",
+          "90cm",
+          "50°C",
+          "70°C",
+          "7.2mm",
+          "19mm"
+        ],
+        "features": [
+          "人脸识别",
+          "离线识别",
+          "掌静脉识别"
+        ],
+        "image": null,
+        "model": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈)",
+        "sku": "11505",
+        "price": {
+          "value": 4411,
+          "currency": "JPY",
+          "basis": "日本店标价"
+        }
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com.cn/goods-4379.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "listing": {
+        "value": 129,
+        "model": null,
+        "source": "https://www.dfrobot.com.cn/category-217.html",
+        "kind": "new-arrival"
+      },
+      "status": "ok",
+      "native": {
+        "title": "FP01 离线AI视觉识别传感器(人脸&静脉掌纹)-AI 人工智能-DFRobot创客商城",
+        "articleDate": null,
+        "specs": [
+          "0Lux",
+          "240ms",
+          "3.3V",
+          "60cm",
+          "20cm",
+          "90cm",
+          "-20°C",
+          "50°C",
+          "-40°C",
+          "70°C",
+          "21x7.2mm",
+          "19mm"
+        ],
+        "features": [
+          "人脸识别",
+          "离线识别",
+          "掌静脉识别"
+        ],
+        "image": "https://ws.dfrobot.com.cn/FiTZFV3Ko7EfxDu4GbqdtjcRIco4?imageView2/1/w/486/h/486",
+        "model": "FP01 离线AI视觉识别传感器(人脸&静脉掌纹)",
+        "sku": "SEN0736",
+        "price": {
+          "value": 129,
+          "currency": "CNY",
+          "basis": "商品页标价"
+        }
       }
     }
   ]
