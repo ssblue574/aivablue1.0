@@ -90,6 +90,59 @@ function verifySnapshot(x,body,plain){
     /虚构|模拟/.test(copy)&&/跳过/.test(copy)&&/导出/.test(copy)&&/\bJSON\b/i.test(copy)&&/不会发布|不会发出|不会发帖|不发送|不发帖/.test(copy),
     '需核实编辑、跳过与本地导出，不能宣称演示实际发送了消息');
 }
+// A same-tag offline HTML may be assembled from separate text files.
+// It must be reproducible byte for byte without running any project code.
+function sampleViewer(rel,md,file,assets){
+  const notes=rel.body||'';
+  const [app,...rest]=assets.filter(a=>a.name.endsWith('.html')&&/^text\/html(?:;|$)/i.test(a.content_type));
+  if(!app||rest.length||app.size<10000||app.size>512000||rel.assets.filter(a=>a.name===app.name).length!==1||
+    !notes.split(/\s+/).includes(app.name)||!/\boffline\b/i.test(notes)||!/\bdemo\b/i.test(notes)||
+    !/\b(?:select|click|choose|switch)\b.{1,80}\b(?:see|inspect|compare|show)\b/i.test(notes)||
+    !/\bCSV\b/.test(notes)||!/\b(?:offline|standalone)\b/i.test(md))return;
+  const latest=rel.html_url.split('/releases/tag/')[0]+'/releases/latest/download/'+app.name;
+  if(!md.includes(']('+app.browser_download_url+')')&&!md.includes(']('+latest+')'))return;
+  const guide=md.match(/^1\. [^\n]{1,250}\n2\. [^\n]{1,360}\n3\. [^\n]{1,320}/m)?.[0];
+  if(!guide||!/\b(?:open|load)\b.{0,35}\bdemo\b/i.test(guide)||!/\bexport\b.{0,65}\bCSV\b/i.test(guide)||
+    !/^3\. [^\n]{0,45}\b(?:switch|change|compare)\b/im.test(guide)||!md.split('\n').some(s=>s.includes(']('+file+')')&&/\bdemo\b/i.test(s)))return;
+  const control=guide.match(/\b(?:click|select|choose) \*\*([a-z0-9][a-z0-9 -]{1,35})\*\*/i)?.[1];
+  const values=[...guide.replace(/,/g,'').matchAll(/\b\d{2,7}\b/g)].map(m=>m[0]);
+  if(control&&new Set(values).size>=2)
+    return {type:'sample-viewer',path:'index.html',asset:app.name,digest:app.digest,size:app.size,control,values};
+}
+async function verifyViewer(x,proof,body,plain,read,history){
+  const copy=x.content||'';
+  const links=[...body.matchAll(/href="([\w./-]+\.csv)"\s+download/g)];
+  const scripts=[...body.matchAll(/<script src="([a-z]+\.js)"><\/script>/g)].map(m=>m[1]);
+  const sample=links[0]?.[1];
+  need(links.length===1&&validPath(sample)&&plain.includes('href="'+sample+'"')&&
+    scripts.length>=1&&scripts.length<=5&&new Set(scripts).size===scripts.length&&
+    scripts.every(f=>f.length<=60)&&!/<base\b|<(?:script|link|iframe|img)\b[^>]*\b(?:href|src)=["'](?:https?:)?\/\//i.test(body)&&
+    /<button\b[^>]{0,300}>\s*(?:Load|Open) demo\s*<\/button\s*>/i.test(plain)&&
+    /<button\b[^>]{0,300}>\s*Export CSV/i.test(plain)&&/<select\b/i.test(plain)&&
+    await history(proof.path)&&await history(sample),'本版缺少原始示例、日期或操作控件');
+  const css=body.match(/<link rel="stylesheet" href="style.css"\s*\/?>/)?.[0];
+  const csv=await read(sample);
+  const lines=csv.trim().split(/\r?\n/),columns=lines[0].split(',').length;
+  need(columns>=2&&columns<=40&&csv.length<=96000&&lines.length>=10&&lines[0].includes(',')&&lines.slice(1).every(row=>
+    row.split(',').length===columns&&/^[\d.,+-]+$/.test(row)),'缺少可核对的同版 CSV 数值样本');
+  const parts=new Map();
+  for(const name of [...scripts,...(css?['style.css']:[]),'LICENSE']){
+    const value=await read(name);
+    need(value.length<=proof.size,'源文件与离线版大小不符');
+    parts.set(name,value);
+  }
+  const source=scripts.map(f=>parts.get(f)).join('\n');
+  need(source.includes(csv.trim())&&/demo/i.test(source)&&/\.csv\b/i.test(source),'未在本版脚本中核对到相同样本');
+  const combined=(css?body.replace(css,()=>'<style>'+parts.get('style.css')+'</style>'):body)
+    .replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,name)=>'<script>'+parts.get(name)+'\n</script>')
+    .replace(sample,()=> 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv))+'\n<!--\n'+parts.get('LICENSE')+'-->\n';
+  need(Buffer.byteLength(combined)===proof.size&&'sha256:'+createHash('sha256').update(combined).digest('hex')===proof.digest,
+    '静态拼合的演示与发行附件摘要不符');
+  const numbers=copy.replace(/[,，]/g,'').match(/\d+/g)||[];
+  need(/离线/.test(copy)&&/示例|模拟|样本/.test(copy)&&/导出/.test(copy)&&copy.includes('CSV')&&
+    copy.includes('「'+proof.control+'」')&&proof.values.every(n=>numbers.includes(n)),'正文须交代离线样本的可复核操作和读数');
+  return proof.type;
+}
 export function packagedDemo(rel,md,file,beijing){
   const day=beijing(rel.published_at),body=rel.body||'';
   if(!day||typeof rel.tag_name!=='string'||!rel.tag_name||rel.draft!==false||rel.prerelease!==false||!validPath(file)||
@@ -99,6 +152,8 @@ export function packagedDemo(rel,md,file,beijing){
   const replay=offlineReplay(rel,md,file,assets);
   if(replay)return replay;
   if(!md.includes(']('+file+')'))return;
+  const viewer=sampleViewer(rel,md,file,assets);
+  if(viewer)return viewer;
   const snapshot=interactiveSnapshot(rel,md,file,assets);
   if(snapshot)return snapshot;
   // Walk-through: original input + actual exported result, linked
@@ -128,6 +183,7 @@ export function packagedDemo(rel,md,file,beijing){
 export async function textAsset(url,request){
   const r=await request(url,'text');
   need(r.status===200&&r.url===url&&(/^(?:text\/plain|(?:application|text)\/javascript)\b/i.test(r.headers['content-type']||'')||
+    url.endsWith('.csv')&&/^text\/csv\b/i.test(r.headers['content-type']||'')||
     url.endsWith('.svg')&&/^image\/svg\+xml\b/i.test(r.headers['content-type']||''))&&
     r.bytes?.length>0&&r.bytes.length<=1024*1024,'未读到同版本原始演示材料');
   return new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
@@ -136,6 +192,7 @@ export async function verifyPackage(x,proof,file,read,history){
   need(x.eventSourceUrl===x.sourceUrl&&!x.video,'操作示例或图解不能充当视频或外部播放器');
   need(await history(file),'配图并非本次演示首次发布');
   const body=await read(proof.path),plain=clearHTML(body),copy=x.content||'';
+  if(proof.type==='sample-viewer')return verifyViewer(x,proof,body,plain,read,history);
   if(proof.type==='offline-replay'){
     need(await history(proof.path,true),'离线演示历史与公开发布日不一致');
     return verifyReplay(x,proof,body,plain);

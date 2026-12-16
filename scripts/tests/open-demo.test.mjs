@@ -17,6 +17,47 @@ test('only a complete full-canvas first frame qualifies as a demo still',()=>{
   b[38]=0;b[44]=0;assert.throws(()=>fullFirstFrame(b,dims),/画布/);
   b[20]=0;assert.equal(fullFirstFrame(b,dims),false);
 });
+test('offline CSV examples require the exact publisher bundle, current source, sample, controls and readings',async()=>{
+  const {packagedDemo,verifyPackage}=await import('../demo-package.mjs');
+  const html_url='https://github.com/group/chart/releases/tag/v1',day='2026-12-15T03:09:00Z';
+  const asset='viewer.html',sample='data/trace.csv',file='demo-view.png';
+  const csv='time,value\n'+Array.from({length:16},(_,i)=>i+','+i).join('\n')+'\n';
+  const body='<link rel="stylesheet" href="style.css"><a href="'+sample+'" download>Sample</a>'+
+    '<button>Open demo</button><select></select><button>Export CSV</button><script src="app.js"></script>';
+  const script='const demo='+JSON.stringify('do not execute')+';/*\n'+csv+'trace.csv\n*/'+' '.repeat(11320);
+  const parts={'index.html':body,[sample]:csv,'app.js':script,'style.css':'label {color:green}',LICENSE:'Terms\n'};
+  const packed='<style>'+parts['style.css']+'</style><a href="data:text/csv;charset=utf-8,'+encodeURIComponent(csv)+
+    '" download>Sample</a><button>Open demo</button><select></select><button>Export CSV</button>'+
+    '<script>'+script+'\n</script>\n<!--\nTerms\n-->\n';
+  const app={name:asset,created_at:day,updated_at:day,state:'uploaded',content_type:'text/html',
+    size:Buffer.byteLength(packed),digest:'sha256:'+createHash('sha256').update(packed).digest('hex'),
+    browser_download_url:'https://github.com/group/chart/releases/download/v1/viewer.html'};
+  const release={html_url,published_at:day,tag_name:'v1',draft:false,prerelease:false,assets:[app],
+    body:'Download viewer.html for the offline demo. Select a point to compare two CSV channels.'};
+  const md='[offline](https://github.com/group/chart/releases/latest/download/viewer.html)\n'+
+    '![demo result](demo-view.png)\n1. Open demo, click **Compare** at 250.\n2. Value reaches 140.\n3. Switch channels and export CSV.';
+  const prove=(rel=release,guide=md)=>packagedDemo(rel,guide,file,beijing);
+  const proof=prove();
+  assert.equal(proof.type,'sample-viewer');
+  for(const change of [{body:'Download viewer.html offline.'},{prerelease:true},{assets:[app,app]},
+    {assets:[{...app,created_at:'2026-12-11T03:09:00Z'}]},{assets:[{...app,digest:''}]},
+    {assets:[{...app,browser_download_url:'https://other.org/viewer.html'}]}])
+    assert.equal(prove({...release,...change}),undefined);
+  for(const bad of [md.replace('group/','other/'),md.replace('Compare',''),md.replace('250',''),md.replace('Switch','More')])
+    assert.equal(prove(release,bad),undefined);
+  const x={sourceUrl:html_url,eventSourceUrl:html_url,content:'在离线示例点击「Compare」，从 250 降至 140，可导出 CSV。'};
+  const verify=(patch={},copy=x,old='',proofItem=proof)=>verifyPackage(copy,proofItem,file,
+    async path=>({...parts,...patch})[path],async path=>path!==old);
+  assert.equal(await verify(),'sample-viewer');
+  for(const path of [file,'index.html',sample])await assert.rejects(verify({},x,path));
+  for(const part of [{'app.js':script+' '},{LICENSE:'Changed'}, {[sample]:csv.replace('12','99')},
+      {'index.html':body.replace('Export CSV','Preview')},{'index.html':body.replace('app.js','../other.js')}])
+    await assert.rejects(verify(part));
+  await assert.rejects(verify({},{...x,video:{}}));
+  await assert.rejects(verify({},{...x,content:x.content.replace('140','146')}));
+  await assert.rejects(verify({},x,'',{...proof,digest:'sha256:'+'0'.repeat(64)}));
+});
+
 test('offline replays must match publisher bytes, UI, sample, original date, cover and copy',async()=>{
   const body='<!doctype html><title>v1</title><button>Next</button><button>Previous</button>Interactive demo · simulated input'+
     '<script>const sample={"steps":["Station North","Station East"]};next.onclick=()=>move();throw Error("never run this")</script>'+
