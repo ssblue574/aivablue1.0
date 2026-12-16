@@ -278,3 +278,30 @@ test('达到发布件数仍须整批通过，十张合格产品不能夹带一�
   assert.equal(decision.method, 'none');
   assert.ok(!receipt.runs.some(r => r.action === 'trigger'));
 });
+test('逐版待确认独立列出，原始字节变更、审批冲突和已上线均不得显示为可确认',async t=>{
+  const {ownerQueue,dashboard}=await import('../supply-report.mjs');
+  const {p,a,root,run,write,hold,holdPath}=await holdFixture(t);
+  await run();
+  const read=(when=day,live=new Set())=>ownerQueue(root,when,new Set(),live);
+  const board=await read();
+  assert.equal(board.today,1);
+  assert.deepEqual(board.check,[]);
+  assert.equal(board.waiting[0].id,a.id);
+  assert.match(board.waiting[0].version,/^[a-f0-9]{64}$/);
+  assert.equal((await read('2027-01-01',null)).today,0);
+  assert.equal((await read(day,null)).waiting[0].live,null);
+  assert.deepEqual((await read(day,new Set([a.id]))).check,[a.id]);
+  const md=dashboard({day,ownerReview:board,productDiscovery:{},inventory:{day,skipped:[]},
+    priority:['product'],uniqueAdmitted:0,liveIds:[],awaitingReleaseIds:[],
+    repairSummary:{applied:1,review:4,blocked:0,deferred:0,withGaps:10,core:7},
+    channels:{product:{label:'产品',target:10,admitted:0,visible:0,waiting:0,stalled:0,writeNow:10,gap:10}}});
+  assert.ok(md.includes('/blob/'+hold.sourceCommit+'/'+p.archive));
+  assert.ok(md.includes('已入库 **0**')&&md.includes('累计已应用 1 项，待复核 4 项'));
+  await write('data/review/approvals.d/version.json',{id:a.id});
+  assert.deepEqual((await read()).check,[a.id]);
+  await write('data/review/approvals.d/version.json',[]);
+  await write(p.archive,Buffer.concat([p.raw,Buffer.from(' ')]));
+  assert.deepEqual((await read()).check,[a.id]);
+  await write(holdPath,{...hold,items:[]});
+  assert.equal((await read()).waiting.length,0);
+});

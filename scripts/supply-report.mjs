@@ -3,7 +3,8 @@
 import {execFile} from 'node:child_process';
 import {productMix,balance} from './product-discovery.mjs';
 import {stageReserve} from './stage-reserve.mjs';
-import {promisify} from 'node:util';
+import {promisify,isDeepStrictEqual as equal} from 'node:util';
+import {makeProof} from './product-release.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -57,6 +58,64 @@ async function files(dir){
   try {return (await fs.readdir(dir,{withFileTypes:true})).filter(d=>d.isFile()&&d.name.endsWith('.json')&&d.name!=='last-run.json').map(d=>path.join(dir,d.name)).sort()}
   catch(e){if(e.code==='ENOENT')return [];throw e}
 }
+// The separate owner queue is read-only. A previously sealed manuscript
+// does not change admissions, product balance or the release threshold.
+export async function ownerQueue(root,day,all,live){
+  const dir=path.join(root,'data/review');
+  const waiting=[],check=[],seen=new Set(),approved=new Set();
+  const addApproval=x=>{for(const a of Array.isArray(x)?x:[x])if(a?.id)approved.add(a.id)};
+  addApproval(await get(path.join(dir,'approvals.json'),[]));
+  for(const p of await files(path.join(dir,'approvals.d')))addApproval(await get(p));
+  const groups=[];
+  for(const file of await files(path.join(dir,'holds'))){
+    if(!/^\d{4}-\d\d-\d\d-owner-approval(?:-late)?\.json$/.test(path.basename(file)))continue;
+    const h=await get(file);
+    for(const row of h?.items??[])if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row?.id||'')){
+      if(seen.has(row.id))check.push(row.id);
+      seen.add(row.id);
+      groups.push({hold:h,row,file:'data/review/holds/'+path.basename(file)});
+    }
+  }
+  for(const {hold,row,file} of groups){
+    const {id}=row;
+    if(check.includes(id))continue;
+    try{
+      // Reconstruct all paths, never follow a path from a submission.
+      if(!/^\d{4}-\d\d-\d\d$/.test(hold.day)||!/^[a-f0-9]{40}$/.test(hold.sourceCommit)||
+        approved.has(id)||all.has(id)||live?.has(id))throw Error('conflict');
+      const archive='data/inbox/done/'+hold.day.slice(0,7)+'/'+hold.day+'-'+id+'.json';
+      const saved=await get(path.join(dir,'pending-products',id+'.json'));
+      const proof=await get(path.join(dir,'product-gates',id+'.json'));
+      if(row.archive!==archive||saved?.id!==id||saved.archive!==archive||saved.holdPath!==file||
+        saved.day!==hold.day||saved.sourceCommit!==hold.sourceCommit||saved.card?.admittedOn!==hold.day||
+        saved.card.id!==id||!equal(proof,saved.proof)||proof?.id!==id)throw Error('no exact snapshot');
+      const raw=await fs.readFile(path.join(root,archive));
+      if(!equal(makeProof(saved.card,archive,raw,proof.imageBlob,proof.provenance),proof))throw Error('version mismatch');
+      const {brandCountry,chinaPrice,purchaseLinks}=saved.card;
+      waiting.push({id,day:hold.day,sourceCommit:hold.sourceCommit,archive,version:proof.candidateSha256,
+        country:/^[A-Z]{2}$/.test(brandCountry)?brandCountry:null,
+        cny:Number.isFinite(chinaPrice?.value)&&chinaPrice.currency==='CNY'?chinaPrice.value:null,
+        links:Array.isArray(purchaseLinks)?purchaseLinks.length:0,live:live?false:null});
+    }catch{check.push(id)}
+  }
+  waiting.sort((a,b)=>b.day.localeCompare(a.day)||a.id.localeCompare(b.id));
+  return {today:waiting.filter(x=>x.day===day).length,waiting,check:unique(check)};
+}
+
+function ownerLines(board){
+  if(!board||!board.waiting.length&&!board.check.length)return [];
+  const lines=['## 产品待站长逐版确认','',
+    '今日暂存 '+board.today+' 款，累计待确认 '+board.waiting.length+' 款。原稿与自动审核记录一致，仍未获得上线批准。下表不计入入库、待发或可见数。','',
+    '| 暂存日 | 对应版本原稿 | 品牌归属 | 大陆核价（元） | 购买入口数 | 稿件指纹前 12 位 |',
+    '|---|---|---|---:|---:|---|'];
+  for(const item of board.waiting){
+    const url='https://github.com/ssblue574/aivablue1.0/blob/'+item.sourceCommit+'/'+item.archive;
+    lines.push('| '+[item.day,'['+item.id+']('+url+')',item.country??'待核',item.cny??'待核',item.links,item.version.slice(0,12)].join(' | ')+' |');
+  }
+  if(board.check.length)lines.push('','另有 '+board.check.length+' 款暂缓记录需要复核，原稿、凭据或审批状态存在冲突。详见逐项数据。');
+  return [...lines,''];
+}
+
 export function flashVideos(runtime,supplements,admitted){
   const approved=new Set(admitted),result=new Set();
   for(const x of runtime?.articles??[]){
@@ -181,7 +240,11 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   }
   const inventory={day:tomorrow,rehearsal:outcomes,checkedAt:rehearsal?.checkedAt??null,eligibleIds:unique(next.map(x=>x.id)),skipped:preview.skipped,
     stalledIds:unique(inFlight.filter(id=>stalled.has(id)))};
-  return {day,policy:'quality-first',...progress,inventory,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,
+  const ownerReview=await ownerQueue(root,day,all,live);
+  const gaps=await get(path.join(data,'review/card-gaps.json'));
+  const repairSummary=gaps?.day===day&&gaps.summary?.repairStatus?{
+    withGaps:gaps.summary.withGaps,core:gaps.summary.withCoreGaps,...gaps.summary.repairStatus}:null;
+  return {day,policy:'quality-first',...progress,inventory,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,ownerReview,repairSummary,
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash,videoIds:videos,
       withVideo:videos.length,liveVideoIds:visibleVideos,videoGap:Math.max(0,1-videos.length)},
     startup:{since:day,admitted:q.supplementary.startup,target:cfg.daily.startup},
@@ -220,6 +283,13 @@ export function dashboard(r) {
     }
     out.push('','配比缺口和栏目数量缺口有重叠，两者不相加。品牌归属待核的产品单列。','');
   }
+  out.push(...ownerLines(r.ownerReview));
+  if(r.repairSummary){
+    const s=r.repairSummary;
+    out.push('## 存量卡片补证','',
+      '按栏目和 ID 盘点，仍有 '+s.withGaps+' 项记录待补，其中 '+s.core+' 项涉及核心字段。累计已应用 '+s.applied+' 项，待复核 '+s.review+' 项，拦截 '+s.blocked+' 项，顺延 '+s.deferred+' 项。补证不计新增。','',
+      '[查看缺项及逐件回执](/data/review/card-gaps.json)','');
+  }
   if(r.flash?.withVideo!=null)out.push('## 发布快讯视频','',
     '今日入库快讯中有 '+r.flash.withVideo+' 条已附核验视频。正式站带视频的快讯数为 '+(r.flash.liveVideoIds?.length??'未核实')+'。视频补证与原稿只计一次。','');
   out.push('## 查验记录','',
@@ -256,7 +326,8 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
       }),
       '- 近七日有入库记录的产品按品牌归属计，中国 '+report.productDiscovery.lastSevenDays.china+'，海外 '+report.productDiscovery.lastSevenDays.overseas+'，待核 '+report.productDiscovery.lastSevenDays.unknown,
       ...(report.productDiscovery.prioritizeOverseas?['- 中国品牌高于选题参考比例，优先查找海外细分产品']:[]),
-      '- 运行库当日新增 '+report.admittedIds.length+'，线上可读 '+(report.liveIds?.length??'未核实')+'，产品待补证 '+report.heldProducts.length];
+      '- 运行库当日新增 '+report.admittedIds.length+'，线上可读 '+(report.liveIds?.length??'未核实')+'，暂缓产品 '+report.heldProducts.length,'',
+      ...ownerLines(report.ownerReview)];
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,msg.join('\n')+'\n');
   }
 }
