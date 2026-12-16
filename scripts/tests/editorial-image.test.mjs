@@ -58,3 +58,38 @@ test('图库限流跨轮尊重 Retry-After，不影响无关图源，拒绝非�
     await assert.rejects(imageDelivery({read:async url=>({...mock(url),...change})}).load(src,license),/响应/);
   }
 });
+test('原图超时独立退避，续跑不重抓，不误伤同域其他稿，恢复后重新验证并清空',async()=>{
+  let clock=Date.parse('2026-12-17T01:00:00+08:00'),calls=0;
+  const now=()=>clock,url='https://media.example.org/shot.jpg?signature=private';
+  const fail=async()=>{calls++;throw Object.assign(Error('The operation was aborted '+url),{name:'AbortError',code:'ABORT_ERR'})};
+  const first=imageDelivery({now,read:fail});
+  await assert.rejects(first.load(url,license),e=>e.temporary&&!e.message.includes('private')&&e.blockedUntil===now()+1200000);
+  assert.equal(first.until(),0);
+  assert.equal(first.timeouts().length,1);
+  assert.equal(JSON.stringify(first.timeouts()).includes('private'),false);
+  const second=imageDelivery({now,read:u=>u===url?fail():mock(u),timeouts:JSON.parse(JSON.stringify(first.timeouts()))});
+  await assert.rejects(second.load(url,license),/原图读取超时/);
+  assert.equal(calls,1);
+  assert.deepEqual(await second.load('https://media.example.org/other.jpg',license),Buffer.from('test'));
+  clock+=1200000;
+  for(const minutes of [60,120,240,240]){
+    await assert.rejects(second.load(url,license),e=>e.temporary&&e.blockedUntil===clock+minutes*60000);
+    clock+=minutes*60000;
+  }
+  const third=imageDelivery({now,read:u=>{calls++;return mock(u)},timeouts:second.timeouts()});
+  assert.deepEqual(await third.load(url,license),Buffer.from('test'));
+  assert.equal(calls,6);assert.deepEqual(third.timeouts(),[]);
+});
+test('超时信息不接受伪造期限，禁止重试授权失败或把格式错误当网络超时',async()=>{
+  const now=()=>10000;
+  const key=createHash('sha256').update(src).digest('hex');
+  const timeouts=[{key,until:now()+5*3600000,attempt:4},{key,until:now()+1000,attempt:999},null];
+  const task=imageDelivery({now,timeouts,read:async()=>({status:403})});
+  assert.deepEqual(task.timeouts(),[]);
+  await assert.rejects(task.load(src,license),e=>!e.temporary&&e.message.includes('403'));
+  const malformed=imageDelivery({read:async()=>{throw Error('not an image')}});
+  await assert.rejects(malformed.load(src,license),e=>!e.temporary);
+  assert.deepEqual(malformed.timeouts(),[]);
+  const invalid=imageDelivery({now,timeouts:[{key,until:now()+1000,attempt:1}]});
+  await assert.rejects(invalid.load(src,license+'copy'),/授权页/);
+});

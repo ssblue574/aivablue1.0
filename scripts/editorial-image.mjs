@@ -40,19 +40,45 @@ export function retryTime(header,now) {
   return Number.isFinite(until)&&until>now?until:now+15*60000;
 }
 
-export function imageDelivery({read=requestPublic,now=Date.now,wait=sleep,blockedUntil=0}={}){
+export function imageDelivery({read=requestPublic,now=Date.now,wait=sleep,blockedUntil=0,timeouts=[]}={}){
   let next=0;
+  // Keep only bounded, short-lived failure fingerprints. No URLs, original
+  // error messages or image bytes go into persistent retry state.
+  const delayed=new Map();
+  const started=now(),minute=60000;
+  if(Array.isArray(timeouts))for(const v of timeouts.slice(-256)){
+    if(typeof v?.key==='string'&&/^[a-f0-9]{64}$/.test(v.key)&&Number.isSafeInteger(v.until)&&
+       v.until>started-24*60*minute&&v.until<=started+4*60*minute&&[1,2,3,4].includes(v.attempt))
+      delayed.set(v.key,{key:v.key,until:v.until,attempt:v.attempt});
+  }
+  const pending=until=>Object.assign(Error('原图读取超时，保留原稿，'+new Date(until).toISOString()+' 后重试'),{temporary:true,blockedUntil:until});
   const held=()=>Object.assign(Error('图片源 HTTP 429，暂停到 '+new Date(blockedUntil).toISOString()),{temporary:true,blockedUntil});
   const load=async(source,license)=>{
     const same=new URL(source).hostname===mediaHost;
     const preview=commonsPreview(source,license);
+    const key=createHash('sha256').update(source).digest('hex');
+    const last=delayed.get(key);
+    if(last?.until>now())throw pending(last.until);
     for(const url of preview?[preview,source]:[source]){
       if(same){
         if(blockedUntil>now())throw held();
         if(next>now())await wait(next-now());
         next=now()+5000;
       }
-      const r=await read(url,'image');
+      let r;
+      try{
+        r=await read(url,'image');
+      }catch(e){
+        if(!['TimeoutError','AbortError'].includes(e?.name)&&
+           !['ABORT_ERR','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT'].includes(e?.code))throw e;
+        const attempt=Math.min(4,(last?.attempt??0)+1);
+        const until=now()+[20,60,120,240][attempt-1]*minute;
+        delayed.delete(key);
+        delayed.set(key,{key,until,attempt});
+        throw pending(until);
+      }
+      // A real response ends the timeout series, never changes its verdict.
+      delayed.delete(key);
       if(same&&r.status===429){
         blockedUntil=retryTime(r.headers?.['retry-after'],now());
         throw held();
@@ -65,5 +91,5 @@ export function imageDelivery({read=requestPublic,now=Date.now,wait=sleep,blocke
       return r.bytes;
     }
   };
-  return {load,until:()=>blockedUntil};
+  return {load,until:()=>blockedUntil,timeouts:()=>[...delayed.values()].slice(-256)};
 }

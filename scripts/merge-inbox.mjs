@@ -260,7 +260,7 @@ async function main() {
   const tomorrow=new Date(Date.now()+32*3600000).toISOString().slice(0,10);
   const hold=async d=>fsp.readFile('data/queue/rehearsals/'+d+'.json','utf8').then(t=>JSON.parse(t).mediaRetryAfter).catch(e=>{if(e.code!=='ENOENT')throw e});
   const last=Math.max(0,...[prior.until,await hold(today()),await hold(tomorrow)].filter(Number.isSafeInteger));
-  delivery=imageDelivery({blockedUntil:last});
+  delivery=imageDelivery({blockedUntil:last,timeouts:prior.timeouts});
   const raw = await fsp.readFile(RUNTIME, 'utf8');
   const rt = JSON.parse(raw);
   rt.cards = Array.isArray(rt.cards) ? rt.cards : [];
@@ -454,9 +454,10 @@ async function main() {
     }
   }
 
-  if(delivery.until()>last){
+  const timeouts=delivery.timeouts();
+  if(delivery.until()>last||JSON.stringify(timeouts)!==JSON.stringify(prior.timeouts??[])){
     await fsp.mkdir(path.dirname(backoffPath),{recursive:true});
-    await fsp.writeFile(backoffPath,JSON.stringify({host:'upload.wikimedia.org',until:delivery.until()})+'\n');
+    await fsp.writeFile(backoffPath,JSON.stringify({host:'upload.wikimedia.org',until:delivery.until(),...(timeouts.length?{timeouts}:{})})+'\n');
   }
   if (!accepted.length) {
     console.log('本轮 0 条通过，不写库');
