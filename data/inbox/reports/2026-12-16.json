@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
+      "admitted": 5,
+      "gap": 5,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 3,
+      "pendingRelease": 5,
       "openTopics": 8,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 7,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -128,7 +128,7 @@
       ],
       "untested": []
     },
-    "checkedAt": "2026-12-15T23:42:59.624Z",
+    "checkedAt": "2026-12-16T00:11:21.239Z",
     "eligibleIds": [
       "classic-hatteras-lighthouse-rails-1999",
       "classic-joides-418a-1985",
@@ -157,7 +157,7 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 56,
+  "uniqueAdmitted": 58,
   "totalAdmitted": 38,
   "lines": {
     "科技": {
@@ -244,12 +244,14 @@
     }
   },
   "flash": {
-    "admitted": 3,
+    "admitted": 5,
     "target": 10,
-    "videoIds": [],
-    "withVideo": 0,
+    "videoIds": [
+      "flash-sceneproof-render-report-20261216"
+    ],
+    "withVideo": 1,
     "liveVideoIds": [],
-    "videoGap": 1
+    "videoGap": 0
   },
   "startup": {
     "since": "2026-12-16",
@@ -308,8 +310,10 @@
     "classic-rijksmuseum-optical-telegraph-model-1794",
     "classic-sydney-opera-shells-1962",
     "classic-xiaomi-mi-band-20140722",
+    "flash-doando-aitrain-schedule-20261215",
     "flash-drifter-pitch-timbre-20261214",
     "flash-onemorechar-layout-boundary-20261215",
+    "flash-sceneproof-render-report-20261216",
     "flash-tidal-kit-inspect-20261215",
     "intel-apple-intelligence-mainland-rollout-20261214",
     "intel-bq-meeting-desktop-sync-20261214",
@@ -367,8 +371,10 @@
     "classic-rijksmuseum-optical-telegraph-model-1794",
     "classic-sydney-opera-shells-1962",
     "classic-xiaomi-mi-band-20140722",
+    "flash-doando-aitrain-schedule-20261215",
     "flash-drifter-pitch-timbre-20261214",
     "flash-onemorechar-layout-boundary-20261215",
+    "flash-sceneproof-render-report-20261216",
     "flash-tidal-kit-inspect-20261215",
     "intel-apple-intelligence-mainland-rollout-20261214",
     "intel-bq-meeting-desktop-sync-20261214",

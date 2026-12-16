@@ -17143,6 +17143,95 @@
   ],
   "articles": [
     {
+      "id": "flash-doando-aitrain-schedule-20261215",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Do&Do. 株式会社",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000030.000123517.html",
+      "locales": {
+        "zh": {
+          "title": "健身教练换班怎么交接？Do&Do 公开从预约到训练记录的操作演示",
+          "lead": "12 月 15 日，日本 Do&Do. 发布新版健身房管理工具的交互演示。教练从排班表点开一笔预约，就能接着写这位学员的训练记录，交班时也能留下要提醒同事的事。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在场馆版本里，可以先选当天的预约，打开相应学员的档案，再试着把口述的训练内容填入记录。遇到临时调班，也可以把调整请求交给名叫 MAI 的助手。这样一来，体验者可以顺着同一笔预约，看看换班后接手的人能读到哪些信息。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这套日文网页演示可以免费打开，无需注册，使用的是虚构的示例数据。厂商还提供单独的企业版样例，用来查看参与情况和后续跟进名单。演示无法验证真实健身房里多人同时改课时的冲突处理效果。"
+            }
+          ],
+          "insight": "试用这类工具，可以让前台和两名教练分别走一遍同一笔改约，核对旧时段有没有释放、训练记录是否跟着学员走。"
+        }
+      },
+      "image": "/images/cards/flash-doando-aitrain-schedule-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/123517/30/123517-30-c2a13c63ce22293677f46b8841135fdb-1600x920.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Do＆Do. 株式会社提供，エアトレ.tool 预约表与 MAI 助手界面，经 PR TIMES 分发，仅用于无偿新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "launch": true,
+      "eventName": "Do&Do. エアトレ.tool 管理软件新版公开交互演示",
+      "eventSourceUrl": "https://prtimes.jp/main/html/rd/p/000000030.000123517.html",
+      "verifiedSources": [
+        "https://prtimes.jp/main/html/rd/p/000000030.000123517.html",
+        "https://biz-aitrain.doando.club/demo/",
+        "https://biz-aitrain.doando.club/demo/corporate/"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
+      "id": "flash-sceneproof-render-report-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "M0-AR 与 SceneProof 项目组",
+      "sourceUrl": "https://github.com/M0-AR/sceneproof/releases/tag/v0.1.0",
+      "locales": {
+        "zh": {
+          "title": "一段动画交付后怎么核对？SceneProof 发布软件并演示六帧校验",
+          "lead": "北京时间 12 月 16 日，SceneProof 发布 0.1.0 版，并用一段 8 秒的三维动画公开演示如何核对成片。打开播放页，既能看完整视频，也能逐帧对照开发者从中抽取的六个画面。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "画面里，光点绕着一只圆柱形音箱移动，左侧标题逐渐显现，临近片尾又淡出。音箱是虚构的演示道具。这段无声样片每秒 30 帧，共 240 帧。核对页提供六个取样时刻，点选缩略图，就能看到对应的画面和时间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "制作端用一份场景文件描述物体、镜头和字幕。软件会先检查文字是否越界，再导出视频、抽帧图和带文件摘要的报告。当前版本需要从源码安装，只做单场景渲染，不能替代剪辑软件。"
+            }
+          ],
+          "insight": "收到两份同名样片，可以先比对报告里的文件摘要，再播放检查光点运动和字幕节奏。摘要能帮人辨认文件版本，选中的六帧也可能漏掉一闪而过的画面问题。"
+        }
+      },
+      "image": "/images/cards/flash-sceneproof-render-report-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/docs/aura-proof.png",
+      "imageCredit": "© 2026 SceneProof contributors（M0-AR），AURA One 示例的六帧校验图，MIT 许可，原图转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/LICENSE",
+      "launch": true,
+      "eventName": "SceneProof 0.1.0 三维动画渲染软件发布与成片核对演示",
+      "eventSourceUrl": "https://m0-ar.github.io/sceneproof/app/proof.html",
+      "video": {
+        "url": "https://m0-ar.github.io/sceneproof/app/proof.html",
+        "title": "SceneProof 0.1.0 · AURA One 八秒渲染样片与六帧校验",
+        "source": "SceneProof 项目组",
+        "occurredAt": "2026-12-16"
+      },
+      "verifiedSources": [
+        "https://github.com/M0-AR/sceneproof/releases/tag/v0.1.0",
+        "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/README.md",
+        "https://m0-ar.github.io/sceneproof/app/proof.html",
+        "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/REPORT.md"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
       "id": "flash-drifter-pitch-timbre-20261214",
       "channel": "intel",
       "kind": "flash",
