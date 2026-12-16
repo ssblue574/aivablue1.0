@@ -11,11 +11,11 @@
     },
     "startup": {
       "eligible": 13,
-      "passed": 11
+      "passed": 12
     },
     "flash": {
-      "eligible": 9,
-      "passed": 9
+      "eligible": 10,
+      "passed": 10
     },
     "classic": {
       "eligible": 12,
@@ -52,14 +52,15 @@
     "intel-lento-robot-decision-20261214": "5e682f0bca5285dd543f29ee87a52b5cf6bf465c4b52182ca7fa6eeda4e81061",
     "startup-leacron-leafnow-rice-20261207": "e9feac09e797e03ff9ab79db1d1480e8ffc33ee0e6a6b2a09300237ec864d83f",
     "classic-paw-paw-tunnel-1850": "98420e2fbb214c2c18befa5f4842a6874a64fab7edd58e52b131dd6440f4aa31",
-    "flash-unlisted-request-review-20261216": "bba4f5b0d18fdebeed28a2acad833f3a457c37997e926757117dfac85448f0e6",
+    "flash-swoop-voice-corrections-20261216": "c33abc733d1be803f282bae7ce5cf53f64f050a2d0d587a1c48ba65779a2823b",
     "intel-nasa-muse-spectrograph-focus-20261215": "f881e59922fb264096a1e93cc96d2819b34401501962eab090e479a0e16104bc",
     "startup-melt-knoxlabs-contactglove3-pro-20261202": "9747834fe24925d7ac3e97d6196dbf872d37bf8e4a332d0c290b040747224b89",
     "classic-promontory-steam-replicas-19790510": "95d9836d1afbd9fef9ef3571e78dadca59eba01c233690cf4d7e3e7aa90b0ad2",
-    "flash-x-garden-draft-review-20261216": "2ef2429a9ee4bd7a04cea01add788bad469fdb645dbe3dc67684f8654b6a1847",
+    "flash-unlisted-request-review-20261216": "bba4f5b0d18fdebeed28a2acad833f3a457c37997e926757117dfac85448f0e6",
     "intel-nvidia-nemotron-35-decision-20261215": "1807d513567e5410fc5f9b1fbde89161bccb2fe2b0f6418d858b66fa90ba99d8",
     "startup-naturenix-bangkok-series-a-20261120": "adee95eb59368b192e385610053bede06e7d125efd06d76f41f661cc995b74b2",
     "classic-sthelens-seismic-spider-2004": "3dc51f0f285460272507a784868b463da736f33b69b7d398c436b666fc22ff42",
+    "flash-x-garden-draft-review-20261216": "2ef2429a9ee4bd7a04cea01add788bad469fdb645dbe3dc67684f8654b6a1847",
     "intel-osaka-sif-perovskite-facade-20261215": "2755a90556d6f1d419632ff3e91310774698281d26ca226d1b61805eaac5c38f",
     "startup-nook-fukudasu-seed-20261215": "153fb98cbc98aeeee401b71844862ba601717b89d23feba03cd99563aecb6cf1",
     "classic-wright-flyer-19031217": "305342ad72e7a672b723101f3a6728a4a2aaf3be95e6e6372def6b8d109c717b",
@@ -77,13 +78,6 @@
       "file": "2026-12-17-classic-huygens-titan-descent-20050114.json",
       "passed": false,
       "reason": "classic-huygens-titan-descent-20050114 A 来源只有 0 条可读（需 1 条）；不合格：https://www.esa.int/media-advisories/news-media/media/media-advisories/n-3-2005-europe-reaches-new-frontier-huygens-lands-on-titan → too-short；https://www.jpl.nasa.gov/images/pia03569-pinpointing-huygens-landing-site/ → blocked（来源访问受限）；https://www.jpl.nasa.gov/images/pia06998-cassini-snaps-image-of-esas-huygens-probe/ → blocked（来源访问受限）"
-    },
-    {
-      "id": "startup-farmqa-cnh-fieldops-20261105",
-      "channel": "startup",
-      "file": "2026-12-17-startup-farmqa-cnh-fieldops-20261105.json",
-      "passed": false,
-      "reason": "startup-farmqa-cnh-fieldops-20261105 A 来源只有 1 条可读（需 2 条）；不合格：https://farmqa.com/farmqa-and-cnh-collaborate-to-connect-agronomic-intelligence-with-equipment-execution/ → timeout（The operation was aborted）；https://farmqa.com/resources/customer-stories/ → timeout（The operation was aborted）；https://farmqa.com/blog/2020/12/06/ → timeout（The operation was aborted）"
     },
     {
       "id": "intel-imec-silicon-gan-rf-cell-20261215",
@@ -116,6 +110,7 @@
     "classic-joides-418a-1985",
     "flash-opendive-voice-desktop-20261216",
     "intel-imec-high-na-curved-metal-20261214",
+    "startup-farmqa-cnh-fieldops-20261105",
     "classic-kansai-terminal-jacking-1994",
     "flash-paihuo-script-replay-20261215",
     "startup-hakuou-autofork-series-a-20261216",
@@ -128,14 +123,15 @@
     "intel-lento-robot-decision-20261214",
     "startup-leacron-leafnow-rice-20261207",
     "classic-paw-paw-tunnel-1850",
-    "flash-unlisted-request-review-20261216",
+    "flash-swoop-voice-corrections-20261216",
     "intel-nasa-muse-spectrograph-focus-20261215",
     "startup-melt-knoxlabs-contactglove3-pro-20261202",
     "classic-promontory-steam-replicas-19790510",
-    "flash-x-garden-draft-review-20261216",
+    "flash-unlisted-request-review-20261216",
     "intel-nvidia-nemotron-35-decision-20261215",
     "startup-naturenix-bangkok-series-a-20261120",
     "classic-sthelens-seismic-spider-2004",
+    "flash-x-garden-draft-review-20261216",
     "intel-osaka-sif-perovskite-facade-20261215",
     "startup-nook-fukudasu-seed-20261215",
     "classic-wright-flyer-19031217",
@@ -145,7 +141,7 @@
     "intel-yorii-catl-grid-storage-20261215",
     "startup-rlwrld-dexbench-seoul-20261109"
   ],
-  "evidenceVersion": "7cdebbf18cd50aaadf1dbb6e0e88520cf25d5be2fac9728cbee0b7b7da922007",
-  "checkedAt": "2026-12-16T07:37:00.638Z",
-  "run": "49744801542"
+  "evidenceVersion": "a22fd1fe615804a35dcec9a97b320606833a985d4a51cfb12dad23b885fa1f5b",
+  "checkedAt": "2026-12-16T08:02:27.107Z",
+  "run": "49748672458"
 }
