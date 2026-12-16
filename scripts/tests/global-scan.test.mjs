@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {merchantLinks,cnMap,djiOffer,sportHome,collectPrices,localStock} from '../merchant-prices.mjs';
-import {retryShelves,sourceRoutes,claimedSources,unclaimedRows,lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
+import {merchantLinks,cnMap,djiOffer,sportHome,collectPrices,localStock,storeObservations} from '../merchant-prices.mjs';
+import {storeNotes,retryShelves,sourceRoutes,claimedSources,unclaimedRows,lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
 
 test('跨栏排除与收稿冲突的主来源，不剔除仅共享参考资料或同域的新事件',async t=>{
@@ -109,6 +109,51 @@ test('运动商店核价仅走同地区公开报价，轮查可去重、限量�
   const stopped=await sample(429,now);
   assert.equal(stopped.checks.length,1);
   assert.equal(stopped.checks[0].status,'详情页 HTTP 429');
+});
+
+test('商城轮查同时保留北京时间当日线索与本轮实价，复查失败、下架和跨日不带入价格',()=>{
+  const day='2026-12-17',now=Date.parse('2026-12-16T16:02:00Z');
+  const a='https://store.dji.com/cn/product/dji-mic-mini-2',b=a+'s';
+  const source=cnMap,urls=[a,b],direct=a+'?set_region=CN';
+  const price={model:'DJI Mic Mini 2',url:direct,sourceUrl:direct,observedOn:day,
+    basis:'同款官方商城在售报价',indexUrl:source,listedCNY:599};
+  const ok={url:a,status:'已核价'};
+  const opts={day,now,source,urls,result:{checks:[ok],rows:[price]}};
+  const previous=storeObservations(opts);
+  assert.deepEqual(previous,[{url:a,at:'2026-12-16T16:02:00.000Z',model:price.model,listedCNY:599}]);
+  const result={checks:[{url:b,status:'读取失败'}],rows:[]};
+  const next={...opts,previous,now:now+3600000,result};
+  const observations=storeObservations(next);
+  assert.equal(observations.length,2);
+  assert.equal(observations.find(x=>x.url===a).listedCNY,599);
+  assert.equal(result.rows.length,0);
+  const notes=storeNotes([{name:'大疆',observations,checks:result.checks}]).join('\n');
+  assert.match(notes,/00:02 前轮，需复查.+set_region=CN.+¥599/);
+  assert.match(notes,/01:02 本轮.+未核出报价/);
+  const missed={checks:[{url:a,status:'未确认现货'}],rows:[]};
+  const after=storeObservations({...next,result:missed});
+  assert.equal(after.length,1);
+  assert.equal(after[0].listedCNY,undefined);
+  const changed=storeObservations({...next,result:{checks:[ok],rows:[{...price,listedCNY:499}]}});
+  assert.equal(changed.length,1);assert.equal(changed[0].listedCNY,499);
+  for(const changes of [{urls:[b]},{covered:new Set([direct])},{day:'2026-12-18',now:now+86400000},
+    {now:now-1000},{source:'https://example.com/'},{previous:previous.concat(previous)}])
+    assert.equal(storeObservations({...next,...changes}).some(x=>x.url===a),false);
+  for(const rows of [[price,price],[{...price,url:a}],[{...price,indexUrl:sportHome}],
+    [{...price,observedOn:'2026-12-16'}],[{...price,listedCNY:'599'}],[{...price,model:'<tag>'}]])
+    assert.equal(storeObservations({...next,result:{checks:[ok],rows}})[0]?.listedCNY,undefined);
+  const damaged=[{...previous[0],at:'x'},{...previous[0],url:a+'?redirect=somewhere'}];
+  assert.deepEqual(storeObservations({...next,previous:damaged}),observations.filter(x=>x.url===b));
+});
+test('商城历史与当前品牌、在售地址交叉验证，清除未声明的属性',()=>{
+  const url=sportHome+'products/sports-recreation/edge-222/',day='2026-12-17';
+  const prior={url,at:'2026-12-16T23:59:00.000Z',model:'Edge [222]',listedCNY:3390};
+  const observed=storeObservations({source:sportHome,urls:[url],day,now:Date.parse(day+'T00:00:00Z'),
+    previous:[{...prior,redirect:'https://example.org/'}],result:{checks:[],rows:[]}});
+  assert.deepEqual(observed,[prior]);
+  const note=storeNotes([{name:'运动',observations:observed}]).join('\n');
+  assert.ok(note.includes('Edge \\[222\\]'));assert.ok(!note.includes('set_region=CN'));
+  assert.deepEqual(storeNotes(),[]);
 });
 
 test('不重复抓取创客商城。仅合并当天、唯一且明确有货的同货号官方标价',()=>{

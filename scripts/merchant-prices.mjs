@@ -62,6 +62,49 @@ export function djiOffer(url,html,fail=()=>{}){
   return {model:item.name,value:Number(offer.price)};
 }
 
+// Both the rotation and the research history must use the same allowlist.
+const storeDetail=(source,url)=>source===cnMap?url+'?set_region=CN':url;
+function eligibleStorePages(source,urls,covered=new Set()){
+  if(![cnMap,sportHome].includes(source))return [];
+  return [...new Set(urls)].filter(u=>typeof u==='string'&&u.length<200&&!/[\s<>]/.test(u)&&!covered.has(u)&&!covered.has(storeDetail(source,u))&&(source===cnMap?
+    activeModel.test(u.match(/^https:\/\/store\.dji\.com\/cn\/product\/([a-z0-9-]+)$/)?.[1]||''):
+    /^https:\/\/www\.garmin\.com\.cn\/products\/(?:wearables|sports-recreation)\/[a-z0-9-]+\/$/.test(u))).sort();
+}
+
+// A time-stamped research aid, kept out of mainland-catalogue and every gate.
+// Count each eligible SKU URL once. A later failed check removes its price.
+// History can never supply a URL for a request or restore a disappeared listing.
+export function storeObservations({source,urls,covered,day,now,previous=[],result}){
+  const eligible=new Set(eligibleStorePages(source,urls,covered));
+  const rows=new Map(),repeats=new Set();
+  const time=ms=>new Date(ms+8*3600000).toISOString().slice(0,10);
+  const validTime=stamp=>typeof stamp==='string'&&Number.isFinite(Date.parse(stamp))&&
+    new Date(stamp).toISOString()===stamp&&Date.parse(stamp)<=now&&time(Date.parse(stamp))===day;
+  const record=(url,at,price)=>{
+    const row={url,at};
+    if(safeTitle(price?.model)&&typeof price.listedCNY==='number'&&
+       /^[1-9]\d{0,6}(?:\.\d{1,2})?$/.test(String(price.listedCNY))){
+      row.model=price.model;
+      row.listedCNY=price.listedCNY;
+    }
+    rows.set(url,row);
+  };
+  if(Array.isArray(previous))for(const p of previous){
+    if(!eligible.has(p?.url)||!validTime(p.at))continue;
+    if(rows.has(p.url))repeats.add(p.url);
+    record(p.url,p.at,p);
+  }
+  for(const url of repeats)rows.delete(url);
+  if(time(now)===day)for(const {url,status} of result.checks){
+    if(!eligible.has(url))continue;
+    const direct=storeDetail(source,url);
+    const offer=result.rows.filter(o=>o.observedOn===day&&o.indexUrl===source&&o.url===direct&&
+      o.sourceUrl===direct&&o.basis==='同款官方商城在售报价');
+    record(url,new Date(now).toISOString(),status==='已核价'&&offer.length===1?offer[0]:null);
+  }
+  return [...rows.values()].sort((a,b)=>a.url.localeCompare(b.url));
+}
+
 // Restrict diagnostics to validated catalogue URLs and fixed reason codes.
 // Never persist a redirected target, quote payload, cookie or error message.
 export async function collectPrices({source,urls,day,now=Date.now(),covered=new Set(),get=requestPublic,after,
@@ -71,10 +114,7 @@ export async function collectPrices({source,urls,day,now=Date.now(),covered=new 
   // The global store may route a /cn/ path to the runner's local shop.
   // Only use the merchant's explicit mainland selector, never a supplied
   // query or redirect. Keep SKU, JSON-LD and canonical checks on the map URL.
-  const detail=url=>source===cnMap?url+'?set_region=CN':url;
-  const pool=[...new Set(urls)].filter(u=>typeof u==='string'&&!covered.has(u)&&!covered.has(detail(u))&&(source===cnMap?
-    activeModel.test(u.match(/^https:\/\/store\.dji\.com\/cn\/product\/([a-z0-9-]+)$/)?.[1]||''):
-    /^https:\/\/www\.garmin\.com\.cn\/products\/(?:wearables|sports-recreation)\/[a-z0-9-]+\/$/.test(u))).sort();
+  const pool=eligibleStorePages(source,urls,covered);
   const limit=3,last=pool.indexOf(after);
   const start=last<0?Math.floor(now/7200000)*limit%Math.max(1,pool.length):last+1;
   const signal=AbortSignal.timeout(45000);
@@ -97,7 +137,7 @@ export async function collectPrices({source,urls,day,now=Date.now(),covered=new 
       return r;
     };
     try{
-      const pageUrl=detail(url);
+      const pageUrl=storeDetail(source,url);
       const r=await read(pageUrl,'feed');
       if(!r)continue;
       if(!/^text\/html(?:;|$)/i.test(r.headers?.['content-type'])){fail('详情页非 HTML');continue}

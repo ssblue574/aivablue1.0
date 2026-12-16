@@ -11,7 +11,7 @@ import {evidenceVersion} from './editorial-cadence.mjs';
 import {productBrief,briefMarkdown,showPreview} from './product-brief.mjs';
 import {puduContent,providerKeys} from './product-pages.mjs';
 import {brandFeed,catalogueEntries,catalogueLanes} from './brand-catalogue.mjs';
-import {merchantLinks,collectPrices,localStock} from './merchant-prices.mjs';
+import {merchantLinks,collectPrices,localStock,storeObservations} from './merchant-prices.mjs';
 import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const file=f=>path.join(root,'data',f);
@@ -111,6 +111,27 @@ export function classify(row){
   });
   return {...row,title,published,lanes:lanesForItem};
 }
+// Only the newest scan feeds the catalogue. Distinguish historical leads
+// explicitly so editors re-open the SKU, confirm stock and verify the price.
+export function storeNotes(stores=[]){
+  if(!stores.some(r=>r.observations?.length))return [];
+  const lines=['## 当日商城轮查（北京时间）','',
+    '按商品地址去重，展示本日最后一次核价记录。前轮价格仅供选题，写稿前重新打开详情页核实同款、现货及实价。当天复查失败即撤下旧价，跨日清空。',''];
+  for(const {name,observations=[],checks=[]} of stores){
+    if(!observations.length)continue;
+    const fresh=new Set(checks.map(c=>c.url));
+    lines.push('- '+name+' 已查 '+observations.length+' 款，最后一次核出报价 '+observations.filter(x=>x.listedCNY).length+' 款。');
+    for(const {at,url,model,listedCNY} of observations){
+      const hhmm=new Date(Date.parse(at)+28800000).toISOString().slice(11,16);
+      const link=url.startsWith('https://store.dji.com/cn/product/')?url+'?set_region=CN':url;
+      const label=(model||new URL(url).pathname.split('/').filter(Boolean).at(-1)).replace(/[\\*_[\]|!~]/g,c=>'\\'+c);
+      lines.push('  - '+hhmm+(fresh.has(url)?' 本轮':' 前轮，需复查')+' ['+label+']('+link+') '+
+        (listedCNY?'当时 ¥'+listedCNY:'未核出报价'));
+    }
+  }
+  return [...lines,''];
+}
+
 export function report(summary,sources){
   const failed=sources.filter(s=>s.mode!=='check'&&s.status!=='parsed');
   const manual=sources.filter(s=>s.mode==='check');
@@ -132,6 +153,7 @@ export function report(summary,sources){
     ...(summary.storeChecks||[]).map(r=>r.name+'可查 '+r.found+' 款，本轮轮查 '+(r.checked||0)+' 款，同规格在售核价 '+r.verified+' 款。'+
       (r.blocked?'服务返回 HTTP '+r.blocked+'，已停止本轮查询。':'')+
       (r.checks||[]).filter(c=>c.status!=='已核价').map(c=>'\n- ['+new URL(c.url).pathname.split('/').filter(Boolean).at(-1)+']('+c.url+') '+c.status).join('')),'',
+    ...storeNotes(summary.storeChecks),
     '从公开新闻页和订阅正文提取到 '+(summary.referrals||0)+' 条[商品、众筹项目和视频直达链接](referrals.json)。这些链接仍需确认型号、日期、官方账号、价格和在售状态。','',
     '原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 '+(summary.publisher||0)+' 个，仅索引有线索的有 '+(summary.index||0)+' 个。索引和官方博客不能替代原始项目页或报价。','',
     ...sources.filter(s=>s.recovered).map(s=>'- ['+s.name+']('+s.recovered.url+') · '+(s.recovered.via==='publisher'?'发布方公开渠道':'搜索索引')+'，'+s.recovered.links+' 条链接'),'',
@@ -525,11 +547,14 @@ async function scan(){
   summary.referrals=references.size;
   summary.mainlandOffers=offers.length;
   const quoted=await Promise.all([...shopLists].sort(([a],[b])=>a.localeCompare(b)).map(async([source,urls])=>{
-    const prev=Array.isArray(history?.sources)?history.sources.find(s=>s?.url===source)?.storeChecks?.checks:null;
+    const last=Array.isArray(history?.sources)?history.sources.find(s=>s?.url===source)?.storeChecks:null;
+    const prev=last?.checks;
     const after=Array.isArray(prev)?prev.at(-1)?.url:undefined;
     const result=await collectPrices({day,source,urls,after,covered:seenDrafts.product});
+    const observations=storeObservations({day,source,urls,covered:seenDrafts.product,now:Date.now(),result,
+      previous:history?.day===day?last?.observations:undefined});
     const row=coverage.find(s=>s.url===source);
-    if(row)row.storeChecks={checks:result.checks,checked:result.checked,verified:result.rows.length,unverified:result.unverified,
+    if(row)row.storeChecks={observations,checks:result.checks,checked:result.checked,verified:result.rows.length,unverified:result.unverified,
       ...(result.blocked?{blocked:result.blocked}:{})};
     return result.rows;
   }));
@@ -549,7 +574,7 @@ async function scan(){
       const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:seenDrafts.product,
         head:requestPublic,
         keys:providerKeys(process.env)});
-      const markdown=briefMarkdown(brief);
+      const markdown=[briefMarkdown(brief),...storeNotes(summary.storeChecks)].join('\n');
       await write('product-brief',brief);
       await fs.writeFile(path.join(dir,'product-brief.md'),markdown);
       const inStock=localStock(brief.pages,day).filter(o=>!catalogue.some(x=>x.url===o.url));
