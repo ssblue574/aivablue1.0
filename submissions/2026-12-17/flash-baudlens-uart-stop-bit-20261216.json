@@ -1,0 +1,25 @@
+{
+  "id": "flash-baudlens-uart-stop-bit-20261216",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-16",
+  "sourceUrl": "https://github.com/zgroves24/baudlens/releases/tag/v1.0.0",
+  "eventSourceUrl": "https://github.com/zgroves24/baudlens/releases/tag/v1.0.0",
+  "verifiedSources": [
+    "https://github.com/zgroves24/baudlens/releases/tag/v1.0.0",
+    "https://raw.githubusercontent.com/zgroves24/baudlens/a2d0ec748b619184f1ab1de2a47fd470d04c4991/README.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/zgroves24/baudlens/a2d0ec748b619184f1ab1de2a47fd470d04c4991/preview.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/zgroves24/baudlens/a2d0ec748b619184f1ab1de2a47fd470d04c4991/LICENSE",
+  "imageCredit": "© 2026 Zachary Groves，Baudlens v1.0.0 双通道演示截图，MIT 许可。",
+  "source": "Zachary Groves",
+  "eventName": "Baudlens 1.0 串口分析软件双通道离线演示",
+  "title": "读数看起来正常，串口却报错了？Baudlens 公开演示第 15 帧出了什么问题",
+  "lead": "Zachary Groves 发布串口分析软件 Baudlens 1.0，带来一份可在浏览器离线打开的双通道示例。选中出错的字节，界面会把读数和每一位的采样点画在一起。",
+  "content": "样本里有一行温度读数，屏幕上显示的是 23.4。点一下「1 failed」，画面跳到第 15 帧，正好是数字 2 的位置。它的八个数据位仍能拼出十六进制的 32，对应的字符也确实是 2。报错的是紧接着的停止位，接收端在这里等一个高电平，图中的橙色采样点却落在低处。\n\n演示把两条串口信号放在同一份 CSV 里。发送通道 TX 用的是 38,400 波特，切到接收通道 RX，速率变成 9,600 波特，能读出一条 ping 消息。解码后的帧也可以导出成 CSV。\n\n这份离线示例随 1.0.0 版提供。要复查自己的设备，得先有包含时间和数字电平的采集文件。工具不会自动判断奇偶校验，采集开始时已经传了一半的字节也无法补全。",
+  "insight": "调试时容易只盯着最终字符串。把同一次传输的文本和波形对照起来，才能分辨是数字本身读错了，还是接收端没有等到这一帧结束的信号。"
+}
