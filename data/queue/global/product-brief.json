@@ -2,28 +2,28 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 65,
-    "groups": 55,
+    "raw": 69,
+    "groups": 59,
     "merged": 10,
-    "firstSeen": 5,
-    "reportToday": 0,
-    "verify": 2,
-    "other": 1,
-    "undated": 3,
-    "index": 28,
-    "older": 7,
-    "hold": 10,
+    "firstSeen": 9,
+    "reportToday": 2,
+    "verify": 3,
+    "other": 2,
+    "undated": 2,
+    "index": 29,
+    "older": 8,
+    "hold": 11,
     "covered": 4,
     "priceConflicts": 1,
-    "pages": 25,
-    "readable": 23,
-    "nativePrice": 4,
+    "pages": 28,
+    "readable": 26,
+    "nativePrice": 5,
     "nativeCNY": 2,
-    "nativeImages": 17,
-    "imageChecked": 3,
-    "imageHeaders": 3,
+    "nativeImages": 19,
+    "imageChecked": 6,
+    "imageHeaders": 6,
     "salesReview": 1,
-    "nativeFeatures": 16,
+    "nativeFeatures": 17,
     "nativeSpecs": 11,
     "priceHints": 0,
     "specHints": 0
@@ -36,28 +36,28 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 65,
-        "groups": 55,
+        "raw": 69,
+        "groups": 59,
         "merged": 10,
-        "firstSeen": 5,
-        "reportToday": 0,
-        "verify": 2,
-        "other": 1,
-        "undated": 3,
-        "index": 28,
-        "older": 7,
-        "hold": 10,
+        "firstSeen": 9,
+        "reportToday": 2,
+        "verify": 3,
+        "other": 2,
+        "undated": 2,
+        "index": 29,
+        "older": 8,
+        "hold": 11,
         "covered": 4,
         "priceConflicts": 1,
-        "pages": 25,
-        "readable": 23,
-        "nativePrice": 4,
+        "pages": 28,
+        "readable": 26,
+        "nativePrice": 5,
         "nativeCNY": 2,
-        "nativeImages": 17,
-        "imageChecked": 3,
-        "imageHeaders": 3,
+        "nativeImages": 19,
+        "imageChecked": 6,
+        "imageHeaders": 6,
         "salesReview": 1,
-        "nativeFeatures": 16,
+        "nativeFeatures": 17,
         "nativeSpecs": 11,
         "priceHints": 0,
         "specHints": 0
@@ -72,18 +72,48 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 0,
+        "admitted": 2,
         "visible": 0,
         "waiting": 0,
-        "gap": 10,
+        "gap": 8,
         "balanceGap": {
-          "china": 4,
-          "overseas": 6
+          "china": 3,
+          "overseas": 5
         }
       }
     }
   ],
   "groups": [
+    {
+      "id": "fc10d6b69d0ce885cdab",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "戦略17分野『AI・ロボティクス先端医療』関連企業データベースの特設サイトを公開 手術支援ロボットの鉗子から画像診断AIの開発用データまで調査 - 株式会社Lister",
+          "url": "https://prtimes.jp/main/html/rd/p/000000083.000085091.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "announcement",
+          "originalReportDate": "2026-12-16"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000083.000085091.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "411325b58d7a9e4bc7a8",
       "model": "元力星星",
@@ -176,6 +206,36 @@
           ]
         }
       ],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "00830a6804c30c31fc82",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "Unitree G1をどう使えばいいか分からない企業へ、二足歩行ロボットの実機で開発まで進む研修を国内で提供開始",
+          "url": "https://prtimes.jp/main/html/rd/p/000000023.000170120.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "reference",
+          "originalReportDate": "2026-12-16"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000023.000170120.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -400,9 +460,16 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "crossCheck": {
+        "sku": "SEN0670",
+        "match": true,
+        "local": "https://www.dfrobot.com.cn/goods-4346.html",
+        "foreign": "https://www.dfrobot.com/product-3135.html",
+        "documentDate": "2026-08-20"
+      }
     },
     {
       "id": "77393cd83cc8f739ccf2",
@@ -566,6 +633,33 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f3df176d20da1047ffb7",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "极刻觅镜｜AI眼镜日报｜三星与谷歌AI眼镜韩美开售、新州禁校用智能眼镜_哔哩哔哩 - Bilibili",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBCcWo4TGpmVDhzRS1LMl9EZ2VyTW9Ba1JBV2xDa0JabFhBTXNoZVBXUFlsZGdSUVFnOVlRZHJ0cENNR3hfZDRYaFhONklhdnZFemxVcQ?oc=5",
+          "source": "哔哩哔哩官方账号",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-10",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -1654,6 +1748,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "7d01262a2c2052b1c4b8",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "ロボスタ、戸田建設と共同開催する「ROBOT FRONTIER 2027」の公式サイトを公開 ～ロボットの社会実装をテーマに、講演・実機展示・ネットワーキングを実施。スポンサー・出展企業を募集中",
+          "url": "https://prtimes.jp/main/html/rd/p/000000642.000004642.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "0459770baea77b83f83e",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -1890,6 +2011,25 @@
   ],
   "pages": [
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000083.000085091.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "戦略17分野『AI・ロボティクス先端医療』関連企業データベースの特設サイトを公開 手術支援ロボットの鉗子から画像診断AIの開発用データまで調査 - 株式会社Lister | 株式会社Listerのプレスリリース",
+        "articleDate": "2026-12-16",
+        "specs": [],
+        "features": [],
+        "image": "https://prcdn.freetls.fastly.net/release_image/85091/83/85091-83-cd2d91283e5c6738b267982496298a88-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+        "salesDates": []
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 60856
+      }
+    },
+    {
       "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
       "day": "2026-12-16",
       "attempts": 1,
@@ -1972,6 +2112,23 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000023.000170120.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Unitree G1をどう使えばいいか分からない企業へ、二足歩行ロボットの実機で開発まで進む研修を国内で提供開始 | RobotMateHub株式会社のプレスリリース",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "2時間",
+          "24時間"
+        ],
+        "features": [],
+        "image": "https://prcdn.freetls.fastly.net/release_image/170120/23/170120-23-4f9811908480e460326a30d7e645a77e-1920x1005.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+        "salesDates": []
+      }
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
       "day": "2026-12-16",
       "attempts": 1,
@@ -2047,6 +2204,11 @@
           "type": "厂商预售",
           "on": null
         }
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 138572
       }
     },
     {
@@ -2110,6 +2272,11 @@
           "currency": "CNY",
           "basis": "商品页标价"
         }
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 18825
       }
     },
     {
@@ -2221,6 +2388,30 @@
           "currency": "CNY",
           "basis": "商品页标价"
         }
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com/product-3135.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "AI Pose Gesture Detection Sensor with Custom Learning - DFRobot",
+        "model": "Gravity: AI Pose & Gesture Recognition Sensor with Custom Learning (I2C / UART)",
+        "sku": "SEN0670",
+        "articleDate": null,
+        "features": [
+          "动作感知"
+        ],
+        "specs": [],
+        "image": null,
+        "market": "国际站",
+        "price": {
+          "value": 29.9,
+          "currency": "USD",
+          "basis": "国际站同货号标价"
+        },
+        "documentDate": "2026-08-20"
       }
     },
     {
