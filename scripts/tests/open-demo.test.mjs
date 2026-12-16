@@ -128,7 +128,7 @@ function check({x={},r={},md='Drag the slider to rotate.',terms=license,date=whe
       ct=mime||(kind==='video'?'video/mp4':'image/gif');
     }else if(kind==='text'){ct='text/plain';data=terms}
     else if(url.includes('/releases/tags/'))data={...rel,...r};
-    else if(url.includes('/commits?'))data=Array.from({length:n},()=>({commit:{committer:{date}}}));
+    else if(url.includes('/commits?'))data=Array.from({length:n},()=>({sha,commit:{committer:{date}}}));
     else data={object:{type:tagged&&url.includes('/git/ref/')?'tag':'commit',sha:rev}};
     return {url: disable ? root : url,status,headers:{'content-type':ct,'content-length':'120000'},bytes:Buffer.from(kind==='text'?data:JSON.stringify(data||{}))};
   };
@@ -302,6 +302,47 @@ test('recording must originate from publisher, be new today and actually playabl
   assert.equal(await check(args),'player');
   for(const change of [{mime:'text/html'},{date:'2026-12-13T00:00:00Z'},{n:2},{x:{video:{url:root}}},{md:walk.replace('author.','other.')}])
     await assert.rejects(check({...args,...change}));
+});
+test('first public sample exports need all authors, matching output, media, same-day proof and release checksum',async()=>{
+  const marks='<img src="docs/demo.gif" alt="Loading sample data, editing the list and exporting to PDF">' +
+    '\n![Export to a PDF](docs/ui.png)\n![Sample input data](docs/sample.png)\nAll screenshots use sample data.';
+  const both=license.replace('Permission','Copyright (c) 2025 Other team\nPermission');
+  const x={content:'示例数据导出 PDF',imageCredit:'© 2026 Author，© 2025 Other team，MIT'};
+  const digest='e'.repeat(64);
+  const pkg={name:'tool-v1.dmg',size:15000,digest:'sha256:'+digest,state:'uploaded',created_at:when,updated_at:when,
+    browser_download_url:url.replace('tag','download')+'/tool-v1.dmg'};
+  const r={body:'First public release. tool-v1.dmg '+digest,assets:[pkg]};
+  const run=(opts={})=>check({md:marks,x,r,terms:both,...opts});
+  assert.equal(await run(),'recorded-export');
+  for(const opts of [{x:{...x,imageCredit:'© 2026 Author，MIT'}},{terms:both+'\nCopyright (c) Additional author'},
+    {r:{...r,body:r.body.replace(digest,'f'.repeat(64))}},{r:{...r,body:r.body.replace('First public','Next')}},
+    {md:marks.replace('sample.png','ui.png')},{md:marks.replace('Export to a PDF','A PDF logo')},
+    {md:marks.replace('editing','showing')},{x:{...x,video:{url:root}}},{x:{...x,content:'导出 PDF'}},
+    {date:'2026-12-10T04:00:00Z'},{mime:'text/html'},{n:2},{rev:'0'.repeat(40)}])await assert.rejects(run(opts));
+});
+test('an editable offline example needs actual embedded demo rows, a named archive and matching draft',async()=>{
+  const text='![虚构记录示例](docs/ui.png)\n[预览](examples/demo.html) 修改草稿，跳过，导出，均为虚构。';
+  const inner='<textarea></textarea><button>跳过</button><button>导出</button>'+
+    '<script type="application/json">{"demo":true,"items":[{"author":"station","draft":"第二站发车时间"},{}]}</script>'+
+    '<script>throw Error("never execute"); a.addEventListener("input",f); b.addEventListener("click",f);'+
+    'const url=URL.createObjectURL(new Blob([json]));link.download="file.json";</script>';
+  const copy='样例是虚构的，station 的草稿写着「第二站发车时间」，可以跳过或导出 JSON，不会发布。';
+  const notes='解压 tool-v1.zip 后打开 examples/demo.html，使用虚构数据，无需登录。';
+  const archive={name:'tool-v1.zip',content_type:'application/zip',size:30000,digest:'sha256:'+'a'.repeat(64),
+    state:'uploaded',created_at:when,updated_at:when,browser_download_url:url.replace('tag','download')+'/tool-v1.zip'};
+  const run=({content=copy,body=inner,md=text,description=notes,zip=archive,old=false,video}={})=>checkOpenDemo(
+    {...base,content,video},async()=>({text:md}),async(u,k)=>{
+      const res=(s,ct='text/plain')=>({status:200,url:u,bytes:Buffer.from(s),headers:{'content-type':ct}});
+      if(k==='text')return res(u===raw+'LICENSE'?license:body);
+      const data=u.includes('/releases/tags/')?{...rel,body:description,assets:[zip]}:u.includes('/git/ref/')?
+        {object:{type:'commit',sha}}:[{sha,commit:{committer:{date:old&&u.includes('.html')?'2026-11-02T10:00:00Z':when}}}];
+      return res(JSON.stringify(data),'application/json');
+    });
+  assert.equal(await run(),'interactive-snapshot');
+  for(const opts of [{content:copy.replace('第二站','第三站')},{content:copy.replace('不会发布','已发布')},
+    {body:inner.replace('true','false')},{body:inner.replace('createObjectURL','print')},{body:inner+'<script src="external.js"></script>'},
+    {md:text.replace('虚构记录','图片')},{description:notes.replace('无需登录','需要登录')},{zip:{...archive,digest:null}},
+    {body:inner.replace('跳过','购买')},{body:inner.replace('station','driver')},{old:true},{video:{url:root}}])await assert.rejects(run(opts));
 });
 test('animation needs action and result, and cannot pass for video',async()=>{
   assert.equal(await check({md:gif}),'animation');

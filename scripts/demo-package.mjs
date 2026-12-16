@@ -54,6 +54,42 @@ function verifyReplay(x,proof,body,plain){
     '演示需有可核实的交互控件、模拟记录和两处与稿件相符的内容');
   return proof.type;
 }
+// A tagged source example can be checked independently of the installer.
+// Require a named distribution, a first-day example and its own caption.
+// We inspect the source at the tag and never imply that the ZIP was tested.
+function interactiveSnapshot(rel,md,file,assets){
+  const body=rel.body||'';
+  const archives=assets.filter(a=>/^application\/(?:zip|x-zip-compressed)\b/i.test(a.content_type)&&
+    a.size>10000&&/\.zip$/i.test(a.name)&&body.includes(a.name)&&a.name.includes(rel.tag_name));
+  const example=labelLinks(md,'.html').filter(m=>/demo|sample|example/i.test(m[2])&&body.includes(m[2]));
+  if(archives.length!==1||example.length!==1||!/(?:虚构|模拟|fictional|simulated)/i.test(body)||
+     !/无需登录|不用登录|no (?:sign.in|login)/i.test(body)||
+     !md.split('\n').some(s=>s.includes(']('+file+')')&&/虚构|模拟|fictional|simulated/i.test(s)))return;
+  const path=example[0][2];
+  if(md.split('\n').some(s=>s.includes(']('+path+')')&&/改|编辑|edit/i.test(s)&&
+    /跳过|skip/i.test(s)&&/导出|export/i.test(s)&&/虚构|模拟|fictional|simulated/i.test(s)))
+    return {type:'interactive-snapshot',path,asset:archives[0].name};
+}
+function verifySnapshot(x,body,plain){
+  const copy=x.content||'';
+  const scripts=[...body.matchAll(/<script\b[^>]{0,180}type="application\/json"[^>]{0,180}>([\s\S]*?)<\/script>/gi)];
+  need(scripts.length===1&&!/<(?:script|iframe)\b[^>]*\bsrc=|\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/i.test(body),
+    '样例须内嵌模拟数据并可离线检查');
+  let payload;
+  try {payload=JSON.parse(scripts[0][1])}catch{}
+  const rows=payload?.items;
+  need(payload?.demo===true&&Array.isArray(rows)&&rows.length>=2&&rows.length<=500&&
+    rows.some(row=>typeof row?.draft==='string'&&row.draft.length>4&&
+      typeof row?.author==='string'&&row.author.length>=4&&copy.includes(row.author)&&
+      [...copy.matchAll(/「([^」\n]{4,28})」/g)].some(m=>row.draft.includes(m[1]))),
+    '演示稿缺同一条样例的账号与草稿依据');
+  const live=plain.replace(/<[^>]+>/g,' ');
+  need(/<textarea\b/i.test(plain)&&/<button\b/i.test(plain)&&/跳过|skip/i.test(live)&&/导出|export/i.test(live)&&
+    /addEventListener\(\s*['"]input['"]/.test(body)&&/addEventListener\(\s*['"]click['"]/.test(body)&&
+    /createObjectURL\(\s*new Blob\(/.test(body)&&/\.download\s*=.{1,180}\.json/i.test(body)&&
+    /虚构|模拟/.test(copy)&&/跳过/.test(copy)&&/导出/.test(copy)&&/\bJSON\b/i.test(copy)&&/不会发布|不会发出|不会发帖|不发送|不发帖/.test(copy),
+    '需核实编辑、跳过与本地导出，不能宣称演示实际发送了消息');
+}
 export function packagedDemo(rel,md,file,beijing){
   const day=beijing(rel.published_at),body=rel.body||'';
   if(!day||typeof rel.tag_name!=='string'||!rel.tag_name||rel.draft!==false||rel.prerelease!==false||!validPath(file)||
@@ -63,6 +99,8 @@ export function packagedDemo(rel,md,file,beijing){
   const replay=offlineReplay(rel,md,file,assets);
   if(replay)return replay;
   if(!md.includes(']('+file+')'))return;
+  const snapshot=interactiveSnapshot(rel,md,file,assets);
+  if(snapshot)return snapshot;
   // Walk-through: original input + actual exported result, linked
   // from the public distribution and the same version of its documentation.
   const walk=labelLinks(md,'.html').find(m=>/walkthrough|图解演示|操作演示|分步演示/i.test(m[1])&&body.includes(m[2]));
@@ -101,6 +139,11 @@ export async function verifyPackage(x,proof,file,read,history){
   if(proof.type==='offline-replay'){
     need(await history(proof.path,true),'离线演示历史与公开发布日不一致');
     return verifyReplay(x,proof,body,plain);
+  }
+  if(proof.type==='interactive-snapshot'){
+    need(await history(proof.path),'互动样例并非本次首次公开');
+    verifySnapshot(x,body,plain);
+    return proof.type;
   }
   if(proof.type==='offline-sample'){
     const sample=await read(proof.sample);

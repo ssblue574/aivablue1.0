@@ -1,7 +1,7 @@
 // Only public, inert text and HEAD metadata are used. Release notes alone
 // are never proof of a demonstration. Never run an example or fetch a binary.
 import { requestPublic } from './fetch-cover.mjs';
-import {packagedDemo,verifyPackage,textAsset,captionedPair,verifyPair} from './demo-package.mjs';
+import {releasedFiles,packagedDemo,verifyPackage,textAsset,captionedPair,verifyPair} from './demo-package.mjs';
 export const releaseUrl=/^https:\/\/github\.com\/([a-z0-9-]+\/[\w.-]+)\/releases\/tag\/([\w.+-]{1,96})$/i;
 const shaPattern=/^[a-f0-9]{40}$/;
 const exact=(a,b)=>typeof a==='string'&&a.toLowerCase()===b.toLowerCase();
@@ -86,6 +86,13 @@ export function recording(markdown,project) {
     if(!unsafePath(path)&&/\b(?:clicking|dragging|selecting|typing|recording|drawing)\b/i.test(alt)&&
       /\b(?:to|and|into)\b.{1,24}\b(?:compress|convert|render|build|generate|export|transform|create|edit)\b/i.test(alt))
       return {type:'animation',path};
+    // A captioned end-to-end recording with explicit sample data and
+    // a separate result gallery. A logo, teaser or lone GIF is insufficient.
+    if(!unsafePath(path)&&/\b(?:creating|loading|opening|importing)\b.{1,80}\b(?:demo|sample|mock) data\b.{1,60}\b(?:browsing|editing|reviewing)\b.{1,60}\bexporting\b.{0,30}\b(?:PDF|CSV|XLSX|PNG)\b/i.test(alt)&&
+      /\ball screenshots\b.{1,80}\b(?:demo|sample|mock) data\b/i.test(markdown)&&
+      new Set([...markdown.matchAll(/!\[[^\]\n]{10,160}\]\(([\w./-]+\.(?:png|jpe?g|webp))\)/gi)]
+        .map(m=>m[1]).filter(p=>!unsafePath(p))).size>=2)
+      return {type:'recorded-export',path,format:alt.match(/\bexporting\b.{0,30}\b(PDF|CSV|XLSX|PNG)\b/i)[1].toUpperCase()};
   }
 }
 export async function tagCommit(api,tag,request=requestPublic) {
@@ -398,11 +405,12 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
     manualPictures((await page(folder+manual)).text).includes(file)),'原项目未展示该图或图权存在保留');
   const license=await request(x.imageLicenseUrl,'text');
   const terms=license.bytes?.toString('utf8')||'';
-  const holder=terms.match(/Copyright\s*(?:\(c\)|©)\s*(20\d\d) (.+)/i);
+  const holders=[...terms.matchAll(/^Copyright[ \t]*(?:\(c\)|©)[ \t]*(20\d\d)[ \t]+([^\r\n]+)/gim)];
   need(license.status===200&&license.url===x.imageLicenseUrl&&/^text\/plain\b/i.test(license.headers['content-type']||'')&&
     /^MIT License\s/i.test(terms)&&/Permission is hereby granted, free of charge/i.test(terms)&&
     /copyright notice and this permission notice shall be included/i.test(terms.replace(/\s+/g,' '))&&
-    holder&&[holder[1],holder[2].trim(),'MIT'].every(s=>x.imageCredit?.includes(s)), '原项目图权和版权署名未核实');
+    holders.length>0&&holders.length===(terms.match(/^\s*Copyright\b/gim)||[]).length&&
+    holders.every(([,year,name])=>x.imageCredit?.includes(year+' '+name.trim()))&&x.imageCredit?.includes('MIT'), '原项目图权和版权署名未核实');
   const rel=await publicJson(api+'/releases/tags/'+encodeURIComponent(tag),request);
   need(rel.draft===false&&rel.tag_name===tag&&exact(rel.html_url,x.sourceUrl)&&
     beijing(rel.published_at)===x.occurredAt,'近两日公开发布记录与发生日不符');
@@ -473,6 +481,18 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
   }else{
     need(!x.video&&x.eventSourceUrl===x.sourceUrl,'动图不能标成视频');
     need(await tagCommit(api,tag,request)===revision,'动图与发布版本不匹配');
+    if(media.type==='recorded-export'){
+      const shipped=releasedFiles(rel,x.occurredAt,beijing).some(a=>a.size>10000&&
+        /\.(?:dmg|msi|zip|exe|deb|AppImage)$/i.test(a.name)&&a.name.includes(tag.replace(/^v/,''))&&
+        rel.body.includes(a.name)&&rel.body.includes(a.digest.slice(7)));
+      need(/\bfirst (?:public |stable )?release\b/i.test(rel.body)&&shipped&&
+        md.split('\n').some(l=>l.split('|').some(c=>c.includes(']('+file+')')&&/\bexport\b/i.test(c)&&c.toUpperCase().includes(media.format)))&&
+        /演示数据|示例数据|模拟数据/.test(x.content)&&/导出/.test(x.content)&&x.content.includes(media.format),
+        '需核实首发包、示例操作和对应格式的导出画面');
+      const art=await publicJson(api+'/commits?path='+encodeURIComponent(file)+'&sha='+revision+'&per_page=2',request);
+      need(art?.length===1&&shaPattern.test(history[0].sha)&&art[0].sha===history[0].sha&&
+        beijing(art[0].commit?.committer?.date)===x.occurredAt,'同一演示的动图和导出画面须同时首次公开');
+    }
     const image=await request(folder+media.path,'image',{method:'HEAD'});
     need(image.status===200&&image.url===folder+media.path&&/^image\/gif\b/i.test(image.headers['content-type'])&&
       Number(image.headers['content-length'])>10000,'未读到原版演示动图');
