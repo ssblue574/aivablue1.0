@@ -33,8 +33,8 @@
       "reserveGap": 7,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 3,
+      "verifiedReserveGap": 7
     },
     "startup": {
       "label": "初创雷达",
@@ -96,15 +96,15 @@
   "inventory": {
     "day": "2026-12-18",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "intel-amd-hyperloom-radeon-qwen-20261215",
         "intel-brazil-inmet-forecast-room-20261215",
         "intel-uk-hs2-civil-progress-20261216"
-      ]
+      ],
+      "failed": [],
+      "untested": []
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-16T17:36:04.455Z",
     "eligibleIds": [
       "intel-amd-hyperloom-radeon-qwen-20261215",
       "intel-brazil-inmet-forecast-room-20261215",
@@ -245,7 +245,7 @@
     "withGaps": 334,
     "core": 295,
     "applied": 2,
-    "review": 153,
+    "review": 154,
     "blocked": 0,
     "deferred": 0
   },
@@ -430,14 +430,33 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 3,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "BR": 1,
+          "GB": 1
+        },
+        "exposed": {
+          "BR": 1,
+          "GB": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "gov.br",
+            1
+          ],
+          [
+            "gov.uk",
+            1
+          ],
+          [
+            "rocm.blogs.amd.com",
+            1
+          ]
+        ]
       }
     },
     "startup": {
