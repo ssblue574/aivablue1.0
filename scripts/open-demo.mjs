@@ -165,6 +165,57 @@ async function verifyMovie(x,movie,api,revision,tag,project,page,request){
   return movie.type;
 }
 
+
+// Some renderers publish a checksummed release manifest, a working
+// player and a machine-readable render report, without a Markdown MP4 link.
+// A report or downloadable attachment alone is never a video entry.
+export function reportedFilm(rel,md){
+  const match=releaseUrl.exec(rel.html_url);
+  if(!match||rel.prerelease!==false||rel.draft!==false||!Array.isArray(rel.assets))return;
+  const day=beijing(rel.published_at),project=match[1];
+  const root='https://'+project.split('/')[0].toLowerCase()+'.github.io/'+project.split('/')[1]+'/';
+  const body=rel.body||'';
+  if(!day||!body.includes(root)||!md.includes(root)||!/\blive demo\b/i.test(body)||
+      !/\b(?:render|export|encode|generate)\b/i.test(body)||!/\b(?:example|walkthrough)\b/i.test(md)||
+      !/\b(?:render|preview|export)\b/i.test(md)||/\b(?:coming soon|not yet available|unreleased)\b/i.test(body))return;
+  const prefix=rel.html_url.replace('/releases/tag/','/releases/download/')+'/';
+  const clips=rel.assets.filter(a=>a.state==='uploaded'&&a.content_type==='video/mp4'&&
+    /^[a-z0-9][\w.-]{0,95}\.mp4$/i.test(a.name)&&Number.isSafeInteger(a.size)&&a.size>10000&&
+    beijing(a.created_at)===day&&beijing(a.updated_at)===day&&a.browser_download_url===prefix+a.name&&
+    /^sha256:[\da-f]{64}$/.test(a.digest)&&body.split('\n').some(line=>line.includes(a.name)&&
+      line.includes(a.digest.slice(7))&&/\b(?:example|render|demonstration|demo|sample)\b/i.test(line)));
+  if(clips.length!==1)return;
+  const file=clips[0];
+  return {type:'reported-film',root,file:file.name,size:file.size,digest:file.digest.slice(7)};
+}
+async function verifyReported(x,film,rel,md,revision,page,request){
+  const {root,file,size,digest}=film,watch=x.video?.url;
+  const [,project,tag]=releaseUrl.exec(x.sourceUrl),api='https://api.github.com/repos/'+project;
+  const sub=watch?.startsWith(root)&&watch.slice(root.length);
+  need(sub&&!unsafePath(sub)&&/^[\w./-]+\.html$/.test(sub)&&x.eventSourceUrl===watch&&
+    (md.includes('\x60'+sub+'\x60')||md.includes(']('+watch+')')),'须使用发布方同版说明所列的具体演示页');
+  need(await tagCommit(api,tag,request)===revision,'演示与发布版本不匹配');
+  const player=await page(watch);
+  const videos=(player.clips||[]).filter(url=>url.startsWith(root)&&url.endsWith('/'+file));
+  need(player.player&&videos.length===1,'未见唯一的原版演示播放器');
+  const src=videos[0],local=src.slice(root.length);
+  const report=src.replace(/\.mp4$/,'.report.json');
+  need(!unsafePath(local)&&/^[\w./-]+\.mp4$/.test(local)&&player.links?.includes(report),'缺同源视频报告链接');
+  const proof=await publicJson(report,request),video=proof?.output?.video;
+  need(proof.tool?.version===tag.replace(/^v/,'')&&beijing(proof.generatedAt)===x.occurredAt&&
+    video?.file===file&&video.bytes===size&&video.sha256===digest&&Number.isInteger(video.frames)&&
+    Number.isFinite(video.duration)&&video.duration>0&&Number.isFinite(video.fps)&&video.fps>0&&
+    video.frames===Math.round(video.duration*video.fps),'视频报告与发布附件的版本、日期、帧或摘要不一致');
+  const path='docs/'+local;
+  const history=await publicJson(api+'/commits?path='+encodeURIComponent(path)+'&sha='+revision+'&per_page=2',request);
+  need(Array.isArray(history)&&history.length===1&&beijing(history[0].commit?.committer?.date)===x.occurredAt&&
+    await sourceFilmSize(project,revision,path,request)===size,'原版演示记录、日期或大小不符');
+  const actual=await request(src,'video',{method:'HEAD'});
+  need(actual.status===200&&actual.url===src&&/^video\/mp4(?:;|$)/i.test(actual.headers['content-type'])&&
+    Number(actual.headers['content-length'])===size,'视频播放器与已核演示文件不一致');
+  return film.type;
+}
+
 export async function checkOpenDemo(x,page,request=requestPublic) {
   const match=releaseUrl.exec(x.sourceUrl);
   need(match,'缺发布方正式版本页');
@@ -202,6 +253,8 @@ export async function checkOpenDemo(x,page,request=requestPublic) {
       '预告或测试版本不能当正式发布，公开演示须说明实际限制');
   }
   if(movie)return verifyMovie(x,movie,api,revision,tag,project,page,request);
+  const reported=reportedFilm(rel,md);
+  if(reported)return verifyReported(x,reported,rel,md,revision,page,request);
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
     need(!x.video,'附件或交互样例不能充当已验证的视频播放器');

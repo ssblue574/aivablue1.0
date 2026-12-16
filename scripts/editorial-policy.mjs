@@ -313,6 +313,17 @@ export function wavePrice(x,signals,listing){
 
 export function signalsFor(html, plain, url) {
   const links = [];
+  // Bind a real player to its own source, never to an unrelated download link.
+  const clips = [];
+  for (const [video] of html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'')
+    .matchAll(/<video\b(?=[^>]{0,4096}\scontrols\b)[^>]*>[\s\S]{0,12000}?<\/video\s*>/gi)) {
+    for(const [,src] of video.matchAll(/<(?:video|source)\b[^>]{0,4096}?\ssrc\s*=\s*["']([^"']+)["']/gi)){
+      try {
+        const u = new URL(src,url);
+        if(u.protocol==='https:'&&!u.username&&!u.password&&/\.mp4$/i.test(u.pathname)&&clips.length<12)clips.push(u.href);
+      } catch {}
+    }
+  }
   let player = false;
   for (const [tag] of html.matchAll(/<(?:a|iframe|video|source)\b[^>]{0,4096}>/gi)) {
     const src = tag.match(/\s(?:href|src)\s*=\s*["']([^"']+)["']/i)?.[1];
@@ -326,7 +337,9 @@ export function signalsFor(html, plain, url) {
   }
   if (/"@type"\s*:\s*"VideoObject"/i.test(html) && /"(?:contentUrl|embedUrl)"\s*:\s*"https:\/\/[^"]+(?:\.(?:mp4|webm|m3u8|mov)(?:[?"]|$)|\/embed\/)/i.test(html)) player = true;
   const storeAlias=manufacturerButton(url,html);
-  return { text:plain, player:publicPlayer(html,url)??player, links, ...(storeAlias?{storeAlias}:{}),
+  const demoTitle=/<title\b[^>]*>[^<]{0,150}(?:公開デモ|操作デモ|体験デモ)[^<]{0,100}<\/title>/i.test(html);
+  return { text:plain, player:publicPlayer(html,url)??player, links, ...(clips.length?{clips}:{}), ...(storeAlias?{storeAlias}:{}),
+    ...(demoTitle?{demoTitle:true}:{}),
     ...catalogueData(String(url),html,plain) };
 }
 function videoKey(raw) {
@@ -357,6 +370,29 @@ export function completedShowcase(text){
   const record=/(?:デモの記録|実演の記録|操作の記録)/.test(text);
   const worked=/デモ[：:].{1,95}(?:構築|作成|実装|生成|変換).{1,1200}(?:完了させました|実装しました|生成しました|変換しました|構築しました)/.test(text);
   return released&&record&&worked;
+}
+
+
+// An interactive demo needs both an explicit announcement of publication
+// and a functioning, publisher-linked sample workspace. A signup page,
+// an invitation to an event or a product tour by itself is insufficient.
+async function interactiveLaunch(x,eventPage,page) {
+  const t=eventPage.text;
+  if(x.video || x.eventSourceUrl!==x.sourceUrl || !/公開デモ|操作デモ|体験デモ/.test(t) ||
+     !/(?:公開デモ|操作デモ|体験デモ)[^。！？]{0,85}公開(?:いたしました|しました|した[。！\s])/.test(t) ||
+     !/サンプルデータ|架空のデータ/.test(t)||!/操作体験|実画面を操作/.test(t)||
+     /公開予定|延期|公開を終了|予告編|近日公開|提供を停止|実施せず/.test(t))return false;
+  const targets=x.verifiedSources.filter(link=>eventPage.links?.includes(link)&&
+    /\/(?:demo|interactive|sample)\/(?:[\w-]+\/)?$/.test(new URL(link).pathname));
+  for(const link of targets.slice(0,3)){
+    const demo=await page(link);
+    const parts=new Set((demo.links||[]).filter(v=>v.startsWith(link)&&v!==link)
+      .map(v=>new URL(v)).filter(p=>!p.search&&!p.hash).map(p=>p.pathname));
+    if(parts.size>=2 && (demo.demoTitle||/公開デモ|操作デモ|体験デモ/.test(demo.text)) &&
+       /設定|入力|作成|編集/.test(demo.text) && /サンプル|デモ用|予約|記録/.test(demo.text)&&
+       !/ログインが必要|アクセスできません|利用できません/.test(demo.text))return true;
+  }
+  return false;
 }
 
 export async function verifyEditorial(x, day, read, cfg) {
@@ -425,7 +461,7 @@ export async function verifyEditorial(x, day, read, cfg) {
       const {checkOpenDemo}=await import('./open-demo.mjs');
       await checkOpenDemo(x,page);
     }else ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)||
-      completedShowcase(eventPage.text)) &&
+      completedShowcase(eventPage.text)||await interactiveLaunch(x,eventPage,page)) &&
       !future.test(intro)&&!planned.test(intro)&&!preview.test(intro), '原文未核实已举行的技术发布会或演示');
     if (x.video) {
       const video = await page(x.video.url);

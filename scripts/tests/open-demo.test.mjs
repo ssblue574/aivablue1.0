@@ -51,6 +51,37 @@ function check({x={},r={},md='Drag the slider to rotate.',terms=license,date=whe
   };
   return checkOpenDemo({...base,...x},page,request);
 }
+test('同版录制样片需同日附件摘要、同版操作页、播放器、视频报告和源文件同时吻合',async()=>{
+  const digest='f'.repeat(64),source=root+'assets/example.mp4',report=root+'assets/example.report.json';
+  const watch=root+'app/render.html';
+  const a={name:'example.mp4',state:'uploaded',browser_download_url:url.replace('/tag/','/download/')+'/example.mp4',
+    created_at:when,updated_at:when,digest:'sha256:'+digest,content_type:'video/mp4',size:45000};
+  const body='Live demo: '+root+'\nexample.mp4 | example render | '+digest;
+  const md=img+'Live demo '+root+' render the example at \x60app/render.html\x60';
+  const video={file:'example.mp4',bytes:a.size,frames:240,duration:8,fps:30,sha256:digest};
+  function run({assetChange={},text=body,readme=md,change={},version='1',clips=[source],links=[source,report],
+    type='video/mp4',size=a.size,date=when,target=watch}={}){
+    const x={...base,eventSourceUrl:target,video:{url:target},verifiedSources:[...base.verifiedSources,target]};
+    const request=async(u,k,opt)=>{
+      let data,mime='application/json';
+      if(k==='video'){assert.equal(opt.method,'HEAD');mime=u===source?type:'video/mp4'}
+      else if(k==='text'){data=license;mime='text/plain'}
+      else if(u===report)data={tool:{version},generatedAt:when,output:{video:{...video,...change}}};
+      else if(u.includes('/releases/tags/'))data={...rel,body:text,assets:[{...a,...assetChange}]};
+      else if(u.includes('/commits?'))data=[{commit:{committer:{date}}}];
+      else if(u.includes('/git/ref/'))data={object:{type:'commit',sha}};
+      else throw Error('unexpected request '+u);
+      return {url:u,status:200,headers:{'content-type':mime,'content-length':String(u===source?size:a.size)},
+        bytes:Buffer.from(k==='text'?data:JSON.stringify(data||{}))};
+    };
+    return checkOpenDemo(x,async u=>u===watch?{player:true,clips,links}:{text:readme},request);
+  }
+  assert.equal(await run(),'reported-film');
+  for(const changes of [{target:'https://other.github.io/instrument/app/render.html'}, {change:{sha256:'a'.repeat(64)}},
+    {change:{frames:239}},{version:'2'},{type:'application/octet-stream'},{links:[source]},{clips:[]},{size:45999},
+    {assetChange:{digest:'sha256:'+'a'.repeat(64)}},{date:'2026-12-01T00:00:00Z'},{assetChange:{created_at:'2026-11-01T00:00:00Z'}},
+    {readme:md.replace('app/render','elsewhere')},{text:body+' coming soon'}])await assert.rejects(run(changes));
+});
 test('generic download headers require an exact, full publisher tree match and never establish playability',async()=>{
   const path='docs/clip.mp4',row={path,sha:'b'.repeat(40),type:'blob',mode:'100644',size:6800000};
   const run=(change={},file={},mime='application/octet-stream',target=path)=>sourceFilmSize('author/instrument',sha,target,async(u,kind,opt)=>{

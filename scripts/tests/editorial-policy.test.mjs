@@ -41,6 +41,27 @@ const probe = (draft,overrides={}) => sources(draft,{policyDay:day,policyConfig:
       u.href===watch?'<video src="https://media.fixture.net/demo.mp4"></video>':'');
     return {result:text?'pass':'blocked',finalUrl:u.href,status:200,normalized:text+u.href,hash:u.href,signals:signalsFor(html,text,u.href)};
   }});
+test('已开放的交互演示须在原稿明确宣布并且能读到链接的实际样例操作区',async()=>{
+  const x=flash(),demo='https://app.fixture.org/demo/';
+  delete x.video;
+  x.verifiedSources=[event,demo];
+  const news='新しい公開デモを一般に公開いたしました。サンプルデータで実画面を操作体験。';
+  const html='<a href="'+demo+'">demo</a>';
+  const targets='<a href="/demo/edit/">Edit</a><a href="/demo/view/">View</a>';
+  const info={[event]:news,['html'+event]:html,[demo]:'操作デモ 記録の編集と設定',['html'+demo]:targets};
+  assert.equal((await probe(x,info)).pass,true);
+  assert.equal((await probe(x,{...info,[demo]:'記録の編集と設定',['html'+demo]:'<title>公開デモ</title>'+targets})).pass,true);
+  for(const edit of [{[event]:news+'公開予定'},{[event]:news.replace('いたしました','します')},{['html'+event]:''},
+    {[demo]:'公開デモ 登録が必要'},{['html'+demo]:'<a href="https://ad.fixture.org/">外部</a>'}])
+    assert.equal((await probe(x,{...info,...edit})).pass,false);
+});
+test('同页下载链接、注释、隐藏模板和无控件的媒体不算对应的原始播放器',()=>{
+  const film='<video controls preload="none"><source src="assets/test.mp4"></video>';
+  assert.deepEqual(signalsFor(film,'',event).clips,['https://maker.fixture.org/events/assets/test.mp4']);
+  assert.deepEqual(signalsFor('<video controls src="../a.mp4"></video>','',event).clips,['https://maker.fixture.org/a.mp4']);
+  for(const html of ['<!--'+film+'-->','<template>'+film+'</template>','<script>'+film+'</script>',
+    '<a href="a.mp4">file</a>',film.replace(' controls',''),'<source src="a.mp4">'])assert.equal(signalsFor(html,'',event).clips,undefined);
+});
 test('仅来源超时或限流暂缓，未核实不能入库，拒绝、缺字段和错误明价仍拒稿',async()=>{
   const retryAt=Date.now()+90*60000;
   for(const url of [price,product().imageLicenseUrl,official]){
