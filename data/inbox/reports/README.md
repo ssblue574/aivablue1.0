@@ -34,6 +34,22 @@
 
 配比缺口和栏目数量缺口有重叠，两者不相加。品牌归属待核的产品单列。
 
+## 产品待站长逐版确认
+
+今日暂存 1 款，累计待确认 3 款。原稿与自动审核记录一致，仍未获得上线批准。下表不计入入库、待发或可见数。
+
+| 暂存日 | 对应版本原稿 | 品牌归属 | 大陆核价（元） | 购买入口数 | 稿件指纹前 12 位 |
+|---|---|---|---:|---:|---|
+| 2026-12-16 | [arduino-ventuno-q-abx00181-eu](https://github.com/ssblue574/aivablue1.0/blob/618f6c1c4c5c989c6c4186a0935ee9a9fb4e470e/data/inbox/done/2026-12/2026-12-16-arduino-ventuno-q-abx00181-eu.json) | IT | 2550 | 2 | a007a702f68b |
+| 2026-12-15 | [garmin-edge-850-cn](https://github.com/ssblue574/aivablue1.0/blob/09e079d7e88c81c6d000967719f176c3e30f5e06/data/inbox/done/2026-12/2026-12-15-garmin-edge-850-cn.json) | US | 4290 | 1 | 125585458ff3 |
+| 2026-12-15 | [garmin-forerunner-170-music-cn](https://github.com/ssblue574/aivablue1.0/blob/09e079d7e88c81c6d000967719f176c3e30f5e06/data/inbox/done/2026-12/2026-12-15-garmin-forerunner-170-music-cn.json) | US | 2780 | 1 | 54194feb9789 |
+
+## 存量卡片补证
+
+按栏目和 ID 盘点，仍有 326 项记录待补，其中 295 项涉及核心字段。累计已应用 1 项，待复核 150 项，拦截 0 项，顺延 0 项。补证不计新增。
+
+[查看缺项及逐件回执](/data/review/card-gaps.json)
+
 ## 发布快讯视频
 
 今日入库快讯中有 2 条已附核验视频。正式站带视频的快讯数为 1。视频补证与原稿只计一次。
