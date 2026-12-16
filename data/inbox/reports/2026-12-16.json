@@ -50,7 +50,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 12,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     },
     "flash": {
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     }
   },
@@ -104,6 +104,7 @@
         "classic-ntt-lasilla-19890323",
         "classic-paranal-4lgsf-20160426",
         "classic-paw-paw-tunnel-1850",
+        "classic-pebble-watch-20120411",
         "classic-promontory-steam-replicas-19790510",
         "classic-sthelens-seismic-spider-2004",
         "classic-wright-flyer-19031217",
@@ -130,6 +131,7 @@
         "intel-striemo-shiraishi-picking-20261215",
         "intel-yorii-catl-grid-storage-20261215",
         "startup-amogy-equinix-jurong-20261215",
+        "startup-circujar-food-jar-return-20261125",
         "startup-circular-grain-tremi-dbu-20261201",
         "startup-enerkite-ek100-funding-20261214",
         "startup-farmqa-cnh-fieldops-20261105",
@@ -148,12 +150,9 @@
         "intel-imec-silicon-gan-rf-cell-20261215",
         "startup-slip-robotics-heavy-loads-20261210"
       ],
-      "untested": [
-        "classic-pebble-watch-20120411",
-        "startup-circujar-food-jar-return-20261125"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-16T08:58:44.234Z",
+    "checkedAt": "2026-12-16T11:22:43.696Z",
     "eligibleIds": [
       "classic-dji-agras-mg-1s-20161124",
       "classic-hatteras-lighthouse-rails-1999",
@@ -718,26 +717,27 @@
         ]
       },
       "next": {
-        "total": 12,
+        "total": 13,
         "subjects": {
           "US": 3,
-          "DE": 2,
+          "DE": 3,
           "JP": 6,
           "NZ": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "DE": 2,
+          "DE": 3,
           "JP": 5
         },
         "exposed": {
           "US": 3,
-          "DE": 2,
+          "DE": 3,
           "JP": 6,
           "NZ": 1
         },
         "concentrated": [
+          "DE",
           "JP",
           "US"
         ],
