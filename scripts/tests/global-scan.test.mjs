@@ -53,16 +53,27 @@ test('大陆核价目录只认官方栏目和同页主规格，不能用推荐�
   assert.deepEqual(merchantLinks(cnMap,map.slice(0,-9)),[]);
   assert.deepEqual(merchantLinks(cnMap+'?mirror=1',map),[]);
   const day='2026-12-16',now=Date.parse(day+'T04:08:11Z');
-  const read=async(status=200,target=url)=>collectPrices({source:cnMap,day,now,urls:[url,url],pause:async()=>{},
-    get:async u=>({url:target,status,headers:{'content-type':'text/html'},bytes:Buffer.from(page)})});
+  const regional=url+'?set_region=CN',requested=[];
+  const read=async(status=200,target=regional)=>collectPrices({source:cnMap,day,now,urls:[url,url],pause:async()=>{},
+    get:async u=>{requested.push(u);return {url:target,status,headers:{'content-type':'text/html'},bytes:Buffer.from(page)}}});
   const res=await read();
   assert.equal(res.checked,1);assert.equal(res.rows[0].listedCNY,5999);
+  assert.deepEqual(requested,[regional]);
   assert.equal(res.rows[0].published,null);
+  assert.equal(res.rows[0].sourceUrl,regional);
+  assert.equal(res.rows[0].url,regional);
+  for(const target of [url,url+'?set_region=US',regional+'&vid=1',regional.replace('/cn/','/us/')])
+    assert.equal((await read(200,target)).checks[0].status,'详情页重定向');
+  for(const taken of [regional,url]){
+    const noRequest=await collectPrices({source:cnMap,day,now,covered:new Set([taken]),
+      urls:[url,regional,url+'?set_region=US',url+'?coupon=1'],pause:async()=>{},get:()=>assert.fail()});
+    assert.equal(noRequest.checked,0);
+  }
   assert.deepEqual(res.checks,[{url,status:'已核价'}]);
   assert.equal((await read(200,url+'?tracking=1')).checks[0].status,'详情页重定向');
   const probe=async sample=>collectPrices({source:cnMap,day,now,urls:[url],pause:async()=>{},
     get:async()=>{if(sample instanceof Error)throw sample;
-      return {status:200,url,headers:{'content-type':'text/html'},bytes:Buffer.from(sample)}}});
+      return {status:200,url:regional,headers:{'content-type':'text/html'},bytes:Buffer.from(sample)}}});
   for(const [value,status] of [[page.replace('InStock','OutOfStock'),'未确认现货'],
       [page.replace('¥5999','¥4299'),'明示价与结构化报价不符'],[page.replace('加入购物车','售罄'),'购买状态不明确'],
       [page.replaceAll('DJI ROMO P2','DJI ROMO R'),'主型号或版本不符'],

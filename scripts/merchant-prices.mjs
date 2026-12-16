@@ -68,7 +68,11 @@ export async function collectPrices({source,urls,day,now=Date.now(),covered=new 
   pause=()=>new Promise(resolve=>setTimeout(resolve,1200))}){
   const result={checked:0,unverified:0,rows:[],checks:[]};
   if(![cnMap,sportHome].includes(source))return result;
-  const pool=[...new Set(urls)].filter(u=>typeof u==='string'&&!covered.has(u)&&(source===cnMap?
+  // The global store may route a /cn/ path to the runner's local shop.
+  // Only use the merchant's explicit mainland selector, never a supplied
+  // query or redirect. Keep SKU, JSON-LD and canonical checks on the map URL.
+  const detail=url=>source===cnMap?url+'?set_region=CN':url;
+  const pool=[...new Set(urls)].filter(u=>typeof u==='string'&&!covered.has(u)&&!covered.has(detail(u))&&(source===cnMap?
     activeModel.test(u.match(/^https:\/\/store\.dji\.com\/cn\/product\/([a-z0-9-]+)$/)?.[1]||''):
     /^https:\/\/www\.garmin\.com\.cn\/products\/(?:wearables|sports-recreation)\/[a-z0-9-]+\/$/.test(u))).sort();
   const limit=3,last=pool.indexOf(after);
@@ -93,7 +97,8 @@ export async function collectPrices({source,urls,day,now=Date.now(),covered=new 
       return r;
     };
     try{
-      const r=await read(url,'feed');
+      const pageUrl=detail(url);
+      const r=await read(pageUrl,'feed');
       if(!r)continue;
       if(!/^text\/html(?:;|$)/i.test(r.headers?.['content-type'])){fail('详情页非 HTML');continue}
       const html=new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
@@ -104,7 +109,7 @@ export async function collectPrices({source,urls,day,now=Date.now(),covered=new 
       if(!offer)continue;
       if(!safeTitle(offer.model)){fail('商品名不符');continue}
       if(offer.observedOn&&offer.observedOn!==day){fail('非当日报价');continue}
-      result.rows.push({model:offer.model,url,listedCNY:offer.value,sourceUrl:url,observedOn:day,published:null,
+      result.rows.push({model:offer.model,url:pageUrl,listedCNY:offer.value,sourceUrl:pageUrl,observedOn:day,published:null,
         indexUrl:source,...(offer.sku?{sku:offer.sku}:{}),basis:'同款官方商城在售报价'});
       entry.status='已核价';
     }catch(e){
