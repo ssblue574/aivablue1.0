@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {merchantLinks,cnMap,djiOffer,sportHome,collectPrices,localStock} from '../merchant-prices.mjs';
-import {claimedSources,unclaimedRows,lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
+import {retryShelves,sourceRoutes,claimedSources,unclaimedRows,lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
 
 test('跨栏排除与收稿冲突的主来源，不剔除仅共享参考资料或同域的新事件',async t=>{
@@ -391,4 +391,65 @@ test('日报逐项披露失败和按需核验入口并注明线索状态',()=>{
   assert.match(s,/原始线索/);
   assert.match(s,/人工核实入口/);
   assert.match(s,/http-503/);
+});
+
+const waveRoot='https://www.waveshare.net/left_column/';
+const timedOut=name=>{
+  const url=waveRoot+name+'.htm';
+  return {mode:'page',url,catalog:'specifications',status:'timeout',links:0,
+    attempts:[{mode:'page',via:'direct',url,status:'timeout',links:0}]};
+};
+const shelfPage=(url,price='108')=>({url,headers:{'content-type':'text/html; charset=UTF-8'},status:200,
+  bytes:Buffer.from('<li><a href="/shop/AI-1.htm"><em>AI-1</em></a><span class="price">￥'+price+'</span></li>')});
+
+test('目录只请求可作证的原地址，新闻入口仍可用公开替代来源',()=>{
+  for(const row of [timedOut('AI-Display'),{mode:'page',catalog:'store-index',url:'https://www.garmin.com.cn/'},
+    {mode:'feed',url:'https://shop.m5stack.com/collections/all-products.atom'}]){
+    assert.deepEqual(sourceRoutes(row).routes,[{url:row.url,mode:row.mode,via:'direct'}]);
+  }
+  const news={mode:'page',url:'https://example.org/press/'};
+  assert.deepEqual(sourceRoutes(news).routes.map(r=>r.via),['direct','index']);
+  assert.deepEqual(sourceRoutes({...news,mode:'check',catalog:'store-index'}).routes,[]);
+});
+test('微雪原站超时仅复查两个不同目录，保留两次状态，同款冲突仍然隔离',async()=>{
+  const a=timedOut('AI-Board-Kit'),b=timedOut('AI-Display'),c=timedOut('AI-Robotics');
+  const sources=[a,structuredClone(a),b,c],shelves=new Map(),calls=[],pauses=[];
+  await retryShelves(sources,shelves,async(url,kind)=>{
+    calls.push([url,kind]);return shelfPage(url,url===a.url?'108':'109');
+  },async ms=>pauses.push(ms));
+  assert.deepEqual(calls,[[a.url,'feed'],[b.url,'feed']]);
+  assert.deepEqual(pauses,[1200,1200]);
+  assert.equal(shelves.size,2);
+  for(const s of [a,b]){
+    assert.equal(s.status,'parsed');assert.equal(s.links,1);
+    assert.deepEqual(s.attempts.map(x=>x.status),['timeout','parsed']);
+    assert.equal(s.attempts[1].retry,'timeout');
+  }
+  assert.equal(c.attempts.length,1);
+  assert.deepEqual(priceIndex(shelves,'2026-12-17'),[]);
+});
+test('拒绝响应、错页、无效格式、重复重试和非目录都不能补入价格',async()=>{
+  const noop=async()=>{};
+  let calls=0;
+  const bad=[{mode:'check'},{catalog:'store-index'},{status:'http-429'},{status:'http-403'},
+    {status:'AIVA_DNS_REFUSED'},{url:waveRoot+'AI-Display.htm?a=1'},
+    {attempts:[]},{attempts:[{via:'index',status:'timeout'}]}].map(p=>({...timedOut('AI-Display'),...p}));
+  await retryShelves(bad,new Map(),async()=>{calls++},noop);
+  assert.equal(calls,0);
+  for(const status of ['http-429','http-403','restricted','AIVA_DNS_REFUSED']){
+    await retryShelves([{...timedOut('AI-Robotics'),status},timedOut('AI-Display')],new Map(),async()=>{calls++},noop);
+    assert.equal(calls,0);
+  }
+  for(const patch of [{url:'https://www.waveshare.net/'},{status:403},{status:429},{headers:{'content-type':'application/json'}},
+    {bytes:Buffer.from('<title>安全验证</title>'+shelfPage('unused').bytes)}]){
+    const a=timedOut('AI-Board-Kit'),b=timedOut('AI-Display'),shelves=new Map();
+    await retryShelves([a,b],shelves,async url=>({...shelfPage(url),...patch}),noop);
+    assert.equal(shelves.size,0);
+    assert.equal(a.attempts.length,2);
+    assert.equal(b.attempts.length,1);
+  }
+  const a=timedOut('AI-Board-Kit');
+  for(let i=0;i<2;i++)await retryShelves([a],new Map(),async()=>{calls++;throw new DOMException('expired','TimeoutError')},noop);
+  assert.equal(a.attempts.length,2);
+  assert.equal(calls,1);
 });

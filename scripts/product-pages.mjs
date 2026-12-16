@@ -37,7 +37,7 @@ function internationalItem(url,title,html,nodes){
   const amount=label(visible(pair[1])).match(/^\$\s*(\d+(?:\.\d{1,2})?)$/);
   const description=label(item.description).slice(0,1200);
   const result={title,model:label(item.name).slice(0,117),sku,articleDate:null,features:functionality(description),
-    specs:measurements(description),image:null,market:'国际站'};
+    specs:measurements(description),specPairs:namedSpecs(html,'international'),image:null,market:'国际站'};
   const offer=item.offers;
   if(amount&&validMoney(+amount[1])&&offer?.['@type']==='Offer'&&offer.url===url&&offer.priceCurrency==='USD'&&
     offer.availability==='https://schema.org/InStock'&&Number(offer.price)===+amount[1]){
@@ -106,6 +106,60 @@ function functionality(text){
   ];
   return hints.filter(([,pattern])=>pattern.test(text)).map(([name])=>name);
 }
+// Keep names and values together, including ranges and conditions. Read only
+// the dedicated technical section of a matched SKU, never a comparison table,
+// an accessory, a marketing paragraph or a number found in another document.
+const specPriority=[
+  '手部关键点','人体骨架关键点','固定手势识别类型','手势有效识别距离','姿势有效识别距离','手势识别帧率','骨架识别帧率',
+  'Hand Keypoints','Human Skeleton Keypoints','Fixed Gesture Types','Custom Gesture Capacity','Custom Pose Capacity',
+  'AI性能','AI Performance','处理器','Processor','SoC','CPU','MCU','GPU','内存','Memory','Flash','PSRAM','RAM','存储','Storage',
+  'Temperature and Humidity Sensor','Barometric Pressure Sensor','Temperature Measurement Range','Temperature Accuracy',
+  'Humidity Measurement Range','Humidity Accuracy','Pressure Measurement Range','Pressure Accuracy',
+  'LCD Screen','Display','显示','Color IPS Resolution','Ethernet','IMU','6-Axis IMU','Wi-Fi','Speaker','Microphone',
+  '供电电压','Supply Voltage','工作电流','Operating Current','Power supply','Power consumption','Ambient working temperature',
+  '通讯方式','通讯接口','Communication','冷启动识别速度','识别距离','存储容量','人脸识别角度','录入距离','工作温度范围',
+  'Operating temperature range','Product Size','Product Weight','Size (HxWxD)','Weight','Dimensions','PCB尺寸','尺寸','重量(整机)'
+];
+const specNames=new Map(specPriority.map(s=>[s.toLowerCase(),s]));
+function namedSpecs(html,kind,model){
+  const clean=html.replace(/<!--[\s\S]*?-->|<(script|style|template|noscript|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+  const found=new Map();
+  function add(name,raw){
+    const key=specNames.get(label(name).replace(/:$/,'').trim().toLowerCase());
+    if(!key)return;
+    const value=String(raw).replace(/&nbsp;|&#160;/gi,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&')
+      .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/\s+/gu,' ').trim();
+    if(found.has(key)||!value||value.length>140||/[\p{C}|\x60\\[\]]|https?:|www\.|[\w.-]+@[\w.-]+\.[a-z]{2,}|<[^>]+>|&(?:#\d+|\w+);|^(?:-|n\/a|unknown)$/iu.test(value))
+      found.set(key,null);
+    else found.set(key,value);
+  }
+  if(kind==='cn'||kind==='international'){
+    const header=kind==='cn'?/<h3>\s*(?:<strong>)?\s*技术规格\s*(?:<\/strong>)?\s*<\/h3>/ig:
+      /<h4>\s*Specification\s*<\/h4>/ig;
+    const areas=clean.split(header);
+    if(areas.length!==2)return [];
+    const body=areas[1].slice(0,16000).split(/<h[1-6]\b|<\/section>|<\/article>/i,1)[0];
+    for(const m of body.matchAll(/<li>\s*([^<:：]{1,50})[:：]\s*([^<]{1,200})<\/li>/ig))add(m[1],m[2]);
+  }else{
+    const headers=[...clean.matchAll(/<h2\b[^>]{0,160}?\sid=["']([\w-]*specifications)["'][^>]{0,100}>\s*(?:<span><\/span>)?\s*Specifications\s*<\/h2>/ig)];
+    if(headers.length!==1)return [];
+    const h=headers[0],m5=kind==='M5Stack-Store';
+    if(m5?h[1]!=='specifications':compact(h[1])!==compact(model+' Specifications'))return [];
+    const area=clean.slice(h.index+h[0].length,h.index+h[0].length+25000);
+    const table=area.match(/^\s*<div class="(?:table-container|kb-tablewrap)">\s*<table\b[^>]*>([\s\S]*?)<\/table>/i)?.[1];
+    if(!table||/<table\b/i.test(table))return [];
+    const rows=[...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/ig)];
+    const titles=rows.shift()?.[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    if(titles!==(m5?'Specification Parameter':'Quantity Value'))return [];
+    for(const [,row] of rows){
+      if(/(?:rowspan|colspan|<th\b|<a\b|<img\b)/i.test(row))continue;
+      const cells=[...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/ig)].map(m=>m[1].replace(/<\/?(?:p|strong|span|br|b|em)\b[^>]*>/gi,' '));
+      if(cells.length===2&&!cells.some(c=>/[<>]/.test(c)))add(...cells);
+    }
+  }
+  return specPriority.filter(k=>found.get(k)).slice(0,8).map(k=>({label:k,value:found.get(k)}));
+}
+
 function jsonItems(html){
   const nodes=[];
   for(const block of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
@@ -241,6 +295,7 @@ export async function nativeFields(url,html,listing,get){
     const item=catalogueDetail(url,title,nodes,html,listing,plain);
     if(!item)return;
     return {...item.result,title,features:functionality(item.facts),specs:measurements(item.parameters),
+      specPairs:item.result.conflict?[]:namedSpecs(html,brandStore(url).vendor,item.result.model),
       image:checkedImage(item.image,url)||null};
   }
   if(catalogueByUrl.has(url))return internationalItem(url,title,html,nodes);
@@ -382,7 +437,19 @@ export async function nativeFields(url,html,listing,get){
   }
   if(result.price&&listing&&result.price.currency==='CNY'&&result.price.value!==listing.value)
     result.conflict=true;
+  if(store==='dfrobot'&&result.sku&&!result.conflict)result.specPairs=namedSpecs(html,'cn');
   return result;
+}
+
+// A pasted GitHub credential or a swapped pair must never leave this job.
+// Empty strings are optional. null indicates a configured but rejected value.
+export function providerKeys({FIRECRAWL_API_KEY,APIFY_TOKEN}){
+  const check=(raw,pattern)=>{
+    const key=String(raw??'').trim();
+    return !key||pattern.test(key)?key:null;
+  };
+  return {firecrawl:check(FIRECRAWL_API_KEY,/^fc-[a-zA-Z0-9_-]{18,155}$/),
+    apify:check(APIFY_TOKEN,/^apify_api_[a-zA-Z0-9_-]{20,140}$/)};
 }
 
 const endpoints={
@@ -558,6 +625,7 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     }
     const update=cache?.status==='ok'&&((url.startsWith('https://prtimes.jp/')&&!cache.native?.salesDates)||
       (storeOf(url)==='dfrobot'&&!cache.native?.availability)||
+      ((brandStore(url)||catalogueByUrl.has(url))&&cache.native?.sku&&!cache.native.specPairs&&!cache.apify&&!cache.firecrawl)||
       (storeOf(url)==='switch-science'&&(!cache.native?.availability||!cache.native.image))||
       (url.includes('/baseus-energeek-pro-gd31-')&&!cache.native?.reportedPrices));
     const old=cache&&cache.attempts<2&&(update||isTransient(cache.status)||cache.native?.priceCheck==='unverified'&&!cache.apify&&!cache.firecrawl);
@@ -604,14 +672,14 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     usage[provider]=valid?used:null;
     const key=keys[provider]?.trim();
     const paused=last?.paused?.includes(provider)||prior?.pages?.some(p=>p[provider]?.status?.startsWith('paused-'));
-    providers[provider]=!valid?'用量待查':paused?'当日暂停':!key?'未配置':
+    providers[provider]=!valid?'用量待查':paused?'当日暂停':keys[provider]===null?'格式异常，未发送':!key?'未配置':
       usage[provider]>=2?'已达当日上限':'按需启用';
     if(providers[provider]!=='按需启用'||signal.aborted)return;
     const p=pages.find(page=>{
       if(!storeOf(page.url)||page.status!=='ok'||page[provider]||!page.native?.model||page.native.conflict)return false;
       if(['dfrobot','switch-science'].includes(storeOf(page.url))&&page.native.availability!=='in-stock')return false;
       if(last?.checked?.[provider]?.includes(page.url)||recent.some(d=>d.checked?.[provider]?.includes(page.url)))return false;
-      return provider==='firecrawl'?storeOf(page.url)!=='xiaomi'&&page.native.specs.length<4:!page.native.price;
+      return provider==='firecrawl'?storeOf(page.url)!=='xiaomi'&&page.native.specs.length<4&&!(page.native.specPairs?.length>=4):!page.native.price;
     });
     if(!p)return;
     usage[provider]++;

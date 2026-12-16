@@ -9,7 +9,7 @@ import {key as sourceKey} from './stage-reserve.mjs';
 import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
 import {productBrief,briefMarkdown,showPreview} from './product-brief.mjs';
-import {puduContent} from './product-pages.mjs';
+import {puduContent,providerKeys} from './product-pages.mjs';
 import {brandFeed,catalogueEntries,catalogueLanes} from './brand-catalogue.mjs';
 import {merchantLinks,collectPrices,localStock} from './merchant-prices.mjs';
 import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
@@ -114,6 +114,7 @@ export function classify(row){
 export function report(summary,sources){
   const failed=sources.filter(s=>s.mode!=='check'&&s.status!=='parsed');
   const manual=sources.filter(s=>s.mode==='check');
+  const retries=sources.filter(s=>s.attempts?.some(a=>a.retry==='timeout'));
   const list=arr=>arr.length?arr.map(s=>'- '+(s.url?'['+s.name+']('+s.url+')':s.name)+'（'+s.status+'）').join('\n'):'无';
   return ['# 全球扫源日报 · '+summary.day,'','共 '+sources.length+' 个入口，直采 '+summary.attempted+' 个，解析成功 '+summary.parsed+' 个，未解析 '+failed.length+' 个，另有 '+manual.length+' 个按需核验。','',
     '以下均为原始线索。同一事件可能出现在多个栏目，仍需核准原始日期、来源、价格、型号和图权。线索数量不计入已审核、已入库或已发布数量。无原始日期的线索按首次发现时间留档，不进入快讯清单。','',
@@ -126,6 +127,7 @@ export function report(summary,sources){
     '## 公开替代路径','',
     '[发布演示待核清单](demo-evidence.json) '+(summary.demos?.candidates||0)+' 条，本次另排除已投稿的同一发布或同版同播放器演示 '+(summary.demos?.alreadySubmitted||0)+' 条。仅标记同版演示材料、原始日期、封面响应和许可入口。核实作者、实际演示步骤、配图权属和播放情况后才能投稿，二次报道与动图均不计视频。','',
     '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条，另有[规格核价目录](mainland-catalogue.json) '+(summary.catalogueSize||0)+' 个详情地址。目录只供查价，不能据此将旧款列为新品。按品牌型号、最近实质发布、智能功能和独立图权逐项核对。','',
+    ...(retries.length?['规格目录超时后复查 '+retries.length+' 页，恢复 '+retries.filter(s=>s.status==='parsed').length+' 页。两次结果均保留在 [coverage.json](coverage.json)。','']:[]),
     ...(summary.localStock?['复用本日核查清单内 '+summary.localStock+' 款大陆商城同货号现货报价，已计入规格核价目录。','']:[]),
     ...(summary.storeChecks||[]).map(r=>r.name+'可查 '+r.found+' 款，本轮轮查 '+(r.checked||0)+' 款，同规格在售核价 '+r.verified+' 款。'+
       (r.blocked?'服务返回 HTTP '+r.blocked+'，已停止本轮查询。':'')+
@@ -379,6 +381,47 @@ export async function recentSubmissions(day,base=file('queue/reserve')){
   return coveredSources(entries);
 }
 
+// A price index has no search or mirror fallback. Only the configured public
+// catalogue can provide prices for this run. Keep the first failure for audit.
+export function sourceRoutes(s){
+  const {routes,manual}=alternatives(s);
+  const direct=s.mode==='check'?[]:[{url:s.url,mode:s.mode,via:'direct'}];
+  const exact=['specifications','store-index'].includes(s.catalog)||brandFeed(s.url);
+  return {manual,routes:exact?direct:[...direct,...routes]};
+}
+function readShelf(resp,url,shelves){
+  if(resp.status!==200)return {status:'http-'+resp.status,links:0};
+  if(resp.url!==url||!waveCatalogue(url))return {status:'unverified',links:0};
+  const body=resp.bytes.toString('utf8');
+  if(!/^(?:text\/html|application\/xhtml\+xml)(?:\s*;|$)/i.test(resp.headers['content-type']||'')||
+     /captcha|just a moment|access denied|verify you are human|sign[ -]?in|log[ -]?in|登录|安全验证|访问受限/i.test(body.match(/<title[^>]*>([^<]+)/i)?.[1]||''))
+    return {status:'restricted',links:0};
+  const rows=signalsFor(body,'',url).catalogue||[];
+  if(!rows.length)return {status:'no-links',links:0};
+  shelves.set(url,rows);
+  return {status:'parsed',links:rows.length};
+}
+const failureCode=e=>e.name==='TimeoutError'||e.name==='AbortError'?'timeout':e.code||'unavailable';
+export async function retryShelves(sources,shelves,get=requestPublic,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
+  const blocked=status=>/^(?:http-(?:401|403|407|429|451)|restricted|unverified|AIVA_DNS_REFUSED)$/.test(status);
+  const retried=new Set();
+  if(sources.some(s=>s.url?.startsWith('https://www.waveshare.net/')&&blocked(s.status)))return;
+  for(const s of sources){
+    if(retried.size>=2)break;
+    const a=s.attempts?.[0];
+    if(s.mode!=='page'||s.catalog!=='specifications'||!waveCatalogue(s.url)||s.status!=='timeout'||
+       s.attempts?.length!==1||a?.via!=='direct'||a.url!==s.url||a.status!=='timeout'||retried.has(s.url)||shelves.has(s.url))continue;
+    retried.add(s.url);
+    await pause(1200);
+    const retry={url:s.url,via:'direct',mode:'page',retry:'timeout',links:0};
+    s.attempts.push(retry);
+    try{Object.assign(retry,readShelf(await get(s.url,'feed'),s.url,shelves))}
+    catch(e){retry.status=failureCode(e)}
+    s.status=retry.status;s.links=retry.links;
+    if(blocked(retry.status))break;
+  }
+}
+
 async function scan(){
   const {sources}=await read('config/global-sources.json');
   sources.push(...await read('config/official-feeds.json').catch(e=>{if(e.code==='ENOENT')return [];throw e}));
@@ -397,16 +440,19 @@ async function scan(){
     while(todo.length){
       const s=todo.shift(),r={...s,status:'check',links:0,newLeads:0};
       coverage.push(r);
-      const {routes,manual}=alternatives(s);
-      const primary=s.mode==='check'?[]:[{url:s.url,mode:s.mode,via:'direct'}];
+      const {routes,manual}=sourceRoutes(s);
       r.manual=manual;r.attempts=[];
-      for(const route of [...primary,...routes]){
+      for(const route of routes){
        const attempt={...route,links:0};r.attempts.push(attempt);
        try{
         const host=new URL(route.url).hostname,now=Date.now(),time=Math.max(now,hostTimes.get(host)||0);
         hostTimes.set(host,time+(route.via==='index'?2500:1200));
         if(time>now)await new Promise(resolve=>setTimeout(resolve,time-now));
         const resp=await requestPublic(route.url,'feed');
+        if(s.catalog==='specifications'){
+          Object.assign(attempt,readShelf(resp,s.url,shelves));
+          break;
+        }
         if(resp.status!==200){attempt.status='http-'+resp.status;continue}
         const body=resp.bytes.toString('utf8');
         const problem=sourceProblem(body,route.url,resp.url,route.mode);
@@ -419,14 +465,6 @@ async function scan(){
           shopLists.set(s.url,urls);
           attempt.links=urls.length;attempt.status='parsed';
           break;
-        }
-        if(s.catalog==='specifications'){
-          if(route.via!=='direct'||resp.url!==s.url||!waveCatalogue(resp.url)){attempt.status='unverified';continue}
-          const rows=signalsFor(body,'',resp.url).catalogue||[];
-          shelves.set(resp.url,rows);
-          attempt.links=rows.length;attempt.status=rows.length?'parsed':'no-links';
-          if(rows.length)break;
-          continue;
         }
         if(route.via==='direct'&&s.catalog==='mainland'&&resp.url===s.url)
           for(const offer of mainlandOffers(body,resp.url))offers.push({...offer,observedOn:day,sourceUrl:resp.url});
@@ -453,7 +491,7 @@ async function scan(){
           if(!earlier)r.newLeads++;
         }
         break;
-       }catch(e){attempt.status=e.name==='TimeoutError'||e.name==='AbortError'?'timeout':e.code||'unavailable'}
+       }catch(e){attempt.status=failureCode(e)}
        finally{if(route.via==='direct'){r.status=attempt.status;r.links=attempt.links}}
       }
     }
@@ -462,6 +500,7 @@ async function scan(){
   const [seenDrafts,primary]=await Promise.all([recentSubmissions(day),claimedSources()]);
   for(const url of primary)seenDrafts.flash.add(url);
   const [demos]=await Promise.all([scanDemos(day,priorDemos,requestPublic,Date.now(),seenDrafts),...Array.from({length:6},worker)]);
+  await retryShelves(coverage,shelves);
   await write('demo-evidence',demos);
   const ok=coverage.some(x=>x.catalog!=='specifications'&&x.catalog!=='store-index'&&(x.status==='parsed'||x.recovered));
   const leads=[...keep.values()].sort((a,b)=>a.url.localeCompare(b.url)),counts={};
@@ -509,7 +548,7 @@ async function scan(){
       const unusedOffers=[...offers,...priorOffers,...storeQuotes].filter(item=>!seenDrafts.product.has(item.url));
       const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:seenDrafts.product,
         head:requestPublic,
-        keys:{firecrawl:process.env.FIRECRAWL_API_KEY,apify:process.env.APIFY_TOKEN}});
+        keys:providerKeys(process.env)});
       const markdown=briefMarkdown(brief);
       await write('product-brief',brief);
       await fs.writeFile(path.join(dir,'product-brief.md'),markdown);

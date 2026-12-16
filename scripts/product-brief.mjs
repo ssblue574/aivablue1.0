@@ -225,8 +225,9 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
   const checked=Object.fromEntries(Object.keys(usage).map(k=>[k,unique([...(prior?.checked?.[k]||[]),
     ...pages.filter(p=>p[k]&&!/^(?:paused-|request-failed|api-error)/.test(p[k].status)).map(p=>p.url)])]));
   const current=groups.filter(g=>!['hold','index','covered'].includes(g.queue));
-  const fields=(g,detailOnly)=>pages.some(p=>g.targets.includes(p.url)&&p.status==='ok'&&p.native?.price&&
-    !p.native.conflict&&p.native.image&&p.native.features?.length&&p.native.specs?.length>=4&&
+  const hasPairs=p=>p.status==='ok'&&p.native?.sku&&!p.native.conflict&&p.native.specPairs?.length>=4;
+  const fields=(g,detailOnly,named=false)=>pages.some(p=>g.targets.includes(p.url)&&p.status==='ok'&&p.native?.price&&
+    !p.native.conflict&&p.native.image&&p.native.features?.length&&(named?hasPairs(p):p.native.specs?.length>=4)&&
     (!detailOnly||p.native.imageOrigin!=='catalogue'));
   const counts={raw:rows.length,groups:groups.length,merged:rows.length-groups.length,
     firstSeen:groups.filter(g=>g.firstSeen===day).length,
@@ -235,6 +236,8 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
     catalogueToday:current.filter(g=>g.links.some(x=>!x.index&&x.event==='catalogue'&&x.reportDate===day)).length,
     samePage:current.filter(g=>fields(g,true)).length,
     withFields:current.filter(g=>fields(g,false)).length,
+    namedSpecPages:pages.filter(hasPairs).length,
+    withNamedFields:current.filter(g=>fields(g,false,true)).length,
     ...Object.fromEntries(Object.keys(categories).map(k=>[k,groups.filter(g=>g.queue===k).length])),
     priceConflicts:groups.filter(g=>g.headlineCNY.length>1||g.reportedPriceConflicts?.length).length,
     pages:pages.length,readable:pages.filter(p=>p.status==='ok').length,
@@ -284,6 +287,7 @@ export function briefMarkdown(b){
     '按北京时间统计。'+c.raw+' 条原始线索合并为 '+c.groups+' 组，减少 '+c.merged+' 条重复。今天首次看到 '+c.firstSeen+' 组，报道日期为今天且通过初筛的直链 '+c.reportToday+' 组，目录日期为今天的 '+c.catalogueToday+' 组。',
     '原站可读 '+c.readable+' / '+c.pages+' 页，其中 '+c.nativeCNY+' 页列出人民币价且未发现冲突、'+c.nativeFeatures+' 页有功能线索、'+c.nativeSpecs+' 页有至少四项数值线索、'+c.nativeImages+' 页有图片链接。分项可重叠。',
     '在 '+c.withFields+' 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 '+c.samePage+' 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。',
+    '原厂规格表中，有 '+c.namedSpecPages+' 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 '+c.withNamedFields+' 组。',
     '图片响应头抽查通过 '+c.imageHeaders+' / '+c.imageChecked+'。只核对链接、格式和文件大小，不代表图片内容或授权已核实。',
     '标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。',''];
   if(editorial)out.push('当日收稿报告快照显示入库 '+editorial.admitted+'，可见 '+(editorial.visible??'未核')+'，距产品合计目标差 '+editorial.gap+'。'+
@@ -339,8 +343,8 @@ export function briefMarkdown(b){
   }
   out.push('','## 原站与补查','',
     'Firecrawl '+providers.firecrawl+'，今日已请求 '+(usage.firecrawl??'待查')+' 次。Apify '+providers.apify+'，今日已请求 '+(usage.apify??'待查')+' 次。按成功保存的记录，每个平台每日最多两次，每轮最多一次。','',
-    '以下为页面原文线索，可能包含对比机型和配件。点击页面核对型号，图片链接仅供查源。','',
-    '| 页面与货号 | 结果 | 原站价或目录线索 | 功能与数值摘录 | 图片 | 补查状态 |','|---|---|---|---|---|---|');
+    '有规格表时列出前四项，余项见[明细](product-brief.json)的 specPairs。未标参数名的数值只作线索，可能含对比机型或配件。图片链接仅供查源。','',
+    '| 页面与货号 | 结果 | 原站价或目录线索 | 功能与规格摘录 | 图片 | 补查状态 |','|---|---|---|---|---|---|');
   for(const p of pages){
     const data=p.native,quote=data?.price;
     const label=escape(data?.model||data?.title||new URL(p.url).hostname).slice(0,48);
@@ -351,15 +355,18 @@ export function briefMarkdown(b){
     const sku=data?.sku?' · '+escape(data.sku)+(data.supplierSku?' / '+escape(data.supplierSku):''):data?.productId?' · 商品 '+escape(data.productId):'';
     const doc=data?.documentUrl&&/^https:\/\/docs\.m5stack\.com\/en\/products\/sku\/[A-Z0-9_-]{2,35}$/i.test(data.documentUrl)?
       ' · [同货号文档入口](<'+data.documentUrl+'>)':'';
-    const facts=[...(data?.features||[]).slice(0,3),...(data?.specs||[]).slice(0,4)].map(escape).join('、');
+    const pairs=data?.sku&&!data.conflict?data.specPairs||[]:[];
+    const specs=pairs.length?pairs.slice(0,4).map(x=>escape(x.label)+' `'+x.value.replace(/[\p{C}|\x60]/gu,' ')+'`'):
+      (data?.specs||[]).slice(0,4).map(escape);
+    const facts=[...(data?.features||[]).slice(0,3).map(escape),...specs].join('、');
     const check=p.imageCheck?.status==='headers-ok'?'响应正常':p.imageCheck?'响应待核':'查源';
     const image=data?.image&&/^https:\/\/[^|<>\s\\]+$/.test(data.image)?'['+(data.imageOrigin==='catalogue'?'目录图 · ':'')+check+'](<'+data.image+'>)':'待查';
     out.push('| ['+label+'](<'+p.url+'>)'+sku+doc+' | '+(/^http-\d{3}$/.test(p.status)?'原站 HTTP '+p.status.slice(5):statusLabel(p.status))+' | '+price+' | '+(facts||'待查')+' | '+image+' | '+(extra.join('，')||'—')+' |');
   }
   out.push('','## 近七天对照','',
-    '| 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |',
-    '|---|---:|---:|---:|---:|---:|---:|---:|---:|');
-  for(const {day,counts:n,usage:u,editorial:e} of days)out.push('| '+[day,n.raw,n.groups,n.readable,n.nativePrice,n.nativeSpecs,n.specHints+' / '+(u.firecrawl??'待查'),n.priceHints+' / '+(u.apify??'待查'),e?e.admitted+' / '+(e.visible??'待核'):'待核'].join(' | ')+' |');
+    '| 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | ≥4 具名参数页 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
+  for(const {day,counts:n,usage:u,editorial:e} of days)out.push('| '+[day,n.raw,n.groups,n.readable,n.nativePrice,n.nativeSpecs,n.namedSpecPages??'未记录',n.specHints+' / '+(u.firecrawl??'待查'),n.priceHints+' / '+(u.apify??'待查'),e?e.admitted+' / '+(e.visible??'待核'):'待核'].join(' | ')+' |');
   out.push('','保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。','');
   return out.join('\n');
 }

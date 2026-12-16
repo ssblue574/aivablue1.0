@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {productBrief,groupProducts,productEvent,briefMarkdown} from '../product-brief.mjs';
-import {nativeFields,productTarget,supplement} from '../product-pages.mjs';
+import {nativeFields,productTarget,supplement,providerKeys} from '../product-pages.mjs';
 
 const day='2026-12-16';
 const url='https://item.lenovo.com.cn/product/1059036.html';
@@ -20,6 +20,54 @@ const firecrawl=(p=url)=>({success:true,data:{metadata:{url:p,statusCode:200,tit
   markdown:name+' QY21Y06862 3小时送达 规格参数 1200mAh 1.7kg 3.3V 1.7kg 售后服务 24小时'}});
 const noPause=async()=>{};
 const get=async u=>response(u);
+
+test('只从匹配货号的原厂主规格表按行取值，同值的不同参数分开，不采比较表和包装',async()=>{
+  const url='https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b';
+  const model='AtomS3R AI Chatbot Kit v1B',sku='K147-V1B';
+  const quote={kind:'brand',model,url,sku,sourceUrl:'https://shop.m5stack.com/collections/all-products.atom',value:21,currency:'USD',observedOn:day};
+  const offer={'@type':'Offer',sku,price:'21',priceCurrency:'USD',url:url+'?variant=567',availability:'https://schema.org/InStock'};
+  const p={'@type':'Product',name:model,url,brand:{name:'M5Stack-Store'},sku,offers:[offer],
+    image:'https://cdn.shopify.com/s/files/1/0056/7689/2250/files/test.webp',description:'Speech recognition. Custom wake words.'};
+  const html='<title>'+model+'</title><script type="application/ld+json">'+JSON.stringify(p)+'</script>'+
+    '<a href="https://docs.m5stack.com/en/products/sku/'+sku+'">Guide</a>'+'.'.repeat(70);
+  const table='<h2 id="specifications" data-id="Specifications">Specifications</h2><div class="table-container"><table>'+
+    '<tr><th>Specification</th><th>Parameter</th></tr>'+
+    '<tr><td>Flash</td><td>8MB</td></tr><tr><td>PSRAM</td><td>8MB</td></tr>'+
+    '<tr><td>SoC</td><td>ESP32-S3</td></tr><tr><td>Wi-Fi</td><td>2.4 GHz</td></tr>'+
+    '<tr><td>Product Weight</td><td>6.6g</td></tr><tr><td>Package Size</td><td>40mm</td></tr>'+
+    '<tr><td>Display</td><td>20</td><td>25</td></tr><tr><td>CPU</td><td>https://unsafe.test/</td></tr></table></div>';
+  const page=html+'<script>'+table+'</script>'+table+'<table><tr><td>Flash</td><td>256GB</td></tr></table>';
+  const input={day,rows:[{url,title:model,firstSeen:day,via:'direct',published:day,source:'M5Stack 官方商城上架记录'}],
+    offers:[quote],get:async u=>response(u,200,page)};
+  const b=await productBrief(input);
+  assert.equal(b.counts.namedSpecPages,1);
+  assert.equal(b.counts.withNamedFields,1);
+  assert.equal(b.counts.nativeSpecs,0);
+  const pairs=b.pages[0].native.specPairs;
+  assert.deepEqual(pairs.map(p=>[p.label,p.value]),[['SoC','ESP32-S3'],['Flash','8MB'],['PSRAM','8MB'],['Wi-Fi','2.4 GHz'],['Product Weight','6.6g']]);
+  assert.match(briefMarkdown(b),/Flash .8MB.、PSRAM .8MB./);
+  assert.doesNotMatch(briefMarkdown(b),/256GB|unsafe\.test|40mm/);
+  assert.deepEqual((await nativeFields(url,html+table+table,quote)).specPairs,[]);
+  assert.deepEqual((await nativeFields(url,page,{...quote,sku:'other'})).specPairs,[]);
+  const again=await productBrief({...input,previous:b,offers:[{...quote,value:99}]});
+  assert.equal(again.counts.namedSpecPages,0);
+  assert.equal(again.counts.withNamedFields,0);
+  assert.doesNotMatch(briefMarkdown(again),/PSRAM .8MB./);
+});
+
+test('中文规格保留识别条件与范围，同名冲突、推荐品、隐藏区及非商品页不能提供参数',async()=>{
+  const html='<title>FP01 传感器</title><h1>FP01 传感器</h1><div>货号</div><div class="content2">SEN0736</div>'+
+    '<p>用户评价 简介 离线识别 相关数据</p>'+'-'.repeat(90);
+  const list='<h3><strong>技术规格</strong></h3><ul><li>手势有效识别距离：良好光照条件下 0.1-1m，建议0.5m</li>'+
+    '<li>手部关键点：21个关键点</li><li>人体骨架关键点：17个关键点</li><li>供电电压：3.3V–5V</li>'+
+    '<li>尺寸：10cm</li><li>尺寸：33cm</li><li>价格：888元</li><li>显示：<a href="/">点击</a></li></ul>'+
+    '<h3>配送清单</h3><ul><li>Flash：512GB</li></ul>';
+  const q=await nativeFields(df,html+'<template>'+list+'</template>'+list);
+  assert.deepEqual(q.specPairs.map(p=>p.value),['21个关键点','17个关键点','良好光照条件下 0.1-1m，建议0.5m','3.3V–5V']);
+  assert.deepEqual((await nativeFields(df,html+list+list)).specPairs,[]);
+  assert.equal((await nativeFields(df,html.replace('SEN0736','')+list)).specPairs,undefined);
+  assert.equal((await nativeFields(story,html+list))?.specPairs,undefined);
+});
 
 test('商城、货号和单个销售规格都吻合才能记美元价，版本日期、商城时间和发现日分开',async()=>{
   const url='https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b';
@@ -105,6 +153,11 @@ test('美区单规格网关核对卖方、库存和本体参数，排除相邻�
     'Specifications Quantity Value Physical 60x27x11 mm 10 g 5 V 8 MB Firmware capabilities 1200W';
   const native=await nativeFields(url,html([item]),quote);
   assert.equal(native.price.value,24.99);
+  const table='<h2 id="ShellyBLUGatewayGen3-Specifications"><span></span>Specifications</h2><div class="kb-tablewrap"><table>'+
+    '<tr><th>Quantity</th><th>Value</th></tr><tr><td colspan="2">Physical</td></tr>'+
+    '<tr><td><p>Flash:</p></td><td>8 MB</td></tr><tr><td>Power consumption:</td><td>&lt; 1 W (up to 5 W peak)</td></tr></table></div>';
+  assert.deepEqual((await nativeFields(url,html([item])+table,quote)).specPairs.map(x=>x.value),['8 MB','< 1 W (up to 5 W peak)']);
+  assert.deepEqual((await nativeFields(url,html([item])+table.replace('Gen3','Gen4'),quote)).specPairs,[]);
   assert.deepEqual(native.specs,['60x27x11mm','10g','5V','8MB']);
   assert.equal((await nativeFields(url,html([item]).replace('In stock','No stock'),quote)).price,undefined);
   assert.equal(await nativeFields(url,html([item,item]),quote),undefined);
@@ -243,6 +296,23 @@ test('补查仅提供同页线索，冲突价格不自动选取，规格排除�
   assert.deepEqual(supplement('apify',page,conflict),{status:'conflict',prices:[6999,7999],currency:'CNY'});
   assert.deepEqual(supplement('firecrawl',page,firecrawl()),{status:'review',specs:['1200mAh','1.7kg','3.3V'],credits:1});
   assert.equal(page.native.price,undefined);
+});
+
+test('云端凭据只传给所属服务，贴反、带引号、截断或换行时不发出请求',async()=>{
+  const a='apify_api_'+'a'.repeat(32),f='fc-'+'f'.repeat(32);
+  const pair=(apify,firecrawl)=>providerKeys({APIFY_TOKEN:apify,FIRECRAWL_API_KEY:firecrawl});
+  assert.deepEqual(pair(' '+a+' ',f+'\n'),{apify:a,firecrawl:f});
+  assert.deepEqual(pair(),{apify:'',firecrawl:''});
+  assert.deepEqual(pair(a,'bad'),{apify:a,firecrawl:null});
+  for(const invalid of [pair(f,a),pair(a+'\n'+a,'"'+f+'"'),pair('apify_api_short','fc-short')]){
+    let sent=0;
+    const b=await productBrief({day,rows,keys:invalid,get:async u=>response(u),post:async()=>{sent++}});
+    assert.equal(sent,0);
+    assert.equal(b.providers.apify,'格式异常，未发送');
+    assert.equal(b.providers.firecrawl,'格式异常，未发送');
+    assert.deepEqual(b.days.at(-1).usage,{firecrawl:0,apify:0});
+    assert.doesNotMatch(JSON.stringify(b)+briefMarkdown(b),/apify_api_|fc-ffff/);
+  }
 });
 
 test('无密钥不调用，后续接入只填缺口，不重复计数，不把令牌或原始正文写入报告',async()=>{
@@ -497,6 +567,11 @@ test('国际商店只认可 JSON、正文与供应商货号一致的明价，演
   assert.equal(b.groups[0].latestReport,null);
   assert.equal(b.groups[0].releaseDate,null);
   assert.match(briefMarkdown(b),/国际站 USD 29.9/);
+  const spec='<h4>Specification </h4><div><li>Hand Keypoints: 21 keypoints</li><li>Supply Voltage: 3.3V–5V</li></div>'+
+    '<h4>Shipping List</h4><li>Weight: 2kg</li>';
+  const same=await nativeFields(global,make(offer)+spec);
+  assert.deepEqual(same.specPairs.map(p=>p.value),['21 keypoints','3.3V–5V']);
+  assert.equal(await nativeFields(global,make(offer,'DFR1303')+spec),undefined);
   assert.equal((await nativeFields(global,make({...offer,price:100}))).price,undefined);
   assert.equal((await nativeFields(global,make({...offer,url:home}))).price,undefined);
   assert.equal((await nativeFields(global,make({...offer,availability:'https://schema.org/OutOfStock'}))).price,undefined);
