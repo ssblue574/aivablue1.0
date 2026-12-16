@@ -40,15 +40,47 @@
         "classics": 118
       },
       "liveFp": "dff536276bce8ed9"
+    },
+    {
+      "at": "2026-12-16T09:28:22.382+08:00",
+      "slot": "BJ-09",
+      "runId": "49692996472",
+      "attempt": "1",
+      "upstreamId": 49692883831,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 62 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 0,
+        "articles": 42,
+        "classics": 20
+      },
+      "products": {
+        "checked": [],
+        "blocked": []
+      },
+      "live": {
+        "cards": 300,
+        "articles": 169,
+        "classics": 118
+      },
+      "liveFp": "dff536276bce8ed9"
     }
   ],
   "main": {
     "counts": {
-      "cards": 322,
-      "articles": 205,
+      "cards": 320,
+      "articles": 211,
       "classics": 138
     },
-    "fp": "54665206f0319c50"
+    "fp": "8ffe31854bea575c"
   },
-  "mainSha": "352e4c18ce5657b4114355f7adad7e60b97e179e"
+  "mainSha": "31481b5d866b4673ccfb63dbda9e0eadd4ff7b3d"
 }
