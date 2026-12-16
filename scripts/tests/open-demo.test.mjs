@@ -25,6 +25,49 @@ const asset=url.replace('tag','download')+'/scene.html';
 const base={sourceUrl:url,eventSourceUrl:url,imageLicenseUrl:raw+'LICENSE',imageSourceUrl:raw+'docs/ui.png',imageCredit:'© 2026 Author MIT',
   verifiedSources:[url,raw+'README.md'],occurredAt:'2026-12-15'};
 const when='2026-12-14T16:08:12Z';
+test('首发多段录屏须在作者原版用户手册、发布演示、播放器和同日素材之间逐项对应',async()=>{
+  const {walkthroughSet,manualPictures}=await import('../open-demo.mjs');
+  const guide='docs/USER_GUIDE.zh-CN.md',file='docs/assets/manual/control-panel.png';
+  const desc='- **Place a title** — select the title and drag it into the center.\n- **Output a copy** — open the export panel and export a JPG file.';
+  const body='First public release. Watch two clips at [site]('+root+')\n'+desc;
+  const readme='Real-screen clips at [site]('+root+') [用户手册]('+guide+')\n'+desc;
+  const manual='![程序编辑界面](assets/manual/control-panel.png)';
+  const paths=['assets/videos/select.mp4','assets/videos/export.mp4'],clips=paths.map(s=>root+s);
+  const html=paths.map(s=>'<video controls><source src="'+s+'" type="video/mp4"></video>').join('');
+  const orig=[file,guide,...paths.map(p=>'docs/'+p)].map((path,i)=>({path,type:'blob',mode:'100644',sha:String(i+1).repeat(40),size:40000+i}));
+  const item={...base,imageSourceUrl:raw+file,verifiedSources:[...base.verifiedSources,raw+guide,root],video:{url:root}};
+  const run=async({x={},notes=body,md=readme,handbook=manual,document=html,art=orig,tag=sha,stale=false,
+    old=false,clipList=clips,redirect=false,wrongMime=false,wrongSize=false,pre=false,player=true}={})=>{
+    const page=async u=>({text:u===raw+guide?handbook:md});
+    const get=async(u,kind,opt)=>{
+      const out=(text,ct='text/plain')=>({status:200,url:u,bytes:Buffer.from(text),headers:{'content-type':ct}});
+      if(kind==='text')return out(u===raw+'LICENSE'?license:document);
+      if(kind==='video'){
+        assert.equal(opt.method,'HEAD');
+        return {url:redirect?u+'?source=alt':u,status:200,headers:{'content-type':wrongMime?'text/html':'video/mp4',
+          'content-length':String(wrongSize?12345:40002+clips.indexOf(u))}};
+      }
+      assert.equal(kind,'json');
+      const j=u.includes('/releases/')?{...rel,body:notes,prerelease:pre}:
+        u.includes('/git/ref/')?{object:{type:'commit',sha:tag}}:
+        u.includes('/git/trees/')?{sha,truncated:stale,tree:art}:
+        [{sha,commit:{committer:{date:old?'2026-12-01T00:00:00Z':when}}}];
+      return out(JSON.stringify(j),'application/json');
+    };
+    return checkOpenDemo({...item,...x},page,get,async()=>({text:'watch',player,clips:clipList}));
+  };
+  assert.equal(walkthroughSet({...rel,body},'author/instrument',readme).total,2);
+  assert.deepEqual(manualPictures(manual),[file]);
+  assert.equal((await run()).url,root);
+  for(const opts of [{x:{video:null}},{pre:true},{x:{eventSourceUrl:root}},{x:{verifiedSources:base.verifiedSources}},
+    {x:{video:{url:root+'other'}}},{notes:body.replace('two','three')},{notes:body.replace('First public','Regular')},
+    {md:readme.replace('export a JPG','export a PNG')},{md:readme+' Images not licensed'},
+    {handbook:manual+' assets excluded'},{handbook:manual.replace('control-panel','logo')},
+    {tag:'b'.repeat(40)},{player:false},{document:html.replace(' controls','')},{document:html.replace('assets/','../')},
+    {clipList:[clips[0],clips[0]]},{clipList:[...clips].reverse()},{stale:true},{art:orig.slice(1)},
+    {art:orig.map((v,i)=>i===3?{...v,sha:orig[2].sha}:v)},{old:true},{redirect:true},{wrongSize:true},{wrongMime:true}])
+    await assert.rejects(run(opts));
+});
 const rel={tag_name:'v1',html_url:url,draft:false,prerelease:false,published_at:when,
   body:'Try the sample. Compare and select the outputs. Open '+asset,assets:[{state:'uploaded',size:1000,name:'scene.html',browser_download_url:asset}]};
 const walk='Watch the short demo of drawing on Linux '+root+'#demo '+root+'demo/test.mp4';

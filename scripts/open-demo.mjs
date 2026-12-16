@@ -287,6 +287,77 @@ async function verifyGuide(x,guide,api,tag,revision,folder,file,request){
 // Secondary license, release API and media probes run *after* HTML checking.
 // Propagate only genuine transport outages to the existing gate retry queue.
 // A bad tag, stale recording, forbidden URL or malformed response still fails.
+// Some first releases publish a set of screen recordings on the author's
+// Pages site. The README links the illustrated manual, not a still directly.
+// The gallery, release and manual must be from the same publisher and tag.
+const reservedArt=s=>/(?:screenshots?|images?|artwork|assets).{0,80}(?:not covered|excluded|not licensed|all rights reserved|may not be reproduced)|图片.{0,40}(?:禁止转载|保留所有权利|不在许可范围内)/i.test(s);
+export function linkedManual(md){
+  const manuals=[...md.matchAll(/\]\((docs\/(?:USER[_-]GUIDE|MANUAL|user-guide|manual)(?:\.zh-CN)?\.md)\)/g)].map(m=>m[1]);
+  return manuals.find(p=>p.endsWith('.zh-CN.md'))||manuals[0];
+}
+export function manualPictures(md){
+  if(!md||reservedArt(md))return [];
+  const entries=[...md.replace(/<!--[\s\S]*?-->/g,'').matchAll(/!\[([^\]\n]{3,120})\]\((assets\/(?:manual|screenshots)\/[\w-]{2,80}\.(?:png|jpe?g|webp))\)/gi)];
+  return [...new Set(entries.filter(m=>!/(?:icon|badge|logo|mascot|avatar|sponsor|partner|donate|stock photo|第三方供图)/i.test(m[1]+' '+m[2]))
+    .map(m=>'docs/'+m[2]))].slice(0,20);
+}
+export function walkthroughSet(rel,project,md){
+  const [owner,name]=project.split('/');
+  const root='https://'+owner.toLowerCase()+'.github.io/'+name+'/';
+  const guide=linkedManual(md),body=rel.body||'';
+  if(!guide||rel.draft!==false||rel.prerelease!==false||!beijing(rel.published_at)||!releaseUrl.test(rel.html_url)||
+    !exact(rel.html_url,'https://github.com/'+project+'/releases/tag/'+rel.tag_name)||
+    !/\b(?:first public|initial public|first stable) (?:open[- ]source )?release\b/i.test(body)||
+    !body.includes(']('+root+')')||!md.includes(']('+root+')')||reservedArt(md)||reservedArt(body)||
+    !/\b(?:real-screen|screen-recorded|actual screen|live screen) (?:clips|videos|recordings)\b/i.test(md))return;
+  const actions=[...body.matchAll(/^[-*]\s+\*\*([^\n*]{4,90})\*\*\s+[—–-]\s+([^\r\n]{24,260})/gm)]
+    .filter(m=>md.includes(m[0])&&/\b(?:open|select|drag|click|press|choose|search|switch|draw|type|write|export|confirm)\b/i.test(m[2]));
+  const numbers=['zero','one','two','three','four','five','six'];
+  if(actions.length<2||actions.length>6||new Set(actions.map(m=>m[1])).size!==actions.length||
+    !new RegExp('\\b(?:'+actions.length+'|'+numbers[actions.length]+') (?:demo )?(?:videos|clips|recordings)\\b','i').test(body))return;
+  return {type:'walkthrough-set',root,guide,total:actions.length};
+}
+async function verifyWalkthroughs(x,set,api,tag,revision,folder,file,request,readPlayer){
+  need(x.eventSourceUrl===x.sourceUrl&&x.video?.url===set.root&&x.verifiedSources.includes(set.root)&&
+    x.verifiedSources.includes(folder+set.guide)&&await tagCommit(api,tag,request)===revision,
+    '教程、演示页和首发版本必须对应');
+  const html=await textAsset(folder+'docs/index.html',request);
+  const source=html.replace(/<!--[\s\S]*?-->|<(script|template|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
+  const videos=[...source.matchAll(/<video\b([^>]{0,4096})>([\s\S]{1,12000}?)<\/video\s*>/gi)];
+  need(videos.length===set.total,'演示播放器数量与首发说明不符');
+  const paths=videos.map(([,attrs,inside])=>{
+    const tags=[...inside.matchAll(/<source\b([^>]{1,2048})>/gi)];
+    const src=tags[0]?.[1].match(/\ssrc=["'](assets\/videos\/[\w-]{2,96}\.mp4)["']/i)?.[1];
+    need(/\scontrols(?:\s|=|$)/i.test(attrs)&&!/\s(?:hidden|src|disabled)\b/i.test(attrs)&&
+      tags.length===1&&src&&/\stype=["']video\/mp4["']/i.test(tags[0][1]),'原版页面缺可操控的 MP4 样片');
+    return src;
+  });
+  const live=await readPlayer(set.root);
+  need(new Set(paths).size===set.total&&live.player===true&&live.clips?.length===set.total&&
+    paths.every((path,i)=>live.clips[i]===set.root+path),'实际播放器的录屏与原版发布页不符');
+  const tree=await publicJson(api+'/git/trees/'+revision+'?recursive=1',request);
+  const entry=path=>{
+    const hit=tree?.tree?.filter(r=>r.path===path);
+    need(tree?.truncated===false&&tree.sha===revision&&hit?.length===1&&hit[0].type==='blob'&&hit[0].mode==='100644'&&
+      shaPattern.test(hit[0].sha)&&Number.isSafeInteger(hit[0].size)&&hit[0].size>3000,'同版本材料不完整');
+    return hit[0];
+  };
+  entry(file);entry(set.guide);
+  const films=paths.map(path=>entry('docs/'+path));
+  need(new Set(films.map(f=>f.sha)).size===set.total,'重复录屏不能算不同演示');
+  for(const path of [file,'docs/assets/videos']){
+    const history=await publicJson(api+'/commits?path='+encodeURIComponent(path)+'&sha='+revision+'&per_page=2',request);
+    need(Array.isArray(history)&&history.length===1&&shaPattern.test(history[0].sha)&&
+      beijing(history[0].commit?.committer?.date)===x.occurredAt,'不能将历史封面或旧演示按新版本计数');
+  }
+  for(const [i,url] of live.clips.entries()){
+    const r=await request(url,'video',{method:'HEAD'});
+    need(r.status===200&&r.url===url&&/^video\/mp4(?:;|$)/i.test(r.headers?.['content-type']||'')&&
+      films[i].size>10000&&Number(r.headers['content-length'])===films[i].size,'实际演示视频与同版本文件类型或长度不符');
+  }
+  return {type:set.type,url:set.root};
+}
+
 export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page) {
   const request=async (...args)=>{
     let response;
@@ -321,8 +392,10 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
   const readme=folder+'README.md';
   need(x.verifiedSources.includes(readme),'缺同版本演示说明');
   const md=(await page(readme)).text;
-  need((md.includes(']('+file+')')||md.includes('src="'+file+'"'))&&
-     !/(?:screenshots?|images?|artwork|assets).{0,70}(?:not covered|excluded|not licensed|all rights reserved|may not be reproduced)/i.test(md),'原项目未展示该图或图权存在保留');
+  const direct=md.includes(']('+file+')')||md.includes('src="'+file+'"');
+  const manual=linkedManual(md);
+  need(!reservedArt(md)&&(direct||manual&&x.verifiedSources.includes(folder+manual)&&
+    manualPictures((await page(folder+manual)).text).includes(file)),'原项目未展示该图或图权存在保留');
   const license=await request(x.imageLicenseUrl,'text');
   const terms=license.bytes?.toString('utf8')||'';
   const holder=terms.match(/Copyright\s*(?:\(c\)|©)\s*(20\d\d) (.+)/i);
@@ -334,6 +407,11 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
   need(rel.draft===false&&rel.tag_name===tag&&exact(rel.html_url,x.sourceUrl)&&
     beijing(rel.published_at)===x.occurredAt,'近两日公开发布记录与发生日不符');
   const localized=folder+'README.zh-CN.md';
+  if(!direct){
+    const set=walkthroughSet(rel,project,md);
+    need(set,'仅有手册配图不能证明已发布演示');
+    return verifyWalkthroughs(x,set,api,tag,revision,folder,file,request,readPlayer);
+  }
   const pair=captionedPair(rel,project,md,beijing);
   if(pair){
     need(x.verifiedSources.includes(localized)&&x.verifiedSources.includes(pair.zh)&&x.video?.url===pair.zh&&

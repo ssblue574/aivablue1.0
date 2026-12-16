@@ -536,14 +536,14 @@ export async function verifyEditorial(x, day, read, cfg) {
     if(/^https:\/\/github\.com\/[^?#]+\/releases\/tag\//i.test(x.sourceUrl)){
       const {checkOpenDemo}=await import('./open-demo.mjs');
       const result=await checkOpenDemo(x,page,undefined,async url=>{
-        // Player-only pages never count as articles. This reader is reachable
-        // only after verifying a matching release and both original tracks.
+        // Player pages never count as articles. These signals are usable only
+        // with the matching tag, films and independent proof in checkOpenDemo.
         const r=await read(url);
         if(r?.result==='too-short'&&r.status===200&&r.finalUrl===url&&
-          r.signals?.player===true&&r.signals?.clips?.length===1&&x.video?.url===url)return r.signals;
+          r.signals?.player===true&&r.signals?.clips?.length>=1&&r.signals.clips.length<=6&&x.video?.url===url)return r.signals;
         return page(url);
       });
-      if(result?.type==='captioned-player'&&result.url===x.video?.url)return;
+      if(['captioned-player','walkthrough-set'].includes(result?.type)&&result.url===x.video?.url)return;
     }else ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)||
       completedShowcase(eventPage.text)||await interactiveLaunch(x,eventPage,page)) &&
       !future.test(intro)&&!planned.test(intro)&&!preview.test(intro), '原文未核实已举行的技术发布会或演示');
