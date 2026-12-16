@@ -16,8 +16,8 @@
     "priceConflicts": 1,
     "pages": 23,
     "readable": 23,
-    "nativePrice": 5,
-    "nativeCNY": 4,
+    "nativePrice": 6,
+    "nativeCNY": 5,
     "nativeImages": 18,
     "nativeFeatures": 17,
     "nativeSpecs": 15,
@@ -46,8 +46,8 @@
         "priceConflicts": 1,
         "pages": 23,
         "readable": 23,
-        "nativePrice": 5,
-        "nativeCNY": 4,
+        "nativePrice": 6,
+        "nativeCNY": 5,
         "nativeImages": 18,
         "nativeFeatures": 17,
         "nativeSpecs": 15,
@@ -2237,7 +2237,8 @@
     {
       "url": "https://www.garmin.com.cn/products/wearables/descent-x10/",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "Garmin Descent X10 | 水肺潜水电脑 | 智能穿戴 | Garmin 佳明官方网站",
@@ -2263,7 +2264,12 @@
         "image": "https://www.garmin.com.cn/m/cn/g/products/descent-x10-cf-lg.jpg",
         "sku": "010-04686-10",
         "model": "Descent X10",
-        "priceCheck": "unverified"
+        "price": {
+          "value": 2580,
+          "currency": "CNY",
+          "basis": "官方同料号在售报价",
+          "observedOn": "2026-12-16"
+        }
       }
     },
     {

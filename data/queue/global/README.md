@@ -1,12 +1,12 @@
 # 全球扫源日报 · 2026-12-16
 
-共 186 个入口，直采 139 个，解析成功 119 个，未解析 20 个，另有 47 个按需核验。
+共 186 个入口，直采 139 个，解析成功 120 个，未解析 19 个，另有 47 个按需核验。
 
 以下均为原始线索。同一事件可能出现在多个栏目，仍需核准原始日期、来源、价格、型号和图权。线索数量不计入已审核、已入库或已发布数量。无原始日期的线索按首次发现时间留档，不进入快讯清单。
 
 - [product](product.json) 64 条
 - [flash](flash.json) 19 条
-- [intel](intel.json) 1802 条
+- [intel](intel.json) 1804 条
 - [startup](startup.json) 524 条
 - [classic](classic.json) 68 条
 
@@ -20,50 +20,48 @@
 
 从公开新闻页和订阅正文提取到 457 条[商品、众筹项目和视频直达链接](referrals.json)。这些链接仍需确认型号、日期、官方账号、价格和在售状态。
 
-原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 9 个，仅索引有线索的有 45 个。索引和官方博客不能替代原始项目页或报价。
+原入口失败或按需查询时，另从发布方公开渠道解析到链接的有 9 个，仅索引有线索的有 43 个。索引和官方博客不能替代原始项目页或报价。
 
-- [工信部](https://www.miit.gov.cn/) · 发布方公开渠道，93 条链接
-- [Business Wire](https://news.google.com/rss/search?q=site%3Abusinesswire.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，98 条链接
+- [工信部](https://www.miit.gov.cn/) · 发布方公开渠道，90 条链接
+- [Business Wire](https://news.google.com/rss/search?q=site%3Abusinesswire.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，97 条链接
 - [Kickstarter](https://updates.kickstarter.com/rss/) · 发布方公开渠道，15 条链接
 - [Indiegogo](https://news.google.com/rss/search?q=site%3Aindiegogo.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，100 条链接
 - [BackerKit](https://www.backerkit.com/blog/feed/) · 发布方公开渠道，15 条链接
 - [Smart Home Compared](https://news.google.com/rss/search?q=site%3Asmarthomecompared.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，24 条链接
+- [EIMA](https://news.google.com/rss/search?q=site%3Aeima.it%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，1 条链接
 - [小米](https://news.google.com/rss/search?q=site%3Ami.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，100 条链接
 - [Wareable](https://news.google.com/rss/search?q=site%3Awareable.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，21 条链接
 - [The Robot Report](https://news.google.com/rss/search?q=site%3Atherobotreport.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，99 条链接
 - [Farm Progress](https://news.google.com/rss/search?q=site%3Afarmprogress.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，98 条链接
 - [36氪](https://news.google.com/rss/search?q=site%3A36kr.com%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，100 条链接
 - [极客公园](https://news.google.com/rss/search?q=site%3Ageekpark.net%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，100 条链接
-- [量子位](https://news.google.com/rss/search?q=site%3Aqbitai.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，1 条链接
 - [YC](https://www.ycombinator.com/blog/rss) · 发布方公开渠道，15 条链接
 - [SEC Form D](https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D&owner=include&count=40&output=atom) · 发布方公开渠道，23 条链接
 - [Crunchbase](https://news.crunchbase.com/feed/) · 发布方公开渠道，8 条链接
 - [Dealroom](https://dealroom.co/blog) · 发布方公开渠道，15 条链接
 - [X 官方账号](https://news.google.com/rss/search?q=site%3Ax.com%20(launch%20event%20OR%20developer%20keynote%20OR%20AI%20demo)%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，97 条链接
 - [哔哩哔哩官方账号](https://news.google.com/rss/search?q=site%3Abilibili.com%2Fvideo%20(%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%96%B0%E5%93%81%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA)%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，55 条链接
-- [海关总署](https://news.google.com/rss/search?q=site%3Acustoms.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，97 条链接
+- [海关总署](https://news.google.com/rss/search?q=site%3Acustoms.gov.cn%20when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，96 条链接
 - [YouTube 官方频道](https://www.youtube.com/feeds/videos.xml?channel_id=UCVHFbqXqoYvEWM1Ddxl0QDg) · 发布方公开渠道，15 条链接
 - [Microsoft Build](https://devblogs.microsoft.com/blog/feed/) · 发布方公开渠道，10 条链接
-- [Google DeepMind](https://news.google.com/rss/search?q=site%3Adeepmind.google%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，5 条链接
 - [Tech in Asia](https://news.google.com/rss/search?q=site%3Atechinasia.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，99 条链接
-- [中国技术现场演示](https://news.google.com/rss/search?q=(%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%AE%9E%E6%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%E5%A4%A7%E4%BC%9A)%20(%E6%99%BA%E8%83%BD%E4%BD%93%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%A4%A7%E6%A8%A1%E5%9E%8B)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，41 条链接
-- [中国硬件与软件发布会](https://news.google.com/rss/search?q=(%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E5%8F%91%E5%B8%83%E6%B4%BB%E5%8A%A8%20OR%20%E5%8F%91%E5%B8%83%E4%BB%AA%E5%BC%8F)%20(%E6%99%BA%E8%83%BD%20OR%20%E8%8A%AF%E7%89%87%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%BC%80%E6%BA%90)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，53 条链接
-- [中国智能新品大陆定价](https://news.google.com/rss/search?q=(%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E5%8F%91%E4%BB%B7%20OR%20%E4%B8%8A%E5%B8%82)%20(%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%20OR%20%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E6%88%92%E6%8C%87%20OR%20%E6%9C%BA%E6%A2%B0%E8%87%82%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA)%20%E5%85%83%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，44 条链接
+- [中国技术现场演示](https://news.google.com/rss/search?q=(%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%AE%9E%E6%9C%BA%E6%BC%94%E7%A4%BA%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%E5%A4%A7%E4%BC%9A)%20(%E6%99%BA%E8%83%BD%E4%BD%93%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%A4%A7%E6%A8%A1%E5%9E%8B)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，43 条链接
+- [中国硬件与软件发布会](https://news.google.com/rss/search?q=(%E5%8F%91%E5%B8%83%E4%BC%9A%20OR%20%E5%8F%91%E5%B8%83%E6%B4%BB%E5%8A%A8%20OR%20%E5%8F%91%E5%B8%83%E4%BB%AA%E5%BC%8F)%20(%E6%99%BA%E8%83%BD%20OR%20%E8%8A%AF%E7%89%87%20OR%20%E8%BD%AF%E4%BB%B6%20OR%20%E5%BC%80%E6%BA%90)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，50 条链接
+- [中国智能新品大陆定价](https://news.google.com/rss/search?q=(%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E5%8F%91%E4%BB%B7%20OR%20%E4%B8%8A%E5%B8%82)%20(%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%20OR%20%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E6%88%92%E6%8C%87%20OR%20%E6%9C%BA%E6%A2%B0%E8%87%82%20OR%20%E6%9C%BA%E5%99%A8%E4%BA%BA)%20%E5%85%83%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，43 条链接
 - [海外品牌国行产品](https://news.google.com/rss/search?q=(%E5%9B%BD%E8%A1%8C%20OR%20%E4%B8%AD%E5%9B%BD%E5%A4%A7%E9%99%86)%20(%E6%99%BA%E8%83%BD%E7%A1%AC%E4%BB%B6%20OR%20%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%20OR%20%E5%8A%A9%E7%9B%B2%20OR%20%E6%99%BA%E8%83%BD%E7%A9%BF%E6%88%B4)%20(%E5%BC%80%E5%94%AE%20OR%20%E5%8F%91%E5%94%AE%20OR%20%E4%B8%8A%E5%B8%82)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，1 条链接
 - [北美开发者演示与发布回放](https://news.google.com/rss/search?q=(%22live%20demo%22%20OR%20%22developer%20keynote%22%20OR%20%22launch%20event%22)%20(AI%20OR%20robotics%20OR%20software%20OR%20hardware)%20when%3A3d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，44 条链接
 - [印度技术发布实录](https://news.google.com/rss/search?q=(%22live%20demonstration%22%20OR%20%22launch%20event%22%20OR%20%22demo%20day%22)%20(AI%20OR%20robots%20OR%20computing)%20when%3A3d&hl=en-IN&gl=IN&ceid=IN:en) · 搜索索引，43 条链接
 - [韩国技术发布活动](https://news.google.com/rss/search?q=(%EB%B0%9C%ED%91%9C%ED%9A%8C%20OR%20%EC%8B%9C%EC%97%B0%ED%9A%8C)%20(%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20OR%20%EB%A1%9C%EB%B4%87%20OR%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5)%20when%3A3d&hl=ko&gl=KR&ceid=KR:ko) · 搜索索引，33 条链接
-- [日本技术发布活动](https://news.google.com/rss/search?q=(%E7%99%BA%E8%A1%A8%E4%BC%9A%20OR%20%E5%AE%9F%E6%BC%94)%20(%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%20OR%20%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%20OR%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC)%20when%3A3d&hl=ja&gl=JP&ceid=JP:ja) · 搜索索引，44 条链接
-- [中国大陆传感与工业控制](https://news.google.com/rss/search?q=(%E6%99%BA%E8%83%BD%20OR%20%E8%81%94%E5%8A%A8%20OR%20%E6%84%9F%E7%9F%A5)%20(%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E5%B7%A5%E4%B8%9A%E7%BD%91%E5%85%B3%20OR%20%E6%8E%A7%E5%88%B6%E5%99%A8%20OR%20%E7%9B%91%E6%B5%8B%E4%BB%AA)%20(%E4%B8%8A%E5%B8%82%20OR%20%E5%BC%80%E5%94%AE%20OR%20%E5%85%83)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，62 条链接
-- [中国大陆运动训练与辅助](https://news.google.com/rss/search?q=(%E5%A4%96%E9%AA%A8%E9%AA%BC%20OR%20%E8%BF%90%E5%8A%A8%E5%88%86%E6%9E%90%E4%BB%AA%20OR%20%E5%8A%A9%E5%90%AC%20OR%20%E5%8A%A9%E7%9B%B2%20OR%20%E5%8A%A9%E8%A1%8C%20OR%20%E6%99%BA%E8%83%BD%E8%AE%AD%E7%BB%83%E5%99%A8)%20(%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E5%8F%91%E4%BB%B7%20OR%20%E5%AE%9A%E4%BB%B7%20OR%20%E5%94%AE%E4%BB%B7)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，18 条链接
-- [中国大陆创作与智能乐器](https://news.google.com/rss/search?q=(%E6%99%BA%E8%83%BD%E4%B9%90%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E5%90%89%E4%BB%96%20OR%20%E7%94%B5%E5%AD%90%E4%B9%90%E5%99%A8%20OR%20%E5%BD%95%E9%9F%B3%E5%8D%A1%20OR%20%E7%A6%BB%E7%BA%BF%E7%BF%BB%E8%AF%91)%20(%E5%BC%80%E5%94%AE%20OR%20%E4%B8%8A%E5%B8%82%20OR%20%E5%94%AE%E4%BB%B7%20OR%20%E9%A6%96%E5%8F%91)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，3 条链接
+- [日本技术发布活动](https://news.google.com/rss/search?q=(%E7%99%BA%E8%A1%A8%E4%BC%9A%20OR%20%E5%AE%9F%E6%BC%94)%20(%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%20OR%20%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%20OR%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC)%20when%3A3d&hl=ja&gl=JP&ceid=JP:ja) · 搜索索引，43 条链接
+- [中国大陆传感与工业控制](https://news.google.com/rss/search?q=(%E6%99%BA%E8%83%BD%20OR%20%E8%81%94%E5%8A%A8%20OR%20%E6%84%9F%E7%9F%A5)%20(%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E5%B7%A5%E4%B8%9A%E7%BD%91%E5%85%B3%20OR%20%E6%8E%A7%E5%88%B6%E5%99%A8%20OR%20%E7%9B%91%E6%B5%8B%E4%BB%AA)%20(%E4%B8%8A%E5%B8%82%20OR%20%E5%BC%80%E5%94%AE%20OR%20%E5%85%83)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，63 条链接
+- [中国大陆运动训练与辅助](https://news.google.com/rss/search?q=(%E5%A4%96%E9%AA%A8%E9%AA%BC%20OR%20%E8%BF%90%E5%8A%A8%E5%88%86%E6%9E%90%E4%BB%AA%20OR%20%E5%8A%A9%E5%90%AC%20OR%20%E5%8A%A9%E7%9B%B2%20OR%20%E5%8A%A9%E8%A1%8C%20OR%20%E6%99%BA%E8%83%BD%E8%AE%AD%E7%BB%83%E5%99%A8)%20(%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E5%8F%91%E4%BB%B7%20OR%20%E5%AE%9A%E4%BB%B7%20OR%20%E5%94%AE%E4%BB%B7)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，19 条链接
+- [中国大陆创作与智能乐器](https://news.google.com/rss/search?q=(%E6%99%BA%E8%83%BD%E4%B9%90%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E5%90%89%E4%BB%96%20OR%20%E7%94%B5%E5%AD%90%E4%B9%90%E5%99%A8%20OR%20%E5%BD%95%E9%9F%B3%E5%8D%A1%20OR%20%E7%A6%BB%E7%BA%BF%E7%BF%BB%E8%AF%91)%20(%E5%BC%80%E5%94%AE%20OR%20%E4%B8%8A%E5%B8%82%20OR%20%E5%94%AE%E4%BB%B7%20OR%20%E9%A6%96%E5%8F%91)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，2 条链接
 - [海外品牌在华智能家居](https://news.google.com/rss/search?q=(%E5%9B%BD%E8%A1%8C%20OR%20%E8%BF%9B%E5%85%A5%E4%B8%AD%E5%9B%BD%20OR%20%E4%B8%AD%E5%9B%BD%E9%A6%96%E5%8F%91)%20(%E6%99%BA%E8%83%BD%E9%97%A8%E9%94%81%20OR%20%E4%BC%A0%E6%84%9F%E5%99%A8%20OR%20%E6%99%BA%E8%83%BD%E7%AA%97%E5%B8%98%20OR%20%E6%99%BA%E8%83%BD%E6%8F%92%E5%BA%A7%20OR%20%E5%8F%AF%E7%A9%BF%E6%88%B4)%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，14 条链接
 - [大陆在售学习与无障碍产品](https://news.google.com/rss/search?q=(%E7%82%B9%E8%AF%BB%E7%AC%94%20OR%20%E7%9B%B2%E6%96%87%20OR%20%E5%8A%A9%E5%90%AC%E5%99%A8%20OR%20%E7%BF%BB%E8%AF%91%E7%AC%94%20OR%20%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%20OR%20%E9%99%AA%E4%BC%B4%E6%9C%BA%E5%99%A8%E4%BA%BA)%20(%E5%94%AE%E4%BB%B7%20OR%20%E5%BC%80%E5%94%AE%20OR%20%E9%A6%96%E9%94%80)%20%E5%85%83%20when%3A30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，16 条链接
-- [大陆品牌技术演示视频](https://news.google.com/rss/search?q=(%E5%AE%9E%E6%93%8D%E6%BC%94%E7%A4%BA%20OR%20%E7%9B%B4%E6%92%AD%E5%9B%9E%E6%94%BE%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA%20OR%20%E5%85%A8%E7%A8%8B%E5%9B%9E%E6%94%BE)%20(%E6%8A%80%E6%9C%AF%20OR%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%20OR%20%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，21 条链接
+- [大陆品牌技术演示视频](https://news.google.com/rss/search?q=(%E5%AE%9E%E6%93%8D%E6%BC%94%E7%A4%BA%20OR%20%E7%9B%B4%E6%92%AD%E5%9B%9E%E6%94%BE%20OR%20%E6%8A%80%E6%9C%AF%E6%BC%94%E7%A4%BA%20OR%20%E5%85%A8%E7%A8%8B%E5%9B%9E%E6%94%BE)%20(%E6%8A%80%E6%9C%AF%20OR%20%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%20OR%20%E5%BC%80%E5%8F%91%E8%80%85%20OR%20%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans) · 搜索索引，24 条链接
 - [繁体中文产品发布与实机演示](https://news.google.com/rss/search?q=(%E7%99%BC%E8%A1%A8%E6%9C%83%20OR%20%E6%8A%80%E8%A1%93%E5%B1%95%E7%A4%BA%20OR%20%E7%8F%BE%E5%A0%B4%E5%B1%95%E7%A4%BA)%20(%E6%A9%9F%E5%99%A8%E4%BA%BA%20OR%20%E6%99%BA%E6%85%A7%20OR%20%E8%BB%9F%E9%AB%94%20OR%20AI)%20when%3A3d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant) · 搜索索引，41 条链接
 - [北美官方演示视频](https://news.google.com/rss/search?q=(%22demo%20video%22%20OR%20%22product%20walkthrough%22%20OR%20%22livestream%20replay%22)%20(software%20OR%20AI%20OR%20robot%20OR%20hardware)%20when%3A3d&hl=en&gl=US&ceid=US:en) · 搜索索引，6 条链接
 - [美加官方新闻稿技术演示](https://news.google.com/rss/search?q=site%3Aprnewswire.com%20(%22demonstrated%20its%22%20OR%20%22live%20demonstration%22%20OR%20%22live%20demo%22%20OR%20%22launch%20event%22)%20(AI%20OR%20software%20OR%20robotics)%20when%3A3d&hl=en&gl=US&ceid=US:en) · 搜索索引，12 条链接
-- [北美开发者大会与回放](https://news.google.com/rss/search?q=(%22keynote%20replay%22%20OR%20%22launch%20replay%22%20OR%20%22launch%20demo%22%20OR%20%22developer%20conference%22)%20(technology%20OR%20developer%20OR%20platform%20OR%20AI)%20when%3A3d&hl=en&gl=US&ceid=US:en) · 搜索索引，15 条链接
 - [法国技术演示与回放](https://news.google.com/rss/search?q=(%22d%C3%A9monstration%20en%20direct%22%20OR%20%22lancement%20en%20direct%22%20OR%20%22d%C3%A9monstration%20publique%22)%20(IA%20OR%20robotique%20OR%20logiciel)%20when%3A3d&hl=fr&gl=FR&ceid=FR:fr) · 搜索索引，2 条链接
 - [西班牙及拉美技术发布](https://news.google.com/rss/search?q=(%22demostraci%C3%B3n%20en%20vivo%22%20OR%20%22evento%20de%20lanzamiento%22)%20(IA%20OR%20rob%C3%B3tica%20OR%20software%20OR%20tecnolog%C3%ADa)%20when%3A3d&hl=es&gl=ES&ceid=ES:es) · 搜索索引，2 条链接
 - [巴西技术演示与发布](https://news.google.com/rss/search?q=(%22demonstra%C3%A7%C3%A3o%20ao%20vivo%22%20OR%20%22evento%20de%20lan%C3%A7amento%22)%20(tecnologia%20OR%20rob%C3%B3tica%20OR%20IA%20OR%20software)%20when%3A3d&hl=pt-BR&gl=BR&ceid=BR:pt-419) · 搜索索引，3 条链接
@@ -72,7 +70,7 @@
 - [新加坡现场技术演示](https://news.google.com/rss/search?q=(%22live%20demo%22%20OR%20%22launch%20event%22%20OR%20%22demonstrated%20live%22)%20(robotics%20OR%20AI%20OR%20software%20OR%20hardware)%20when%3A3d&hl=en&gl=SG&ceid=SG:en) · 搜索索引，44 条链接
 - [印尼新品发布会](https://news.google.com/rss/search?q=(%22acara%20peluncuran%22%20OR%20%22peluncuran%20resmi%22)%20(kecerdasan%20buatan%20OR%20teknologi%20OR%20robot%20OR%20AI)%20when%3A3d&hl=id&gl=ID&ceid=ID:id) · 搜索索引，1 条链接
 - [澳大利亚及新西兰开发者演示](https://news.google.com/rss/search?q=(%22live%20demo%22%20OR%20%22technical%20demo%22%20OR%20%22developer%20keynote%22)%20(robot%20OR%20AI%20OR%20software%20OR%20hardware)%20when%3A3d&hl=en&gl=AU&ceid=AU:en) · 搜索索引，30 条链接
-- [非洲英语区技术发售与演示](https://news.google.com/rss/search?q=(%22launch%20event%22%20OR%20%22live%20demonstration%22%20OR%20%22technical%20demo%22)%20(AI%20OR%20software%20OR%20robots%20OR%20developer)%20when%3A3d&hl=en&gl=ZA&ceid=ZA:en) · 搜索索引，42 条链接
+- [非洲英语区技术发售与演示](https://news.google.com/rss/search?q=(%22launch%20event%22%20OR%20%22live%20demonstration%22%20OR%20%22technical%20demo%22)%20(AI%20OR%20software%20OR%20robots%20OR%20developer)%20when%3A3d&hl=en&gl=ZA&ceid=ZA:en) · 搜索索引，41 条链接
 - [Tom's Hardware](https://news.google.com/rss/search?q=site%3Atomshardware.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，80 条链接
 - [Windows Central](https://news.google.com/rss/search?q=site%3Awindowscentral.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，56 条链接
 - [Tom's Guide](https://news.google.com/rss/search?q=site%3Atomsguide.com%20when%3A7d&hl=en-US&gl=US&ceid=US:en) · 搜索索引，93 条链接
@@ -92,6 +90,7 @@
 - Reddit 硬件社区 · 查主办方或厂商原文，授权平台仅使用可访问的正式接口
 - 小红书 · 查主办方或厂商原文，授权平台仅使用可访问的正式接口
 - 欧洲软件与机器人演示 · 仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据
+- 北美开发者大会与回放 · 仅索引。按活动名称或商品型号找官方原文，不得用索引作为证据
 
 ## 直采失败或未解析到链接
 
@@ -100,17 +99,16 @@
 - [Indiegogo](https://www.indiegogo.com/explore/tech-innovation)（http-403）
 - [BackerKit](https://www.backerkit.com/discover)（http-403）
 - [Smart Home Compared](https://smarthomecompared.com/)（no-links）
+- [EIMA](https://www.eima.it/en/)（http-403）
 - [小米](https://www.mi.com/)（http-403）
 - [Wareable](https://www.wareable.com/feed)（http-403）
 - [The Robot Report](https://www.therobotreport.com/feed/)（http-403）
 - [Farm Progress](https://www.farmprogress.com/technology)（http-403）
 - [36氪](https://36kr.com/feed)（not-feed）
 - [极客公园](https://www.geekpark.net/rss)（http-403）
-- [量子位](https://www.qbitai.com/feed)（timeout）
 - [YC](https://www.ycombinator.com/companies)（http-404）
 - [海关总署](https://www.customs.gov.cn/)（SELF_SIGNED_CERT_IN_CHAIN）
 - [Microsoft Build](https://build.microsoft.com/)（no-links）
-- [Google DeepMind](https://deepmind.google/blog/rss.xml)（unavailable）
 - [Tech in Asia](https://www.techinasia.com/feed)（http-403）
 - [Tom's Hardware](https://www.tomshardware.com/feeds/all)（unavailable）
 - [Windows Central](https://www.windowscentral.com/rss)（unavailable）

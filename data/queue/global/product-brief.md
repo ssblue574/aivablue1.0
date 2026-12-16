@@ -1,7 +1,7 @@
 # 智能硬件核查清单 · 2026-12-16
 
 按北京时间统计。64 条原始线索合并为 55 组，减少 9 条重复。今天首次看到 4 组，报道日期为今天且通过初筛的直链 0 组。
-原站可读 23 / 23 页，其中 4 页列出人民币价且未发现冲突、17 页有功能线索、15 页有至少四项数值线索、18 页有图片链接。分项可重叠。
+原站可读 23 / 23 页，其中 5 页列出人民币价且未发现冲突、17 页有功能线索、15 页有至少四项数值线索、18 页有图片链接。分项可重叠。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 当日收稿报告快照显示入库 1，可见 0，距产品合计目标差 9。按品牌还缺国货 4、海外 5。 [当日日报](../../inbox/reports/2026-12-16.json)
@@ -58,7 +58,7 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家](<https://www.ithome.com/1/031/160.htm>) | 可读 | 待查 | 1.8kg、900W、3000mAh、3小时 | [查源](<https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png>) | — |
 | [联想来酷外骨骼机器人行者 ONE 开售:穿戴式助行设备、1.8kg 镁合金机身,6999 元 -](<https://www.ithome.com/1/034/015.htm>) | 可读 | 待查 | 1.8kg、900W、2×3000mAh、8小时 | [查源](<https://img.ithome.com/newsuploadfiles/2026/11/53604267-d691-412d-997e-bbbdae81313d.jpg?x-bce-process=image/format,f_auto>) | — |
 | [Garmin 佳明发布 Descent X10 智能专业潜水电脑   最新动态   Garmin](<https://www.garmin.com.cn/news/garmin/garmin-descent-x10/>) | 可读 | 待查 | 深度测量、2.1英寸、100米、50小时 | [查源](<https://www.garmin.com.cn/m/cn/g/news/news_descentX10-cover.jpg>) | — |
-| [Descent X10](<https://www.garmin.com.cn/products/wearables/descent-x10/>) · 010-04686-10 | 可读 | 待查 | 深度测量、无线连接、2.1英寸、50小时、26mm、100米 | [查源](<https://www.garmin.com.cn/m/cn/g/products/descent-x10-cf-lg.jpg>) | 在售价待核 |
+| [Descent X10](<https://www.garmin.com.cn/products/wearables/descent-x10/>) · 010-04686-10 | 可读 | CNY 2580 · 官方同料号在售报价 | 深度测量、无线连接、2.1英寸、50小时、26mm、100米 | [查源](<https://www.garmin.com.cn/m/cn/g/products/descent-x10-cf-lg.jpg>) | — |
 | [M5Stack CoreP4X – An ESP32-P4X IoT controller wi](<https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/>) | 可读 | 待查 | 无线连接、16MB、32MB、2.4GHz、1W | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png>) | — |
 | [Garmin 佳明发布 Edge Explore 3 系列 GPS 智能碳骑迹码表   最新动态](<https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/>) | 可读 | 待查 | 16小时、14小时、48小时 | [查源](<https://www.garmin.com.cn/m/cn/g/news/news_edge-explore3-cover.jpg>) | — |
 | [Edge Explore 3](<https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/>) · 010-04661-04 | 可读 | CNY 3190 · 官方同料号在售报价 | 环境感应、无线连接、16小时、48小时、53.8x104.5x18.0mm、118.8g | [查源](<https://www.garmin.com.cn/m/cn/g/products/edge-explore3-cf-lg.jpg>) | — |
@@ -70,6 +70,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 64 | 55 | 23 | 5 | 15 | 0 / 0 | 0 / 0 | 1 / 0 |
+| 2026-12-16 | 64 | 55 | 23 | 6 | 15 | 0 / 0 | 0 / 0 | 1 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
