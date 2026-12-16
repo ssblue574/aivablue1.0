@@ -4,6 +4,8 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {requestPublic} from './fetch-cover.mjs';
 import {alternatives,referrals} from './source-fallbacks.mjs';
+import {indexFiles} from './receive-drafts.mjs';
+import {key as sourceKey} from './stage-reserve.mjs';
 import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
 import {productBrief,briefMarkdown,showPreview} from './product-brief.mjs';
@@ -115,6 +117,7 @@ export function report(summary,sources){
   const list=arr=>arr.length?arr.map(s=>'- '+(s.url?'['+s.name+']('+s.url+')':s.name)+'（'+s.status+'）').join('\n'):'无';
   return ['# 全球扫源日报 · '+summary.day,'','共 '+sources.length+' 个入口，直采 '+summary.attempted+' 个，解析成功 '+summary.parsed+' 个，未解析 '+failed.length+' 个，另有 '+manual.length+' 个按需核验。','',
     '以下均为原始线索。同一事件可能出现在多个栏目，仍需核准原始日期、来源、价格、型号和图权。线索数量不计入已审核、已入库或已发布数量。无原始日期的线索按首次发现时间留档，不进入快讯清单。','',
+    ...(Number.isInteger(summary.claimedPrimary)?['跨栏核重后，已从选题队列排除 '+summary.claimedPrimary+' 个已用主来源。原始线索保留，写稿前还须核对同一事件、图片、型号和未接收的投稿。','']:[]),
     ...Object.entries(summary.counts).map(([k,n])=>'- ['+k+']('+k+'.json) '+n+' 条'),'',
     ...(summary.productBrief?.status==='ok'?
       ['[智能硬件核查清单](product-brief.md) · '+summary.productBrief.groups+' 组，归并 '+summary.productBrief.merged+' 条，'+summary.productBrief.verify+' 组优先查证，'+summary.productBrief.priceConflicts+' 组标题报价冲突。仅供复核。','']:
@@ -332,6 +335,32 @@ export function fair(rows){
   }
   return result;
 }
+// Discovery and intake must agree on which primary URLs are already taken.
+// Reusing a supporting reference alone is not a duplicate. Keep the raw
+// feed intact for research, and suppress exact primary matches in all lanes.
+export async function claimedSources(base=root){
+  const primary=new Set();
+  function record(x){
+    const url=x?.sourceUrl||x?.primaryUrl;
+    if(!url)return;
+    try{primary.add(sourceKey(url))}catch{ /* identical to receive-drafts */ }
+  }
+  const f=path.join(base,'copy-of-hardwaremind-ai---global-decision-platform (3)','public','editorial-runtime.json');
+  const rt=await fs.readFile(f,'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return {};throw e});
+  for(const k of ['cards','articles','classics'])for(const item of rt[k]??[])record(item);
+  for(const folder of ['inbox','library','queue/reserve'])await indexFiles(path.join(base,'data',folder),record);
+  return primary;
+}
+export function unclaimedRows(leads,primary){
+  const rows=[];
+  for(const row of leads){
+    let taken=false;
+    try{taken=primary.has(sourceKey(row.url))}catch{ /* leave validation to the normal checks */ }
+    if(!taken)rows.push(row);
+  }
+  return rows;
+}
+
 export async function recentSubmissions(day,base=file('queue/reserve')){
   const entries=[];
   for(let offset=-2;offset<=1;offset++){
@@ -430,16 +459,18 @@ async function scan(){
     }
   }
   const priorDemos=await read('queue/global/demo-evidence.json').catch(e=>{if(e.code==='ENOENT')return {};throw e});
-  const seenDrafts=await recentSubmissions(day);
+  const [seenDrafts,primary]=await Promise.all([recentSubmissions(day),claimedSources()]);
+  for(const url of primary)seenDrafts.flash.add(url);
   const [demos]=await Promise.all([scanDemos(day,priorDemos,requestPublic,Date.now(),seenDrafts),...Array.from({length:6},worker)]);
   await write('demo-evidence',demos);
   const ok=coverage.some(x=>x.catalog!=='specifications'&&x.catalog!=='store-index'&&(x.status==='parsed'||x.recovered));
   const leads=[...keep.values()].sort((a,b)=>a.url.localeCompare(b.url)),counts={};
+  const unused=unclaimedRows(leads,primary);
   let productRows=[];
   const daily=await read('inbox/reports/'+day+'.json').catch(()=>({}));
   const ages={product:30,flash:2,intel:3,startup:45,classic:45};
   for(const [k,n] of Object.entries(ages)){
-    const eligible=leads.filter(x=>x.lanes.includes(k)&&!seenDrafts[k]?.has(x.url)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000);
+    const eligible=unused.filter(x=>x.lanes.includes(k)&&!seenDrafts[k]?.has(x.url)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000);
     const candidates=fair(k==='flash'?eventGroups(eligible.sort((a,b)=>Number(a.via==='index')-Number(b.via==='index'))):eligible);
     const mix=daily?.day===day?daily.regions?.[k]:null;
     const crowded=['today','lastSevenDays','next'].flatMap(window=>Array.isArray(mix?.[window]?.concentrated)?mix[window].concentrated:[]);
@@ -450,6 +481,7 @@ async function scan(){
   if(ok)await write('leads',leads);
   const summary={day,entries:coverage.length,attempted:coverage.filter(x=>x.mode!=='check').length,parsed:coverage.filter(x=>x.status==='parsed').length,checkOnly:coverage.filter(x=>x.status==='check').length,counts};
   for(const via of ['publisher','index'])summary[via]=coverage.filter(x=>x.recovered?.via===via).length;
+  summary.claimedPrimary=leads.length-unused.length;
   summary.remaining=coverage.length-summary.parsed-summary.publisher-summary.index;
   summary.referrals=references.size;
   summary.mainlandOffers=offers.length;

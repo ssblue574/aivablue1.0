@@ -28,7 +28,7 @@ const check=(expr,why)=>{if(!expr)throw Error(why)};
 const digest=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 const fold=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'');
 const sku=x=>x.brand&&x.model?fold(x.brand)+'/'+fold(x.model):'';
-async function indexFiles(dir,visit) {
+export async function indexFiles(dir,visit) {
   const list=await fs.readdir(dir,{withFileTypes:true}).catch(e=>{if(e.code==='ENOENT')return [];throw e});
   for(const f of list) {
     const file=path.join(dir,f.name);

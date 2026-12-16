@@ -2,7 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {globalOrder} from '../../copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialMix.mjs';
-import { reconcile,dashboard,flashVideos,regionCounts,regionReport } from '../supply-report.mjs';
+import { reconcile,dashboard,flashVideos,regionCounts,regionReport,releaseSupply } from '../supply-report.mjs';
+
+test('全库发布缺口按真实部署差异计算，已检查的空窗顺延，不能把昨日积压和内部时间戳算进今天产量',async()=>{
+  const day='2026-12-16',at=hh=>Date.parse(day+'T'+hh+':15:00+08:00');
+  const live={cards:[{id:'p',admittedOn:'2026-12-14'}],articles:[],classics:[]};
+  const rt={cards:[{id:'a',kind:'classic'},{id:'p',admittedOn:day}],articles:[{id:'carry',admittedOn:'2026-12-15'}],classics:[{id:'a',kind:'classic'}]};
+  const plan=(hr,over={})=>releaseSupply({day,rt,live,receipt:null,now:at(hr),...over});
+  const seven=await plan('07');
+  assert.equal(seven.pending,2);
+  assert.equal(seven.needed,8);
+  assert.equal(seven.nextCheck,day+'T09:00:00+08:00');
+  assert.equal((await plan('12')).nextCheck,day+'T21:00:00+08:00');
+  const receipt={date:day,runs:[{stage:'plan',slot:'BJ-09',at:day+'T09:14:00+08:00',action:'trigger',runId:'1'},
+    {stage:'plan',slot:'BJ-21',at:day+'T21:10:00+08:00',action:'hold-thin'}]};
+  const late=await plan('21',{receipt});
+  assert.equal(late.targetDay,'2026-12-17');
+  assert.equal(late.budget.used,1);
+  assert.equal(late.nextCheck,'2026-12-17T09:00:00+08:00');
+  assert.equal((await plan('09',{receipt:{...receipt,runs:receipt.runs.slice(0,1)}})).nextCheck,day+'T21:00:00+08:00');
+  assert.equal((await plan('07',{live:null})).needed,null);
+  assert.equal((await plan('07',{live:{}})).pending,null);
+  assert.equal((await plan('07',{rt:live})).pending,0);
+  const full=await plan('12',{rt:{...rt,articles:Array.from({length:12},(_,i)=>({id:'n'+i}))}});
+  assert.equal(full.pending,13);
+  assert.equal(full.needed,0);
+  assert.equal((await plan('23')).nextCheck,'2026-12-17T09:00:00+08:00');
+});
 
 test('品牌国、销售市场、信息发布地区和公司所在地分开统计，一稿多种信号只记一次',()=>{
   const p={id:'cn',kind:'product',channel:'intel',market:'日本',sourceUrl:'https://prtimes.jp/a',

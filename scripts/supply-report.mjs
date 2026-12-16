@@ -3,6 +3,7 @@
 import {execFile} from 'node:child_process';
 import {exposure} from '../copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialMix.mjs';
 import {productMix,balance} from './product-discovery.mjs';
+import {summarize,pendingDelta,slotState,publishBudget,beijingNow,MIN_PENDING_ITEMS} from './daily-release.mjs';
 import {stageReserve} from './stage-reserve.mjs';
 import {promisify,isDeepStrictEqual as equal} from 'node:util';
 import {makeProof,holdSource} from './product-release.mjs';
@@ -136,6 +137,49 @@ async function online(){
   const [site,extra]=await Promise.all([read('editorial-runtime'),read('editorial-supplements').catch(()=>null)]);
   return {ids:ids(site),site,extra};
 }
+// Planning only. Compare the complete runtime to the public copy using the
+// actual deployment accounting (including yesterday's carry-over). A quota
+// shortfall is a separate question from the amount the reader would see change.
+export async function releaseSupply({day,rt,live,receipt,now=Date.now()}) {
+  const budget=publishBudget(receipt,day);
+  const validDay=beijingNow(now).slice(0,10)===day;
+  const hour=validDay?Number(beijingNow(now).slice(11,13)):null;
+  let nextCheck=null;
+  if(validDay){
+    for(const hh of ['09','21']){
+      if(hour>Number(hh)||!budget.left)continue;
+      const at=day+'T'+hh+':00:00+08:00';
+      // Reuse the read-only slot check. A thin batch has used the check,
+      // even though no deployment was charged against the daily budget.
+      const {skip}=await slotState({ctx:{date:day,slot:'BJ-'+hh,verifyOnly:false},
+        event:'schedule',now:()=>Date.parse(at),getReceipt:async()=>receipt});
+      if(!skip){nextCheck=at;break}
+    }
+    nextCheck??=new Date(Date.parse(day)+86400000).toISOString().slice(0,10)+'T09:00:00+08:00';
+  }
+  const threshold=MIN_PENDING_ITEMS;
+  let pending=null;
+  if(live){
+    try{pending=pendingDelta(summarize(rt),summarize(live)).total}
+    catch{ /* Partial or invalid public snapshot. Never report zero for an outage. */ }
+  }
+  const needed=pending===null?null:Math.max(0,threshold-pending);
+  return {nextCheck,threshold,pending,needed,budget,
+    targetDay:nextCheck?.slice(0,10)??null};
+}
+function releaseLines(info){
+  if(!info)return [];
+  const next=info.nextCheck?.slice(0,16).replace('T',' ')??'待核实';
+  const parts=['下一次发布检查预计在北京时间 '+next+'。'];
+  if(info.pending===null)parts.push('未能比对完整运行库，实际待发量待查。');
+  else{
+    parts.push('按全库与正式站的差异去重，待发布 '+info.pending+' 条。');
+    parts.push(info.needed?'离 '+info.threshold+' 条还差 '+info.needed+' 条。':'数量达标，仍须通过正式发布复核。');
+  }
+  parts.push('当日已用发布额度 '+info.budget.used+'/'+info.budget.limit+'。');
+  return ['',parts.join(''),'全库计入跨日积压和实质更新。下表只计当天新入库，备稿、移除和重排均不补发布数量。',''];
+}
+
 export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const data=path.join(root,'data'),inbox=path.join(data,'inbox');
   const r=await promisify(execFile)(process.execPath,[fileURLToPath(new URL('line-quota.mjs',import.meta.url)),day,'--json'],{cwd:root,windowsHide:true});
@@ -143,6 +187,8 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const cfg=await get(path.join(data,'config/capacity.json'));
   const site=await getLive().catch(()=>null);
   const live=site instanceof Set?site:(site?.ids??null);
+  const receipt=await get(path.join(data,'review/daily',day+'.json'));
+  const publication=await releaseSupply({day,rt,live:site?.site,receipt});
   const held=[];
   for(const file of await files(path.join(data,'review/holds'))){
     const record=await get(file);
@@ -246,7 +292,7 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const gaps=await get(path.join(data,'review/card-gaps.json'));
   const repairSummary=gaps?.day===day&&gaps.summary?.repairStatus?{
     withGaps:gaps.summary.withGaps,core:gaps.summary.withCoreGaps,...gaps.summary.repairStatus}:null;
-  return {day,policy:'quality-first',...progress,inventory,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,ownerReview,repairSummary,
+  return {day,policy:'quality-first',...progress,inventory,publication,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,ownerReview,repairSummary,
     regions:regionReport(rt,actual,since,day,next.filter(x=>outcomes.passed.includes(x.id))),
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash,videoIds:videos,
       withVideo:videos.length,liveVideoIds:visibleVideos,videoGap:Math.max(0,1-videos.length)},
@@ -309,6 +355,7 @@ export function dashboard(r) {
   const out=['# Aiva 五栏产出日报','',
     r.day+' 北京时间 · 已入库 **'+r.uniqueAdmitted+'** · 正式站可见 **'+(r.liveIds?.length??'未核实')+
       '** · 待发布 **'+(r.awaitingReleaseIds?.length??'未核实')+'**','',
+    ...releaseLines(r.publication),
     '| 栏目 | 今日目标 | 入库 | 可见 | 待发 | 缺口 | 在途 | 其中滞留 | 现在需补 | 次日预演通过 | 次日待补 |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ...Object.values(r.channels).map(c=>'| '+[c.label,c.target,c.admitted,c.visible??'未核实',
@@ -374,7 +421,7 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
       '- 近七日有入库记录的产品按品牌归属计，中国 '+report.productDiscovery.lastSevenDays.china+'，海外 '+report.productDiscovery.lastSevenDays.overseas+'，待核 '+report.productDiscovery.lastSevenDays.unknown,
       ...(report.productDiscovery.prioritizeOverseas?['- 中国品牌高于选题参考比例，优先查找海外细分产品']:[]),
       '- 运行库当日新增 '+report.admittedIds.length+'，线上可读 '+(report.liveIds?.length??'未核实')+'，暂缓产品 '+report.heldProducts.length,'',
-      ...ownerLines(report.ownerReview)];
+      ...releaseLines(report.publication),...ownerLines(report.ownerReview)];
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,msg.join('\n')+'\n');
   }
 }

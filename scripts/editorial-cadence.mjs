@@ -17,7 +17,7 @@ export async function evidenceVersion(kind){
   const extra=kind==='scan'?['global-scan','demo-scan','source-fallbacks','product-brief','product-pages','brand-catalogue','merchant-prices']:
     ['rehearse-reserve','stage-reserve','gate-inbox','inbox-validation','merge-inbox',
       'editorial-image','verify-content','product-release','product-image-policy','runner-product-cover'];
-  if(kind==='scan')extra.push('../copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialMix');
+  if(kind==='scan')extra.push('receive-drafts','stage-reserve','inbox-validation','../copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialMix');
   const config=kind==='scan'?['global-sources','official-feeds','queue-sources']:['capacity'];
   const h=createHash('sha256');
   for(const file of [...shared,...extra].map(s=>s+'.mjs').concat(config.map(s=>'../data/config/'+s+'.json'))){

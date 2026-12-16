@@ -2,8 +2,32 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {merchantLinks,cnMap,djiOffer,sportHome,collectPrices,localStock} from '../merchant-prices.mjs';
-import {lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
+import {claimedSources,unclaimedRows,lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
+
+test('跨栏排除与收稿冲突的主来源，不剔除仅共享参考资料或同域的新事件',async t=>{
+  const fs=await import('node:fs/promises'),path=await import('node:path'),os=await import('node:os');
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'aiva-claims-'));
+  t.after(()=>fs.rm(root,{recursive:true,force:true}));
+  const put=async(p,x)=>{
+    const f=path.join(root,p);await fs.mkdir(path.dirname(f),{recursive:true});await fs.writeFile(f,JSON.stringify(x));
+  };
+  const base='https://editor.org/press/';
+  const make=(n)=>({id:'entry-'+n,sourceUrl:base+n});
+  const rt={cards:[make(1)],articles:[make(2)],classics:[make(3)]};
+  await put('copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json',rt);
+  await put('data/inbox/rejected/old.json',make(4));
+  await put('data/library/x.json',[{id:'existing',primaryUrl:base+5}]);
+  await put('data/queue/reserve/2026-12-17/ready.json',{...make(6),channel:'startup',verifiedSources:[base+6,base+7]});
+  await put('data/inbox/reports/ignored.json',make(7));
+  await put('data/queue/reserve/2026-12-01/broken.json',{id:'other',sourceUrl:'not a URL'});
+  const primary=await claimedSources(root);
+  assert.equal(primary.size,6);
+  const rows=Array.from({length:8},(_,i)=>({lanes:['intel','flash'],url:base+(i+1)+'/?utm_source=rss'}));
+  assert.deepEqual(unclaimedRows(rows,primary),rows.slice(-2));
+  assert.equal(rows.length,8);
+  assert.deepEqual(unclaimedRows([{url:base+'4?event=other'}],primary),[{url:base+'4?event=other'}]);
+});
 
 test('大陆核价目录只认官方栏目和同页主规格，不能用推荐套餐或邻款的价格',async()=>{
   const base='https://store.dji.com/cn/product/',url=base+'dji-romo-p-2-water-tank-version';
