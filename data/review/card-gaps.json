@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 2,
-      "review": 150,
+      "review": 151,
       "blocked": 0,
       "deferred": 0
     }
@@ -6846,6 +6846,24 @@
       "evidence": {
         "url": "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/2-07.html",
         "quote": "the very first CDP-101 on the 1st of October 1982"
+      }
+    },
+    {
+      "id": "milestone_1983_10",
+      "file": "repairs/milestone_1983_10/motorola-fcc-history.json",
+      "blob": "66e12701c8b939636a5e8038b3b524c6ffe54cfe",
+      "ref": "fcbd6b4df3000f9e43a0df6e2783092d5992adcc",
+      "day": "2026-12-16",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "请原审核人核对 Motorola Solutions 企业史中的 DynaTAC 8000X 商用机档案，作为本卡来源。1983 年 9 月 21 日为 FCC 批准日期，区别于 1973 年原型演示。该段未证明原卡 1984 年的零售日期，请保留原日期另核。"
+      },
+      "evidence": {
+        "url": "https://www.motorolasolutions.com/en_us/about/history/explore-motorola-heritage/cell-phone-development.html",
+        "quote": "On September 21, 1983, Motorola made history when the FCC approved the DynaTAC 8000X phone, the world's first commercial portable cell phone."
       }
     },
     {
