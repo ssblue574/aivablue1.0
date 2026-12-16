@@ -1,6 +1,830 @@
 {
   "cards": [
     {
+      "id": "arduino-ventuno-q-abx00181-eu",
+      "name": "Arduino VENTUNO Q（ABX00181）机器人视觉开发板",
+      "gist": "一块板分工处理画面识别和实时控制。12 月发布的 Debian 13 测试版给已有机器人项目多了一种迁移选择。大陆订货页标价 2550 元。",
+      "source": "Arduino 官方商城及开发团队",
+      "sourceUrl": "https://store.arduino.cc/products/ventuno-q",
+      "occurredAt": "2026-12-02",
+      "priceSourceUrl": "https://store.arduino.cc/products/ventuno-q",
+      "brand": "Arduino",
+      "brandCountry": "IT",
+      "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+      "model": "ABX00181",
+      "features": [
+        "在本地运行语义分割，给画面中的不同区域标记类别",
+        "用独立微控制器执行定时任务并驱动外接执行器",
+        "可在原有 Ubuntu 和新发布的 Debian 13 测试镜像之间更换系统"
+      ],
+      "image": "/images/cards/arduino-ventuno-q-abx00181-eu.webp",
+      "market": "欧盟",
+      "price": {
+        "value": 419.55,
+        "currency": "EUR",
+        "type": "Arduino 欧洲官方商城含税标价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "机器人边缘视觉开发板",
+      "state": "在售",
+      "risk": "Debian 目前为公开测试版。App Lab 和 linux-config 还不能配置 MIPI-CSI 摄像头，切换系统会覆盖板上原有环境。",
+      "gap": "未实测中文场景识别、长期负载温度和端到端时延。大陆页面列出订货库存，现货为零，保修与交期需以销售方确认为准。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/content/hardware/ventuno/boards/ventuno-q/datasheet/assets/featured.png",
+      "imageCredit": "© Arduino，VENTUNO Q（ABX00181）官方数据手册封面图，来源 Arduino Documentation。按 CC BY-SA 4.0 许可缩放并转为 WebP，图片沿用相同许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/LICENSE.md",
+      "story": {
+        "brandLine": "Arduino · 机器人原型",
+        "opening": "一张摄像头画面需要时间来识别，轮子却要按固定节奏接收指令。做小车的人要同时安排这两种工作。",
+        "chapters": [
+          {
+            "kicker": "01｜分工",
+            "title": "识别画面时，谁来管车轮",
+            "body": "假设你在给室内巡检小车做原型。车头的摄像头不断传回画面，程序需要区分地面和墙面。与此同时，控制器要定时读取反馈、向电机驱动器发送指令。如果两件事挤在同一段程序里，一次耗时稍长的图像处理就可能拖慢控制循环。VENTUNO Q 把两类任务分给两颗芯片。高通处理器运行 Linux 和视觉模型，另一颗 STM32 微控制器负责有时间要求的输入输出。两边仍要约定结果什么时候有效、过期如何处理，这部分工作留给开发者。",
+            "facts": [
+              {
+                "label": "视觉侧",
+                "value": "Dragonwing IQ8"
+              },
+              {
+                "label": "控制侧",
+                "value": "STM32H5F5"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜先看结果",
+            "title": "把分割结果叠回原图",
+            "body": "想知道小车到底看见了什么，可以从 Arduino 的语义分割示例入手。它从 USB 摄像头读取画面，在板载神经网络处理器上运行 SegFormer 模型，用不同颜色覆盖模型判定的区域，并在窗口里列出常见类别。把摄像头对准明暗交界处，观察地面边界有没有跟着阴影移动，就能找到值得再测的地方。官方教程用 Ubuntu 环境展示结果。颜色表示模型对像素类别的判断，不能直接给出物体到车轮的距离。",
+            "facts": [
+              {
+                "label": "输入",
+                "value": "外接 USB 摄像头"
+              },
+              {
+                "label": "输出",
+                "value": "按类别着色的分割画面"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜更新",
+            "title": "这次新增的系统适合谁",
+            "body": "12 月 2 日，Arduino 发布了这块板的首个 Debian 13 公开测试镜像。已经用 Debian 打包视觉程序的团队，可以把原有依赖带到同一套发行版里验证。测试镜像包含图形与神经网络加速支持，也保留了 Linux 端与微控制器通信的 Arduino Bridge。对手上已有一套能稳定运行的 Ubuntu 工程的人，换系统前要先备份。新镜像会替换板上环境，而且 App Lab 里的刷写功能还没开放，MIPI-CSI 摄像头在 App Lab 和 linux-config 中也暂不受支持。",
+            "facts": [
+              {
+                "label": "发布日",
+                "value": "2026 年 12 月 2 日"
+              },
+              {
+                "label": "出厂环境",
+                "value": "仍预装 Ubuntu"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜购买",
+            "title": "在国内下单，先看库存一栏",
+            "body": "认准 ABX00181 这个料号，它对应 16 GB 内存和 64 GB 存储。12 月 16 日核对时，中电港 iCEasy 自营页显示活动价 2550 元，现货库存为零，另列 25 件订货库存。页面可以加购，赶项目进度的人还要单独确认发货时间、发票和保修。Arduino 欧洲商城的含税标价为 419.55 欧元。做视觉项目时，电源和摄像头也要另备。官方示例与模型下载涉及海外服务，在工作地点先核对网络可达性，能少走一次返工。",
+            "facts": [
+              {
+                "label": "大陆标价",
+                "value": "2550 元，订货渠道"
+              },
+              {
+                "label": "另备",
+                "value": "电源、摄像头"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "原厂料号",
+          "value": "ABX00181"
+        },
+        {
+          "label": "视觉处理",
+          "value": "Qualcomm Dragonwing IQ8（QCS8275）"
+        },
+        {
+          "label": "实时控制",
+          "value": "STM32H5F5，最高 250 MHz"
+        },
+        {
+          "label": "神经网络处理器",
+          "value": "最高 40 dense TOPS"
+        },
+        {
+          "label": "内存与存储",
+          "value": "16 GB LPDDR5、64 GB eMMC"
+        },
+        {
+          "label": "通信",
+          "value": "Wi-Fi 6、蓝牙 5.3、2.5 Gb 以太网"
+        },
+        {
+          "label": "扩展",
+          "value": "CAN-FD、USB 3.2、M.2 NVMe"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "板上的神经网络处理器可以运行语义分割模型，按像素识别摄像头画面中的场景类别，并将结果叠加显示。",
+      "smartSourceUrl": "https://store.arduino.cc/products/ventuno-q",
+      "chinaPrice": {
+        "value": 2550,
+        "currency": "CNY",
+        "type": "在售价",
+        "checkedOn": "2026-12-16",
+        "sourceUrl": "https://www.iceasy.com/product/32H"
+      },
+      "purchaseLinks": [
+        {
+          "name": "中电港 iCEasy 自营 · ABX00181 订货",
+          "url": "https://www.iceasy.com/product/32H",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Arduino 官方商城 · ABX00181",
+          "market": "欧盟",
+          "url": "https://store.arduino.cc/products/ventuno-q"
+        }
+      ],
+      "verifiedSources": [
+        "https://store.arduino.cc/products/ventuno-q",
+        "https://blog.arduino.cc/2026/12/02/arduino-ventuno-q-now-runs-debian-the-first-beta-is-here/",
+        "https://docs.arduino.cc/hardware/ventuno-q/",
+        "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/content/hardware/ventuno/boards/ventuno-q/tutorials/ai-workflows/segformer-seg/segformer-seg.md",
+        "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+        "https://www.iceasy.com/product/32H",
+        "https://raw.githubusercontent.com/arduino/docs-content/7e23c7fd606238663b30feaac4e097da0bbe79e1/content/hardware/ventuno/boards/ventuno-q/datasheet/en-datasheet.md"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
+      "id": "garmin-edge-1060-cn",
+      "name": "佳明 Edge 1060 智能骑行码表",
+      "gist": "佳明中国为 Edge 1060 提供的 8.24 版软件支持同时加载多张地图。对于常把公路与林道串在一起的骑手，选好地图后还要确认哪些路段能给出转弯提示。",
+      "source": "佳明中国、Garmin Edge 1060 用户手册、Garmin 官方软件发布记录",
+      "sourceUrl": "https://www.garmin.com.cn/products/sports-recreation/edge-1060/",
+      "occurredAt": "2026-11-20",
+      "priceSourceUrl": "https://www.garmin.com.cn/products/sports-recreation/edge-1060/",
+      "brand": "Garmin",
+      "brandCountry": "US",
+      "brandOriginUrl": "https://www.garmin.com/en-US/blog/general/garmin-chosen-for-made-in-kansas-program/",
+      "model": "Edge 1060",
+      "features": [
+        "按骑行配置启用或停用已加载的地图，并根据行进情况自动缩放",
+        "输入起点、总里程和出发方向，生成可在地图上逐条查看的往返路线",
+        "自动侦测爬升与下降，切换坡段信息，显示剩余爬升与坡度",
+        "用普通话唤醒语音命令，查找兴趣点或选择路线"
+      ],
+      "image": "/images/cards/garmin-edge-1060-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 6390,
+        "currency": "CNY",
+        "type": "佳明中国官方商城在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能骑行导航",
+      "state": "在售",
+      "risk": "地图能加载不代表每条小径都支持导航。骑行时以现场路况和通行标志为准，停车后再调整地图。",
+      "gap": "佳明中国的版本说明没有列出同时加载的地图数量上限，也没有给出第三方图资兼容清单。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/135223/127/135223-127-1c65c2609635cae41d1946d3102b8f4d-3710x2475.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+      "imageCredit": "佳明日本（ガーミンジャパン株式会社）经 PR TIMES 发布的 Edge 1060 骑行码表新闻照片，仅用于报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "story": {
+        "brandLine": "佳明 · 骑行导航",
+        "opening": "骑过城郊最后一个路口，铺装路变成碎石路。车把上的地图还画着一条细线，扬声器却没再报下一个弯。要弄清楚原因，先要分清码表能显示哪些路，又能沿着哪些路计算走法。",
+        "chapters": [
+          {
+            "kicker": "01｜更新",
+            "title": "把一趟骑行需要的地图一起装进来",
+            "body": "佳明在十月发布 Edge 1060 时，已经给它配了离线地图，也整合了 Trailforks 的山地骑行路线数据。十一月二十日，佳明中国把这款码表的 8.24 版软件列入下载区，更新说明中新增了同时加载多张地图的能力。对从市区骑到山里的用户，有用之处在于可以在出发前把沿途所需的图资一起准备好。海外用户拿到更新的时间更早，佳明英文论坛记载同一版本在十一月五日已完成推送。两地的发布进度要分开看。",
+            "facts": [
+              {
+                "label": "国行软件下载日期",
+                "value": "2026 年 11 月 20 日"
+              },
+              {
+                "label": "本次软件版本",
+                "value": "8.24"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜选图",
+            "title": "能看见的小路，为什么没有转弯提示",
+            "body": "先在码表中选定这次要用的骑行配置，再进入导航里的地图设置。按照佳明的用户手册，骑手能在这里逐一启用或停用已加载的地图，还能打开地图管理器。假如一条林道在屏幕上清晰可见，到了岔口却没有方向提示，反复放大地图未必能解决问题。自动缩放只决定眼前显示多大一片区域，逐向导航提示还要求地图具备路线计算能力。第一次带着新地图出门，可以先选一段熟悉的道路，把几个已知转弯逐一核对。",
+            "facts": [
+              {
+                "label": "设置入口",
+                "value": "骑行配置下的导航与地图选项"
+              },
+              {
+                "label": "转弯提示条件",
+                "value": "地图须支持路线计算"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜试骑",
+            "title": "从同一个起点出发，换个方向再算一次",
+            "body": "想从车站出发骑四十公里再回到原地，可以把车站设为起点，填入整圈的目标里程，再选希望先往哪个方向走。码表生成往返路线后，骑手能在地图上翻看不同方案。如果某个方案一出站就钻进不熟悉的小路，还可以重新搜索。佳明的热门路线功能会参考其他骑手常走的道路和小径。进入爬坡路段后，屏幕能显示前方还要爬升多少、坡度怎样，方便骑手判断余下的体力是否够走完计划中的山路。",
+            "facts": [
+              {
+                "label": "往返路线输入",
+                "value": "总里程、起点、出发方向"
+              },
+              {
+                "label": "爬坡信息",
+                "value": "剩余爬升与坡度"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购",
+            "title": "预算里要不要再留一笔传感器的钱",
+            "body": "十二月十六日核对佳明中国商城时，大陆料号 010-04598-11 的价格为 6390 元，页面支持加入购物车。这个数字与十月发布时公布的建议零售价相同。盒内除了码表，还有前伸式固定座、标准固定座、拴绳和充电数据线。以路线探索为主的骑手可以先利用机内地图和卫星定位。若计划按功率训练，购买前还要核对车上已有的功率计是否兼容。佳明把部分运动表现分析列为需要外接心率传感器或功率计的功能，装箱清单里没有这两件设备。",
+            "facts": [
+              {
+                "label": "大陆商城核价",
+                "value": "6390 元人民币"
+              },
+              {
+                "label": "随附固定座",
+                "value": "前伸式与标准型各一种"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "大陆料号",
+          "value": "010-04598-11"
+        },
+        {
+          "label": "尺寸",
+          "value": "58.5 × 107 × 16.3 毫米"
+        },
+        {
+          "label": "重量",
+          "value": "142 克"
+        },
+        {
+          "label": "屏幕",
+          "value": "3.5 英寸 LCD 彩色触控屏"
+        },
+        {
+          "label": "分辨率",
+          "value": "480 × 800 像素"
+        },
+        {
+          "label": "内置存储",
+          "value": "64 GB"
+        },
+        {
+          "label": "防水等级",
+          "value": "IPX7"
+        },
+        {
+          "label": "标称续航",
+          "value": "重度使用约 20 小时，省电模式约 60 小时"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "结合卫星定位、骑行配置和热门道路数据规划路线，自动侦测上坡和下坡并切换对应的骑行信息。",
+      "smartSourceUrl": "https://www.garmin.com.cn/products/sports-recreation/edge-1060/",
+      "chinaPrice": {
+        "value": 6390,
+        "currency": "CNY",
+        "sourceUrl": "https://www.garmin.com.cn/products/sports-recreation/edge-1060/",
+        "checkedOn": "2026-12-16"
+      },
+      "purchaseLinks": [
+        {
+          "name": "佳明中国官方商城 · 010-04598-11",
+          "url": "https://www.garmin.com.cn/products/sports-recreation/edge-1060/",
+          "market": "中国大陆"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.garmin.com.cn/products/sports-recreation/edge-1060/",
+        "https://www.garmin.com.cn/news/garmin/garmin-edge1060/",
+        "https://forums.garmin.com/sports-fitness/cycling/f/edge-1060/448554/edge-1060-sw-8-24---20-rollout",
+        "https://www8.garmin.com/manuals/webhelp/GUID-D3621248-CC5B-4F04-B004-6F6FD9FDFEB0/EN-US/GUID-2ADCD0D5-D5CB-4C29-9ACB-EE8BA1FDCC64.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-D3621248-CC5B-4F04-B004-6F6FD9FDFEB0/EN-US/GUID-639476C5-189C-4B79-AC0F-FF74153D0640.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-D3621248-CC5B-4F04-B004-6F6FD9FDFEB0/EN-US/GUID-BC19C141-0A22-4A56-83CE-BEB07D0602AF.html",
+        "https://www.garmin.com/en-US/blog/general/garmin-chosen-for-made-in-kansas-program/",
+        "https://prtimes.jp/main/html/rd/p/000000127.000135223.html"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
+      "id": "nvidia-jetson-agx-thor-developer-kit-us",
+      "name": "英伟达 Jetson AGX Thor 机器人开发套件",
+      "gist": "第三方项目 ThorInfer 让 Jetson AGX Thor 在特定仿真任务中每秒完成约 36 次动作推理。这个数字能帮研发团队评估算力需求，实际反应还要计入采集、传输和执行时间。",
+      "source": "NVIDIA、ThorInfer 项目、中电港 iCEasy、微雪电子",
+      "sourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+      "occurredAt": "2026-12-15",
+      "priceSourceUrl": "https://developer.nvidia.com/embedded/faq",
+      "brand": "NVIDIA",
+      "brandCountry": "US",
+      "brandOriginUrl": "https://www.nvidia.com/en-us/contact/",
+      "model": "Jetson AGX Thor Developer Kit",
+      "features": [
+        "在本机处理语言和视觉输入并生成动作序列",
+        "借助多实例 GPU 技术划分不同计算任务的资源",
+        "通过相机和网络接口接入机器人传感器"
+      ],
+      "image": "/images/cards/nvidia-jetson-agx-thor-developer-kit-us.webp",
+      "market": "美国",
+      "price": {
+        "value": 5499,
+        "currency": "USD",
+        "type": "NVIDIA 美国官方建议零售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "机器人 · 边缘推理开发套件",
+      "state": "在售",
+      "risk": "结果来自开发者的特定模型与仿真环境，功耗、相机接入和控制程序都会改变实机表现。",
+      "gap": "还缺独立团队在实体机械臂上的端到端延迟复测。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/12662/554/12662-554-f7efc5b1bb9f5fdf6f6f1d4ce2924a68-1280x680.png",
+      "imageCredit": "NVIDIA 提供的 Jetson Thor 新闻图，后方为开发套件，前方为单独展示的模组。来源 PR TIMES，仅作新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "story": {
+        "brandLine": "英伟达 · 机器人开发",
+        "opening": "让机械臂把一只杯子放到托盘上，中途有人挪动了托盘。机器人要多久才能看懂变化，重新算出接下来该怎么走？拆开这个过程，才能看清四万多元的开发套件能帮上哪部分忙。",
+        "chapters": [
+          {
+            "kicker": "01｜时间",
+            "title": "一秒钟里，有多少次机会重新想一遍",
+            "body": "如果实验要求每秒更新三十次动作方案，每轮留给整个系统的时间平均只有三十三毫秒左右。相机要出图，模型要读懂指令，再把下一段动作交给控制器。任何一环耽搁了，都可能错过这一轮。十二月十五日，第三方开发者公开了为英伟达这款套件设计的推理软件 ThorInfer。他们把注意力放在中间那一步，测量同一块板子运行特定模型时，生成一段动作方案要花多久。",
+            "facts": [
+              {
+                "label": "公开日期",
+                "value": "2026 年 12 月 15 日"
+              },
+              {
+                "label": "测试模型",
+                "value": "π0.5 的 LIBERO 版本"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜对照",
+            "title": "两组结果之间，差了一张空图",
+            "body": "开发者把设备调到同一种性能模式，固定输入和计算步数，各跑两百轮取平均。原先用作比较的程序一次推理要五十二毫秒左右。新程序保留三张图的位置，花了三十二点二毫秒。把其中一张跳过，时间又缩短到二十七点八毫秒。这里容易误会的是第三张图。测试任务里，那个位置本来就用零填充，没有提供额外的场景信息。真要从第三台相机读画面，就不能照搬省去空图后的成绩。",
+            "facts": [
+              {
+                "label": "三图模式",
+                "value": "32.2 毫秒"
+              },
+              {
+                "label": "跳过补零图",
+                "value": "27.8 毫秒"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜边界",
+            "title": "每秒算三十六次，机械臂跟得上吗",
+            "body": "把一秒钟除以单次推理时间，就得到了每秒约三十六次的数字。这个换算只回答了模型的速度。沿用前面每秒三十轮的例子，假设各个步骤排队执行，最快那组平均只给其余环节留下五毫秒多一点。相机曝光、传输和电机响应合起来会花多少，光看这张表还不知道。对准备把模型装上真机的团队，值得多记录的是从相机拍到变化到控制器收到新动作的总耗时，尤其要看最慢的几轮。",
+            "facts": [
+              {
+                "label": "统计方式",
+                "value": "200 次推理的平均值"
+              },
+              {
+                "label": "测试模式",
+                "value": "MAXN"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选型",
+            "title": "先确认要买的是整套开发设备",
+            "body": "英伟达的价目表把开发套件和单独的计算模组分开列。核价时，微雪大陆目录给套件标出 42155 元，中电港自营的同款报价为 42399 元。后者页面写着现货为零，可以订货，预计交期七到十个工作日。两处页面的报价都不能当成到手总成本，实验所需的机械臂和采集设备还要另行安排。已经有开发平台的团队，可以先拿自己的典型输入测出瓶颈在哪一步，再决定这笔预算该投给计算还是采集。",
+            "facts": [
+              {
+                "label": "原厂建议零售价",
+                "value": "5499 美元"
+              },
+              {
+                "label": "微雪大陆货号",
+                "value": "32303"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "微雪货号",
+          "value": "32303"
+        },
+        {
+          "label": "中电港料号",
+          "value": "945-14070-0080-000"
+        },
+        {
+          "label": "内存",
+          "value": "128 GB"
+        },
+        {
+          "label": "GPU 架构",
+          "value": "NVIDIA Blackwell"
+        },
+        {
+          "label": "CPU",
+          "value": "14 核 Arm Neoverse-V3AE"
+        },
+        {
+          "label": "功耗范围",
+          "value": "40 至 130 W"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "接收相机画面与语言指令，在设备上运行视觉语言动作模型并推理下一段动作。",
+      "smartSourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+      "chinaPrice": {
+        "value": 42155,
+        "currency": "CNY",
+        "sourceUrl": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+        "checkedOn": "2026-12-16"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪电子大陆商城 · 32303，42155 元",
+          "url": "https://www.waveshare.net/shop/Jetson-AGX-Thor-Developer-Kit.htm",
+          "market": "中国大陆"
+        },
+        {
+          "name": "中电港 iCEasy 自营 · 42399 元，需订货",
+          "url": "https://www.iceasy.com/supply/detail/1950144336908992513",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Waveshare 国际商城 · 开发套件 32303",
+          "url": "https://www.waveshare.com/jetson-agx-thor-developer-kit.htm",
+          "market": "国际"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/",
+        "https://developer.nvidia.com/embedded/faq",
+        "https://www.nvidia.com/en-us/contact/",
+        "https://forums.developer.nvidia.com/t/open-source-thorinfer-native-sm110-fp8-runtime-for-openpi-0-5-on-jetson-agx-thor-27-8-ms-36-0-hz-in-maxn/392418",
+        "https://raw.githubusercontent.com/VeryHappyBeaver/ThorInfer/25bba5374cb3844dbfe9ed9469e01b65825b6e4f/README.md",
+        "https://prtimes.jp/main/html/rd/p/000000554.000012662.html",
+        "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+        "https://www.waveshare.net/shop/Jetson-AGX-Thor-Developer-Kit.htm",
+        "https://www.iceasy.com/supply/detail/1950144336908992513",
+        "https://www.waveshare.com/jetson-agx-thor-developer-kit.htm"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
+      "id": "nvidia-jetson-orin-nano-super-developer-kit-us",
+      "name": "英伟达 Jetson Orin Nano Super 开发套件",
+      "gist": "开源项目 Rover 用英伟达的开发套件同时运行视觉识别、建图和导航。小车已经能在住宅里自主巡查，但从看见一个像遥控器的物体到确认找对了，仍有一段距离。",
+      "source": "NVIDIA、Rover 开源项目、菱洋电子、微雪电子、中电港 iCEasy",
+      "sourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+      "occurredAt": "2026-12-08",
+      "priceSourceUrl": "https://developer.nvidia.com/embedded/faq",
+      "brand": "NVIDIA",
+      "brandCountry": "US",
+      "brandOriginUrl": "https://www.nvidia.com/en-us/contact/",
+      "model": "Jetson Orin Nano Super Developer Kit",
+      "features": [
+        "用文字指定想找的物品，配合摄像头筛选可能符合描述的画面区域",
+        "在本地复核候选物体，证据不足时保留未确认状态",
+        "配合激光雷达构建室内地图，并据此规划底盘的行驶路线"
+      ],
+      "image": "/images/cards/nvidia-jetson-orin-nano-super-developer-kit-us.webp",
+      "market": "美国",
+      "price": {
+        "value": 399,
+        "currency": "USD",
+        "type": "NVIDIA 美国官网建议零售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "机器人 · 边缘视觉开发套件",
+      "state": "在售",
+      "risk": "住宅巡查和标注画面测试由项目组完成，识别精确率不能直接换算成整屋寻物成功率。",
+      "gap": "仍待项目团队公布实机从接收目标到确认找到物品的完整测试记录。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/41334/123/41334-123-d0447d6126a35e0f1beda013b96b46a9-567x319.jpg",
+      "imageCredit": "菱洋エレクトロ株式会社通过 PR TIMES 发布的 NVIDIA Jetson Orin Nano Super 开发套件产品图，仅用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "story": {
+        "brandLine": "英伟达 · 室内机器人开发",
+        "opening": "从沙发底下露出来的那一角，到底是遥控器，还是一只黑色眼镜盒？对一辆在家里巡查的小车来说，决定往哪儿开和确认眼前是什么，要共用一块板子。",
+        "chapters": [
+          {
+            "kicker": "01｜进屋",
+            "title": "先让小车自己走完一圈",
+            "body": "十二月八日，开源项目 Rover 的作者公开了一段家中实测录像。小车用微雪的移动底盘，车上装着一部深度相机、一部能转动的相机和一台环扫激光雷达。负责处理这些输入的，是一块英伟达 Jetson Orin Nano Super。项目组从十一月二十六日开始让小车在住宅里自主巡查，单次建图面积最大达到一百三十八平方米。到这次公开时，小车已经能自己选路，团队还没有记录到它在真实住宅里完整找到指定物品的案例。",
+            "facts": [
+              {
+                "label": "成果公开",
+                "value": "2026 年 12 月 8 日"
+              },
+              {
+                "label": "雷达",
+                "value": "D500，360 度扫描"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜辨认",
+            "title": "从满屋子的东西里挑出几个候选",
+            "body": "假如目标是电视遥控器，程序先让视觉模型把画面中可能的物体分割出来，再用另一套模型比较这些局部图像和文字描述的相似程度。这样一来，用户可以用日常语言说明要找什么。等小车靠近，目标进入画面中央，雷达连续两帧测得距离小于四十厘米，程序才让视觉语言模型仔细辨认。项目组用二百九十九帧标注画面做了测试。在模型判断为找对的画面里，约百分之九十七点二确实符合目标。这个测试没有计算小车漏掉多少物品。",
+            "facts": [
+              {
+                "label": "初筛模型",
+                "value": "YOLOE-11s-seg 与 CLIP RN50"
+              },
+              {
+                "label": "本地复核",
+                "value": "Qwen2.5-VL-3B"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜调度",
+            "title": "内存吃紧时，先停下哪一步",
+            "body": "开发套件总共有 8 GB 内存，量化后的视觉语言模型就要占去约一半。小车还得不断读取雷达数据、更新地图和规划路线。项目组把负责车轮控制的程序与负责辨认物品的程序分开运行，让前者每秒执行二十轮。可用内存低于 0.5 GB 时，系统会优先结束本地复核服务，改向云端请求判断。对想在家里复现这个项目的人来说，这一点尤其值得留意。如果不允许画面外传，可以先断开外网测试，观察小车在无法确认目标时如何返回结果。",
+            "facts": [
+              {
+                "label": "实测功耗模式",
+                "value": "15 W"
+              },
+              {
+                "label": "导航软件",
+                "value": "ROS 2 Humble 与 Nav2"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜采购",
+            "title": "三张价签买到的是计算套件",
+            "body": "英伟达官网给这套开发套件列出的建议零售价为 399 美元。同一张表里还有单独出售的 8 GB 模组，选购时要看全名末尾是否写着开发套件。十二月十六日，微雪大陆目录为货号 30211 标价 3999 元，商品页可直接下单，国际商城的同货号标价为 634.99 美元。中电港自营页显示限购一套的秒杀价为 3399 元，现货为零，订货交期为三至五个工作日。要复现住宅巡查，还得单独准备底盘、相机和雷达，计算套件的标价只覆盖其中一部分预算。",
+            "facts": [
+              {
+                "label": "微雪大陆货号",
+                "value": "30211"
+              },
+              {
+                "label": "中电港订货库存",
+                "value": "核价时为 49 套"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "微雪货号",
+          "value": "30211"
+        },
+        {
+          "label": "内存",
+          "value": "8 GB 128 位 LPDDR5"
+        },
+        {
+          "label": "内存带宽",
+          "value": "102 GB/s"
+        },
+        {
+          "label": "GPU",
+          "value": "Ampere 架构，1024 个 CUDA 核心和 32 个张量核心"
+        },
+        {
+          "label": "CPU",
+          "value": "六核 Arm Cortex-A78AE"
+        },
+        {
+          "label": "AI 算力上限",
+          "value": "67 TOPS"
+        },
+        {
+          "label": "功耗范围",
+          "value": "7 至 25 W"
+        },
+        {
+          "label": "存储扩展",
+          "value": "SD 卡槽、外接 NVMe"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "接收摄像头画面和目标描述，在本地运行视觉语言模型，判断画面中的物体是否符合要求。",
+      "smartSourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+      "chinaPrice": {
+        "value": 3999,
+        "currency": "CNY",
+        "sourceUrl": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+        "checkedOn": "2026-12-16"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪电子大陆商城 · 货号 30211",
+          "url": "https://www.waveshare.net/shop/Jetson-Orin-Nano-Super-Developer-Kit.htm",
+          "market": "中国大陆"
+        },
+        {
+          "name": "中电港 iCEasy 自营 · 限一套，需订货",
+          "url": "https://www.iceasy.com/product/JETSON_ORIN_NANO_SUPER_DEVELOPER_KIT",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Waveshare 国际商城 · 货号 30211",
+          "url": "https://www.waveshare.com/jetson-orin-nano-super-developer-kit.htm",
+          "market": "国际"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+        "https://developer.nvidia.com/embedded/faq",
+        "https://www.nvidia.com/en-us/contact/",
+        "https://forums.developer.nvidia.com/t/rover-open-vocabulary-object-search-on-an-orin-nano-super-with-an-on-device-vlm-rl-ros-2-and-slam-now-driving-itself-in-a-real-home/391560",
+        "https://github.com/eldolor/physical-ai-rover",
+        "https://prtimes.jp/main/html/rd/p/000000123.000041334.html",
+        "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+        "https://www.waveshare.net/shop/Jetson-Orin-Nano-Super-Developer-Kit.htm",
+        "https://www.iceasy.com/product/JETSON_ORIN_NANO_SUPER_DEVELOPER_KIT",
+        "https://www.waveshare.com/jetson-orin-nano-super-developer-kit.htm"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
+      "id": "waveshare-esp32-s3-audio-board-32184-cn",
+      "name": "微雪 ESP32-S3-AUDIO-Board 带电池版",
+      "gist": "微雪这块带双麦克风的开发板有了新的社区固件。接入 Home Assistant 后，播放音乐时也能用唤醒词提问，计时器响时可以直接说 Stop。需要自己刷机和配置语音服务。",
+      "source": "微雪电子 Waveshare、ESPHome 第三方项目发布说明",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-AUDIO-Board.htm",
+      "occurredAt": "2026-11-22",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.com/about_us",
+      "model": "ESP32-S3-AUDIO-Board",
+      "features": [
+        "用板上喇叭的回传信号抵消回声，播放音乐时也能语音唤醒",
+        "用英文 Stop 结束语音回复、家庭广播或计时器响铃",
+        "可通过 Home Assistant 设置灯环颜色，按家里的配置接入语音服务"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-audio-board-32184-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 98.98,
+        "currency": "CNY",
+        "type": "微雪中国商城带电池版在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能家居 · 语音交互开发板",
+      "state": "在售",
+      "risk": "需要已有的 Home Assistant 和自行刷写的社区固件。语音识别服务、联网方式和中文表现取决于自己的配置。",
+      "gap": "尚无这套固件在嘈杂中文家庭环境中的独立唤醒率测试。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-AUDIO-Board/c9307caaa05b5f9cfe42471e4936facbb93d23d4/docs/images/esp32-s3-audio-board.jpg",
+      "imageCredit": "Waveshare 微雪电子，同型号开发板原厂文档配图，Apache 2.0 许可，缩放转为 WebP。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-AUDIO-Board/c9307caaa05b5f9cfe42471e4936facbb93d23d4/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 智能家居",
+        "opening": "厨房里放着歌，手上还沾着面粉，突然想加个三分钟的计时器。这时候，自制音箱能不能听见你，比音量有多大更重要。",
+        "chapters": [
+          {
+            "kicker": "01｜打断",
+            "title": "放歌和报时，喊法不一样",
+            "body": "假如家里的音箱正在放歌，你想问刚才设的计时器还剩多久，可以先说唤醒词，再开口问。要是计时器已经响了，想让它安静下来，直接说英文 Stop 就行。微雪这块音频开发板的新玩法来自十一月发布的社区固件。开发者把两种指令分得很清楚。唤醒词用来发起下一轮对话，短促的停止口令只在回复、广播和闹铃播放时生效。听歌时想切歌或者暂停，单独说这个词没有用。",
+            "facts": [
+              {
+                "label": "社区固件",
+                "value": "v1.3.0 正式版"
+              },
+              {
+                "label": "停止口令",
+                "value": "Stop"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜拾音",
+            "title": "让音箱记住自己刚刚放了什么",
+            "body": "音箱的喇叭离麦克风很近。你在厨房另一头说话，麦克风收到的声音里，很可能伴奏比人声更突出。开发者在这块板上取了一路送回来的播放信号，让它和麦克风采集的声音按相同节奏到达。这样，回声消除程序就有了一份参照，可以估算刚才那段音乐经过房间反射后混进来多少，再从拾音中扣掉相应的部分。板上有两颗麦克风，这个版本默认选其中一颗参与运算。",
+            "facts": [
+              {
+                "label": "参照信号",
+                "value": "ES7210 第三路输入"
+              },
+              {
+                "label": "采样率",
+                "value": "16 kHz"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜搭建",
+            "title": "先看看家里有没有能接话的主机",
+            "body": "拿到板子，先确认家里的 Home Assistant 已经能完成一次语音问答。板子负责听唤醒词和播放声音，听写、理解问题和合成回复要靠家里配置的服务。首次安装得用数据线把固件写进去，还要给它配好无线网络。早就用过这套方案的人也要留意编译工具版本，旧版缺少这次接收多路声音所需的驱动功能。如果希望语音留在家中，还得逐项检查听写和合成服务究竟跑在哪里。",
+            "facts": [
+              {
+                "label": "编译要求",
+                "value": "ESPHome 2026.11.0 及以上"
+              },
+              {
+                "label": "首次写入",
+                "value": "USB 数据线"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购",
+            "title": "98.98 元能买到什么",
+            "body": "微雪中国商城给带电池款标价 98.98 元。购买时认准货号 32184，旁边还有一款不带电池的版本。两者的差价不能当成整套家庭语音系统的成本，家里没有常开主机的话，还要把这笔开支算进去。已经搭好系统、想给书房或厨房加个语音入口的人，可以先在平常听歌的音量下试几次唤醒，再试一次油烟机开着时的效果。回声消除能参考音箱自己的声音，遇到其他电器的噪声仍要实际试。",
+            "facts": [
+              {
+                "label": "大陆标价",
+                "value": "98.98 元"
+              },
+              {
+                "label": "选购货号",
+                "value": "32184"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "32184"
+        },
+        {
+          "label": "主控",
+          "value": "ESP32-S3R8 双核，最高 240 MHz"
+        },
+        {
+          "label": "存储",
+          "value": "8 MB PSRAM、16 MB Flash"
+        },
+        {
+          "label": "拾音",
+          "value": "双麦克风阵列、ES7210"
+        },
+        {
+          "label": "灯环",
+          "value": "7 颗 RGB 灯"
+        },
+        {
+          "label": "无线",
+          "value": "2.4 GHz Wi-Fi、蓝牙 5 LE"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "双麦克风阵列支持语音识别，配合社区固件可在播放音乐时检测唤醒词。",
+      "smartSourceUrl": "https://docs.waveshare.net/ESP32-S3-AUDIO-Board/",
+      "chinaPrice": {
+        "value": 98.98,
+        "currency": "CNY",
+        "checkedOn": "2026-12-16",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪电子中国商城 · 带电池款 32184",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-AUDIO-Board.htm",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Waveshare 国际商城 · Battery Included 32184",
+          "url": "https://www.waveshare.com/esp32-s3-audio-board.htm?sku=32184",
+          "market": "国际"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-AUDIO-Board.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-AUDIO-Board/",
+        "https://github.com/MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va/releases/tag/v1.3.0",
+        "https://raw.githubusercontent.com/MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va/6e3f41836f154c5d0ae77635a56d1dc7f500390a/README.md",
+        "https://www.waveshare.com/about_us",
+        "https://www.waveshare.com/esp32-s3-audio-board.htm?sku=32184"
+      ],
+      "admittedOn": "2026-12-16"
+    },
+    {
       "id": "classic-sydney-opera-shells-1962",
       "name": "悉尼歌剧院高低不同的屋顶，怎样用同一套曲率造出来？",
       "gist": "把屋顶想成从同一个球面切下来的片段，工地就能成批预制混凝土肋，连贴砖也有了规律。",
