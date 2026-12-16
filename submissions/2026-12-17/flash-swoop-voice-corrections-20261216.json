@@ -1,0 +1,27 @@
+{
+  "id": "flash-swoop-voice-corrections-20261216",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-16",
+  "sourceUrl": "https://github.com/nanfengy/Swoop/releases/tag/v1.0.0",
+  "eventSourceUrl": "https://github.com/nanfengy/Swoop/releases/tag/v1.0.0",
+  "verifiedSources": [
+    "https://github.com/nanfengy/Swoop/releases/tag/v1.0.0",
+    "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/README.md",
+    "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/examples/turntable/README.md",
+    "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/docs/guide.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/assets/handoff.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/LICENSE",
+  "imageCredit": "© 2026 nanfengy，Swoop 1.0 音箱外观评审回看界面，MIT 许可。",
+  "source": "nanfengy / Swoop",
+  "eventName": "Swoop 1.0 Windows 语音交办软件首发演示",
+  "title": "Swoop 1.0 公开演示语音交办，讲解中途改口后，Codex 改了哪里？",
+  "lead": "开源项目 Swoop 发布 Windows 版，用桌面音箱的外观评审示范如何交办修改。讲解者先说要挪动充电口，几秒后又撤回这条要求。随发布包给出的网页，可以从两个角度检查最终改了哪里。",
+  "content": "项目作者用一段 56 秒的合成输入演示了这个过程。讲解者先想把橙色旋钮居中，第 26 秒又提出把背后的充电口移到接缝处。到第 32 秒，他改口说接口位置已经定了。\n\nSwoop 把带旁白的画面和时间点交给 Codex。打开作者给出的离线评审网页，选「顶部」，可以对照旋钮中心从右偏 18 毫米移到居中的两个状态。切到「背面」，充电口还在原来的位置。评审记录里依然能找到那条被撤回的要求。\n\n这次演示没有提供原始设计文件，网页依据画面上的尺寸重建，不能直接拿去生产。首发版在 Windows 11 x64 上测试，程序尚未签名。常用口令可以在本机执行，录屏交办则需要登录 Codex CLI 并具备相应的模型权限和额度。",
+  "insight": "用录屏交代修改时，可以让接收方同时交回一份带时间的修改记录。比起只看最后的效果图，这份记录更容易暴露已经取消、却仍被执行的要求。"
+}
