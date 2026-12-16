@@ -1,0 +1,24 @@
+{
+  "id": "intel-amd-hyperloom-radeon-qwen-20261215",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "source": "AMD ROCm 工程团队、Logic Foundry、快科技",
+  "sourceUrl": "https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-radeon/README.html",
+  "verifiedSources": [
+    "https://rocm.blogs.amd.com/software-tools-optimization/hyperloom-radeon/README.html",
+    "https://newsroom.amd.com/news/amd-hyperloom-expands-to-select-radeon-gpus-and-ryzen-ai-max/",
+    "https://logicfoundry.app/2026/12/15/amd-expands-hyperlooms-vllm-tuning-to-three-radeon-cards-and-the-ryzen-ai-max-395/",
+    "https://news.mydrivers.com/1/1173/1173904.htm"
+  ],
+  "title": "AMD 扩大 Hyperloom 支持范围，千问模型在锐龙平台上怎样跑出 2.73 倍吞吐量？",
+  "lead": "AMD 把原本面向数据中心加速卡的推理调优工具带到三款 Radeon 显卡和一款锐龙处理器。在 15 路并发下，12 组测试的吞吐量相对默认配置为 1.12 倍至 2.73 倍，中位数为 1.63 倍。",
+  "content": "AMD 在12月15日发布的工程记录中公布了开源工具 Hyperloom 的新适配范围。开发者现在可以用它为 Radeon AI PRO R9700、R9600D、Radeon PRO W7900 三款显卡，以及锐龙 AI Max+ 395 内置的 Radeon 8060S 图形处理器调优 vLLM 推理服务。名单只覆盖这几款硬件，不能据此推断同一代的其他显卡都有相同支持。\n\n工具接手任务后，先测默认配置的速度，再寻找与当前硬件和模型相近的历史配置，分析时间花在哪些环节。软件智能体既能调整服务启动参数，也能改写在图形处理器上执行具体运算的内核。每轮改动都要经过测量，决定保留还是撤回。AMD 为此次测试安排了12组单卡实验，每组运行20小时，使用 vLLM 0.34 和 ROCm 10.0。\n\n提升最大的一组使用锐龙 AI Max+ 395，运行四位量化的千问 Qwen3.5-35B-A3B。测试同时处理15个请求，每个请求随机输入512个词元、输出128个词元。工程团队在相同硬件的新容器里交替复测三轮，默认配置每秒合计输出111.4个词元，调优后达到304.4个，约为原来的2.73倍。换成单个用户请求，吞吐量为原来的2.31倍。\n\n这组提升来自两类改动。工具先让模型一次提出两个候选词元，再由主模型核对，减少逐个生成时重复读取权重的开销。接着，工具针对量化模型改写了部分运算内核。研究人员保留其他优化，单独替换一组内核做对照，每秒输出从195.7个词元变为304.6个。这项对照测的是内核的额外贡献，不能再与整体倍数相乘。\n\n不同组合之间差距明显。R9700 运行八位浮点版 Qwen3-14B 时，单用户吞吐量仅为默认值的1.03倍。在锐龙平台的千问35B测试中，400道数学题的严格匹配正确率从85%变为84%，团队报告差异未达到统计显著水平。上述数据来自厂商自测，尚不足以判断长文档问答或中文客服的实际响应时间。",
+  "insight": "本地部署团队可以先拿真实请求测一次高峰并发和单人交互，再决定是否投入长时间调优。批量处理看每小时完成多少任务，交互应用还要看首个词元要等多久。AMD 公布的吞吐量表没有直接回答后一项，尤其不能把每秒304个词元当成一个用户看到的打字速度。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/2485_Augustine_Drive_headquarters_in_Santa_Clara,_California.jpg",
+  "imageCredit": "Coolcaesar / Wikimedia Commons，2020年6月21日摄于美国圣克拉拉的 AMD 总部办公楼（资料图），CC BY-SA 4.0，仅缩放转码",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:2485_Augustine_Drive_headquarters_in_Santa_Clara,_California.jpg"
+}
