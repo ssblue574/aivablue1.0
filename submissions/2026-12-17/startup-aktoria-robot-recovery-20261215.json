@@ -1,0 +1,28 @@
+{
+  "id": "startup-aktoria-robot-recovery-20261215",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "founded": "2026 年",
+  "location": "美国旧金山，印度诺伊达设有运营场地",
+  "customerType": "需要远程接管服务与训练样本的机器人公司和模型团队",
+  "stage": "披露 600 万美元种子轮融资",
+  "source": "Y Combinator、Business Standard、ELiA Robotics",
+  "sourceUrl": "https://www.ycombinator.com/companies/aktoria-robotics",
+  "verifiedSources": [
+    "https://www.ycombinator.com/companies/aktoria-robotics",
+    "https://www.business-standard.com/amp/companies/start-ups/aktoria-raises-6-million-to-scale-real-world-data-collection-for-robots-126121501330_1.html",
+    "https://eliarobotics.com/news/aktoria-robotics-raises-6-million-to-collect-robot-training-data/"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Noida_Sector_7X_Skyline.jpg",
+  "imageCredit": "SeekeroftheCosmos 摄，2026 年 9 月 24 日印度诺伊达 7X 区夜景，地区资料照。Wikimedia Commons，CC0 1.0。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3ANoida_Sector_7X_Skyline.jpg",
+  "title": "机器人卡住后，人接手的几秒钟成了 Aktoria 的训练样本",
+  "lead": "Aktoria Robotics 的操作员在机器人遇到困难时远程接手。公司披露 600 万美元种子轮融资，计划扩大印度诺伊达的运营场地，增加真实作业中的数据采集。",
+  "content": "一只机械臂连续抓起一百个摆正的纸盒，可以留下大量成功示范。第一百零一个纸盒斜卡在围栏旁时，它还需要判断该从哪里撤回、如何调整方向、什么时候再抓一次。失败发生后到正常作业恢复之间的动作，恰好很少出现在只保留成功样本的数据里。\n\n12 月 15 日，印度《商业标准报》披露了 Aktoria Robotics 获得的 600 万美元种子轮融资。Accel 领投，参与者包括 Y Combinator 和 Pioneer Fund。两位创始人 Jaskaran Singh Walia 和 Shreenabh Agrawal 先开发低延迟远程操控软件，接着组织操作员在人需要介入时接管客户的机器人，再把接管的过程记录下来。\n\n这家公司以旧金山为基地，在印度诺伊达有实际运营场地。其操作对象涵盖机械臂、带手臂的移动平台和人形机器人。一次远程操作可以留下操控指令、机器人视角的视频以及夹具的相关数据。对采购方，能不能把这些信息对齐到同一时间点，关系到能否复现机器从哪里开始偏离预期。\n\n数据业务和远程服务也可能出现目标差异。正在生产的客户希望尽快恢复作业，研究团队则需要看清接管前后发生了什么，还得知道哪些记录能用于下一轮训练。国内团队试用此类服务时，可以先把故障分成识别错误、抓取打滑和路径受阻，分别检查接管等待、任务恢复率与同类故障的再次发生率，并在合同里说清现场画面的保存与使用范围。",
+  "insight": "远程接管能救回一次任务。要证明这些数据改善了模型，得在没参与训练的新场地复测同类故障，追踪后续还需多少人工介入。",
+  "gap": "暂缺分任务接管成功率、样本授权边界及模型更新后的独立复测结果。"
+}
