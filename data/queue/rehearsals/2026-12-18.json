@@ -10,12 +10,12 @@
       "passed": 3
     },
     "startup": {
-      "eligible": 0,
-      "passed": 0
+      "eligible": 3,
+      "passed": 3
     },
     "flash": {
-      "eligible": 0,
-      "passed": 0
+      "eligible": 1,
+      "passed": 1
     },
     "classic": {
       "eligible": 0,
@@ -23,18 +23,26 @@
     }
   },
   "hashes": {
+    "flash-usesdelta-codecov-inputs-20261217": "a1c8b7e1cd871c0380146b62794e4101245066789a62a8d6526c495b1e81ed71",
     "intel-amd-hyperloom-radeon-qwen-20261215": "a686e577ad0b6113782a0425601c7429f92d45338b452850bd6105310e959b8c",
+    "startup-netbox-labs-series-c-20261214": "fe9c3a0231de89213f4b0bc14215269dd0d5e113a61f034f215b4fe2207e1d3d",
     "intel-brazil-inmet-forecast-room-20261215": "1f53ccaa1b69e09cf9cd4af8a9299a63906e77b1f5e01ee158dc1d787ae3e9a9",
-    "intel-uk-hs2-civil-progress-20261216": "9e355e94759b51705ab68480e0b4a9920af53e44f07ae166edcaed6d6bf13738"
+    "startup-rhinos-library-cleaning-20261208": "d982b8d858553ccd2eae50fd8f332ae8ed70df2ebc3d011bbf2492e223182ecb",
+    "intel-uk-hs2-civil-progress-20261216": "9e355e94759b51705ab68480e0b4a9920af53e44f07ae166edcaed6d6bf13738",
+    "startup-semiqon-vtt-cooling-20261216": "ff5a87b157682ceacbebdb0e41876cbf8423784964046cb6b74a11041a6ae5ca"
   },
   "failed": [],
   "skipped": [],
   "passed": [
+    "flash-usesdelta-codecov-inputs-20261217",
     "intel-amd-hyperloom-radeon-qwen-20261215",
+    "startup-netbox-labs-series-c-20261214",
     "intel-brazil-inmet-forecast-room-20261215",
-    "intel-uk-hs2-civil-progress-20261216"
+    "startup-rhinos-library-cleaning-20261208",
+    "intel-uk-hs2-civil-progress-20261216",
+    "startup-semiqon-vtt-cooling-20261216"
   ],
   "evidenceVersion": "22d2058e8dd0bac9f669436ac0f7150dc5ef9542436402232edbb29cf27ffaff",
-  "checkedAt": "2026-12-16T17:36:04.455Z",
-  "run": "49861030386"
+  "checkedAt": "2026-12-16T19:21:37.761Z",
+  "run": "49883144130"
 }
