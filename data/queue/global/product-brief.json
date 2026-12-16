@@ -2,24 +2,24 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 90,
-    "groups": 76,
+    "raw": 91,
+    "groups": 77,
     "merged": 14,
-    "firstSeen": 20,
-    "reportToday": 1,
+    "firstSeen": 21,
+    "reportToday": 2,
     "catalogueToday": 0,
     "samePage": 1,
     "withFields": 6,
     "verify": 3,
-    "other": 5,
+    "other": 6,
     "undated": 2,
     "index": 24,
     "older": 11,
     "hold": 27,
     "covered": 4,
     "priceConflicts": 2,
-    "pages": 36,
-    "readable": 34,
+    "pages": 37,
+    "readable": 35,
     "nativePrice": 9,
     "nativeCNY": 1,
     "nativeImages": 26,
@@ -39,24 +39,24 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 90,
-        "groups": 76,
+        "raw": 91,
+        "groups": 77,
         "merged": 14,
-        "firstSeen": 20,
-        "reportToday": 1,
+        "firstSeen": 21,
+        "reportToday": 2,
         "catalogueToday": 0,
         "samePage": 1,
         "withFields": 6,
         "verify": 3,
-        "other": 5,
+        "other": 6,
         "undated": 2,
         "index": 24,
         "older": 11,
         "hold": 27,
         "covered": 4,
         "priceConflicts": 2,
-        "pages": 36,
-        "readable": 34,
+        "pages": 37,
+        "readable": 35,
         "nativePrice": 9,
         "nativeCNY": 1,
         "nativeImages": 26,
@@ -480,8 +480,8 @@
         }
       ],
       "targets": [
-        "https://news.mydrivers.com/1/1173/1173378.htm",
-        "https://www.ithome.com/1/041/923.htm"
+        "https://www.ithome.com/1/041/923.htm",
+        "https://news.mydrivers.com/1/1173/1173378.htm"
       ],
       "indexOnly": false,
       "latestReport": "2026-12-15",
@@ -494,21 +494,6 @@
       "releaseDate": null,
       "queue": "other",
       "evidence": [
-        {
-          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-          "articleDate": "2026-12-15",
-          "event": {
-            "type": "媒体报道开售",
-            "on": "2026-12-15"
-          },
-          "prices": [
-            {
-              "value": 179,
-              "currency": "CNY",
-              "basis": "定价"
-            }
-          ]
-        },
         {
           "url": "https://www.ithome.com/1/041/923.htm",
           "articleDate": "2026-12-15",
@@ -525,6 +510,21 @@
               "basis": "到手价"
             }
           ]
+        },
+        {
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-15"
+          },
+          "prices": [
+            {
+              "value": 179,
+              "currency": "CNY",
+              "basis": "定价"
+            }
+          ]
         }
       ],
       "unverifiedPrices": [],
@@ -535,16 +535,46 @@
           "variant": null,
           "items": [
             {
-              "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-              "value": 179
-            },
-            {
               "url": "https://www.ithome.com/1/041/923.htm",
               "value": 198.8
+            },
+            {
+              "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+              "value": 179
             }
           ]
         }
       ]
+    },
+    {
+      "id": "a4830fd89946fb293a84",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞",
+          "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": null,
+          "event": "reference",
+          "originalReportDate": "2026-12-16"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1173/1173752.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
     },
     {
       "id": "fd236b948ac34d4ed369",
@@ -3023,36 +3053,6 @@
       }
     },
     {
-      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "7.9mm",
-          "24GHz",
-          "10分钟"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": null,
-        "reportedPrices": [
-          {
-            "value": 179,
-            "currency": "CNY",
-            "basis": "定价"
-          }
-        ],
-        "eventHint": {
-          "type": "媒体报道开售",
-          "on": "2026-12-15"
-        }
-      }
-    },
-    {
       "url": "https://www.ithome.com/1/041/923.htm",
       "day": "2026-12-16",
       "attempts": 1,
@@ -3086,6 +3086,52 @@
         "status": "headers-ok",
         "mime": "image/png",
         "bytes": 357436
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "7.9mm",
+          "24GHz",
+          "10分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 179,
+            "currency": "CNY",
+            "basis": "定价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-15"
+        }
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "10分钟",
+          "500米"
+        ],
+        "features": [],
+        "image": null
       }
     },
     {

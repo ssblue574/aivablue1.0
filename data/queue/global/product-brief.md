@@ -1,7 +1,7 @@
 # 智能硬件核查清单 · 2026-12-16
 
-按北京时间统计。90 条原始线索合并为 76 组，减少 14 条重复。今天首次看到 20 组，报道日期为今天且通过初筛的直链 1 组，目录日期为今天的 0 组。
-原站可读 34 / 36 页，其中 1 页列出人民币价且未发现冲突、27 页有功能线索、19 页有至少四项数值线索、26 页有图片链接。分项可重叠。
+按北京时间统计。91 条原始线索合并为 77 组，减少 14 条重复。今天首次看到 21 组，报道日期为今天且通过初筛的直链 2 组，目录日期为今天的 0 组。
+原站可读 35 / 37 页，其中 1 页列出人民币价且未发现冲突、27 页有功能线索、19 页有至少四项数值线索、26 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 1 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
 图片响应头抽查通过 14 / 14。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
@@ -20,6 +20,7 @@
 | 近期报道 | [极米记得 AI 眼镜 MemoMind One 中框版本发售：无摄像头设计，2999 元](<https://www.ithome.com/1/042/025.htm>) | 2026-12-15 | 2026-12-15 | 新规格发售 |
 | 近期报道 | [Amazing Hand · 左右手分列](<https://www.switch-science.com/products/10975>) | 2026-12-15 | 2026-12-14 | 商店目录 |
 | 近期报道 | [小米智能屏显开关 2 · 双开四键](<https://news.mydrivers.com/1/1173/1173378.htm>) | 2026-12-15 | 2026-12-15 | 区域销售 |
+| 近期报道 | [硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞](<https://news.mydrivers.com/1/1173/1173752.htm>) | 2026-12-16 | 2026-12-16 | 资料 |
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 
@@ -44,7 +45,7 @@
 
 **标题报价冲突**　来酷 行者 ONE 有 6 条，出现 6999 / 7999 元，须确认规格、市场与优惠条件。
 
-**原文报价冲突**　小米智能屏显开关 2 · 双开四键 的定价为 CNY 179 / 198.8，请核对下方来源，不采用其中任何一条作在售价。
+**原文报价冲突**　小米智能屏显开关 2 · 双开四键 的定价为 CNY 198.8 / 179，请核对下方来源，不采用其中任何一条作在售价。
 
 ## 发布、开售与报价依据
 
@@ -57,8 +58,8 @@
 - [极米记得 AI 眼镜 MemoMind One 中框版本发售：无摄像头设计，2999 元](<https://www.ithome.com/1/042/025.htm>) · 2026-12-15 · 零售价 CNY 2999
 - [Amazing Hand · 左右手分列](<https://www.switch-science.com/products/10975>) · 2026-12-14 · 左手 日本店标价（缺货） JPY 20302
 - [Amazing Hand · 左右手分列](<https://www.switch-science.com/products/10976>) · 2026-12-14 · 右手 日本店标价（缺货） JPY 20302
-- [小米智能屏显开关 2 · 双开四键](<https://news.mydrivers.com/1/1173/1173378.htm>) · 2026-12-15 · 媒体报道开售，定价 CNY 179
 - [小米智能屏显开关 2 · 双开四键](<https://www.ithome.com/1/041/923.htm>) · 2026-12-15 · 定价 CNY 198.8，到手价 CNY 178.92
+- [小米智能屏显开关 2 · 双开四键](<https://news.mydrivers.com/1/1173/1173378.htm>) · 2026-12-15 · 媒体报道开售，定价 CNY 179
 - [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) · 日期待核 · 商城标价（缺货） CNY 469
 - [Xiaomi 智能音箱 2 Pro](<https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/>) · 2026-12-10 · 媒体报道大陆标价 CNY 599
 - [Xiaomi 智能音箱 2 Pro](<https://www.ithome.com/1/040/128.htm>) · 2026-12-10 · 媒体报道开售，到手价 CNY 599
@@ -87,8 +88,9 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [Amazing Hand - オープンソースロボットハンド 左手 ](<https://www.switch-science.com/products/10975>) · 10975 / SEEED-100062181 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | [响应正常](<https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720>) | — |
 | [Amazing Hand - オープンソースロボットハンド 右手 ](<https://www.switch-science.com/products/10976>) · 10976 / SEEED-100063642 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | [响应正常](<https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320>) | — |
 | [Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe ビボモエ 」日本発](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) | 可读 | 待查 | 15.5cm、330g、155mm | [查源](<https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260>) | — |
-| [179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来](<https://news.mydrivers.com/1/1173/1173378.htm>) | 可读 | 待查 | 无线连接、7.9mm、24GHz、10分钟 | 待查 | — |
 | [到手 179 元:小米智能屏显开关 2 双开四键 开售,单火、零火均可用 - IT之家](<https://www.ithome.com/1/041/923.htm>) | 可读 | 待查 | 智能家居控制、无线连接、24GHz、7.9mm | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/95ba60a3-e2f9-4faf-aa6a-3f207d5c447a.png>) | — |
+| [179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来](<https://news.mydrivers.com/1/1173/1173378.htm>) | 可读 | 待查 | 无线连接、7.9mm、24GHz、10分钟 | 待查 | — |
+| [硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来](<https://news.mydrivers.com/1/1173/1173752.htm>) | 可读 | 待查 | 10分钟、500米 | 待查 | — |
 | [EDGE101工业级ESP32物联网可编程控制器 含4G CAT1,RS485/CAN/以太网 ](<https://www.dfrobot.com.cn/goods-4361.html>) · DFR1283 | 可读 | 缺货，仅留标价 | 无线连接、9V、26V、240MHz、5V | [响应正常](<https://ws.dfrobot.com.cn/Fpe4TwvBwXJdSH_nWs4UDpZbETHl?imageView2/1/w/486/h/486>) | — |
 | [EDGE101 Industrial ESP32 IoT Programmable Contro](<https://www.dfrobot.com/product-3152.html>) · DFR1283 | 可读 | USD 67 · 国际站同货号标价 | 无线连接 | 待查 | — |
 | [RDK S100P 地瓜机器人AI智能开发套件 128 TOPS AI算力,欧标插头 ](<https://www.dfrobot.com.cn/goods-4356.html>) · DFR1303 | 可读 | 型号或价格冲突 | 本地推理、无线连接、128TOPS、24GB、60FPS、2.0GHz | [查源](<https://ws.dfrobot.com.cn/FjMh6VtN5Uw6ZCbQEYdY-KC_hlIA?imageView2/1/w/486/h/486>) | 需核对货号或金额 |
@@ -118,6 +120,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 90 | 76 | 34 | 9 | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-16 | 91 | 77 | 35 | 9 | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
