@@ -248,6 +248,35 @@ test('a public walkthrough needs matching controls, an exact tag and newly added
     {work:{...edition,filename:'old.mp4'}},{cover:{...still,status:'modified'}},{video:{url:root}}])
     await assert.rejects(run({...tour,...edit}));
 });
+test('fixed demo provider DNS refusal never passes or retries in this run, only the exact direct provider waits',async()=>{
+  const {networkHold,probeWithRetry}=await import('../verify-content.mjs');
+  for(const provider of ['api.github.com','raw.githubusercontent.com']){
+    let denied=0;
+    const fake=async url=>{
+      if(new URL(url).hostname!==provider)return {url,status:200,headers:{'content-type':'text/plain'},bytes:Buffer.from(license)};
+      denied++;
+      throw Object.assign(Error('DNS 指向非公网地址'),{code:'AIVA_DNS_REFUSED',direct:true,lookupHost:provider});
+    };
+    let failure;
+    await assert.rejects(checkOpenDemo(base,async()=>({text:img}),fake),e=>{
+      failure=e.demoProbe;
+      return e.message.includes(provider)&&failure?.result==='dns-refused'&&failure.provider===provider;
+    });
+    assert.equal(denied,1);
+    const start=Date.now(),hold=networkHold([failure]);
+    assert.ok(hold.temporary&&hold.retryAt>=start+30*60000);
+    let probes=0;
+    await probeWithRetry('same',async()=>{probes++;return failure},()=>assert.fail('no retry allowed'));
+    assert.equal(probes,1);
+  }
+  const fields={code:'AIVA_DNS_REFUSED',direct:true,lookupHost:'raw.githubusercontent.com'};
+  for(const change of [{direct:false},{lookupHost:'api.github.com'},{lookupHost:'elsewhere.invalid'},{code:'other'}]){
+    await assert.rejects(checkOpenDemo(base,async()=>({text:img}),async()=>{
+      throw Object.assign(Error('DNS 指向非公网地址'),fields,change);
+    }),e=>!e.demoProbe);
+  }
+  assert.deepEqual(networkHold([{result:'dns-refused',provider:'elsewhere.invalid'}]),{});
+});
 test('secondary demo outages defer only transient probes, never an invalid license, denied URL or broken proof',async()=>{
   const run=fn=>checkOpenDemo(base,async()=>({text:img}),fn);
   for(const status of [429,502,503,504]){

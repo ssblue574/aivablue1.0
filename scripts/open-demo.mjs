@@ -370,6 +370,15 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
     let response;
     try { response=await fetcher(...args); }
     catch(e){
+      // A denied answer for the fixed GitHub evidence hosts can invalidate a
+      // whole batch on one runner. Keep the denial final for this run. Only
+      // an independent, later gate may try the original proof again.
+      if(e?.code==='AIVA_DNS_REFUSED' && e.direct===true &&
+         ['api.github.com','raw.githubusercontent.com'].includes(e.lookupHost) &&
+         new URL(args[0]).origin==='https://'+e.lookupHost){
+        throw Object.assign(Error(e.lookupHost+' DNS 指向非公网地址，已停止访问，待后续完整复核'),
+          {demoProbe:{result:'dns-refused',provider:e.lookupHost}});
+      }
       const temporary=['TimeoutError','AbortError'].includes(e?.name)||
         ['ABORT_ERR','ECONNRESET','EAI_AGAIN','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT'].includes(e?.code);
       if(!temporary)throw e;

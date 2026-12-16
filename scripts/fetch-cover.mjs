@@ -35,7 +35,7 @@ function publicIp(address) {
     !/^(?:2001:(?:db8:|0:)|2002:|3fff:)/i.test(address);
 }
 
-async function publicAddress(url, signal) {
+async function publicAddress(url, signal, hop) {
   const host = url.hostname.replace(/^\[|\]$/g, '').replace(/\.$/, '');
   if ((!isIP(host) && !host.includes('.')) || /(?:^|\.)(?:localhost|local|internal|home|test|example|invalid|onion)$/i.test(host)) throw new Error('非公网主机');
   const addresses = isIP(host) ? [{ address: host, family: isIP(host) }] : await new Promise((resolve, reject) => {
@@ -44,7 +44,12 @@ async function publicAddress(url, signal) {
     signal.addEventListener('abort', abort, { once: true });
     lookup(host, { all: true }).then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
   });
-  if (!addresses.length || addresses.some(({ address }) => !publicIp(address))) throw new Error('DNS 指向非公网地址');
+  if (!addresses.length || addresses.some(({ address }) => !publicIp(address))) {
+    // No connection is permitted, including for a mixed answer. Only the first
+    // hop can be identified by a caller as its own fixed upstream.
+    throw Object.assign(Error('DNS 指向非公网地址'),
+      {code:'AIVA_DNS_REFUSED',direct:hop===0,lookupHost:host});
+  }
   return addresses.find(a => a.family === 4) ?? addresses[0];
 }
 
@@ -70,7 +75,7 @@ export async function requestPublic(value, kind, { signal: runSignal, method = '
   const signal = runSignal ? AbortSignal.any([runSignal,localSignal]) : localSignal;
   const limit = kind === 'image' ? 12 * MB : 2 * MB;
   for (let hop = 0; hop <= 4; hop++) {
-    const { address, family } = await publicAddress(url, signal);
+    const { address, family } = await publicAddress(url, signal, hop);
     const response = await new Promise((resolve, reject) => {
       const get = url.protocol === 'https:' ? httpsGet : httpGet;
       const request = get(url, {
