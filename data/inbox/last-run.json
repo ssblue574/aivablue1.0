@@ -1,29 +1,15 @@
 {
-  "at": "2026-12-17T01:25:21.751+08:00",
-  "accepted": 3,
-  "cards": 0,
-  "articles": 3,
-  "rejected": 1,
+  "at": "2026-12-17T01:36:47.812+08:00",
+  "accepted": 0,
+  "rejected": 0,
   "skipped": 0,
-  "acceptedIds": [
-    "intel-cornell-crystal-gp-tc-20261216",
-    "intel-rotterdam-zoo-water-sensors-20261216",
-    "intel-soft-robot-gripper-codesign-20261216"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
-  "rejectedDetail": [
+  "rejectedDetail": [],
+  "pendingCovers": 1,
+  "pendingCoverDetail": [
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "The operation was aborted"
+      "reason": "原图读取超时，保留原稿，2026-12-16T17:56:47.809Z 后重试"
     }
-  ],
-  "pendingCovers": 0,
-  "pendingCoverDetail": [],
-  "totals": {
-    "cards": 340,
-    "articles": 268,
-    "classics": 153
-  }
+  ]
 }
