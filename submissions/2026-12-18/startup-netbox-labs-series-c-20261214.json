@@ -1,0 +1,31 @@
+{
+  "id": "startup-netbox-labs-series-c-20261214",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2023 年",
+  "location": "美国纽约市",
+  "customerType": "数据中心和企业网络运营团队，客户包括 Arm、CoreWeave 和摩根大通",
+  "stage": "完成 C 轮融资，已提供云端和企业版软件服务",
+  "occurredAt": "2026-12-14",
+  "title": "NetBox Labs 获超 8500 万美元融资，帮 Arm 把数天设备录入压到约两小时",
+  "lead": "数据中心装好数百台交换机后，工程师还要把每台设备、每个接口的资料录进管理系统。纽约初创公司 NetBox Labs 靠缩短这一步的时间，争取让开源软件用户转为付费客户。",
+  "content": "12 月 14 日，美国企业软件公司 NetBox Labs 宣布完成超过 8500 万美元的 C 轮融资。领投方 Lead Edge Capital 同日确认了这笔交易。新投资者包括思科投资、Comcast Ventures 和施耐德电气支持的 SE Ventures，老股东 IBM Ventures 等继续出资。公司披露，历轮融资总额达到 1.4 亿美元。\n\n芯片设计公司 Arm 的经历能说明客户为什么愿意为这类软件付费。过去，它的网络团队单是记录通信线路就用了三份电子表格，此外还要维护自动化工具所用的设备清单和另一套配置管理数据库。新接入一座数据中心时，数百台交换机需要登记，每台又可能有数百个接口，人工录入往往耗去数天。\n\nArm 起初自行部署开源版 NetBox，把分散的设备资料集中起来。随着越来越多的日常工作依赖这套记录，团队还得为软件升级安排停机时间。后来 Arm 转用 NetBox Cloud，把平台维护交给供应商。根据 Arm 网络团队在技术活动中分享、由 NetBox Labs 整理的案例，一轮自动发现现在约用两小时就能把一座数据中心的设备信息载入系统。\n\n案例给出的时间降幅是 92%，计算范围限于设备信息接入。机房施工、设备上架和通电验收仍要单独安排。对同时扩建多个站点的企业，记录能否持续更新也很重要，否则下次更换设备时，工程师还得回到现场核对。\n\nNetBox Labs 于 2023 年成立，负责维护开源项目并经营商业产品。公司计划将这轮资金用于扩展基础设施管理平台、发展商业业务、支持开源社区和拓展全球合作伙伴。",
+  "insight": "国内机房团队评估托管服务时，可以拿同一批设备做两次测试。第一次记录导入需要多久，第二次在设备更换后检查有多少旧记录未更新。后一个数字更能反映日常维护负担。",
+  "gap": "公司未披露本轮估值、Arm 的合同金额及上述案例的完整成本明细。",
+  "source": "NetBox Labs、Lead Edge Capital、SiliconANGLE",
+  "sourceUrl": "https://netboxlabs.com/news/netbox-labs-85-million-series-c-funding/",
+  "verifiedSources": [
+    "https://netboxlabs.com/news/netbox-labs-85-million-series-c-funding/",
+    "https://leadedge.com/news/lead-edge-capital-leads-netbox-labs-series-c/",
+    "https://siliconangle.com/2026/12/14/network-visibility-startup-netbox-labs-nabs-85m-investment-backed-by-tech-giants/",
+    "https://netboxlabs.com/blog/how-arm-reduced-datacenter-onboarding-time-by-92-with-netbox-cloud/",
+    "https://netboxlabs.com/media-kit/",
+    "https://www.newswire.co.kr/newsRead.php?no=1049489"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/12/3717472907_20261215024107_8908365789.jpg",
+  "imageCredit": "NetBox Labs 提供，韩国 Newswire 发布的 C 轮融资公告配图，展示基础设施管理业务，非 Arm 客户机房现场。",
+  "imageLicenseUrl": "https://www.newswire.co.kr/?od=302"
+}
