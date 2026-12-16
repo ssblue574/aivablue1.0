@@ -56,17 +56,17 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 9,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 8,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -89,8 +89,7 @@
     }
   },
   "priority": [
-    "product",
-    "flash"
+    "product"
   ],
   "coreMet": false,
   "allMet": false,
@@ -167,7 +166,7 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 62,
+  "uniqueAdmitted": 63,
   "totalAdmitted": 38,
   "lines": {
     "科技": {
@@ -254,12 +253,13 @@
     }
   },
   "flash": {
-    "admitted": 9,
+    "admitted": 10,
     "target": 10,
     "videoIds": [
+      "flash-formloop-calendar-replay-20261215",
       "flash-sceneproof-render-report-20261216"
     ],
-    "withVideo": 1,
+    "withVideo": 2,
     "liveVideoIds": [
       "flash-sceneproof-render-report-20261216"
     ],
@@ -324,6 +324,7 @@
     "classic-xiaomi-mi-band-20140722",
     "flash-doando-aitrain-schedule-20261215",
     "flash-drifter-pitch-timbre-20261214",
+    "flash-formloop-calendar-replay-20261215",
     "flash-glassdesk-gate-change-20261215",
     "flash-image-annotation-export-20261214",
     "flash-masktake-live-follow-20261215",
@@ -429,7 +430,9 @@
     "startup-senxeed-cruzr-kanagawa-20261113",
     "startup-terracemile-oisix-eggplant-20261201"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "flash-formloop-calendar-replay-20261215"
+  ],
   "waitingIds": [],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
