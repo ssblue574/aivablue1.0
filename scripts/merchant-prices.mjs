@@ -1,6 +1,6 @@
 // Reference prices only. Discovery of a commercial listing is not a release
 // date, evidence of intelligent functions or permission to reuse its images.
-import {offerPage,readOffer} from './mainland-offers.mjs';
+import {offerPage,readOffer} from './editorial-policy.mjs';
 import {requestPublic} from './fetch-cover.mjs';
 
 export const cnMap='https://assets.djicdn.com/sitemap/store/store-cn.xml';
