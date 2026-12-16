@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 2,
-      "review": 151,
+      "review": 153,
       "blocked": 0,
       "deferred": 0
     }
@@ -7011,6 +7011,24 @@
       }
     },
     {
+      "id": "milestone_1997_24",
+      "file": "repairs/milestone_1997_24/toshiba-dvd-announcement.json",
+      "blob": "3e7e39e58f6d144fc6dce2903a268a7d308ab112",
+      "ref": "57e9e3e469a9c5e74c03e79e724c1e24af7a8fde",
+      "day": "2026-12-16",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "东芝 1996 年 9 月 26 日原始公告明确写出 SD-3000，列明日本计划开售日为 11 月 1 日。对应卡片所载 1996 年，请按原审流程核对来源。"
+      },
+      "evidence": {
+        "url": "https://www.global.toshiba/ww/news/corporate/1996/09/pr2603.html",
+        "quote": "Toshiba Corporation today announced its first DVD-Video player, the SD-3000."
+      }
+    },
+    {
       "id": "milestone_1998_25",
       "file": "repairs/milestone_1998_25/bondi-imac.json",
       "blob": "3fdaf7e1e5e081e01328752c588ecc9b492a2f00",
@@ -7314,6 +7332,24 @@
       "evidence": {
         "url": "https://www.apple.com/sg/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/",
         "quote": "iPhone 4S also introduces Siri, an intelligent assistant"
+      }
+    },
+    {
+      "id": "milestone_2012_48",
+      "file": "repairs/milestone_2012_48/tesla-first-deliveries.json",
+      "blob": "c722887c5ef7116bd5532d6fbbb92da47dbb026e",
+      "ref": "57e9e3e469a9c5e74c03e79e724c1e24af7a8fde",
+      "day": "2026-12-16",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "特斯拉投资者关系网站在 2012 年 6 月 22 日确认，已在加州弗里蒙特工厂向首批客户交付 Model S。此稿记录交付事实，区别于此前的交付预告，请按原审流程核对来源。"
+      },
+      "evidence": {
+        "url": "https://ir.tesla.com/press-release/tesla-motors-delivers-worlds-first-premium-electric-sedan",
+        "quote": "delivered Model S, the world's first premium electric sedan, to its first customers"
       }
     },
     {
