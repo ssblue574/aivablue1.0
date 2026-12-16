@@ -107,7 +107,12 @@ test('无密钥不调用，后续接入只填缺口，不重复计数，不把�
   let hits=0,posts=[];
   const request=async u=>{hits++;return response(u)};
   const post=async(endpoint,options)=>{
-    const input=JSON.parse(options.body);
+    const input=options.method==='GET'?Object.fromEntries(new URL(endpoint).searchParams):JSON.parse(options.body);
+    if(options.method==='GET'){
+      assert.equal(options.body,undefined);
+      assert.deepEqual(input,{url,formats:'markdown',wait:'2500'});
+      assert.ok(!endpoint.includes(keys.apify));
+    }else assert.equal(options.method,'POST');
     posts.push([endpoint,options.redirect,input.url,options.headers.Authorization]);
     const obj=endpoint.includes('firecrawl')?firecrawl(input.url):apify(input.url);
     return Response.json({...obj,unused:'private text'});
@@ -119,7 +124,7 @@ test('无密钥不调用，后续接入只填缺口，不重复计数，不把�
   assert.equal(hits,1);
   assert.equal(posts.length,2);
   assert.deepEqual(posts[0],['https://api.firecrawl.dev/v2/scrape','error',url,'Bearer '+keys.firecrawl]);
-  assert.deepEqual(posts[1],['https://web-fetch.apify.actor/','error',url,'Bearer '+keys.apify]);
+  assert.deepEqual(posts[1],['https://web-fetch.apify.actor/?url='+encodeURIComponent(url)+'&formats=markdown&wait=2500','error',url,'Bearer '+keys.apify]);
   assert.equal(two.days.length,1);
   assert.equal(two.counts.specHints,1);
   assert.equal(two.counts.priceHints,1);
@@ -177,6 +182,88 @@ test('相邻关联商品与组合价不污染当前 SKU 报价',()=>{
   reply.metadata.title=model;
   reply.markdown=model+' 价格 ¥228_.00_ 型号 '+model+' SKU 35984 品牌 Raspberry Pi 关联商品 价格 ¥39.39 组合价 ¥230.28';
   assert.deepEqual(supplement('apify',p,reply),{status:'review',prices:[228],currency:'CNY'});
+});
+
+test('从商城的精确商品编号认款，排除导航价、优惠、缺货和无法确认的 SKU',async()=>{
+  const store='https://www.mi.com/shop/buy/detail?product_id=26029';
+  const model='Xiaomi 智能音箱 2 Pro',title=model+'立即购买-小米商城';
+  const info={product_id:'26029',name:model,price:'',market_price:'',is_multi_price:false,is_enable:true};
+  const markup=p=>'<title>'+title+'</title><nav>4K电视 3999元 12GB</nav><script>var data='+JSON.stringify({product_info:p})+'</script>';
+  assert.equal(productTarget(store),store);
+  for(const extra of ['&next=https://example.com','&product_id=25988','#cart','/','0'])assert.equal(productTarget(store+extra),undefined);
+  const native=await nativeFields(store,markup(info));
+  assert.equal(native.productId,info.product_id);
+  assert.deepEqual(native.specs,[]);
+  assert.equal(native.price,undefined);
+  assert.equal((await nativeFields(store,markup({...info,price:'659'}))).price,undefined);
+  assert.equal((await nativeFields(store,markup({...info,price:'659'}))).reportedPrices[0].value,659);
+  assert.equal(await nativeFields(store,markup({...info,name:model+' Max'})),undefined);
+  assert.equal(await nativeFields(store,markup({...info,product_id:'25988'})),undefined);
+  const p={url:store,native};
+  const a=apify(store);a.metadata.title=title;
+  a.markdown='电视 3999 元 [用户评价](https://www.mi.com/shop/comment/26029.html)\n## '+model+
+    '\n小米自营\n659 元~799 元~\n预约中_￥_659\n优惠券 60元 该地区暂时缺货\n选择颜色\n小米自营 维修 12 元';
+  const r=supplement('apify',p,a);
+  assert.equal(r.status,'conflict');
+  assert.deepEqual(r.prices,[659,799]);
+  assert.deepEqual(r.conditions,['预约','缺货','优惠','多规格','多价']);
+  a.markdown=a.markdown.replace('26029','25988');
+  assert.equal(supplement('apify',p,a).status,'model-mismatch');
+});
+
+test('原始事件和报道跨日时同时展示，外链、换稿与同场其他型号均不得串用',async()=>{
+  const docId='pudu-robotics-gitex-global-2026-d9-smart-mall-en';
+  const u='https://www.pudurobotics.com/en/news/'+docId;
+  const title='Pudu Robotics Debuts Upgraded PUDU D9 Humanoid at GITEX GLOBAL 2026';
+  const row={title,url:u,firstSeen:day,published:'2026-12-11'};
+  const data={docId,title,jumpUrl:'/news/'+docId,isOutUrl:false,date:row.published,
+    content:'Dubai, UAE, December 10, 2026 – Pudu Robotics today unveiled its upgraded PUDU D9. At GITEX the upgraded PUDU D9 is a bipedal robot using all-terrain perception. Besides showcasing D9, the PUDU D5: 20kg and 5V.'};
+  const markup=data=>'<title>'+title+'</title><script id="__NEXT_DATA__" type="application/json">'+JSON.stringify({props:{pageProps:{data}}})+'</script>';
+  const native=await nativeFields(u,markup(data));
+  assert.equal(native.eventHint.on,'2026-12-10');
+  assert.equal(native.articleDate,'2026-12-11');
+  assert.deepEqual(native.features,['地形感知']);
+  assert.deepEqual(native.specs,[]);
+  assert.equal(await nativeFields(u,markup({...data,isOutUrl:true})),undefined);
+  assert.equal(await nativeFields(u,markup({...data,docId:'another'})),undefined);
+  const index={...row,title:'普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News',
+    url:'https://news.google.com/rss/articles/story',via:'index'};
+  const b=await productBrief({day,rows:[row,index],get:async()=>response(u,200,markup(data))});
+  assert.equal(b.groups.length,1);
+  assert.equal(b.groups[0].releaseDate,null);
+  assert.match(briefMarkdown(b),/事件 2026-12-10，报道 2026-12-11/);
+});
+
+test('报价只在稿件正文提取，不采相邻新闻、上代价或商品广告',async()=>{
+  const media='https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/';
+  const html='<title>Xiaomi AI Glasses Pro launches with 4K recording</title><div class="td-post-content tagdiv-type">'+
+    'The Xiaomi AI Glasses Pro retails at 2,799 yuan in China. Eye tracking is supported. Prior glasses launched at 1,999 yuan.</div>'+
+    '<div class="td-post-source-tags">Smart home control, 30W, 3999 yuan</div>';
+  const n=await nativeFields(media,html);
+  assert.deepEqual(n.features,['眼动追踪']);
+  assert.deepEqual(n.specs,[]);
+  assert.deepEqual(n.reportedPrices.map(x=>x.value),[2799]);
+  assert.equal(n.price,undefined);
+  const chinese=await nativeFields(story,'<title>音箱开售</title><div class="post_content" id="paragraph"><p>智能音箱今日开售，到手价 599 元。支持全屋控制和无线连接，发布会同时展示一系列智能设备。'+'.'.repeat(55)+'</p><p class="ad-tips">其他商品售价 9,990 元</p></div>');
+  assert.deepEqual(chinese.reportedPrices.map(x=>[x.value,x.basis]),[[599,'到手价']]);
+});
+
+test('近期投稿可减少同款跨站补查，保留出处，不把系列当同货号，不拦截独立更新',async()=>{
+  const arduino='https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm';
+  const covered=new Set([df,'https://store.arduino.cc/products/ventuno-q',url]);
+  const inputs=[{url:jp,title:'FP01 日本店同货号传感器'},{url:arduino,title:'Arduino VENTUNO Q 开发板'},...rows]
+    .map(x=>({...x,firstSeen:day,published:day}));
+  let calls=0;
+  const b=await productBrief({day,covered,rows:inputs,keys,get:async()=>{calls++},post:async()=>{calls++}});
+  assert.equal(calls,0);
+  assert.equal(b.counts.covered,3);
+  assert.equal(b.counts.reportToday,0);
+  assert.equal(b.counts.groups,3);
+  assert.deepEqual(new Set(b.groups.flatMap(g=>g.links.map(x=>x.url))),new Set([jp,arduino,url]));
+  assert.match(briefMarkdown(b),/同系列 VENTUNO Q，规格需另核/);
+  const update=await productBrief({day,covered,rows:[{...rows[0],title:name+' 固件更新',published:day}],get});
+  assert.equal(update.counts.covered,0);
+  assert.equal(update.counts.readable,1);
 });
 
 test('服务错误保持原站可读，按次计入配额，每轮各一次、每日各二次，限流后当日停用',async()=>{

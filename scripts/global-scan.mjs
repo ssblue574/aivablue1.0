@@ -6,6 +6,7 @@ import {alternatives,referrals} from './source-fallbacks.mjs';
 import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
 import {productBrief,briefMarkdown} from './product-brief.mjs';
+import {puduContent} from './product-pages.mjs';
 import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const file=f=>path.join(root,'data',f);
@@ -26,7 +27,7 @@ const analysisOnly=/图灵测试|大模型|成本|均价|销量|行业趋势|市
 const useless=t=>!t||nav.test(t)||noise.test(t)||ads.test(t);
 const technology=/人工智能|智能|机器人|传感|软件|硬件|芯片|开发者|操作系统|模型|计算|技术|半导体|终端|设备|眼镜|无人机|开源|新品|开发工具|电子|雷达|可穿戴|光刻|自动化|编程|数字人|游戏主机|\b(?:ai|software|hardware|chip|compute|gpu|devices?|developer|developers|robots?|robotics|llm|wearable|open source|smart|sensor|computing|glasses|ios|android|xbox|wwdc\d*|unpacked|nintendo direct|playstation|nvidia|openai|copilot|gpt|sdk|api)\b/i;
 const commentary=/盘点|解说|吐槽|总结|爆料|揭秘|体育|赛事|赛后|赛前|联赛|锦标赛|记者会|回顾历届|reaction to|keynote speaker|keynote address|keynote remarks|survival outcomes|insights from|recap of|highlights from last year/i;
-const notHardware=/终止分拆|创业板|证券|股价|融资|出货量|市占率|市场份额|销量|榜单|教程|对比|选购攻略|模拟实验|\b(?:how to|vs\.? |should you buy|shipments?|market share|ranking|marketing tools|ai tools|simulated|engine [0-9]|tutorial|benchmark|developer tools|gaming mouse|delivery runs)\b/i;
+const notHardware=/终止分拆|创业板|证券|股价|融资|出货量|市占率|市场份额|销量|榜单|教程|对比|选购攻略|模拟实验|\b(?:how to|vs\.? |should you buy|shipments?|market share|rank(?:s|ed)?\s+(?:no\.?\s*\d+|first\b|#\d+)|ranking|marketing tools|ai tools|simulated|engine [0-9]|tutorial|benchmark|developer tools|gaming mouse|delivery runs)\b/i;
 // A session about software, a model or an SDK can be a real demonstration.
 // Hardware shopping filters must not suppress these event leads.
 const eventNoise=/融资|市场份额|行业趋势|专访|发布计划|教程|往届|传闻|\b(?:funding|raises?|market share|awards?|lawsuit|rumou?rs?|review|tutorial|how to|forecast|interview|highlights from)\b/i;
@@ -186,7 +187,7 @@ export function mainlandOffers(body,base){
 // catalogue prices enter the queue. Other publishers can redirect to feed hosts.
 export function sourceProblem(body,requested,final,mode){
   const start=new URL(requested),end=new URL(final);
-  if(start.href==='https://www.huaweicloud.com/news.html'&&start.href!==end.href)return 'unexpected-destination';
+  if(['https://www.huaweicloud.com/news.html','https://www.pudurobotics.com/en/news'].includes(start.href)&&start.href!==end.href)return 'unexpected-destination';
   if(start.origin==='https://www.lg.com'&&start.pathname.startsWith('/global/newsroom/')&&
       (start.origin!==end.origin||!end.pathname.startsWith('/global/newsroom/')))return 'unexpected-destination';
   if(start.hostname==='www.techradar.com'&&start.pathname==='/feeds.xml'&&
@@ -220,6 +221,17 @@ export function parseSource(body,base,mode){
     const {title:name,published}=extract(title,stamp),url=clean(href,base);
     if(!url||useless(name)||name.length<(/\p{Script=Han}/u.test(name)?4:6)||!/\p{L}/u.test(name)||found.has(url))return;
     found.set(url,{title:name,url,published});
+  }
+  if(base==='https://www.pudurobotics.com/en/news'&&mode==='page'){
+    const news=puduContent(body)?.serverNewsList;
+    if(!Array.isArray(news))return [];
+    for(const x of news.slice(0,40)){
+      if(!x||x.type!=='news'||x.isOutUrl!==false||x.outUrl||typeof x.title!=='string'||
+        !/^\/news\/[a-z0-9-]{3,160}$/.test(x.link)||!/^20\d\d\.\d\d\.\d\d$/.test(x.date))continue;
+      const stamp=x.date.replaceAll('.','-');
+      if(date(stamp)===stamp)add(x.title,'/en'+x.link,stamp);
+    }
+    return [...found.values()];
   }
   if(mode==='feed'){
     for(const item of body.split(/<(?:item|entry)\b[^>]*>/i).slice(1)){
@@ -421,7 +433,7 @@ async function scan(){
       const daily=await optional('inbox/reports/'+day+'.json');
       const priorOffers=catalogue.map(x=>({...x,kind:'catalogue'}));
       const unusedOffers=[...offers,...priorOffers].filter(item=>!seenDrafts.product.has(item.url));
-      const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,
+      const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:seenDrafts.product,
         keys:{firecrawl:process.env.FIRECRAWL_API_KEY,apify:process.env.APIFY_TOKEN}});
       const markdown=briefMarkdown(brief);
       await write('product-brief',brief);

@@ -197,6 +197,23 @@ test('历史线索重新分类，首次发现时间无法冒充快讯日期',()=
   assert.deepEqual(classify({...row,title:'智能相机新品发布会',published:'2026-12-12'}).lanes,['intel']);
 });
 
+test('普渡新闻只保留厂商站内有原始日期的报道，排除外链、错日和广告跳转',()=>{
+  const base='https://www.pudurobotics.com/en/news';
+  const story={title:'Pudu Robotics Debuts Upgraded PUDU D9 Humanoid at GITEX GLOBAL 2026',type:'news',
+    isOutUrl:false,outUrl:'',date:'2026.12.11',link:'/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en'};
+  const serverNewsList=[story,{...story,link:'https://other.example/news/demo'},
+    {...story,link:'/news/redirect',isOutUrl:true},{...story,link:'/news/baddate',date:'2026.02.30'},
+    {...story,link:'/news/wrong',outUrl:'https://example.org/'}];
+  const html='<script id="__NEXT_DATA__" type="application/json">'+JSON.stringify({props:{pageProps:{serverNewsList}}})+'</script>';
+  const result=parseSource(html,base,'page');
+  assert.equal(result.length,1);
+  assert.equal(result[0].url,'https://www.pudurobotics.com/en'+story.link);
+  assert.equal(result[0].published,'2026-12-11');
+  assert.ok(classify(result[0]).lanes.includes('product'));
+  assert.equal(sourceProblem(html,base,'https://other.example/news','page'),'unexpected-destination');
+  assert.equal(parseSource('invalid',base,'page').length,0);
+});
+
 test('日报逐项披露失败和按需核验入口并注明线索状态',()=>{
   const s=report({day:'2026-12-13',parsed:1,attempted:2,counts:{product:1}},[{name:'人工核实入口',mode:'check',url:null,status:'check'},{name:'RSS',mode:'feed',url:'https://example.org/rss',status:'http-503'}]);
   assert.match(s,/原始线索/);

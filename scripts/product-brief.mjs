@@ -14,6 +14,23 @@ const variants=/\b(?:pro|max|plus|mini|lite|ultra|se|gen\s*\d+)\b|[+]|升级版|
 
 function identity(row){
   const s=cleanTitle(row);
+  // Only pre-verified product IDs. A search result never supplies a price,
+  // market, launch date or arbitrary target URL.
+  if((/\b(?:pudu|普渡)\s*d9\s+humanoid\b/.test(s)||/普渡机器人.{0,25}升级版\s*d9人形机器人/.test(s))&&
+    /gitex/.test(s)&&/upgraded|升级版/.test(s)&&row.published==='2026-12-11')
+    return ['pudu:d9:gitex-2026','PUDU D9 升级款'];
+  if(/^xiaomi ai glasses pro launches with 4k recording and eye tracking$/.test(s)||
+    row.url==='https://www.mi.com/shop/buy/detail?product_id=25988')
+    return ['xiaomi:25988','小米 AI 眼镜 Pro',['https://www.mi.com/shop/buy/detail?product_id=25988',
+      'https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/']];
+  if(/^xiaomi smart speaker 2 pro launches with 30w sound, a circular display, and smart home controls$/.test(s)||
+    row.url==='https://www.mi.com/shop/buy/detail?product_id=26029')
+    return ['xiaomi:26029','Xiaomi 智能音箱 2 Pro',['https://www.mi.com/shop/buy/detail?product_id=26029',
+      'https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/',
+      'https://www.ithome.com/1/040/128.htm']];
+  if(/优龙/.test(s)&&/外骨骼/.test(s)&&/如影系列|能识别情绪.{1,16}优龙新一代消费级/.test(s)&&
+    row.published==='2026-11-21'&&!variants.test(s))
+    return ['eulon:shadow:launch-2026-11','优龙 如影系列',['https://www.ithome.com/1/030/405.htm']];
   // Model families are hints. Do not propagate prices or SKU across markets.
   if(/华为云/.test(s)&&/元汐/.test(s)&&/[“"]元力星星[”"]/.test(s)&&!/元力星星[”"]?\s*(?:pro|plus|二代|[2-9])/.test(s))
     return ['yuanxi:star','元力星星'];
@@ -97,12 +114,31 @@ export function groupProducts(rows,day){
 }
 
 const events={announcement:'发布措辞',sale:'区域销售',update:'更新',preorder:'预售',preview:'预告',context:'背景',reference:'资料'};
-const categories={verify:'优先查发布原文',other:'近期报道',undated:'日期待查',index:'仅索引',older:'历史线索',hold:'预告或非产品'};
+const categories={verify:'优先查发布原文',other:'近期报道',undated:'日期待查',index:'仅索引',older:'历史线索',hold:'预告或非产品',covered:'近期投稿关联'};
 const escape=s=>short(s).replace(/[\\|[\]()*_#~<>\x60]/g,' ').replace(/@/g,'＠');
 const dateText=s=>s||'待查';
 
-export async function productBrief({day,rows,offers=[],previous={},report={},...options}){
+// Cross-market associations are only a reason to avoid paying for another
+// lookup in this shift. Never transfer a price, a release date or a stock status.
+const relatedOffers=[
+  {reason:'同货号 SEN0736',urls:['https://www.switch-science.com/products/11505','https://www.dfrobot.com.cn/goods-4379.html']},
+  {reason:'同系列 VENTUNO Q，规格需另核',urls:['https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm','https://store.arduino.cc/products/ventuno-q']}
+];
+function recentProduct(g,covered){
+  if(!covered.size||g.eventHints.includes('update')||g.queue==='hold')return;
+  if(g.targets.some(url=>covered.has(url)))return '同一商品或原始链接';
+  return relatedOffers.find(x=>x.urls.some(url=>covered.has(url))&&x.urls.some(url=>g.targets.includes(url)))?.reason;
+}
+
+export async function productBrief({day,rows,offers=[],previous={},report={},covered=new Set(),...options}){
   const groups=groupProducts(rows,day);
+  for(const g of groups){
+    const reason=recentProduct(g,covered);
+    if(!reason)continue;
+    g.relatedSubmission=reason;
+    g.queue='covered';
+    g.targets=[];
+  }
   const {pages,usage,providers}=await inspectPages({day,groups,offers,previous,...options});
   for(const g of groups){
     for(const link of g.links){
@@ -114,6 +150,7 @@ export async function productBrief({day,rows,offers=[],previous={},report={},...
       url:p.url,articleDate:p.native.articleDate||g.links.find(x=>x.url===p.url)?.reportDate||null,
       event:p.native.eventHint||null,prices:p.native.reportedPrices||[]}));
     g.unverifiedPrices=related.filter(p=>p.native.conflict||p.apify?.status==='conflict').map(p=>p.url);
+    if(g.relatedSubmission)continue;
     const dates=g.links.filter(x=>!x.index&&!['preview','context'].includes(x.event))
       .map(x=>x.originalReportDate||x.reportDate).filter(Boolean);
     if(dates.length){
@@ -128,7 +165,7 @@ export async function productBrief({day,rows,offers=[],previous={},report={},...
   const checked=Object.fromEntries(Object.keys(usage).map(k=>[k,unique([...(prior?.checked?.[k]||[]),
     ...pages.filter(p=>p[k]&&!/^(?:paused-|request-failed|api-error)/.test(p[k].status)).map(p=>p.url)])]));
   const counts={raw:rows.length,groups:groups.length,merged:rows.length-groups.length,
-    firstSeen:groups.filter(g=>g.firstSeen===day).length,reportToday:groups.filter(g=>g.latestReport===day).length,
+    firstSeen:groups.filter(g=>g.firstSeen===day).length,reportToday:groups.filter(g=>!g.relatedSubmission&&g.latestReport===day).length,
     ...Object.fromEntries(Object.keys(categories).map(k=>[k,groups.filter(g=>g.queue===k).length])),
     priceConflicts:groups.filter(g=>g.headlineCNY.length>1).length,
     pages:pages.length,readable:pages.filter(p=>p.status==='ok').length,
@@ -165,7 +202,7 @@ export function briefMarkdown(b){
   if(editorial)out.push('当日收稿报告快照显示入库 '+editorial.admitted+'，可见 '+(editorial.visible??'未核')+'，距产品合计目标差 '+editorial.gap+'。'+
     (editorial.balanceGap?'按品牌还缺国货 '+editorial.balanceGap.china+'、海外 '+editorial.balanceGap.overseas+'。':'')+' [当日日报](../../inbox/reports/'+day+'.json)','');
   out.push('## 优先核实','', '| 分组 | 线索 | 首见 | 报道或目录日期 | 核查方向 |','|---|---|---|---|---|');
-  const shortlist=groups.filter(g=>!['hold','index','older'].includes(g.queue));
+  const shortlist=groups.filter(g=>!['hold','index','older','covered'].includes(g.queue));
   for(const g of shortlist.slice(0,24)){
     const a=g.links.find(x=>!x.index&&!['preview','context'].includes(x.event))||g.links[0];
     const caption=escape(g.model||a.title).slice(0,80);
@@ -173,7 +210,13 @@ export function briefMarkdown(b){
     out.push('| '+categories[g.queue]+' | '+link+' | '+g.firstSeen+' | '+dateText(g.latestReport)+' | '+g.eventHints.map(x=>events[x]).join('、')+' |');
   }
   if(!shortlist.length)out.push('| 暂无 | 等待直链及日期 | — | — | — |');
-  out.push('','另有 '+c.index+' 组仅索引、'+c.older+' 组旧报道、'+c.hold+' 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。');
+  const linked=groups.filter(g=>g.queue==='index'&&g.targets.some(url=>pages.some(p=>p.url===url&&p.status==='ok'))).length;
+  out.push('','另有 '+c.index+' 组由索引发现（已补读原文或商城 '+linked+' 组）、'+c.older+' 组旧报道、'+c.hold+' 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。');
+  const covered=groups.filter(g=>g.relatedSubmission);
+  if(covered.length){
+    out.push('','**近期投稿关联**　'+covered.length+' 组暂停重复补查。关联只用于安排复核，不代表已录用或同一销售规格。','');
+    for(const g of covered.slice(0,12))out.push('- '+escape(g.model||g.links[0].title).slice(0,70)+' · '+escape(g.relatedSubmission));
+  }
   for(const g of groups.filter(g=>g.headlineCNY.length>1))out.push('','**标题报价冲突**　'+escape(g.model||g.links[0].title)+' 有 '+g.links.length+' 条，出现 '+g.headlineCNY.join(' / ')+' 元，须确认规格、市场与优惠条件。');
   const sources=groups.filter(g=>g.evidence?.length);
   if(sources.length){
@@ -182,7 +225,9 @@ export function briefMarkdown(b){
       const label=escape(g.model||g.links[0].title).slice(0,56);
       const notes=[e.event?.type,...e.prices.map(x=>(x.variant?escape(x.variant)+' ':'')+x.basis+' '+x.currency+' '+x.value)].filter(Boolean);
       if(e.prices.length>1&&e.prices.every(x=>x.basis===e.prices[0].basis)&&!e.prices.every(x=>x.variant))notes.push('区分不同版本');
-      out.push('- ['+label+'](<'+e.url+'>) · '+(e.event?.on||e.articleDate||'日期待核')+' · '+notes.join('，'));
+      const when=e.event?.on&&e.articleDate&&e.event.on!==e.articleDate?'事件 '+e.event.on+'，报道 '+e.articleDate:
+        e.event?.on||e.articleDate||'日期待核';
+      out.push('- ['+label+'](<'+e.url+'>) · '+when+' · '+notes.join('，'));
     }
   }
   out.push('','## 原站与补查','',
@@ -194,8 +239,9 @@ export function briefMarkdown(b){
     const label=escape(data?.model||data?.title||new URL(p.url).hostname).slice(0,48);
     const price=data?.conflict?'型号或价格冲突':quote?quote.currency+' '+quote.value+' · '+quote.basis:p.listing?'目录 CNY '+p.listing.value:'待查';
     const extra=[data?.conflict&&'需核对货号或金额',data?.priceCheck==='unverified'&&'在售价待核',
-      p.firecrawl&&'规格 '+statusLabel(p.firecrawl.status),p.apify&&'价格 '+statusLabel(p.apify.status)].filter(Boolean);
-    const sku=data?.sku?' · '+escape(data.sku):'';
+      p.firecrawl&&'规格 '+statusLabel(p.firecrawl.status),p.apify&&'价格 '+statusLabel(p.apify.status),
+      ...(p.apify?.conditions||[])].filter(Boolean);
+    const sku=data?.sku?' · '+escape(data.sku):data?.productId?' · 商品 '+escape(data.productId):'';
     const facts=[...(data?.features||[]).slice(0,3),...(data?.specs||[]).slice(0,4)].map(escape).join('、');
     const image=data?.image&&/^https:\/\/[^|<>\s\\]+$/.test(data.image)?'[查源](<'+data.image+'>)':'待查';
     out.push('| ['+label+'](<'+p.url+'>)'+sku+' | '+statusLabel(p.status)+' | '+price+' | '+(facts||'待查')+' | '+image+' | '+(extra.join('，')||'—')+' |');

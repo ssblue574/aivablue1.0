@@ -4,13 +4,14 @@ import {requestPublic,metadata} from './fetch-cover.mjs';
 import {pageProduct,readOffer,signalsFor} from './editorial-policy.mjs';
 
 const shops=[
+  [/^https:\/\/www\.mi\.com\/shop\/buy\/detail\?product_id=(?:25988|26029)$/,'xiaomi'],
   [/^https:\/\/www\.dfrobot\.com\.cn\/goods-\d{2,9}\.html$/,'dfrobot'],
   [/^https:\/\/www\.waveshare\.net\/shop\/[\w.()+-]{2,105}\.htm$/,'waveshare'],
   [/^https:\/\/www\.garmin\.com\.cn\/products\/[\w-]+\/[\w-]+\/$/,'garmin'],
   [/^https:\/\/item\.lenovo\.com\.cn\/product\/\d{4,15}\.html$/,'lenovo'],
   [/^https:\/\/www\.switch-science\.com\/products\/\d{3,10}$/,'switch-science'],
 ];
-const news=/^https:\/\/(?:www\.huaweicloud\.com\/news\/20\d\d\/\d{12,20}\.html|geoshake\.org\/geoshake-t1-pro|www\.ithome\.com\/\d+\/\d+\/\d+\.htm|www\.aboutamazon\.com\/news\/devices\/[\w-]+|prtimes\.jp\/main\/html\/rd\/p\/\d+\.\d+\.html|www\.(?:cnx-software|gizmochina)\.com\/20\d\d\/\d\d\/\d\d\/[\w-]+\/|www\.lg\.com\/global\/newsroom\/news\/[\w-]+\/[\w-]+\/|www\.garmin\.com\.cn\/news\/garmin\/[\w-]+\/|www\.aqara\.com\/en\/[\w-]+\/)$/;
+const news=/^https:\/\/(?:www\.pudurobotics\.com\/en\/news\/[a-z0-9-]{3,160}|www\.huaweicloud\.com\/news\/20\d\d\/\d{12,20}\.html|geoshake\.org\/geoshake-t1-pro|www\.ithome\.com\/\d+\/\d+\/\d+\.htm|www\.aboutamazon\.com\/news\/devices\/[\w-]+|prtimes\.jp\/main\/html\/rd\/p\/\d+\.\d+\.html|www\.(?:cnx-software|gizmochina)\.com\/20\d\d\/\d\d\/\d\d\/[\w-]+\/|www\.lg\.com\/global\/newsroom\/news\/[\w-]+\/[\w-]+\/|www\.garmin\.com\.cn\/news\/garmin\/[\w-]+\/|www\.aqara\.com\/en\/[\w-]+\/)$/;
 // Explicitly associated brand pages with separately verified paths. No fuzzy
 // slug generation. If the page model changes, the old association is unusable.
 const matching=new Map([
@@ -56,8 +57,14 @@ function functionality(text){
     ['深度测量',/深度传感|深度感知|测量深度|depth sensor/i],
     ['本地推理',/本地推理|端侧推理|on-device inference/i],
     ['环境感应',/环境光传感|温湿度|环境监测|occupancy sensor/i],
-    ['助力控制',/自适应助力|步态识别|步态检测|gait detection/i],
+    ['助力控制',/自适应助力|步态识别|步态检测|步态感知|动态匹配助力|gait detection/i],
+    ['地形感知',/all-terrain perception|地形感知/i],
+    ['仿生操作',/biomimetic manipulation|仿生操作/i],
+    ['语音控制',/语音控制|voice control/i],
     ['离线识别',/离线.{0,12}识别|オフライン.{0,14}認識|offline recognition/i],
+    ['眼动追踪',/eye tracking|眼动追踪/i],
+    ['智能家居控制',/全屋控制|家居联动|smart home control/i],
+    ['多传感器融合',/sensor fusion|多传感器融合/i],
     ['掌静脉识别',/掌静脉|静脉掌纹|手のひら静脈|palm vein/i],
     ['无线连接',/蓝牙|bluetooth|wi-?fi/i]
   ];
@@ -93,11 +100,60 @@ function imageLink(html,url){
   return null;
 }
 
+// Read the publisher's JSON embedded on the public news page. Ignore redirects,
+// partner links and arbitrary URLs embedded in article bodies.
+export function puduContent(html){
+  const raw=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*\btype=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  if(!raw||raw.length>1200000)return;
+  try{return JSON.parse(raw)?.props?.pageProps}catch{return}
+}
+
+function puduArticle(html,url,title){
+  const data=puduContent(html)?.data;
+  if(!data||!data.docId||data.isOutUrl!==false||data.outUrl||data.jumpUrl!=='/news/'+data.docId||
+     url!=='https://www.pudurobotics.com/en'+data.jumpUrl||!data.title||compact(data.title)!==compact(title)||
+     !date(data.date)||typeof data.content!=='string')return;
+  const detail=label(visible(data.content)).slice(0,55000);
+  if(detail.length<100)return;
+  const d9=/upgraded PUDU D9\b/i.test(title);
+  const subject=d9?detail.match(/the upgraded PUDU D9 is\b[\s\S]*?(?=Besides showcasing|PUDU D5:|$)/i)?.[0]||'':detail;
+  const result={title,articleDate:date(data.date),features:functionality(subject),specs:measurements(subject),
+    image:/^https:\/\/cdn\.pudutech\.com\/[\w./-]+\.(?:png|jpe?g|webp)$/i.test(data.mediaUrl)?data.mediaUrl:null};
+  const dateline=detail.match(/,\s*([A-Z][a-z]+ \d{1,2}, 20\d\d)\s*[-–—].{0,155}today unveiled its upgraded\b/i);
+  if(dateline&&d9){
+    const eventMs=Date.parse(dateline[1]+' UTC'),lag=Date.parse(result.articleDate)-eventMs;
+    if(lag>=0&&lag<=7*86400000)result.eventHint={type:'厂商展示升级款',on:new Date(eventMs).toISOString().slice(0,10)};
+  }
+  return result;
+}
+
+// These public product IDs are models, not regional inventory or variant IDs.
+const miModels=new Map([['25988','小米 AI 眼镜 Pro'],['26029','Xiaomi 智能音箱 2 Pro']]);
+function miListing(html,url,title){
+  const productId=new URL(url).searchParams.get('product_id');
+  const model=miModels.get(productId);
+  const matches=[...html.matchAll(/"product_info"\s*:\s*(\{[^{}]{1,1000}\})/g)];
+  if(!model||matches.length!==1||compact(title)!==compact(model+'立即购买-小米商城'))return;
+  let info;
+  try{info=JSON.parse(matches[0][1])}catch{return}
+  if(info?.product_id!==productId||compact(info.name)!==compact(model)||info.is_enable!==true)return;
+  const result={title,model,productId,specs:[],features:[],image:null,articleDate:null};
+  if(info.is_multi_price===false&&/^\d{1,7}(?:\.\d{1,2})?$/.test(info.price)&&validMoney(+info.price))
+    result.reportedPrices=[{currency:'CNY',value:+info.price,basis:'商城目录标价，规格库存待核'}];
+  return result;
+}
+
 export async function nativeFields(url,html,listing,get){
   const store=storeOf(url);
   const title=label(html.match(/<title\b[^>]*>([^<>]{1,500})<\/title>/i)?.[1]).slice(0,175);
   if(!title||challenge.test(title+' '+html.slice(0,600))||/^(?:404|forbidden|error|sign in|login|not found)\b/i.test(title))return;
-  const plain=label(visible(html)).slice(0,60000);
+  if(store==='xiaomi')return miListing(html,url,title);
+  if(url.startsWith('https://www.pudurobotics.com/en/news/'))return puduArticle(html,url,title);
+  const articlePart=url.startsWith('https://www.ithome.com/')?
+    html.split(/<div\b[^>]*\bid=["']paragraph["'][^>]*>/i)[1]?.split(/<p\b[^>]*class=["']ad-tips|<div\b[^>]*class=["']newserror/i)[0]:null;
+  const post=url.startsWith('https://www.gizmochina.com/')?
+    html.split(/<div\b[^>]*class=["']td-post-content[ "'\x09][^>]*>/i)[1]?.split(/<div\b[^>]*class=["']td-post-(?:source|next|related)/i)[0]:null;
+  const plain=label(visible(articlePart||post||html)).slice(0,60000);
   if(plain.length<60)return;
   const nodes=jsonItems(html);
   const article=nodes.find(n=>['Article','NewsArticle','BlogPosting'].includes(n['@type']));
@@ -121,7 +177,7 @@ export async function nativeFields(url,html,listing,get){
     }
     if(url.startsWith('https://www.ithome.com/')||matching.has(url)){
       const prices=[];
-      for(const match of plain.matchAll(/(官方建议零售价|建议零售价|定价|首发价|预售价|售价)\s*(?:为|是|:)?\s*(\d{1,3}(?:,\d{3})+|\d{2,7})(?:\.(\d{1,2}))?\s*元(?!起)/g)){
+      for(const match of plain.matchAll(/(官方建议零售价|建议零售价|到手价|定价|首发价|预售价|售价)\s*(?:为|是|:)?\s*(\d{1,3}(?:,\d{3})+|\d{2,7})(?:\.(\d{1,2}))?\s*元(?!起)/g)){
         const value=Number(match[2].replaceAll(',','')+'.'+(match[3]||'0'));
         const segment=plain.slice(Math.max(0,match.index-65),match.index);
         const variant=matching.has(url)?segment.match(/\b(Edge Explore 3(?: Plus)?|Descent X10)\s*(?:GPS\s*)?智能(?:碳骑迹码表|专业潜水电脑)[^,，。]{0,15}$/i)?.[1]:null;
@@ -129,8 +185,19 @@ export async function nativeFields(url,html,listing,get){
           prices.push({value,currency:'CNY',basis:match[1],...(variant?{variant}:{})});
       }
       if(prices.length&&prices.length<=4)result.reportedPrices=prices;
-      if(result.articleDate&&/今日正式开售/.test(plain))
+      if(result.articleDate&&/今日(?:正式)?开售/.test(plain))
         result.eventHint={type:'媒体报道开售',on:result.articleDate};
+      const held=plain.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日[,，][^。]{1,36}新品发布会[^。]{0,40}举行/);
+      if(held&&result.articleDate&&/优龙机器人发布如影系列/.test(title)){
+        const on=date(result.articleDate.slice(0,5)+held[1].padStart(2,'0')+'-'+held[2].padStart(2,'0'));
+        const lag=Date.parse(result.articleDate)-Date.parse(on);
+        if(on&&lag>=0&&lag<=7*86400000)result.eventHint={type:'媒体报道发布会',on};
+      }
+    }
+    if(url.startsWith('https://www.gizmochina.com/')&&/^Xiaomi (?:AI Glasses|Smart Speaker 2) Pro launches\b/i.test(title)){
+      const price=plain.match(/Xiaomi (AI Glasses|Smart Speaker 2) Pro (?:retails|is priced) at (\d{1,3}(?:,\d{3})+|\d{2,6}) yuan\b/i);
+      if(price&&title.includes(price[1])&&validMoney(+price[2].replaceAll(',','')))
+        result.reportedPrices=[{value:+price[2].replaceAll(',',''),currency:'CNY',basis:'媒体报道大陆标价'}];
     }
     if(url==='https://geoshake.org/geoshake-t1-pro'){
       const products=nodes.filter(x=>x['@type']==='Product');
@@ -210,9 +277,10 @@ const endpoints={
   apify:'https://web-fetch.apify.actor/'
 };
 const currencyOf=url=>storeOf(url)==='switch-science'?'JPY':'CNY';
-const providerBody=(provider,url)=>provider==='apify'?{url,formats:['markdown'],wait:2500}:
-  {url,formats:['markdown'],onlyMainContent:false,proxy:'basic',maxAge:0,skipTlsVerification:false,
-    location:currencyOf(url)==='JPY'?{country:'JP',languages:['ja-JP']}:{country:'CN',languages:['zh-CN']}};
+const firecrawlBody=url=>({
+  url,formats:['markdown'],onlyMainContent:false,proxy:'basic',maxAge:0,skipTlsVerification:false,
+  location:currencyOf(url)==='JPY'?{country:'JP',languages:['ja-JP']}:{country:'CN',languages:['zh-CN']}
+});
 
 export function supplement(provider,page,reply){
   const {url,native}=page;
@@ -226,6 +294,23 @@ export function supplement(provider,page,reply){
   if(typeof md!=='string'||typeof title!=='string'||challenge.test(title+' '+md.slice(0,300)))return {status:'unavailable'};
   if(!compact(native.model)||compact(native.title)!==compact(title)||!compact(md).includes(compact(native.model)))
     return {status:'model-mismatch'};
+  if(storeOf(url)==='xiaomi'){
+    const id=new URL(url).searchParams.get('product_id');
+    if(native.productId!==id||miModels.get(id)!==native.model||!md.includes('https://www.mi.com/shop/comment/'+id+'.html'))
+      return {status:'model-mismatch'};
+    if(fire)return {status:'no-new-specs',specs:[]};
+    const parts=md.split('## '+native.model);
+    if(parts.length===1)return {status:'unavailable'};
+    const detail=parts.at(-1).split('小米自营')[1];
+    if(!detail)return {status:'no-price'};
+    const text=label(detail).slice(0,500);
+    const m=text.match(/^(\d{1,7}(?:\.\d\d)?)\s*元(?:\s*~{1,2}(\d{1,7}(?:\.\d\d)?)\s*元~{1,2})?/);
+    const prices=distinct([m?.[1],m?.[2]].map(Number).filter(validMoney));
+    const conditions=[['预约',/预约/],['缺货',/缺货|售罄|无货|下架/],['优惠',/优惠|补贴|折扣|满减/],
+      ['多规格',/选择规格|选择颜色/],['多价',/元\s*~/]].filter(([,re])=>re.test(text)).map(([v])=>v);
+    return {status:!prices.length?'no-price':prices.length>1||conditions.length?'conflict':'review',
+      prices,currency:'CNY',conditions};
+  }
   const start=md.indexOf(native.model);
   const region=(start<0?md:md.slice(start)).split(/相关推荐|关联商品|组合购买|更多推荐|猜你喜欢|看了又看|其他商品|相关商品|相关产品|関連商品|You may also like/i,1)[0]
     .replace(/!?\[[^\]]{0,280}\]\(https?:\/\/[^)]+\)/g,' ').slice(0,30000);
@@ -254,9 +339,14 @@ async function ask(provider,key,page,post,signal){
   const url=page.url;
   if(!Object.hasOwn(endpoints,provider)||!key||!storeOf(url)||productTarget(url)!==url||page.status!=='ok')return {status:'skipped'};
   try{
-    const response=await post(endpoints[provider],{method:'POST',redirect:'error',
-      headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
-      body:JSON.stringify(providerBody(provider,url)),signal:AbortSignal.any([signal,AbortSignal.timeout(26000)])});
+    // Public URL and rendering options only. Authentication always travels in
+    // the request header. Never add a token to a loggable URL.
+    const apify=provider==='apify';
+    const query=apify?'?'+new URLSearchParams({url,formats:'markdown',wait:'2500'}):'';
+    const headers={Authorization:'Bearer '+key};
+    if(!apify)headers['Content-Type']='application/json';
+    const response=await post(endpoints[provider]+query,{method:apify?'GET':'POST',redirect:'error',headers,
+      ...(apify?{}:{body:JSON.stringify(firecrawlBody(url))}),signal:AbortSignal.any([signal,AbortSignal.timeout(26000)])});
     if(!response.ok){
       await response.body?.cancel();
       return {status:[401,402,403,429].includes(response.status)?'paused-'+response.status:'api-error'};
@@ -360,7 +450,7 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     const p=pages.find(page=>{
       if(!storeOf(page.url)||page.status!=='ok'||page[provider]||!page.native?.model||page.native.conflict)return false;
       if(last?.checked?.[provider]?.includes(page.url)||recent.some(d=>d.checked?.[provider]?.includes(page.url)))return false;
-      return provider==='firecrawl'?page.native.specs.length<4:!page.native.price;
+      return provider==='firecrawl'?storeOf(page.url)!=='xiaomi'&&page.native.specs.length<4:!page.native.price;
     });
     if(!p)return;
     usage[provider]++;
