@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 17,
       "openTopics": 0,
-      "nextDayDrafts": 11,
-      "reserveGap": 0,
+      "nextDayDrafts": 7,
+      "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 5,
-      "verifiedReserveGap": 5
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 3,
-      "verifiedReserveGap": 7
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "flash": {
       "label": "发布快讯",
@@ -67,8 +67,8 @@
       "reserveGap": 8,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 1,
-      "verifiedReserveGap": 9
+      "rehearsed": 2,
+      "verifiedReserveGap": 8
     },
     "classic": {
       "label": "精选",
@@ -84,8 +84,8 @@
       "reserveGap": 6,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 4,
-      "verifiedReserveGap": 6
+      "rehearsed": 3,
+      "verifiedReserveGap": 7
     }
   },
   "priority": [
@@ -98,41 +98,42 @@
     "rehearsal": {
       "passed": [
         "classic-buffalo-dart-elevator-1842",
-        "classic-crossness-beam-engines-18650404",
         "classic-howrah-suspended-span-19430203",
         "classic-wuhan-bridge-core-sampling-19571015",
+        "flash-model-studio-statement-checks-20261217",
         "flash-usesdelta-codecov-inputs-20261217",
         "intel-adobe-generative-edit-controls-20261216",
         "intel-amd-hyperloom-radeon-qwen-20261215",
         "intel-brazil-inmet-forecast-room-20261215",
+        "intel-chongqing-wanzhou-trial-20261215",
+        "intel-fervo-cape-geothermal-20261216",
         "intel-taijing-six-antenna-20261216",
         "intel-uk-hs2-civil-progress-20261216",
+        "startup-eventfirst-berlin-preseed-20261124",
+        "startup-jjcompanies-marine-series-a-20261216",
+        "startup-meissa-kai-ground-software-20261214",
         "startup-netbox-labs-series-c-20261214",
+        "startup-nextesy-swisscom-seed-20261126",
         "startup-rhinos-library-cleaning-20261208",
         "startup-semiqon-vtt-cooling-20261216"
       ],
       "failed": [
+        "classic-crossness-beam-engines-18650404",
         "flash-sheetpigeon-stocktake-20261217",
-        "intel-google-school-search-controls-20261216"
-      ],
-      "untested": [
-        "flash-model-studio-statement-checks-20261217",
-        "intel-chongqing-wanzhou-trial-20261215",
         "intel-east-anglia-three-hvdc-20261215",
-        "intel-fervo-cape-geothermal-20261216",
+        "intel-google-school-search-controls-20261216",
         "intel-sbb-leman-express-award-20261216",
         "intel-tencent-hy3d-flash-20261215",
-        "intel-uq-wear-alloys-20261215",
-        "startup-eventfirst-berlin-preseed-20261124",
-        "startup-jjcompanies-marine-series-a-20261216",
-        "startup-meissa-kai-ground-software-20261214",
-        "startup-nextesy-swisscom-seed-20261126"
+        "intel-uq-wear-alloys-20261215"
+      ],
+      "untested": [
+        "classic-harrison-h4-longitude-1759"
       ]
     },
-    "checkedAt": "2026-12-16T20:53:27.860Z",
+    "checkedAt": "2026-12-16T23:14:10.385Z",
     "eligibleIds": [
       "classic-buffalo-dart-elevator-1842",
-      "classic-crossness-beam-engines-18650404",
+      "classic-harrison-h4-longitude-1759",
       "classic-howrah-suspended-span-19430203",
       "classic-wuhan-bridge-core-sampling-19571015",
       "flash-model-studio-statement-checks-20261217",
@@ -141,13 +142,9 @@
       "intel-amd-hyperloom-radeon-qwen-20261215",
       "intel-brazil-inmet-forecast-room-20261215",
       "intel-chongqing-wanzhou-trial-20261215",
-      "intel-east-anglia-three-hvdc-20261215",
       "intel-fervo-cape-geothermal-20261216",
-      "intel-sbb-leman-express-award-20261216",
       "intel-taijing-six-antenna-20261216",
-      "intel-tencent-hy3d-flash-20261215",
       "intel-uk-hs2-civil-progress-20261216",
-      "intel-uq-wear-alloys-20261215",
       "startup-eventfirst-berlin-preseed-20261124",
       "startup-jjcompanies-marine-series-a-20261216",
       "startup-meissa-kai-ground-software-20261214",
@@ -476,24 +473,30 @@
         ]
       },
       "next": {
-        "total": 5,
+        "total": 7,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "BR": 1,
-          "CN": 1,
+          "CN": 2,
           "GB": 1
         },
         "exposed": {
           "BR": 1,
-          "CN": 1,
+          "CN": 2,
           "GB": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN"
+        ],
         "topSources": [
           [
             "blog.adobe.com",
+            1
+          ],
+          [
+            "energy.gov",
             1
           ],
           [
@@ -506,10 +509,6 @@
           ],
           [
             "minospace.cn",
-            1
-          ],
-          [
-            "rocm.blogs.amd.com",
             1
           ]
         ]
@@ -643,34 +642,49 @@
         ]
       },
       "next": {
-        "total": 3,
+        "total": 7,
         "subjects": {
+          "DE": 1,
+          "KR": 3,
           "US": 1,
-          "KR": 1,
+          "CH": 1,
           "FI": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "KR": 1
+          "KR": 3,
+          "CH": 1
         },
         "exposed": {
+          "DE": 1,
+          "KR": 3,
           "US": 1,
-          "KR": 1,
+          "CH": 1,
           "FI": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "KR"
+        ],
         "topSources": [
+          [
+            "newswire.co.kr",
+            2
+          ],
+          [
+            "eventfirst.com",
+            1
+          ],
+          [
+            "mt.co.kr",
+            1
+          ],
           [
             "netboxlabs.com",
             1
           ],
           [
-            "newswire.co.kr",
-            1
-          ],
-          [
-            "vttresearch.com",
+            "presseportal.ch",
             1
           ]
         ]
