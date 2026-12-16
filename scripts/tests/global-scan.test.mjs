@@ -4,6 +4,27 @@ import {readFileSync} from 'node:fs';
 import {lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
 
+test('品牌订阅源只接收原站硬件，必须有 published，单货号价格不受摘要或多规格报价影响',()=>{
+  const base='https://shop.m5stack.com/collections/all-products.atom';
+  const url='https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b';
+  const s='M5Stack 官方商城上架记录';
+  const variant='<s:variant><s:price currency="USD">21.00</s:price><s:sku>K147-V1B</s:sku></s:variant>';
+  const entry='<entry><updated>2026-12-15T07:01:11Z</updated><published>2026-12-11T17:10:00Z</published>'+
+    '<link rel="alternate" type="text/html" href="'+url+'"/><title>AtomS3R AI Chatbot Kit v1B</title>'+
+    '<s:vendor>m5stack-store</s:vendor><summary><![CDATA['+variant.replace('21.00','2.11')+']]></summary>'+variant+'</entry>';
+  const parse=body=>parseSource('<feed>'+body+'</feed>',base,'feed');
+  const [row]=parse(entry);
+  assert.equal(row.published,'2026-12-12');
+  assert.equal(row.catalogueQuote.value,21);
+  assert.deepEqual(classify({...row,source:s,via:'direct'}).lanes,['product']);
+  assert.deepEqual(classify({...row,source:s,via:'index'}).lanes,[]);
+  for(const changed of [entry+entry,entry.replace('shop.m5stack.com','example.org'),entry.replace('m5stack-store','reseller'),
+    entry.replace(url,url+'?redirect=1'),entry.replace('2026-12-11','2026-11-31'),entry.replace(/<published>.*?<\/published>/,''),
+    entry.replace('Chatbot Kit','Chatbot Repair Kit')])assert.deepEqual(parse(changed),[]);
+  assert.equal(parse(entry.replace('</entry>',variant+'</entry>'))[0].catalogueQuote,undefined);
+  assert.equal(parse(entry.replaceAll('USD','JPY'))[0].catalogueQuote,undefined);
+});
+
 test('华为云只取两种日期相符的原文卡片，Atom 以首次发布优先于更新',()=>{
   const home='https://www.huaweicloud.com/news.html',url='https://www.huaweicloud.com/news/2026/20261215104146222.html';
   const card='<a href="'+url+'"><div>15 12月 2026</div><div>2026 / 12 / 15</div>'+

@@ -2,6 +2,7 @@
 // arbitrary host, redirect, account page, or an access restriction to a provider.
 import {requestPublic,metadata} from './fetch-cover.mjs';
 import {pageProduct,readOffer,signalsFor} from './editorial-policy.mjs';
+import {brandStore,catalogueDetail} from './brand-catalogue.mjs';
 
 const shops=[
   [/^https:\/\/www\.mi\.com\/shop\/buy\/detail\?product_id=(?:25988|26029)$/,'xiaomi'],
@@ -50,7 +51,7 @@ function internationalItem(url,title,html,nodes){
 const storeOf=url=>shops.find(([pattern])=>pattern.test(url))?.[1];
 export function productTarget(url){
   if(typeof url!=='string'||url.length>300||/[\s\\]/.test(url))return;
-  if((storeOf(url)||catalogueByUrl.has(url)||news.test(url))&&new URL(url).href===url)return url;
+  if((storeOf(url)||brandStore(url)||catalogueByUrl.has(url)||news.test(url))&&new URL(url).href===url)return url;
 }
 export const shopForArticle=url=>matching.get(url)||foreign.get(url)?.url;
 const label=s=>String(s??'').normalize('NFKC').replace(/&amp;/g,'&').replace(/&nbsp;|&#160;/gi,' ')
@@ -80,8 +81,13 @@ function measurements(raw){
 function functionality(text){
   const hints=[
     ['动作感知',/姿(?:态|势)识别|手势识别|gesture recognition|ジェスチャー/i],
-    ['人脸识别',/人脸识别|活体人脸检测|顔認識|face recognition/i],
+    ['人脸识别',/人脸识别|活体人脸检测|顔認識|face (?:detection and )?recognition/i],
     ['语音识别',/语音识别|音声認識|speech recognition/i],
+    ['唤醒词',/custom wake words?/i],
+    ['触控交互',/capacitive touch|multi-touch|touchscreen/i],
+    ['气压测量',/barometric pressure sensor/i],
+    ['温湿度测量',/temperature and humidity sensor/i],
+    ['蓝牙网关',/bluetooth-to-wi-fi gateway/i],
     ['自动记录',/自动记录|自動記録|automatically records?/i],
     ['深度测量',/深度传感|深度感知|测量深度|depth sensor/i],
     ['本地推理',/本地推理|端侧推理|on-device inference/i],
@@ -230,6 +236,12 @@ export async function nativeFields(url,html,listing,get){
   const plain=label(visible(articlePart||post||press||html)).slice(0,60000);
   if(plain.length<60)return;
   const nodes=jsonItems(html);
+  if(brandStore(url)){
+    const item=catalogueDetail(url,title,nodes,html,listing,plain);
+    if(!item)return;
+    return {...item.result,title,features:functionality(item.facts),specs:measurements(item.parameters),
+      image:checkedImage(item.image,url)||null};
+  }
   if(catalogueByUrl.has(url))return internationalItem(url,title,html,nodes);
   const article=nodes.find(n=>['Article','NewsArticle','BlogPosting'].includes(n['@type']));
   const stamp=drivers?html.match(/class=["']news_bt1_left["'][^>]*>\s*(20\d\d-\d\d-\d\d)\s+\d\d:\d\d:\d\d/i)?.[1]:
@@ -461,6 +473,11 @@ async function ask(provider,key,page,post,signal){
 }
 
 function listingFor(url,offers,day){
+  const s=brandStore(url);
+  if(s){
+    const rows=offers.filter(o=>o.kind==='brand'&&o.url===url&&o.observedOn===day&&o.currency==='USD'&&o.sourceUrl===s.feed&&validMoney(o.value));
+    return rows.length===1?rows[0]:undefined;
+  }
   if(!['dfrobot','waveshare'].includes(storeOf(url)))return;
   const all=offers.filter(x=>x.url===url&&x.observedOn===day&&validMoney(x.listedCNY)&&
     (x.sourceUrl==='https://www.dfrobot.com.cn/'||/^https:\/\/www\.dfrobot\.com\.cn\/[\w.-]*$/.test(x.sourceUrl)||
@@ -497,6 +514,11 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     accepted.add(url);
     const listing=listingFor(url,offers,day);
     let cache=prior?.pages?.find(x=>x.url===url&&x.day===day);
+    // When the same feed item changes within the day, don't keep presenting
+    // the earlier detail price as an uncontested match.
+    if(listing?.kind==='brand'&&cache?.native?.price&&
+      (cache.native.sku!==listing.sku||cache.native.price.value!==listing.value||cache.listing?.model!==listing.model))
+      cache={...cache,listing,native:{...cache.native,conflict:true}};
     if(cache?.native?.image&&checkedImage(cache.native.image,url)!==cache.native.image)
       cache={...cache,native:{...cache.native,image:null},imageCheck:undefined};
     const update=cache?.status==='ok'&&((url.startsWith('https://prtimes.jp/')&&!cache.native?.salesDates)||

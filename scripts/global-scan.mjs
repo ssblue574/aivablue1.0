@@ -7,6 +7,7 @@ import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
 import {productBrief,briefMarkdown} from './product-brief.mjs';
 import {puduContent} from './product-pages.mjs';
+import {brandFeed,catalogueEntries,catalogueLanes} from './brand-catalogue.mjs';
 import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const file=f=>path.join(root,'data',f);
@@ -80,6 +81,8 @@ function extract(label,stamp){
 }
 export function classify(row){
   const {title,published}=extract(row.title,row.published);
+  const catalogue=catalogueLanes({...row,title,published});
+  if(catalogue)return {...row,title,published,lanes:catalogue};
   const social=row.via==='index'&&/X 官方账号|哔哩哔哩官方账号|YouTube 官方频道|Reddit 硬件社区|小红书/.test(row.source);
   // A named store listing can lack both a launch verb and a model number.
   // Keep the two variants as separate URLs, even inside a shared review group.
@@ -221,6 +224,7 @@ function lgNews(page,add){
 }
 
 export function parseSource(body,base,mode){
+  if(mode==='feed'&&brandFeed(base))return catalogueEntries(body,base,html);
   const found=new Map();
   function add(title,href,stamp){
     const {title:name,published}=extract(title,stamp),url=clean(href,base);
@@ -350,7 +354,7 @@ async function scan(){
   await fs.mkdir(dir,{recursive:true});
   const previous=await read('queue/global/leads.json').catch(e=>{if(e.code==='ENOENT')return [];throw e});
   const keep=new Map(previous.map(classify).filter(x=>x.lanes.length&&(!x.published||x.published<=day)&&(Date.parse(day)-Date.parse(x.firstSeen))<=45*86400000).map(x=>[x.url,x]));
-  const coverage=[],todo=[...sources],hostTimes=new Map(),references=new Map(),offers=[],shelves=new Map();
+  const coverage=[],todo=[...sources],hostTimes=new Map(),references=new Map(),offers=[],storeQuotes=[],shelves=new Map();
   async function worker(){
     while(todo.length){
       const s=todo.shift(),r={...s,status:'check',links:0,newLeads:0};
@@ -380,6 +384,7 @@ async function scan(){
         }
         if(route.via==='direct'&&s.catalog==='mainland'&&resp.url===s.url)
           for(const offer of mainlandOffers(body,resp.url))offers.push({...offer,observedOn:day,sourceUrl:resp.url});
+        if(brandFeed(s.url)&&(route.via!=='direct'||resp.url!==s.url)){attempt.status='unverified';continue}
         const items=parseSource(body,resp.url,route.mode).filter(it=>s.name!=='SEC Form D'||/^D\s+-\s+/i.test(it.title));
         if(route.via!=='index')for(const ref of referrals(body)){
           if(!references.has(ref.url))references.set(ref.url,{...ref,seenOn:day,source:s.name,sourceUrl:route.url});
@@ -387,8 +392,11 @@ async function scan(){
         attempt.links=items.length;attempt.status=items.length?'parsed':'no-links';
         if(!items.length)continue;
         if(route.via!=='direct')r.recovered=attempt;
-        for(const it of items){
+        for(const {catalogueQuote,...it} of items){
           if(it.published&&it.published>day)continue;
+          // Refresh prices independently. Keep the lead's original date.
+          if(catalogueQuote&&route.via==='direct'&&catalogueQuote.sourceUrl===s.url)
+            storeQuotes.push({...catalogueQuote,observedOn:day});
           // Keep the original discovery date. A dated primary feed can improve
           // a date-less listing, never refresh an old story to today.
           const earlier=keep.get(it.url);
@@ -437,7 +445,7 @@ async function scan(){
       const previous=await optional('queue/global/product-brief.json');
       const daily=await optional('inbox/reports/'+day+'.json');
       const priorOffers=catalogue.map(x=>({...x,kind:'catalogue'}));
-      const unusedOffers=[...offers,...priorOffers].filter(item=>!seenDrafts.product.has(item.url));
+      const unusedOffers=[...offers,...priorOffers,...storeQuotes].filter(item=>!seenDrafts.product.has(item.url));
       const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:seenDrafts.product,
         head:requestPublic,
         keys:{firecrawl:process.env.FIRECRAWL_API_KEY,apify:process.env.APIFY_TOKEN}});

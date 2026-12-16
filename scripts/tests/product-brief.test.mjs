@@ -21,6 +21,74 @@ const firecrawl=(p=url)=>({success:true,data:{metadata:{url:p,statusCode:200,tit
 const noPause=async()=>{};
 const get=async u=>response(u);
 
+test('商城、货号和单个销售规格都吻合才能记美元价，版本日期、商城时间和发现日分开',async()=>{
+  const url='https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b';
+  const model='AtomS3R AI Chatbot Kit v1B',sku='K147-V1B';
+  const offer={'@type':'Offer',sku,price:'21.00',priceCurrency:'USD',url:url+'?variant=567',availability:'https://schema.org/InStock'};
+  const p={'@type':'Product',name:model,url,brand:{name:'M5Stack-Store'},sku,offers:[offer],image:'https://cdn.shopify.com/s/files/1/test.webp',
+    description:'Custom wake words. Speech recognition. Specifications Specification Parameter 240MHz 8MB 2.4 GHz 1W 5V Package Size 8kg. Product Change 2026.12.4 Released AtomS3R AI Chatbot v1B (SKU:K147-V1B)'};
+  const quote={kind:'brand',url,sourceUrl:'https://shop.m5stack.com/collections/all-products.atom',model,sku,value:21,currency:'USD',observedOn:day};
+  const html=data=>'<title>'+model+' | M5Stack-Store</title><script type="application/ld+json">'+JSON.stringify(data)+'</script>'+
+    '<main>'+model+' '+'.'.repeat(75)+'<a href="https://docs.m5stack.com/en/products/sku/'+sku+'">Guide</a></main>';
+  const get=async u=>response(u,200,html(p));
+  const rows=[{url,title:model,firstSeen:day,source:'M5Stack 官方商城上架记录',via:'direct',published:'2026-12-12'}];
+  let calls=0;
+  const first=await productBrief({day,rows,offers:[quote],keys,get,post:async()=>{calls++}});
+  const data=first.pages[0].native;
+  assert.equal(data.price.currency,'USD');
+  assert.equal(data.price.value,21);
+  assert.deepEqual(data.features,['语音识别','唤醒词']);
+  assert.deepEqual(data.specs,['240MHz','8MB','2.4GHz','1W','5V']);
+  assert.equal(first.counts.nativeCNY,0);
+  assert.equal(first.counts.samePage,1);
+  assert.equal(calls,0);
+  assert.equal(first.groups[0].releaseDate,null);
+  assert.equal(first.groups[0].latestReport,'2026-12-12');
+  assert.match(briefMarkdown(first),/事件 2026-12-04，目录 2026-12-12/);
+  const current=await productBrief({day,rows:[{...rows[0],published:day}],offers:[quote],get});
+  assert.equal(current.counts.reportToday,0);
+  assert.equal(current.counts.catalogueToday,1);
+  const changed=await productBrief({day,rows,previous:first,offers:[{...quote,value:28}],get});
+  assert.equal(changed.pages[0].native.conflict,true);
+  assert.equal(changed.counts.nativePrice,0);
+  assert.equal(changed.counts.samePage,0);
+  assert.equal((await nativeFields(url,html({...p,description:p.description.replace(sku,'K147')}),quote)).eventHint,undefined);
+  const stale=await productBrief({day,rows,offers:[{...quote,observedOn:'2026-12-15'}],get});
+  assert.equal(stale.pages[0].native.price,undefined);
+  for(const q of [{sku:'K147'},{model:model+' Plus'},{currency:'CAD'},{value:22},{sourceUrl:'https://malformed.invalid'}])
+    assert.equal((await nativeFields(url,html(p),{...quote,...q})).price,undefined);
+  for(const o of [[offer,offer],[{...offer,availability:'https://schema.org/PreOrder'}],[{...offer,sku:'K147'}],
+    [{...offer,priceCurrency:'EUR'}],[{...offer,url:url+'-pro?variant=567'}]])
+    assert.equal((await nativeFields(url,html({...p,offers:o}),quote)).price,undefined);
+  assert.equal(await nativeFields(url,html(p).replace('href="https://docs.m5stack.com','href="https://wrong.example.org'),quote),undefined);
+});
+
+test('美区单规格网关核对卖方、库存和本体参数，排除相邻商品与多规格区间',async()=>{
+  const url='https://us.shelly.com/products/shelly-blu-gateway-gen3',model='Shelly BLU Gateway Gen3',sku='3800235261934';
+  const sourceUrl='https://us.shelly.com/collections/new-shelly-products.atom';
+  const org={'@type':['Organization','Brand'],'@id':'https://us.shelly.com/#/org',name:'Shelly USA'};
+  const link={'@id':org['@id']},quote={kind:'brand',url,sourceUrl,model,sku,value:24.99,currency:'USD',observedOn:day};
+  const spec={'@type':'UnitPriceSpecification',price:24.99,priceCurrency:'USD'};
+  const item={'@type':'Product',name:model,sku,offers:{'@type':'Offer',url,seller:link,
+    availability:'https://schema.org/InStock',priceSpecification:[spec]}};
+  const html=items=>'<title>'+model+' - Shelly USA</title><script type="application/ld+json">'+JSON.stringify({
+    '@graph':[org,{'@type':'ProductGroup',name:model,url,brand:[link],hasVariant:items}]})+'</script>'+
+    'Sensors 240V '+model+' Regular price $24.99 In stock Smart Bluetooth-to-Wi-Fi gateway. Years Warranty '+
+    'Specifications Quantity Value Physical 60x27x11 mm 10 g 5 V 8 MB Firmware capabilities 1200W';
+  const native=await nativeFields(url,html([item]),quote);
+  assert.equal(native.price.value,24.99);
+  assert.deepEqual(native.specs,['60x27x11mm','10g','5V','8MB']);
+  assert.equal((await nativeFields(url,html([item]).replace('In stock','No stock'),quote)).price,undefined);
+  assert.equal(await nativeFields(url,html([item,item]),quote),undefined);
+  assert.equal(await nativeFields(url,html([item]).replace('Shelly USA"', 'Other"'),quote),undefined);
+});
+
+test('泛用显示器、航天纪念新闻、传闻和企业上市不算新产品',()=>{
+  for(const title of ['27 inch IPS Smart Monitor with webOS','Space robot legend Voyager 1 is now more than 1 light-day away',
+    '美国人形机器人公司Agility上市 机器人月租约8500美元','消息称小米AI眼镜2代下月中旬上市'])
+    assert.ok(['context','preview'].includes(productEvent({title})),title);
+});
+
 test('归并型号保留全部原始出处、价格冲突与地区，系列名不吞掉 Pro 和无型号标题',()=>{
   const indexed=['联想来酷外骨骼机器人行者ONE开售 6999元 - 科技网','联想推出来酷外骨骼机器人行者 ONE 助行设备，7999 元 - 记者报',
     '不到2公斤 来酷发布行者ONE外骨骼机器人','联想来酷外骨骼机器人行者 ONE Pro 6999元','联想来酷推出穿戴式助行外骨骼']
