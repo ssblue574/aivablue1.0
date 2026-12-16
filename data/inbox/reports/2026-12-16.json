@@ -141,7 +141,7 @@
       ],
       "untested": []
     },
-    "checkedAt": "2026-12-16T04:09:17.060Z",
+    "checkedAt": "2026-12-16T04:43:57.352Z",
     "eligibleIds": [
       "classic-hatteras-lighthouse-rails-1999",
       "classic-joides-418a-1985",
@@ -270,7 +270,7 @@
     }
   },
   "ownerReview": {
-    "today": 2,
+    "today": 4,
     "waiting": [
       {
         "id": "arduino-ventuno-q-abx00181-eu",
@@ -284,6 +284,17 @@
         "live": false
       },
       {
+        "id": "nvidia-jetson-agx-thor-developer-kit-us",
+        "day": "2026-12-16",
+        "sourceCommit": "220e7b2a4e35873ba0035e74cb0985c80f108548",
+        "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-agx-thor-developer-kit-us.json",
+        "version": "50935c44eda6f11af88d63f4579c0c47aa078c224680b8dd01ac3c773059e766",
+        "country": "US",
+        "cny": 42155,
+        "links": 3,
+        "live": false
+      },
+      {
         "id": "nvidia-jetson-orin-nano-super-developer-kit-us",
         "day": "2026-12-16",
         "sourceCommit": "ca368c99034e10d93c83ee242418bbb8ab20d6d0",
@@ -292,6 +303,17 @@
         "country": "US",
         "cny": 3999,
         "links": 3,
+        "live": false
+      },
+      {
+        "id": "waveshare-esp32-s3-audio-board-32184-cn",
+        "day": "2026-12-16",
+        "sourceCommit": "220e7b2a4e35873ba0035e74cb0985c80f108548",
+        "archive": "data/inbox/done/2026-12/2026-12-16-waveshare-esp32-s3-audio-board-32184-cn.json",
+        "version": "8dbf6486fcd0fb44ce917ecda02d33d54aaf05f47529a474544a1eeb65caed28",
+        "country": "CN",
+        "cny": 98.98,
+        "links": 2,
         "live": false
       },
       {
@@ -317,10 +339,7 @@
         "live": false
       }
     ],
-    "check": [
-      "nvidia-jetson-agx-thor-developer-kit-us",
-      "waveshare-esp32-s3-audio-board-32184-cn"
-    ]
+    "check": []
   },
   "repairSummary": {
     "withGaps": 325,

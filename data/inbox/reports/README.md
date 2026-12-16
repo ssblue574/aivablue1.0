@@ -36,16 +36,16 @@
 
 ## 产品待站长逐版确认
 
-今日暂存 2 款，累计待确认 4 款。原稿与自动审核记录一致，仍未获得上线批准。下表不计入入库、待发或可见数。
+今日暂存 4 款，累计待确认 6 款。原稿与自动审核记录一致，仍未获得上线批准。下表不计入入库、待发或可见数。
 
 | 暂存日 | 对应版本原稿 | 品牌归属 | 大陆核价（元） | 购买入口数 | 稿件指纹前 12 位 |
 |---|---|---|---:|---:|---|
 | 2026-12-16 | [arduino-ventuno-q-abx00181-eu](https://github.com/ssblue574/aivablue1.0/blob/618f6c1c4c5c989c6c4186a0935ee9a9fb4e470e/data/inbox/done/2026-12/2026-12-16-arduino-ventuno-q-abx00181-eu.json) | IT | 2550 | 2 | a007a702f68b |
+| 2026-12-16 | [nvidia-jetson-agx-thor-developer-kit-us](https://github.com/ssblue574/aivablue1.0/blob/220e7b2a4e35873ba0035e74cb0985c80f108548/data/inbox/done/2026-12/2026-12-16-nvidia-jetson-agx-thor-developer-kit-us.json) | US | 42155 | 3 | 50935c44eda6 |
 | 2026-12-16 | [nvidia-jetson-orin-nano-super-developer-kit-us](https://github.com/ssblue574/aivablue1.0/blob/ca368c99034e10d93c83ee242418bbb8ab20d6d0/data/inbox/done/2026-12/2026-12-16-nvidia-jetson-orin-nano-super-developer-kit-us.json) | US | 3999 | 3 | 96e4c9f0051a |
+| 2026-12-16 | [waveshare-esp32-s3-audio-board-32184-cn](https://github.com/ssblue574/aivablue1.0/blob/220e7b2a4e35873ba0035e74cb0985c80f108548/data/inbox/done/2026-12/2026-12-16-waveshare-esp32-s3-audio-board-32184-cn.json) | CN | 98.98 | 2 | 8dbf6486fcd0 |
 | 2026-12-15 | [garmin-edge-850-cn](https://github.com/ssblue574/aivablue1.0/blob/09e079d7e88c81c6d000967719f176c3e30f5e06/data/inbox/done/2026-12/2026-12-15-garmin-edge-850-cn.json) | US | 4290 | 1 | 125585458ff3 |
 | 2026-12-15 | [garmin-forerunner-170-music-cn](https://github.com/ssblue574/aivablue1.0/blob/09e079d7e88c81c6d000967719f176c3e30f5e06/data/inbox/done/2026-12/2026-12-15-garmin-forerunner-170-music-cn.json) | US | 2780 | 1 | 54194feb9789 |
-
-另有 2 款暂缓记录需要复核，原稿、凭据或审批状态存在冲突。详见逐项数据。
 
 ## 存量卡片补证
 
