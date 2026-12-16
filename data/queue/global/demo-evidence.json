@@ -1,8 +1,8 @@
 {
   "day": "2026-12-16",
-  "searched": 120,
+  "searched": 85,
   "examined": 21,
-  "apiCalls": 12,
+  "apiCalls": 13,
   "readme": 21,
   "refused": 0,
   "status": "ok",
@@ -528,11 +528,6 @@
     {
       "name": "DmitryLyubaev/customer-pilot-rollout-lab",
       "updated": "2026-12-15T23:39:59Z",
-      "day": "2026-12-16"
-    },
-    {
-      "name": "jbarnell1/garden-office",
-      "updated": "2026-12-15T23:39:35Z",
       "day": "2026-12-16"
     },
     {
@@ -1569,23 +1564,139 @@
       "updated": "2026-12-15T01:58:52Z",
       "day": "2026-12-16",
       "retryAt": 1797415062961
+    },
+    {
+      "name": "cmdrvl/canon",
+      "updated": "2026-12-16T04:04:15Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "aitvbee/tvbee-sender",
+      "updated": "2026-12-15T12:50:28Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "kazuhide/bitovp",
+      "updated": "2026-12-16T04:03:50Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "PengWu-wp/agy-powertools-mods-sticky-board",
+      "updated": "2026-12-16T03:51:16Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "BasanthPR/ledgern-demo",
+      "updated": "2026-12-16T04:02:58Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "githubmnume/outsourced-or-not",
+      "updated": "2026-12-15T09:49:14Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "arashfallahi/algoatlas",
+      "updated": "2026-12-16T03:59:29Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "Guaishu37/game-dev-translator",
+      "updated": "2026-12-16T03:46:02Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "jbarnell1/garden-office",
+      "updated": "2026-12-16T03:55:41Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "bedhere/MidCue",
+      "updated": "2026-12-15T16:07:42Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "Steven39248902348/hotel-agent-evals",
+      "updated": "2026-12-16T03:51:27Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "AgrumeStly/camera",
+      "updated": "2026-12-15T10:28:46Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "depz-ai/depz-camera-examples",
+      "updated": "2026-12-16T03:51:22Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "XinMatrix/pub-ai-assistant-dali",
+      "updated": "2026-12-15T15:37:43Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "RyanW124/Portfolio",
+      "updated": "2026-12-16T04:00:23Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "fangzhao198512-source/yuskill",
+      "updated": "2026-12-14T10:09:05Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "drdixit/baba-tts-android",
+      "updated": "2026-12-16T03:49:38Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "cris-177/visualstudy-with-ai",
+      "updated": "2026-12-15T09:15:10Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "anderes-lab-solutions/plate2lims",
+      "updated": "2026-12-16T03:49:08Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415466049
+    },
+    {
+      "name": "GinZeH/SaveUrExam",
+      "updated": "2026-12-16T03:02:13Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "shreyas-tech7/gatedmind",
+      "updated": "2026-12-16T04:02:25Z",
+      "day": "2026-12-16"
     }
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"demo.mp4\" in:readme",
+      "date": "pushed",
+      "term": "\"interactive demo\" in:readme",
       "returned": 60,
-      "eligible": 0
+      "eligible": 60
     },
     {
       "date": "created",
-      "term": "\"demo.html\" in:readme",
-      "returned": 60,
-      "eligible": 59
+      "term": "\"交互演示\" in:readme",
+      "returned": 25,
+      "eligible": 24
     }
   ],
-  "releases": 3,
+  "releases": 5,
   "withDemo": 0,
   "alreadySubmitted": 0
 }

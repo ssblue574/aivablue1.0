@@ -2,17 +2,18 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 88,
-    "groups": 74,
+    "raw": 89,
+    "groups": 75,
     "merged": 14,
-    "firstSeen": 18,
+    "firstSeen": 19,
     "reportToday": 0,
     "catalogueToday": 0,
     "samePage": 2,
+    "withFields": 7,
     "verify": 2,
     "other": 5,
     "undated": 2,
-    "index": 23,
+    "index": 24,
     "older": 11,
     "hold": 27,
     "covered": 4,
@@ -21,9 +22,9 @@
     "readable": 34,
     "nativePrice": 10,
     "nativeCNY": 2,
-    "nativeImages": 19,
-    "imageChecked": 7,
-    "imageHeaders": 7,
+    "nativeImages": 26,
+    "imageChecked": 9,
+    "imageHeaders": 9,
     "salesReview": 1,
     "nativeFeatures": 27,
     "nativeSpecs": 19,
@@ -38,17 +39,18 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 88,
-        "groups": 74,
+        "raw": 89,
+        "groups": 75,
         "merged": 14,
-        "firstSeen": 18,
+        "firstSeen": 19,
         "reportToday": 0,
         "catalogueToday": 0,
         "samePage": 2,
+        "withFields": 7,
         "verify": 2,
         "other": 5,
         "undated": 2,
-        "index": 23,
+        "index": 24,
         "older": 11,
         "hold": 27,
         "covered": 4,
@@ -57,9 +59,9 @@
         "readable": 34,
         "nativePrice": 10,
         "nativeCNY": 2,
-        "nativeImages": 19,
-        "imageChecked": 7,
-        "imageHeaders": 7,
+        "nativeImages": 26,
+        "imageChecked": 9,
+        "imageHeaders": 9,
         "salesReview": 1,
         "nativeFeatures": 27,
         "nativeSpecs": 19,
@@ -76,13 +78,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 0,
+        "admitted": 1,
         "visible": 0,
         "waiting": 0,
-        "gap": 10,
+        "gap": 9,
         "balanceGap": {
           "china": 4,
-          "overseas": 6
+          "overseas": 5
         }
       }
     }
@@ -739,6 +741,33 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "73a97e4fd19b14f74c42",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "科技资讯|Meta AI 硬件Muse Charm本周发售，消息称售价299美元 - 微博",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNekQ3NkwzejlzTXJRdVFrUnJ4aHVheWJvYkduV214YlJ3SmtZRXA3V2NEc1liWGNENlVfRC0zZG9sdWxEYkI3MmJDZXlYOE9HOEZUZnc0TTBJLVVaT2htNWJkWTRuN3NMS0JTdWFLaWtvTzVBNS1TeGFzR3VRYWN3TVVGT0pnb2s?oc=5",
+          "source": "海外品牌国行产品",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-02",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -2680,6 +2709,7 @@
         "sku": "K128-LITE-V1B",
         "currency": "USD",
         "value": 44,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
         "observedOn": "2026-12-16"
       },
       "status": "ok",
@@ -2718,7 +2748,13 @@
           "54.0x54.0x16.5mm",
           "54.0g"
         ],
-        "image": null
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
+        "imageOrigin": "catalogue"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 36214
       }
     },
     {
@@ -2841,7 +2877,8 @@
     {
       "url": "https://www.switch-science.com/products/10975",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
@@ -2860,7 +2897,7 @@
         "features": [
           "差动控制"
         ],
-        "image": null,
+        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
         "model": "Amazing Hand - オープンソースロボットハンド(左手)",
         "sku": "10975",
         "supplierSku": "SEEED-100062181",
@@ -2873,12 +2910,18 @@
             "variant": "左手"
           }
         ]
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 14202
       }
     },
     {
       "url": "https://www.switch-science.com/products/10976",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
@@ -2897,7 +2940,7 @@
         "features": [
           "差动控制"
         ],
-        "image": null,
+        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
         "model": "Amazing Hand - オープンソースロボットハンド(右手)",
         "sku": "10976",
         "supplierSku": "SEEED-100063642",
@@ -3423,6 +3466,7 @@
         "sku": "U234",
         "currency": "USD",
         "value": 8.95,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255",
         "observedOn": "2026-12-16"
       },
       "status": "ok",
@@ -3451,7 +3495,8 @@
           "24.0x24.0x16.0mm",
           "5.5g"
         ],
-        "image": null
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255",
+        "imageOrigin": "catalogue"
       }
     },
     {
@@ -3466,6 +3511,7 @@
         "sku": "3800235261934",
         "currency": "USD",
         "value": 24.99,
+        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
         "observedOn": "2026-12-16"
       },
       "status": "ok",
@@ -3497,7 +3543,8 @@
           "2480MHz",
           "8MB"
         ],
-        "image": null
+        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
+        "imageOrigin": "catalogue"
       }
     },
     {
@@ -3512,6 +3559,7 @@
         "sku": "K147-V1B",
         "currency": "USD",
         "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
         "observedOn": "2026-12-16"
       },
       "status": "ok",
@@ -3548,7 +3596,8 @@
           "6.6g",
           "6.4g"
         ],
-        "image": null
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "imageOrigin": "catalogue"
       }
     },
     {
@@ -3591,6 +3640,7 @@
         "sku": "C157",
         "currency": "USD",
         "value": 59,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
         "observedOn": "2026-12-16"
       },
       "status": "ok",
@@ -3626,7 +3676,8 @@
           "54.0x54.0x23.5mm",
           "51.7g"
         ],
-        "image": null
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
+        "imageOrigin": "catalogue"
       }
     },
     {

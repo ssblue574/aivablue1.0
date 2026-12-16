@@ -1,12 +1,12 @@
 # 智能硬件核查清单 · 2026-12-16
 
-按北京时间统计。88 条原始线索合并为 74 组，减少 14 条重复。今天首次看到 18 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
-原站可读 34 / 36 页，其中 2 页列出人民币价且未发现冲突、27 页有功能线索、19 页有至少四项数值线索、19 页有图片链接。分项可重叠。
-其中 2 组有同一商品页同时列出未冲突的价格、功能线索、至少四个数值和图片链接。含历史商品，仅供查证，不能据此认定为今日新品。
-图片响应头抽查通过 7 / 7。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
+按北京时间统计。89 条原始线索合并为 75 组，减少 14 条重复。今天首次看到 19 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
+原站可读 34 / 36 页，其中 2 页列出人民币价且未发现冲突、27 页有功能线索、19 页有至少四项数值线索、26 页有图片链接。分项可重叠。
+在 7 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 2 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
+图片响应头抽查通过 9 / 9。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
-当日收稿报告快照显示入库 0，可见 0，距产品合计目标差 10。按品牌还缺国货 4、海外 6。 [当日日报](../../inbox/reports/2026-12-16.json)
+当日收稿报告快照显示入库 1，可见 0，距产品合计目标差 9。按品牌还缺国货 4、海外 5。 [当日日报](../../inbox/reports/2026-12-16.json)
 
 ## 优先核实
 
@@ -22,7 +22,7 @@
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 
-另有 23 组由索引发现（已补读原文或商城 4 组）、11 组旧报道或已有资料、27 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 24 组由索引发现（已补读原文或商城 4 组）、11 组旧报道或已有资料、27 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 **暂缓**　[Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe（ビボモエ）」日本発売](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) · 开售日期不一致。原文标注 2026-12-21 / 2027-12-21。
 
@@ -78,12 +78,12 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [华为云携手任意门、元汐发布多场景交互AI硬件解决方案-华为云](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) | 可读 | 待查 | 200毫秒、7×24小时 | 待查 | — |
 | [华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家](<https://www.ithome.com/1/042/144.htm>) | 可读 | 待查 | 无线连接、1.73英寸、10毫米 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto>) | — |
 | [Baseus launches 200W 6-in-1 desktop charging sta](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 可读 | 待查 | 200W、245W、120.8x76.5x66mm、80cm | [响应正常](<https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png>) | — |
-| [M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B](<https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b>) · K128-LITE-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K128-LITE-V1B>) | 可读 | USD 44 · M5Stack 国际商城目录与在售货号一致 | 人脸识别、触控交互、智能家居控制、240MHz、16MB、8MB、2.4GHz | 待查 | — |
+| [M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B](<https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b>) · K128-LITE-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K128-LITE-V1B>) | 可读 | USD 44 · M5Stack 国际商城目录与在售货号一致 | 人脸识别、触控交互、智能家居控制、240MHz、16MB、8MB、2.4GHz | [目录图 · 响应正常](<https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765>) | — |
 | [GeoShake T1 Pro earthquake monitoring sensor fea](<https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/>) | 可读 | 待查 | 无线连接、4.5Hz、400MHz、32MB、2.4GHz | [响应正常](<https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg>) | — |
 | [GeoShake T1 Pro](<https://geoshake.org/geoshake-t1-pro>) | 可读 | 待查 | 无线连接、24V、2.4GHz、5V、11.1V | [响应正常](<https://geoshake.org/assets/t1-pro/og.jpg>) | — |
 | [极米记得 AI 眼镜 MemoMind One 中框版本发售:无摄像头设计,2999 元 - I](<https://www.ithome.com/1/042/025.htm>) | 可读 | 待查 | 无线连接、16小时、46.6g、48.5g、30分钟 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/3ff619bf-cddb-45cd-ad3b-790f381d9305.png>) | — |
-| [Amazing Hand - オープンソースロボットハンド 左手 ](<https://www.switch-science.com/products/10975>) · 10975 / SEEED-100062181 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | 待查 | — |
-| [Amazing Hand - オープンソースロボットハンド 右手 ](<https://www.switch-science.com/products/10976>) · 10976 / SEEED-100063642 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | 待查 | — |
+| [Amazing Hand - オープンソースロボットハンド 左手 ](<https://www.switch-science.com/products/10975>) · 10975 / SEEED-100062181 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | [响应正常](<https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720>) | — |
+| [Amazing Hand - オープンソースロボットハンド 右手 ](<https://www.switch-science.com/products/10976>) · 10976 / SEEED-100063642 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | [查源](<https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320>) | — |
 | [Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe ビボモエ 」日本発](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) | 可读 | 待查 | 15.5cm、330g、155mm | [查源](<https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260>) | — |
 | [179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来](<https://news.mydrivers.com/1/1173/1173378.htm>) | 可读 | 待查 | 无线连接、7.9mm、24GHz、10分钟 | 待查 | — |
 | [到手 179 元:小米智能屏显开关 2 双开四键 开售,单火、零火均可用 - IT之家](<https://www.ithome.com/1/041/923.htm>) | 可读 | 待查 | 智能家居控制、无线连接、24GHz、7.9mm | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/95ba60a3-e2f9-4faf-aa6a-3f207d5c447a.png>) | — |
@@ -104,11 +104,11 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [来酷外骨骼机器人 行者ONE](<https://item.lenovo.com.cn/product/1059036.html>) · QY21Y06862 | 可读 | 待查 | 待查 | 待查 | — |
 | [联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家](<https://www.ithome.com/1/031/160.htm>) | 可读 | 待查 | 1.8kg、900W、3000mAh、3小时 | [查源](<https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png>) | — |
 | [联想来酷外骨骼机器人行者 ONE 开售:穿戴式助行设备、1.8kg 镁合金机身,6999 元 -](<https://www.ithome.com/1/034/015.htm>) | 可读 | 待查 | 1.8kg、900W、2×3000mAh、8小时 | [查源](<https://img.ithome.com/newsuploadfiles/2026/11/53604267-d691-412d-997e-bbbdae81313d.jpg?x-bce-process=image/format,f_auto>) | — |
-| [Chain ENV with Temperature Humidity Air Pressure](<https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003>) · U234 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/U234>) | 可读 | USD 8.95 · M5Stack 国际商城目录与在售货号一致 | 气压测量、温湿度测量、智能家居控制、85°C、0.5°C、24.0x24.0x16.0mm、5.5g | 待查 | — |
-| [Shelly BLU Gateway Gen3](<https://us.shelly.com/products/shelly-blu-gateway-gen3>) · 3800235261934 | 可读 | USD 24.99 · Shelly 美国商城目录与在售货号一致 | 蓝牙网关、无线连接、60x27x11mm、10g、-20°C、40°C | 待查 | — |
-| [AtomS3R AI Chatbot Kit  8MB PSRAM  v1B](<https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b>) · K147-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K147-V1B>) | 可读 | USD 21 · M5Stack 国际商城目录与在售货号一致 | 语音识别、唤醒词、无线连接、240MHz、8MB、2.4GHz、1W | 待查 | — |
+| [Chain ENV with Temperature Humidity Air Pressure](<https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003>) · U234 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/U234>) | 可读 | USD 8.95 · M5Stack 国际商城目录与在售货号一致 | 气压测量、温湿度测量、智能家居控制、85°C、0.5°C、24.0x24.0x16.0mm、5.5g | [目录图 · 查源](<https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255>) | — |
+| [Shelly BLU Gateway Gen3](<https://us.shelly.com/products/shelly-blu-gateway-gen3>) · 3800235261934 | 可读 | USD 24.99 · Shelly 美国商城目录与在售货号一致 | 蓝牙网关、无线连接、60x27x11mm、10g、-20°C、40°C | [目录图 · 查源](<https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848>) | — |
+| [AtomS3R AI Chatbot Kit  8MB PSRAM  v1B](<https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b>) · K147-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K147-V1B>) | 可读 | USD 21 · M5Stack 国际商城目录与在售货号一致 | 语音识别、唤醒词、无线连接、240MHz、8MB、2.4GHz、1W | [目录图 · 查源](<https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129>) | — |
 | [M5Stack CoreP4X – An ESP32-P4X IoT controller wi](<https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/>) | 可读 | 待查 | 无线连接、16MB、32MB、2.4GHz、1W | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png>) | — |
-| [M5Stack CoreP4X Dev Kit with 2.64 inch Display  ](<https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4>) · C157 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/C157>) | 可读 | USD 59 · M5Stack 国际商城目录与在售货号一致 | 触控交互、智能家居控制、无线连接、400MHz、40MHz、16MB、32MB | 待查 | — |
+| [M5Stack CoreP4X Dev Kit with 2.64 inch Display  ](<https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4>) · C157 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/C157>) | 可读 | USD 59 · M5Stack 国际商城目录与在售货号一致 | 触控交互、智能家居控制、无线连接、400MHz、40MHz、16MB、32MB | [目录图 · 查源](<https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473>) | — |
 | [TNY-360 V2 – An ESP32-S3 quadruped robot with 20](<https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/>) | 可读 | 待查 | 无线连接、360V、200Hz、240MHz、8MB | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg>) | — |
 | [Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, ](<https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en>) | 可读 | 待查 | 地形感知、仿生操作 | [查源](<https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG>) | — |
 
@@ -116,6 +116,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 88 | 74 | 34 | 10 | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-16 | 89 | 75 | 34 | 10 | 19 | 0 / 0 | 0 / 0 | 1 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
