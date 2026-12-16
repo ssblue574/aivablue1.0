@@ -687,5 +687,5 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     if(p[provider].status.startsWith('paused-'))providers[provider]='当日暂停';
     else if(usage[provider]===2)providers[provider]='已达当日上限';
   }));
-  return {pages,usage,providers};
+  return {pages,usage,providers,targets:accepted.size,issued};
 }

@@ -339,6 +339,8 @@ test('无密钥不调用，后续接入只填缺口，不重复计数，不把�
   assert.deepEqual(posts[1],['https://web-fetch.apify.actor/?url='+encodeURIComponent(url)+'&formats=markdown&wait=2500','error',url,'Bearer '+keys.apify]);
   assert.equal(two.days.length,1);
   assert.equal(two.counts.specHints,1);
+  assert.equal(two.counts.issued,0);
+  assert.match(briefMarkdown(two),/API 返回 200 和 JSON 1 页，同址目标返回 200 1 页，新增待核字段 1 页/);
   assert.equal(two.counts.priceHints,1);
   assert.equal(two.counts.nativePrice,0);
   assert.match(briefMarkdown(two),/规格 API HTTP 200 JSON · 目标页 HTTP 200 · 同址 · 待复核/);
@@ -581,6 +583,8 @@ test('国际商店只认可 JSON、正文与供应商货号一致的明价，演
 test('原站拒绝、服务 HTTP 拒绝、服务返回目标页拒绝三种情况分开，不留响应正文',async()=>{
   const blocked=await productBrief({day,rows,keys,get:async()=>response(url,403),post:()=>assert.fail('blocked origin')});
   assert.match(briefMarkdown(blocked),/原站 HTTP 403/);
+  assert.equal(blocked.counts.restricted,1);
+  assert.match(briefMarkdown(blocked),/已配置，今日尚未请求/);
   assert.deepEqual(blocked.days.at(-1).usage,{firecrawl:0,apify:0});
   const post=async endpoint=>{
     if(endpoint.includes('firecrawl'))return Response.json({error:'private error text'},{status:403});
@@ -594,6 +598,7 @@ test('原站拒绝、服务 HTTP 拒绝、服务返回目标页拒绝三种情�
   assert.equal(b.counts.priceHints,0);
   const text=briefMarkdown(b);
   assert.match(text,/规格 API HTTP 403 · 服务当日暂停/);
+  assert.match(text,/API 返回 200 和 JSON 1 页，同址目标返回 200 0 页，新增待核字段 0 页/);
   assert.match(text,/价格 API HTTP 200 JSON · 目标页 HTTP 403 · 同址 · 目标未核实/);
   assert.doesNotMatch(text+JSON.stringify(b),/private error text|sample-one|sample-two/);
 });
@@ -677,6 +682,27 @@ test('SKU 必须出现在本体区域，不能拿同前缀货号或配件货号�
   const reply=apify();
   reply.markdown=reply.markdown.replace('QY21Y06862','QY21Y068621')+' 关联商品 QY21Y06862';
   assert.equal(supplement('apify',page,reply).status,'sku-unconfirmed');
+});
+
+test('读通率与队列完成度分开统计，限额待查、缓存、队列缩小和跨日不会重复累计',async()=>{
+  const many=[1,2,3,4].map(i=>({...rows[0],title:'设备 '+i,url:'https://item.lenovo.com.cn/product/105903'+i+'.html'}));
+  const check=async(previous={},items=many,time=day)=>productBrief({day:time,rows:items,previous,get,pause:noPause});
+  const a=await check(),b=await check(a),c=await check(b);
+  assert.equal(a.counts.readable,2);
+  assert.equal(a.counts.targets,4);
+  assert.equal(a.counts.pending,2);
+  assert.equal(a.counts.issued,2);
+  assert.match(briefMarkdown(a),/已检查 \*\*2 \/ 4\*\*，还有 2 页未检查/);
+  assert.equal(b.counts.pending,0);
+  assert.equal(b.counts.issued,2);
+  assert.equal(c.counts.issued,0);
+  const small=await check(c,many.slice(0,1));
+  assert.equal(small.counts.targets,1);
+  assert.equal(small.counts.pending,0);
+  assert.equal(small.counts.issued,0);
+  const tomorrow=await check(small,many,'2026-12-17');
+  assert.equal(tomorrow.counts.pending,2);
+  assert.equal(tomorrow.days[0].counts.targets,1);
 });
 
 test('并行抓取时同域最多两页，当日暂停不会因旧页面离开队列而失效',async()=>{

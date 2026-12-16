@@ -165,7 +165,7 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
     g.queue='covered';
     g.targets=[];
   }
-  const {pages,usage,providers}=await inspectPages({day,groups,offers,previous,...options});
+  const {pages,usage,providers,targets,issued}=await inspectPages({day,groups,offers,previous,...options});
   for(const g of groups){
     for(const link of g.links){
       const stamp=pages.find(p=>p.url===link.url)?.native?.articleDate;
@@ -240,6 +240,8 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
     withNamedFields:current.filter(g=>fields(g,false,true)).length,
     ...Object.fromEntries(Object.keys(categories).map(k=>[k,groups.filter(g=>g.queue===k).length])),
     priceConflicts:groups.filter(g=>g.headlineCNY.length>1||g.reportedPriceConflicts?.length).length,
+    targets,issued,pending:targets-pages.length,
+    restricted:pages.filter(p=>/^http-(?:401|403|407|429|451)$/.test(p.status)).length,
     pages:pages.length,readable:pages.filter(p=>p.status==='ok').length,
     nativePrice:pages.filter(p=>p.native?.price&&!p.native.conflict).length,
     nativeCNY:pages.filter(p=>p.native?.price?.currency==='CNY'&&!p.native.conflict).length,
@@ -280,16 +282,36 @@ function providerLabel(result){
   return notes.join(' · ');
 }
 
+function providerSummary(provider,providerName,providers,usage,pages){
+  const used=usage[provider],state=providers[provider];
+  if(!Number.isInteger(used))return providerName+' 用量待核';
+  if(!used)return providerName+' '+(state==='按需启用'?'已配置，今日尚未请求':state);
+  const records=pages.map(p=>p[provider]).filter(Boolean);
+  const received=records.filter(r=>r.apiStatus===200&&r.json===true);
+  const matched=received.filter(r=>r.targetStatus===200&&r.urlMatches===true);
+  const extra=matched.filter(r=>r.status==='review');
+  const notes=[state,'今日请求 '+used+' 次'];
+  if(records.length){
+    notes.push('当前有记录 '+records.length+' 页','API 返回 200 和 JSON '+received.length+' 页',
+      '同址目标返回 200 '+matched.length+' 页','新增待核字段 '+extra.length+' 页');
+  }else notes.push('请求对应的页面已离开队列');
+  return providerName+' '+notes.join('，');
+}
+
 export function briefMarkdown(b){
   const {day,counts:c,groups,pages,providers,days}=b;
   const {editorial,usage}=days.at(-1);
   const out=['# 智能硬件核查清单 · '+day,'',
     '按北京时间统计。'+c.raw+' 条原始线索合并为 '+c.groups+' 组，减少 '+c.merged+' 条重复。今天首次看到 '+c.firstSeen+' 组，报道日期为今天且通过初筛的直链 '+c.reportToday+' 组，目录日期为今天的 '+c.catalogueToday+' 组。',
-    '原站可读 '+c.readable+' / '+c.pages+' 页，其中 '+c.nativeCNY+' 页列出人民币价且未发现冲突、'+c.nativeFeatures+' 页有功能线索、'+c.nativeSpecs+' 页有至少四项数值线索、'+c.nativeImages+' 页有图片链接。分项可重叠。',
+    '本日详情页已检查 **'+c.pages+' / '+c.targets+'**，还有 '+c.pending+' 页未检查。本轮实际请求 '+c.issued+' 页，包含复查。原站拒绝或限流 '+c.restricted+' 页，未转交第三方。',
+    '含同日缓存，原站可读 '+c.readable+' / '+c.pages+' 页，其中 '+c.nativeCNY+' 页列出人民币价且未发现冲突、'+c.nativeFeatures+' 页有功能线索、'+c.nativeSpecs+' 页有至少四项数值线索、'+c.nativeImages+' 页有图片链接。分项可重叠。',
     '在 '+c.withFields+' 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 '+c.samePage+' 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。',
     '原厂规格表中，有 '+c.namedSpecPages+' 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 '+c.withNamedFields+' 组。',
     '图片响应头抽查通过 '+c.imageHeaders+' / '+c.imageChecked+'。只核对链接、格式和文件大小，不代表图片内容或授权已核实。',
     '标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。',''];
+  out.push('**平台验证**','',
+    '- '+providerSummary('firecrawl','Firecrawl',providers,usage,pages)+'。',
+    '- '+providerSummary('apify','Apify',providers,usage,pages)+'。','');
   if(editorial)out.push('当日收稿报告快照显示入库 '+editorial.admitted+'，可见 '+(editorial.visible??'未核')+'，距产品合计目标差 '+editorial.gap+'。'+
     (editorial.balanceGap?'按品牌还缺国货 '+editorial.balanceGap.china+'、海外 '+editorial.balanceGap.overseas+'。':'')+' [当日日报](../../inbox/reports/'+day+'.json)','');
   out.push('## 优先核实','', '| 分组 | 线索 | 首见 | 报道或目录日期 | 核查方向 |','|---|---|---|---|---|');
@@ -342,7 +364,7 @@ export function briefMarkdown(b){
     }
   }
   out.push('','## 原站与补查','',
-    'Firecrawl '+providers.firecrawl+'，今日已请求 '+(usage.firecrawl??'待查')+' 次。Apify '+providers.apify+'，今日已请求 '+(usage.apify??'待查')+' 次。按成功保存的记录，每个平台每日最多两次，每轮最多一次。','',
+    '按成功保存的记录，每个平台每日最多两次，每轮最多一次。API 响应、原网址是否匹配和新增字段分别核对。','',
     '有规格表时列出前四项，余项见[明细](product-brief.json)的 specPairs。未标参数名的数值只作线索，可能含对比机型或配件。图片链接仅供查源。','',
     '| 页面与货号 | 结果 | 原站价或目录线索 | 功能与规格摘录 | 图片 | 补查状态 |','|---|---|---|---|---|---|');
   for(const p of pages){
