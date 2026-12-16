@@ -2,38 +2,40 @@
   "schema": 1,
   "day": "2026-12-17",
   "counts": {
-    "raw": 102,
-    "groups": 86,
+    "raw": 103,
+    "groups": 87,
     "merged": 16,
-    "firstSeen": 1,
+    "firstSeen": 2,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 0,
-    "withFields": 0,
+    "samePage": 1,
+    "withFields": 1,
+    "namedSpecPages": 2,
+    "withNamedFields": 1,
     "verify": 2,
     "other": 7,
-    "undated": 5,
-    "index": 26,
-    "older": 14,
+    "undated": 2,
+    "index": 27,
+    "older": 17,
     "hold": 29,
     "covered": 3,
-    "priceConflicts": 1,
-    "pages": 8,
-    "readable": 8,
-    "nativePrice": 2,
-    "nativeCNY": 0,
-    "nativeImages": 4,
-    "imageChecked": 2,
-    "imageHeaders": 2,
+    "priceConflicts": 2,
+    "pages": 16,
+    "readable": 16,
+    "nativePrice": 4,
+    "nativeCNY": 1,
+    "nativeImages": 8,
+    "imageChecked": 3,
+    "imageHeaders": 3,
     "salesReview": 0,
-    "nativeFeatures": 5,
-    "nativeSpecs": 3,
+    "nativeFeatures": 12,
+    "nativeSpecs": 6,
     "priceHints": 0,
     "specHints": 0
   },
   "providers": {
-    "firecrawl": "按需启用",
-    "apify": "按需启用"
+    "firecrawl": "格式异常，未发送",
+    "apify": "格式异常，未发送"
   },
   "days": [
     {
@@ -91,32 +93,34 @@
     {
       "day": "2026-12-17",
       "counts": {
-        "raw": 102,
-        "groups": 86,
+        "raw": 103,
+        "groups": 87,
         "merged": 16,
-        "firstSeen": 1,
+        "firstSeen": 2,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 0,
-        "withFields": 0,
+        "samePage": 1,
+        "withFields": 1,
+        "namedSpecPages": 2,
+        "withNamedFields": 1,
         "verify": 2,
         "other": 7,
-        "undated": 5,
-        "index": 26,
-        "older": 14,
+        "undated": 2,
+        "index": 27,
+        "older": 17,
         "hold": 29,
         "covered": 3,
-        "priceConflicts": 1,
-        "pages": 8,
-        "readable": 8,
-        "nativePrice": 2,
-        "nativeCNY": 0,
-        "nativeImages": 4,
-        "imageChecked": 2,
-        "imageHeaders": 2,
+        "priceConflicts": 2,
+        "pages": 16,
+        "readable": 16,
+        "nativePrice": 4,
+        "nativeCNY": 1,
+        "nativeImages": 8,
+        "imageChecked": 3,
+        "imageHeaders": 3,
         "salesReview": 0,
-        "nativeFeatures": 5,
-        "nativeSpecs": 3,
+        "nativeFeatures": 12,
+        "nativeSpecs": 6,
         "priceHints": 0,
         "specHints": 0
       },
@@ -343,7 +347,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "variant"
+          "event": "variant",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -359,7 +364,20 @@
       ],
       "releaseDate": null,
       "queue": "other",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/042/025.htm",
+          "articleDate": "2026-12-15",
+          "event": null,
+          "prices": [
+            {
+              "value": 2999,
+              "currency": "CNY",
+              "basis": "零售价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -384,7 +402,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -416,9 +435,43 @@
               "basis": "定价"
             }
           ]
+        },
+        {
+          "url": "https://www.ithome.com/1/041/923.htm",
+          "articleDate": "2026-12-15",
+          "event": null,
+          "prices": [
+            {
+              "value": 198.8,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 178.92,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
         }
       ],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "reportedPriceConflicts": [
+        {
+          "currency": "CNY",
+          "basis": "定价",
+          "variant": null,
+          "items": [
+            {
+              "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+              "value": 179
+            },
+            {
+              "url": "https://www.ithome.com/1/041/923.htm",
+              "value": 198.8
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "fd236b948ac34d4ed369",
@@ -563,9 +616,16 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "crossCheck": {
+        "sku": "SEN0670",
+        "match": true,
+        "local": "https://www.dfrobot.com.cn/goods-4346.html",
+        "foreign": "https://www.dfrobot.com/product-3135.html",
+        "documentDate": "2026-08-20"
+      }
     },
     {
       "id": "77393cd83cc8f739ccf2",
@@ -579,20 +639,21 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-10-28"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display"
       ],
       "indexOnly": false,
-      "latestReport": null,
+      "latestReport": "2026-10-28",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -608,20 +669,48 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-11-10"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot"
       ],
       "indexOnly": false,
-      "latestReport": null,
+      "latestReport": "2026-11-10",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "5c5ce2f0bbb2ae5d19e6",
+      "model": null,
+      "firstSeen": "2026-12-17",
+      "links": [
+        {
+          "title": "小鹏IRON人形机器人亮相广州车展，公布2027年下半年全球上市时间表 - 凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBnME4zRFN1Ykg1REUzeExjTXZuXzdud1lWTlRRTHloTDdNeUduLUhITGFrallKeU1laVM0cGxvVmlJZjlVRWhuTjNRT3J0MVpuSkE?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-17",
+          "reportDate": "2026-11-27",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -932,7 +1021,20 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2771,6 +2873,11 @@
           "无线连接"
         ],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 631183
       }
     },
     {
@@ -2787,6 +2894,35 @@
         ],
         "features": [],
         "image": null
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/042/025.htm",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "极米记得 AI 眼镜 MemoMind One 中框版本发售:无摄像头设计,2999 元 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "16小时",
+          "46.6g",
+          "48.5g",
+          "30分钟",
+          "12小时",
+          "30小时"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ff619bf-cddb-45cd-ad3b-790f381d9305.png",
+        "reportedPrices": [
+          {
+            "value": 2999,
+            "currency": "CNY",
+            "basis": "零售价"
+          }
+        ]
       }
     },
     {
@@ -2817,6 +2953,37 @@
           "type": "媒体报道开售",
           "on": "2026-12-15"
         }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/041/923.htm",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手 179 元:小米智能屏显开关 2(双开四键)开售,单火、零火均可用 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "24GHz",
+          "7.9mm"
+        ],
+        "features": [
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/95ba60a3-e2f9-4faf-aa6a-3f207d5c447a.png",
+        "reportedPrices": [
+          {
+            "value": 198.8,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 178.92,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ]
       }
     },
     {
@@ -2943,6 +3110,208 @@
           "currency": "USD",
           "basis": "国际站同货号标价"
         }
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com.cn/goods-4346.html",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)-AI 人工智能-DFRobot创客商城",
+        "articleDate": null,
+        "specs": [
+          "37×37mm",
+          "3.3V",
+          "5V",
+          "0.5米",
+          "2米",
+          "2.54mm",
+          "5FPS",
+          "10FPS",
+          "3.01mm",
+          "37mm",
+          "30mm",
+          "3.2mm"
+        ],
+        "features": [
+          "动作感知"
+        ],
+        "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
+        "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
+        "sku": "SEN0670",
+        "availability": "in-stock",
+        "price": {
+          "value": 169,
+          "currency": "CNY",
+          "basis": "商品页标价"
+        },
+        "specPairs": [
+          {
+            "label": "手部关键点",
+            "value": "21个关键点"
+          },
+          {
+            "label": "人体骨架关键点",
+            "value": "17个关键点"
+          },
+          {
+            "label": "固定手势识别类型",
+            "value": "13个固定手势"
+          },
+          {
+            "label": "手势有效识别距离",
+            "value": "良好光照条件下 0.1-1m，建议0.5m"
+          },
+          {
+            "label": "姿势有效识别距离",
+            "value": "良好光照条件下 2m-4m，建议2m"
+          },
+          {
+            "label": "手势识别帧率",
+            "value": "约 5 FPS"
+          },
+          {
+            "label": "骨架识别帧率",
+            "value": "约 10 FPS"
+          },
+          {
+            "label": "供电电压",
+            "value": "3.3V-5V"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com/product-3135.html",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "AI Pose Gesture Detection Sensor with Custom Learning - DFRobot",
+        "model": "Gravity: AI Pose & Gesture Recognition Sensor with Custom Learning (I2C / UART)",
+        "sku": "SEN0670",
+        "articleDate": null,
+        "features": [
+          "动作感知"
+        ],
+        "specs": [],
+        "specPairs": [
+          {
+            "label": "Hand Keypoints",
+            "value": "21 keypoints"
+          },
+          {
+            "label": "Human Skeleton Keypoints",
+            "value": "17 keypoints"
+          },
+          {
+            "label": "Fixed Gesture Types",
+            "value": "13 fixed gestures"
+          },
+          {
+            "label": "Custom Gesture Capacity",
+            "value": "Up to 8, deletable and re-learnable"
+          },
+          {
+            "label": "Custom Pose Capacity",
+            "value": "Up to 8, deletable and re-learnable"
+          },
+          {
+            "label": "Supply Voltage",
+            "value": "3.3V–5V"
+          },
+          {
+            "label": "Operating Current",
+            "value": "Typical 40mA@3.3V"
+          },
+          {
+            "label": "Communication",
+            "value": "I2C / UART"
+          }
+        ],
+        "image": null,
+        "market": "国际站",
+        "price": {
+          "value": 29.9,
+          "currency": "USD",
+          "basis": "国际站同货号标价"
+        },
+        "documentDate": "2026-08-20"
+      }
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Echo Show 16: smart display with Fire TV, night vision camera",
+        "articleDate": "2026-10-28",
+        "specs": [],
+        "features": [
+          "多传感器融合",
+          "无线连接"
+        ],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ring announces Ring Robotics, ushering in a new era of security",
+        "articleDate": "2026-11-10",
+        "specs": [],
+        "features": [
+          "无线连接"
+        ],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi 智能音箱 2 Pro立即购买-小米商城",
+        "model": "Xiaomi 智能音箱 2 Pro",
+        "productId": "26029",
+        "specs": [],
+        "features": [],
+        "image": null,
+        "articleDate": null
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W",
+          "20W",
+          "10W",
+          "150W",
+          "800mAh"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
       }
     }
   ]
