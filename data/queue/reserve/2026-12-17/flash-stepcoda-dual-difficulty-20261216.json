@@ -1,0 +1,28 @@
+{
+  "id": "flash-stepcoda-dual-difficulty-20261216",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-16",
+  "source": "dev0x42（StepCoda）",
+  "sourceUrl": "https://github.com/dev0x42/StepCoda/releases/tag/v0.5.0",
+  "eventSourceUrl": "https://github.com/dev0x42/StepCoda/releases/tag/v0.5.0",
+  "verifiedSources": [
+    "https://github.com/dev0x42/StepCoda/releases/tag/v0.5.0",
+    "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/README.md",
+    "https://dev0x42.github.io/StepCoda/",
+    "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/docs/guide.md",
+    "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/docs/difficulty.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/docs/screenshots/editor.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/LICENSE",
+  "imageCredit": "© 2026 DDR Song Creator contributors、© 2026 StepCoda contributors，MIT 许可。StepCoda v0.5.0 文档沿用的原创示例曲 Signal Relay 九级谱面编辑器截图。",
+  "title": "StepCoda 公开演示舞步编排软件，同一段舞步可对照两套难度评分",
+  "eventName": "StepCoda v0.5.0 双难度谱面生成与对照技术演示",
+  "lead": "12 月 16 日，开发者 dev0x42 公开了 StepCoda 的双难度交互演示。用内置乐曲就能查看同一套舞步在十分制和十九分制下各有多难，也能按新难度重排舞步。",
+  "content": "打开示例曲《Signal Relay》，直接播放会看到四套手工编排的舞步。要试自动编排，先选“Generate demo steps”，再打开节拍和舞步设置，把难度标尺从 Classic 切到 Modern。默认选中的等级会从 7、8、9、10 变为 10、11、13、15。\n\n两边都有 10 级，但换标尺后重新生成，箭头排列也会改变。预览时可以在这段 16 秒的音乐里切换等级，比较同一小节要踩哪些方向。不合适就选“Restore previous”，恢复原来的谱面和节拍设置。如果只想知道原谱换个标准能评几级，直接看难度面板里的两项估值即可，无需重排。\n\n演示可在浏览器中打开，也可下载单个网页文件，用桌面版 Chrome 离线运行。开发者提醒，现代标尺的 1、18 和 19 级估值仍有较大不确定性，慢歌实际踩起来可能比目标等级容易。",
+  "insight": "比较两套评分时，先固定舞步，再看估值。若同时重新生成谱面，就很难分清难度差异来自评分标准，还是来自新排的跳步。"
+}
