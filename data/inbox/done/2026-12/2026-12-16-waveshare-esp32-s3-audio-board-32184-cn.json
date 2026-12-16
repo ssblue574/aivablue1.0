@@ -1,0 +1,159 @@
+{
+  "id": "waveshare-esp32-s3-audio-board-32184-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-AUDIO-Board 带电池版",
+  "title": "音乐还在响，怎样让自制音箱听见你叫它？",
+  "gist": "微雪这块带双麦克风的开发板有了新的社区固件。接入 Home Assistant 后，播放音乐时也能用唤醒词提问，计时器响时可以直接说 Stop。需要自己刷机和配置语音服务。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-AUDIO-Board",
+  "category": "智能家居 · 语音交互开发板",
+  "price": {
+    "value": 98.98,
+    "currency": "CNY",
+    "type": "微雪中国商城带电池版在售价"
+  },
+  "source": "微雪电子 Waveshare、ESPHome 第三方项目发布说明",
+  "occurredAt": "2026-11-22",
+  "occurredAtBasis": "北京时间 11 月 22 日，独立开发者为这块板发布 ESPHome 社区固件 v1.3.0 正式版，加入播放中语音唤醒和打断播报功能。日期对应第三方固件的功能更新，硬件此前已上市。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-AUDIO-Board.htm",
+  "smartFeature": "双麦克风阵列支持语音识别，配合社区固件可在播放音乐时检测唤醒词。",
+  "smartSourceUrl": "https://docs.waveshare.net/ESP32-S3-AUDIO-Board/",
+  "chinaPrice": {
+    "value": 98.98,
+    "currency": "CNY",
+    "checkedOn": "2026-12-16",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪电子中国商城 · 带电池款 32184",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-AUDIO-Board.htm",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Waveshare 国际商城 · Battery Included 32184",
+      "url": "https://www.waveshare.com/esp32-s3-audio-board.htm?sku=32184",
+      "market": "国际"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-AUDIO-Board.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-AUDIO-Board/",
+    "https://github.com/MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va/releases/tag/v1.3.0",
+    "https://raw.githubusercontent.com/MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va/6e3f41836f154c5d0ae77635a56d1dc7f500390a/README.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-audio-board.htm?sku=32184"
+  ],
+  "risk": "需要已有的 Home Assistant 和自行刷写的社区固件。语音识别服务、联网方式和中文表现取决于自己的配置。",
+  "gap": "尚无这套固件在嘈杂中文家庭环境中的独立唤醒率测试。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-AUDIO-Board/c9307caaa05b5f9cfe42471e4936facbb93d23d4/docs/images/esp32-s3-audio-board.jpg",
+  "imageCredit": "Waveshare 微雪电子，同型号开发板原厂文档配图，Apache 2.0 许可，缩放转为 WebP。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-AUDIO-Board/c9307caaa05b5f9cfe42471e4936facbb93d23d4/LICENSE",
+  "features": [
+    "用板上喇叭的回传信号抵消回声，播放音乐时也能语音唤醒",
+    "用英文 Stop 结束语音回复、家庭广播或计时器响铃",
+    "可通过 Home Assistant 设置灯环颜色，按家里的配置接入语音服务"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "32184"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3R8 双核，最高 240 MHz"
+    },
+    {
+      "label": "存储",
+      "value": "8 MB PSRAM、16 MB Flash"
+    },
+    {
+      "label": "拾音",
+      "value": "双麦克风阵列、ES7210"
+    },
+    {
+      "label": "灯环",
+      "value": "7 颗 RGB 灯"
+    },
+    {
+      "label": "无线",
+      "value": "2.4 GHz Wi-Fi、蓝牙 5 LE"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 智能家居",
+    "opening": "厨房里放着歌，手上还沾着面粉，突然想加个三分钟的计时器。这时候，自制音箱能不能听见你，比音量有多大更重要。",
+    "chapters": [
+      {
+        "kicker": "01｜打断",
+        "title": "放歌和报时，喊法不一样",
+        "body": "假如家里的音箱正在放歌，你想问刚才设的计时器还剩多久，可以先说唤醒词，再开口问。要是计时器已经响了，想让它安静下来，直接说英文 Stop 就行。微雪这块音频开发板的新玩法来自十一月发布的社区固件。开发者把两种指令分得很清楚。唤醒词用来发起下一轮对话，短促的停止口令只在回复、广播和闹铃播放时生效。听歌时想切歌或者暂停，单独说这个词没有用。",
+        "facts": [
+          {
+            "label": "社区固件",
+            "value": "v1.3.0 正式版"
+          },
+          {
+            "label": "停止口令",
+            "value": "Stop"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜拾音",
+        "title": "让音箱记住自己刚刚放了什么",
+        "body": "音箱的喇叭离麦克风很近。你在厨房另一头说话，麦克风收到的声音里，很可能伴奏比人声更突出。开发者在这块板上取了一路送回来的播放信号，让它和麦克风采集的声音按相同节奏到达。这样，回声消除程序就有了一份参照，可以估算刚才那段音乐经过房间反射后混进来多少，再从拾音中扣掉相应的部分。板上有两颗麦克风，这个版本默认选其中一颗参与运算。",
+        "facts": [
+          {
+            "label": "参照信号",
+            "value": "ES7210 第三路输入"
+          },
+          {
+            "label": "采样率",
+            "value": "16 kHz"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜搭建",
+        "title": "先看看家里有没有能接话的主机",
+        "body": "拿到板子，先确认家里的 Home Assistant 已经能完成一次语音问答。板子负责听唤醒词和播放声音，听写、理解问题和合成回复要靠家里配置的服务。首次安装得用数据线把固件写进去，还要给它配好无线网络。早就用过这套方案的人也要留意编译工具版本，旧版缺少这次接收多路声音所需的驱动功能。如果希望语音留在家中，还得逐项检查听写和合成服务究竟跑在哪里。",
+        "facts": [
+          {
+            "label": "编译要求",
+            "value": "ESPHome 2026.11.0 及以上"
+          },
+          {
+            "label": "首次写入",
+            "value": "USB 数据线"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "98.98 元能买到什么",
+        "body": "微雪中国商城给带电池款标价 98.98 元。购买时认准货号 32184，旁边还有一款不带电池的版本。两者的差价不能当成整套家庭语音系统的成本，家里没有常开主机的话，还要把这笔开支算进去。已经搭好系统、想给书房或厨房加个语音入口的人，可以先在平常听歌的音量下试几次唤醒，再试一次油烟机开着时的效果。回声消除能参考音箱自己的声音，遇到其他电器的噪声仍要实际试。",
+        "facts": [
+          {
+            "label": "大陆标价",
+            "value": "98.98 元"
+          },
+          {
+            "label": "选购货号",
+            "value": "32184"
+          }
+        ]
+      }
+    ]
+  }
+}
