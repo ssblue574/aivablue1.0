@@ -29,70 +29,107 @@ export function merchantLinks(source,body){
 
 // The JSON-LD offer, canonical URL, visible model, main prices and working
 // add-to-cart control must agree. A sidebar offer or selected variant is unsafe.
-export function djiOffer(url,html){
+export function djiOffer(url,html,fail=()=>{}){
   const slug=url.match(/^https:\/\/store\.dji\.com\/cn\/product\/([a-z0-9-]+)$/)?.[1];
-  if(!slug||!activeModel.test(slug))return;
+  if(!slug||!activeModel.test(slug))return fail('型号地址不符');
   const raw=html.replace(/<!--[\s\S]*?-->|<(?:template|noscript)\b[^>]*>[\s\S]*?<\/(?:template|noscript)>/gi,' ');
   const blocks=[...raw.matchAll(/<script\b[^>]{0,500}\stype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-  if(blocks.length!==1||blocks[0][1].length>65536)return;
+  if(blocks.length!==1||blocks[0][1].length>65536)return fail('结构化报价缺失或不唯一');
   let item;
-  try { item=JSON.parse(blocks[0][1]); } catch {return}
+  try { item=JSON.parse(blocks[0][1]); } catch {return fail('结构化报价无法解析')}
   const offer=item?.offers;
   if(!/^https:\/\/schema\.org\/?$/.test(item?.['@context'])||item['@type']!=='Product'||item.url!==url||
-    item.brand?.['@type']!=='Brand'||item.brand.name!=='DJI'||!safeTitle(item.name)||!/^DJI (?:ROMO |Mic\b)/.test(item.name)||
-    offer?.['@type']!=='Offer'||offer.url!==url||offer.availability!=='https://schema.org/InStock'||
-    offer.priceCurrency!=='CNY'||!/^[1-9]\d{0,6}(?:\.\d{1,2})?$/.test(String(offer.price)))return;
+    item.brand?.['@type']!=='Brand'||item.brand.name!=='DJI'||!safeTitle(item.name)||!/^DJI (?:ROMO |Mic\b)/.test(item.name))return fail('型号或品牌不符');
+  if(offer?.['@type']!=='Offer'||offer.url!==url||offer.availability!=='https://schema.org/InStock')return fail('未确认现货');
+  if(offer.priceCurrency!=='CNY'||!/^[1-9]\d{0,6}(?:\.\d{1,2})?$/.test(String(offer.price)))return fail('币种或价格不符');
   const key=s=>s.toLowerCase().replace(/[\s-]/g,'');
   const family=slug.replace(/-water-(?:tank|station|connection)-version$/,'');
   const model=item.name.split(/[（(]/)[0].replace(/扫拖机器人$/,'');
-  if(key(family)!==key(model)||slug.endsWith('water-tank-version')&&!item.name.includes('水箱版'))return;
+  if(key(family)!==key(model)||slug.endsWith('water-tank-version')&&!item.name.includes('水箱版'))return fail('主型号或版本不符');
   const visible=strip(raw);
   const titles=[...visible.matchAll(/<h1\b[^>]*>([\s\S]{1,300}?)<\/h1>/gi)];
   const canon=[...visible.matchAll(/<link\b[^>]*\srel=["']canonical["'][^>]*>/gi)];
   if(titles.length!==1||titles[0][1].trim()!==item.name||canon.length!==1||
-    canon[0][0].match(/\shref=["']([^"']+)["']/i)?.[1]!==url)return;
+    canon[0][0].match(/\shref=["']([^"']+)["']/i)?.[1]!==url)return fail('主标题或规范地址不符');
   // Alternative bundles have separate amounts later in the page.
   const main=visible.slice(titles[0].index+titles[0][0].length).split(/data-test-locator=["']eventBenefitBlock["']/i,1)[0].slice(0,850);
-  if(!/class=["'][^"']*money-wrapper/i.test(main)||/起售|预售|订金|到手价|划线价|原价|售罄|缺货|到货通知/.test(main))return;
+  if(!/class=["'][^"']*money-wrapper/i.test(main)||/起售|预售|订金|到手价|划线价|原价|售罄|缺货|到货通知/.test(main))return fail('主价不明确');
   const prices=[...main.matchAll(/<span\b[^>]{0,300}\sclass=["'][^"']*normal-price[^"']*["'][^>]*>\s*[¥￥]\s*(\d+(?:\.\d{1,2})?)\s*<\/span>/gi)];
-  if(prices.length!==1||(main.match(/[¥￥]\s*\d/g)||[]).length!==1||prices.some(m=>Number(m[1])!==Number(offer.price)))return;
+  if(prices.length!==1||(main.match(/[¥￥]\s*\d/g)||[]).length!==1||prices.some(m=>Number(m[1])!==Number(offer.price)))return fail('明示价与结构化报价不符');
   const buttons=[...visible.matchAll(/<button\b([^>]{0,800}\sid=["']gtm_(?:ShopNow|AddtoCart)["'][^>]*)>([\s\S]{0,2500}?)<\/button>/gi)];
   if(!buttons.length||buttons.some(([,attrs,body])=>/disabled|hidden/i.test(attrs)||!/>\s*加入购物车\s*</.test(body)||
-    /售罄|缺货|无货|到货通知|预售|下架/.test(body)))return;
+    /售罄|缺货|无货|到货通知|预售|下架/.test(body)))return fail('购买状态不明确');
   return {model:item.name,value:Number(offer.price)};
 }
 
-export async function collectPrices({source,urls,day,now=Date.now(),covered=new Set(),get=requestPublic,
+// Restrict diagnostics to validated catalogue URLs and fixed reason codes.
+// Never persist a redirected target, quote payload, cookie or error message.
+export async function collectPrices({source,urls,day,now=Date.now(),covered=new Set(),get=requestPublic,after,
   pause=()=>new Promise(resolve=>setTimeout(resolve,1200))}){
-  const result={checked:0,unverified:0,rows:[]};
+  const result={checked:0,unverified:0,rows:[],checks:[]};
   if(![cnMap,sportHome].includes(source))return result;
   const pool=[...new Set(urls)].filter(u=>typeof u==='string'&&!covered.has(u)&&(source===cnMap?
     activeModel.test(u.match(/^https:\/\/store\.dji\.com\/cn\/product\/([a-z0-9-]+)$/)?.[1]||''):
     /^https:\/\/www\.garmin\.com\.cn\/products\/(?:wearables|sports-recreation)\/[a-z0-9-]+\/$/.test(u))).sort();
-  const limit=3, start=Math.floor(now/7200000)*limit%Math.max(1,pool.length);
+  const limit=3,last=pool.indexOf(after);
+  const start=last<0?Math.floor(now/7200000)*limit%Math.max(1,pool.length):last+1;
   const signal=AbortSignal.timeout(45000);
-  const read=async (url,kind)=>{
-    const r=await get(url,kind,{signal});
-    if([401,403,429].includes(r.status))result.blocked=r.status;
-    if(r.url!==url||r.status!==200||!r.bytes?.length)return;
-    return r;
-  };
   for(const url of pool.slice(start).concat(pool.slice(0,start)).slice(0,limit)){
     if(signal.aborted||result.blocked)break;
     await pause();
     if(signal.aborted)break;
     result.checked++;
+    const entry={url,status:'未能核价'};
+    result.checks.push(entry);
+    const fail=reason=>{entry.status=reason};
+    const read=async (target,kind)=>{
+      const r=await get(target,kind,{signal});
+      const prefix=kind==='json'?'报价接口':'详情页';
+      if([401,403,429].includes(r.status))result.blocked=r.status;
+      if(r.status!==200)return fail(prefix+(/^[1-5]\d\d$/.test(String(r.status))?' HTTP '+r.status:'不可读'));
+      if(r.url!==target)return fail(prefix+'重定向');
+      if(!r.bytes?.length)return fail(prefix+'无正文');
+      fail(kind==='json'?'报价型号、时效或在售状态不符':'页面型号或地区不符');
+      return r;
+    };
     try{
       const r=await read(url,'feed');
-      if(!r||!/^text\/html(?:;|$)/i.test(r.headers['content-type']))continue;
+      if(!r)continue;
+      if(!/^text\/html(?:;|$)/i.test(r.headers?.['content-type'])){fail('详情页非 HTML');continue}
       const html=new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
-      if(/<title[^>]*>[^<]*(?:captcha|access denied|just a moment|安全验证)/i.test(html))continue;
-      const offer=source===cnMap?djiOffer(url,html):await readOffer(url,html,async ep=>read(ep.href,'json'),now);
-      if(!offer||!safeTitle(offer.model)||offer.observedOn&&offer.observedOn!==day)continue;
+      if(/<title[^>]*>[^<]*(?:captcha|access denied|just a moment|安全验证)/i.test(html)){
+        fail('页面要求验证');break;
+      }
+      const offer=source===cnMap?djiOffer(url,html,fail):await readOffer(url,html,async ep=>read(ep.href,'json'),now);
+      if(!offer)continue;
+      if(!safeTitle(offer.model)){fail('商品名不符');continue}
+      if(offer.observedOn&&offer.observedOn!==day){fail('非当日报价');continue}
       result.rows.push({model:offer.model,url,listedCNY:offer.value,sourceUrl:url,observedOn:day,published:null,
         indexUrl:source,...(offer.sku?{sku:offer.sku}:{}),basis:'同款官方商城在售报价'});
-    }catch{ /* An unreadable page does not inherit a previous price. */ }
+      entry.status='已核价';
+    }catch(e){
+      fail(signal.aborted||/Timeout|Abort|timed out|ETIMEDOUT/i.test(e?.name+' '+e?.message)?'请求超时':
+        /编码|响应体|decode|encoded data/i.test(e?.message)?'响应体过大或编码不符':'读取失败');
+    }
   }
   result.unverified=result.checked-result.rows.length;
   return result;
+}
+
+// Reuse only a current, in-stock domestic page checked by product-pages.
+// Never infer currency, price or availability from the matched overseas SKU.
+export function localStock(pages,day){
+  const valid=Array.isArray(pages)?pages.filter(x=>/^https:\/\/www\.dfrobot\.com\.cn\/goods-\d{2,9}\.html$/.test(x?.url)):[];
+  const unique=new Set(),duplicates=new Set(),out=[];
+  for(const p of valid){
+    const {url,native:d}=p;
+    if(unique.has(url))duplicates.add(url);
+    unique.add(url);
+    if(p.status!=='ok'||p.day!==day||!safeTitle(d?.model)||typeof d.sku!=='string'||!/^[A-Za-z0-9_-]{3,25}$/.test(d.sku)||
+      d.availability!=='in-stock'||d.conflict||p.apify?.status==='conflict'||d.price?.currency!=='CNY'||
+      d.price.basis!=='商品页标价'||typeof d.price.value!=='number'||!/^[1-9]\d{0,6}(?:\.\d{1,2})?$/.test(String(d.price.value))||
+      p.listing&&(p.listing.sku&&p.listing.sku!==d.sku||p.listing.value!=null&&p.listing.value!==d.price.value))continue;
+    out.push({model:d.model,sku:d.sku,url,listedCNY:d.price.value,sourceUrl:url,observedOn:day,published:null,basis:'同款官方商城在售报价'});
+  }
+  return out.filter(row=>!duplicates.has(row.url));
 }

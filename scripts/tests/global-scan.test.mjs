@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {merchantLinks,cnMap,djiOffer,sportHome,collectPrices} from '../merchant-prices.mjs';
+import {merchantLinks,cnMap,djiOffer,sportHome,collectPrices,localStock} from '../merchant-prices.mjs';
 import {lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
 
@@ -34,6 +34,19 @@ test('大陆核价目录只认官方栏目和同页主规格，不能用推荐�
   const res=await read();
   assert.equal(res.checked,1);assert.equal(res.rows[0].listedCNY,5999);
   assert.equal(res.rows[0].published,null);
+  assert.deepEqual(res.checks,[{url,status:'已核价'}]);
+  assert.equal((await read(200,url+'?tracking=1')).checks[0].status,'详情页重定向');
+  const probe=async sample=>collectPrices({source:cnMap,day,now,urls:[url],pause:async()=>{},
+    get:async()=>{if(sample instanceof Error)throw sample;
+      return {status:200,url,headers:{'content-type':'text/html'},bytes:Buffer.from(sample)}}});
+  for(const [value,status] of [[page.replace('InStock','OutOfStock'),'未确认现货'],
+      [page.replace('¥5999','¥4299'),'明示价与结构化报价不符'],[page.replace('加入购物车','售罄'),'购买状态不明确'],
+      [page.replaceAll('DJI ROMO P2','DJI ROMO R'),'主型号或版本不符'],
+      ['<title>Access Denied</title>','页面要求验证'],[new Error('ETIMEDOUT ?private=foo'),'请求超时'],
+      [new Error('未知 12345678'),'读取失败'],[new Error('响应体过大'),'响应体过大或编码不符']]){
+    const r=await probe(value);
+    assert.deepEqual(r.checks,[{url,status}]);assert.equal(r.rows.length,0);
+  }
   assert.equal((await read(200,url+'?coupon=1')).rows.length,0);
   assert.equal((await read(429)).blocked,429);
 });
@@ -44,7 +57,7 @@ test('运动商店核价仅走同地区公开报价，轮查可去重、限量�
   assert.deepEqual(merchantLinks(sportHome,'<script>'+link+'</script>'),[]);
   const urls=[1,2,3,4,5,6,7].map(i=>url.replace('-10/','-'+i+'/'));
   const day='2026-12-16',now=Date.parse(day+'T04:00:00Z'),calls=[];
-  const sample=async(status,clock=now)=>collectPrices({source:sportHome,day,now:clock,
+  const sample=async(status,clock=now,after)=>collectPrices({source:sportHome,day,now:clock,after,
     urls:urls.concat([urls[0],'https://example.com/','https://www.garmin.com.cn/products/test/x/']),
     pause:async()=>{},covered:new Set([urls[0]]),get:async u=>{calls.push(u);return {status,url:u}}});
   assert.equal((await sample(403)).checked,1);
@@ -54,6 +67,29 @@ test('运动商店核价仅走同地区公开报价，轮查可去重、限量�
   assert.equal(new Set([...first,...calls.slice(-3)]).size,6);
   assert.ok(calls.every(u=>urls.includes(u)&&u!==urls[0]));
   assert.equal(next.rows.length,0);assert.equal(next.unverified,3);
+  assert.equal(next.checks.length,3);assert.equal(next.checks[0].status,'详情页 HTTP 404');
+  const again=await sample(404,now,first.at(-1));
+  assert.deepEqual(again.checks,next.checks);
+  assert.deepEqual((await sample(404,now,'https://untrusted.test/')).checks.map(x=>x.url),first);
+  const stopped=await sample(429,now);
+  assert.equal(stopped.checks.length,1);
+  assert.equal(stopped.checks[0].status,'详情页 HTTP 429');
+});
+
+test('不重复抓取创客商城。仅合并当天、唯一且明确有货的同货号官方标价',()=>{
+  const day='2026-12-16',url='https://www.dfrobot.com.cn/goods-123.html';
+  const price={value:169,currency:'CNY',basis:'商品页标价'};
+  const native={price,sku:'SEN0001',availability:'in-stock',model:'Gravity: 智能姿势传感器'};
+  const p={url,day,status:'ok',native};
+  assert.deepEqual(localStock([p],day),[{url,model:native.model,sku:native.sku,listedCNY:169,sourceUrl:url,
+    observedOn:day,published:null,basis:'同款官方商城在售报价'}]);
+  for(const changes of [{availability:'unverified'},{availability:'out-of-stock'},{sku:undefined},{conflict:true},
+      {price:{...price,currency:'USD'}},{price:{...price,basis:'折算'}},{price:{...price,value:1.763}}])
+    assert.deepEqual(localStock([{...p,native:{...native,...changes}}],day),[]);
+  for(const row of [{day:'2026-12-15'},{listing:{sku:'SEN0002'}},{listing:{value:99}},
+      {status:'fail'},{apify:{status:'conflict'}},{url:url+'?x=1'},{url:url.replace('.cn','')}])
+    assert.deepEqual(localStock([{...p,...row}],day),[]);
+  assert.deepEqual(localStock([p,{...p,status:'fail'}],day),[]);
 });
 
 test('品牌订阅源只接收原站硬件，必须有 published，单货号价格不受摘要或多规格报价影响',()=>{
