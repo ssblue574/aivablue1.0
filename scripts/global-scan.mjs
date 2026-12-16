@@ -186,6 +186,7 @@ export function mainlandOffers(body,base){
 // catalogue prices enter the queue. Other publishers can redirect to feed hosts.
 export function sourceProblem(body,requested,final,mode){
   const start=new URL(requested),end=new URL(final);
+  if(start.href==='https://www.huaweicloud.com/news.html'&&start.href!==end.href)return 'unexpected-destination';
   if(start.origin==='https://www.lg.com'&&start.pathname.startsWith('/global/newsroom/')&&
       (start.origin!==end.origin||!end.pathname.startsWith('/global/newsroom/')))return 'unexpected-destination';
   if(start.hostname==='www.techradar.com'&&start.pathname==='/feeds.xml'&&
@@ -226,12 +227,28 @@ export function parseSource(body,base,mode){
       const title=part.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'';
       const link=part.match(/<link\b[^>]*>\s*(?:<!\[CDATA\[)?(https?:\/\/[^<\s\]]+)/i)?.[1]||
         [...part.matchAll(/<link\b[^>]*>/gi)].map(x=>x[0]).find(x=>!/rel=["'](?:self|enclosure)/i.test(x))?.match(/href=["']([^"']+)/i)?.[1];
-      if(link)add(title,link,part.match(/<(?:pubDate|published|updated|dc:date)\b[^>]*>([^<]+)/i)?.[1]);
+      // Atom's updated stamp can precede published in the document.
+      const stamp=part.match(/<(?:pubDate|published|dc:date)\b[^>]*>([^<]+)/i)?.[1]||
+        part.match(/<updated\b[^>]*>([^<]+)/i)?.[1];
+      if(link)add(title,link,stamp);
     }
   }else{
     const page=body.replace(/<(script|style|nav|footer|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
     if(new URL(base).origin==='https://www.lg.com'&&new URL(base).pathname.startsWith('/global/newsroom/')){
       lgNews(page,add);
+      return [...found.values()];
+    }
+    if(base==='https://www.huaweicloud.com/news.html'){
+      for(const a of page.matchAll(/<a\b[^>]*\bhref=["'](https:\/\/www\.huaweicloud\.com\/news\/(20\d\d)\/\d{12,20}\.html)["'][^>]*>([\s\S]{1,5500}?)<\/a>/gi)){
+        const title=html(a[3].match(/<h3\b[^>]*>([\s\S]{1,240}?)<\/h3>/i)?.[1]||'');
+        const label=html(a[3]);
+        const parts=label.match(/(\d{1,2})\s+(\d{1,2})月\s+(20\d\d)\s+\3\s*\/\s*0?(\d{1,2})\s*\/\s*0?(\d{1,2})\b/);
+        if(!title||!parts||parts[3]!==a[2]||+parts[1]!==+parts[5]||+parts[2]!==+parts[4])continue;
+        const iso=parts[3]+'-'+parts[2].padStart(2,'0')+'-'+parts[1].padStart(2,'0');
+        if(date(iso)!==iso)continue;
+        const model=label.match(/(?:硬件|产品|终端)\s*“([^”]{2,26})”\s*(?:在.{0,15})?(?:亮相|发布|开售)/)?.[1];
+        add(model&&!title.includes(model)?title+' · “'+model+'”':title,a[1],iso);
+      }
       return [...found.values()];
     }
     if(new URL(base).hostname==='newsroom.snap.com'){

@@ -131,6 +131,54 @@ test('无密钥不调用，后续接入只填缺口，不重复计数，不把�
   assert.equal(tomorrow.counts.priceHints,0);
 });
 
+test('通用工作站、转接板及世界模型保留原始链接，不进入硬件优先核查',()=>{
+  const examples=['MINIX Launches ER949-AI Ultra Mini Workstation with Integrated Hardware Monitoring Display',
+    'Raspberry Pi Smart Display Module - CM5转英特尔SDM适配板','机器人世界模型 3.2 发布'];
+  const grouped=groupProducts(examples.map((title,i)=>({title,url:story+'-'+i,firstSeen:day,published:day})),day);
+  assert.ok(grouped.every(g=>g.queue==='hold'&&g.targets.length===0));
+});
+
+test('同一发布的新闻和原厂报道归在一起，厂商原文的事件类型不自动计首发',async()=>{
+  const press='https://www.huaweicloud.com/news/2026/20261215104146222.html';
+  const content='<title>华为云与元汐发布 AI 硬件方案</title><div class="news-detail-date"><span>2026-12-15</span></div>'+
+    '[中国，上海，2026年12月15日] 今天，华为云与元汐联合发布多场景交互AI硬件解决方案，首款AI硬件“元力星星”在发布会上亮相。';
+  const rows=[{url:story,title:'华为云联手任意门、元汐发布 AI 硬件方案，首款终端“元力星星”亮相'},
+    {url:press,title:'华为云携手任意门、元汐发布多场景交互AI硬件解决方案 · “元力星星”'}].map(x=>({...x,firstSeen:day,published:'2026-12-15'}));
+  const b=await productBrief({day,rows,get:async u=>response(u,200,content)});
+  assert.equal(b.groups.length,1);
+  assert.equal(b.groups[0].links[0].url,press);
+  assert.equal(b.groups[0].releaseDate,null);
+  assert.deepEqual(b.groups[0].evidence[0].event,{type:'厂商宣布亮相',on:'2026-12-15'});
+  assert.match(briefMarkdown(b),/厂商宣布亮相/);
+});
+
+test('发售历史与实时价格分开，首发优惠、建议零售价和境外预售不充当在售价',async()=>{
+  const original='<title>产品历史价格</title><span id="pubtime_baidu">2026/11/23 19:04:06</span>'+
+    '来酷行者 ONE 穿戴设备 将于 11 月 28 日发售，定价为 7999 元，首发价 6999 元。';
+  const a=await nativeFields(story,original);
+  assert.equal(a.articleDate,'2026-11-23');
+  assert.deepEqual(a.reportedPrices.map(p=>[p.basis,p.value]),[['定价',7999],['首发价',6999]]);
+  assert.equal(a.price,undefined);
+  const geo='https://geoshake.org/geoshake-t1-pro';
+  const item={'@type':'Product',brand:{name:'GeoShake'},name:'GeoShake T1 Pro',offers:{
+    '@type':'Offer',url:geo,priceCurrency:'USD',availability:'https://schema.org/PreOrder',price:'299.00'}};
+  const markup=p=>'<title>GeoShake T1 Pro</title><script type="application/ld+json">'+JSON.stringify({'@graph':[p]})+
+    '</script>Pre-order for $299 . Regular price $499. Ships from mid-January 2027.';
+  const g=await nativeFields(geo,markup(item));
+  assert.equal(g.price,undefined);
+  assert.deepEqual(g.reportedPrices.map(p=>[p.currency,p.value]),[['USD',299],['USD',499]]);
+  assert.equal((await nativeFields(geo,markup({...item,name:'GeoShake T1'}))),undefined);
+});
+
+test('相邻关联商品与组合价不污染当前 SKU 报价',()=>{
+  const model='Raspberry Pi Smart Display Module',url='https://www.waveshare.net/shop/Raspberry-Pi-Smart-Display-Module.htm';
+  const p={url,native:{model,title:model,sku:'35984',specs:[]}};
+  const reply=apify(url);
+  reply.metadata.title=model;
+  reply.markdown=model+' 价格 ¥228_.00_ 型号 '+model+' SKU 35984 品牌 Raspberry Pi 关联商品 价格 ¥39.39 组合价 ¥230.28';
+  assert.deepEqual(supplement('apify',p,reply),{status:'review',prices:[228],currency:'CNY'});
+});
+
 test('服务错误保持原站可读，按次计入配额，每轮各一次、每日各二次，限流后当日停用',async()=>{
   let calls=0,previous={};
   const post=async(endpoint)=>{
@@ -147,6 +195,50 @@ test('服务错误保持原站可读，按次计入配额，每轮各一次、�
   assert.equal(calls,3);
   assert.equal(previous.counts.readable,3);
   assert.doesNotMatch(JSON.stringify(previous),/do not persist/);
+});
+
+test('官方两个版本的建议零售价各归其型，商城报价与目录冲突不计清晰人民币价',async()=>{
+  const u='https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/';
+  const html='<title>Edge Explore 3 系列</title>Edge Explore 3 GPS 智能碳骑迹码表官方建议零售价 3,190 元，Edge Explore 3 Plus GPS 智能碳骑迹码表官方建议零售价 3,990 元。';
+  const n=await nativeFields(u,html);
+  assert.deepEqual(n.reportedPrices.map(x=>[x.variant,x.value]),[['Edge Explore 3',3190],['Edge Explore 3 Plus',3990]]);
+  const detail='<title>FP01 传感器</title><h1>FP01 传感器</h1><meta property="og:image" content="https://ws.dfrobot.com.cn/FP01.jpg">'+
+    '<font id="ECS_SHOPPRICE">￥129.00 </font><div>货号</div><div class="content2">SEN0736</div>'+
+    '<p>用户评价 简介 人脸识别 3.3V 240ms -20°C 浏览历史 24小时</p>';
+  const item={url:df,title:'FP01 传感器',firstSeen:day};
+  const b=await productBrief({day,rows:[item],offers:[{url:df,listedCNY:199,observedOn:day,sourceUrl:'https://www.dfrobot.com.cn/'}],
+    get:async()=>response(df,200,detail)});
+  assert.equal(b.counts.nativePrice,0);
+  assert.equal(b.counts.nativeCNY,0);
+  assert.equal(b.counts.nativeFeatures,1);
+  assert.equal(b.counts.nativeImages,1);
+  const md=briefMarkdown(b);
+  for(const line of ['SEN0736','人脸识别','240ms','型号或价格冲突','[查源](<https://ws.dfrobot.com.cn/FP01.jpg>)'])assert.ok(md.includes(line),line);
+  assert.doesNotMatch(md,/!\[|24小时|CNY 129/);
+});
+
+test('SKU 必须出现在本体区域，不能拿同前缀货号或配件货号过关',()=>{
+  const reply=apify();
+  reply.markdown=reply.markdown.replace('QY21Y06862','QY21Y068621')+' 关联商品 QY21Y06862';
+  assert.equal(supplement('apify',page,reply).status,'sku-unconfirmed');
+});
+
+test('并行抓取时同域最多两页，当日暂停不会因旧页面离开队列而失效',async()=>{
+  const many=[1,2,3,4].map(i=>({...rows[0],title:'设备 '+i,url:'https://item.lenovo.com.cn/product/105903'+i+'.html'}));
+  let hits=0,calls=0;
+  const input={keys,get:async u=>{hits++;return response(u)},pause:async()=>new Promise(r=>setTimeout(r,15)),
+    post:async()=>{calls++;return Response.json({}, {status:402})}};
+  const previous=await productBrief({day,rows:many,...input});
+  assert.equal(hits,2);
+  assert.equal(calls,2);
+  const empty=await productBrief({day,rows:[],previous,...input});
+  const after=await productBrief({day,rows,previous:empty,...input});
+  assert.equal(calls,2);
+  assert.equal(after.providers.firecrawl,'当日暂停');
+  assert.equal(after.providers.apify,'当日暂停');
+  const damaged=await productBrief({day,rows,previous:{day,schema:1,days:[{day}]},...input});
+  assert.equal(calls,2);
+  assert.equal(damaged.providers.firecrawl,'用量待查');
 });
 
 test('临时错误下次有限重试，成功后同日不重复；两天内不复用昨天的价格',async()=>{

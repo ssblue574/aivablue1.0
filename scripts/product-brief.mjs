@@ -1,6 +1,6 @@
 // Research queue only. Dates, prices and images here never confer admission.
 import {createHash} from 'node:crypto';
-import {inspectPages,productTarget} from './product-pages.mjs';
+import {inspectPages,productTarget,shopForArticle} from './product-pages.mjs';
 
 const DAY=86400000;
 const digest=value=>createHash('sha256').update(value).digest('hex').slice(0,20);
@@ -15,9 +15,13 @@ const variants=/\b(?:pro|max|plus|mini|lite|ultra|se|gen\s*\d+)\b|[+]|升级版|
 function identity(row){
   const s=cleanTitle(row);
   // Model families are hints. Do not propagate prices or SKU across markets.
+  if(/华为云/.test(s)&&/元汐/.test(s)&&/[“"]元力星星[”"]/.test(s)&&!/元力星星[”"]?\s*(?:pro|plus|二代|[2-9])/.test(s))
+    return ['yuanxi:star','元力星星'];
+  if(/^geoshake t1 pro earthquake monitoring sensor\b/i.test(s)&&row.via!=='index'&&
+    row.url.startsWith('https://www.cnx-software.com/'))return ['geoshake:t1-pro','GeoShake T1 Pro',['https://geoshake.org/geoshake-t1-pro']];
   if(!variants.test(s)){
     if(/来酷|lecoo/.test(s)&&/外骨骼|助行/.test(s)&&/行者\s*one(?![a-z0-9])/i.test(s))
-      return ['lecoo:walker-one','来酷 行者 ONE','https://item.lenovo.com.cn/product/1059036.html'];
+      return ['lecoo:walker-one','来酷 行者 ONE',['https://item.lenovo.com.cn/product/1059036.html']];
     if(['https://www.dfrobot.com.cn/goods-4379.html','https://www.switch-science.com/products/11505'].includes(row.url)&&
       /fp01(?![a-z0-9])/.test(s))return ['dfrobot:sen0736','DFRobot FP01 · SEN0736'];
   }
@@ -44,7 +48,7 @@ function future(title,published){
 export function productEvent(row){
   const s=cleanTitle(row);
   if(future(s,row.published)||/即将|将于|预告|明日|明天|计划发布|予定|予告|\b(?:will launch|set to launch|coming soon|upcoming|teases?)\b/.test(s))return 'preview';
-  if(/^首发[|｜]|涨停|港股|创业板|(?:公司|企业).{0,6}上市|财报|招股|融资|股价|(?:a|A)\s*股|对话|访谈|专访|还值|行业交付|[?？]$|出展|成果発表会|论坛|机箱|镁合金外骨骼|デモを|公開デモ|モデル更新|调度大脑|\b(?:control models|datasets?|ai models?|software|course|tutorial|interview|stock|funding)\b/i.test(s))return 'context';
+  if(/^首发[|｜]|适配板|世界模型|技术适配|\b(?:workstations?|mini pcs?|desktop computers?|on-device model)\b|涨停|港股|创业板|(?:公司|企业).{0,6}上市|财报|招股|融资|股价|(?:a|A)\s*股|对话|访谈|专访|还值|行业交付|[?？]$|出展|成果発表会|论坛|机箱|镁合金外骨骼|デモを|公開デモ|モデル更新|调度大脑|\b(?:control models|datasets?|ai models?|software|course|tutorial|interview|stock|funding)\b/i.test(s))return 'context';
   if(/固件|功能更新|新增功能|系统升级|\b(?:firmware|updates?|upgrade)\b/.test(s))return 'update';
   if(/预售|预订|预定|予約|\bpre-?order/.test(s))return 'preorder';
   if(/开售|发售|上市|発売|到货|\b(?:on sale|now available|ships?)\b/.test(s))return 'sale';
@@ -56,7 +60,7 @@ export function groupProducts(rows,day){
   const byKey=new Map();
   for(const row of rows){
     if(!row.url||!row.title||!dayOf(row.firstSeen)||row.firstSeen>day)continue;
-    const [key,model,official]=identity(row);
+    const [key,model,verifiedLinks=[]]=identity(row);
     const id=digest(key);
     let group=byKey.get(id);
     if(!group){group={id,model,firstSeen:row.firstSeen,links:[],targets:[]};byKey.set(id,group)}
@@ -64,16 +68,22 @@ export function groupProducts(rows,day){
     if(row.firstSeen<group.firstSeen)group.firstSeen=row.firstSeen;
     group.links.push({title:short(row.title),url:row.url,source:short(row.source),index:row.via==='index',
       firstSeen:row.firstSeen,reportDate:dayOf(row.published),event:productEvent(row)});
-    const target=official||(row.via!=='index'?productTarget(row.url):null);
-    if(target&&!group.targets.includes(target))group.targets.push(target);
+    const direct=row.via==='index'?null:productTarget(row.url);
+    for(const url of [direct,shopForArticle(direct),...verifiedLinks]){
+      if(url&&productTarget(url)===url&&!group.targets.includes(url))group.targets.push(url);
+    }
   }
   const groups=[...byKey.values()];
   for(const g of groups){
-    g.links.sort((a,b)=>Number(a.index)-Number(b.index)||(b.reportDate||'').localeCompare(a.reportDate||'')||a.url.localeCompare(b.url));
+    const firstParty=x=>x.url.startsWith('https://www.huaweicloud.com/news/');
+    g.links.sort((a,b)=>Number(a.index)-Number(b.index)||Number(firstParty(b))-Number(firstParty(a))||
+      (b.reportDate||'').localeCompare(a.reportDate||'')||a.url.localeCompare(b.url));
     const eligible=g.links.filter(x=>!x.index&&!['preview','context'].includes(x.event));
     g.indexOnly=g.links.every(x=>x.index);
     g.latestReport=eligible.map(x=>x.reportDate).filter(Boolean).sort().at(-1)||null;
     g.headlineCNY=unique(g.links.flatMap(x=>[...x.title.matchAll(/(?<![\d.])(\d{2,7}(?:\.\d{1,2})?)\s*元(?!起)/g)].map(m=>Number(m[1])))).sort((a,b)=>a-b);
+    if(g.model==='来酷 行者 ONE'&&g.headlineCNY.length>1)
+      g.targets=unique([...g.targets,'https://www.ithome.com/1/031/160.htm','https://www.ithome.com/1/034/015.htm']);
     g.eventHints=unique(g.links.map(x=>x.event));
     g.releaseDate=null;
     const fresh=g.latestReport&&g.latestReport<=day&&Date.parse(day)-Date.parse(g.latestReport)<=2*DAY;
@@ -99,6 +109,11 @@ export async function productBrief({day,rows,offers=[],previous={},report={},...
       const stamp=pages.find(p=>p.url===link.url)?.native?.articleDate;
       if(stamp)link.originalReportDate=stamp;
     }
+    const related=pages.filter(p=>g.targets.includes(p.url)&&p.status==='ok');
+    g.evidence=related.filter(p=>p.native.eventHint||p.native.reportedPrices).map(p=>({
+      url:p.url,articleDate:p.native.articleDate||g.links.find(x=>x.url===p.url)?.reportDate||null,
+      event:p.native.eventHint||null,prices:p.native.reportedPrices||[]}));
+    g.unverifiedPrices=related.filter(p=>p.native.conflict||p.apify?.status==='conflict').map(p=>p.url);
     const dates=g.links.filter(x=>!x.index&&!['preview','context'].includes(x.event))
       .map(x=>x.originalReportDate||x.reportDate).filter(Boolean);
     if(dates.length){
@@ -108,14 +123,19 @@ export async function productBrief({day,rows,offers=[],previous={},report={},...
       else if(g.queue==='undated')g.queue='other';
     }
   }
-  const checked=Object.fromEntries(Object.keys(usage).map(k=>[k,pages.filter(p=>p[k]&&
-    !/^(?:paused-|request-failed|api-error)/.test(p[k].status)).map(p=>p.url)]));
+  const prior=previous.day===day?previous.days?.at(-1):null;
+  const paused=Object.keys(usage).filter(k=>providers[k]==='当日暂停');
+  const checked=Object.fromEntries(Object.keys(usage).map(k=>[k,unique([...(prior?.checked?.[k]||[]),
+    ...pages.filter(p=>p[k]&&!/^(?:paused-|request-failed|api-error)/.test(p[k].status)).map(p=>p.url)])]));
   const counts={raw:rows.length,groups:groups.length,merged:rows.length-groups.length,
     firstSeen:groups.filter(g=>g.firstSeen===day).length,reportToday:groups.filter(g=>g.latestReport===day).length,
     ...Object.fromEntries(Object.keys(categories).map(k=>[k,groups.filter(g=>g.queue===k).length])),
     priceConflicts:groups.filter(g=>g.headlineCNY.length>1).length,
     pages:pages.length,readable:pages.filter(p=>p.status==='ok').length,
-    nativePrice:pages.filter(p=>p.native?.price).length,
+    nativePrice:pages.filter(p=>p.native?.price&&!p.native.conflict).length,
+    nativeCNY:pages.filter(p=>p.native?.price?.currency==='CNY'&&!p.native.conflict).length,
+    nativeImages:pages.filter(p=>p.native?.image).length,
+    nativeFeatures:pages.filter(p=>p.native?.features?.length).length,
     nativeSpecs:pages.filter(p=>p.native?.specs?.length>=4).length,
     priceHints:pages.filter(p=>p.apify?.status==='review').length,
     specHints:pages.filter(p=>p.firecrawl?.specs?.length).length};
@@ -124,16 +144,24 @@ export async function productBrief({day,rows,offers=[],previous={},report={},...
     balanceGap:report.productDiscovery?.balanceToday?.gap||null}:null;
   // Last snapshot per Beijing day. Counts are never summed across repeated scans.
   const days=[...(previous.days||[]).filter(x=>dayOf(x.day)&&x.day<day&&Date.parse(day)-Date.parse(x.day)<7*DAY),
-    {day,counts,usage,checked,editorial}].slice(-7);
+    {day,counts,usage,checked,paused,editorial}].slice(-7);
   return {schema:1,day,counts,providers,days,groups,pages};
 }
+
+const statusLabel=s=>({
+  ok:'可读',unconfirmed:'内容待确认','unexpected-page':'目标页不符','request-failed':'请求未完成',
+  'no-new-specs':'未新增','no-price':'无报价','model-mismatch':'型号不符','sku-unconfirmed':'货号待查',
+  'unverified-destination':'网址不符','api-error':'服务异常','invalid-response':'返回异常',
+  conflict:'条件冲突',review:'待复核',unavailable:'无法读取',oversize:'超过大小限制'
+})[s]||(s?.startsWith('paused-')?'暂停 '+s.slice(7):s);
 
 export function briefMarkdown(b){
   const {day,counts:c,groups,pages,providers,days}=b;
   const {editorial,usage}=days.at(-1);
   const out=['# 智能硬件核查清单 · '+day,'',
-    '按北京时间统计。'+c.raw+' 条原始线索合并为 '+c.groups+' 组，减少 '+c.merged+' 条重复。今天首次看到 '+c.firstSeen+' 组，报道日期为今天的可查直链 '+c.reportToday+' 组。',
-    '标题只提示事件类型。首发、区域开售、预售和更新分开核实。目录价、媒体报价、图片地址均待独立核查，不直接写入产品卡。',''];
+    '按北京时间统计。'+c.raw+' 条原始线索合并为 '+c.groups+' 组，减少 '+c.merged+' 条重复。今天首次看到 '+c.firstSeen+' 组，报道日期为今天且通过初筛的直链 '+c.reportToday+' 组。',
+    '原站可读 '+c.readable+' / '+c.pages+' 页，其中 '+c.nativeCNY+' 页列出人民币价且未发现冲突、'+c.nativeFeatures+' 页有功能线索、'+c.nativeSpecs+' 页有至少四项数值线索、'+c.nativeImages+' 页有图片链接。分项可重叠。',
+    '标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。',''];
   if(editorial)out.push('当日收稿报告快照显示入库 '+editorial.admitted+'，可见 '+(editorial.visible??'未核')+'，距产品合计目标差 '+editorial.gap+'。'+
     (editorial.balanceGap?'按品牌还缺国货 '+editorial.balanceGap.china+'、海外 '+editorial.balanceGap.overseas+'。':'')+' [当日日报](../../inbox/reports/'+day+'.json)','');
   out.push('## 优先核实','', '| 分组 | 线索 | 首见 | 报道或目录日期 | 核查方向 |','|---|---|---|---|---|');
@@ -147,20 +175,35 @@ export function briefMarkdown(b){
   if(!shortlist.length)out.push('| 暂无 | 等待直链及日期 | — | — | — |');
   out.push('','另有 '+c.index+' 组仅索引、'+c.older+' 组旧报道、'+c.hold+' 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。');
   for(const g of groups.filter(g=>g.headlineCNY.length>1))out.push('','**标题报价冲突**　'+escape(g.model||g.links[0].title)+' 有 '+g.links.length+' 条，出现 '+g.headlineCNY.join(' / ')+' 元，须确认规格、市场与优惠条件。');
+  const sources=groups.filter(g=>g.evidence?.length);
+  if(sources.length){
+    out.push('','## 发布、开售与报价依据','','这里记录原文说法，供逐项核对。预售和建议零售价不等于当前在售价。','');
+    for(const g of sources)for(const e of g.evidence){
+      const label=escape(g.model||g.links[0].title).slice(0,56);
+      const notes=[e.event?.type,...e.prices.map(x=>(x.variant?escape(x.variant)+' ':'')+x.basis+' '+x.currency+' '+x.value)].filter(Boolean);
+      if(e.prices.length>1&&e.prices.every(x=>x.basis===e.prices[0].basis)&&!e.prices.every(x=>x.variant))notes.push('区分不同版本');
+      out.push('- ['+label+'](<'+e.url+'>) · '+(e.event?.on||e.articleDate||'日期待核')+' · '+notes.join('，'));
+    }
+  }
   out.push('','## 原站与补查','',
-    'Firecrawl '+providers.firecrawl+'，今日已请求 '+usage.firecrawl+' 次。Apify '+providers.apify+'，今日已请求 '+usage.apify+' 次。每个平台每日最多两次，每轮最多一次。','',
-    '| 页面 | 结果 | 原站价或目录线索 | 规格线索 | 图片 | 补查状态 |','|---|---|---|---|---|---|');
+    'Firecrawl '+providers.firecrawl+'，今日已请求 '+(usage.firecrawl??'待查')+' 次。Apify '+providers.apify+'，今日已请求 '+(usage.apify??'待查')+' 次。按成功保存的记录，每个平台每日最多两次，每轮最多一次。','',
+    '以下为页面原文线索，可能包含对比机型和配件。点击页面核对型号，图片链接仅供查源。','',
+    '| 页面与货号 | 结果 | 原站价或目录线索 | 功能与数值摘录 | 图片 | 补查状态 |','|---|---|---|---|---|---|');
   for(const p of pages){
     const data=p.native,quote=data?.price;
     const label=escape(data?.model||data?.title||new URL(p.url).hostname).slice(0,48);
     const price=data?.conflict?'型号或价格冲突':quote?quote.currency+' '+quote.value+' · '+quote.basis:p.listing?'目录 CNY '+p.listing.value:'待查';
-    const extra=[p.firecrawl&&'规格 '+p.firecrawl.status,p.apify&&'价格 '+p.apify.status].filter(Boolean);
-    out.push('| ['+label+'](<'+p.url+'>) | '+p.status+' | '+price+' | '+(data?.specs?.length||0)+' | '+(data?.image?'有链接':'待查')+' | '+(extra.join('，')||'—')+' |');
+    const extra=[data?.conflict&&'需核对货号或金额',data?.priceCheck==='unverified'&&'在售价待核',
+      p.firecrawl&&'规格 '+statusLabel(p.firecrawl.status),p.apify&&'价格 '+statusLabel(p.apify.status)].filter(Boolean);
+    const sku=data?.sku?' · '+escape(data.sku):'';
+    const facts=[...(data?.features||[]).slice(0,3),...(data?.specs||[]).slice(0,4)].map(escape).join('、');
+    const image=data?.image&&/^https:\/\/[^|<>\s\\]+$/.test(data.image)?'[查源](<'+data.image+'>)':'待查';
+    out.push('| ['+label+'](<'+p.url+'>)'+sku+' | '+statusLabel(p.status)+' | '+price+' | '+(facts||'待查')+' | '+image+' | '+(extra.join('，')||'—')+' |');
   }
   out.push('','## 近七天对照','',
-    '| 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 规格 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |',
+    '| 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|');
-  for(const {day,counts:n,usage:u,editorial:e} of days)out.push('| '+[day,n.raw,n.groups,n.readable,n.nativePrice,n.nativeSpecs,n.specHints+' / '+u.firecrawl,n.priceHints+' / '+u.apify,e?e.admitted+' / '+(e.visible??'待核'):'待核'].join(' | ')+' |');
+  for(const {day,counts:n,usage:u,editorial:e} of days)out.push('| '+[day,n.raw,n.groups,n.readable,n.nativePrice,n.nativeSpecs,n.specHints+' / '+(u.firecrawl??'待查'),n.priceHints+' / '+(u.apify??'待查'),e?e.admitted+' / '+(e.visible??'待核'):'待核'].join(' | ')+' |');
   out.push('','保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。','');
   return out.join('\n');
 }

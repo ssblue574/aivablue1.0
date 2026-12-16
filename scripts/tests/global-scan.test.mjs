@@ -4,6 +4,18 @@ import {readFileSync} from 'node:fs';
 import {lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
 
+test('华为云只取两种日期相符的原文卡片，Atom 以首次发布优先于更新',()=>{
+  const home='https://www.huaweicloud.com/news.html',url='https://www.huaweicloud.com/news/2026/20261215104146222.html';
+  const card='<a href="'+url+'"><div>15 12月 2026</div><div>2026 / 12 / 15</div>'+
+    '<h3>华为云联合元汐发布 AI 硬件方案</h3><div>首款硬件“元力星星”在发布会上亮相。</div></a>';
+  assert.deepEqual(parseSource(card+card,home,'page'),[{title:'华为云联合元汐发布 AI 硬件方案 · “元力星星”',url,published:'2026-12-15'}]);
+  for(const bad of [card.replace('12 / 15','12 / 16'),card.replace('/2026/','/2025/'),
+    card.replace('www.huaweicloud.com','other.example.org')])assert.equal(parseSource(bad,home,'page').length,0);
+  const feed='<feed><entry><title>Smart cane with navigation</title><link href="'+url+'"/>'+
+    '<updated>2026-12-16T00:00:00Z</updated><published>2026-10-09T17:00:00Z</published></entry></feed>';
+  assert.equal(parseSource(feed,'https://news.example.org/feed','feed')[0].published,'2026-10-10');
+});
+
 test('新闻室只读同站新闻卡片，日期按日月年，拒绝错误着陆页和截断订阅',()=>{
   const home='https://www.lg.com/global/newsroom/',link='/global/newsroom/news/corporate/assistive-ai-robot/';
   const card='<li><a href="'+link+'"><strong>LG introduces assistive AI robot</strong></a>'+
