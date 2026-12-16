@@ -37,7 +37,7 @@ const direct = {
   'NVIDIA':['feed','https://nvidianews.nvidia.com/releases.xml'],
   'Google AI':['feed','https://blog.google/technology/ai/rss/'],
   'Google I/O':['feed','https://blog.google/rss/'],
-  'LG Newsroom':['page','https://www.lgnewsroom.com/'],
+  'LG Newsroom':['page','https://www.lg.com/global/newsroom/news/home-appliance-solution/'],
   'Mozilla Hacks':['page','https://hacks.mozilla.org/'],
   'YourStory':['page','https://yourstory.com/'],
   'Microsoft Build':['feed','https://devblogs.microsoft.com/blog/feed/'],

@@ -106,10 +106,14 @@ function judge(item, { config, known, today, seen }) {
   if (uniq.length < need && !officialSingle) return { ok: false, reason: `来源 ${uniq.length} 条（需 ${need}）` };
 
   const hasImage = typeof item.imageSourceUrl === 'string' && /^https:\/\//.test(item.imageSourceUrl);
-  const freshness = channel === 'classic' ? 1 : Math.max(0, 2 - age);
-  const launch = /\b(?:launch|introduc|unveil|announc|debut|now available|releas)/i.test(String(item.title ?? '')) ? 1 : 0;
+  // Discovery dates keep undated leads in the research window, without a release bonus.
+  const discoveryOnly = channel === 'product' && (!String(item.occurredAtBasis ?? '').trim() ||
+    /候选排期|首次发现|初次发现|采集日期|非产品上市|未标明上市|目录.{0,20}(?:上架|published_at)|未确认发布|first.?seen/i.test(item.occurredAtBasis));
+  const freshness = discoveryOnly ? 0 : channel === 'classic' ? 1 : Math.max(0, 2 - age);
+  const launch = !discoveryOnly && /\b(?:launch|introduc|unveil|announc|debut|now available|releas)/i.test(String(item.title ?? '')) ? 1 : 0;
   const score = uniq.length * 2 + (hasImage ? 1 : 0) + freshness + launch;
-  const why = `${uniq.length} 条候选链接${hasImage ? '、有图链' : '、无图' }、${age} 天前`;
+  const timing = discoveryOnly ? '发现或目录记录，首发日期待核' : age + ' 天前';
+  const why = `${uniq.length} 条候选链接${hasImage ? '、有图链' : '、无图' }、${timing}`;
   return { ok: true, channel, score, why, sources: uniq.length, hasImage, china: CHINA.test(String(item.market ?? '')) };
 }
 

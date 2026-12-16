@@ -53,9 +53,12 @@ jobs:
         run: node scripts/editorial-cadence.mjs scan
       - name: 验证来源识别与时间判定
         if: steps.cadence.outputs.run == 'true'
-        run: node --test scripts/tests/editorial-cadence.test.mjs scripts/tests/global-scan.test.mjs scripts/tests/open-demo.test.mjs
+        run: node --test scripts/tests/editorial-cadence.test.mjs scripts/tests/global-scan.test.mjs scripts/tests/open-demo.test.mjs scripts/tests/product-brief.test.mjs scripts/tests/plan-queue-archive.test.mjs
       - name: 逐入口核对公开订阅及可访问替代页
         if: steps.cadence.outputs.run == 'true'
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: node scripts/global-scan.mjs
       - name: 仅保存发现队列和采集覆盖报告
         if: steps.cadence.outputs.run == 'true'

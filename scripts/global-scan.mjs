@@ -4,8 +4,9 @@ import path from 'node:path';
 import {requestPublic} from './fetch-cover.mjs';
 import {alternatives,referrals} from './source-fallbacks.mjs';
 import {scanDemos} from './demo-scan.mjs';
-import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
+import {productBrief,briefMarkdown} from './product-brief.mjs';
+import {waveCatalogue,signalsFor} from './editorial-policy.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const file=f=>path.join(root,'data',f);
 const read=f=>fs.readFile(file(f),'utf8').then(JSON.parse);
@@ -104,6 +105,9 @@ export function report(summary,sources){
   return ['# 全球扫源日报 · '+summary.day,'','共 '+sources.length+' 个入口，直采 '+summary.attempted+' 个，解析成功 '+summary.parsed+' 个，未解析 '+failed.length+' 个，另有 '+manual.length+' 个按需核验。','',
     '以下均为原始线索。同一事件可能出现在多个栏目，仍需核准原始日期、来源、价格、型号和图权。线索数量不计入已审核、已入库或已发布数量。无原始日期的线索按首次发现时间留档，不进入快讯清单。','',
     ...Object.entries(summary.counts).map(([k,n])=>'- ['+k+']('+k+'.json) '+n+' 条'),'',
+    ...(summary.productBrief?.status==='ok'?
+      ['[智能硬件核查清单](product-brief.md) · '+summary.productBrief.groups+' 组，归并 '+summary.productBrief.merged+' 条，'+summary.productBrief.verify+' 组优先查证，'+summary.productBrief.priceConflicts+' 组标题报价冲突。仅供复核。','']:
+      summary.productBrief?['智能硬件补查本轮未完成，原始队列独立保存。上一次核查清单须按日期使用。','']:[]),
     '## 公开替代路径','',
     '[发布演示待核清单](demo-evidence.json) '+(summary.demos?.candidates||0)+' 条。仅标记同版演示材料、原始日期、封面响应和许可入口。核实作者、实际演示步骤、配图权属和播放情况后才能投稿，二次报道与动图均不计视频。','',
     '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条，另有[规格核价目录](mainland-catalogue.json) '+(summary.catalogueSize||0)+' 个详情地址。目录只供查价，不能据此将旧款列为新品。按品牌型号、最近实质发布、智能功能和独立图权逐项核对。','',
@@ -178,6 +182,37 @@ export function mainlandOffers(body,base){
   }
   return [...rows.values()];
 }
+// Reject truncated XML and unrelated destinations *before* captions, referrals or
+// catalogue prices enter the queue. Other publishers can redirect to feed hosts.
+export function sourceProblem(body,requested,final,mode){
+  const start=new URL(requested),end=new URL(final);
+  if(start.origin==='https://www.lg.com'&&start.pathname.startsWith('/global/newsroom/')&&
+      (start.origin!==end.origin||!end.pathname.startsWith('/global/newsroom/')))return 'unexpected-destination';
+  if(start.hostname==='www.techradar.com'&&start.pathname==='/feeds.xml'&&
+      (end.origin!==start.origin||end.pathname!==start.pathname))return 'unexpected-destination';
+  if(mode==='feed'){
+    const xml=body.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/gi,'').trim();
+    const root=xml.match(/^(?:<\?[^>]*>\s*)*(?:<!DOCTYPE[^>]*>\s*)?<(rss|feed|rdf:RDF)(?:\s|>)/i)?.[1];
+    if(!root)return 'not-feed';
+    if(!new RegExp('</'+root+'\\s*>$','i').test(xml))return 'incomplete-feed';
+    const tags=root.toLowerCase()==='feed'?'entry':'item';
+    const opened=xml.match(new RegExp('<'+tags+'(?:\\s|>)','ig'))?.length||0;
+    const closed=xml.match(new RegExp('</'+tags+'\\s*>','ig'))?.length||0;
+    if(opened!==closed)return 'incomplete-feed';
+  }
+}
+
+function lgNews(page,add){
+  for(const block of page.split(/<li\b[^>]*>/i).slice(1)){
+    const card=block.split(/<\/li>/i,1)[0];
+    const link=card.match(/<a\b[^>]*\bhref=["'](?:https:\/\/www\.lg\.com)?(\/global\/newsroom\/news\/[\w-]+\/[\w-]+\/?)["'][^>]*>\s*<strong\b[^>]*>([\s\S]{1,500}?)<\/strong>/i);
+    const stamp=card.match(/class=["'][^"']*\bcmp-date\b[^"']*["'][^>]*>\s*(\d\d)\/(\d\d)\/(20\d\d)\s*</i);
+    if(!link||!stamp)continue;
+    const day=stamp[3]+'-'+stamp[2]+'-'+stamp[1];
+    if(date(day)===day)add(link[2],link[1],day);
+  }
+}
+
 export function parseSource(body,base,mode){
   const found=new Map();
   function add(title,href,stamp){
@@ -195,6 +230,10 @@ export function parseSource(body,base,mode){
     }
   }else{
     const page=body.replace(/<(script|style|nav|footer|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+    if(new URL(base).origin==='https://www.lg.com'&&new URL(base).pathname.startsWith('/global/newsroom/')){
+      lgNews(page,add);
+      return [...found.values()];
+    }
     if(new URL(base).hostname==='newsroom.snap.com'){
       for(const block of page.split(/<time\b/i).slice(1)){
         const stamp=block.match(/datetime=["'](\d{4}-\d\d-\d\d)["']/i)?.[1];
@@ -276,6 +315,8 @@ async function scan(){
         const resp=await requestPublic(route.url,'feed');
         if(resp.status!==200){attempt.status='http-'+resp.status;continue}
         const body=resp.bytes.toString('utf8');
+        const problem=sourceProblem(body,route.url,resp.url,route.mode);
+        if(problem){attempt.status=problem;continue}
         if(!/html|xml|rss|atom|text\/plain/i.test(resp.headers['content-type']||'')||/captcha|just a moment|access denied|verify you are human/i.test(body.match(/<title[^>]*>([^<]+)/i)?.[1]||'')){attempt.status='restricted';continue}
         if(s.catalog==='specifications'){
           if(route.via!=='direct'||resp.url!==s.url||!waveCatalogue(resp.url)){attempt.status='unverified';continue}
@@ -316,10 +357,12 @@ async function scan(){
   await write('demo-evidence',demos);
   const ok=coverage.some(x=>x.catalog!=='specifications'&&(x.status==='parsed'||x.recovered));
   const leads=[...keep.values()].sort((a,b)=>a.url.localeCompare(b.url)),counts={};
+  let productRows=[];
   const ages={product:30,flash:2,intel:3,startup:45,classic:45};
   for(const [k,n] of Object.entries(ages)){
     const eligible=leads.filter(x=>x.lanes.includes(k)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000);
     const rows=fair(k==='flash'?eventGroups(eligible.sort((a,b)=>Number(a.via==='index')-Number(b.via==='index'))):eligible);
+    if(k==='product')productRows=rows;
     counts[k]=rows.length;if(ok)await write(k,rows);
   }
   if(ok)await write('leads',leads);
@@ -333,6 +376,25 @@ async function scan(){
   if(ok)await write('mainland-catalogue',catalogue);
   summary.demos={status:demos.status,candidates:demos.candidates.length,examined:demos.examined,apiCalls:demos.apiCalls};
   if(ok)await write('mainland-offers',offers);
+  if(ok){
+    // Verify only after the original product queue is materialized. A provider
+    // outage or unreadable ledger must never drop or promote a lead.
+    try{
+      const optional=key=>read(key).catch(error=>{if(error.code==='ENOENT')return {};throw error});
+      const previous=await optional('queue/global/product-brief.json');
+      const daily=await optional('inbox/reports/'+day+'.json');
+      const priorOffers=catalogue.map(x=>({...x,kind:'catalogue'}));
+      const brief=await productBrief({day,rows:productRows,offers:[...offers,...priorOffers],previous,report:daily,
+        keys:{firecrawl:process.env.FIRECRAWL_API_KEY,apify:process.env.APIFY_TOKEN}});
+      const markdown=briefMarkdown(brief);
+      await write('product-brief',brief);
+      await fs.writeFile(path.join(dir,'product-brief.md'),markdown);
+      summary.productBrief={status:'ok',...brief.counts,providers:brief.providers,usage:brief.days.at(-1).usage};
+    }catch{
+      summary.productBrief={status:'unavailable'};
+      console.warn('::warning::产品补查未完成，请核对 product-brief.json 与本次日期，原站队列继续保存');
+    }
+  }
   if(ok)await write('referrals',[...references.values()].sort((a,b)=>a.url.localeCompare(b.url)));
   await write('coverage',{...summary,evidenceVersion:await evidenceVersion('scan'),checkedAt:ok?new Date().toISOString():null,sources:coverage});
   await fs.writeFile(path.join(dir,'README.md'),report(summary,coverage));

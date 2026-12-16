@@ -1,8 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {lanes,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
+import {lanes,sourceProblem,parseSource,classify,report,mainlandOffers,eventGroups,priceIndex} from '../global-scan.mjs';
 import {alternatives,referrals} from '../source-fallbacks.mjs';
+
+test('新闻室只读同站新闻卡片，日期按日月年，拒绝错误着陆页和截断订阅',()=>{
+  const home='https://www.lg.com/global/newsroom/',link='/global/newsroom/news/corporate/assistive-ai-robot/';
+  const card='<li><a href="'+link+'"><strong>LG introduces assistive AI robot</strong></a>'+
+    '<span class="cmp-date font">08/12/2026</span></li>';
+  const page='<a href="/global/newsroom/news/corporate/">Corporate stories</a>'+card+
+    card.replace('08/12/2026','32/12/2026').replace('assistive-ai','invalid')+
+    card.replace(link,'https://news.example.org'+link);
+  assert.deepEqual(parseSource(page,home,'page'),[
+    {title:'LG introduces assistive AI robot',url:'https://www.lg.com'+link,published:'2026-12-08'}]);
+  assert.equal(sourceProblem(page,home,'https://sport.example.org/','page'),'unexpected-destination');
+  const tech='https://www.techradar.com/feeds.xml';
+  assert.equal(sourceProblem('<rss></rss>',tech,'https://www.techradar.com/','feed'),'unexpected-destination');
+  assert.equal(sourceProblem('<html>error</html>',tech,tech,'feed'),'not-feed');
+  for(const bad of ['<rss><channel><item></item>','<feed><entry></feed>','<rdf:RDF><item></item>'])
+    assert.equal(sourceProblem(bad,tech,tech,'feed'),'incomplete-feed');
+  for(const good of ['<rss><channel><item><![CDATA[<item>]]></item></channel></rss>',
+    '<?xml version="1.0"?><feed><entry></entry></feed>','<rdf:RDF><item></item></rdf:RDF>'])
+    assert.equal(sourceProblem(good,tech,tech,'feed'),undefined);
+  const fallback=alternatives({name:'LG Newsroom',mode:'page',url:home}).routes[0];
+  assert.equal(fallback.url,home+'news/home-appliance-solution/');
+});
 
 test('分类目录只查价，跨目录同款冲突、重复行、未核验页面均不推荐',()=>{
   const day='2026-12-15',host='https://www.waveshare.net/',a=host+'left_column/AI-Board-Kit.htm',b=host+'left_column/AI-Display.htm';
