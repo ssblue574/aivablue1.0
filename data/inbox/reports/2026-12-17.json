@@ -63,8 +63,8 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -103,11 +103,13 @@
       ],
       "failed": [],
       "untested": [
+        "flash-usesdelta-codecov-inputs-20261217",
         "startup-semiqon-vtt-cooling-20261216"
       ]
     },
     "checkedAt": "2026-12-16T17:36:04.455Z",
     "eligibleIds": [
+      "flash-usesdelta-codecov-inputs-20261217",
       "intel-amd-hyperloom-radeon-qwen-20261215",
       "intel-brazil-inmet-forecast-room-20261215",
       "intel-uk-hs2-civil-progress-20261216",
