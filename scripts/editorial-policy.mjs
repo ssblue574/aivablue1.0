@@ -270,6 +270,62 @@ const waveShelves=new Set(['new','ESP32-Board-Kit','AI-Board-Kit','AI-Robotics',
 export const waveCatalogue=url=>waveShelves.has(url);
 const waveShop=/^https:\/\/www\.waveshare\.net\/shop\/[\w.()+-]+\.htm$/;
 const waveSeller=b=>/^(?:waveshare|微雪电子|微雪|waveshare 微雪电子)$/i.test(normalize(b));
+// A reseller's brand and country never replace the maker's. Only accept
+// product families with an independent, exact model on a first-party page.
+const aiShelf=waveStore+'/left_column/AI-Board-Kit.htm';
+const makers=[
+  {name:'NVIDIA',country:'US',site:'nvidia.com',product:/^Jetson [A-Z0-9 ]{2,52} Developer Kit$/i},
+  {name:'Raspberry Pi',country:'GB',site:'raspberrypi.com',product:/^Raspberry Pi AI HAT\+ (?:2|\((?:13|26)T\))$/i}
+];
+function resaleData(url,html,text){
+  const rows=[...text.matchAll(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌\s*(NVIDIA|Raspberry Pi)(?=\s|$)/ig)];
+  if(rows.length!==1)return {};
+  const [,model,sku,brand]=rows[0];
+  if(!makers.some(m=>m.name===brand&&m.product.test(model)))return {};
+  const visible=html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+  const state=[...visible.matchAll(/<textarea\b[^>]*\bid=["']sku-attr-data["'][^>]*>([^<]{1,65536})<\/textarea>/gi)];
+  const goods=[...visible.matchAll(/<input\s+type="hidden"\s+id="goods_id"\s+value="([1-9]\d{1,8})"\s*\/?>/gi)];
+  const active=(name,method,label)=>[...visible.matchAll(/<a\b([^>]{1,900})>\s*(立即购买|加入购物车)\s*<\/a>/gi)].some(([,attributes,s])=>
+    s===label&&attributes.includes('class="'+name+'"')&&attributes.includes('@click="'+method+'"')&&
+    !/\b(?:disabled|hidden|style|v-if|v-show|aria-disabled|aria-hidden)\b/i.test(attributes));
+  if(state.length!==1||goods.length!==1||!active('new-add-cart-btn','add_cart','加入购物车')||
+    !active('new-buy-now','buy_now','立即购买')||!/加入购物车\s*立即购买/.test(text)||
+    /售罄|售完|缺货|当前无货|暂时无货|下架|预售|到货通知|停产|停售|补货中/.test(text.slice(rows[0].index).split('立即购买')[0]))return {};
+  try{
+    const d=JSON.parse(state[0][1]),path=new URL(url).pathname;
+    if(!Array.isArray(d.attr_ids)||!Array.isArray(d.skus)||!d.current||Array.isArray(d.current)||typeof d.current!=='object')return {};
+    if(d.attr_ids.length){
+      const current=d.skus.filter(r=>r.path_url===path);
+      if(d.current_path!==path||current.length!==1||current[0].sku_status_key!=='normal'||
+        new Set(d.attr_ids).size!==d.attr_ids.length||Object.keys(current[0].attrs).length!==d.attr_ids.length||
+        Object.keys(d.current).length!==d.attr_ids.length||!d.attr_ids.every(k=>Number.isInteger(k)&&
+          Number.isInteger(d.current[k])&&current[0].attrs[k]===d.current[k]))return {};
+    }else{
+      // On the single-SKU template the attributes must all be explicitly empty.
+      const slug=model.replace(/\+/g,'-Plus').replaceAll(' ','-');
+      if(d.current_path!==''||d.skus.length||Object.keys(d.current).length||path!=='/shop/'+slug+'.htm'||
+        !/^价格参考/.test(text.slice(rows[0].index+rows[0][0].length).trim()))return {};
+    }
+    return {resale:{url,model,sku,brand}};
+  }catch{return {}}
+}
+function listedResale(x,link,sale,listing,manufacturer){
+  const row=sale?.resale;
+  if(!row||row.url!==link.url||link.market!=='中国大陆'||listing.catalogueUrl!==aiShelf)return false;
+  const maker=makers.find(m=>m.name===row.brand&&normalize(m.name)===normalize(x.brand)&&m.country===x.brandCountry);
+  if(!maker||![x.sourceUrl,x.priceSourceUrl,x.brandOriginUrl].every(u=>{
+    try{const h=new URL(u);return h.protocol==='https:'&&[maker.site,'www.'+maker.site,'developer.'+maker.site,
+      'marketplace.'+maker.site].includes(h.hostname)}catch{return false}
+  }))return false;
+  const hits=listing.catalogue.filter(r=>r.url===link.url);
+  const parts=x.specs?.filter(s=>s.label==='微雪货号')||[];
+  const name=normalize(row.model),doc=normalize(manufacturer.text);
+  const exact=doc.split(name).slice(1).some(t=>!/^(?:[a-z0-9+]|[\s_-]+(?:pro|plus|max|ultra|super|lite)\b)/i.test(t));
+  return hits.length===1&&asCents(hits[0].value)&&normalize(hits[0].model)===normalize(row.model)&&
+    normalize(x.model)===name&&exact&&
+    parts.length===1&&parts[0].value===row.sku&&
+    (x.chinaPrice.sourceUrl!==aiShelf||hits[0].value===x.chinaPrice.value);
+}
 function catalogueData(url,html,text) {
   if(waveCatalogue(url)) {
     const catalogue=[];
@@ -285,6 +341,7 @@ function catalogueData(url,html,text) {
     return {catalogue,catalogueUrl:url};
   }
   if(!waveShop.test(url))return {};
+  if(/品牌\s*(?:NVIDIA|Raspberry Pi)(?=\s|$)/i.test(text))return resaleData(url,html,text);
   const fields=text.match(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌\s*Waveshare\b/i);
   const tags=[...html.matchAll(/<textarea\b[^>]*\bid=["']sku-attr-data["'][^>]*>([^<]{1,65536})<\/textarea>/gi)];
   if(!fields||tags.length!==1||!/加入购物车\s*立即购买/.test(text)||
@@ -415,7 +472,25 @@ export async function verifyEditorial(x, day, read, cfg) {
     if (/潜水电脑/.test(x.category)) ensure(/深度传感器|水深传感器/.test(smartText)&&
       /潜水记录|潜水日志|潜水模式/.test(smartText),'缺该型号专用水深感知及记录依据');
     const quote = await page(x.chinaPrice.sourceUrl);
-    const waves=waveShop.test(x.sourceUrl)||waveCatalogue(x.priceSourceUrl)||waveCatalogue(x.chinaPrice.sourceUrl);
+    const resale=x.purchaseLinks.filter(l=>waveShop.test(l.url)&&l.url!==x.sourceUrl);
+    const thirdParty=resale.length>0;
+    const waves=waveShop.test(x.sourceUrl)||waveCatalogue(x.priceSourceUrl)||(!thirdParty&&waveCatalogue(x.chinaPrice.sourceUrl));
+    if(thirdParty){
+      ensure(!waves&&resale.length===1&&x.verifiedSources.includes(aiShelf)&&
+        (!waveCatalogue(x.chinaPrice.sourceUrl)||x.chinaPrice.sourceUrl===aiShelf)&&
+        !waveShop.test(x.chinaPrice.sourceUrl)&&
+        (await read(x.sourceUrl)).finalUrl===x.sourceUrl,'第三方商城须保留原厂来源、官方报价和单一大陆规格目录');
+      const shelf=await page(aiShelf),sale=await page(resale[0].url);
+      const original=await page(x.priceSourceUrl);
+      ensure((await read(x.priceSourceUrl)).finalUrl===x.priceSourceUrl&&
+        asCents(x.price?.value)&&x.price.currency==='USD'&&
+        [...original.text.matchAll(/(?:US\s*)?\$\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?![\d,.])/gi)].some(m=>
+          Number(m[1].replaceAll(',',''))===x.price.value&&
+          normalize(original.text.slice(Math.max(0,m.index-140),m.index)).replace(/[\s:|—–-]+$/u,'').endsWith(normalize(x.model))),
+        '经销商品未核到厂商同型号的官方美元报价');
+      ensure((await read(aiShelf)).finalUrl===aiShelf&&(await read(resale[0].url)).finalUrl===resale[0].url&&
+        listedResale(x,resale[0],sale,shelf,manufacturer),'经销渠道的原厂、品牌、型号、微雪货号、销售状态或目录价格不符');
+    }
     if(waves)ensure((await read(x.sourceUrl)).finalUrl===x.sourceUrl&&
       (await read(x.chinaPrice.sourceUrl)).finalUrl===x.chinaPrice.sourceUrl&&wavePrice(x,manufacturer,quote),
       '大陆商城目录、当前规格、货号、在售状态和人民币价未能逐项对齐');
@@ -426,8 +501,8 @@ export async function verifyEditorial(x, day, read, cfg) {
     }
     const priceText = quote.text.normalize('NFKC');
     const dynamic = offerPage((await read(x.chinaPrice.sourceUrl)).finalUrl);
-    let confirmed = waves || (dynamic && matches(priceText) && offerMatches(quote.offer,x));
-    if (!dynamic&&!waves) for (const m of priceText.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
+    let confirmed = waves || (thirdParty&&x.chinaPrice.sourceUrl===aiShelf) || (dynamic && matches(priceText) && offerMatches(quote.offer,x));
+    if (!dynamic&&!confirmed) for (const m of priceText.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
       if (Number(m[0].replace(/,/g,'')) !== x.chinaPrice.value) continue;
       const s = priceText.slice(Math.max(m.index-350,0),m.index+350);
       if (matches(s) && mainlandPrice(s,x.chinaPrice.value)) { confirmed=true; break; }
@@ -439,6 +514,7 @@ export async function verifyEditorial(x, day, read, cfg) {
       const final = detail((await read(link.url)).finalUrl);
       ensure(!seen.has(final), '购买渠道重定向后重复'); seen.add(final);
       if(waveShop.test(final)){
+        if(thirdParty&&final===resale[0].url&&link.url===final)continue;
         ensure(waves&&final===x.sourceUrl&&link.url===final&&link.market==='中国大陆'&&
           wavePrice(x,purchase,quote),'商城在售规格或购买地址不符');
         continue;

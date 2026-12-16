@@ -401,7 +401,8 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
   if (active) {
     if (entry.channel === 'product') {
       // Supplemental shop and mainland price pages cannot replace independent reporting.
-      const skip = new Set([entry.chinaPrice.sourceUrl,...entry.purchaseLinks.map(link=>link.url)].map(s=>normalizeUrl(s)?.href));
+      const skip = new Set([entry.chinaPrice.sourceUrl,...entry.purchaseLinks.map(link=>link.url),
+        ...entry.verifiedSources.filter(waveCatalogue)].map(s=>normalizeUrl(s)?.href));
       const extraQuote=storeCandidate(entry)||waveCatalogue(entry.priceSourceUrl);
       for (const url of extraQuote?[entry.sourceUrl]:[entry.sourceUrl,entry.priceSourceUrl]) skip.delete(normalizeUrl(url)?.href);
       count = accepted.filter(row=>!skip.has(row.input)).length;

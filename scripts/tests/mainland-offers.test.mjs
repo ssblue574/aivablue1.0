@@ -2,6 +2,53 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pageProduct, parseOffer, readOffer, productHtml, verifyEditorial, storeCandidate, sellerVerified, signalsFor,wavePrice} from '../editorial-policy.mjs';
 
+test('大陆经销商价须与原厂型号、品牌归属、目录、货号和有效下单控件同时吻合',async()=>{
+  const day='2026-12-16',maker='https://www.nvidia.com/en-us/embedded/jetson-thor/';
+  const price='https://developer.nvidia.com/embedded/faq',base='https://www.waveshare.net';
+  const path='/shop/Jetson-AGX-Thor-Developer-Kit.htm',shop=base+path,shelf=base+'/left_column/AI-Board-Kit.htm';
+  const model='Jetson AGX Thor Developer Kit',sku='32303';
+  const row={channel:'product',name:'智能机器人开发套件',model,brand:'NVIDIA',brandCountry:'US',
+    brandOriginUrl:'https://www.nvidia.com/en-us/contact/',category:'机器人',occurredAt:day,
+    sourceUrl:maker,smartSourceUrl:maker,smartFeature:'根据摄像头画面执行模型推理并识别桌面物体',
+    price:{currency:'USD',value:5499},priceSourceUrl:price,specs:[{label:'微雪货号',value:sku}],
+    chinaPrice:{currency:'CNY',value:42155,sourceUrl:shelf,checkedOn:day},
+    purchaseLinks:[{url:shop,market:'中国大陆',name:'微雪电子经销'}],verifiedSources:[maker,price,shop,shelf]};
+  const plain='型号 '+model+' SKU '+sku+' 品牌 NVIDIA 价格参考 数量 加入购物车 立即购买';
+  const data={attr_ids:[],skus:[],current:{},current_path:''};
+  const html='<input type="hidden" id="goods_id" value="3205">'+
+    '<a class="new-add-cart-btn" @click="add_cart">加入购物车</a><a class="new-buy-now" @click="buy_now">立即购买</a>'+
+    '<textarea id="sku-attr-data">'+JSON.stringify(data)+'</textarea>';
+  const line='<li><a href="'+path+'">详情</a><em>'+model+'</em><span class="price">¥42155</span></li>';
+  const check=(x=row,{article=model+' runs AI applications',sale=plain,body=html,listing=line,redirect}={})=>
+    verifyEditorial(x,day,async u=>({result:'pass',finalUrl:redirect===u?u+'?sku=1':u,
+      signals:u===shop?signalsFor(body,sale,u):u===shelf?signalsFor(listing,'在售目录',u):
+        {text:u===price?model+' $5499':article}}),{editorialPolicy:{activeFrom:day}});
+  await check();
+  const partner='https://www.iceasy.com/supply/detail/1234';
+  const other={...row,verifiedSources:[...row.verifiedSources,partner],chinaPrice:{...row.chinaPrice,value:42399,sourceUrl:partner},
+    purchaseLinks:[...row.purchaseLinks,{name:'独立经销商',url:partner,market:'中国大陆'}]};
+  await check(other,{article:model+' AI 智能推理 价格 ￥42399 立即加购'});
+  await assert.rejects(check(other),/人民币金额/);
+  for(const patch of [{brandCountry:'CN'},{brand:'Waveshare'},{model:'Jetson AGX Thor'},{specs:[]},
+    {specs:[{label:'微雪货号',value:'32302'}]},{specs:[...row.specs,...row.specs]},
+    {brandOriginUrl:'https://www.nvidia.com.invalid/about'},{chinaPrice:{...row.chinaPrice,value:42399}},
+    {priceSourceUrl:shelf},{sourceUrl:shop},{smartSourceUrl:shop,brand:'Raspberry Pi'},
+    {price:{currency:'CNY',value:5499}},{price:{currency:'USD',value:3499}}])
+    await assert.rejects(check({...row,...patch}));
+  for(const params of [{sale:plain.replace(sku,'32304')},{sale:plain.replace('NVIDIA','Waveshare')},
+    {sale:plain.replace('数量','停售')},{sale:plain.replace('价格参考','显存版本')},
+    {listing:line+line},{listing:line.replace('详情','已售罄')},{listing:line.replace(model,model+' Plus')},
+    {body:html.replace('new-add-cart-btn','add-cart')},{body:html.replace('buy_now','notify')},
+    {body:html.replace('id="goods_id"','id="other"')},{body:html.replace('@click="buy_now"','disabled @click="buy_now"')},
+    {body:html.replace('[]','[9]')},{body:'<!--'+html+'-->'},{body:'<script>'+html+'</script>'},
+    {article:model+' Plus AI'},{redirect:maker},{redirect:shelf},{redirect:price},{redirect:shop}])await assert.rejects(check(row,params));
+  const variant={attr_ids:[33],current_path:path,current:{33:2},skus:[{path_url:path,attrs:{33:2},sku_status_key:'normal'}]};
+  const varied=html.replace(JSON.stringify(data),JSON.stringify(variant));
+  await check(row,{body:varied});
+  for(const body of [varied.replace('normal','stop_product'),varied.replace('"33":2','"33":4')])
+    await assert.rejects(check(row,{body}));
+});
+
 test('大陆商城目录须与当前在售款、属性、型号、SKU 和价款逐项相符',()=>{
   const store='https://www.waveshare.net',path='/shop/AI-Kit-1.htm',url=store+path,shelf=store+'/left_column/new.htm';
   const item={sourceUrl:url,model:'AI-Kit-1',priceSourceUrl:shelf,brand:'Waveshare',brandCountry:'CN',

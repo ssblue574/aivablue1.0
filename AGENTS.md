@@ -42,7 +42,9 @@
 
 佳明中国官网 www.garmin.com.cn/products/ 下的在售商品，先核对具体地区料号、价格和下单按钮。使用商品详情页作 chinaPrice.sourceUrl 和 purchaseLinks 的地址，型号照页面原样写，不附品牌，不混同 Plus 版。自动核验只读取原页及同站公开报价，逐项验证型号、料号、人民币金额和可购买状态。不要提交加购动作地址、接口或详情页截图。仍需独立的图权依据、发布日原文及至少三条实际可读来源。其他品牌也优先直接打开大陆销售页核查，缺证记原因。
 
-价格与新品分开查。data/queue/global/mainland-catalogue.json 是大陆厂商按具体规格列出的价格索引，不能据此推断发布日期。微雪购物页的型号、默认规格、正常在售状态、SKU、人民币金额和目录链接须逐一匹配。priceSourceUrl 和 chinaPrice.sourceUrl 写同一原厂目录，specs 列出原货号。目录和附加购买链接不补足三条可读资料。固件或软件更新须能核实近期实际新增的重要能力，在题文和 occurredAtBasis 交代硬件原有状态与本次变化。同一项更新不按机型拆稿，旧固件搬家、修复小错和补写文档均不计。
+价格与新品分开查。data/queue/global/mainland-catalogue.json 是大陆厂商按具体规格列出的价格索引，不能据此推断发布日期。微雪购物页的型号、默认规格、正常在售状态、SKU、人民币金额和目录链接须逐一匹配。微雪自有品牌的 priceSourceUrl 和 chinaPrice.sourceUrl 写同一原厂目录，specs 列出原货号。目录和附加购买链接不补足三条可读资料。固件或软件更新须能核实近期实际新增的重要能力，在题文和 occurredAtBasis 交代硬件原有状态与本次变化。同一项更新不按机型拆稿，旧固件搬家、修复小错和补写文档均不计。
+
+英伟达和树莓派的销售渠道与品牌分开核验。NVIDIA 的 Jetson 开发套件和 Raspberry Pi 的 AI HAT+ 在微雪大陆商城销售时，sourceUrl 仍用原厂对应型号页面，brandOriginUrl 用原厂站，price 与 priceSourceUrl 保留同型号原厂美元标价页。model 填完整型号，specs 单列「微雪货号」和确切数字。verifiedSources 中列 https://www.waveshare.net/left_column/AI-Board-Kit.htm 并核对同款的人民币价，微雪详情页列入 purchaseLinks。chinaPrice 用上述目录或另一个已核实的大陆直达报价，正文逐家注明报价、规格和订货条件。目录不参与最低可读来源数，缺货、询价和替代型号不当作可下单入口。
 
 发布演示可以查 data/queue/global/demo-evidence.json。以发布者版本页、同版本说明、确有操作和结果的原始演示材料互证。演示附件核对文件名、上传日期、状态、摘要和对应版本。源码预览版必须如实披露模拟和回放。交互样例、录像附件和动图本身都不算已核实的视频入口。视频需实看原发布方可播放页面，不在稿件中保存临时地址。
 
