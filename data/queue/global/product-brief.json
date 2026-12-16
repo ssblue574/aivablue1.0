@@ -2,25 +2,26 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 64,
-    "groups": 56,
-    "merged": 8,
+    "raw": 65,
+    "groups": 55,
+    "merged": 10,
     "firstSeen": 5,
     "reportToday": 0,
     "verify": 2,
     "other": 2,
-    "undated": 4,
-    "index": 30,
-    "older": 9,
+    "undated": 3,
+    "index": 28,
+    "older": 7,
     "hold": 9,
+    "covered": 4,
     "priceConflicts": 1,
-    "pages": 22,
-    "readable": 22,
-    "nativePrice": 5,
-    "nativeCNY": 4,
+    "pages": 23,
+    "readable": 21,
+    "nativePrice": 2,
+    "nativeCNY": 2,
     "nativeImages": 17,
     "nativeFeatures": 16,
-    "nativeSpecs": 14,
+    "nativeSpecs": 11,
     "priceHints": 0,
     "specHints": 0
   },
@@ -32,25 +33,26 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 64,
-        "groups": 56,
-        "merged": 8,
+        "raw": 65,
+        "groups": 55,
+        "merged": 10,
         "firstSeen": 5,
         "reportToday": 0,
         "verify": 2,
         "other": 2,
-        "undated": 4,
-        "index": 30,
-        "older": 9,
+        "undated": 3,
+        "index": 28,
+        "older": 7,
         "hold": 9,
+        "covered": 4,
         "priceConflicts": 1,
-        "pages": 22,
-        "readable": 22,
-        "nativePrice": 5,
-        "nativeCNY": 4,
+        "pages": 23,
+        "readable": 21,
+        "nativePrice": 2,
+        "nativeCNY": 2,
         "nativeImages": 17,
         "nativeFeatures": 16,
-        "nativeSpecs": 14,
+        "nativeSpecs": 11,
         "priceHints": 0,
         "specHints": 0
       },
@@ -254,9 +256,7 @@
           "event": "reference"
         }
       ],
-      "targets": [
-        "https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm"
-      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": null,
       "headlineCNY": [],
@@ -264,7 +264,8 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "covered",
+      "relatedSubmission": "同系列 VENTUNO Q，规格需另核",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -555,33 +556,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "1448c410e4d2613a75d2",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "能识别情绪、10秒穿戴优龙新一代消费级外骨骼在长沙发布面向六类一线劳动者捐赠1000台外骨骼 - 新湖南",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tT0dCbUstOTdPMFdIR3FUMnViaG1nYS1ZcTQtazdWcVNpYzBKSmVCcjE1YUlKdElZWHhCdjBXQ2F0T2V0dFVSR2tOam5iWFY3RkF3ZkcwS1JQY1ZCZFBv?oc=5",
-          "source": "中国大陆运动训练与辅助",
-          "index": true,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-11-21",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "18d58d28401dab03cd8a",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -636,87 +610,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "1e229ca3a7ca4bad76d0",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls - Gizmochina",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZlQ1d29tblA0T3lKbHNPLTRWSjEydUktUVJzQW12UkxlVU1maEpTeFd2a1JrMDNQbjNGRjRmdUMtU1dhc3MzdkZsV2RQRURNZTN0T1p5WTVUTTdVTkFCWlliSDhtbllUc05vMHZIU250RERtODJ4Z01CZnh2ZDdJNmppamVXcHdJMzFIS2tsXzktS1dHSmRCSTE0c0huUExjRThyS2kwdDREWHd6cC1NcVNIS2tpdGk0RDlqTUtTa0dXQmJFUWNaLXV0WXI?oc=5",
-          "source": "Gizmochina",
-          "index": true,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-10",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "2c9ad0fa1c3ee0f4da56",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "优龙机器人发布如影系列外骨骼，累计第30000台下线交付 - Jiemian.com",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9sSVlYT3ZaTVUzTF9Eak9fNlBSc1JfeGhTOHpPVm1fYXFlc2NaZWpvemwzNlZJX3prNUN6OHFrTzhtVldrNDF4Tkh1VFpJTWExVTRPazBoQ0Y?oc=5",
-          "source": "中国大陆运动训练与辅助",
-          "index": true,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-11-21",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "5cfe500988f50e33e376",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking - Gizmochina",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZXQwN2FFRnNPRXN3Zm1pZWsyMUZmZXhMcks1YjJselQtNUktZ1E1VU1EVTBfUXhMZVhfYy14a3J1RlpHd0ljbUNjcGFOSmdYVVNkem9nTnYwOFpqUnlkbG9fM002a2xqZE1IeGJyczJLanpLN2huT00tZDdqbTFTRnB1cTVDU1IxU1lTYnJmbXpzcnpWeVdyN1lZLURlNEU2UXludlNFTQ?oc=5",
-          "source": "Gizmochina",
-          "index": true,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-10",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "6002ca953aef6141ac12",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -741,6 +634,65 @@
       "releaseDate": null,
       "queue": "index",
       "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "63a60552e6554764fc7d",
+      "model": "Xiaomi 智能音箱 2 Pro",
+      "firstSeen": "2026-12-15",
+      "links": [
+        {
+          "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls - Gizmochina",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZlQ1d29tblA0T3lKbHNPLTRWSjEydUktUVJzQW12UkxlVU1maEpTeFd2a1JrMDNQbjNGRjRmdUMtU1dhc3MzdkZsV2RQRURNZTN0T1p5WTVUTTdVTkFCWlliSDhtbllUc05vMHZIU250RERtODJ4Z01CZnh2ZDdJNmppamVXcHdJMzFIS2tsXzktS1dHSmRCSTE0c0huUExjRThyS2kwdDREWHd6cC1NcVNIS2tpdGk0RDlqTUtTa0dXQmJFUWNaLXV0WXI?oc=5",
+          "source": "Gizmochina",
+          "index": true,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-12-10",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://www.mi.com/shop/buy/detail?product_id=26029",
+        "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+        "https://www.ithome.com/1/040/128.htm"
+      ],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ithome.com/1/040/128.htm",
+          "articleDate": "2026-12-10",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-10"
+          },
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -797,6 +749,54 @@
       "releaseDate": null,
       "queue": "index",
       "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "a3c8cba7a781f8652c81",
+      "model": "优龙 如影系列",
+      "firstSeen": "2026-12-15",
+      "links": [
+        {
+          "title": "优龙机器人发布如影系列外骨骼，累计第30000台下线交付 - Jiemian.com",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9sSVlYT3ZaTVUzTF9Eak9fNlBSc1JfeGhTOHpPVm1fYXFlc2NaZWpvemwzNlZJX3prNUN6OHFrTzhtVldrNDF4Tkh1VFpJTWExVTRPazBoQ0Y?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-11-21",
+          "event": "announcement"
+        },
+        {
+          "title": "能识别情绪、10秒穿戴优龙新一代消费级外骨骼在长沙发布面向六类一线劳动者捐赠1000台外骨骼 - 新湖南",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tT0dCbUstOTdPMFdIR3FUMnViaG1nYS1ZcTQtazdWcVNpYzBKSmVCcjE1YUlKdElZWHhCdjBXQ2F0T2V0dFVSR2tOam5iWFY3RkF3ZkcwS1JQY1ZCZFBv?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-11-21",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/030/405.htm"
+      ],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/030/405.htm",
+          "articleDate": "2026-11-21",
+          "event": {
+            "type": "媒体报道发布会",
+            "on": "2026-11-20"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -905,6 +905,49 @@
       "releaseDate": null,
       "queue": "index",
       "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f98aec92095dcdd2e8cc",
+      "model": "小米 AI 眼镜 Pro",
+      "firstSeen": "2026-12-15",
+      "links": [
+        {
+          "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking - Gizmochina",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZXQwN2FFRnNPRXN3Zm1pZWsyMUZmZXhMcks1YjJselQtNUktZ1E1VU1EVTBfUXhMZVhfYy14a3J1RlpHd0ljbUNjcGFOSmdYVVNkem9nTnYwOFpqUnlkbG9fM002a2xqZE1IeGJyczJLanpLN2huT00tZDdqbTFTRnB1cTVDU1IxU1lTYnJmbXpzcnpWeVdyN1lZLURlNEU2UXludlNFTQ?oc=5",
+          "source": "Gizmochina",
+          "index": true,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-12-10",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://www.mi.com/shop/buy/detail?product_id=25988",
+        "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/"
+      ],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 2799,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -1210,33 +1253,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "b25abf9fea3ae073591e",
-      "model": null,
-      "firstSeen": "2026-12-14",
-      "links": [
-        {
-          "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8zTHFZbklXdUhhMnlfck4ybWN3RmVRXy1xQkI3MF9xckhsV2x2QVRKOXV6V0tCV3FXOFhCNWZIN1lGM1dhbE9lRVM1NGhtUy1GRTVJaC13?oc=5",
-          "source": "中国技术现场演示",
-          "index": true,
-          "firstSeen": "2026-12-14",
-          "reportDate": "2026-12-11",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "dc86990e0aa18659fc0e",
       "model": null,
       "firstSeen": "2026-12-14",
@@ -1332,10 +1348,7 @@
           "event": "announcement"
         }
       ],
-      "targets": [
-        "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
-        "https://www.garmin.com.cn/products/wearables/descent-x10/"
-      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": "2026-11-18",
       "headlineCNY": [],
@@ -1343,21 +1356,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
-          "articleDate": "2026-11-18",
-          "event": null,
-          "prices": [
-            {
-              "value": 2580,
-              "currency": "CNY",
-              "basis": "官方建议零售价"
-            }
-          ]
-        }
-      ],
+      "queue": "covered",
+      "relatedSubmission": "同一商品或原始链接",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -1405,10 +1406,7 @@
           "event": "announcement"
         }
       ],
-      "targets": [
-        "https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/",
-        "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/"
-      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": "2026-11-17",
       "headlineCNY": [],
@@ -1416,28 +1414,9 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/",
-          "articleDate": "2026-11-17",
-          "event": null,
-          "prices": [
-            {
-              "value": 3190,
-              "currency": "CNY",
-              "basis": "官方建议零售价",
-              "variant": "Edge Explore 3"
-            },
-            {
-              "value": 3990,
-              "currency": "CNY",
-              "basis": "官方建议零售价",
-              "variant": "Edge Explore 3 Plus"
-            }
-          ]
-        }
-      ],
+      "queue": "covered",
+      "relatedSubmission": "同一商品或原始链接",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -1485,9 +1464,7 @@
           "event": "reference"
         }
       ],
-      "targets": [
-        "https://www.switch-science.com/products/11505"
-      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-07",
       "headlineCNY": [],
@@ -1495,8 +1472,58 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older",
+      "queue": "covered",
+      "relatedSubmission": "同货号 SEN0736",
       "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "2dc1427ac7653102a739",
+      "model": "PUDU D9 升级款",
+      "firstSeen": "2026-12-14",
+      "links": [
+        {
+          "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "source": "普渡机器人官方新闻",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-11",
+          "event": "announcement",
+          "originalReportDate": "2026-12-11"
+        },
+        {
+          "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8zTHFZbklXdUhhMnlfck4ybWN3RmVRXy1xQkI3MF9xckhsV2x2QVRKOXV6V0tCV3FXOFhCNWZIN1lGM1dhbE9lRVM1NGhtUy1GRTVJaC13?oc=5",
+          "source": "中国技术现场演示",
+          "index": true,
+          "firstSeen": "2026-12-14",
+          "reportDate": "2026-12-11",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-11",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [
+        {
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "articleDate": "2026-12-11",
+          "event": {
+            "type": "厂商展示升级款",
+            "on": "2026-12-10"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -1973,43 +2000,6 @@
       }
     },
     {
-      "url": "https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "listing": {
-        "value": 2624.99,
-        "model": "Arduino VENTUNO Q",
-        "source": "https://www.waveshare.net/left_column/new.htm",
-        "kind": "new-arrival"
-      },
-      "status": "ok",
-      "native": {
-        "title": "Arduino VENTUNO Q 边缘AI计算机 高通和STM32双架构 40 dense TOPS 丰富工业/机器人扩展",
-        "articleDate": null,
-        "specs": [
-          "250MHz",
-          "4MB",
-          "1.5MB",
-          "16GB",
-          "2×8GB",
-          "64GB",
-          "6GHz",
-          "20V",
-          "24V",
-          "-10°C",
-          "60°C",
-          "160×100×25.8mm"
-        ],
-        "features": [
-          "深度测量",
-          "无线连接"
-        ],
-        "image": "https://www.waveshare.net/photo/development-board/Arduino-VENTUNO-Q/Arduino-VENTUNO-Q-1.jpg",
-        "model": "Arduino VENTUNO Q",
-        "sku": "35981"
-      }
-    },
-    {
       "url": "https://www.dfrobot.com.cn/goods-4361.html",
       "day": "2026-12-16",
       "attempts": 1,
@@ -2144,6 +2134,124 @@
       }
     },
     {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W",
+          "20W",
+          "10W",
+          "150W",
+          "800mAh"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/040/128.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W"
+        ],
+        "features": [
+          "语音控制",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-10"
+        }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/030/405.htm",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "优龙机器人发布如影系列外骨骼,1000台整机启动定向捐赠 - IT之家",
+        "articleDate": "2026-11-21",
+        "specs": [
+          "5000mAh",
+          "6小时"
+        ],
+        "features": [
+          "助力控制",
+          "语音控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/745b4507-e72d-4e0d-b1d9-c0a947665e13.jpg",
+        "eventHint": {
+          "type": "媒体报道发布会",
+          "on": "2026-11-20"
+        }
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "120fps",
+          "16hours"
+        ],
+        "features": [
+          "眼动追踪"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
+        "reportedPrices": [
+          {
+            "value": 2799,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
       "url": "https://item.lenovo.com.cn/product/1059036.html",
       "day": "2026-12-16",
       "attempts": 1,
@@ -2226,70 +2334,6 @@
       }
     },
     {
-      "url": "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Garmin 佳明发布 Descent X10 智能专业潜水电脑 | 最新动态 | Garmin 佳明官方网站",
-        "articleDate": null,
-        "specs": [
-          "2.1英寸",
-          "100米",
-          "50小时"
-        ],
-        "features": [
-          "深度测量"
-        ],
-        "image": "https://www.garmin.com.cn/m/cn/g/news/news_descentX10-cover.jpg",
-        "reportedPrices": [
-          {
-            "value": 2580,
-            "currency": "CNY",
-            "basis": "官方建议零售价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.garmin.com.cn/products/wearables/descent-x10/",
-      "day": "2026-12-16",
-      "attempts": 2,
-      "previousStatus": "ok",
-      "status": "ok",
-      "native": {
-        "title": "Garmin Descent X10 | 水肺潜水电脑 | 智能穿戴 | Garmin 佳明官方网站",
-        "articleDate": null,
-        "specs": [
-          "2.1英寸",
-          "50小时",
-          "26mm",
-          "100米",
-          "56.4x72.2x20.2mm",
-          "360mm",
-          "90g",
-          "130g",
-          "320x240像素",
-          "120MB",
-          "10分钟",
-          "3分钟"
-        ],
-        "features": [
-          "深度测量",
-          "无线连接"
-        ],
-        "image": "https://www.garmin.com.cn/m/cn/g/products/descent-x10-cf-lg.jpg",
-        "sku": "010-04686-10",
-        "model": "Descent X10",
-        "price": {
-          "value": 2580,
-          "currency": "CNY",
-          "basis": "官方同料号在售报价",
-          "observedOn": "2026-12-16"
-        }
-      }
-    },
-    {
       "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
       "day": "2026-12-16",
       "attempts": 1,
@@ -2315,71 +2359,6 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
-      }
-    },
-    {
-      "url": "https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Garmin 佳明发布 Edge Explore 3 系列 GPS 智能碳骑迹码表 | 最新动态 | Garmin 佳明官方网站",
-        "articleDate": null,
-        "specs": [
-          "16小时",
-          "14小时",
-          "48小时"
-        ],
-        "features": [],
-        "image": "https://www.garmin.com.cn/m/cn/g/news/news_edge-explore3-cover.jpg",
-        "reportedPrices": [
-          {
-            "value": 3190,
-            "currency": "CNY",
-            "basis": "官方建议零售价",
-            "variant": "Edge Explore 3"
-          },
-          {
-            "value": 3990,
-            "currency": "CNY",
-            "basis": "官方建议零售价",
-            "variant": "Edge Explore 3 Plus"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Garmin Edge Explore 3 | 自行车码表 | 骑行装备 | 运动休闲 | Garmin 佳明官方网站",
-        "articleDate": null,
-        "specs": [
-          "16小时",
-          "48小时",
-          "53.8x104.5x18.0mm",
-          "118.8g",
-          "360x640像素",
-          "32GB",
-          "200小时",
-          "1GB",
-          "13GB"
-        ],
-        "features": [
-          "环境感应",
-          "无线连接"
-        ],
-        "image": "https://www.garmin.com.cn/m/cn/g/products/edge-explore3-cf-lg.jpg",
-        "sku": "010-04661-04",
-        "model": "Edge Explore 3",
-        "price": {
-          "value": 3190,
-          "currency": "CNY",
-          "basis": "官方同料号在售报价",
-          "observedOn": "2026-12-16"
-        }
       }
     },
     {
@@ -2411,36 +2390,22 @@
       }
     },
     {
-      "url": "https://www.switch-science.com/products/11505",
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
       "day": "2026-12-16",
       "attempts": 1,
       "status": "ok",
       "native": {
-        "title": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈) — スイッチサイエンス",
-        "articleDate": null,
-        "specs": [
-          "240ms",
-          "3.3V",
-          "60cm",
-          "20cm",
-          "90cm",
-          "50°C",
-          "70°C",
-          "7.2mm",
-          "19mm"
-        ],
+        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+        "articleDate": "2026-12-11",
         "features": [
-          "人脸识别",
-          "离线识别",
-          "掌静脉识别"
+          "地形感知",
+          "仿生操作"
         ],
-        "image": null,
-        "model": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈)",
-        "sku": "11505",
-        "price": {
-          "value": 4411,
-          "currency": "JPY",
-          "basis": "日本店标价"
+        "specs": [],
+        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
+        "eventHint": {
+          "type": "厂商展示升级款",
+          "on": "2026-12-10"
         }
       }
     }
