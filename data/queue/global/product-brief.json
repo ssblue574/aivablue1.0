@@ -2,15 +2,15 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 89,
-    "groups": 75,
+    "raw": 90,
+    "groups": 76,
     "merged": 14,
-    "firstSeen": 19,
-    "reportToday": 0,
+    "firstSeen": 20,
+    "reportToday": 1,
     "catalogueToday": 0,
-    "samePage": 2,
-    "withFields": 7,
-    "verify": 2,
+    "samePage": 0,
+    "withFields": 5,
+    "verify": 3,
     "other": 5,
     "undated": 2,
     "index": 24,
@@ -20,11 +20,11 @@
     "priceConflicts": 2,
     "pages": 36,
     "readable": 34,
-    "nativePrice": 10,
-    "nativeCNY": 2,
+    "nativePrice": 8,
+    "nativeCNY": 0,
     "nativeImages": 26,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "imageChecked": 11,
+    "imageHeaders": 11,
     "salesReview": 1,
     "nativeFeatures": 27,
     "nativeSpecs": 19,
@@ -39,15 +39,15 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 89,
-        "groups": 75,
+        "raw": 90,
+        "groups": 76,
         "merged": 14,
-        "firstSeen": 19,
-        "reportToday": 0,
+        "firstSeen": 20,
+        "reportToday": 1,
         "catalogueToday": 0,
-        "samePage": 2,
-        "withFields": 7,
-        "verify": 2,
+        "samePage": 0,
+        "withFields": 5,
+        "verify": 3,
         "other": 5,
         "undated": 2,
         "index": 24,
@@ -57,11 +57,11 @@
         "priceConflicts": 2,
         "pages": 36,
         "readable": 34,
-        "nativePrice": 10,
-        "nativeCNY": 2,
+        "nativePrice": 8,
+        "nativeCNY": 0,
         "nativeImages": 26,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "imageChecked": 11,
+        "imageHeaders": 11,
         "salesReview": 1,
         "nativeFeatures": 27,
         "nativeSpecs": 19,
@@ -78,18 +78,45 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 1,
+        "admitted": 0,
         "visible": 0,
         "waiting": 0,
-        "gap": 9,
+        "gap": 10,
         "balanceGap": {
           "china": 4,
-          "overseas": 5
+          "overseas": 6
         }
       }
     }
   ],
   "groups": [
+    {
+      "id": "0aa4ead3cb996191dde7",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "1,911 Parcels an Hour: X Square Robot Brings High-Speed Logistics Technology to CES Debut",
+          "url": "https://www.prnewswire.com/news-releases/1-911-parcels-an-hour-x-square-robot-brings-high-speed-logistics-technology-to-ces-debut-302968695.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "411325b58d7a9e4bc7a8",
       "model": "元力星星",
@@ -574,7 +601,20 @@
       ],
       "releaseDate": null,
       "queue": "undated",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.dfrobot.com.cn/goods-4361.html",
+          "articleDate": null,
+          "event": null,
+          "prices": [
+            {
+              "value": 469,
+              "currency": "CNY",
+              "basis": "商城标价（缺货）"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": [],
       "crossCheck": {
         "sku": "DFR1283",
@@ -650,7 +690,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.dfrobot.com.cn/goods-4346.html",
+          "articleDate": null,
+          "event": null,
+          "prices": [
+            {
+              "value": 169,
+              "currency": "CNY",
+              "basis": "历史标价（库存待核）"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": [],
       "crossCheck": {
         "sku": "SEN0670",
@@ -2953,6 +3006,11 @@
             "variant": "右手"
           }
         ]
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 12928
       }
     },
     {
@@ -3046,13 +3104,14 @@
     {
       "url": "https://www.dfrobot.com.cn/goods-4361.html",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
       "listing": {
         "value": 469,
         "model": null,
         "source": "https://www.dfrobot.com.cn/category-217.html",
         "kind": "new-arrival"
       },
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "EDGE101 工业级ESP32物联网可编程控制器 | 4G CAT1 + RS485/CAN/以太网 - DFRobot创客商城",
@@ -3077,11 +3136,14 @@
         "image": "https://ws.dfrobot.com.cn/Fpe4TwvBwXJdSH_nWs4UDpZbETHl?imageView2/1/w/486/h/486",
         "model": "EDGE101工业级ESP32物联网可编程控制器(含4G CAT1,RS485/CAN/以太网)",
         "sku": "DFR1283",
-        "price": {
-          "value": 469,
-          "currency": "CNY",
-          "basis": "商品页标价"
-        }
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 469,
+            "currency": "CNY",
+            "basis": "商城标价（缺货）"
+          }
+        ]
       },
       "imageCheck": {
         "status": "headers-ok",
@@ -3115,7 +3177,8 @@
     {
       "url": "https://www.dfrobot.com.cn/goods-4356.html",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "RDK S100P AI开发套件欧标版本:128 TOPS 算控一体化机器人计算平台 - DFRobot创客商城",
@@ -3137,7 +3200,8 @@
         "image": "https://ws.dfrobot.com.cn/FjMh6VtN5Uw6ZCbQEYdY-KC_hlIA?imageView2/1/w/486/h/486",
         "conflict": true,
         "model": "RDK S100P 地瓜机器人AI智能开发套件(128 TOPS AI算力,欧标插头)",
-        "sku": "DFR1303"
+        "sku": "DFR1303",
+        "availability": "unverified"
       }
     },
     {
@@ -3193,11 +3257,13 @@
         "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
         "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
         "sku": "SEN0670",
-        "price": {
-          "value": 169,
-          "currency": "CNY",
-          "basis": "商品页标价"
-        }
+        "reportedPrices": [
+          {
+            "value": 169,
+            "currency": "CNY",
+            "basis": "历史标价（库存待核）"
+          }
+        ]
       }
     },
     {
@@ -3497,6 +3563,11 @@
         ],
         "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255",
         "imageOrigin": "catalogue"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 33922
       }
     },
     {
