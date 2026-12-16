@@ -33,8 +33,8 @@
       "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 3,
-      "verifiedReserveGap": 7
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "startup": {
       "label": "初创雷达",
@@ -63,8 +63,8 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 2,
-      "reserveGap": 8,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 1,
@@ -84,8 +84,8 @@
       "reserveGap": 6,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 4,
+      "verifiedReserveGap": 6
     }
   },
   "priority": [
@@ -97,39 +97,40 @@
     "day": "2026-12-18",
     "rehearsal": {
       "passed": [
+        "classic-buffalo-dart-elevator-1842",
+        "classic-crossness-beam-engines-18650404",
+        "classic-howrah-suspended-span-19430203",
+        "classic-wuhan-bridge-core-sampling-19571015",
         "flash-usesdelta-codecov-inputs-20261217",
+        "intel-adobe-generative-edit-controls-20261216",
         "intel-amd-hyperloom-radeon-qwen-20261215",
         "intel-brazil-inmet-forecast-room-20261215",
+        "intel-taijing-six-antenna-20261216",
         "intel-uk-hs2-civil-progress-20261216",
         "startup-netbox-labs-series-c-20261214",
         "startup-rhinos-library-cleaning-20261208",
         "startup-semiqon-vtt-cooling-20261216"
       ],
-      "failed": [],
-      "untested": [
-        "classic-buffalo-dart-elevator-1842",
-        "classic-crossness-beam-engines-18650404",
-        "classic-howrah-suspended-span-19430203",
-        "classic-wuhan-bridge-core-sampling-19571015",
+      "failed": [
         "flash-sheetpigeon-stocktake-20261217",
-        "intel-adobe-generative-edit-controls-20261216",
-        "intel-google-school-search-controls-20261216",
-        "intel-taijing-six-antenna-20261216",
+        "intel-google-school-search-controls-20261216"
+      ],
+      "untested": [
+        "intel-east-anglia-three-hvdc-20261215",
         "intel-uq-wear-alloys-20261215"
       ]
     },
-    "checkedAt": "2026-12-16T19:21:37.761Z",
+    "checkedAt": "2026-12-16T20:53:27.860Z",
     "eligibleIds": [
       "classic-buffalo-dart-elevator-1842",
       "classic-crossness-beam-engines-18650404",
       "classic-howrah-suspended-span-19430203",
       "classic-wuhan-bridge-core-sampling-19571015",
-      "flash-sheetpigeon-stocktake-20261217",
       "flash-usesdelta-codecov-inputs-20261217",
       "intel-adobe-generative-edit-controls-20261216",
       "intel-amd-hyperloom-radeon-qwen-20261215",
       "intel-brazil-inmet-forecast-room-20261215",
-      "intel-google-school-search-controls-20261216",
+      "intel-east-anglia-three-hvdc-20261215",
       "intel-taijing-six-antenna-20261216",
       "intel-uk-hs2-civil-progress-20261216",
       "intel-uq-wear-alloys-20261215",
@@ -457,26 +458,36 @@
         ]
       },
       "next": {
-        "total": 3,
+        "total": 5,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "BR": 1,
+          "CN": 1,
           "GB": 1
         },
         "exposed": {
           "BR": 1,
+          "CN": 1,
           "GB": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "blog.adobe.com",
+            1
+          ],
           [
             "gov.br",
             1
           ],
           [
             "gov.uk",
+            1
+          ],
+          [
+            "minospace.cn",
             1
           ],
           [
