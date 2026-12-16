@@ -3,7 +3,7 @@
 按北京时间统计。90 条原始线索合并为 76 组，减少 14 条重复。今天首次看到 20 组，报道日期为今天且通过初筛的直链 1 组，目录日期为今天的 0 组。
 原站可读 34 / 36 页，其中 1 页列出人民币价且未发现冲突、27 页有功能线索、19 页有至少四项数值线索、26 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 1 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
-图片响应头抽查通过 13 / 13。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
+图片响应头抽查通过 14 / 14。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 当日收稿报告快照显示入库 0，可见 0，距产品合计目标差 10。按品牌还缺国货 4、海外 6。 [当日日报](../../inbox/reports/2026-12-16.json)
@@ -110,7 +110,7 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [Shelly BLU Gateway Gen3](<https://us.shelly.com/products/shelly-blu-gateway-gen3>) · 3800235261934 | 可读 | USD 24.99 · Shelly 美国商城目录与在售货号一致 | 蓝牙网关、无线连接、60x27x11mm、10g、-20°C、40°C | [目录图 · 响应正常](<https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848>) | — |
 | [AtomS3R AI Chatbot Kit  8MB PSRAM  v1B](<https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b>) · K147-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K147-V1B>) | 可读 | USD 21 · M5Stack 国际商城目录与在售货号一致 | 语音识别、唤醒词、无线连接、240MHz、8MB、2.4GHz、1W | [目录图 · 响应正常](<https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129>) | — |
 | [M5Stack CoreP4X – An ESP32-P4X IoT controller wi](<https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/>) | 可读 | 待查 | 无线连接、16MB、32MB、2.4GHz、1W | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png>) | — |
-| [M5Stack CoreP4X Dev Kit with 2.64 inch Display  ](<https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4>) · C157 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/C157>) | 可读 | USD 59 · M5Stack 国际商城目录与在售货号一致 | 触控交互、智能家居控制、无线连接、400MHz、40MHz、16MB、32MB | [目录图 · 查源](<https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473>) | — |
+| [M5Stack CoreP4X Dev Kit with 2.64 inch Display  ](<https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4>) · C157 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/C157>) | 可读 | USD 59 · M5Stack 国际商城目录与在售货号一致 | 触控交互、智能家居控制、无线连接、400MHz、40MHz、16MB、32MB | [目录图 · 响应正常](<https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473>) | — |
 | [TNY-360 V2 – An ESP32-S3 quadruped robot with 20](<https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/>) | 可读 | 待查 | 无线连接、360V、200Hz、240MHz、8MB | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg>) | — |
 | [Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, ](<https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en>) | 可读 | 待查 | 地形感知、仿生操作 | [查源](<https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG>) | — |
 

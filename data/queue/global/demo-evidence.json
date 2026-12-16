@@ -1,11 +1,11 @@
 {
   "day": "2026-12-16",
-  "searched": 86,
-  "examined": 21,
-  "apiCalls": 9,
-  "readme": 20,
+  "searched": 120,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -378,11 +378,6 @@
     {
       "name": "darkzOGx/open-cold-email",
       "updated": "2026-12-14T05:49:30Z",
-      "day": "2026-12-15"
-    },
-    {
-      "name": "komako-workshop/awesome-tested-design-skills",
-      "updated": "2026-12-15T05:13:24Z",
       "day": "2026-12-15"
     },
     {
@@ -1931,23 +1926,29 @@
       "name": "zatara-moe/david-zatara",
       "updated": "2026-12-16T04:44:05Z",
       "day": "2026-12-16"
+    },
+    {
+      "name": "komako-workshop/awesome-tested-design-skills",
+      "updated": "2026-12-16T00:49:49Z",
+      "day": "2026-12-16",
+      "retryAt": 1797422994294
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"interactive demo\" in:readme",
+      "date": "created",
+      "term": "walkthrough in:readme",
       "returned": 60,
-      "eligible": 38
+      "eligible": 52
     },
     {
       "date": "created",
-      "term": "\"交互演示\" in:readme",
-      "returned": 26,
-      "eligible": 0
+      "term": "\"sample report\" in:readme",
+      "returned": 60,
+      "eligible": 56
     }
   ],
-  "releases": 1,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
