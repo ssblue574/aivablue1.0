@@ -1,7 +1,7 @@
 // Read only exact public URLs. Never forward a search link, user query,
 // arbitrary host, redirect, account page, or an access restriction to a provider.
 import {requestPublic,metadata} from './fetch-cover.mjs';
-import {pageProduct,readOffer,signalsFor} from './editorial-policy.mjs';
+import {pageProduct,readOffer,signalsFor,dfAvailability} from './editorial-policy.mjs';
 import {brandStore,catalogueDetail,shopImage} from './brand-catalogue.mjs';
 
 const shops=[
@@ -334,7 +334,13 @@ export async function nativeFields(url,html,listing,get){
     result.model=name;
     if(sku)result.sku=sku;
     const prices=[...html.matchAll(/id=["']ECS_SHOPPRICE["']\s*>\s*[¥￥]\s*(\d+(?:\.\d{1,2})?)\s*</gi)];
-    if(!result.conflict&&sku&&prices.length===1&&validMoney(+prices[0][1]))result.price={value:+prices[0][1],currency:'CNY',basis:'商品页标价'};
+    const stock=dfAvailability(html);
+    result.availability=stock.availability;
+    if(!result.conflict&&sku&&prices.length===1&&validMoney(+prices[0][1])){
+      const quote={value:+prices[0][1],currency:'CNY',basis:'商品页标价'};
+      if(stock.availability==='in-stock'&&stock.value===quote.value)result.price=quote;
+      else result.reportedPrices=[{...quote,basis:stock.availability==='out-of-stock'?'商城标价（缺货）':'商城标价（库存待核）'}];
+    }
   }else if(store==='switch-science'){
     const products=nodes.filter(x=>x['@type']==='Product');
     const p=products[0];
@@ -529,7 +535,14 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
       if(image&&image!==cache.native.image)
         cache={...cache,listing,native:{...cache.native,image,imageOrigin:'catalogue'},imageCheck:undefined};
     }
+    // Cached quotes from before stock checks cannot survive a failed
+    // refresh or the per-host budget as verified in-stock offers.
+    if(storeOf(url)==='dfrobot'&&cache?.native?.price&&!cache.native.availability){
+      const {price,...rest}=cache.native;
+      cache={...cache,native:{...rest,reportedPrices:[{...price,basis:'历史标价（库存待核）'}]}};
+    }
     const update=cache?.status==='ok'&&((url.startsWith('https://prtimes.jp/')&&!cache.native?.salesDates)||
+      (storeOf(url)==='dfrobot'&&!cache.native?.availability)||
       (storeOf(url)==='switch-science'&&(!cache.native?.availability||!cache.native.image))||
       (url.includes('/baseus-energeek-pro-gd31-')&&!cache.native?.reportedPrices));
     const old=cache&&cache.attempts<2&&(update||isTransient(cache.status)||cache.native?.priceCheck==='unverified'&&!cache.apify&&!cache.firecrawl);
@@ -581,7 +594,7 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     if(providers[provider]!=='按需启用'||signal.aborted)return;
     const p=pages.find(page=>{
       if(!storeOf(page.url)||page.status!=='ok'||page[provider]||!page.native?.model||page.native.conflict)return false;
-      if(storeOf(page.url)==='switch-science'&&page.native.availability!=='in-stock')return false;
+      if(['dfrobot','switch-science'].includes(storeOf(page.url))&&page.native.availability!=='in-stock')return false;
       if(last?.checked?.[provider]?.includes(page.url)||recent.some(d=>d.checked?.[provider]?.includes(page.url)))return false;
       return provider==='firecrawl'?storeOf(page.url)!=='xiaomi'&&page.native.specs.length<4:!page.native.price;
     });

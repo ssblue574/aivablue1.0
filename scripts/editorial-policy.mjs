@@ -368,6 +368,41 @@ export function wavePrice(x,signals,listing){
     x.purchaseLinks?.some(l=>l.url===row.url&&l.market==='中国大陆'));
 }
 
+// The mainland store renders controls even when goods.js displays
+// "temporarily out of stock". A price or a button alone is insufficient.
+function dfListing(url){
+  try {
+    const u=new URL(url);
+    return /^(?:www|mall)\.dfrobot\.com\.cn$/i.test(u.hostname)&&/^\/goods-\d{2,9}\.html\/?$/.test(u.pathname);
+  }catch{return false}
+}
+export function dfAvailability(html){
+  const clean=html.replace(/<!--[\s\S]*?-->|<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+  const panels=[...clean.matchAll(/<div\b[^>]{0,1000}>/gi)].map(x=>x[0]).filter(t=>/\sclass\s*=\s*["']goodsMes["']/i.test(t));
+  const unknown={availability:'unverified'};
+  if(panels.length!==1)return unknown;
+  const stock=[...panels[0].matchAll(/\sdata-stock\s*=\s*["']([^"']*)["']/gi)];
+  if(stock.length!==1)return unknown;
+  const value=stock[0][1].trim();
+  // Reject duplicate attributes even when only one is well-formed.
+  if((panels[0].match(/\sdata-stock\s*=/gi)||[]).length!==1||
+     (panels[0].match(/\sdata-price\s*=/gi)||[]).length!==1)return unknown;
+  const claimed=clean.match(/<meta\b[^>]*name=["']keywords["'][^>]*content=["']([^"']+)["']/i)?.[1]?.match(/\b(?:DFR|SEN)\d{4,6}\b/i)?.[0];
+  const actual=clean.match(/>货号<\/div>\s*<div\s+class=["']content2["']>\s*([A-Za-z0-9_-]{3,25})\s*<\/div>/)?.[1];
+  if(claimed&&actual&&claimed.toUpperCase()!==actual.toUpperCase())return unknown;
+  if(/^(?:0+|-\d+|缺货|无货|已售罄)$/.test(value))return {availability:'out-of-stock'};
+  if(!/^(?:有货|[1-9]\d{0,7})$/.test(value))return unknown;
+  const prices=[...panels[0].matchAll(/\sdata-price\s*=\s*["'](\d{1,8}(?:\.\d{1,2})?)["']/gi)];
+  const labels=[...clean.matchAll(/\sid=["']ECS_SHOPPRICE["']\s*>\s*[¥￥]\s*(\d{1,8}(?:\.\d{1,2})?)\s*</gi)];
+  if(prices.length!==1||labels.length!==1||+prices[0][1]!==+labels[0][1]||!asCents(+prices[0][1]))return unknown;
+  return {availability:'in-stock',value:+prices[0][1]};
+}
+function requireDfStock(link,final,signals,price){
+  if(!dfListing(link)&&!dfListing(final))return;
+  ensure(link===final&&signals.dfOffer?.availability==='in-stock'&&
+    (price===undefined||signals.dfOffer.value===price),'创客商城当前规格缺货、库存不明或页面实价不一致');
+}
+
 export function signalsFor(html, plain, url) {
   const links = [];
   // Bind a real player to its own source, never to an unrelated download link.
@@ -397,6 +432,7 @@ export function signalsFor(html, plain, url) {
   const demoTitle=/<title\b[^>]*>[^<]{0,150}(?:公開デモ|操作デモ|体験デモ)[^<]{0,100}<\/title>/i.test(html);
   return { text:plain, player:publicPlayer(html,url)??player, links, ...(clips.length?{clips}:{}), ...(storeAlias?{storeAlias}:{}),
     ...(demoTitle?{demoTitle:true}:{}),
+    ...(dfListing(url)?{dfOffer:dfAvailability(html)}:{}),
     ...catalogueData(String(url),html,plain) };
 }
 function videoKey(raw) {
@@ -472,6 +508,7 @@ export async function verifyEditorial(x, day, read, cfg) {
     if (/潜水电脑/.test(x.category)) ensure(/深度传感器|水深传感器/.test(smartText)&&
       /潜水记录|潜水日志|潜水模式/.test(smartText),'缺该型号专用水深感知及记录依据');
     const quote = await page(x.chinaPrice.sourceUrl);
+    requireDfStock(x.chinaPrice.sourceUrl,(await read(x.chinaPrice.sourceUrl)).finalUrl,quote,x.chinaPrice.value);
     const resale=x.purchaseLinks.filter(l=>waveShop.test(l.url)&&l.url!==x.sourceUrl);
     const thirdParty=resale.length>0;
     const waves=waveShop.test(x.sourceUrl)||waveCatalogue(x.priceSourceUrl)||(!thirdParty&&waveCatalogue(x.chinaPrice.sourceUrl));
@@ -513,6 +550,7 @@ export async function verifyEditorial(x, day, read, cfg) {
       const purchase = await page(link.url), text = purchase.text;
       const final = detail((await read(link.url)).finalUrl);
       ensure(!seen.has(final), '购买渠道重定向后重复'); seen.add(final);
+      requireDfStock(link.url,final,purchase,link.url===x.chinaPrice.sourceUrl?x.chinaPrice.value:undefined);
       if(waveShop.test(final)){
         if(thirdParty&&final===resale[0].url&&link.url===final)continue;
         ensure(waves&&final===x.sourceUrl&&link.url===final&&link.market==='中国大陆'&&

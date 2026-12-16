@@ -41,6 +41,27 @@ const probe = (draft,overrides={}) => sources(draft,{policyDay:day,policyConfig:
       u.href===watch?'<video src="https://media.fixture.net/demo.mp4"></video>':'');
     return {result:text?'pass':'blocked',finalUrl:u.href,status:200,normalized:text+u.href,hash:u.href,signals:signalsFor(html,text,u.href)};
   }});
+test('缺货商城仍显示购买按钮，仅放行可核实的同页在售库存和金额，附加链接同查',async()=>{
+  const url='https://www.dfrobot.com.cn/goods-4040.html',other='https://mall.dfrobot.com.cn/goods-4041.html';
+  const x=product(); x.verifiedSources.push(url);x.chinaPrice.sourceUrl=url;x.purchaseLinks[0].url=url;
+  const text='AX-12 中国大陆 ￥1299.00 加入购物车 立即购买';
+  const panel='<div class="goodsMes" data-price="1299.00" data-stock="2"></div>';
+  const tag='<font id="ECS_SHOPPRICE">￥1299.00 </font>';
+  const check=html=>probe(x,{[url]:text,['html'+url]:html});
+  for(const state of ['2','有货','1'])assert.equal((await check(panel.replace('"2"','"'+state+'"')+tag)).pass,true);
+  for(const bad of [tag,panel,panel+panel+tag,panel+tag+tag,panel.replace('1299','1200')+tag,
+    '<!--'+panel+'-->'+tag,'<script>'+panel+'</script>'+tag,
+    panel.replace('data-price','data-price="bad" data-price')+tag,
+    panel+tag+'<meta name="keywords" content="DFR1234"><div>货号</div><div class="content2">DFR2345</div>',
+    ...['0','-1','缺货','无货','预定','8-9','1件',''].map(s=>panel.replace('"2"','"'+s+'"')+tag)]){
+    const r=await check(bad);
+    assert.equal(r.pass,false);
+    assert.match(r.reason,/库存/);
+  }
+  x.verifiedSources.push(other);x.purchaseLinks.push({name:'另一个选项',market:'中国大陆',url:other});
+  const alt=await probe(x,{[url]:text,['html'+url]:panel+tag,[other]:text,['html'+other]:panel.replace('"2"','"0"')+tag});
+  assert.equal(alt.pass,false);assert.match(alt.reason,/库存/);
+});
 test('已开放的交互演示须在原稿明确宣布并且能读到链接的实际样例操作区',async()=>{
   const x=flash(),demo='https://app.fixture.org/demo/';
   delete x.video;

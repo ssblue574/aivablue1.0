@@ -172,13 +172,21 @@ test('培训课程与专题网站留底，新镜框与新设备分开标注，�
 
 test('商品页限定货号和正文，日元与人民币分离，不从导航、推荐商品或模糊币种造价',async()=>{
   const html='<title>FP01 传感器 - DFRobot</title><h1>FP01 传感器</h1><p>温湿度传感器 5G 24小时送达</p>'+
-    '<font id="ECS_SHOPPRICE">￥129.00 </font><div>货号</div><div class="content2">SEN0736</div>'+
+    '<div class="goodsMes" data-stock="3" data-price="129"></div><font id="ECS_SHOPPRICE">￥129.00 </font><div>货号</div><div class="content2">SEN0736</div>'+
     '<p>用户评价 简介 人脸识别 3.3V 3.3V 240ms -20°C 浏览历史 24小时</p>';
   const n=await nativeFields(df,html);
   assert.deepEqual(n.features,['人脸识别']);
   assert.deepEqual(n.specs,['3.3V','240ms','-20°C']);
   assert.equal(n.price.value,129);
   assert.equal(n.price.currency,'CNY');
+  assert.equal(n.availability,'in-stock');
+  const empty=await nativeFields(df,html.replace('data-stock="3"','data-stock="0"'));
+  assert.equal(empty.price,undefined);
+  assert.equal(empty.availability,'out-of-stock');
+  assert.equal(empty.reportedPrices[0].value,129);
+  const unknown=await nativeFields(df,html.replace('data-stock="3"',''));
+  assert.equal(unknown.price,undefined);
+  assert.equal(unknown.availability,'unverified');
   assert.equal((await nativeFields(df,html+'<span id="ECS_SHOPPRICE">￥5</span>')).price,undefined);
   assert.equal((await nativeFields(df,html,{value:139})).conflict,true);
   const product={'@type':'Product',name:'FP01',sku:'11505',offers:{'@type':'Offer',url:jp+'?variant=45',priceCurrency:'JPY',price:4411,availability:'https://schema.org/InStock'}};
@@ -476,7 +484,7 @@ test('国际商店只认可 JSON、正文与供应商货号一致的明价，演
     {'@type':'Product',name:model,sku:code,brand:{name:'DFRobot'},offers},
     {'@type':'VideoObject',name:model,uploadDate:'2026-08-19T16:00:00Z'}])+'</script>'+
     '<div class="product-prices d-flex">$29.90</div> <div class="product-sku">SKU: '+code+'</div>'+'-'.repeat(80);
-  const cn='<title>AI姿态传感器</title><h1>AI姿态传感器</h1><font id="ECS_SHOPPRICE">￥169</font>'+
+  const cn='<title>AI姿态传感器</title><h1>AI姿态传感器</h1><div class="goodsMes" data-stock="有货" data-price="169.00"></div><font id="ECS_SHOPPRICE">￥169</font>'+
     '<div>货号</div><div class="content2">'+sku+'</div><p>用户评价 简介 姿态识别 3.3V 240ms -20°C 浏览历史</p>';
   const inputs={day,rows:[{url:home,title:'AI 传感器',firstSeen:day}],get:async u=>response(u,200,u===home?cn:make(offer))};
   const b=await productBrief(inputs);
@@ -517,7 +525,7 @@ test('官方两个版本的建议零售价各归其型，商城报价与目录�
   const n=await nativeFields(u,html);
   assert.deepEqual(n.reportedPrices.map(x=>[x.variant,x.value]),[['Edge Explore 3',3190],['Edge Explore 3 Plus',3990]]);
   const detail='<title>FP01 传感器</title><h1>FP01 传感器</h1><meta property="og:image" content="https://ws.dfrobot.com.cn/FP01.jpg">'+
-    '<font id="ECS_SHOPPRICE">￥129.00 </font><div>货号</div><div class="content2">SEN0736</div>'+
+    '<div class="goodsMes" data-stock="3" data-price="129"></div><font id="ECS_SHOPPRICE">￥129.00 </font><div>货号</div><div class="content2">SEN0736</div>'+
     '<p>用户评价 简介 人脸识别 3.3V 240ms -20°C 浏览历史 24小时</p>';
   const item={url:df,title:'FP01 传感器',firstSeen:day};
   const b=await productBrief({day,rows:[item],offers:[{url:df,listedCNY:199,observedOn:day,sourceUrl:'https://www.dfrobot.com.cn/'}],
