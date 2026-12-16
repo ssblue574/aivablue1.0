@@ -1,0 +1,25 @@
+{
+  "id": "flash-masktake-live-follow-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "source": "najeebulhussan · Masktake",
+  "sourceUrl": "https://github.com/najeebulhussan/masktake/releases/tag/v0.8.0",
+  "eventSourceUrl": "https://github.com/najeebulhussan/masktake/releases/tag/v0.8.0",
+  "verifiedSources": [
+    "https://github.com/najeebulhussan/masktake/releases/tag/v0.8.0",
+    "https://raw.githubusercontent.com/najeebulhussan/masktake/3609af01f1c4d87ebeae9811facd112d975a8d40/README.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/najeebulhussan/masktake/3609af01f1c4d87ebeae9811facd112d975a8d40/docs/live-follow.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/najeebulhussan/masktake/3609af01f1c4d87ebeae9811facd112d975a8d40/LICENSE",
+  "imageCredit": "© 2026 najeebulhussan and Masktake contributors，Masktake 直播跟踪演示界面，MIT 许可，原图转为 WebP。",
+  "title": "画面里的遮挡跟丢了怎么办？Masktake 公开演示直播窗口实时打码",
+  "eventName": "Masktake 0.8.0 软件发布与 Live Follow 实时跟踪技术演示",
+  "lead": "12 月 15 日，Masktake 发布 0.8.0 版并公开演示 Live Follow 功能。开发者用一辆带虚构车牌的小车，展示直播窗口怎样跟着移动的车牌打码，以及跟踪中断后观众会看到什么。",
+  "content": "在演示中先打开输出窗口，再显示画面，橙色小车行驶时，模糊区域会随车牌移动。点选“测试丢失”，系统模拟车牌短暂离开视野，观众端切回等待画面。操作者重新选中目标后，还要再确认一次，画面才会恢复。\n\n这项功能只用于实时输出。单独的录屏工具在采集时仍使用固定遮挡。开发者提醒，目标突然加速、大小变化，或旁边出现相似物体时，都可能跟错位置。",
+  "insight": "需要演示软件的团队可以先用虚构信息排练。在另一块屏幕上查看实际共享窗口，尤其留意从中断到恢复的几秒钟。"
+}
