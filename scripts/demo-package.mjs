@@ -143,6 +143,63 @@ async function verifyViewer(x,proof,body,plain,read,history){
     copy.includes('「'+proof.control+'」')&&proof.values.every(n=>numbers.includes(n)),'正文须交代离线样本的可复核操作和读数');
   return proof.type;
 }
+// Some multilingual release notes link to a versioned case directory
+// instead of a standalone player. Follow only literal repository paths.
+// Bind the sample to the actual release, not the moving default branch.
+function recordedCase(rel,md,file,assets){
+  const body=rel.body||'',version=rel.tag_name.replace(/^v/,'');
+  if(!/^\d+\.\d+\.\d+$/.test(version)||
+    !/(?:合成|模拟|示例)(?:输入|素材|数据)|(?:synthetic|simulated|sample) (?:data|input)/i.test(body)||
+    !/(?:离线|offline)/i.test(body)||!/(?:首发|首次发布|initial release|first (?:public )?release)/i.test(body))return;
+  const linked=assets.filter(a=>body.includes(']('+a.browser_download_url+')')&&assets.filter(b=>b.name===a.name).length===1);
+  const archives=linked.filter(a=>a.size>10000&&/^application\/(?:zip|x-zip-compressed)\b/i.test(a.content_type)&&
+    /\.zip$/i.test(a.name)&&a.name.split(/[-_]/).includes(version));
+  const samples=archives.filter(a=>/(?:^|[-_])(?:examples?|demos?|samples?)[-_.]/i.test(a.name));
+  const described=a=>md.includes(']('+a.browser_download_url+')')||
+    [...md.matchAll(/<a\b[^>]{0,400}\shref=["'](https:\/\/github\.com\/[^"'\s]{1,320})["'][^>]{0,150}>/gi)]
+      .some(m=>m[1]===a.browser_download_url);
+  const app=archives.find(a=>!samples.includes(a)&&described(a));
+  if(!app||samples.length!==1||!described(samples[0])||
+    samples[0].digest===app.digest||!linked.some(a=>/^sha256sums?(?:\.txt)?$/i.test(a.name)))return;
+  const still=labelLinks(md,file).find(m=>m[2]===file&&/录屏|回看|回放|playback|replay/i.test(m[1])&&
+    /时间|定位|时间线|时间戳|timestamp|timeline/i.test(m[1]));
+  if(!still)return;
+  for(const [,title,dir] of labelLinks(md,'')){
+    if(!/^(?:examples|demos|samples)\/[\w-]{1,64}$/.test(dir))continue;
+    const seconds=title.match(/(?:^|\D)([1-9]\d{0,3})\s*(?:秒|[- ]?seconds?\b)/i)?.[1];
+    if(!seconds||+seconds<5)continue;
+    const report=labelLinks(md,'.md').find(m=>m[2].startsWith(dir+'/')&&/记录|报告|report|transcript|log\b/i.test(m[1]));
+    if(!report||report[2]===dir+'/README.md')continue;
+    return {type:'recorded-case',path:dir+'/README.md',dir,seconds:+seconds,report:report[2],asset:samples[0].name};
+  }
+}
+
+async function verifyCase(x,proof,guide,read,history,filmSize){
+  const {dir,seconds,report}=proof;
+  const one=(end,re)=>labelLinks(guide,end).filter(m=>re.test(m[1]));
+  const inputs=one('.mp4',/输入|原始|input|original/i),results=one('.html',/\.html$|交互|结果|result|offline/i);
+  const duration=new RegExp('(?:^|\\D)'+seconds+'\\s*(?:秒|[- ]?seconds?\\b)','i');
+  const copy=x.content||'';
+  need(inputs.length===1&&results.length===1&&guide.includes(']('+report.slice(dir.length+1)+')')&&
+    duration.test(guide)&&duration.test(copy)&&/合成|模拟输入|模拟数据/.test(copy)&&/离线/.test(copy),
+    '需注明演示时长、模拟输入与离线结果，且演示指南应列出唯一输入和输出');
+  const film=dir+'/'+inputs[0][2],output=dir+'/'+results[0][2];
+  need([film,output].every(validPath)&&typeof filmSize==='function'&&await filmSize(film)>10000,
+    '同版本的原始输入录屏不可核实');
+  for(const path of [proof.path,film,output,report])need(await history(path),'输入、评审记录和交互结果须为同日首次公开');
+  const log=await read(report);
+  const times=[...log.matchAll(/(?:^|[|\s])(\d{1,2}):([0-5]\d)(?:\.\d{1,3})?/gm)].map(m=>60*Number(m[1])+Number(m[2]));
+  const html=clearHTML(await read(output));
+  const controls=new Set([...html.matchAll(/<button\b[^>]{0,800}>\s*([^<]{1,55})\s*<\/button>/gi)]
+    .map(m=>m[1].trim()).filter(s=>s.length>=2&&guide.includes(s)&&copy.includes(s)));
+  need(times.length>=3&&times.every((t,i)=>t<=seconds&&(!i||t>times[i-1]))&&
+    times.some(t=>t>0&&new RegExp('(?:^|\\D)'+t+'\\s*秒').test(copy))&&
+    /(?:拖动|选择|切换|调整|drag|select|switch)/i.test(guide)&&controls.size>=2&&
+    /<(?:canvas|svg|input|output)\b/i.test(html)&&/<input\b[^>]{0,600}\btype=["'](?:range|number)["']/i.test(html),
+    '时间线、交互控件和正文中的操作无法相互印证');
+  return proof.type;
+}
+
 export function packagedDemo(rel,md,file,beijing){
   const day=beijing(rel.published_at),body=rel.body||'';
   if(!day||typeof rel.tag_name!=='string'||!rel.tag_name||rel.draft!==false||rel.prerelease!==false||!validPath(file)||
@@ -152,6 +209,8 @@ export function packagedDemo(rel,md,file,beijing){
   const replay=offlineReplay(rel,md,file,assets);
   if(replay)return replay;
   if(!md.includes(']('+file+')'))return;
+  const recorded=recordedCase(rel,md,file,assets);
+  if(recorded)return recorded;
   const viewer=sampleViewer(rel,md,file,assets);
   if(viewer)return viewer;
   const snapshot=interactiveSnapshot(rel,md,file,assets);
@@ -188,10 +247,11 @@ export async function textAsset(url,request){
     r.bytes?.length>0&&r.bytes.length<=1024*1024,'未读到同版本原始演示材料');
   return new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
 }
-export async function verifyPackage(x,proof,file,read,history){
+export async function verifyPackage(x,proof,file,read,history,filmSize){
   need(x.eventSourceUrl===x.sourceUrl&&!x.video,'操作示例或图解不能充当视频或外部播放器');
   need(await history(file),'配图并非本次演示首次发布');
   const body=await read(proof.path),plain=clearHTML(body),copy=x.content||'';
+  if(proof.type==='recorded-case')return verifyCase(x,proof,body,read,history,filmSize);
   if(proof.type==='sample-viewer')return verifyViewer(x,proof,body,plain,read,history);
   if(proof.type==='offline-replay'){
     need(await history(proof.path,true),'离线演示历史与公开发布日不一致');

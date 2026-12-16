@@ -17,6 +17,46 @@ test('only a complete full-canvas first frame qualifies as a demo still',()=>{
   b[38]=0;b[44]=0;assert.throws(()=>fullFirstFrame(b,dims),/画布/);
   b[20]=0;assert.equal(fullFirstFrame(b,dims),false);
 });
+
+test('recorded cases must link the examples, input, release still, dated report and real controls',async()=>{
+  const {packagedDemo,verifyPackage}=await import('../demo-package.mjs');
+  const event=url+'.2.0',file='views/replay.png';
+  const assets=['work-1.2.0-examples.zip','work-1.2.0-linux.zip','SHA256SUMS.txt'].map((name,i)=>({
+    name,state:'uploaded',content_type:i===2?'text/plain':'application/zip',
+    size:1000000,digest:'sha256:'+String(i+1).repeat(64),created_at:when,updated_at:when,
+    browser_download_url:event.replace('/tag/','/download/')+'/'+name
+  }));
+  const links=assets.map(a=>'[下载]('+a.browser_download_url+')').join(' ');
+  const md=links+'\n[20 秒录屏](examples/garden) [复核记录](examples/garden/out/log.md) ![录屏时间定位]('+file+')';
+  const rel={html_url:event,tag_name:'v1.2.0',published_at:when,draft:false,prerelease:false,assets,
+    body:'首发版附模拟输入和离线交互网页。'+links};
+  const identify=(patch={},doc=md)=>packagedDemo({...rel,...patch},doc,file,beijing);
+  const proof=identify();
+  assert.equal(proof.type,'recorded-case');
+  assert.equal(proof.asset,assets[0].name);
+  const htmlLinks=assets.slice(0,2).map(a=>'<a href="'+a.browser_download_url+'">archive</a>').join(' ');
+  assert.deepEqual(identify({},md.replace(links,htmlLinks)),proof);
+  assert.equal(identify({},md.replace(links,htmlLinks.replace('examples.zip','examples.zip.old'))),undefined);
+  for(const patch of [{assets:assets.slice(0,2)},{prerelease:true},{assets:[{...assets[0],digest:assets[1].digest},...assets.slice(1)]},
+    {assets:[{...assets[0],created_at:'2026-12-13T16:45:00Z'},...assets.slice(1)]},{body:rel.body+'预告'}])assert.equal(identify(patch),undefined);
+  assert.equal(identify({},md.replace('garden/out/','garden/../')),undefined);
+  assert.equal(identify({},md.replace('录屏时间定位','商标')),undefined);
+  const guide='[输入视频](in.mp4) 20 秒 [记录](out/log.md) [离线结果](out/view.html) 拖动切换俯视和侧面';
+  const html='<main><button>俯视</button><button>侧面</button><input type="range"></main>';
+  const log='| 00:00 | one |\n| 00:08 | two |\n| 00:14 | three |';
+  const content='20 秒模拟输入，到 8 秒点击俯视，再切换到侧面，离线重放。';
+  const verify=({draft={},instructions=guide,timeline=log,result=html,old='',bytes=28000}={})=>
+    verifyPackage({...base,content,...draft},proof,file,
+      async p=>({'examples/garden/README.md':instructions,'examples/garden/out/log.md':timeline,'examples/garden/out/view.html':result})[p],
+      async p=>p!==old,async p=>p==='examples/garden/in.mp4'?bytes:0);
+  assert.equal(await verify(),proof.type);
+  for(const delta of [{draft:{video:{url:event}}},{draft:{content:content.replace('模拟','真实')}},{bytes:0},
+    {old:file},{old:'examples/garden/in.mp4'},{old:'examples/garden/out/log.md'},{old:'examples/garden/out/view.html'},
+    {instructions:guide.replace('in.mp4','../in.mp4')},{timeline:log.replace('00:14','00:54')},
+    {timeline:log.replace('00:08','00:07')},{result:'<script>'+html+'</script>'},{result:html.replace('侧面','透视')}]){
+    await assert.rejects(verify(delta));
+  }
+});
 test('offline CSV examples require the exact publisher bundle, current source, sample, controls and readings',async()=>{
   const {packagedDemo,verifyPackage}=await import('../demo-package.mjs');
   const html_url='https://github.com/group/chart/releases/tag/v1',day='2026-12-15T03:09:00Z';

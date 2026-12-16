@@ -452,7 +452,8 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
       return Array.isArray(rows)&&rows.length>0&&rows.length<limit&&
         rows.every(c=>shaPattern.test(c?.sha)&&beijing(c?.commit?.committer?.date)===x.occurredAt);
     };
-    return verifyPackage(x,bundle,file,p=>textAsset(folder+p,request),history);
+    return verifyPackage(x,bundle,file,p=>textAsset(folder+p,request),history,
+      path=>sourceFilmSize(project,revision,path,request));
   }
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
