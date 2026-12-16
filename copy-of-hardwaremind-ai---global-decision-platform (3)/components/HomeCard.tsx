@@ -1,3 +1,4 @@
+import { brandRegion, placeLabel } from '../data/editorialMix.mjs';
 import { useId, useState, type MouseEventHandler } from 'react';
 import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { ArrowUpRight, ChevronDown, ChevronUp, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
@@ -130,7 +131,8 @@ export function HomeCard(props: HomeCardProps) {
     const credit = realMetadata(item.brand);
 
     if (rail) {
-        const railMetadata = Array.from(new Set([realMetadata(item.card?.category), market ?? credit, date].filter(Boolean)));
+        const location = placeLabel(brandRegion(item.card), market);
+        const railMetadata = Array.from(new Set([location || credit, realMetadata(item.card?.category), date].filter(Boolean)));
         const railPrice = item.card && item.card.kind !== 'classic' ? preferredPrice(item.card) : null;
         const symbol: Record<string, string> = { CNY: '¥', USD: '$', EUR: '€', JPY: 'JP¥', SEK: 'kr ', GBP: '£' };
         const priceLine = railPrice && (
@@ -151,7 +153,7 @@ export function HomeCard(props: HomeCardProps) {
                     {priceLine}
                     <p className="truncate text-xs text-zinc-700 dark:text-zinc-300">{item.desc}</p>
                     <div className="flex items-center gap-1">
-                        {railMetadata.length > 0 && <p className="min-w-0 truncate text-[11px] text-zinc-600 dark:text-zinc-300">{railMetadata.join(' · ')}</p>}
+                        {railMetadata.length > 0 && <p title={railMetadata.join(' · ')} className="min-w-0 truncate text-[11px] text-zinc-600 dark:text-zinc-300">{railMetadata.join(' · ')}</p>}
                         {illustration && <IllustrationNote />}
                     </div>
                 </div>

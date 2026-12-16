@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { globalOrder } from '../data/editorialMix.mjs';
 import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { HomeCard, hasHomeVisual, homeSectionNames, type HomeItem, type HomeSection } from './HomeCard';
@@ -49,8 +50,11 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
     const disclose = useDisclosureActivation(() => setExpanded(value => !value));
     const heading = `home-${section}`;
     const extra = `${heading}-extra`;
-    const heroIndex = items.findIndex(hasHomeVisual);
-    const ordered = heroIndex > 0 ? [items[heroIndex], ...items.filter((_, index) => index !== heroIndex)] : items;
+    const [byDate, setByDate] = useState(false);
+    const canChoose = section === 'startup' || section === 'intel';
+    const ranked = canChoose && !byDate ? globalOrder(items, section) : items;
+    const heroIndex = byDate ? 0 : ranked.findIndex(hasHomeVisual);
+    const ordered = heroIndex > 0 ? [ranked[heroIndex], ...ranked.filter((_, index) => index !== heroIndex)] : ranked;
     const initial = ordered.slice(0, desktopPreviewLimit);
     const desktopVisible = expanded ? items.length : initial.length;
     const mobileVisible = expanded ? items.length : Math.min(items.length, mobilePreviewLimit);
@@ -62,6 +66,19 @@ function HomeCollection({ section, items }: { section: HomeSection; items: HomeI
                 <span className="text-xs text-zinc-600 dark:text-zinc-300" aria-live="polite">
                     <span className="sm:hidden">{mobileVisible}</span><span className="hidden sm:inline">{desktopVisible}</span> / {items.length} 条
                 </span>
+                {canChoose && items.length > 1 && (
+                    <div role="group" aria-label={homeSectionNames[section] + '排序'} className="ml-auto flex shrink-0 gap-2">
+                        {[false, true].map(byTime => (
+                            <button key={String(byTime)} type="button" aria-controls={extra} aria-pressed={byDate === byTime}
+                                onClick={() => setByDate(byTime)}
+                                className={`min-h-9 px-1 text-xs transition-colors focus-visible:outline-offset-2 ${byDate === byTime
+                                    ? 'font-semibold text-violet-700 dark:text-violet-300'
+                                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'}`}>
+                                {byTime ? '按时间' : '全球推荐'}
+                            </button>
+                        ))}
+                    </div>
+                )}
             </header>
             <div id={extra}>
                 {initial.length === 0 ? <p className="text-sm text-zinc-600 dark:text-zinc-300">{section === 'intel' ? '暂无已核验的全球科技头条' : '暂无条目'}</p> : (
@@ -97,7 +114,7 @@ export function HomeView({ runtime, error, t }: { runtime?: EditorialRuntime; er
         <div className="bg-[#f5f5f7] text-zinc-900 dark:bg-black dark:text-zinc-100">
             <LegacyHomeHero t={t} cardCount={runtime?.cards.length} />
             <IntroAnimation />
-            {runtime && <RecommendationRail cards={productCards(runtime).slice(0, 24)} />}
+            {runtime && <RecommendationRail cards={globalOrder(productCards(runtime), 'product').slice(0, 24)} />}
             <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
                 {error && <p role="alert" className="py-8">内容加载失败，请刷新</p>}
                 {!runtime && !error && <p role="status" className="py-8">正在加载公开目录…</p>}

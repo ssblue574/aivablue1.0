@@ -1,3 +1,4 @@
+import { brandRegion, originLabel } from '../data/editorialMix.mjs';
 import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { displayPrice, marketDateLabel, newestFirst, sourceLink, verifiedMarketLabel, type RuntimeCard } from '../data/editorialRuntime';
 import { canSpotlightDiscovery, compareDiscoveryDates, discoveryEventDate } from '../data/discoveryCatalog';
@@ -47,7 +48,7 @@ interface ProductsViewProps {
     userPersona?: unknown;
 }
 
-type SortOption = 'latest' | 'price-low' | 'price-high' | 'popular' | 'survival-high' | 'name-asc' | 'name-desc';
+type SortOption = 'global' | 'latest' | 'price-low' | 'price-high' | 'popular' | 'survival-high' | 'name-asc' | 'name-desc';
 
 interface FilterState {
     priceRange: [number, number] | null;
@@ -88,7 +89,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     const performanceLevel = useMemo(() => detectPerformance(), []);
     const [lastFilters, setLastFilters] = useState<FilterState | null>(null);
 
-    const [sortBy, setSortBy] = useState<SortOption>('latest');
+    const [sortBy, setSortBy] = useState<SortOption>('global');
     const [showFilters, setShowFilters] = useState(false);
     const [showMobileFilters, setShowMobileFilters] = useState(false);
     const [filters, setFilters] = useState<FilterState>({
@@ -201,6 +202,9 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
 
         filtered.sort((a, b) => {
             switch (sortBy) {
+                case 'global':
+                    // Preserve the coordinated order, or the submitted search relevance.
+                    return 0;
                 case 'price-low': {
                     const priceA = parseInt(a.priceEstimate?.replace(/[^0-9]/g, '') || '0') || 0;
                     const priceB = parseInt(b.priceEstimate?.replace(/[^0-9]/g, '') || '0') || 0;
@@ -238,11 +242,12 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     // Personalized recommendations
     const { recommendations } = usePersonalizedRecommendations(products, userPersona);
 
-    // Spotlight remains the newest eligible card regardless of manual list sorting.
+    // Default follows the global list. Explicit date and other sorts keep the original dated spotlight.
     const spotlightProduct = useMemo(() => {
         if (submittedQuery.trim()) return null;
+        if (sortBy === 'global') return filteredAndSortedProducts.find(canSpotlightDiscovery) ?? null;
         return filteredAndSortedProducts.filter(canSpotlightDiscovery).sort(compareDiscoveryDates)[0] ?? null;
-    }, [filteredAndSortedProducts, submittedQuery]);
+    }, [filteredAndSortedProducts, submittedQuery, sortBy]);
     const spotlightDate = spotlightProduct ? discoveryEventDate(spotlightProduct) : undefined;
 
     const pageSize = 12 + (spotlightProduct ? 1 : 0);
@@ -910,7 +915,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                 </section>
             )}
 
-            {/* Featured：最新一款作为主视觉锚点 */}
+            {/* 与当前列表关联的焦点产品 */}
             {spotlightProduct && (
                 <section
                     className="relative w-full mb-10 sm:mb-14 cursor-pointer group"
@@ -1062,7 +1067,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                         >
                                             <ArrowUpDown size={14} />
                                             <span className="hidden sm:inline">
-                                                {sortBy === 'latest' ? (isZh ? '最新' : 'Latest') :
+                                                {sortBy === 'global' ? (submittedQuery.trim() ? (isZh ? '相关度' : 'Relevance') : (isZh ? '全球推荐' : 'Global picks')) :
+                                                sortBy === 'latest' ? (isZh ? '最新' : 'Latest') :
                                                  sortBy === 'price-low' ? (isZh ? '价格低' : 'Price ↑') :
                                                  sortBy === 'price-high' ? (isZh ? '价格高' : 'Price ↓') :
                                                  sortBy === 'popular' ? (isZh ? '推荐' : 'Recommended') :
@@ -1076,7 +1082,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                 "absolute right-0 top-full mt-2 w-48 rounded-xl border shadow-lg py-2 z-50",
                                                 isDark ? "bg-[#111] border-white/10" : "bg-white border-black/10"
                                             )}>
-                                                {(['latest', 'price-low', 'price-high', 'popular', 'survival-high', 'name-asc', 'name-desc'] as SortOption[]).map(option => (
+                                                {(['global', 'latest', 'price-low', 'price-high', 'popular', 'survival-high', 'name-asc', 'name-desc'] as SortOption[]).map(option => (
                                                     <button
                                                         key={option}
                                                         onClick={() => {
@@ -1090,7 +1096,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                                 : (isDark ? "text-white/60 hover:bg-white/5" : "text-gray-600 hover:bg-gray-50")
                                                         )}
                                                     >
-                                                        {option === 'latest' ? (isZh ? '最新发布' : 'Latest') :
+                                                        {option === 'global' ? (submittedQuery.trim() ? (isZh ? '相关度' : 'Relevance') : (isZh ? '全球推荐' : 'Global picks')) :
+                                                        option === 'latest' ? (isZh ? '最新发布' : 'Latest') :
                                                          option === 'price-low' ? (isZh ? '价格：低到高' : 'Price: Low to High') :
                                                          option === 'price-high' ? (isZh ? '价格：高到低' : 'Price: High to Low') :
                                                          option === 'popular' ? (isZh ? 'Aiva 推荐度' : 'Aiva Recommendation') :
@@ -1468,8 +1475,10 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     }
     const stateFact = productFact(card.state);
     if (!isClassic && stateFact) heroFacts.push(['状态', stateFact]);
+    const origin = originLabel(brandRegion(card));
+    if (!isClassic && origin) heroFacts.push(['品牌归属', origin]);
     const marketFact = verifiedMarketLabel(card.market);
-    if (!isClassic && marketFact) heroFacts.push([chinaPrice ? '原市场' : '市场', marketFact]);
+    if (!isClassic && marketFact) heroFacts.push([chinaPrice ? '原销售市场' : '销售市场', marketFact]);
     if (kind) heroFacts.push(['类别', kind]);
     if (marketDate) heroFacts.push([marketDateLabel(marketDate.field), marketDate.value]);
     const photoCredit = isClassic && physicalImage === `/images/cards/${card.id}.webp` ? classicPhotoCredits[card.id] : undefined;

@@ -1,12 +1,14 @@
 import { verifiedMarketLabel, type MarketDate, type RuntimeCard } from './editorialRuntime';
 import { preferredPrice } from './editorialSupplements';
 import type { Product } from './types';
+import { brandRegion } from './editorialMix.mjs';
 
 export function toDiscoveryProduct(card: RuntimeCard): Product {
     const price = preferredPrice(card);
     return {
         id: card.id,
         name: card.name,
+        country: brandRegion(card) || undefined,
         brand: card.brand?.trim() || card.source || '',
         category: card.category ?? '',
         imageUrl: card.image,

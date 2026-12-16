@@ -7,7 +7,11 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, renderHook, act } from '@testing-library/react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const railStyles = readFileSync(resolve('components/RecommendationRail.css'), 'utf8');
 import * as fc from 'fast-check';
 import React from 'react';
 import { prefersReducedMotion } from './animation';
@@ -62,10 +66,26 @@ describe('Property 16: Reduced Motion Preference Support', () => {
     });
   });
 
-  describe('NeuralNetworkBackground component', () => {
+  describe('Products motion preference', () => {
+    it('applies the initial system setting when the list mounts', () => {
+      window.matchMedia = createMatchMediaMock(true);
+      const { result } = renderHook(() => useReducedMotion());
+      expect(result.current).toBe(true);
+    });
   });
 
-  describe('ParticleSystem component', () => {
+  describe('Products motion preference changes', () => {
+    it('updates an open view and removes the listener on unmount', () => {
+      const media = createMatchMediaMock(false)('(prefers-reduced-motion: reduce)');
+      window.matchMedia = () => media;
+      const { result, unmount } = renderHook(() => useReducedMotion());
+      expect(result.current).toBe(false);
+      const callback = media.addEventListener.mock.calls[0][1];
+      act(() => callback({ matches: true }));
+      expect(result.current).toBe(true);
+      unmount();
+      expect(media.removeEventListener).toHaveBeenCalledWith('change', callback);
+    });
   });
 
   describe('CSS animations with prefers-reduced-motion', () => {
@@ -214,7 +234,13 @@ describe('Property 16: Reduced Motion Preference Support', () => {
     });
   });
 
-  describe('Particle effects with reduced motion', () => {
+  describe('Product recommendations with reduced motion', () => {
+    it('keeps one manually scrollable copy of the recommended products', () => {
+      const reduced = railStyles.split('(prefers-reduced-motion: reduce)')[1];
+      expect(reduced).toMatch(/\.aiva-rail-track\s*\{[^}]*animation:\s*none/);
+      expect(reduced).toMatch(/\.aiva-rail-viewport\s*\{[^}]*overflow-x:\s*auto/);
+      expect(reduced).toMatch(/\.aiva-rail-group\[aria-hidden="true"\]\s*\{[^}]*display:\s*none/);
+    });
   });
 
   describe('Comprehensive reduced motion support', () => {

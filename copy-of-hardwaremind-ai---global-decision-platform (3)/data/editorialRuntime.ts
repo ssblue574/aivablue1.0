@@ -87,6 +87,9 @@ export type CardStory = {
 export type RuntimeCard = {
     id: string;
     brand?: string;
+    brandCountry?: string;
+    brandOriginUrl?: string;
+    smartFeature?: string;
     model?: string;
     priceSourceUrl?: string;
     chinaPrice?: ChinaPrice;

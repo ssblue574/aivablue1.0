@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {globalOrder} from '../copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialMix.mjs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {requestPublic} from './fetch-cover.mjs';
@@ -118,6 +119,7 @@ export function report(summary,sources){
     ...(summary.productBrief?.status==='ok'?
       ['[智能硬件核查清单](product-brief.md) · '+summary.productBrief.groups+' 组，归并 '+summary.productBrief.merged+' 条，'+summary.productBrief.verify+' 组优先查证，'+summary.productBrief.priceConflicts+' 组标题报价冲突。仅供复核。','']:
       summary.productBrief?['智能硬件补查本轮未完成，原始队列独立保存。上一次核查清单须按日期使用。','']:[]),
+    '产品、情报和初创线索先按来源轮换，再参考今日、近七日及次日预演的地区分布调整优先级。来源地区仅用于拓宽选题，不作品牌归属、总部或事件地点的证据。','',
     '## 公开替代路径','',
     '[发布演示待核清单](demo-evidence.json) '+(summary.demos?.candidates||0)+' 条，本次另排除已投稿的同一发布或同版同播放器演示 '+(summary.demos?.alreadySubmitted||0)+' 条。仅标记同版演示材料、原始日期、封面响应和许可入口。核实作者、实际演示步骤、配图权属和播放情况后才能投稿，二次报道与动图均不计视频。','',
     '[大陆商城新品标价线索](mainland-offers.json) '+(summary.mainlandOffers||0)+' 条，另有[规格核价目录](mainland-catalogue.json) '+(summary.catalogueSize||0)+' 个详情地址。目录只供查价，不能据此将旧款列为新品。按品牌型号、最近实质发布、智能功能和独立图权逐项核对。','',
@@ -434,10 +436,14 @@ async function scan(){
   const ok=coverage.some(x=>x.catalog!=='specifications'&&x.catalog!=='store-index'&&(x.status==='parsed'||x.recovered));
   const leads=[...keep.values()].sort((a,b)=>a.url.localeCompare(b.url)),counts={};
   let productRows=[];
+  const daily=await read('inbox/reports/'+day+'.json').catch(()=>({}));
   const ages={product:30,flash:2,intel:3,startup:45,classic:45};
   for(const [k,n] of Object.entries(ages)){
     const eligible=leads.filter(x=>x.lanes.includes(k)&&!seenDrafts[k]?.has(x.url)&&Date.parse(day)-Date.parse(k==='classic'?x.firstSeen:x.published||x.firstSeen)<=n*86400000);
-    const rows=fair(k==='flash'?eventGroups(eligible.sort((a,b)=>Number(a.via==='index')-Number(b.via==='index'))):eligible);
+    const candidates=fair(k==='flash'?eventGroups(eligible.sort((a,b)=>Number(a.via==='index')-Number(b.via==='index'))):eligible);
+    const mix=daily?.day===day?daily.regions?.[k]:null;
+    const crowded=['today','lastSevenDays','next'].flatMap(window=>Array.isArray(mix?.[window]?.concentrated)?mix[window].concentrated:[]);
+    const rows=globalOrder(candidates,k,true,crowded);
     if(k==='product')productRows=rows;
     counts[k]=rows.length;if(ok)await write(k,rows);
   }
@@ -467,7 +473,6 @@ async function scan(){
     try{
       const optional=key=>read(key).catch(error=>{if(error.code==='ENOENT')return {};throw error});
       const previous=await optional('queue/global/product-brief.json');
-      const daily=await optional('inbox/reports/'+day+'.json');
       const priorOffers=catalogue.filter(x=>!x.indexUrl).map(x=>({...x,kind:'catalogue'}));
       const unusedOffers=[...offers,...priorOffers,...storeQuotes].filter(item=>!seenDrafts.product.has(item.url));
       const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:seenDrafts.product,

@@ -1,7 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { reconcile,dashboard,flashVideos } from '../supply-report.mjs';
+import {globalOrder} from '../../copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialMix.mjs';
+import { reconcile,dashboard,flashVideos,regionCounts,regionReport } from '../supply-report.mjs';
+
+test('品牌国、销售市场、信息发布地区和公司所在地分开统计，一稿多种信号只记一次',()=>{
+  const p={id:'cn',kind:'product',channel:'intel',market:'日本',sourceUrl:'https://prtimes.jp/a',
+    brandCountry:'CN',brandOriginUrl:'https://maker.cn/',admittedOn:'2026-12-13'};
+  const q={...p,id:'jp',brandCountry:'JP',market:'美国',brandOriginUrl:'https://company.co.jp/home',sourceUrl:'https://news.com/x'};
+  const startup={id:'startup',channel:'startup',location:'韩国首尔，在日本落地',sourceUrl:'https://prtimes.jp/a'};
+  const intel={id:'intel',channel:'intel',kind:'headline',sourceUrl:'https://example.jp/one'};
+  const flash={...intel,id:'flash',kind:'flash'};
+  const r=regionReport({cards:[p,p,q,{...p,kind:'catalog',id:'catalog'}],articles:[startup,intel,flash]},
+    ['cn','startup','intel','flash','catalog'],'2026-12-10','2026-12-16',[{...p,id:'next',channel:'product'}]);
+  assert.deepEqual(r.product.today.subjects,{CN:1});
+  assert.equal(r.product.today.exposed.JP,1);
+  assert.deepEqual(r.product.today.markets,{JP:1});
+  assert.equal(r.product.lastSevenDays.total,2);
+  assert.equal(r.product.lastSevenDays.subjects.JP,1);
+  assert.equal(r.product.next.total,1);
+  assert.deepEqual(r.startup.today.subjects,{KR:1});
+  assert.deepEqual(r.startup.today.sources,{JP:1});
+  assert.equal(r.intel.today.total,1);assert.deepEqual(r.intel.today.subjects,{});
+  assert.equal(r.intel.today.subjectUnknown,null);
+  assert.equal(regionCounts([{...p,brandOriginUrl:''}],'product').subjectUnknown,1);
+  assert.equal(regionCounts([{...startup,location:'待核，投资方在日本'}],'startup').subjectUnknown,1);
+});
+
+test('连续来自同一市场时优先补其他来源，保留全部候选及原始优先顺序供回查',()=>{
+  const day='2026-12-16';
+  const candidates=Array.from({length:16},(_,i)=>({id:String(i),url:'https://p'+i+'.org/a',published:day,
+    region:['JP','JP','JP','JP','JP','JP','JP','JP','CN','US','KR','SG','CA','DE','AU','IL'][i]}));
+  const count=regionCounts(candidates.map(x=>({...x,channel:'intel',kind:'headline'})),'intel');
+  assert.deepEqual(count.concentrated,['JP']);
+  const sorted=globalOrder(candidates,'intel',true,count.concentrated);
+  assert.ok(sorted.slice(0,10).filter(x=>x.region==='JP').length<=2);
+  assert.equal(candidates[0].region,'JP');
+  assert.equal(sorted.length,candidates.length);
+  assert.deepEqual(new Set(sorted),new Set(candidates));
+  assert.deepEqual(globalOrder(candidates,'flash',true,count.concentrated),candidates);
+  assert.deepEqual(globalOrder(candidates,'classic',true,count.concentrated),candidates);
+});
 
 test('视频按同场同日的今日快讯 ID 计数，原稿与补证只算一次，其他栏和旧文不凑数',()=>{
   const day='2026-12-15',video={url:'https://event.org/demo',title:'软件发布',source:'主办方',occurredAt:day};

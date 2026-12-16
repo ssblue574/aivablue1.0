@@ -1,11 +1,26 @@
 import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { cleanup, render as mount } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import type { RuntimeArticle } from '../data/editorialRuntime';
 import fc from 'fast-check';
 import { HomeView } from '../components/HomeView';
 import { ProductsView } from '../components/ProductsView';
 import { ThemeProvider } from '../ThemeContext';
-import { AppView, NewsItem, Product, KeynoteItem } from '../data';
+import type { Product } from '../data';
 import React from 'react';
+
+const layoutCSS = readFileSync(resolve('components/HomeCard.css'), 'utf8');
+const render = (node: React.ReactElement) => {
+  cleanup();
+  return mount(node, { wrapper: MemoryRouter });
+};
+const headline = (item: { id: string; title: string; description: string; date: string }, idx: number): RuntimeArticle => ({
+  id: item.id, source: 'Test Source', sourceUrl: 'https://example.org/news/' + idx, channel: 'intel', kind: 'headline',
+  occurredAt: item.date, displayDate: item.date, image: '/images/cards/news-' + idx + '.webp', imageStatus: 'real',
+  locales: { zh: { title: item.title, lead: item.description, body: [], insight: '' } },
+});
 
 /**
  * Property-Based Tests for Layout System
@@ -71,29 +86,20 @@ describe('Layout System Property Tests', () => {
               description: fc.string({ minLength: 10, maxLength: 100 }),
               date: fc.constant(new Date().toISOString().slice(0, 10)),
               category: fc.constantFrom('Product Launch', 'News', 'Update'),
-              stage: fc.constantFrom('startup', 'established'),
+              stage: fc.constantFrom('startup', 'enterprise'),
             }),
             { minLength: 1, maxLength: 3 }
           ),
           (theme, newsItems) => {
-            const mockNews: NewsItem[] = newsItems.map((item, idx) => ({
-              ...item,
-              imageUrl: `https://via.placeholder.com/400x300?text=News${idx}`,
-              source: 'Test Source',
-              url: 'https://example.com',
-            }));
-
-            const mockMilestones: Product[] = [];
+            const runtime = { cards: [], articles: newsItems.map(headline), classics: [] };
 
             const { container, unmount } = render(
               <ThemeProvider>
                 <div data-theme={theme}>
                   <HomeView
-                    t={(key: any) => String(key)}
-                    setView={() => {}}
-                    newsFeed={mockNews}
-                    onViewNews={() => {}}
-                    milestones={mockMilestones}
+                    t={key => key === 'home_date_format' ? 'zh-CN' : String(key)}
+                    error={false}
+                    runtime={runtime}
                   />
                 </div>
               </ThemeProvider>
@@ -130,22 +136,22 @@ describe('Layout System Property Tests', () => {
               launchDate: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
               imageUrl: fc.constant('https://via.placeholder.com/400x400'),
               category: fc.constantFrom('Wearable', 'AI Device', 'Smart Home'),
-              stage: fc.constantFrom('startup', 'established'),
-              releaseStatus: fc.constantFrom('released', 'announced', 'rumored'),
+              stage: fc.constantFrom('startup', 'enterprise'),
+              releaseStatus: fc.constantFrom('released', 'announced', 'preorder'),
             }),
             { minLength: 1, maxLength: 5 }
           ),
           (theme, products) => {
             const mockProducts: Product[] = products.map(p => ({
               ...p,
-              riskLevel: 'medium' as const,
+              riskLevel: 'Moderate' as const, buyingChannel: '', isClassic: false, tags: [],
             }));
 
             const { container } = render(
               <ThemeProvider>
                 <div data-theme={theme}>
                   <ProductsView
-                    t={(key: any) => String(key)}
+                    t={key => key === 'home_date_format' ? 'zh-CN' : String(key)}
                     categories={['All Products', 'Wearable', 'AI Device']}
                     activeCategory="All Products"
                     setActiveCategory={() => {}}
@@ -187,22 +193,22 @@ describe('Layout System Property Tests', () => {
               launchDate: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
               imageUrl: fc.constant('https://via.placeholder.com/400x400'),
               category: fc.constantFrom('Wearable', 'AI Device', 'Smart Home'),
-              stage: fc.constantFrom('startup', 'established'),
-              releaseStatus: fc.constantFrom('released', 'announced', 'rumored'),
+              stage: fc.constantFrom('startup', 'enterprise'),
+              releaseStatus: fc.constantFrom('released', 'announced', 'preorder'),
             }),
             { minLength: 3, maxLength: 12 }
           ),
           (theme, products) => {
             const mockProducts: Product[] = products.map(p => ({
               ...p,
-              riskLevel: 'medium' as const,
+              riskLevel: 'Moderate' as const, buyingChannel: '', isClassic: false, tags: [],
             }));
 
             const { container } = render(
               <ThemeProvider>
                 <div data-theme={theme}>
                   <ProductsView
-                    t={(key: any) => String(key)}
+                    t={key => key === 'home_date_format' ? 'zh-CN' : String(key)}
                     categories={['All Products']}
                     activeCategory="All Products"
                     setActiveCategory={() => {}}
@@ -219,15 +225,13 @@ describe('Layout System Property Tests', () => {
               </ThemeProvider>
             );
 
-            // Check for grid layouts with gap spacing
-            const grids = container.querySelectorAll('[class*="grid"]');
-            
-            if (grids.length === 0) return true;
-
-            // All grids should have gap spacing
-            return Array.from(grids).every(grid => {
-              const className = grid.className || '';
-              return className.includes('gap-');
+            // Include CSS-driven card rows. A single centred icon has no inter-item gap.
+            const grids = Array.from(container.querySelectorAll('.grid, .aiva-fill-row'));
+            return grids.length > 0 && grids.every(grid => {
+              if (grid.classList.contains('aiva-fill-row')) {
+                return /\.aiva-fill-row\s*\{[^}]*gap:\s*var\(--fill-gap/.test(layoutCSS);
+              }
+              return grid.childElementCount < 2 || /(?:^|\s|:)gap-(?!0(?:\s|$))/.test(grid.className);
             });
           }
         ),
@@ -249,22 +253,22 @@ describe('Layout System Property Tests', () => {
               launchDate: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
               imageUrl: fc.constant('https://via.placeholder.com/400x400'),
               category: fc.constantFrom('Wearable', 'AI Device', 'Smart Home'),
-              stage: fc.constantFrom('startup', 'established'),
-              releaseStatus: fc.constantFrom('released', 'announced', 'rumored'),
+              stage: fc.constantFrom('startup', 'enterprise'),
+              releaseStatus: fc.constantFrom('released', 'announced', 'preorder'),
             }),
             { minLength: 1, maxLength: 8 }
           ),
           (theme, products) => {
             const mockProducts: Product[] = products.map(p => ({
               ...p,
-              riskLevel: 'medium' as const,
+              riskLevel: 'Moderate' as const, buyingChannel: '', isClassic: false, tags: [],
             }));
 
             const { container } = render(
               <ThemeProvider>
                 <div data-theme={theme}>
                   <ProductsView
-                    t={(key: any) => String(key)}
+                    t={key => key === 'home_date_format' ? 'zh-CN' : String(key)}
                     categories={['All Products']}
                     activeCategory="All Products"
                     setActiveCategory={() => {}}
@@ -305,29 +309,20 @@ describe('Layout System Property Tests', () => {
               description: fc.string({ minLength: 10, maxLength: 100 }),
               date: fc.constant(new Date().toISOString().slice(0, 10)),
               category: fc.constantFrom('Product Launch', 'News', 'Update'),
-              stage: fc.constantFrom('startup', 'established'),
+              stage: fc.constantFrom('startup', 'enterprise'),
             }),
             { minLength: 2, maxLength: 5 }
           ),
           (theme, newsItems) => {
-            const mockNews: NewsItem[] = newsItems.map((item, idx) => ({
-              ...item,
-              imageUrl: `https://via.placeholder.com/400x300?text=News${idx}`,
-              source: 'Test Source',
-              url: 'https://example.com',
-            }));
-
-            const mockMilestones: Product[] = [];
+            const runtime = { cards: [], articles: newsItems.map(headline), classics: [] };
 
             const { container } = render(
               <ThemeProvider>
                 <div data-theme={theme}>
                   <HomeView
-                    t={(key: any) => String(key)}
-                    setView={() => {}}
-                    newsFeed={mockNews}
-                    onViewNews={() => {}}
-                    milestones={mockMilestones}
+                    t={key => key === 'home_date_format' ? 'zh-CN' : String(key)}
+                    error={false}
+                    runtime={runtime}
                   />
                 </div>
               </ThemeProvider>
@@ -362,29 +357,20 @@ describe('Layout System Property Tests', () => {
               description: fc.string({ minLength: 10, maxLength: 100 }),
               date: fc.constant(new Date().toISOString().slice(0, 10)),
               category: fc.constantFrom('Product Launch', 'News', 'Update'),
-              stage: fc.constantFrom('startup', 'established'),
+              stage: fc.constantFrom('startup', 'enterprise'),
             }),
             { minLength: 1, maxLength: 3 }
           ),
           (theme, newsItems) => {
-            const mockNews: NewsItem[] = newsItems.map((item, idx) => ({
-              ...item,
-              imageUrl: `https://via.placeholder.com/400x300?text=News${idx}`,
-              source: 'Test Source',
-              url: 'https://example.com',
-            }));
-
-            const mockMilestones: Product[] = [];
+            const runtime = { cards: [], articles: newsItems.map(headline), classics: [] };
 
             const { container } = render(
               <ThemeProvider>
                 <div data-theme={theme}>
                   <HomeView
-                    t={(key: any) => String(key)}
-                    setView={() => {}}
-                    newsFeed={mockNews}
-                    onViewNews={() => {}}
-                    milestones={mockMilestones}
+                    t={key => key === 'home_date_format' ? 'zh-CN' : String(key)}
+                    error={false}
+                    runtime={runtime}
                   />
                 </div>
               </ThemeProvider>
@@ -417,22 +403,22 @@ describe('Layout System Property Tests', () => {
               launchDate: fc.constantFrom("2023-01-15", "2023-06-20", "2024-03-10", "2024-09-05", "2025-02-28").map(d => d.split('T')[0]),
               imageUrl: fc.constant('https://via.placeholder.com/400x400'),
               category: fc.constantFrom('Wearable', 'AI Device', 'Smart Home'),
-              stage: fc.constantFrom('startup', 'established'),
-              releaseStatus: fc.constantFrom('released', 'announced', 'rumored'),
+              stage: fc.constantFrom('startup', 'enterprise'),
+              releaseStatus: fc.constantFrom('released', 'announced', 'preorder'),
             }),
             { minLength: 1, maxLength: 6 }
           ),
           (theme, products) => {
             const mockProducts: Product[] = products.map(p => ({
               ...p,
-              riskLevel: 'medium' as const,
+              riskLevel: 'Moderate' as const, buyingChannel: '', isClassic: false, tags: [],
             }));
 
             const { container } = render(
               <ThemeProvider>
                 <div data-theme={theme}>
                   <ProductsView
-                    t={(key: any) => String(key)}
+                    t={key => key === 'home_date_format' ? 'zh-CN' : String(key)}
                     categories={['All Products']}
                     activeCategory="All Products"
                     setActiveCategory={() => {}}

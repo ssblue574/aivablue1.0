@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Read-only reconciliation. Writing a receipt never modifies a draft or the site.
 import {execFile} from 'node:child_process';
+import {exposure} from '../copy-of-hardwaremind-ai---global-decision-platform (3)/data/editorialMix.mjs';
 import {productMix,balance} from './product-discovery.mjs';
 import {stageReserve} from './stage-reserve.mjs';
 import {promisify,isDeepStrictEqual as equal} from 'node:util';
@@ -246,6 +247,7 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
   const repairSummary=gaps?.day===day&&gaps.summary?.repairStatus?{
     withGaps:gaps.summary.withGaps,core:gaps.summary.withCoreGaps,...gaps.summary.repairStatus}:null;
   return {day,policy:'quality-first',...progress,inventory,uniqueAdmitted:actual.length,totalAdmitted,lines,productDiscovery,ownerReview,repairSummary,
+    regions:regionReport(rt,actual,since,day,next.filter(x=>outcomes.passed.includes(x.id))),
     flash:{admitted:q.supplementary.flash,target:cfg.daily.flash,videoIds:videos,
       withVideo:videos.length,liveVideoIds:visibleVideos,videoGap:Math.max(0,1-videos.length)},
     startup:{since:day,admitted:q.supplementary.startup,target:cfg.daily.startup},
@@ -257,6 +259,50 @@ export async function supply({root=home,day=dayCN(),getLive=online}={}){
     awaitingReleaseIds:live?actual.filter(id=>!live.has(id)):null,
     waitingIds:unique(inFlight),heldProducts:unique(held),
     note:'channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。'};
+}
+
+// Subject, market and source territory are independent observations. A
+// Japanese distribution page never changes a product's brand country.
+export function regionCounts(items,lane) {
+  const seen=new Set(),subjects={},markets={},sources={},exposed={},hosts=new Map();
+  const count=(obj,key)=>{if(key)obj[key]=(obj[key]||0)+1};
+  for(const x of items){
+    if(!x?.id||seen.has(x.id)||laneOf(x)!==lane||x.kind==='catalog')continue;
+    seen.add(x.id);
+    const profile=exposure(x,lane);
+    count(subjects,profile.subject);count(markets,profile.market);count(sources,profile.sourceRegion);
+    for(const region of profile.regions)count(exposed,region);
+    if(profile.host)hosts.set(profile.host,1+(hosts.get(profile.host)||0));
+  }
+  const total=seen.size,known=Object.values(subjects).reduce((a,b)=>a+b,0);
+  const concentrated=total>=4?Object.keys(exposed).filter(region=>exposed[region]*5>total*
+    (region==='CN'&&lane==='product'?2:1)).sort():[];
+  return {total,subjects,subjectUnknown:lane==='intel'?null:total-known,markets,sources,exposed,concentrated,
+    topSources:[...hosts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5)};
+}
+export function regionReport(rt,todayIds,from,through,passed){
+  const rows=[...rt.cards.filter(x=>x.kind==='product'),...rt.articles];
+  const today=rows.filter(x=>todayIds.includes(x.id));
+  const week=rows.filter(x=>todayIds.includes(x.id)||x.admittedOn>=from&&x.admittedOn<=through);
+  return Object.fromEntries(['product','intel','startup'].map(lane=>[lane,{
+    today:regionCounts(today,lane),lastSevenDays:regionCounts(week,lane),next:regionCounts(passed,lane)
+  }]));
+}
+function regionLines(data){
+  if(!data)return [];
+  const out=['## 地区与来源分布','',
+    '| 栏目 | 范围 | 总数 | 日本品牌或总部 | 日本销售市场 | 日本来源 | 涉及日本的不同条目 | 来源最多的网站 |',
+    '|---|---|---:|---:|---:|---:|---:|---|'];
+  for(const lane of ['product','intel','startup'])for(const [key,label] of [
+    ['today','今日入库'],['lastSevenDays','近七日入库'],['next','次日预演通过']]){
+    const v=data[lane][key],top=v.topSources[0];
+    const source=top&&/^[a-z0-9.-]+$/.test(top[0])?top[0]+' × '+top[1]:'—';
+    out.push('| '+[lanes[lane],label,v.total,lane==='intel'?'—':v.subjects.JP||0,lane==='product'?v.markets.JP||0:'—',
+      v.sources.JP||0,v.exposed.JP||0,source].join(' | ')+' |');
+  }
+  out.push('','产品品牌只认已记录的归属依据，销售市场另算。初创按所在地的明确国家或地区统计。来源按主链接地区域名估计，通用域名归属未知。情报的来源地不能代表研发机构国别。跨列同一条只计一次。','',
+    '若同一地区反复出现，优先补充其他地区的独立题材。所有合格稿保留，调整顺序不计新增。','');
+  return out;
 }
 export function dashboard(r) {
   const mix=r.productDiscovery;
@@ -284,7 +330,7 @@ export function dashboard(r) {
     }
     out.push('','配比缺口和栏目数量缺口有重叠，两者不相加。品牌归属待核的产品单列。','');
   }
-  out.push(...ownerLines(r.ownerReview));
+  out.push(...regionLines(r.regions),...ownerLines(r.ownerReview));
   if(r.repairSummary){
     const s=r.repairSummary;
     out.push('## 存量卡片补证','',

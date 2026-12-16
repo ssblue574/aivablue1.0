@@ -1,3 +1,4 @@
+import { placeLabel } from '../data/editorialMix.mjs';
 import React, { KeyboardEvent } from 'react';
 import { Product } from '../data';
 import { cardPriceLabel, marketDateLabel } from '../data/editorialRuntime';
@@ -224,7 +225,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     const isZh = lang === 'zh';
     
     // 获取国家信息
-    const countryCode = product.country || inferCountryFromBrand(product.brand);
+    const countryCode = product.country || (product.editorialFacts ? 'UNKNOWN' : inferCountryFromBrand(product.brand));
     const countryInfo = getCountryInfo(countryCode, lang);
 
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -250,6 +251,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     if (compact) {
         const facts = product.editorialFacts;
         const date = facts?.marketDate;
+        const place = facts ? placeLabel(product.country, facts.market, isZh) : countryInfo.name;
         const price = facts && cardPriceLabel(facts.price ?? null, isZh);
         const buyIndex = typeof product.recommendScore === 'number'
             ? product.recommendScore
@@ -291,9 +293,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
                     <div className="absolute top-2 left-2 right-2 flex items-start justify-between gap-2">
-                        {(!facts || facts.market) && <span className="min-w-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/40 text-white/90 backdrop-blur-sm border border-white/10" aria-label={facts ? (isZh ? `市场：${facts.market}` : `Market: ${facts.market}`) : undefined}>
+                        {place && <span title={place} className="min-w-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/40 text-white/90 backdrop-blur-sm border border-white/10" aria-label={facts ? (isZh ? `市场：${facts.market}` : `Market: ${facts.market}`) : undefined}>
                             {!facts && <span aria-hidden="true">{countryInfo.flag}</span>}
-                            <span className="truncate">{facts ? facts.market : countryInfo.name}</span>
+                            <span className="truncate">{place}</span>
                         </span>}
                         <div className="ml-auto shrink-0 flex items-center gap-1.5">
                             <button

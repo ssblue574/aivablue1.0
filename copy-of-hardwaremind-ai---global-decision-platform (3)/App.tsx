@@ -17,6 +17,7 @@ import { NewsDetailView } from './components/NewsDetailView';
 import { productCards, useEditorialRuntime } from './hooks/useEditorialRuntime';
 import { findDetailCard, type EditorialRuntime } from './data/editorialRuntime';
 import { toDiscoveryProduct } from './data/discoveryCatalog';
+import { globalOrder } from './data/editorialMix.mjs';
 import { storageService } from './services/storageService';
 
 
@@ -369,7 +370,7 @@ const AppContent: React.FC = () => {
     allCategory, ...new Set(verifiedCards.flatMap(card => card.category ? [card.category] : [])),
   ], [allCategory, verifiedCards]);
   const discoveryProducts = useMemo(() => {
-    if (!submittedDiscoveryQuery.trim()) return verifiedCards.map(toDiscoveryProduct);
+    if (!submittedDiscoveryQuery.trim()) return globalOrder(verifiedCards, 'product').map(toDiscoveryProduct);
     return verifiedCards.map(card => ({card, score: scoreProductSearch(card, submittedDiscoveryQuery)}))
       .filter(match => match.score > 0)
       .sort((a, b) => b.score - a.score)
