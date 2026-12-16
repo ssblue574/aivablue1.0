@@ -1,0 +1,93 @@
+{
+  "id": "classic-dji-agras-mg-1s-20161124",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "飞过起伏的稻田，大疆MG-1S为什么要朝三个方向看？",
+  "gist": "沿着同一条水平线飞，离稻穗的距离却一直在变。三部雷达分工，让飞机有时间跟上坡面的起伏。",
+  "source": "大疆创新、中国农业新闻网、华南农业大学学报",
+  "sourceUrl": "https://www.dji.com/cn/newsroom/news/mg-1s",
+  "verifiedSources": [
+    "https://www.dji.com/cn/newsroom/news/mg-1s",
+    "https://www.chinacoop.gov.cn/HTML/2016/11/25/111273.html",
+    "https://xuebao.scau.edu.cn/zr/html/2019/1/20190117.htm"
+  ],
+  "occurredAt": "2016-11-24",
+  "category": "农业机械",
+  "risk": "雷达仿地与田间实测是不同环节，单项试验不能代表所有地块。",
+  "gap": "日期为北京发布日，配图为2017年实物照片，非发布现场。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3_%2839570188311%29.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3_(39570188311).jpg",
+  "imageCredit": "contri，IMAG0133，2017年12月20日，Flickr / Wikimedia Commons，CC BY-SA 2.0，封面转码沿用原许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3_(39570188311).jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "大疆 MG-1S · 农田仿地飞行",
+    "opening": "让无人机保持高度，先得说清楚跟哪里比。站在田埂上看，远处一片稻子几乎是平的。换到稻穗上方，连一段缓坡都算得上大起伏。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "同一块田有两种高度",
+        "body": "2016年11月24日，大疆在北京发布农业植保机MG-1S。想象一架飞机沿水平线飞过一片缓坡，田里的水稻又恰好一段高、一段矮。哪怕机身离起飞点的高度一点没变，它和稻穗之间的空隙也会忽大忽小。飞手真正关心的，是后面这个距离。",
+        "facts": [
+          {
+            "label": "发布地点",
+            "value": "北京"
+          },
+          {
+            "label": "发布日",
+            "value": "2016年11月24日"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "往返飞行，哪一头朝前",
+        "body": "机腹下的雷达能看见正下方的作物，可等到坡面已经到了脚下才发现变化，留给飞机调整的时间就短了。MG-1S在机身前后又各装了一部斜着看的毫米波雷达。来回飞时，两边轮流探看前方，再结合下方的读数，让飞行高度随地形起伏。",
+        "facts": [
+          {
+            "label": "雷达布局",
+            "value": "前斜视、后斜视和下视"
+          },
+          {
+            "label": "飞控系统",
+            "value": "A3"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "第二个飞手接班",
+        "body": "遥控器配有一块五点五英寸的高亮屏，内置卫星定位模块。飞手能在上面标出田界和障碍物，也能修改机器排出的路线。规划文件可以分享给同队的人，管理平台还会显示各架飞机的进度。换人接班时，上一趟飞到哪里，终于有了可以交接的记录。",
+        "facts": [
+          {
+            "label": "显示屏",
+            "value": "5.5英寸"
+          },
+          {
+            "label": "协作方式",
+            "value": "共享田块规划文件"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "屏幕上的线还差一份地面证据",
+        "body": "当年的高精度定位系统需要另选配件。即使知道飞机走过哪里，也没法只凭航迹判断作业效果。2019年《华南农业大学学报》刊登的一项水稻田间研究把MG-1S和一架单旋翼机放在一起比较，研究人员还要到田里分点取样。今天看作业报告时，航迹回答了飞机去过哪里，地面的样本才能告诉人们庄稼实际接收了什么。",
+        "facts": [
+          {
+            "label": "高精度定位",
+            "value": "RTK为选配"
+          },
+          {
+            "label": "田间对照机型",
+            "value": "HY-B-15L"
+          }
+        ]
+      }
+    ]
+  }
+}
