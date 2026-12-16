@@ -1,0 +1,24 @@
+{
+  "id": "intel-nvidia-nemotron-35-decision-20261215",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "source": "英伟达（NVIDIA）",
+  "sourceUrl": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+  "verifiedSources": [
+    "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+    "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision/",
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "https://artificialanalysis.ai/decision-models/nemotron-3-5-decision"
+  ],
+  "title": "英伟达开放 80 亿参数决策模型，给工单分流要等多久？",
+  "lead": "Nemotron 3.5 Decision 直接给候选项打分。英伟达披露单次决策延迟中位数约 18 毫秒，独立机构测得每项任务平均 98 毫秒，两组数据分别来自不同的测试环境。",
+  "content": "一张售后工单送到客服系统，先要判断是否紧急、由哪个部门处理、要不要交给人工。假如系统只需要这三个结果，先让语言模型写一段分析，再从中提取分类标签，就多了一道等待和解析的工序。\n\n12月15日，英伟达发布 Nemotron 3.5 Decision，并开放了这款80亿参数模型的权重。开发者可以把工单正文或结构化记录连同问题和备选项交给模型。它直接返回每个选项的概率，既能做是非判断，也能从列表中选出一项，或者按事先约定的等级评分。需要给客户解释退款原因时，仍要由其他程序或客服人员组织回复。\n\n同一份材料有多个问题时，开发者可以选择两种处理方式。快速模式只读取一次材料，在同一轮计算里处理多个问题。精确模式把每个问题分别和材料放在一起读。比如一份较长的维修记录，判断是否超出保修期主要看日期，判断要不要补发配件则要找故障描述。逐题阅读能让模型针对问题重新处理材料，代价是重复计算。\n\n英伟达引用的测试使用单张 RTX PRO 6000，单次决策的延迟中位数约为18毫秒。独立评测机构 Artificial Analysis 则在 DeepInfra 提供的预发布服务上测试了 NVFP4 版本，平均每项任务用时98毫秒。两边的运行环境和统计方法都不同，直接把两数相减，得不出网络传输所用的时间。配图中的 DGX Spark 是另一家机构 EXO Labs 测试时使用的机型。\n\n在 Artificial Analysis 当天公布的决策指数中，这款模型拿到66分，与同为开放权重的 Elephant 9B 持平。这个分数不能当成客服分类的正确率。国内团队如果要接入中文售后系统，还需要单独检查方言转写、型号缩写以及一张工单同时涉及退换货时的分流结果。",
+  "insight": "工单系统最该先测的是漏掉多少紧急请求。固定同一批中文历史工单和可接受的漏判率，再比较两种模式的人工复核量与高峰期等待时间，才能判断省下的计算是否也减轻了客服负担。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Nvidia_DGX_front_view_dllu.jpg/1280px-Nvidia_DGX_front_view_dllu.jpg",
+  "imageCredit": "Daniel Lu（dllu）摄，NVIDIA DGX Spark 正面实拍，2026年5月16日，Wikimedia Commons，CC BY-SA 4.0，缩放转码后沿用相同许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX_front_view_dllu.jpg"
+}
