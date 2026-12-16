@@ -8,8 +8,8 @@
     "firstSeen": 20,
     "reportToday": 1,
     "catalogueToday": 0,
-    "samePage": 0,
-    "withFields": 5,
+    "samePage": 1,
+    "withFields": 6,
     "verify": 3,
     "other": 5,
     "undated": 2,
@@ -20,11 +20,11 @@
     "priceConflicts": 2,
     "pages": 36,
     "readable": 34,
-    "nativePrice": 8,
-    "nativeCNY": 0,
+    "nativePrice": 9,
+    "nativeCNY": 1,
     "nativeImages": 26,
-    "imageChecked": 11,
-    "imageHeaders": 11,
+    "imageChecked": 12,
+    "imageHeaders": 12,
     "salesReview": 1,
     "nativeFeatures": 27,
     "nativeSpecs": 19,
@@ -45,8 +45,8 @@
         "firstSeen": 20,
         "reportToday": 1,
         "catalogueToday": 0,
-        "samePage": 0,
-        "withFields": 5,
+        "samePage": 1,
+        "withFields": 6,
         "verify": 3,
         "other": 5,
         "undated": 2,
@@ -57,11 +57,11 @@
         "priceConflicts": 2,
         "pages": 36,
         "readable": 34,
-        "nativePrice": 8,
-        "nativeCNY": 0,
+        "nativePrice": 9,
+        "nativeCNY": 1,
         "nativeImages": 26,
-        "imageChecked": 11,
-        "imageHeaders": 11,
+        "imageChecked": 12,
+        "imageHeaders": 12,
         "salesReview": 1,
         "nativeFeatures": 27,
         "nativeSpecs": 19,
@@ -690,20 +690,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.dfrobot.com.cn/goods-4346.html",
-          "articleDate": null,
-          "event": null,
-          "prices": [
-            {
-              "value": 169,
-              "currency": "CNY",
-              "basis": "历史标价（库存待核）"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": [],
       "crossCheck": {
         "sku": "SEN0670",
@@ -3232,7 +3219,8 @@
     {
       "url": "https://www.dfrobot.com.cn/goods-4346.html",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)-AI 人工智能-DFRobot创客商城",
@@ -3257,13 +3245,12 @@
         "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
         "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
         "sku": "SEN0670",
-        "reportedPrices": [
-          {
-            "value": 169,
-            "currency": "CNY",
-            "basis": "历史标价（库存待核）"
-          }
-        ]
+        "availability": "in-stock",
+        "price": {
+          "value": 169,
+          "currency": "CNY",
+          "basis": "商品页标价"
+        }
       }
     },
     {
@@ -3616,6 +3603,11 @@
         ],
         "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
         "imageOrigin": "catalogue"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 13164
       }
     },
     {
