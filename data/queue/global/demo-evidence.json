@@ -1,12 +1,14 @@
 {
   "day": "2026-12-16",
-  "searched": 60,
-  "examined": 2,
-  "apiCalls": 1,
-  "readme": 2,
+  "searched": 120,
+  "examined": 21,
+  "apiCalls": 12,
+  "readme": 21,
   "refused": 0,
   "status": "ok",
   "candidates": [],
+  "transportErrors": 0,
+  "apiTexts": 0,
   "inspected": [
     {
       "name": "lovisdotio/cloud-lab",
@@ -1452,7 +1454,138 @@
       "name": "LIghtJUNction/pixel-mnist",
       "updated": "2026-12-16T03:18:06Z",
       "day": "2026-12-16"
+    },
+    {
+      "name": "TheDudeCommits/playable-portfolio",
+      "updated": "2026-12-14T06:17:24Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "Omnezis-labs/OMNIREASON-GitHub",
+      "updated": "2026-12-14T08:27:04Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "whiteboxlab/whitebox-live2d",
+      "updated": "2026-12-15T05:43:13Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "jemry/smart-url-recommender",
+      "updated": "2026-12-15T05:59:53Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "astronyd/astroDict",
+      "updated": "2026-12-14T15:59:33Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "imneli/holofote",
+      "updated": "2026-12-16T03:31:39Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "peter322930-wq/reverse-engineering-web",
+      "updated": "2026-12-15T06:24:44Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "badcommit-oss/OpenTimetable",
+      "updated": "2026-12-14T13:56:36Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "Kevinornot/citation-Endnote-skill",
+      "updated": "2026-12-14T06:45:50Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "didiwei985-cloud/paihuo-script-follow",
+      "updated": "2026-12-15T02:25:48Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "WarEnek/hayasa",
+      "updated": "2026-12-15T19:45:09Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "moezeldeen320250160-bit/NetScope",
+      "updated": "2026-12-15T22:56:17Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "ikeda042/ArtexPot",
+      "updated": "2026-12-14T10:52:44Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "xoxide101/craftworks",
+      "updated": "2026-12-15T00:22:43Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "SuperGrads/TKB-Skill",
+      "updated": "2026-12-15T10:03:35Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "sjsjsjjs46464/quotedock",
+      "updated": "2026-12-15T12:52:17Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "AyoubMoutik/ChatRewind",
+      "updated": "2026-12-14T01:22:08Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "xujian9/card-pack-reveal",
+      "updated": "2026-12-15T12:07:11Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "danialeyz/internship-agent",
+      "updated": "2026-12-15T17:32:14Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
+    },
+    {
+      "name": "agravattanishkumar-sys/tanishkumars-business-skill",
+      "updated": "2026-12-15T05:18:52Z",
+      "day": "2026-12-16"
+    },
+    {
+      "name": "beckmanber/keyplan",
+      "updated": "2026-12-15T01:58:52Z",
+      "day": "2026-12-16",
+      "retryAt": 1797415062961
     }
   ],
+  "searches": [
+    {
+      "date": "created",
+      "term": "\"demo.mp4\" in:readme",
+      "returned": 60,
+      "eligible": 0
+    },
+    {
+      "date": "created",
+      "term": "\"demo.html\" in:readme",
+      "returned": 60,
+      "eligible": 59
+    }
+  ],
+  "releases": 3,
+  "withDemo": 0,
   "alreadySubmitted": 0
 }

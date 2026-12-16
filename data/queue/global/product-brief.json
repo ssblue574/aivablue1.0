@@ -2,31 +2,31 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 87,
-    "groups": 73,
+    "raw": 88,
+    "groups": 74,
     "merged": 14,
-    "firstSeen": 17,
+    "firstSeen": 18,
     "reportToday": 0,
     "catalogueToday": 0,
     "samePage": 2,
     "verify": 2,
     "other": 5,
     "undated": 2,
-    "index": 22,
+    "index": 23,
     "older": 11,
     "hold": 27,
     "covered": 4,
     "priceConflicts": 2,
-    "pages": 34,
-    "readable": 32,
-    "nativePrice": 8,
+    "pages": 36,
+    "readable": 34,
+    "nativePrice": 10,
     "nativeCNY": 2,
     "nativeImages": 19,
     "imageChecked": 7,
     "imageHeaders": 7,
     "salesReview": 1,
-    "nativeFeatures": 25,
-    "nativeSpecs": 17,
+    "nativeFeatures": 27,
+    "nativeSpecs": 19,
     "priceHints": 0,
     "specHints": 0
   },
@@ -38,31 +38,31 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 87,
-        "groups": 73,
+        "raw": 88,
+        "groups": 74,
         "merged": 14,
-        "firstSeen": 17,
+        "firstSeen": 18,
         "reportToday": 0,
         "catalogueToday": 0,
         "samePage": 2,
         "verify": 2,
         "other": 5,
         "undated": 2,
-        "index": 22,
+        "index": 23,
         "older": 11,
         "hold": 27,
         "covered": 4,
         "priceConflicts": 2,
-        "pages": 34,
-        "readable": 32,
-        "nativePrice": 8,
+        "pages": 36,
+        "readable": 34,
+        "nativePrice": 10,
         "nativeCNY": 2,
         "nativeImages": 19,
         "imageChecked": 7,
         "imageHeaders": 7,
         "salesReview": 1,
-        "nativeFeatures": 25,
-        "nativeSpecs": 17,
+        "nativeFeatures": 27,
+        "nativeSpecs": 19,
         "priceHints": 0,
         "specHints": 0
       },
@@ -757,6 +757,33 @@
           "index": true,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-15",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "ac23ae4ec47dbc462494",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "优龙机器人如影系列新品发布会暨全球招商会成功举办_行业动态 - 投资界",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Ba0g2X0l0eGdwZDJSMC1XQllNa05XRm5JdjF6VUpuVWFPZFcxSzZxb05aQWpWcUNLNXZUT3o4VjlIcHZ0clp5eVBRa1UwT0FXb0RKbUdMdG4?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-11-24",
           "event": "announcement"
         }
       ],
@@ -1562,7 +1589,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3464,6 +3501,57 @@
       }
     },
     {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "observedOn": "2026-12-16"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-16"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "image": null
+      }
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
       "day": "2026-12-16",
       "attempts": 1,
@@ -3489,6 +3577,56 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "currency": "USD",
+        "value": 59,
+        "observedOn": "2026-12-16"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
+        "availability": "in-stock",
+        "price": {
+          "value": 59,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-16"
+        },
+        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "400MHz",
+          "40MHz",
+          "16MB",
+          "32MB",
+          "1W",
+          "5V",
+          "0.4V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "51.7g"
+        ],
+        "image": null
       }
     },
     {

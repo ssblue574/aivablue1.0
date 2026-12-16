@@ -1,7 +1,7 @@
 # 智能硬件核查清单 · 2026-12-16
 
-按北京时间统计。87 条原始线索合并为 73 组，减少 14 条重复。今天首次看到 17 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
-原站可读 32 / 34 页，其中 2 页列出人民币价且未发现冲突、25 页有功能线索、17 页有至少四项数值线索、19 页有图片链接。分项可重叠。
+按北京时间统计。88 条原始线索合并为 74 组，减少 14 条重复。今天首次看到 18 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
+原站可读 34 / 36 页，其中 2 页列出人民币价且未发现冲突、27 页有功能线索、19 页有至少四项数值线索、19 页有图片链接。分项可重叠。
 其中 2 组有同一商品页同时列出未冲突的价格、功能线索、至少四个数值和图片链接。含历史商品，仅供查证，不能据此认定为今日新品。
 图片响应头抽查通过 7 / 7。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
@@ -22,7 +22,7 @@
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 
-另有 22 组由索引发现（已补读原文或商城 4 组）、11 组旧报道或已有资料、27 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 23 组由索引发现（已补读原文或商城 4 组）、11 组旧报道或已有资料、27 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 **暂缓**　[Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe（ビボモエ）」日本発売](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) · 开售日期不一致。原文标注 2026-12-21 / 2027-12-21。
 
@@ -64,6 +64,7 @@
 - [小米 AI 眼镜 Pro](<https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/>) · 2026-12-10 · 媒体报道大陆标价 CNY 2799
 - [来酷 行者 ONE](<https://www.ithome.com/1/031/160.htm>) · 2026-11-23 · 定价 CNY 7999，首发价 CNY 6999
 - [来酷 行者 ONE](<https://www.ithome.com/1/034/015.htm>) · 2026-11-28 · 媒体报道开售，售价 CNY 6999
+- [AtomS3R AI Chatbot Kit  8MB PSRAM  v1B](<https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b>) · 事件 2026-12-04，目录 2026-12-12 · 厂商记录该版本发布
 - [PUDU D9 升级款](<https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en>) · 事件 2026-12-10，报道 2026-12-11 · 厂商展示升级款
 
 ## 原站与补查
@@ -105,7 +106,9 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [联想来酷外骨骼机器人行者 ONE 开售:穿戴式助行设备、1.8kg 镁合金机身,6999 元 -](<https://www.ithome.com/1/034/015.htm>) | 可读 | 待查 | 1.8kg、900W、2×3000mAh、8小时 | [查源](<https://img.ithome.com/newsuploadfiles/2026/11/53604267-d691-412d-997e-bbbdae81313d.jpg?x-bce-process=image/format,f_auto>) | — |
 | [Chain ENV with Temperature Humidity Air Pressure](<https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003>) · U234 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/U234>) | 可读 | USD 8.95 · M5Stack 国际商城目录与在售货号一致 | 气压测量、温湿度测量、智能家居控制、85°C、0.5°C、24.0x24.0x16.0mm、5.5g | 待查 | — |
 | [Shelly BLU Gateway Gen3](<https://us.shelly.com/products/shelly-blu-gateway-gen3>) · 3800235261934 | 可读 | USD 24.99 · Shelly 美国商城目录与在售货号一致 | 蓝牙网关、无线连接、60x27x11mm、10g、-20°C、40°C | 待查 | — |
+| [AtomS3R AI Chatbot Kit  8MB PSRAM  v1B](<https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b>) · K147-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K147-V1B>) | 可读 | USD 21 · M5Stack 国际商城目录与在售货号一致 | 语音识别、唤醒词、无线连接、240MHz、8MB、2.4GHz、1W | 待查 | — |
 | [M5Stack CoreP4X – An ESP32-P4X IoT controller wi](<https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/>) | 可读 | 待查 | 无线连接、16MB、32MB、2.4GHz、1W | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png>) | — |
+| [M5Stack CoreP4X Dev Kit with 2.64 inch Display  ](<https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4>) · C157 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/C157>) | 可读 | USD 59 · M5Stack 国际商城目录与在售货号一致 | 触控交互、智能家居控制、无线连接、400MHz、40MHz、16MB、32MB | 待查 | — |
 | [TNY-360 V2 – An ESP32-S3 quadruped robot with 20](<https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/>) | 可读 | 待查 | 无线连接、360V、200Hz、240MHz、8MB | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg>) | — |
 | [Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, ](<https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en>) | 可读 | 待查 | 地形感知、仿生操作 | [查源](<https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG>) | — |
 
@@ -113,6 +116,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 87 | 73 | 32 | 8 | 17 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-16 | 88 | 74 | 34 | 10 | 19 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
