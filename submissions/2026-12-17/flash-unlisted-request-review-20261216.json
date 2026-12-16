@@ -1,0 +1,26 @@
+{
+  "id": "flash-unlisted-request-review-20261216",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-16",
+  "sourceUrl": "https://github.com/erbmur/unlisted-app/releases/tag/v0.4.0",
+  "eventSourceUrl": "https://github.com/erbmur/unlisted-app/releases/tag/v0.4.0",
+  "verifiedSources": [
+    "https://github.com/erbmur/unlisted-app/releases/tag/v0.4.0",
+    "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/README.md",
+    "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/docs/operations.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/docs/light.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/LICENSE",
+  "imageCredit": "© 2026 Unlisted contributors，Unlisted v0.4.0 公开演示中的虚构请求看板，MIT 许可。",
+  "source": "erbmur · Unlisted",
+  "eventName": "Unlisted 初版 v0.4.0 发布与离线请求跟踪技术演示",
+  "title": "收到回复就算删完了吗？Unlisted 公开演示如何追踪数据删除请求",
+  "lead": "北京时间 12 月 16 日，开发者 erbmur 发布自托管软件 Unlisted v0.4.0，借一份可离线查看的交互样例，演示了如何分辨待核对的回信和对方报告已完成的请求。",
+  "content": "离线演示列出八条虚构请求。打开待复核列表，两条记录在这里停下的原因各不相同。「Orchid Index」把用户引向了偏好设置表单，另一家「Blue Finch Analytics」的消息未能得到验证。两种情况都留给用户决定下一步。\n\n回到总览，另外六条中有三条还在等待，两条显示对方报告已删除，还有一条显示对方未找到记录。读者可以切换到发件箱预览后续安排。演示使用样本数据，关闭了修改和真实发送功能。\n\n实际使用要自行部署并配置独立的 Gmail 邮箱，大陆用户还需确认服务能否正常连接。这里记录的是发布当天 v0.4.0 的界面，同日项目还发布了后续版本。",
+  "insight": "一封回信能说明对方有回应。至于请求是否得到处理，还得看回信说了什么。即便看板标出对方已报告删除，使用者也无法凭这张表独立验证对方系统里的数据状态。"
+}
