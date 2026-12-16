@@ -1,19 +1,19 @@
 # 智能硬件核查清单 · 2026-12-16
 
-按北京时间统计。102 条原始线索合并为 85 组，减少 17 条重复。今天首次看到 29 组，报道日期为今天且通过初筛的直链 5 组，目录日期为今天的 0 组。
-原站可读 36 / 38 页，其中 1 页列出人民币价且未发现冲突、27 页有功能线索、20 页有至少四项数值线索、27 页有图片链接。分项可重叠。
+按北京时间统计。100 条原始线索合并为 85 组，减少 15 条重复。今天首次看到 29 组，报道日期为今天且通过初筛的直链 5 组，目录日期为今天的 0 组。
+原站可读 35 / 37 页，其中 1 页列出人民币价且未发现冲突、27 页有功能线索、20 页有至少四项数值线索、27 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 1 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
 图片响应头抽查通过 15 / 15。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
-当日收稿报告快照显示入库 0，可见 0，距产品合计目标差 10。按品牌还缺国货 4、海外 6。 [当日日报](../../inbox/reports/2026-12-16.json)
+当日收稿报告快照显示入库 5，可见 0，距产品合计目标差 5。按品牌还缺国货 3、海外 2。 [当日日报](../../inbox/reports/2026-12-16.json)
 
 ## 优先核实
 
 | 分组 | 线索 | 首见 | 报道或目录日期 | 核查方向 |
 |---|---|---|---|---|
 | 优先查发布原文 | [全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50](<https://www.ithome.com/1/043/078.htm>) | 2026-12-16 | 2026-12-16 | 发布措辞 |
-| 优先查发布原文 | [元力星星](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) | 2026-12-15 | 2026-12-15 | 发布措辞 |
+| 优先查发布原文 | [元力星星](<https://www.ithome.com/1/042/144.htm>) | 2026-12-15 | 2026-12-15 | 发布措辞 |
 | 优先查发布原文 | [Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan a](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 2026-12-14 | 2026-12-14 | 发布措辞 |
 | 近期报道 | [Ultrahuman drops the Dune Part 3 edition of its Ring Pro smart ring](<https://www.techradar.com/health-fitness/following-ringconns-lord-of-the-rings-collab-ultrahuman-joins-in-with-the-dune-part-3-edition-of-its-pro-smart-ring>) | 2026-12-16 | 2026-12-16 | 资料 |
 | 近期报道 | [硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞到下一段](<https://news.mydrivers.com/1/1173/1173752.htm>) | 2026-12-16 | 2026-12-16 | 资料 |
@@ -54,7 +54,6 @@
 
 这里记录原文说法，供逐项核对。预售和建议零售价不等于当前在售价。
 
-- [元力星星](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) · 2026-12-15 · 厂商宣布亮相
 - [Baseus launches 200W 6-in-1 desktop charging station wit](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) · 2026-12-14 · 媒体报道大陆标价 CNY 699
 - [M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B](<https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b>) · 事件 2026-12-11，目录 2026-12-14 · 厂商记录该版本发布
 - [GeoShake T1 Pro](<https://geoshake.org/geoshake-t1-pro>) · 日期待核 · 厂商预售，海外预售价 USD 299，海外常规定价 USD 499
@@ -82,7 +81,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | 页面与货号 | 结果 | 原站价或目录线索 | 功能与数值摘录 | 图片 | 补查状态 |
 |---|---|---|---|---|---|
 | [全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家](<https://www.ithome.com/1/043/078.htm>) | 可读 | 待查 | 70kg、25cm、-30°C、55°C | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto>) | — |
-| [华为云携手任意门、元汐发布多场景交互AI硬件解决方案-华为云](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) | 可读 | 待查 | 200毫秒、7×24小时 | 待查 | — |
 | [华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家](<https://www.ithome.com/1/042/144.htm>) | 可读 | 待查 | 无线连接、1.73英寸、10毫米 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto>) | — |
 | [Baseus launches 200W 6-in-1 desktop charging sta](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 可读 | 待查 | 200W、245W、120.8x76.5x66mm、80cm | [响应正常](<https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png>) | — |
 | [硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来](<https://news.mydrivers.com/1/1173/1173752.htm>) | 可读 | 待查 | 10分钟、500米 | 待查 | — |
@@ -124,6 +122,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 102 | 85 | 36 | 9 | 20 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-16 | 100 | 85 | 35 | 9 | 20 | 0 / 0 | 0 / 0 | 5 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。

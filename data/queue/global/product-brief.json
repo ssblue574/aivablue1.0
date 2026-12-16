@@ -2,9 +2,9 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 102,
+    "raw": 100,
     "groups": 85,
-    "merged": 17,
+    "merged": 15,
     "firstSeen": 29,
     "reportToday": 5,
     "catalogueToday": 0,
@@ -18,8 +18,8 @@
     "hold": 30,
     "covered": 4,
     "priceConflicts": 2,
-    "pages": 38,
-    "readable": 36,
+    "pages": 37,
+    "readable": 35,
     "nativePrice": 9,
     "nativeCNY": 1,
     "nativeImages": 27,
@@ -39,9 +39,9 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 102,
+        "raw": 100,
         "groups": 85,
-        "merged": 17,
+        "merged": 15,
         "firstSeen": 29,
         "reportToday": 5,
         "catalogueToday": 0,
@@ -55,8 +55,8 @@
         "hold": 30,
         "covered": 4,
         "priceConflicts": 2,
-        "pages": 38,
-        "readable": 36,
+        "pages": 37,
+        "readable": 35,
         "nativePrice": 9,
         "nativeCNY": 1,
         "nativeImages": 27,
@@ -78,13 +78,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 0,
+        "admitted": 5,
         "visible": 0,
         "waiting": 0,
-        "gap": 10,
+        "gap": 5,
         "balanceGap": {
-          "china": 4,
-          "overseas": 6
+          "china": 3,
+          "overseas": 2
         }
       }
     }
@@ -126,16 +126,6 @@
       "firstSeen": "2026-12-15",
       "links": [
         {
-          "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案 · “元力星星”",
-          "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
-          "source": "华为云新闻报道",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-15",
-          "event": "announcement",
-          "originalReportDate": "2026-12-15"
-        },
-        {
           "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案，首款终端“元力星星”亮相",
           "url": "https://www.ithome.com/1/042/144.htm",
           "source": "IT之家",
@@ -147,7 +137,6 @@
         }
       ],
       "targets": [
-        "https://www.huaweicloud.com/news/2026/20261215104146222.html",
         "https://www.ithome.com/1/042/144.htm"
       ],
       "indexOnly": false,
@@ -158,17 +147,7 @@
       ],
       "releaseDate": null,
       "queue": "verify",
-      "evidence": [
-        {
-          "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
-          "articleDate": "2026-12-15",
-          "event": {
-            "type": "厂商宣布亮相",
-            "on": "2026-12-15"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2618,15 +2597,6 @@
       "firstSeen": "2026-12-15",
       "links": [
         {
-          "title": "AIパーソナルトレーナー「エアトレ」、登録不要・無料で触れる「エアトレ.tool 公開デモ」を刷新公開。シフト・予約連動で即カルテ記載、迷ったときはAI「MAI」へ作業代替を体験",
-          "url": "https://prtimes.jp/main/html/rd/p/000000030.000123517.html",
-          "source": "PR TIMES 原厂发布稿",
-          "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-15",
-          "event": "context"
-        },
-        {
           "title": "AIパーソナルトレーナー「エアトレ」、登録不要・無料で触れる「エアトレ.tool 公開デモ」を刷新公開。シフト・予約連動で即カルテ記載、迷ったときはAI「MAI」へ作業代替を体験 - Infoseek",
           "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5wMXBDVklrdU9iQXZnd3ZxZGo5REtwRUpaM0RDdDdYbTF4RnBzZkMtNTEyOXF1UVJOTzBWVmQtZFduX1haRTRzeTFiRElfOTVxOTMzTFpram8wWC00RnNFaUdudkZTTk9PSUFGNC14OTV0QQ?oc=5",
           "source": "日本厂商公开演示记录",
@@ -2646,7 +2616,7 @@
         }
       ],
       "targets": [],
-      "indexOnly": false,
+      "indexOnly": true,
       "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
@@ -2952,26 +2922,6 @@
         "status": "headers-ok",
         "mime": "image/jpeg",
         "bytes": 505950
-      }
-    },
-    {
-      "url": "https://www.huaweicloud.com/news/2026/20261215104146222.html",
-      "day": "2026-12-16",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案-华为云",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "200毫秒",
-          "7×24小时"
-        ],
-        "features": [],
-        "image": null,
-        "eventHint": {
-          "type": "厂商宣布亮相",
-          "on": "2026-12-15"
-        }
       }
     },
     {
