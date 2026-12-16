@@ -28,7 +28,7 @@
       "stalled": 0,
       "visible": 18,
       "pendingRelease": 6,
-      "openTopics": 13,
+      "openTopics": 14,
       "nextDayDrafts": 14,
       "reserveGap": 0,
       "writeNow": 0,
@@ -80,7 +80,7 @@
       "visible": 20,
       "pendingRelease": 0,
       "openTopics": 15,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -153,6 +153,7 @@
         "startup-slip-robotics-heavy-loads-20261210"
       ],
       "untested": [
+        "classic-falkirk-wheel-2002",
         "intel-gemini-decision-2-claims-20261215",
         "intel-salzgitter-syngas-pilot-20261215",
         "startup-aktoria-robot-recovery-20261215",
@@ -162,6 +163,7 @@
     "checkedAt": "2026-12-16T14:17:50.945Z",
     "eligibleIds": [
       "classic-dji-agras-mg-1s-20161124",
+      "classic-falkirk-wheel-2002",
       "classic-hatteras-lighthouse-rails-1999",
       "classic-joides-418a-1985",
       "classic-kansai-terminal-jacking-1994",
@@ -797,10 +799,20 @@
     "admitted": 18,
     "target": 10
   },
-  "candidateIdsToday": 149,
-  "selectedIds": 75,
-  "assignedDistinct": 90,
+  "candidateIdsToday": 159,
+  "selectedIds": 76,
+  "assignedDistinct": 95,
   "batches": [
+    {
+      "version": "36b7e18f58767103fb20a46936d61edc539a22d091cc6dc0a68042b86914fc04",
+      "planned": 75,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "af61cf8c48d907c89e87819effdd9c142cd5d0ec831574f6576e674f185baa3a",
       "planned": 75,
@@ -823,7 +835,7 @@
     },
     {
       "version": "current",
-      "planned": 75,
+      "planned": 76,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
