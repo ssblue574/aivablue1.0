@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 16,
+      "admitted": 20,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 16,
+      "pendingRelease": 20,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -118,7 +118,7 @@
   "publication": {
     "nextCheck": "2026-12-17T09:00:00+08:00",
     "threshold": 10,
-    "pending": 70,
+    "pending": 74,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -127,7 +127,7 @@
     },
     "targetDay": "2026-12-17"
   },
-  "uniqueAdmitted": 55,
+  "uniqueAdmitted": 59,
   "totalAdmitted": 29,
   "lines": {
     "科技": {
@@ -440,9 +440,12 @@
     },
     "startup": {
       "today": {
-        "total": 16,
+        "total": 20,
         "subjects": {
-          "US": 5,
+          "EG": 1,
+          "CN": 1,
+          "IN": 1,
+          "US": 6,
           "SG": 1,
           "DE": 3,
           "JP": 6,
@@ -455,7 +458,10 @@
           "JP": 5
         },
         "exposed": {
-          "US": 5,
+          "EG": 1,
+          "CN": 1,
+          "IN": 1,
+          "US": 6,
           "SG": 1,
           "DE": 3,
           "JP": 6,
@@ -483,21 +489,23 @@
             1
           ],
           [
-            "farmqa.com",
+            "dmrobot.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 73,
+        "total": 77,
         "subjects": {
-          "US": 10,
+          "EG": 2,
+          "CN": 1,
+          "IN": 1,
+          "US": 11,
           "SG": 1,
           "DE": 8,
           "JP": 38,
           "NZ": 1,
           "ES": 1,
-          "EG": 1,
           "AE": 1,
           "AU": 1,
           "GB": 3,
@@ -514,13 +522,15 @@
           "CH": 2
         },
         "exposed": {
-          "US": 10,
+          "EG": 2,
+          "CN": 1,
+          "IN": 1,
+          "US": 11,
           "SG": 1,
           "DE": 8,
           "JP": 39,
           "NZ": 1,
           "ES": 1,
-          "EG": 1,
           "AE": 1,
           "AU": 1,
           "GB": 3,
@@ -579,7 +589,7 @@
   },
   "startup": {
     "since": "2026-12-17",
-    "admitted": 16,
+    "admitted": 20,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -634,9 +644,12 @@
     "intel-yorii-catl-grid-storage-20261215",
     "startup-aktoria-robot-recovery-20261215",
     "startup-amogy-equinix-jurong-20261215",
+    "startup-bokra-cairo-expansion-20261216",
     "startup-botsync-mixed-fleet-20261118",
     "startup-circujar-food-jar-return-20261125",
     "startup-circular-grain-tremi-dbu-20261201",
+    "startup-daimon-tactile-grasp-20261214",
+    "startup-dynolt-india-converters-20261216",
     "startup-enerkite-ek100-funding-20261214",
     "startup-farmqa-cnh-fieldops-20261105",
     "startup-hakuou-autofork-series-a-20261216",
@@ -647,6 +660,7 @@
     "startup-nook-fukudasu-seed-20261215",
     "startup-orbit-fab-daedalus-grasp-20261203",
     "startup-polipoli-policy-ai-series-b-20261208",
+    "startup-rapidflare-component-selection-20261215",
     "startup-rlwrld-dexbench-seoul-20261109"
   ],
   "liveIds": [],
@@ -692,9 +706,12 @@
     "intel-yorii-catl-grid-storage-20261215",
     "startup-aktoria-robot-recovery-20261215",
     "startup-amogy-equinix-jurong-20261215",
+    "startup-bokra-cairo-expansion-20261216",
     "startup-botsync-mixed-fleet-20261118",
     "startup-circujar-food-jar-return-20261125",
     "startup-circular-grain-tremi-dbu-20261201",
+    "startup-daimon-tactile-grasp-20261214",
+    "startup-dynolt-india-converters-20261216",
     "startup-enerkite-ek100-funding-20261214",
     "startup-farmqa-cnh-fieldops-20261105",
     "startup-hakuou-autofork-series-a-20261216",
@@ -705,6 +722,7 @@
     "startup-nook-fukudasu-seed-20261215",
     "startup-orbit-fab-daedalus-grasp-20261203",
     "startup-polipoli-policy-ai-series-b-20261208",
+    "startup-rapidflare-component-selection-20261215",
     "startup-rlwrld-dexbench-seoul-20261109"
   ],
   "waitingIds": [

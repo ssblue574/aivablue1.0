@@ -1,0 +1,29 @@
+{
+  "id": "startup-daimon-tactile-grasp-20261214",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "occurredAt": "2026-12-14",
+  "founded": "2021 年登记，2023 年正式运营",
+  "location": "中国深圳",
+  "customerType": "为机器人训练抓取动作的研发团队与自动化集成商",
+  "stage": "公布数亿元人民币战略轮融资",
+  "source": "戴盟机器人、科创板日报、36氪创投平台",
+  "title": "夹爪碰到零件之后，戴盟想教机器人读懂指尖的变化",
+  "lead": "深圳的戴盟机器人宣布完成数亿元战略融资。它把触觉传感器、采集夹爪和训练数据放在同一套产品里，瞄准从接触工件到把它稳稳放下的几秒钟。",
+  "insight": "给每次失败留一段与指尖信号对齐的录像，团队就能区分定位偏差、接触打滑和用力过猛，决定下一轮该补哪类示范。",
+  "gap": "尚缺不同夹爪之间复用数据的对照试验，以及连续生产中的耗材寿命和停机记录。",
+  "sourceUrl": "https://www.dmrobot.com/news/267.html",
+  "verifiedSources": [
+    "https://www.dmrobot.com/news/267.html",
+    "https://api3.cls.cn/share/article/2562409?app=stib&os=ios&sv=201",
+    "https://pitchhub.36kr.com/project/2429767275683463",
+    "https://www.dmrobot.com/about.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Tactile_sensors.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3ATactile_sensors.jpg",
+  "imageCredit": "K.Willms 摄于 2012 年 11 月 8 日。通用触觉传感器技术资料照，画面与戴盟具体机型无关。Wikimedia Commons，CC BY-SA 3.0，裁切转码沿用相同许可。",
+  "content": "设想一条分装线，夹爪从料盒里取出一件薄壁塑料件。相机能拍到夹爪合拢，接触面却被手指遮住了。这个时候继续加力，软壳可能变形，立刻抬手，边缘又可能往下滑。把这一瞬间的触觉变化和操作员下一步的动作一起记录下来，训练团队就有机会回头找出哪一次调整挽救了抓取。\n\n戴盟围绕这段接触过程开发设备。公司介绍中列有视触觉传感器，以及能把力和触觉反馈给操作员的遥操作采集系统。其官网也列出了可单独采集操作数据的夹爪。对还在选择机械臂的团队，这种组合提出了一个值得试验的做法，先让人示范同一件东西有哪些抓法，等执行设备选定，再检验这些经验能带过去多少。\n\n这家公司的工商登记与项目启动有两个时间点。36氪收录的登记资料显示深圳主体成立于二〇二一年十二月，戴盟则把正式运营的起点放在二〇二三年，团队来自香港科技大学。十二月十四日的公告列出鲲鹏资本、湖南能源集团等投资方。公司计划把资金用于触觉基础模型、交互数据体系和海外业务，公告中提到的新一代模型仍待发布。\n\n实际买设备时，现场可以留出一盒训练时没出现过的工件。让机器人连续抓取同样的数量，只改变表面光滑程度、包装褶皱或摆放角度，记录掉件、压伤和需要人工扶正的次数。再把换夹爪后重新标定花掉的时间加进去，工厂才能判断多收集一类信号究竟节省了多少返工。"
+}
