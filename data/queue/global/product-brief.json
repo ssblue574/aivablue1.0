@@ -8,10 +8,10 @@
     "firstSeen": 2,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 1,
-    "withFields": 1,
-    "namedSpecPages": 2,
-    "withNamedFields": 1,
+    "samePage": 4,
+    "withFields": 4,
+    "namedSpecPages": 5,
+    "withNamedFields": 4,
     "verify": 2,
     "other": 7,
     "undated": 2,
@@ -20,16 +20,20 @@
     "hold": 29,
     "covered": 3,
     "priceConflicts": 2,
-    "pages": 16,
-    "readable": 16,
-    "nativePrice": 4,
+    "targets": 38,
+    "issued": 8,
+    "pending": 14,
+    "restricted": 0,
+    "pages": 24,
+    "readable": 24,
+    "nativePrice": 7,
     "nativeCNY": 1,
-    "nativeImages": 8,
-    "imageChecked": 3,
-    "imageHeaders": 3,
+    "nativeImages": 14,
+    "imageChecked": 6,
+    "imageHeaders": 6,
     "salesReview": 0,
-    "nativeFeatures": 12,
-    "nativeSpecs": 6,
+    "nativeFeatures": 18,
+    "nativeSpecs": 9,
     "priceHints": 0,
     "specHints": 0
   },
@@ -99,10 +103,10 @@
         "firstSeen": 2,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 1,
-        "withFields": 1,
-        "namedSpecPages": 2,
-        "withNamedFields": 1,
+        "samePage": 4,
+        "withFields": 4,
+        "namedSpecPages": 5,
+        "withNamedFields": 4,
         "verify": 2,
         "other": 7,
         "undated": 2,
@@ -111,16 +115,20 @@
         "hold": 29,
         "covered": 3,
         "priceConflicts": 2,
-        "pages": 16,
-        "readable": 16,
-        "nativePrice": 4,
+        "targets": 38,
+        "issued": 8,
+        "pending": 14,
+        "restricted": 0,
+        "pages": 24,
+        "readable": 24,
+        "nativePrice": 7,
         "nativeCNY": 1,
-        "nativeImages": 8,
-        "imageChecked": 3,
-        "imageHeaders": 3,
+        "nativeImages": 14,
+        "imageChecked": 6,
+        "imageHeaders": 6,
         "salesReview": 0,
-        "nativeFeatures": 12,
-        "nativeSpecs": 6,
+        "nativeFeatures": 18,
+        "nativeSpecs": 9,
         "priceHints": 0,
         "specHints": 0
       },
@@ -133,7 +141,16 @@
         "apify": []
       },
       "paused": [],
-      "editorial": null
+      "editorial": {
+        "admitted": 0,
+        "visible": 0,
+        "waiting": 0,
+        "gap": 10,
+        "balanceGap": {
+          "china": 4,
+          "overseas": 6
+        }
+      }
     }
   ],
   "groups": [
@@ -1033,6 +1050,21 @@
               "basis": "媒体报道大陆标价"
             }
           ]
+        },
+        {
+          "url": "https://www.ithome.com/1/040/128.htm",
+          "articleDate": "2026-12-10",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-10"
+          },
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
         }
       ],
       "unverifiedPrices": []
@@ -1072,7 +1104,17 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/030/405.htm",
+          "articleDate": "2026-11-21",
+          "event": {
+            "type": "媒体报道发布会",
+            "on": "2026-11-20"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -1210,7 +1252,32 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+          "articleDate": null,
+          "event": null,
+          "prices": [
+            {
+              "currency": "CNY",
+              "value": 2799,
+              "basis": "商城目录标价，规格库存待核"
+            }
+          ]
+        },
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 2799,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -1631,7 +1698,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2923,6 +3000,11 @@
             "basis": "零售价"
           }
         ]
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 862457
       }
     },
     {
@@ -3312,6 +3394,372 @@
             "basis": "媒体报道大陆标价"
           }
         ]
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/040/128.htm",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W"
+        ],
+        "features": [
+          "语音控制",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-10"
+        }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/030/405.htm",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "优龙机器人发布如影系列外骨骼,1000台整机启动定向捐赠 - IT之家",
+        "articleDate": "2026-11-21",
+        "specs": [
+          "5000mAh",
+          "6小时"
+        ],
+        "features": [
+          "助力控制",
+          "语音控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/745b4507-e72d-4e0d-b1d9-c0a947665e13.jpg",
+        "eventHint": {
+          "type": "媒体报道发布会",
+          "on": "2026-11-20"
+        }
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "小米 AI 眼镜 Pro立即购买-小米商城",
+        "model": "小米 AI 眼镜 Pro",
+        "productId": "25988",
+        "specs": [],
+        "features": [],
+        "image": null,
+        "articleDate": null,
+        "reportedPrices": [
+          {
+            "currency": "CNY",
+            "value": 2799,
+            "basis": "商城目录标价，规格库存待核"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "120fps",
+          "16hours"
+        ],
+        "features": [
+          "眼动追踪"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
+        "reportedPrices": [
+          {
+            "value": 2799,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "currency": "USD",
+        "value": 8.95,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255",
+        "observedOn": "2026-12-17"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/U234",
+        "availability": "in-stock",
+        "price": {
+          "value": 8.95,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-17"
+        },
+        "title": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003) | M5Stack-Store",
+        "features": [
+          "气压测量",
+          "温湿度测量",
+          "智能家居控制"
+        ],
+        "specs": [
+          "85°C",
+          "0.5°C",
+          "24.0x24.0x16.0mm",
+          "5.5g"
+        ],
+        "specPairs": [
+          {
+            "label": "MCU",
+            "value": "STM32G031G8U6"
+          },
+          {
+            "label": "Temperature and Humidity Sensor",
+            "value": "AHT20"
+          },
+          {
+            "label": "Barometric Pressure Sensor",
+            "value": "SPA06"
+          },
+          {
+            "label": "Temperature Measurement Range",
+            "value": "-40 ~ 85 °C (AHT20)"
+          },
+          {
+            "label": "Temperature Accuracy",
+            "value": "±0.5 °C (AHT20)"
+          },
+          {
+            "label": "Humidity Measurement Range",
+            "value": "0 ~ 100 %RH (AHT20)"
+          },
+          {
+            "label": "Humidity Accuracy",
+            "value": "±5 %RH"
+          },
+          {
+            "label": "Pressure Measurement Range",
+            "value": "300 ~ 1100 hPa"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1_1600x.webp?v=1795145255"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 33922
+      }
+    },
+    {
+      "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+        "sourceUrl": "https://us.shelly.com/collections/new-shelly-products.atom",
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "currency": "USD",
+        "value": 24.99,
+        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
+        "observedOn": "2026-12-17"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "market": "Shelly 美国商城",
+        "articleDate": null,
+        "availability": "in-stock",
+        "price": {
+          "value": 24.99,
+          "currency": "USD",
+          "basis": "Shelly 美国商城目录与在售货号一致",
+          "observedOn": "2026-12-17"
+        },
+        "title": "Shelly BLU Gateway Gen3 - | Shelly USA",
+        "features": [
+          "蓝牙网关",
+          "无线连接"
+        ],
+        "specs": [
+          "60x27x11mm",
+          "10g",
+          "-20°C",
+          "40°C",
+          "5V",
+          "1W",
+          "5W",
+          "2480MHz",
+          "8MB"
+        ],
+        "specPairs": [
+          {
+            "label": "CPU",
+            "value": "Shelly ESP32 C3"
+          },
+          {
+            "label": "Flash",
+            "value": "8 MB"
+          },
+          {
+            "label": "Power supply",
+            "value": "5 V⎓ (from USB Type-A port)"
+          },
+          {
+            "label": "Power consumption",
+            "value": "< 1 W (up to 5 W peak)"
+          },
+          {
+            "label": "Ambient working temperature",
+            "value": "-20 °C to 40 °C / -5 °F to 105 °F"
+          },
+          {
+            "label": "Size (HxWxD)",
+            "value": "60x27x11 mm / 2.36x1.06x0.43 in"
+          },
+          {
+            "label": "Weight",
+            "value": "10 g / 0.35 oz"
+          }
+        ],
+        "image": "https://us.shelly.com/cdn/shop/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 13164
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2026-12-17"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-17"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
       }
     }
   ]

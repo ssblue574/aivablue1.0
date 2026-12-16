@@ -1,11 +1,11 @@
 {
   "day": "2026-12-17",
-  "searched": 104,
-  "examined": 21,
-  "apiCalls": 10,
-  "readme": 20,
+  "searched": 0,
+  "examined": 0,
+  "apiCalls": 2,
+  "readme": 0,
   "refused": 0,
-  "status": "ok",
+  "status": "unavailable",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -2734,17 +2734,15 @@
     {
       "date": "pushed",
       "term": "\"try the demo\" in:readme",
-      "returned": 60,
-      "eligible": 52
+      "unavailable": true
     },
     {
       "date": "created",
       "term": "\"离线演示\" in:readme",
-      "returned": 44,
-      "eligible": 33
+      "unavailable": true
     }
   ],
-  "releases": 2,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
