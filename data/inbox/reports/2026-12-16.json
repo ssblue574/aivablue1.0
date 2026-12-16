@@ -374,6 +374,381 @@
     "blocked": 0,
     "deferred": 0
   },
+  "regions": {
+    "product": {
+      "today": {
+        "total": 0,
+        "subjects": {},
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {},
+        "exposed": {},
+        "concentrated": [],
+        "topSources": []
+      },
+      "lastSevenDays": {
+        "total": 21,
+        "subjects": {
+          "CN": 9,
+          "US": 3,
+          "SE": 1,
+          "JP": 6,
+          "DE": 2
+        },
+        "subjectUnknown": 0,
+        "markets": {
+          "CN": 4,
+          "JP": 13,
+          "US": 2,
+          "GB": 2
+        },
+        "sources": {
+          "CN": 3,
+          "JP": 12
+        },
+        "exposed": {
+          "CN": 11,
+          "US": 4,
+          "JP": 13,
+          "SE": 1,
+          "DE": 2,
+          "GB": 2
+        },
+        "concentrated": [
+          "CN",
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prtimes.jp",
+            6
+          ],
+          [
+            "thanko.jp",
+            3
+          ],
+          [
+            "garmin.com.cn",
+            2
+          ],
+          [
+            "kenko-tokina.co.jp",
+            2
+          ],
+          [
+            "leica-camera.com",
+            2
+          ]
+        ]
+      },
+      "next": {
+        "total": 0,
+        "subjects": {},
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {},
+        "exposed": {},
+        "concentrated": [],
+        "topSources": []
+      }
+    },
+    "intel": {
+      "today": {
+        "total": 18,
+        "subjects": {},
+        "subjectUnknown": null,
+        "markets": {},
+        "sources": {
+          "JP": 8,
+          "NL": 1,
+          "AU": 1,
+          "CN": 1,
+          "KR": 1,
+          "CA": 1
+        },
+        "exposed": {
+          "JP": 8,
+          "NL": 1,
+          "AU": 1,
+          "CN": 1,
+          "KR": 1,
+          "CA": 1
+        },
+        "concentrated": [
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prtimes.jp",
+            7
+          ],
+          [
+            "canada.ca",
+            1
+          ],
+          [
+            "europeanenergy.com",
+            1
+          ],
+          [
+            "govolta.nl",
+            1
+          ],
+          [
+            "lge.co.kr",
+            1
+          ]
+        ]
+      },
+      "lastSevenDays": {
+        "total": 57,
+        "subjects": {},
+        "subjectUnknown": null,
+        "markets": {},
+        "sources": {
+          "JP": 21,
+          "NL": 2,
+          "AU": 1,
+          "CN": 4,
+          "KR": 1,
+          "CA": 2,
+          "HK": 1,
+          "MY": 1,
+          "IN": 1,
+          "CH": 2
+        },
+        "exposed": {
+          "JP": 21,
+          "NL": 2,
+          "AU": 1,
+          "CN": 4,
+          "KR": 1,
+          "CA": 2,
+          "HK": 1,
+          "MY": 1,
+          "IN": 1,
+          "CH": 2
+        },
+        "concentrated": [
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prtimes.jp",
+            12
+          ],
+          [
+            "science.nasa.gov",
+            5
+          ],
+          [
+            "nasa.gov",
+            3
+          ],
+          [
+            "actu.epfl.ch",
+            2
+          ],
+          [
+            "news.cn",
+            2
+          ]
+        ]
+      },
+      "next": {
+        "total": 11,
+        "subjects": {},
+        "subjectUnknown": null,
+        "markets": {},
+        "sources": {
+          "JP": 6,
+          "AU": 1
+        },
+        "exposed": {
+          "JP": 6,
+          "AU": 1
+        },
+        "concentrated": [
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prtimes.jp",
+            5
+          ],
+          [
+            "bom.gov.au",
+            1
+          ],
+          [
+            "developer.nvidia.com",
+            1
+          ],
+          [
+            "huggingface.co",
+            1
+          ],
+          [
+            "imec-int.com",
+            1
+          ]
+        ]
+      }
+    },
+    "startup": {
+      "today": {
+        "total": 15,
+        "subjects": {
+          "JP": 10,
+          "AE": 1,
+          "AU": 1,
+          "US": 1,
+          "GB": 2
+        },
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {
+          "JP": 10
+        },
+        "exposed": {
+          "JP": 10,
+          "AE": 1,
+          "AU": 1,
+          "US": 1,
+          "GB": 2
+        },
+        "concentrated": [
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prtimes.jp",
+            7
+          ],
+          [
+            "diraq.com",
+            1
+          ],
+          [
+            "fishpass.jp",
+            1
+          ],
+          [
+            "gigaenergy.com",
+            1
+          ],
+          [
+            "globenewswire.com",
+            1
+          ]
+        ]
+      },
+      "lastSevenDays": {
+        "total": 54,
+        "subjects": {
+          "JP": 32,
+          "AE": 1,
+          "AU": 1,
+          "US": 5,
+          "GB": 3,
+          "NL": 1,
+          "FR": 1,
+          "DE": 4,
+          "KR": 1,
+          "CH": 4
+        },
+        "subjectUnknown": 1,
+        "markets": {},
+        "sources": {
+          "JP": 32,
+          "CH": 2
+        },
+        "exposed": {
+          "JP": 33,
+          "AE": 1,
+          "AU": 1,
+          "US": 5,
+          "GB": 3,
+          "NL": 1,
+          "FR": 1,
+          "DE": 4,
+          "KR": 1,
+          "CH": 4
+        },
+        "concentrated": [
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prtimes.jp",
+            27
+          ],
+          [
+            "anderon.com",
+            1
+          ],
+          [
+            "aramcoventures.com",
+            1
+          ],
+          [
+            "bfl.ai",
+            1
+          ],
+          [
+            "business.esa.int",
+            1
+          ]
+        ]
+      },
+      "next": {
+        "total": 11,
+        "subjects": {
+          "US": 2,
+          "DE": 2,
+          "JP": 6,
+          "NZ": 1
+        },
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {
+          "DE": 2,
+          "JP": 5
+        },
+        "exposed": {
+          "US": 2,
+          "DE": 2,
+          "JP": 6,
+          "NZ": 1
+        },
+        "concentrated": [
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prtimes.jp",
+            3
+          ],
+          [
+            "amogy.co",
+            1
+          ],
+          [
+            "dbu.de",
+            1
+          ],
+          [
+            "hakuou.co.jp",
+            1
+          ],
+          [
+            "halterhq.com",
+            1
+          ]
+        ]
+      }
+    }
+  },
   "flash": {
     "admitted": 10,
     "target": 10,
