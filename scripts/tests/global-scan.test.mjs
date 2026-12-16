@@ -498,3 +498,18 @@ test('拒绝响应、错页、无效格式、重复重试和非目录都不能�
   assert.equal(a.attempts.length,2);
   assert.equal(calls,1);
 });
+
+test('三处已迁移的出版方订阅用声明的 HTTPS 地址，只接收同站报道，拒绝降级、错页和截断',()=>{
+  const feeds=JSON.parse(readFileSync(new URL('../../data/config/queue-sources.json',import.meta.url),'utf8'));
+  for(const [name,host] of [["Tom's Hardware",'www.tomshardware.com'],['Windows Central','www.windowscentral.com'],["Tom's Guide",'www.tomsguide.com']]){
+    const origin='https://'+host,feed=origin+'/feeds.xml';
+    assert.deepEqual(feeds.filter(s=>s.name===name).map(s=>s.feed),[feed]);
+    const item=url=>'<item><title>New smart lighting system launched</title><link>'+url+'</link><pubDate>Wed, 16 Dec 2026 10:30:00 GMT</pubDate></item>';
+    const xml='<rss><channel>'+item(origin+'/a')+item('https://other.org/a')+item('http://'+host+'/a')+'</channel></rss>';
+    assert.equal(sourceProblem(xml,feed,feed,'feed'),undefined);
+    for(const to of [origin+'/',feed.replace('https:','http:'),'https://other.org/feeds.xml',feed+'?src=home'])
+      assert.equal(sourceProblem(xml,feed,to,'feed'),'unexpected-destination');
+    assert.equal(sourceProblem(xml.slice(0,-6),feed,feed,'feed'),'incomplete-feed');
+    assert.deepEqual(parseSource(xml,feed,'feed').map(x=>x.url),[origin+'/a']);
+  }
+});

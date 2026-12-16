@@ -225,10 +225,15 @@ export function mainlandOffers(body,base){
   }
   return [...rows.values()];
 }
+// These publishers advertise HTTPS feeds directly. Their retired aliases
+// point to an HTTP destination, which the public reader must not follow.
+const publisherFeeds=new Set(['www.tomshardware.com','www.windowscentral.com','www.tomsguide.com']
+  .map(host=>'https://'+host+'/feeds.xml'));
 // Reject truncated XML and unrelated destinations *before* captions, referrals or
 // catalogue prices enter the queue. Other publishers can redirect to feed hosts.
 export function sourceProblem(body,requested,final,mode){
   const start=new URL(requested),end=new URL(final);
+  if(publisherFeeds.has(start.href)&&end.href!==start.href)return 'unexpected-destination';
   if(['https://www.huaweicloud.com/news.html','https://www.pudurobotics.com/en/news'].includes(start.href)&&start.href!==end.href)return 'unexpected-destination';
   if(start.origin==='https://www.lg.com'&&start.pathname.startsWith('/global/newsroom/')&&
       (start.origin!==end.origin||!end.pathname.startsWith('/global/newsroom/')))return 'unexpected-destination';
@@ -259,10 +264,12 @@ function lgNews(page,add){
 
 export function parseSource(body,base,mode){
   if(mode==='feed'&&brandFeed(base))return catalogueEntries(body,base,html);
+  const articleOrigin=mode==='feed'&&publisherFeeds.has(base)?new URL(base).origin:null;
   const found=new Map();
   function add(title,href,stamp){
     const {title:name,published}=extract(title,stamp),url=clean(href,base);
     if(!url||useless(name)||name.length<(/\p{Script=Han}/u.test(name)?4:6)||!/\p{L}/u.test(name)||found.has(url))return;
+    if(articleOrigin&&new URL(url).origin!==articleOrigin)return;
     found.set(url,{title:name,url,published});
   }
   if(base==='https://www.pudurobotics.com/en/news'&&mode==='page'){
