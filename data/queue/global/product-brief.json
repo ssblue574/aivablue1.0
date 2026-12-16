@@ -2,29 +2,31 @@
   "schema": 1,
   "day": "2026-12-16",
   "counts": {
-    "raw": 81,
-    "groups": 68,
-    "merged": 13,
-    "firstSeen": 12,
+    "raw": 87,
+    "groups": 73,
+    "merged": 14,
+    "firstSeen": 17,
     "reportToday": 0,
+    "catalogueToday": 0,
+    "samePage": 2,
     "verify": 2,
-    "other": 4,
-    "undated": 3,
-    "index": 26,
-    "older": 8,
-    "hold": 21,
+    "other": 5,
+    "undated": 2,
+    "index": 22,
+    "older": 11,
+    "hold": 27,
     "covered": 4,
     "priceConflicts": 2,
-    "pages": 31,
-    "readable": 29,
-    "nativePrice": 5,
+    "pages": 34,
+    "readable": 32,
+    "nativePrice": 8,
     "nativeCNY": 2,
     "nativeImages": 19,
-    "imageChecked": 6,
-    "imageHeaders": 6,
+    "imageChecked": 7,
+    "imageHeaders": 7,
     "salesReview": 1,
-    "nativeFeatures": 22,
-    "nativeSpecs": 14,
+    "nativeFeatures": 25,
+    "nativeSpecs": 17,
     "priceHints": 0,
     "specHints": 0
   },
@@ -36,29 +38,31 @@
     {
       "day": "2026-12-16",
       "counts": {
-        "raw": 81,
-        "groups": 68,
-        "merged": 13,
-        "firstSeen": 12,
+        "raw": 87,
+        "groups": 73,
+        "merged": 14,
+        "firstSeen": 17,
         "reportToday": 0,
+        "catalogueToday": 0,
+        "samePage": 2,
         "verify": 2,
-        "other": 4,
-        "undated": 3,
-        "index": 26,
-        "older": 8,
-        "hold": 21,
+        "other": 5,
+        "undated": 2,
+        "index": 22,
+        "older": 11,
+        "hold": 27,
         "covered": 4,
         "priceConflicts": 2,
-        "pages": 31,
-        "readable": 29,
-        "nativePrice": 5,
+        "pages": 34,
+        "readable": 32,
+        "nativePrice": 8,
         "nativeCNY": 2,
         "nativeImages": 19,
-        "imageChecked": 6,
-        "imageHeaders": 6,
+        "imageChecked": 7,
+        "imageHeaders": 7,
         "salesReview": 1,
-        "nativeFeatures": 22,
-        "nativeSpecs": 14,
+        "nativeFeatures": 25,
+        "nativeSpecs": 17,
         "priceHints": 0,
         "specHints": 0
       },
@@ -72,13 +76,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 2,
+        "admitted": 0,
         "visible": 0,
         "waiting": 0,
-        "gap": 8,
+        "gap": 10,
         "balanceGap": {
-          "china": 3,
-          "overseas": 5
+          "china": 4,
+          "overseas": 6
         }
       }
     }
@@ -174,6 +178,45 @@
               "basis": "媒体报道大陆标价"
             }
           ]
+        }
+      ],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "c09531d18701d157fa18",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "source": "M5Stack 官方商城上架记录",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-14",
+          "event": "catalogue"
+        }
+      ],
+      "targets": [
+        "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-14",
+      "headlineCNY": [],
+      "eventHints": [
+        "catalogue"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "articleDate": "2026-12-14",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-11"
+          },
+          "prices": []
         }
       ],
       "unverifiedPrices": []
@@ -475,33 +518,6 @@
       ]
     },
     {
-      "id": "6ce1ffd7e888640e413b",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "Space robot legend Voyager 1 is now more than 1 light-day away",
-          "url": "https://www.theregister.com/science/2026/11/18/space-robot-legend-voyager-1-is-now-more-than-1-light-day-away/5310751",
-          "source": "The Register",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": null,
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "undated",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "fd236b948ac34d4ed369",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -703,33 +719,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "168061042e1bde2e2c6b",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "27\" Full HD IPS Smart Monitor with webOS + Portable Bluetooth speaker LG XBOOM Go XG2TBK Military Grade & 10-Hour Battery - 27U511SA-W.XG2T001 | LG Saudi Arabia - LG",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBxak5JdU9HYkRmNkVVa2s2TUtJakQxRVZyczhUbDJxODdETHJqUWs0V1NpVVRpaG9IbExaTXhaVGdOUDNoVzRzRE5YZ0FQdER4dXo2VFZRbkpEdEF4Zkc0VzgxOGM2YUxtdFJxc1BGbFJ4ZHhNQV9V?oc=5",
-          "source": "LG Newsroom",
-          "index": true,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-15",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "535dbdfe577b94bde379",
       "model": null,
       "firstSeen": "2026-12-16",
@@ -750,33 +739,6 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "913f65e6efbc12e24c2d",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "美国人形机器人公司Agility上市 机器人月租约8500美元 - 具身之家",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Zb3hFR0pjbDBxc3pORTA0bWxGZEhqWWM5Y3RSekREMGZhVldHMXo0VHhOUVNlUGNmUkRleGFpVWgzUmNzOXU4THVfejQwSW85SWRCLXQ2dXM?oc=5",
-          "source": "中国智能新品大陆定价",
-          "index": true,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-11-30",
-          "event": "sale"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "sale"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -811,17 +773,17 @@
       "unverifiedPrices": []
     },
     {
-      "id": "df1b886e12cf88592ab9",
+      "id": "c9cd2f9117550acca09e",
       "model": null,
       "firstSeen": "2026-12-16",
       "links": [
         {
-          "title": "LG UltraGear™ 34-inch OLED 240Hz WQHD Curved Smart Gaming Monitor | webOS, 0.03ms (GtG), 240Hz, DisplayHDR True Black 400 + LG Soundbar for TV with Dolby Atmos 3.1.1 channel S70TY",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkLVVkRkJBZUdYeW1nbDNBU0NkS0hZaVZBNjN3SjRkem5TSExFWWV4c1R1Ym5kVks1X2dGbS1wNlA4UEUwQTdZSm5iRDlCX29kVzZvODFMMUE5aW5uNE83LUhlSTM4R3dseGM5UQ?oc=5",
-          "source": "LG Newsroom",
+          "title": "OpenAI says agentic tools drive 65% of APAC AI output - Tech in Asia",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbEM1SUhCakd6Q0M4a2JuenpkVUZURnFGM3k5UEhlYThNdWh1dFZIR1VhaF83RGJKc2RaU2VQWGs0eFRXRS1EYTVjQkZUMzFEU0JDRzRIbDBORGs1MFZvMDZOY3RaTHptU0t3QlItYmQ5ZFBCc1BtbnBiUU82elAwMkpn?oc=5",
+          "source": "Tech in Asia",
           "index": true,
           "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-15",
+          "reportDate": "2026-12-16",
           "event": "reference"
         }
       ],
@@ -1463,33 +1425,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "555fe8f8048f04a35995",
-      "model": null,
-      "firstSeen": "2026-12-14",
-      "links": [
-        {
-          "title": "与小米18标准版同步发布，消息称小米AI眼镜2代下月中旬上市 - 中华网",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Ed0xrLVNOV2VubHo1UzRCVHR6TVR2bHlnYjBwdEFrZlZqcVlqY3BrZmFEUHNObmhxYURvU0FQbDRndXRkdS1CeEhaY0FhZUoxS3BIU1BhY2dGUjdiLTdDOTZTRUxTWFJOZzN4VTJBR3JfQQ?oc=5",
-          "source": "中国智能新品大陆定价",
-          "index": true,
-          "firstSeen": "2026-12-14",
-          "reportDate": "2026-11-27",
-          "event": "sale"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "sale"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "7c75ec8af23799138489",
       "model": null,
       "firstSeen": "2026-12-14",
@@ -1510,33 +1445,6 @@
       "headlineCNY": [],
       "eventHints": [
         "reference"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "8ff6b94fbc80b7774fef",
-      "model": null,
-      "firstSeen": "2026-12-14",
-      "links": [
-        {
-          "title": "给机器人造关节的纽氏达特，要上市了 - 凤凰网财经",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBUZk5wdVZWMzJlTXVwMl9jTlZOWlNDVjNJNGF1bzZTNmUxeW12TmxTZks5SnAyNk5UMlhqbEw0LVhSMGtOZk5WbEoyd0JVeWNB?oc=5",
-          "source": "中国智能新品大陆定价",
-          "index": true,
-          "firstSeen": "2026-12-14",
-          "reportDate": "2026-11-21",
-          "event": "sale"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "sale"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -1571,6 +1479,93 @@
       "unverifiedPrices": []
     },
     {
+      "id": "165ccc81b29ff3715ecd",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+          "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+          "source": "M5Stack 官方商城上架记录",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-11-20",
+          "event": "catalogue"
+        }
+      ],
+      "targets": [
+        "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-11-20",
+      "headlineCNY": [],
+      "eventHints": [
+        "catalogue"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "a4d8ba4742d3b6c56575",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "Shelly BLU Gateway Gen3",
+          "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+          "source": "Shelly 美国官方商城上架记录",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-11-29",
+          "event": "catalogue"
+        }
+      ],
+      "targets": [
+        "https://us.shelly.com/products/shelly-blu-gateway-gen3"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-11-29",
+      "headlineCNY": [],
+      "eventHints": [
+        "catalogue"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "baf49d5c70887942da89",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B",
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "source": "M5Stack 官方商城上架记录",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-12",
+          "event": "catalogue"
+        }
+      ],
+      "targets": [
+        "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-12",
+      "headlineCNY": [],
+      "eventHints": [
+        "catalogue"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "05dc298f10a29ebcd52c",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -1599,36 +1594,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "1d3f7d94cb1477e9c599",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6",
-          "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
-          "source": "CNX Software 嵌入式新品",
-          "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-05",
-          "event": "reference",
-          "originalReportDate": "2026-12-05"
-        }
-      ],
-      "targets": [
-        "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-05",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "older",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "30835d89eb2c3152c8f2",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -1653,6 +1618,47 @@
       "releaseDate": null,
       "queue": "covered",
       "relatedSubmission": "同一商品或原始链接",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "41b15ec9fe1d2f0cf295",
+      "model": "M5Stack CoreP4X · C157",
+      "firstSeen": "2026-12-15",
+      "links": [
+        {
+          "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6",
+          "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+          "source": "CNX Software 嵌入式新品",
+          "index": false,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-12-05",
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
+        },
+        {
+          "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+          "source": "M5Stack 官方商城上架记录",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-04",
+          "event": "catalogue"
+        }
+      ],
+      "targets": [
+        "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+        "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-05",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference",
+        "catalogue"
+      ],
+      "releaseDate": null,
+      "queue": "older",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1845,6 +1851,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "168061042e1bde2e2c6b",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "27\" Full HD IPS Smart Monitor with webOS + Portable Bluetooth speaker LG XBOOM Go XG2TBK Military Grade & 10-Hour Battery - 27U511SA-W.XG2T001 | LG Saudi Arabia - LG",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBxak5JdU9HYkRmNkVVa2s2TUtJakQxRVZyczhUbDJxODdETHJqUWs0V1NpVVRpaG9IbExaTXhaVGdOUDNoVzRzRE5YZ0FQdER4dXo2VFZRbkpEdEF4Zkc0VzgxOGM2YUxtdFJxc1BGbFJ4ZHhNQV9V?oc=5",
+          "source": "LG Newsroom",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-15",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "410206ddaa358456599b",
       "model": null,
       "firstSeen": "2026-12-16",
@@ -1861,6 +1894,33 @@
       ],
       "targets": [],
       "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "6ce1ffd7e888640e413b",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "Space robot legend Voyager 1 is now more than 1 light-day away",
+          "url": "https://www.theregister.com/science/2026/11/18/space-robot-legend-voyager-1-is-now-more-than-1-light-day-away/5310751",
+          "source": "The Register",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": null,
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
       "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
@@ -1915,6 +1975,60 @@
       ],
       "targets": [],
       "indexOnly": false,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "913f65e6efbc12e24c2d",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "美国人形机器人公司Agility上市 机器人月租约8500美元 - 具身之家",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Zb3hFR0pjbDBxc3pORTA0bWxGZEhqWWM5Y3RSekREMGZhVldHMXo0VHhOUVNlUGNmUkRleGFpVWgzUmNzOXU4THVfejQwSW85SWRCLXQ2dXM?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-11-30",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "df1b886e12cf88592ab9",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "LG UltraGear™ 34-inch OLED 240Hz WQHD Curved Smart Gaming Monitor | webOS, 0.03ms (GtG), 240Hz, DisplayHDR True Black 400 + LG Soundbar for TV with Dolby Atmos 3.1.1 channel S70TY",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkLVVkRkJBZUdYeW1nbDNBU0NkS0hZaVZBNjN3SjRkem5TSExFWWV4c1R1Ym5kVks1X2dGbS1wNlA4UEUwQTdZSm5iRDlCX29kVzZvODFMMUE5aW5uNE83LUhlSTM4R3dseGM5UQ?oc=5",
+          "source": "LG Newsroom",
+          "index": true,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-15",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
       "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
@@ -2299,6 +2413,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "555fe8f8048f04a35995",
+      "model": null,
+      "firstSeen": "2026-12-14",
+      "links": [
+        {
+          "title": "与小米18标准版同步发布，消息称小米AI眼镜2代下月中旬上市 - 中华网",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Ed0xrLVNOV2VubHo1UzRCVHR6TVR2bHlnYjBwdEFrZlZqcVlqY3BrZmFEUHNObmhxYURvU0FQbDRndXRkdS1CeEhaY0FhZUoxS3BIU1BhY2dGUjdiLTdDOTZTRUxTWFJOZzN4VTJBR3JfQQ?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-14",
+          "reportDate": "2026-11-27",
+          "event": "preview"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "preview"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "7856630f7ebb8a49ec52",
       "model": null,
       "firstSeen": "2026-12-14",
@@ -2310,6 +2451,33 @@
           "index": true,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-08",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "8ff6b94fbc80b7774fef",
+      "model": null,
+      "firstSeen": "2026-12-14",
+      "links": [
+        {
+          "title": "给机器人造关节的纽氏达特，要上市了 - 凤凰网财经",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBUZk5wdVZWMzJlTXVwMl9jTlZOWlNDVjNJNGF1bzZTNmUxeW12TmxTZks5SnAyNk5UMlhqbEw0LVhSMGtOZk5WbEoyd0JVeWNB?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-14",
+          "reportDate": "2026-11-21",
           "event": "context"
         }
       ],
@@ -2461,6 +2629,59 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 86906
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "currency": "USD",
+        "value": 44,
+        "observedOn": "2026-12-16"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-11"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 44,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-16"
+        },
+        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
+        "features": [
+          "人脸识别",
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "16MB",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "200mAh",
+          "54.0x54.0x16.5mm",
+          "54.0g"
+        ],
+        "image": null
       }
     },
     {
@@ -2735,6 +2956,11 @@
             "basis": "到手价"
           }
         ]
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 357436
       }
     },
     {
@@ -3146,6 +3372,95 @@
           "type": "媒体报道开售",
           "on": "2026-11-28"
         }
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "currency": "USD",
+        "value": 8.95,
+        "observedOn": "2026-12-16"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/U234",
+        "availability": "in-stock",
+        "price": {
+          "value": 8.95,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-16"
+        },
+        "title": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003) | M5Stack-Store",
+        "features": [
+          "气压测量",
+          "温湿度测量",
+          "智能家居控制"
+        ],
+        "specs": [
+          "85°C",
+          "0.5°C",
+          "24.0x24.0x16.0mm",
+          "5.5g"
+        ],
+        "image": null
+      }
+    },
+    {
+      "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+        "sourceUrl": "https://us.shelly.com/collections/new-shelly-products.atom",
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "currency": "USD",
+        "value": 24.99,
+        "observedOn": "2026-12-16"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "market": "Shelly 美国商城",
+        "articleDate": null,
+        "availability": "in-stock",
+        "price": {
+          "value": 24.99,
+          "currency": "USD",
+          "basis": "Shelly 美国商城目录与在售货号一致",
+          "observedOn": "2026-12-16"
+        },
+        "title": "Shelly BLU Gateway Gen3 - | Shelly USA",
+        "features": [
+          "蓝牙网关",
+          "无线连接"
+        ],
+        "specs": [
+          "60x27x11mm",
+          "10g",
+          "-20°C",
+          "40°C",
+          "5V",
+          "1W",
+          "5W",
+          "2480MHz",
+          "8MB"
+        ],
+        "image": null
       }
     },
     {
