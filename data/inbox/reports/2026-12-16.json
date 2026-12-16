@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 0,
+      "gap": 10,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 0,
       "openTopics": 28,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 10,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -67,8 +67,8 @@
       "reserveGap": 5,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 2,
-      "verifiedReserveGap": 8
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "classic": {
       "label": "精选",
@@ -109,6 +109,9 @@
         "classic-zybach-center-pivot-19520722",
         "flash-jinbay-survey-coordinate-check-20261216",
         "flash-opendive-voice-desktop-20261216",
+        "flash-paihuo-script-replay-20261215",
+        "flash-pinchscope-radio-width-20261215",
+        "flash-unlisted-request-review-20261216",
         "intel-agc-kintone-factory-records-20261215",
         "intel-australia-humid-heat-trends-20261215",
         "intel-fastdesk-erp-retest-20261215",
@@ -136,13 +139,9 @@
         "intel-imec-silicon-gan-rf-cell-20261215",
         "startup-slip-robotics-heavy-loads-20261210"
       ],
-      "untested": [
-        "flash-paihuo-script-replay-20261215",
-        "flash-pinchscope-radio-width-20261215",
-        "flash-unlisted-request-review-20261216"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-16T03:51:10.028Z",
+    "checkedAt": "2026-12-16T04:09:17.060Z",
     "eligibleIds": [
       "classic-hatteras-lighthouse-rails-1999",
       "classic-joides-418a-1985",
@@ -184,8 +183,8 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 64,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 63,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -193,7 +192,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 1,
+      "admitted": 0,
       "waiting": 0,
       "reference": 18
     },
@@ -218,17 +217,17 @@
     "through": "2026-12-16",
     "today": {
       "china": 0,
-      "overseas": 1,
+      "overseas": 0,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0
+      "shareKnown": null
     },
     "lastSevenDays": {
       "china": 9,
-      "overseas": 13,
+      "overseas": 12,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.4090909090909091
+      "shareKnown": 0.42857142857142855
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -247,7 +246,7 @@
       },
       "gap": {
         "china": 4,
-        "overseas": 5
+        "overseas": 6
       },
       "met": false
     },
@@ -271,7 +270,7 @@
     }
   },
   "ownerReview": {
-    "today": 3,
+    "today": 2,
     "waiting": [
       {
         "id": "arduino-ventuno-q-abx00181-eu",
@@ -285,25 +284,14 @@
         "live": false
       },
       {
-        "id": "nvidia-jetson-agx-thor-developer-kit-us",
+        "id": "nvidia-jetson-orin-nano-super-developer-kit-us",
         "day": "2026-12-16",
-        "sourceCommit": "220e7b2a4e35873ba0035e74cb0985c80f108548",
-        "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-agx-thor-developer-kit-us.json",
-        "version": "50935c44eda6f11af88d63f4579c0c47aa078c224680b8dd01ac3c773059e766",
+        "sourceCommit": "ca368c99034e10d93c83ee242418bbb8ab20d6d0",
+        "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-orin-nano-super-developer-kit-us.json",
+        "version": "96e4c9f0051a69e27077027c6936b95e305ca2a2315c447b9df01d329fad6bba",
         "country": "US",
-        "cny": 42155,
+        "cny": 3999,
         "links": 3,
-        "live": false
-      },
-      {
-        "id": "waveshare-esp32-s3-audio-board-32184-cn",
-        "day": "2026-12-16",
-        "sourceCommit": "220e7b2a4e35873ba0035e74cb0985c80f108548",
-        "archive": "data/inbox/done/2026-12/2026-12-16-waveshare-esp32-s3-audio-board-32184-cn.json",
-        "version": "8dbf6486fcd0fb44ce917ecda02d33d54aaf05f47529a474544a1eeb65caed28",
-        "country": "CN",
-        "cny": 98.98,
-        "links": 2,
         "live": false
       },
       {
@@ -329,7 +317,10 @@
         "live": false
       }
     ],
-    "check": []
+    "check": [
+      "nvidia-jetson-agx-thor-developer-kit-us",
+      "waveshare-esp32-s3-audio-board-32184-cn"
+    ]
   },
   "repairSummary": {
     "withGaps": 325,
@@ -437,7 +428,6 @@
     "intel-toray-polysulfone-fiber-spinning-20261214",
     "intel-umiaile-saga-seafloor-20261214",
     "intel-vay-austin-remote-delivery-20261214",
-    "nvidia-jetson-orin-nano-super-developer-kit-us",
     "startup-ashirase-indoorflow-web-20261125",
     "startup-aydi-orth-daltex-20261109",
     "startup-diraq-chips-award-20261124",
@@ -519,8 +509,7 @@
     "startup-terracemile-oisix-eggplant-20261201"
   ],
   "awaitingReleaseIds": [
-    "flash-formloop-calendar-replay-20261215",
-    "nvidia-jetson-orin-nano-super-developer-kit-us"
+    "flash-formloop-calendar-replay-20261215"
   ],
   "waitingIds": [],
   "heldProducts": [
@@ -542,6 +531,7 @@
     "honor-x70-pro-max-cn",
     "honor-x80-pro-max-cn",
     "nvidia-jetson-agx-thor-developer-kit-us",
+    "nvidia-jetson-orin-nano-super-developer-kit-us",
     "seeed-wio-tracker-l2-100026809-us",
     "seeed-xiao-robot-kit-global",
     "waveshare-esp32-s3-audio-board-32184-cn"

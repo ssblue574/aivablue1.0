@@ -1,0 +1,195 @@
+{
+  "id": "nvidia-jetson-orin-nano-super-developer-kit-us",
+  "holdPath": "data/review/holds/2026-12-16-owner-approval.json",
+  "sourceCommit": "ca368c99034e10d93c83ee242418bbb8ab20d6d0",
+  "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-orin-nano-super-developer-kit-us.json",
+  "day": "2026-12-16",
+  "liveFp": "8ffe31854bea575c",
+  "runtimeSha256": "01b887aff8faab6be4e7ed28ca63a59692bf73b304c8de8b837363f411432383",
+  "index": 0,
+  "proof": {
+    "id": "nvidia-jetson-orin-nano-super-developer-kit-us",
+    "mode": "automatic-inbox-v1",
+    "archive": "data/inbox/done/2026-12/2026-12-16-nvidia-jetson-orin-nano-super-developer-kit-us.json",
+    "candidateSha256": "96e4c9f0051a69e27077027c6936b95e305ca2a2315c447b9df01d329fad6bba",
+    "cardSha256": "3d9f17c2ae21adbf019b9635ed90143d321e1f075af9950ecf84bc507a73dbd4",
+    "imageBlob": "496c4f0a5899e307936b2cfdbf7c3e38b57ba1dd",
+    "provenance": {
+      "runId": "49714782451"
+    }
+  },
+  "card": {
+    "id": "nvidia-jetson-orin-nano-super-developer-kit-us",
+    "name": "英伟达 Jetson Orin Nano Super 开发套件",
+    "gist": "开源项目 Rover 用英伟达的开发套件同时运行视觉识别、建图和导航。小车已经能在住宅里自主巡查，但从看见一个像遥控器的物体到确认找对了，仍有一段距离。",
+    "source": "NVIDIA、Rover 开源项目、菱洋电子、微雪电子、中电港 iCEasy",
+    "sourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+    "occurredAt": "2026-12-08",
+    "priceSourceUrl": "https://developer.nvidia.com/embedded/faq",
+    "brand": "NVIDIA",
+    "brandCountry": "US",
+    "brandOriginUrl": "https://www.nvidia.com/en-us/contact/",
+    "model": "Jetson Orin Nano Super Developer Kit",
+    "features": [
+      "用文字指定想找的物品，配合摄像头筛选可能符合描述的画面区域",
+      "在本地复核候选物体，证据不足时保留未确认状态",
+      "配合激光雷达构建室内地图，并据此规划底盘的行驶路线"
+    ],
+    "image": "/images/cards/nvidia-jetson-orin-nano-super-developer-kit-us.webp",
+    "market": "美国",
+    "price": {
+      "value": 399,
+      "currency": "USD",
+      "type": "NVIDIA 美国官网建议零售价"
+    },
+    "channel": "intel",
+    "kind": "product",
+    "category": "机器人 · 边缘视觉开发套件",
+    "state": "在售",
+    "risk": "住宅巡查和标注画面测试由项目组完成，识别精确率不能直接换算成整屋寻物成功率。",
+    "gap": "仍待项目团队公布实机从接收目标到确认找到物品的完整测试记录。",
+    "imageStatus": "real",
+    "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/41334/123/41334-123-d0447d6126a35e0f1beda013b96b46a9-567x319.jpg",
+    "imageCredit": "菱洋エレクトロ株式会社通过 PR TIMES 发布的 NVIDIA Jetson Orin Nano Super 开发套件产品图，仅用于新闻报道。",
+    "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+    "story": {
+      "brandLine": "英伟达 · 室内机器人开发",
+      "opening": "从沙发底下露出来的那一角，到底是遥控器，还是一只黑色眼镜盒？对一辆在家里巡查的小车来说，决定往哪儿开和确认眼前是什么，要共用一块板子。",
+      "chapters": [
+        {
+          "kicker": "01｜进屋",
+          "title": "先让小车自己走完一圈",
+          "body": "十二月八日，开源项目 Rover 的作者公开了一段家中实测录像。小车用微雪的移动底盘，车上装着一部深度相机、一部能转动的相机和一台环扫激光雷达。负责处理这些输入的，是一块英伟达 Jetson Orin Nano Super。项目组从十一月二十六日开始让小车在住宅里自主巡查，单次建图面积最大达到一百三十八平方米。到这次公开时，小车已经能自己选路，团队还没有记录到它在真实住宅里完整找到指定物品的案例。",
+          "facts": [
+            {
+              "label": "成果公开",
+              "value": "2026 年 12 月 8 日"
+            },
+            {
+              "label": "雷达",
+              "value": "D500，360 度扫描"
+            }
+          ]
+        },
+        {
+          "kicker": "02｜辨认",
+          "title": "从满屋子的东西里挑出几个候选",
+          "body": "假如目标是电视遥控器，程序先让视觉模型把画面中可能的物体分割出来，再用另一套模型比较这些局部图像和文字描述的相似程度。这样一来，用户可以用日常语言说明要找什么。等小车靠近，目标进入画面中央，雷达连续两帧测得距离小于四十厘米，程序才让视觉语言模型仔细辨认。项目组用二百九十九帧标注画面做了测试。在模型判断为找对的画面里，约百分之九十七点二确实符合目标。这个测试没有计算小车漏掉多少物品。",
+          "facts": [
+            {
+              "label": "初筛模型",
+              "value": "YOLOE-11s-seg 与 CLIP RN50"
+            },
+            {
+              "label": "本地复核",
+              "value": "Qwen2.5-VL-3B"
+            }
+          ]
+        },
+        {
+          "kicker": "03｜调度",
+          "title": "内存吃紧时，先停下哪一步",
+          "body": "开发套件总共有 8 GB 内存，量化后的视觉语言模型就要占去约一半。小车还得不断读取雷达数据、更新地图和规划路线。项目组把负责车轮控制的程序与负责辨认物品的程序分开运行，让前者每秒执行二十轮。可用内存低于 0.5 GB 时，系统会优先结束本地复核服务，改向云端请求判断。对想在家里复现这个项目的人来说，这一点尤其值得留意。如果不允许画面外传，可以先断开外网测试，观察小车在无法确认目标时如何返回结果。",
+          "facts": [
+            {
+              "label": "实测功耗模式",
+              "value": "15 W"
+            },
+            {
+              "label": "导航软件",
+              "value": "ROS 2 Humble 与 Nav2"
+            }
+          ]
+        },
+        {
+          "kicker": "04｜采购",
+          "title": "三张价签买到的是计算套件",
+          "body": "英伟达官网给这套开发套件列出的建议零售价为 399 美元。同一张表里还有单独出售的 8 GB 模组，选购时要看全名末尾是否写着开发套件。十二月十六日，微雪大陆目录为货号 30211 标价 3999 元，商品页可直接下单，国际商城的同货号标价为 634.99 美元。中电港自营页显示限购一套的秒杀价为 3399 元，现货为零，订货交期为三至五个工作日。要复现住宅巡查，还得单独准备底盘、相机和雷达，计算套件的标价只覆盖其中一部分预算。",
+          "facts": [
+            {
+              "label": "微雪大陆货号",
+              "value": "30211"
+            },
+            {
+              "label": "中电港订货库存",
+              "value": "核价时为 49 套"
+            }
+          ]
+        }
+      ]
+    },
+    "specs": [
+      {
+        "label": "微雪货号",
+        "value": "30211"
+      },
+      {
+        "label": "内存",
+        "value": "8 GB 128 位 LPDDR5"
+      },
+      {
+        "label": "内存带宽",
+        "value": "102 GB/s"
+      },
+      {
+        "label": "GPU",
+        "value": "Ampere 架构，1024 个 CUDA 核心和 32 个张量核心"
+      },
+      {
+        "label": "CPU",
+        "value": "六核 Arm Cortex-A78AE"
+      },
+      {
+        "label": "AI 算力上限",
+        "value": "67 TOPS"
+      },
+      {
+        "label": "功耗范围",
+        "value": "7 至 25 W"
+      },
+      {
+        "label": "存储扩展",
+        "value": "SD 卡槽、外接 NVMe"
+      }
+    ],
+    "line": "海外品牌",
+    "smartFeature": "接收摄像头画面和目标描述，在本地运行视觉语言模型，判断画面中的物体是否符合要求。",
+    "smartSourceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+    "chinaPrice": {
+      "value": 3999,
+      "currency": "CNY",
+      "sourceUrl": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "checkedOn": "2026-12-16"
+    },
+    "purchaseLinks": [
+      {
+        "name": "微雪电子大陆商城 · 货号 30211",
+        "url": "https://www.waveshare.net/shop/Jetson-Orin-Nano-Super-Developer-Kit.htm",
+        "market": "中国大陆"
+      },
+      {
+        "name": "中电港 iCEasy 自营 · 限一套，需订货",
+        "url": "https://www.iceasy.com/product/JETSON_ORIN_NANO_SUPER_DEVELOPER_KIT",
+        "market": "中国大陆"
+      },
+      {
+        "name": "Waveshare 国际商城 · 货号 30211",
+        "url": "https://www.waveshare.com/jetson-orin-nano-super-developer-kit.htm",
+        "market": "国际"
+      }
+    ],
+    "verifiedSources": [
+      "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+      "https://developer.nvidia.com/embedded/faq",
+      "https://www.nvidia.com/en-us/contact/",
+      "https://forums.developer.nvidia.com/t/rover-open-vocabulary-object-search-on-an-orin-nano-super-with-an-on-device-vlm-rl-ros-2-and-slam-now-driving-itself-in-a-real-home/391560",
+      "https://github.com/eldolor/physical-ai-rover",
+      "https://prtimes.jp/main/html/rd/p/000000123.000041334.html",
+      "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "https://www.waveshare.net/shop/Jetson-Orin-Nano-Super-Developer-Kit.htm",
+      "https://www.iceasy.com/product/JETSON_ORIN_NANO_SUPER_DEVELOPER_KIT",
+      "https://www.waveshare.com/jetson-orin-nano-super-developer-kit.htm"
+    ],
+    "admittedOn": "2026-12-16"
+  }
+}
