@@ -1,7 +1,7 @@
 # 智能硬件核查清单 · 2026-12-16
 
-按北京时间统计。64 条原始线索合并为 55 组，减少 9 条重复。今天首次看到 4 组，报道日期为今天且通过初筛的直链 0 组。
-原站可读 23 / 23 页，其中 5 页列出人民币价且未发现冲突、17 页有功能线索、15 页有至少四项数值线索、18 页有图片链接。分项可重叠。
+按北京时间统计。64 条原始线索合并为 56 组，减少 8 条重复。今天首次看到 5 组，报道日期为今天且通过初筛的直链 0 组。
+原站可读 22 / 22 页，其中 4 页列出人民币价且未发现冲突、16 页有功能线索、14 页有至少四项数值线索、17 页有图片链接。分项可重叠。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 当日收稿报告快照显示入库 1，可见 0，距产品合计目标差 9。按品牌还缺国货 4、海外 5。 [当日日报](../../inbox/reports/2026-12-16.json)
@@ -19,7 +19,7 @@
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [Gravity：AI视觉姿势&手势传感器（I2C/UART）](<https://www.dfrobot.com.cn/goods-4346.html>) | 2026-12-14 | 待查 | 资料 |
 
-另有 29 组仅索引、9 组旧报道、9 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 30 组仅索引、9 组旧报道、9 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 **标题报价冲突**　来酷 行者 ONE 有 6 条，出现 6999 / 7999 元，须确认规格、市场与优惠条件。
 
@@ -64,12 +64,11 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | [Edge Explore 3](<https://www.garmin.com.cn/products/sports-recreation/edge-explore-3/>) · 010-04661-04 | 可读 | CNY 3190 · 官方同料号在售报价 | 环境感应、无线连接、16小时、48小时、53.8x104.5x18.0mm、118.8g | [查源](<https://www.garmin.com.cn/m/cn/g/products/edge-explore3-cf-lg.jpg>) | — |
 | [TNY-360 V2 – An ESP32-S3 quadruped robot with 20](<https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/>) | 可读 | 待查 | 无线连接、360V、200Hz、240MHz、8MB | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg>) | — |
 | [FP01オフラインAIビジョン認識センサ 顔/手のひら静脈 ](<https://www.switch-science.com/products/11505>) · 11505 | 可读 | JPY 4411 · 日本店标价 | 人脸识别、离线识别、掌静脉识别、240ms、3.3V、60cm、20cm | 待查 | — |
-| [FP01 离线AI视觉识别传感器 人脸&静脉掌纹 ](<https://www.dfrobot.com.cn/goods-4379.html>) · SEN0736 | 可读 | CNY 129 · 商品页标价 | 人脸识别、离线识别、掌静脉识别、0Lux、240ms、3.3V、60cm | [查源](<https://ws.dfrobot.com.cn/FiTZFV3Ko7EfxDu4GbqdtjcRIco4?imageView2/1/w/486/h/486>) | — |
 
 ## 近七天对照
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 64 | 55 | 23 | 6 | 15 | 0 / 0 | 0 / 0 | 1 / 0 |
+| 2026-12-16 | 64 | 56 | 22 | 5 | 14 | 0 / 0 | 0 / 0 | 1 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
