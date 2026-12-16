@@ -1,10 +1,10 @@
 # Aiva 五栏产出日报
 
-2026-12-16 北京时间 · 已入库 **72** · 正式站可见 **62** · 待发布 **10**
+2026-12-16 北京时间 · 已入库 **77** · 正式站可见 **62** · 待发布 **15**
 
 | 栏目 | 今日目标 | 入库 | 可见 | 待发 | 缺口 | 在途 | 其中滞留 | 现在需补 | 次日预演通过 | 次日待补 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 产品 | 10 | 0 | 0 | 0 | 10 | 0 | 0 | 10 | 0 | 10 |
+| 产品 | 10 | 5 | 0 | 5 | 5 | 0 | 0 | 5 | 0 | 10 |
 | 前沿资讯 | 10 | 24 | 18 | 6 | 0 | 0 | 0 | 0 | 11 | 0 |
 | 初创雷达 | 10 | 18 | 15 | 3 | 0 | 0 | 0 | 0 | 13 | 0 |
 | 发布快讯 | 10 | 10 | 9 | 1 | 0 | 0 | 0 | 0 | 10 | 0 |
@@ -24,12 +24,12 @@
 
 | 范围 | 国货 | 海外 | 未核实 | 国货待补 | 海外待补 |
 |---|---:|---:|---:|---:|---:|
-| 今日入库 | 0 | 0 | 0 | 4 | 6 |
+| 今日入库 | 1 | 4 | 0 | 3 | 2 |
 | 次日预演通过 | 0 | 0 | 0 | 4 | 6 |
 
 配比按实际数量加稿。已合格的全部保留，达到每日数量后继续补缺少的一方。
 
-- 今天按配比还需国货 4 条、海外 6 条，补齐后为 4 条国货和 6 条海外。
+- 今天按配比还需国货 3 条、海外 2 条，补齐后为 4 条国货和 6 条海外。
 - 次日按配比还需国货 4 条、海外 6 条，补齐后为 4 条国货和 6 条海外。
 
 配比缺口和栏目数量缺口有重叠，两者不相加。品牌归属待核的产品单列。
@@ -38,8 +38,8 @@
 
 | 栏目 | 范围 | 总数 | 日本品牌或总部 | 日本销售市场 | 日本来源 | 涉及日本的不同条目 | 来源最多的网站 |
 |---|---|---:|---:|---:|---:|---:|---|
-| 产品 | 今日入库 | 0 | 0 | 0 | 0 | 0 | — |
-| 产品 | 近七日入库 | 21 | 6 | 13 | 12 | 13 | prtimes.jp × 6 |
+| 产品 | 今日入库 | 5 | 0 | 0 | 0 | 0 | nvidia.com × 2 |
+| 产品 | 近七日入库 | 26 | 6 | 13 | 12 | 13 | prtimes.jp × 6 |
 | 产品 | 次日预演通过 | 0 | 0 | 0 | 0 | 0 | — |
 | 前沿资讯 | 今日入库 | 24 | — | — | 8 | 8 | prtimes.jp × 7 |
 | 前沿资讯 | 近七日入库 | 63 | — | — | 21 | 21 | prtimes.jp × 12 |
@@ -54,15 +54,10 @@
 
 ## 产品待站长逐版确认
 
-今日暂存 5 款，累计待确认 7 款。原稿与自动审核记录一致，仍未获得上线批准。下表不计入入库、待发或可见数。
+今日暂存 0 款，累计待确认 2 款。原稿与自动审核记录一致，仍未获得上线批准。下表不计入入库、待发或可见数。
 
 | 暂存日 | 对应版本原稿 | 品牌归属 | 大陆核价（元） | 购买入口数 | 稿件指纹前 12 位 |
 |---|---|---|---:|---:|---|
-| 2026-12-16 | [arduino-ventuno-q-abx00181-eu](https://github.com/ssblue574/aivablue1.0/blob/618f6c1c4c5c989c6c4186a0935ee9a9fb4e470e/data/inbox/done/2026-12/2026-12-16-arduino-ventuno-q-abx00181-eu.json) | IT | 2550 | 2 | a007a702f68b |
-| 2026-12-16 | [garmin-edge-1060-cn](https://github.com/ssblue574/aivablue1.0/blob/a3df1905d8e4574ed2789b02e221e9b944b6115b/data/inbox/done/2026-12/2026-12-16-garmin-edge-1060-cn.json) | US | 6390 | 1 | deb5037d91e5 |
-| 2026-12-16 | [nvidia-jetson-agx-thor-developer-kit-us](https://github.com/ssblue574/aivablue1.0/blob/220e7b2a4e35873ba0035e74cb0985c80f108548/data/inbox/done/2026-12/2026-12-16-nvidia-jetson-agx-thor-developer-kit-us.json) | US | 42155 | 3 | 50935c44eda6 |
-| 2026-12-16 | [nvidia-jetson-orin-nano-super-developer-kit-us](https://github.com/ssblue574/aivablue1.0/blob/ca368c99034e10d93c83ee242418bbb8ab20d6d0/data/inbox/done/2026-12/2026-12-16-nvidia-jetson-orin-nano-super-developer-kit-us.json) | US | 3999 | 3 | 96e4c9f0051a |
-| 2026-12-16 | [waveshare-esp32-s3-audio-board-32184-cn](https://github.com/ssblue574/aivablue1.0/blob/220e7b2a4e35873ba0035e74cb0985c80f108548/data/inbox/done/2026-12/2026-12-16-waveshare-esp32-s3-audio-board-32184-cn.json) | CN | 98.98 | 2 | 8dbf6486fcd0 |
 | 2026-12-15 | [garmin-edge-850-cn](https://github.com/ssblue574/aivablue1.0/blob/09e079d7e88c81c6d000967719f176c3e30f5e06/data/inbox/done/2026-12/2026-12-15-garmin-edge-850-cn.json) | US | 4290 | 1 | 125585458ff3 |
 | 2026-12-15 | [garmin-forerunner-170-music-cn](https://github.com/ssblue574/aivablue1.0/blob/09e079d7e88c81c6d000967719f176c3e30f5e06/data/inbox/done/2026-12/2026-12-15-garmin-forerunner-170-music-cn.json) | US | 2780 | 1 | 54194feb9789 |
 
