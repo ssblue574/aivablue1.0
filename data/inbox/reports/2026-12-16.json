@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 28,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -46,7 +46,7 @@
       "visible": 15,
       "pendingRelease": 0,
       "openTopics": 34,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -67,8 +67,8 @@
       "reserveGap": 9,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "classic": {
       "label": "精选",
@@ -104,6 +104,7 @@
         "classic-promontory-steam-replicas-19790510",
         "classic-sthelens-seismic-spider-2004",
         "classic-wright-flyer-19031217",
+        "flash-jinbay-survey-coordinate-check-20261216",
         "intel-agc-kintone-factory-records-20261215",
         "intel-australia-humid-heat-trends-20261215",
         "intel-fastdesk-erp-retest-20261215",
@@ -128,14 +129,12 @@
       ],
       "failed": [
         "classic-huygens-titan-descent-20050114",
-        "intel-imec-silicon-gan-rf-cell-20261215"
-      ],
-      "untested": [
-        "flash-jinbay-survey-coordinate-check-20261216",
+        "intel-imec-silicon-gan-rf-cell-20261215",
         "startup-slip-robotics-heavy-loads-20261210"
-      ]
+      ],
+      "untested": []
     },
-    "checkedAt": "2026-12-16T01:40:49.112Z",
+    "checkedAt": "2026-12-16T02:41:32.977Z",
     "eligibleIds": [
       "classic-hatteras-lighthouse-rails-1999",
       "classic-joides-418a-1985",
@@ -165,14 +164,13 @@
       "startup-naturenix-bangkok-series-a-20261120",
       "startup-nook-fukudasu-seed-20261215",
       "startup-polipoli-policy-ai-series-b-20261208",
-      "startup-rlwrld-dexbench-seoul-20261109",
-      "startup-slip-robotics-heavy-loads-20261210"
+      "startup-rlwrld-dexbench-seoul-20261109"
     ],
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 64,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 65,
+  "totalAdmitted": 40,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -180,7 +178,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 18
     },
@@ -205,17 +203,17 @@
     "through": "2026-12-16",
     "today": {
       "china": 1,
-      "overseas": 0,
+      "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 1
+      "shareKnown": 0.5
     },
     "lastSevenDays": {
       "china": 10,
-      "overseas": 12,
+      "overseas": 13,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.45454545454545453
+      "shareKnown": 0.43478260869565216
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -234,7 +232,7 @@
       },
       "gap": {
         "china": 3,
-        "overseas": 6
+        "overseas": 5
       },
       "met": false
     },
@@ -402,6 +400,7 @@
     "intel-toray-polysulfone-fiber-spinning-20261214",
     "intel-umiaile-saga-seafloor-20261214",
     "intel-vay-austin-remote-delivery-20261214",
+    "nvidia-jetson-agx-thor-developer-kit-us",
     "startup-ashirase-indoorflow-web-20261125",
     "startup-aydi-orth-daltex-20261109",
     "startup-diraq-chips-award-20261124",
@@ -485,6 +484,7 @@
   ],
   "awaitingReleaseIds": [
     "flash-formloop-calendar-replay-20261215",
+    "nvidia-jetson-agx-thor-developer-kit-us",
     "waveshare-esp32-s3-audio-board-32184-cn"
   ],
   "waitingIds": [],
