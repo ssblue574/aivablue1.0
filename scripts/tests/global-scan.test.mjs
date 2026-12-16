@@ -40,6 +40,24 @@ test('大陆核价目录只认官方栏目和同页主规格，不能用推荐�
     '<button id="gtm_ShopNow"><span>加入购物车</span></button>';
   assert.deepEqual(djiOffer(url,make()),{model:meta.name,value:5999});
   const page=make();
+  const earlier=url.replace('-p-2-','-p-');
+  const earlierName='DJI ROMO P 扫地机器人（水箱版）';
+  const discounted='<div class="style__money-wrapper___abc"><div class="style__invisible___x style__block-price___+Ix">'+
+    '<span class="style__price___x style__discount-price___7+UT style__left___x">¥5999</span>'+
+    '<span class="style__price___x style__original-price___y style__right___x">¥6799</span></div></div>';
+  const sale=page.replaceAll(url,earlier).replaceAll(meta.name,earlierName).replace(money(5999),discounted);
+  assert.deepEqual(djiOffer(earlier,sale),{model:earlierName,value:5999});
+  for(const invalid of [
+    sale.replace('¥5999','¥5399'),sale.replace('¥6799','¥5599'),sale.replace('¥6799','¥5999'),
+    sale.replace('discount-price','original-price'),sale.replace('original-price','unknown-price'),
+    sale.replace('original-price','discount-price'),sale.replace('original-price','normal-price'),
+    sale.replace('¥5999','会员 ¥5999'),sale.replace('¥5999','¥5999 ¥4999'),
+    sale.replace('style__money-wrapper','style__coupon'),sale.replace('style__block-price','style__banner'),
+    sale.replace(discounted,discounted+discounted),sale.replace(discounted,'领券'+discounted),
+    sale.replaceAll('水箱版','上下水版'),sale.replaceAll('水箱版','水箱版套装'),
+    sale.replaceAll('ROMO P ','ROMO S '),sale.replace('CNY','USD'),sale.replace('InStock','OutOfStock'),
+    sale.replace('加入购物车','已售罄'),sale.replace('gtm_ShopNow','order'),sale.replace('<button','<button hidden')
+  ])assert.equal(djiOffer(earlier,invalid),undefined);
   for(const invalid of [page.replace('¥5999','¥4299'),page.replace('¥5999','¥5999 ¥6599'),
     page.replace('gtm_ShopNow','FakeButton'),page.replace('<button','<button disabled'),
     page.replace('加入购物车','即将开售'),page.replace('InStock','OutOfStock'),page.replace('CNY','USD'),

@@ -44,8 +44,8 @@ export function djiOffer(url,html,fail=()=>{}){
   if(offer.priceCurrency!=='CNY'||!/^[1-9]\d{0,6}(?:\.\d{1,2})?$/.test(String(offer.price)))return fail('币种或价格不符');
   const key=s=>s.toLowerCase().replace(/[\s-]/g,'');
   const family=slug.replace(/-water-(?:tank|station|connection)-version$/,'');
-  const model=item.name.split(/[（(]/)[0].replace(/扫拖机器人$/,'');
-  if(key(family)!==key(model)||slug.endsWith('water-tank-version')&&!item.name.includes('水箱版'))return fail('主型号或版本不符');
+  const model=item.name.split(/[（(]/)[0].replace(/扫[地拖]机器人$/,'');
+  if(key(family)!==key(model)||slug.endsWith('water-tank-version')&&!/^DJI ROMO [A-Z]\d? 扫[地拖]机器人（水箱版）$/.test(item.name))return fail('主型号或版本不符');
   const visible=strip(raw);
   const titles=[...visible.matchAll(/<h1\b[^>]*>([\s\S]{1,300}?)<\/h1>/gi)];
   const canon=[...visible.matchAll(/<link\b[^>]*\srel=["']canonical["'][^>]*>/gi)];
@@ -54,8 +54,22 @@ export function djiOffer(url,html,fail=()=>{}){
   // Alternative bundles have separate amounts later in the page.
   const main=visible.slice(titles[0].index+titles[0][0].length).split(/data-test-locator=["']eventBenefitBlock["']/i,1)[0].slice(0,850);
   if(!/class=["'][^"']*money-wrapper/i.test(main)||/起售|预售|订金|到手价|划线价|原价|售罄|缺货|到货通知/.test(main))return fail('主价不明确');
-  const prices=[...main.matchAll(/<span\b[^>]{0,300}\sclass=["'][^"']*normal-price[^"']*["'][^>]*>\s*[¥￥]\s*(\d+(?:\.\d{1,2})?)\s*<\/span>/gi)];
-  if(prices.length!==1||(main.match(/[¥￥]\s*\d/g)||[]).length!==1||prices.some(m=>Number(m[1])!==Number(offer.price)))return fail('明示价与结构化报价不符');
+  // Older ROMO units show the selling price followed by a crossed-out
+  // catalogue price. Both spans must be adjacent in one main price group.
+  // No coupons, offers from a side panel, extra amounts or reversed order.
+  const amounts=(main.match(/[¥￥]\s*\d/g)||[]).length;
+  const normal=[...main.matchAll(/<span\b[^>]{0,300}\sclass=["'][^"']*normal-price[^"']*["'][^>]*>\s*[¥￥]\s*(\d+(?:\.\d{1,2})?)\s*<\/span>/gi)];
+  if(amounts===1&&normal.length===1){
+    if(Number(normal[0][1])!==Number(offer.price))return fail('明示价与结构化报价不符');
+  }else{
+    const group=main.match(/<div class="[^"<>]{0,120}\bstyle__block-price___[\w+-]+">\s*((?:<span class="[^"<>]{1,180}">\s*[¥￥]\s*\d{1,7}(?:\.\d{1,2})?\s*<\/span>\s*){2})<\/div>/);
+    const spans=[...(group?.[1]||'').matchAll(/<span class="([^"]+)">\s*[¥￥]\s*([\d.]+)/g)];
+    const roles=spans.map(([,css])=>css.split(/\s+/).filter(c=>c.includes('-price')).join(' '));
+    if(spans.length!==2||amounts!==2||normal.length||!slug.startsWith('dji-romo-')||
+      !/^style__discount-price___[\w+-]+$/.test(roles[0])||!/^style__original-price___[\w+-]+$/.test(roles[1])||
+      (main.match(/money-wrapper/g)||[]).length!==1||/优惠券|领券|满减|国补|补贴|秒杀|限时|预约|会员/.test(main)||
+      Number(spans[0][2])!==Number(offer.price)||Number(spans[1][2])<=Number(spans[0][2]))return fail('明示价与结构化报价不符');
+  }
   const buttons=[...visible.matchAll(/<button\b([^>]{0,800}\sid=["']gtm_(?:ShopNow|AddtoCart)["'][^>]*)>([\s\S]{0,2500}?)<\/button>/gi)];
   if(!buttons.length||buttons.some(([,attrs,body])=>/disabled|hidden/i.test(attrs)||!/>\s*加入购物车\s*</.test(body)||
     /售罄|缺货|无货|到货通知|预售|下架/.test(body)))return fail('购买状态不明确');
