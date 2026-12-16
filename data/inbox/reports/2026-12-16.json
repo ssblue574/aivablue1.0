@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 15,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 34,
       "nextDayDrafts": 13,
       "reserveGap": 0,
@@ -207,7 +207,7 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 66,
+  "uniqueAdmitted": 67,
   "totalAdmitted": 40,
   "lines": {
     "科技": {
@@ -613,8 +613,9 @@
     },
     "startup": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {
+          "EG": 1,
           "DE": 1,
           "JP": 10,
           "AE": 1,
@@ -628,6 +629,7 @@
           "JP": 10
         },
         "exposed": {
+          "EG": 1,
           "DE": 1,
           "JP": 10,
           "AE": 1,
@@ -652,18 +654,19 @@
             1
           ],
           [
-            "fishpass.jp",
+            "ebrd.com",
             1
           ],
           [
-            "gigaenergy.com",
+            "fishpass.jp",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 55,
+        "total": 56,
         "subjects": {
+          "EG": 1,
           "DE": 5,
           "JP": 32,
           "AE": 1,
@@ -682,6 +685,7 @@
           "CH": 2
         },
         "exposed": {
+          "EG": 1,
           "DE": 5,
           "JP": 33,
           "AE": 1,
@@ -784,7 +788,7 @@
   },
   "startup": {
     "since": "2026-12-16",
-    "admitted": 16,
+    "admitted": 17,
     "target": 10
   },
   "candidateIdsToday": 149,
@@ -881,6 +885,7 @@
     "intel-vay-austin-remote-delivery-20261214",
     "startup-ashirase-indoorflow-web-20261125",
     "startup-assemblean-manufacturing-series-a-20261215",
+    "startup-axis-egypt-business-payments-20261216",
     "startup-aydi-orth-daltex-20261109",
     "startup-diraq-chips-award-20261124",
     "startup-energee-series-b-farm-supply-20261204",
@@ -964,7 +969,8 @@
     "flash-formloop-calendar-replay-20261215",
     "intel-hyderabad-sintered-magnets-20261214",
     "intel-uk-hydrogen-kilns-har3-20261215",
-    "startup-assemblean-manufacturing-series-a-20261215"
+    "startup-assemblean-manufacturing-series-a-20261215",
+    "startup-axis-egypt-business-payments-20261216"
   ],
   "waitingIds": [],
   "heldProducts": [
