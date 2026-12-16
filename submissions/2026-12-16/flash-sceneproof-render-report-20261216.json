@@ -1,0 +1,33 @@
+{
+  "id": "flash-sceneproof-render-report-20261216",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-16",
+  "source": "M0-AR 与 SceneProof 项目组",
+  "sourceUrl": "https://github.com/M0-AR/sceneproof/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://m0-ar.github.io/sceneproof/app/proof.html",
+  "verifiedSources": [
+    "https://github.com/M0-AR/sceneproof/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/README.md",
+    "https://m0-ar.github.io/sceneproof/app/proof.html",
+    "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/REPORT.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/docs/aura-proof.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/M0-AR/sceneproof/057a5dbf9ce71cc33d6b51cf35fb14647019d60b/LICENSE",
+  "imageCredit": "© 2026 SceneProof contributors（M0-AR），AURA One 示例的六帧校验图，MIT 许可，原图转为 WebP。",
+  "title": "一段动画交付后怎么核对？SceneProof 发布软件并演示六帧校验",
+  "eventName": "SceneProof 0.1.0 三维动画渲染软件发布与成片核对演示",
+  "lead": "北京时间 12 月 16 日，SceneProof 发布 0.1.0 版，并用一段 8 秒的三维动画公开演示如何核对成片。打开播放页，既能看完整视频，也能逐帧对照开发者从中抽取的六个画面。",
+  "content": "画面里，光点绕着一只圆柱形音箱移动，左侧标题逐渐显现，临近片尾又淡出。音箱是虚构的演示道具。这段无声样片每秒 30 帧，共 240 帧。核对页提供六个取样时刻，点选缩略图，就能看到对应的画面和时间。\n\n制作端用一份场景文件描述物体、镜头和字幕。软件会先检查文字是否越界，再导出视频、抽帧图和带文件摘要的报告。当前版本需要从源码安装，只做单场景渲染，不能替代剪辑软件。",
+  "insight": "收到两份同名样片，可以先比对报告里的文件摘要，再播放检查光点运动和字幕节奏。摘要能帮人辨认文件版本，选中的六帧也可能漏掉一闪而过的画面问题。",
+  "video": {
+    "url": "https://m0-ar.github.io/sceneproof/app/proof.html",
+    "title": "SceneProof 0.1.0 · AURA One 八秒渲染样片与六帧校验",
+    "source": "SceneProof 项目组",
+    "occurredAt": "2026-12-16"
+  }
+}
