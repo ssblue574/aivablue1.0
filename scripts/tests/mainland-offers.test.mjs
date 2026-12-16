@@ -2,6 +2,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pageProduct, parseOffer, readOffer, productHtml, verifyEditorial, storeCandidate, sellerVerified, signalsFor,wavePrice} from '../editorial-policy.mjs';
 
+test('树莓派原厂报价须与同一专页的芯片、内存、算力、单一在售报价和大陆型号匹配',async()=>{
+  const day='2026-12-16',url='https://www.raspberrypi.com/products/ai-hat-plus-2/';
+  const root='https://www.waveshare.net',path='/shop/Raspberry-Pi-AI-HAT-Plus-2.htm',shop=root+path,shelf=root+'/left_column/AI-Board-Kit.htm';
+  const model='Raspberry Pi AI HAT+ 2';
+  const row={channel:'product',name:'树莓派 AI 扩展板',model,brand:'Raspberry Pi',brandCountry:'GB',
+    brandOriginUrl:'https://www.raspberrypi.com/terms-and-conditions/',category:'视觉推理',occurredAt:day,
+    sourceUrl:url,smartSourceUrl:url,smartFeature:'将摄像头数据在本地进行推理并追踪目标位置',
+    price:{currency:'USD',value:200},priceSourceUrl:url,specs:[{label:'微雪货号',value:'33785'}],
+    chinaPrice:{currency:'CNY',value:1599,sourceUrl:shelf,checkedOn:day},
+    purchaseLinks:[{url:shop,market:'中国大陆',name:'微雪大陆'}],verifiedSources:[url,shop,shelf]};
+  const plain='型号 '+model+' SKU 33785 品牌 Raspberry Pi 价格参考 数量 加入购物车 立即购买';
+  const html='<input type="hidden" id="goods_id" value="3281">'+
+    '<a class="new-add-cart-btn" @click="add_cart">加入购物车</a><a class="new-buy-now" @click="buy_now">立即购买</a>'+
+    '<textarea id="sku-attr-data">{"attr_ids":[],"skus":[],"current":{},"current_path":""}</textarea>';
+  const line='<li><a href="'+path+'">详情</a><em>'+model+'</em><span class="price">¥1599</span></li>';
+  const hero='With Hailo-10H and 8GB RAM, the Raspberry\u00a0Pi AI\u00a0HAT+\u00a02 brings generative AI capability to Raspberry Pi 5. Available now for $200. Buy now 40 TOPS (INT4)';
+  const check=(text=hero,patch={})=>verifyEditorial({...row,...patch},day,async u=>({result:'pass',finalUrl:u,
+    signals:u===shop?signalsFor(html,plain,u):u===shelf?signalsFor(line,'在售目录',u):{text}}),{editorialPolicy:{activeFrom:day}});
+  await check();
+  const page=hero+' Related products Raspberry Pi 5 Available from $45';
+  await check(page);
+  await assert.rejects(check(page,{price:{currency:'USD',value:45}}));
+  await assert.rejects(check('Other boards. Related products '+hero));
+  for(const text of [hero+' or $220',hero.replace('10H','8L'),hero.replace('40 TOPS','26 TOPS'),hero.replace('8GB','4GB'),
+    hero.replace('HAT+\u00a02','HAT+\u00a02 Plus'),hero.replace('$200.','$200.50.'),hero.replace('$200','US$2000'),
+    hero.replace('Buy now','Sold out'),hero.replace('Available now for','Previously from'),model+' $200'])
+    await assert.rejects(check(text));
+  await assert.rejects(check(hero,{price:{currency:'USD',value:130}}));
+  const other=url+'other/';
+  await assert.rejects(check(hero,{sourceUrl:other,priceSourceUrl:other,verifiedSources:[...row.verifiedSources,other]}));
+});
+
 test('大陆经销商价须与原厂型号、品牌归属、目录、货号和有效下单控件同时吻合',async()=>{
   const day='2026-12-16',maker='https://www.nvidia.com/en-us/embedded/jetson-thor/';
   const price='https://developer.nvidia.com/embedded/faq',base='https://www.waveshare.net';

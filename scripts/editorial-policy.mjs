@@ -309,6 +309,22 @@ function resaleData(url,html,text){
     return {resale:{url,model,sku,brand}};
   }catch{return {}}
 }
+// The manufacturer's FAQ prices are immediately after the complete SKU.
+// The Pi board instead has one dedicated product page and a prose offer.
+// Bind the latter to the exact board, processor, memory and sole dollar amount before related products.
+function officialDollarOffer(x,original){
+  if(normalize(x.brand)==='raspberry pi'&&normalize(x.model)==='raspberry pi ai hat+ 2'){
+    const text=normalize(original.text).split(/\brelated products\b/,1)[0];
+    if(x.sourceUrl!=='https://www.raspberrypi.com/products/ai-hat-plus-2/'||x.priceSourceUrl!==x.sourceUrl||
+      !/\bhailo[-‐‑]10h\b/.test(text)||!/\b40\s*tops\s*\(int4\)/.test(text)||!/\b8\s*gb\b/.test(text)||
+      (text.match(/\$/g)||[]).length!==1)return false;
+    const quote=text.match(/\braspberry pi ai hat\+ 2 brings generative ai capability to raspberry pi 5\.\s+available now for \$(\d{1,5}(?:\.\d{2})?)\.\s+buy now\b/);
+    return !!quote&&Number(quote[1])===x.price.value;
+  }
+  return [...original.text.matchAll(/(?:US\s*)?\$\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?![\d,.])/gi)].some(m=>
+    Number(m[1].replaceAll(',',''))===x.price.value&&
+    normalize(original.text.slice(Math.max(0,m.index-140),m.index)).replace(/[\s:|—–-]+$/u,'').endsWith(normalize(x.model)));
+}
 function listedResale(x,link,sale,listing,manufacturer){
   const row=sale?.resale;
   if(!row||row.url!==link.url||link.market!=='中国大陆'||listing.catalogueUrl!==aiShelf)return false;
@@ -521,9 +537,7 @@ export async function verifyEditorial(x, day, read, cfg) {
       const original=await page(x.priceSourceUrl);
       ensure((await read(x.priceSourceUrl)).finalUrl===x.priceSourceUrl&&
         asCents(x.price?.value)&&x.price.currency==='USD'&&
-        [...original.text.matchAll(/(?:US\s*)?\$\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?![\d,.])/gi)].some(m=>
-          Number(m[1].replaceAll(',',''))===x.price.value&&
-          normalize(original.text.slice(Math.max(0,m.index-140),m.index)).replace(/[\s:|—–-]+$/u,'').endsWith(normalize(x.model))),
+        officialDollarOffer(x,original),
         '经销商品未核到厂商同型号的官方美元报价');
       ensure((await read(aiShelf)).finalUrl===aiShelf&&(await read(resale[0].url)).finalUrl===resale[0].url&&
         listedResale(x,resale[0],sale,shelf,manufacturer),'经销渠道的原厂、品牌、型号、微雪货号、销售状态或目录价格不符');
