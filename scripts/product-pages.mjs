@@ -625,7 +625,8 @@ export async function inspectPages({day,groups,offers,previous,keys={},get=reque
     }
     const update=cache?.status==='ok'&&((url.startsWith('https://prtimes.jp/')&&!cache.native?.salesDates)||
       (storeOf(url)==='dfrobot'&&!cache.native?.availability)||
-      ((brandStore(url)||catalogueByUrl.has(url))&&cache.native?.sku&&!cache.native.specPairs&&!cache.apify&&!cache.firecrawl)||
+      ((brandStore(url)||catalogueByUrl.has(url)||storeOf(url)==='dfrobot')&&cache.native?.sku&&
+        !cache.native.conflict&&!cache.native.specPairs&&!cache.apify&&!cache.firecrawl)||
       (storeOf(url)==='switch-science'&&(!cache.native?.availability||!cache.native.image))||
       (url.includes('/baseus-energeek-pro-gd31-')&&!cache.native?.reportedPrices));
     const old=cache&&cache.attempts<2&&(update||isTransient(cache.status)||cache.native?.priceCheck==='unverified'&&!cache.apify&&!cache.firecrawl);

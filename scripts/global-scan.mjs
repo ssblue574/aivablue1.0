@@ -48,6 +48,13 @@ const specialDevice=/潜水(?:仪|电脑)|(?:GPS|骑行|智能).{0,8}码表|助�
 const smartSignal=/(?:^|[^a-z])ai\s*(?:显示|翻译|音频)?眼镜|機械学習|姿勢検出|音声認識|ジェスチャー|姿态识别|语音识别|离线识别|ロボットハンド|生物识别|毫米波|脑机接口|助行|外骨骼|助听|自适应|联动控制|自动识别|离线翻译|空间感知|识别传感|\b(?:adaptive|connected|machine learning|lidar)\b/i;
 const gallery=/\[图片\]|\[포토(?:뉴스)?\]|TF사진관|현장사진|포토뉴스|부스에 선|출시 행사(?:서 축사| 참석한)|부스투어|展台巡览|【(?:広告|AD|PR記事)】|사이언스게시판/i;
 const liveNotice=/생중계(?!를 마쳤다)|생방송 예정|일 열릴|출시 행사 예고|실시간 중계 예정/i;
+// The word "plug" in a company name, or "tool" in an AI service,
+// does not by itself identify a physical device. Keep these as intel.
+function productSubject(title){
+  const subject=title.replace(/\b(?:plug[ -]and[ -]play|(?:ai|software|digital) tools?)\b/gi,' ');
+  return hardwareItem.test(subject)||specialDevice.test(subject);
+}
+const handsOn=/\b(?:hands[ -]on (?:with|review)|i (?:used|tried|tested|spent|replaced|bought)|i['’]ve (?:used|tried|tested)|(?:with|and|using|on|replaced) my)\b/i;
 export function lanes(t,src='',namedCatalogue=false){
   if(useless(t))return [];
   const out=[], concrete=hardwareItem.test(t)||specialDevice.test(t);
@@ -55,9 +62,9 @@ export function lanes(t,src='',namedCatalogue=false){
   if(!upcoming.test(t)&&!common.test(t)&&!/荣耀(?:Magic|WIN|\d{3}系列)|小米\s*\d{2}\s*(?:Pro|系列)|Galaxy S\d+/i.test(t)){
     if(inScope&&!showPreview(t)&&!gallery.test(t)&&!liveNotice.test(t)&&!commentary.test(t)&&!eventNoise.test(t)&&(technology.test(t)||sessionTech.test(t)||localizedTech.test(t))&&
       (launch.test(t)||session.test(t)||localizedSession.test(t))&&!/開催予定|예정|wird .{0,60} vorstell/i.test(t))out.push('flash');
-    if(inScope&&concrete&&(focus.test(t)||smartSignal.test(t))&&!analysisOnly.test(t)&&!notHardware.test(t)&&
+    if(inScope&&concrete&&productSubject(t)&&(focus.test(t)||smartSignal.test(t))&&!analysisOnly.test(t)&&!notHardware.test(t)&&
       !/\bIPO\b|港股|A股|回A|港交所|证监|(?:企业|公司|集团)上市|上市(?:计划|(?:最新)?进展|辅导|申请|前夕|后首)|募资|净利|市值|财报|季报|申报稿|开源|训练框架|算法模型|基础模型|具身大模型|RoboRSI|开源模型|open.source model/i.test(t)&&
-      (namedCatalogue||launchVerb.test(t)||/certificate id:|\b[a-z]{1,12}[- ]?\d{1,5}[a-z]*\b/i.test(t.replace(/20\d\d/g,''))))out.push('product');
+      (namedCatalogue||launchVerb.test(t)||!handsOn.test(t)&&/certificate id:|\b[a-z]{1,12}[- ]?\d{1,5}[a-z]*\b/i.test(t.replace(/20\d\d/g,''))))out.push('product');
   }
   if(src==='SEC Form D')return /^D\s+-\s+/i.test(t)?['startup']:[];
   if(/初创|创业公司|种子轮|轮融资|天使轮|孵化|融资|\b(?:startup\w*|funding|raises?|venture capital|seed round|series [a-e]|accelerator|crowdfund\w*)\b/i.test(t) || /Kickstarter|Indiegogo|Product Hunt|BackerKit|Show HN|YC$/.test(src))out.push('startup');

@@ -737,3 +737,26 @@ test('临时错误下次有限重试，成功后同日不重复；两天内不�
   assert.equal(b.days.length,1);
   assert.equal(calls,3);
 });
+
+test('已缓存的大陆货号只补一次缺失的具名规格，缺货和货号冲突不提升为可购',async()=>{
+  const html='<title>FP01 传感器 - DFRobot</title><h1>FP01 传感器</h1>'+
+    '<div class="goodsMes" data-stock="0" data-price="129"></div><font id="ECS_SHOPPRICE">￥129.00 </font>'+
+    '<div>货号</div><div class="content2">SEN0736</div><h3>技术规格</h3><ul><li>供电电压：3.3V</li></ul>';
+  const native=await nativeFields(df,html);
+  const old={...native};delete old.specPairs;
+  let reads=0,paid=0;
+  const input={day,rows:[{url:df,title:'FP01 传感器',source:'商店',firstSeen:day,via:'direct'}],keys,
+    get:async u=>{reads++;return {status:200,url:u,headers:{'content-type':'text/html'},bytes:Buffer.from(html)}},
+    post:async()=>{paid++;throw Error('no paid calls')}};
+  const previous={day,schema:1,days:[{day,usage:{firecrawl:0,apify:0}}],pages:[{url:df,day,attempts:1,status:'ok',native:old}]};
+  const first=await productBrief({...input,previous});
+  assert.equal(first.pages[0].native.specPairs[0].label,'供电电压');
+  const second=await productBrief({...input,previous:first});
+  assert.equal(second.counts.nativePrice,0);
+  const mismatch=structuredClone(previous);
+  mismatch.pages[0].native.conflict=true;
+  const third=await productBrief({...input,previous:mismatch});
+  assert.equal(third.pages[0].native.specPairs,undefined);
+  assert.equal(reads,1);
+  assert.equal(paid,0);
+});

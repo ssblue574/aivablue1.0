@@ -513,3 +513,18 @@ test('三处已迁移的出版方订阅用声明的 HTTPS 地址，只接收同�
     assert.deepEqual(parseSource(xml,feed,'feed').map(x=>x.url),[origin+'/a']);
   }
 });
+
+test('软件工具、机构名称和个人体验不冒充新品，明确的实物发布仍保留',()=>{
+  for(const title of ['AI tool patched after writing 287GB to a drive in 3.5 hours',
+    'Plug and Play and tech2b partner on an AI center',
+    'Testing smart glasses and my tiny Galaxy Z Flip 7',
+    'I used the smart display X3 for a month']){
+    const tags=lanes(title);
+    assert.equal(tags.includes('product'),false,title);
+    assert.ok(tags.includes('intel'),title);
+  }
+  for(const title of ['Acme unveils a plug-and-play smart sensor',
+    'New smart plug X2 with energy monitoring','Acme launches smart glasses with my prescription',
+    'Smart sensor X3 with Find My support','Robotic controller X2 with an integrated AI tool'])
+    assert.ok(lanes(title).includes('product'),title);
+});
