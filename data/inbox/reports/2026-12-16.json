@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 0,
+      "gap": 10,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 0,
       "openTopics": 28,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 10,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -192,8 +192,8 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 64,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 63,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -201,7 +201,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 1,
+      "admitted": 0,
       "waiting": 0,
       "reference": 18
     },
@@ -226,17 +226,17 @@
     "through": "2026-12-16",
     "today": {
       "china": 0,
-      "overseas": 1,
+      "overseas": 0,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0
+      "shareKnown": null
     },
     "lastSevenDays": {
       "china": 9,
-      "overseas": 13,
+      "overseas": 12,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.4090909090909091
+      "shareKnown": 0.42857142857142855
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -255,7 +255,7 @@
       },
       "gap": {
         "china": 4,
-        "overseas": 5
+        "overseas": 6
       },
       "met": false
     },
@@ -279,7 +279,7 @@
     }
   },
   "ownerReview": {
-    "today": 4,
+    "today": 5,
     "waiting": [
       {
         "id": "arduino-ventuno-q-abx00181-eu",
@@ -290,6 +290,17 @@
         "country": "IT",
         "cny": 2550,
         "links": 2,
+        "live": false
+      },
+      {
+        "id": "garmin-edge-1060-cn",
+        "day": "2026-12-16",
+        "sourceCommit": "a3df1905d8e4574ed2789b02e221e9b944b6115b",
+        "archive": "data/inbox/done/2026-12/2026-12-16-garmin-edge-1060-cn.json",
+        "version": "deb5037d91e521caf92a5a9cbca20f949649d087be9467c88addc58b84ca9001",
+        "country": "US",
+        "cny": 6390,
+        "links": 1,
         "live": false
       },
       {
@@ -438,7 +449,6 @@
     "flash-replicantx0x-drum-switch-20261216",
     "flash-sceneproof-render-report-20261216",
     "flash-tidal-kit-inspect-20261215",
-    "garmin-edge-1060-cn",
     "intel-apple-intelligence-mainland-rollout-20261214",
     "intel-bq-meeting-desktop-sync-20261214",
     "intel-eurostar-antwerp-one-way-link-20261214",
@@ -538,13 +548,13 @@
     "startup-terracemile-oisix-eggplant-20261201"
   ],
   "awaitingReleaseIds": [
-    "flash-formloop-calendar-replay-20261215",
-    "garmin-edge-1060-cn"
+    "flash-formloop-calendar-replay-20261215"
   ],
   "waitingIds": [],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",
     "arduino-ventuno-q-abx00181-eu",
+    "garmin-edge-1060-cn",
     "garmin-edge-850-cn",
     "garmin-forerunner-170-music-cn",
     "honor-600-pro-cn",
