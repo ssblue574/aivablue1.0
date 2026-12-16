@@ -1,6 +1,1341 @@
 {
   "cards": [
     {
+      "id": "classic-dji-agras-mg-1s-20161124",
+      "name": "飞过起伏的稻田，大疆MG-1S为什么要朝三个方向看？",
+      "gist": "沿着同一条水平线飞，离稻穗的距离却一直在变。三部雷达分工，让飞机有时间跟上坡面的起伏。",
+      "source": "大疆创新、中国农业新闻网、华南农业大学学报",
+      "sourceUrl": "https://www.dji.com/cn/newsroom/news/mg-1s",
+      "occurredAt": "2016-11-24",
+      "image": "/images/cards/classic-dji-agras-mg-1s-20161124.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "农业机械",
+      "state": null,
+      "risk": "雷达仿地与田间实测是不同环节，单项试验不能代表所有地块。",
+      "gap": "日期为北京发布日，配图为2017年实物照片，非发布现场。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3_%2839570188311%29.jpg",
+      "imageCredit": "contri，IMAG0133，2017年12月20日，Flickr / Wikimedia Commons，CC BY-SA 2.0，封面转码沿用原许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3_(39570188311).jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "大疆 MG-1S · 农田仿地飞行",
+        "opening": "让无人机保持高度，先得说清楚跟哪里比。站在田埂上看，远处一片稻子几乎是平的。换到稻穗上方，连一段缓坡都算得上大起伏。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "同一块田有两种高度",
+            "body": "2016年11月24日，大疆在北京发布农业植保机MG-1S。想象一架飞机沿水平线飞过一片缓坡，田里的水稻又恰好一段高、一段矮。哪怕机身离起飞点的高度一点没变，它和稻穗之间的空隙也会忽大忽小。飞手真正关心的，是后面这个距离。",
+            "facts": [
+              {
+                "label": "发布地点",
+                "value": "北京"
+              },
+              {
+                "label": "发布日",
+                "value": "2016年11月24日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "往返飞行，哪一头朝前",
+            "body": "机腹下的雷达能看见正下方的作物，可等到坡面已经到了脚下才发现变化，留给飞机调整的时间就短了。MG-1S在机身前后又各装了一部斜着看的毫米波雷达。来回飞时，两边轮流探看前方，再结合下方的读数，让飞行高度随地形起伏。",
+            "facts": [
+              {
+                "label": "雷达布局",
+                "value": "前斜视、后斜视和下视"
+              },
+              {
+                "label": "飞控系统",
+                "value": "A3"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "第二个飞手接班",
+            "body": "遥控器配有一块五点五英寸的高亮屏，内置卫星定位模块。飞手能在上面标出田界和障碍物，也能修改机器排出的路线。规划文件可以分享给同队的人，管理平台还会显示各架飞机的进度。换人接班时，上一趟飞到哪里，终于有了可以交接的记录。",
+            "facts": [
+              {
+                "label": "显示屏",
+                "value": "5.5英寸"
+              },
+              {
+                "label": "协作方式",
+                "value": "共享田块规划文件"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "屏幕上的线还差一份地面证据",
+            "body": "当年的高精度定位系统需要另选配件。即使知道飞机走过哪里，也没法只凭航迹判断作业效果。2019年《华南农业大学学报》刊登的一项水稻田间研究把MG-1S和一架单旋翼机放在一起比较，研究人员还要到田里分点取样。今天看作业报告时，航迹回答了飞机去过哪里，地面的样本才能告诉人们庄稼实际接收了什么。",
+            "facts": [
+              {
+                "label": "高精度定位",
+                "value": "RTK为选配"
+              },
+              {
+                "label": "田间对照机型",
+                "value": "HY-B-15L"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-falkirk-wheel-2002",
+      "name": "福尔柯克轮一头进了船，另一头为何不用加砝码？",
+      "gist": "苏格兰两条运河之间，一对盛水的船厢轮流升降。船开进去时，恰好有同样重量的水退了出去。",
+      "source": "英国土木工程师学会、设计事务所 RMJM",
+      "sourceUrl": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/falkirk-wheel",
+      "occurredAt": "2002",
+      "image": "/images/cards/classic-falkirk-wheel-2002.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "运河机械",
+      "state": null,
+      "risk": "旋转用电量取设计方数据，不含整段航道运行用电。",
+      "gap": "年份为升船机建成年。封面拍于2017年。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Falkirk_Wheel_%2840080810034%29.jpg",
+      "imageCredit": "Mike McBey，Falkirk Wheel，Wikimedia Commons，CC BY 2.0，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Falkirk_Wheel_(40080810034).jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "福尔柯克轮 · 旋转升船机",
+        "opening": "想象一架竖起来的跷跷板，两头各端着一盆水。下面那盆突然驶进一艘游船，电机要多使多少劲才能把它举起来？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "旧航线上的十一级台阶",
+            "body": "从苏格兰的福斯和克莱德运河驶往联合运河，船长过去得挨个过十一道船闸。每到一处，船都要等闸室水位变到另一侧的高度才能继续走。走完这段阶梯几乎要耗掉一整天。一九三三年，旧船闸被拆除了。",
+            "facts": [
+              {
+                "label": "旧线船闸",
+                "value": "11 道"
+              },
+              {
+                "label": "拆除年份",
+                "value": "1933 年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先给水留一条退路",
+            "body": "二〇〇二年建成的福尔柯克轮把船连水一起举升。看下方的船厢，船驶入时，入口还通着外面的水池。漂浮的船排开的水恰好和船一样重。只要水位保持不变，船厢接进一艘船，同时也送走了等重的水。",
+            "facts": [
+              {
+                "label": "船厢数量",
+                "value": "2 个"
+              },
+              {
+                "label": "平衡条件",
+                "value": "进船前后水位相同"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "电机还要做什么",
+            "body": "上面的船厢可以只装水，下面的船厢可以有船，两端依旧能配平。转起来时，一边下落释放的能量帮另一边爬升。电机仍要带动轮体起步，克服转动时的摩擦。设计方给出的单次旋转用电量约为一点五度。",
+            "facts": [
+              {
+                "label": "旋转耗电",
+                "value": "约 1.5 千瓦时"
+              },
+              {
+                "label": "升降方式",
+                "value": "两厢反向升降"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "出了轮子还得过闸",
+            "body": "今天从低处往上走，船用约十分钟就能升高二十四米，驶上架在空中的渡槽。可联合运河还要再高十一米。船离开渡槽，穿过一百六十八米长的隧道后，还得靠两道船闸爬完最后一段。沿着航线走一趟，就能看清新旧两种机械怎样分担高差。",
+            "facts": [
+              {
+                "label": "轮体提升高度",
+                "value": "24 米"
+              },
+              {
+                "label": "上游衔接",
+                "value": "另有两道船闸"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-hatteras-lighthouse-rails-1999",
+      "name": "给砖灯塔装上滚轮，每次只走一米半",
+      "gist": "海岸线步步逼近，工程队要把整座塔从松木地基上接过来。搬家最难的一步，发生在灯塔还没有向前移动的时候。",
+      "source": "美国国家公园管理局、美国土木工程师学会",
+      "sourceUrl": "https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm",
+      "occurredAt": "1999",
+      "image": "/images/cards/classic-hatteras-lighthouse-rails-1999.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "建筑移位",
+      "state": null,
+      "risk": "路线长度与垂直海岸线的距离不同，公制数值为近似换算。",
+      "gap": "年份为整体迁移工程实施年，起运、落座和恢复导航时间各异。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/caha/learn/historyculture/images/14450766454_571aea06e1_c.jpg",
+      "imageCredit": "NPS Photo，美国国家公园管理局，Moving Cape Hatteras Lighthouse，公有领域。",
+      "imageLicenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "line": "精选",
+      "story": {
+        "brandLine": "哈特拉斯角灯塔 · 建筑移位",
+        "opening": "给一座砖塔换地基，旧底座拆开一半的时候，剩下的重量压在哪里？1999年，美国北卡罗来纳州海边的一支工程队必须把这件事算清楚。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "松木下面的沙在流失",
+            "body": "1870年落成时，哈特拉斯角灯塔离海约457米。百年后，这段距离只剩约37米。塔底的黄松木浸在淡水里，垫在密实的沙层上，承托着砖石基础。要让这套基础继续工作，既得有水浸着木料，也得有足够的沙留在木料周围。",
+            "facts": [
+              {
+                "label": "落成时离海",
+                "value": "1500英尺"
+              },
+              {
+                "label": "1970年离海",
+                "value": "120英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先向上走一段",
+            "body": "工人分段拆除旧基础，用临时支撑接住塔身，在松木层上铺设钢梁。横梁和主梁逐步就位，临时构件才能依次退出。藏在主梁里的液压千斤顶每顶起一段，就用橡木垫实，再接着顶，直到塔底腾出约1.8米的空间装入滚轮和轨道梁。",
+            "facts": [
+              {
+                "label": "顶升高度",
+                "value": "6英尺"
+              },
+              {
+                "label": "垫木",
+                "value": "橡木"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "让六十个传感器盯住砖墙",
+            "body": "6月17日，灯塔开始向西南移动。推进装置夹住钢轨，把承托塔身的框架每次往前拉约1.5米。三组液压系统负责维持对齐，六十个自动传感器跟踪载荷转移、倾斜、振动和塔身直径的变化，塔顶的气象站还在记录风速和温度。",
+            "facts": [
+              {
+                "label": "单次行程",
+                "value": "5英尺"
+              },
+              {
+                "label": "传感器",
+                "value": "60个"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "搬完还要把灯点亮",
+            "body": "走完约884米，灯塔于7月9日落在新的钢筋混凝土和砖石基础上。先行搬走的守塔人住宅等建筑仍和塔保持原来的相对位置。直到11月13日，灯塔才恢复导航。今天评估一座在用建筑能否迁移，停用时间也得算到它重新提供服务的那一天。",
+            "facts": [
+              {
+                "label": "迁移路线",
+                "value": "2900英尺"
+              },
+              {
+                "label": "恢复导航",
+                "value": "1999年11月13日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-joides-418a-1985",
+      "name": "隔了八年，钻探船怎样找回近五千米水下的一个小孔？",
+      "gist": "海底留下的金属锥帮钻杆对准入口。真正进了孔，船上的人还得弄清里面有没有堵。",
+      "source": "大洋钻探计划档案、得克萨斯农工大学、美国国家科学院出版社",
+      "sourceUrl": "https://www.odplegacy.org/outreach/press_releases/leg102b.html",
+      "occurredAt": "1985",
+      "image": "/images/cards/classic-joides-418a-1985.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "海洋钻探",
+      "state": null,
+      "risk": "海水深度与钻孔进入海床的深度分开计算。",
+      "gap": "年份指第102航次重返418A孔。封面为同船后来停靠智利蓬塔阿雷纳斯的照片。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Picture1_0.png",
+      "imageCredit": "Dale Griffin 摄，美国地质调查局，JOIDES Resolution，公有领域。",
+      "imageLicenseUrl": "https://www.usgs.gov/media/images/joides-resolution",
+      "line": "精选",
+      "story": {
+        "brandLine": "决心号 · 深海钻孔重入",
+        "opening": "在陆地上找到一口旧井，顺着井沿就能往里放仪器。要是井口藏在几千米深的海水下面，脚下的船还在随浪起伏呢？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "八年前留下的入口",
+            "body": "1985年3月19日，科学钻探船“决心号”离开迈阿密，驶向波多黎各以北约360海里的418A孔。这里的海水深度超过三英里。早先的钻探已经穿过沉积层，进入了海洋地壳。沿原孔放下测量仪器，就能直接研究深处岩层的性质。",
+            "facts": [
+              {
+                "label": "航次",
+                "value": "第102航次"
+              },
+              {
+                "label": "目标孔",
+                "value": "418A"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "船要同时对付两种运动",
+            "body": "风和海流会把船横着推走，波浪又会把船上下抬动。船上十二台推进器听从计算机调度，帮助船守住海面上的位置。钻杆从船底贯通的开口伸入水下，升沉补偿装置则尽量减少船身起伏传到钻杆上的影响。",
+            "facts": [
+              {
+                "label": "定位装置",
+                "value": "12台推进器"
+              },
+              {
+                "label": "船底开口宽度",
+                "value": "约7米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "给钻杆留一只漏斗",
+            "body": "卫星导航帮船回到原来的海域，最后一段要靠声呐来找。前人已经在海床上安放了一个金属锥，宽口朝上，给钻杆留出比钻孔本身更大的入口。这样一来，即便深孔施工中途要把整串钻杆提回船上换钻头，换完也有路可循。",
+            "facts": [
+              {
+                "label": "水下定位",
+                "value": "声呐"
+              },
+              {
+                "label": "入口标记",
+                "value": "金属重入锥"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "找到了还得先清孔",
+            "body": "旧孔下部有两百米沉积层没装套管，船员还担心前次测量留下了仪器。他们先用清孔钻头探到底，遇到了局部堵塞，却没碰到担心的那件仪器。这次经历后来被写进钻探技术说明。今天要重用一口旧孔，除了坐标，还得找出套管和历次作业的记录。",
+            "facts": [
+              {
+                "label": "未下套管段",
+                "value": "约200米"
+              },
+              {
+                "label": "首次重入工具",
+                "value": "清孔钻头"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-kansai-terminal-jacking-1994",
+      "name": "关西机场的地面在下沉，为什么要给柱子垫铁板？",
+      "gist": "整座人工岛一起慢慢下沉，和相邻两根柱子沉得一快一慢，是两道不同的工程题。",
+      "source": "关西机场技术服务公司、日本土木学会、美国国家航空航天局",
+      "sourceUrl": "https://www.tech.kansai-airports.co.jp/maintenance_t/",
+      "occurredAt": "1994",
+      "image": "/images/cards/classic-kansai-terminal-jacking-1994.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "机场工程",
+      "state": null,
+      "risk": "开港年份与后续维护时间分开。柱脚调平不能阻止岛体沉降。",
+      "gap": "配图为2003年9月19日获取的机场卫星实测影像，经模拟自然色处理。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/4000/4215/kansai_ast_2003262_lrg.jpg",
+      "imageCredit": "NASA/METI/AIST/Japan Space Systems and U.S./Japan ASTER Science Team，关西机场，模拟自然色卫星影像。",
+      "imageLicenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "line": "精选",
+      "story": {
+        "brandLine": "关西国际机场 · 航站楼调平",
+        "opening": "推着行李车穿过候机楼，你希望地板从头到尾都是平的。可如果楼下几百根柱子的基础各自往下沉，地板该听哪一根的？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从海底的黏土说起",
+            "body": "1994年，日本关西国际机场在大阪湾的人工岛上开港。填海之前，施工人员把大量砂桩打进浅层黏土，让受压的土层更容易排水。这一层的大部分沉降在填海期间就已发生，更深处的黏土却还要用很长时间才能压密。",
+            "facts": [
+              {
+                "label": "开港年份",
+                "value": "1994年"
+              },
+              {
+                "label": "浅层处理",
+                "value": "砂桩排水固结"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "楼底为什么铺铁矿石",
+            "body": "第一航站楼各处挖出的土有轻有重，上面盖起来的建筑也有轻重之分。工程人员在楼底铺设铁矿石，尽量让地基各处承受的荷载接近。即便如此，相邻位置的下沉量仍有差别，楼板会出现坡度，结构也可能承受设计时没有预期的额外应力。",
+            "facts": [
+              {
+                "label": "配重材料",
+                "value": "铁矿石"
+              },
+              {
+                "label": "控制目标",
+                "value": "减小差异沉降"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "水面帮忙找出哪根柱子低",
+            "body": "支撑第一航站楼的柱子约有九百根。柱子上装有水位测量装置，计算机根据水位读数算出各处的沉降量，再求出建筑物的倾斜程度。这样一来，维修人员除了知道某处下沉了多少，还能判断哪一段的坡度快要达到管理限值。",
+            "facts": [
+              {
+                "label": "支柱数量",
+                "value": "约900根"
+              },
+              {
+                "label": "观测依据",
+                "value": "水位读数"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "千斤顶撤走后，铁板留下",
+            "body": "需要调整时，维修人员用液压千斤顶把柱子顶起，在柱脚腾出的缝隙中插入铁板。千斤顶卸力后，垫板把这次调出的高度保留下来。人工岛仍会沉降，航站楼则可以反复测量、局部调平。给柱脚留出能安放千斤顶的空间，几十年后依然用得上。",
+            "facts": [
+              {
+                "label": "顶升设备",
+                "value": "液压千斤顶"
+              },
+              {
+                "label": "保持高度",
+                "value": "柱脚钢垫板"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-maeslantkering-floating-gates-1997",
+      "name": "鹿特丹港外，两扇挡潮大门为什么要先浮后沉？",
+      "gist": "船要天天过，风暴潮只在少数时候来。荷兰工程师让两扇空心闸门平时退到岸上，合拢时才把水装进去。",
+      "source": "荷兰水利与公共工程管理局、荷兰洪灾博物馆",
+      "sourceUrl": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+      "occurredAt": "1997",
+      "image": "/images/cards/classic-maeslantkering-floating-gates-1997.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "水利工程",
+      "state": null,
+      "risk": "闸门宽度为单扇尺寸，不能将两扇门宽之和视为航道净宽。",
+      "gap": "年份取工程启用年。封面是2005年从船舶驾驶台向外海拍摄的通航景象。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Maeslantkering_view.jpg",
+      "imageCredit": "Welkinridge，Maeslantkering view，Wikimedia Commons，作者释入公有领域，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Maeslantkering_view.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "马斯兰特防风暴潮闸 · 浮式闸门",
+        "opening": "从北海往鹿特丹港送货，船长希望眼前是一条敞开的航道。住在堤后的人却需要一道能拦住海水的墙。这道墙平时放在哪儿？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "沿岸很难再垒高",
+            "body": "通往鹿特丹的新水道原本要一直保持通航。重新计算后，荷兰工程人员发现两岸堤防的高度不够。沿线加高会牵动已有建筑和文化遗产。设计竞赛给出的出路，是把平时敞开的河口留给船，等风暴潮来临再横着封住水道。",
+            "facts": [
+              {
+                "label": "工程位置",
+                "value": "荷兰角附近的新水道"
+              },
+              {
+                "label": "开工年份",
+                "value": "1991 年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "两只大浮箱从岸边转出来",
+            "body": "一九九七年启用的马斯兰特闸，每扇门宽二百一十米、高二十二米。这样一面钢墙如果一路贴着河床扫过去，光是沿途的起伏就很难处理。设计者把门做成中空的浮箱，借水的浮力托住门身，岸上的电机推动它转向河心。",
+            "facts": [
+              {
+                "label": "单扇门宽",
+                "value": "210 米"
+              },
+              {
+                "label": "单扇门高",
+                "value": "22 米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "到位才让水进门",
+            "body": "浮起来便于横移，挡潮却得把水下的通道也封住。等两扇门转到位，水就灌进空腔，闸门逐渐下沉到水底。支臂靠岸的一端装有球形铰链，直径足有十米。门身既要横着转，又要上下移动，这两种动作都得由岸边的连接处容纳。",
+            "facts": [
+              {
+                "label": "球铰直径",
+                "value": "10 米"
+              },
+              {
+                "label": "单个球铰重量",
+                "value": "680 吨"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "海水退后还要把门收好",
+            "body": "重新开放航道时，水泵把浮箱里的水抽出，门身上浮，转回两岸的干船坞。船员重新得到一条敞开的航道，检修人员也有了接近门体、处理锈蚀的地方。如今每年仍会试着把大门完整关一遍，检查两扇门能否按计划一起就位。",
+            "facts": [
+              {
+                "label": "复航步骤",
+                "value": "抽水上浮后回转"
+              },
+              {
+                "label": "维护安排",
+                "value": "每年试关"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-ntt-lasilla-19890323",
+      "name": "星光散成一团，拉西拉的望远镜先检查自己的镜面",
+      "gist": "同一座山上，测量大气的仪器说今晚能看得更清楚。新技术望远镜用一颗参考星找出了镜面该怎样调整。",
+      "source": "欧洲南方天文台、印度天体物理研究所馆藏论文",
+      "sourceUrl": "https://www.eso.org/public/news/eso8903/",
+      "occurredAt": "1989-03-23",
+      "image": "/images/cards/classic-ntt-lasilla-19890323.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "天文仪器",
+      "state": null,
+      "risk": "首光日期按台方记录，观测跨当地三月二十二日至二十三日夜间。",
+      "gap": "主动光学校正望远镜自身误差，大气湍流仍会影响成像。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://cdn.eso.org/images/screen/eso8903a.jpg",
+      "imageCredit": "ESO，New Technology Telescope on La Silla，eso8903a，CC BY 4.0，封面转码。",
+      "imageLicenseUrl": "https://www.eso.org/public/copyright/",
+      "line": "精选",
+      "story": {
+        "brandLine": "拉西拉天文台 · 主动光学",
+        "opening": "今晚的空气很稳，照片里的星点却比预想的胖。要是把原因全归给天气，可能就错过了改进望远镜的机会。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "山上的两份成绩单",
+            "body": "在智利拉西拉天文台，研究人员用专门的仪器测量空气扰动，估计当晚一颗星能拍得多小。他们常常发现，山上已有的望远镜交出的照片赶不上这个水平。好天气已经有了，接下来得把光从主镜一路送到相机，看看途中损失了多少清晰度。",
+            "facts": [
+              {
+                "label": "台址",
+                "value": "智利拉西拉"
+              },
+              {
+                "label": "比较对象",
+                "value": "大气条件与实拍星像"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "拿另一颗星当量具",
+            "body": "新技术望远镜的主镜直径达3.58米，重量却只有台里老式3.6米望远镜主镜的一半。薄镜面有一定柔性，背后的作动器可以微调它的形状。观测时用参考星检查成像偏差，计算机据此调整支撑力，再看星像有没有改善。",
+            "facts": [
+              {
+                "label": "主镜口径",
+                "value": "3.58米"
+              },
+              {
+                "label": "检测依据",
+                "value": "参考星像"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "镜子外面还有一层空气",
+            "body": "副镜的位置也能沿三个方向调整。可光线抵达镜面以前，还得穿过楼里的空气。设计人员用风洞试验确定了八角形外罩的形状，观测时外罩随望远镜一起转，通风板引导空气平稳掠过镜面，尽量少在楼里制造扰动。",
+            "facts": [
+              {
+                "label": "副镜调整",
+                "value": "三个方向"
+              },
+              {
+                "label": "外罩",
+                "value": "八角形旋转结构"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "第一夜的照片传回德国",
+            "body": "1989年3月23日凌晨，经过三个月调试的望远镜用焦点处的CCD相机拍下首批天文图像，经卫星链路传到德国加兴。主动光学能把镜面调回理想形状，仍得等头顶的空气足够平静。今天帕拉纳尔的甚大望远镜也沿用这套检查和修正镜面的办法。",
+            "facts": [
+              {
+                "label": "首光",
+                "value": "1989年3月23日"
+              },
+              {
+                "label": "后续应用",
+                "value": "甚大望远镜"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-okayama-tactile-paving-19670318",
+      "name": "盲道上的长条突然变成圆点，脚下在提示什么？",
+      "gist": "从冈山一所盲校附近的路口，到铁路站台的安全一侧，凸起的形状和位置分担了不同的任务。",
+      "source": "冈山市、日本国土交通省、日本网",
+      "sourceUrl": "https://www.mlit.go.jp/page/kanbo01_hy_009559.html",
+      "occurredAt": "1967-03-18",
+      "image": "/images/cards/classic-okayama-tactile-paving-19670318.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "无障碍设施",
+      "state": null,
+      "risk": "站台和分岔口的示例采用日本现行分类，不据此推断初代砖的纹样。",
+      "gap": "封面为2017年拍摄的冈山市原尾岛路口纪念碑，日期取首次铺设日。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Birthplace_of_tactile_paving_01.jpg",
+      "imageCredit": "Phronimoi，Birthplace of tactile paving 01，Wikimedia Commons，作者释入公有领域，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Birthplace_of_tactile_paving_01.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "三宅精一 · 触觉铺装",
+        "opening": "走到岔路口，指路牌能告诉你左转去哪里。可如果看不清牌子，连脚下这条直路在什么地方分了岔，又该从哪里知道？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先在盲校附近铺一段",
+            "body": "一九六五年，日本发明人三宅精一为帮助视障者独自出行，着手把提示做进路面。两年后，冈山盲校附近的原尾岛交叉口周边铺下了第一批盲道砖。选在这里，行人走近路口时，脚底就能接触到一块与普通路面不同的区域。",
+            "facts": [
+              {
+                "label": "首次铺设",
+                "value": "1967 年 3 月 18 日"
+              },
+              {
+                "label": "地点",
+                "value": "日本冈山市原尾岛"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "长条能让脚摸出方向",
+            "body": "试着把一块带平行凸条的砖转过九十度。砖还在原地，顺着长条走的人却会被引向侧面。在今天日本的人行道上，施工人员把一块块线状砖沿行进方向接起来，行人顺着凸条就能辨认路线的走向。",
+            "facts": [
+              {
+                "label": "线状砖",
+                "value": "指示前进方向"
+              },
+              {
+                "label": "铺设关键",
+                "value": "凸条与路线同向"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "圆点让人停下来辨认",
+            "body": "到了分岔处，沿一条直线走下去可能错过转弯。这里换用点状砖，提示行人留意周围。日本的指示牌前、障碍物前也会用到这样的圆点。因此脚下摸到圆点，只凭这一步还判断不出前方究竟是哪一种情况。",
+            "facts": [
+              {
+                "label": "分岔处",
+                "value": "提示留意路线变化"
+              },
+              {
+                "label": "其他位置",
+                "value": "指示牌或障碍物前"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "站台还得分出哪边靠里",
+            "body": "在铁路站台上，知道自己靠近边缘还不够，还得分清哪边是轨道。日本有一种站台砖，在成排的圆点旁又添了一条凸线，标出站台内侧。方向靠这条线在圆点的哪一边来传达。行李箱要是正好压住它，脚下就少了一条关键线索。",
+            "facts": [
+              {
+                "label": "站台砖",
+                "value": "圆点旁另设凸线"
+              },
+              {
+                "label": "凸线一侧",
+                "value": "站台内侧"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-paranal-4lgsf-20160426",
+      "name": "要拍清海王星，为什么先在地球上空点亮四颗星？",
+      "gist": "四个光点让望远镜看见空气怎样扰动星光。每秒重算一千次，镜面也跟着变形。",
+      "source": "欧洲南方天文台、光学与光子学新闻、TOPTICA",
+      "sourceUrl": "https://www.eso.org/public/news/eso1613/",
+      "occurredAt": "2016-04-26",
+      "image": "/images/cards/classic-paranal-4lgsf-20160426.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "天文光学",
+      "state": null,
+      "risk": "导星装置首光与窄视场成像测试分属不同年份。",
+      "gap": "照片为智利帕拉纳尔天文台四号望远镜的导星光束，未展示海王星观测结果。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://cdn.eso.org/images/screen/eso1613l.jpg",
+      "imageCredit": "ESO/F. Kamphues，eso1613l，CC BY 4.0，封面转码。",
+      "imageLicenseUrl": "https://www.eso.org/public/copyright/",
+      "line": "精选",
+      "story": {
+        "brandLine": "甚大望远镜四号机 · 激光导星",
+        "opening": "隔着一层不断流动的空气拍照，连一个亮点也会抖成一小团。要把这团光收回来，望远镜得先知道，在快门打开的这段时间里，空气对星光做了什么。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "给夜空放几个参照点",
+            "body": "2016年4月26日，智利帕拉纳尔天文台为一套新装置举行首光仪式。甚大望远镜四号机向上投出四束橙色激光，每束功率二十二瓦。光束一路向上，在海拔约九十公里处激发高空中的钠原子，从地面便能看见四个亮点。",
+            "facts": [
+              {
+                "label": "设备",
+                "value": "四激光导星装置"
+              },
+              {
+                "label": "单束功率",
+                "value": "22瓦"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "为什么一颗还不够",
+            "body": "光从高处返回，途中经过温度和密度不同的空气，抵达望远镜时，原本整齐的光波就有了起伏。只盯一颗导星，看到的是沿一个方向累积的结果。把四个方向的测量放到一起，研究人员便能更细致地推算不同高度的扰动。",
+            "facts": [
+              {
+                "label": "参考光源",
+                "value": "高空钠原子发光"
+              },
+              {
+                "label": "取样方向",
+                "value": "四个"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "让镜面追上空气的变化",
+            "body": "测出偏差后，计算机每秒要重算约一千次校正量。执行这项工作的部件是望远镜里一面很薄的副镜。它在指令下不断改变表面形状，让光反射以后，原先因穿过大气而产生的偏差得到补偿。隔一会儿再调，空气早已换了模样。",
+            "facts": [
+              {
+                "label": "校正计算",
+                "value": "约每秒1000次"
+              },
+              {
+                "label": "执行部件",
+                "value": "可变形副镜"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一张照片能照顾多大一片天",
+            "body": "2018年，天文台公布了用新窄视场模式拍摄的海王星测试图像。宽视场模式主要校正望远镜上方约一公里以内的扰动，窄视场模式则兼顾更高的气层。今天选择观测模式时，想看整片星群，还是看清一颗行星的细节，仍会得到不同的答案。",
+            "facts": [
+              {
+                "label": "成像仪器",
+                "value": "MUSE"
+              },
+              {
+                "label": "测试天体",
+                "value": "海王星"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-paw-paw-tunnel-1850",
+      "name": "运河钻进山里，拉船的骡子走哪儿？",
+      "gist": "为了绕开五个急弯，工程师在山里给船和骡子各留了一条路。预计两年能通航的隧道，十四年后才修完。",
+      "source": "美国国家公园管理局、切萨皮克与俄亥俄运河信托、西弗吉尼亚百科全书",
+      "sourceUrl": "https://www.nps.gov/choh/learn/kidsyouth/paw-paw-tunnel.htm",
+      "occurredAt": "1850",
+      "image": "/images/cards/classic-paw-paw-tunnel-1850.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "运河工程",
+      "state": null,
+      "risk": "十四年为开工至完工的跨度，包含停工期。",
+      "gap": "波波镇位于西弗吉尼亚州，隧道在河对岸的马里兰州。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/choh/learn/kidsyouth/images/PawPawTunnela.jpg?autorotate=false&maxwidth=650",
+      "imageCredit": "Nanette Nyce 摄，美国国家公园管理局，Paw Paw Tunnel 北入口，公有领域。",
+      "imageLicenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "line": "精选",
+      "story": {
+        "brandLine": "波波隧道 · 运河纤道",
+        "opening": "水里一条船，岸上一头骡子，中间牵着一根绳。到了山脚下，船可以沿着水道进洞，拉船的骡子也得有地方落脚。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "在五个弯和一座山之间选",
+            "body": "美国波托马克河流到波波镇附近，连续拐出五个马蹄形的弯。切萨皮克与俄亥俄运河若沿河修，就要贴着峭壁开凿约六英里的水道。工程师在马里兰州一侧选了一条近路，让运河直接穿过山脊，洞身只需约九百五十米。",
+            "facts": [
+              {
+                "label": "沿河方案",
+                "value": "约6英里"
+              },
+              {
+                "label": "隧道长度",
+                "value": "3118英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "洞里还得留出一条岸",
+            "body": "在骡子牵引运河船的年代，岸上的纤道也是运输系统的一部分。波波隧道把这段岸线一起带进了山里。船在水槽中前行，骡子在旁边的纤道上走。工地附近还烧制了大量砖块，今天从窑堆遗迹里仍能辨认出烧砖时留下的灰烬。",
+            "facts": [
+              {
+                "label": "牵引方式",
+                "value": "骡子沿纤道拉船"
+              },
+              {
+                "label": "衬砌材料",
+                "value": "砖"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "山上多出一堆堆碎石",
+            "body": "从洞口往里挖，运走碎石的路会越来越长。施工人员从山上向下开竖井，把石料从井里提走。这里的页岩、粉砂岩和砂岩层层弯折，开挖时常有坍塌。加上资金紧张与劳工冲突，工程在1842年停了下来。",
+            "facts": [
+              {
+                "label": "出渣通道",
+                "value": "竖井"
+              },
+              {
+                "label": "停工年份",
+                "value": "1842年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "两年的估算，十四年的等待",
+            "body": "工程从1836年开工，原估两年可成，直到1848年11月复工后，才在1850年10月完工。如今走进洞里，脚下仍是当年的纤道。山水从拱顶渗下，逐渐形成钟乳石，提醒人们即使货船不再通行，山体和水对隧道的影响仍在继续。",
+            "facts": [
+              {
+                "label": "复工",
+                "value": "1848年11月"
+              },
+              {
+                "label": "完工",
+                "value": "1850年10月"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-pebble-watch-20120411",
+      "name": "初代 Pebble 手表想多戴几年，难处藏在电池和蓝牙里",
+      "gist": "换根表带很容易，换电池却可能伤到屏幕。等到厂商退出，连手表和手机之间的连接也要有人接手。",
+      "source": "Pebble 创始人埃里克·米吉科夫斯基、Kickstarter、Wareable、Ars Technica、iFixit、谷歌开源博客",
+      "sourceUrl": "https://ericmigi.com/blog/success-and-failure-at-pebble/",
+      "occurredAt": "2012-04-11",
+      "image": "/images/cards/classic-pebble-watch-20120411.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "智能穿戴",
+      "state": null,
+      "risk": "拆解结论仅适用于当时受测的初代样机，源码缺项指谷歌发布时的版本。",
+      "gap": "日期取初代众筹启动日，照片拍于2013年，首批发货时间另列。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Pebble_Smart_Watch.jpg",
+      "imageCredit": "Genoist 摄，Pebble Smart Watch，2013年8月15日，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用原许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Pebble_Smart_Watch.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "初代 Pebble · 智能手表的使用寿命",
+        "opening": "一块表放了几年，充上电，屏幕又亮了。换了新手机以后，它还能像当初一样，在来电时轻轻振一下，告诉你是谁打来的吗？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把掏手机的动作省下来",
+            "body": "2012年4月11日，Pebble团队在众筹平台Kickstarter上推出一款能连接安卓手机和苹果手机的手表。那时要做的取舍很具体。电话来了，手机留在背包里，手表靠蓝牙接收来电信息，再用振动马达提醒你。低头看清是谁，就能决定要不要腾出手。",
+            "facts": [
+              {
+                "label": "众筹开始",
+                "value": "2012年4月11日"
+              },
+              {
+                "label": "提醒方式",
+                "value": "腕上振动和屏幕显示"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "黑白屏旁的四个按钮",
+            "body": "首批手表在2013年1月开始发货。表盘只有横向144、纵向168个像素，显示黑白画面。机身四个按键分别负责返回、向上、选择和向下。进入音乐界面，手指就能按键暂停播放或切到下一首。真正播放歌曲的还是口袋里的手机。",
+            "facts": [
+              {
+                "label": "屏幕分辨率",
+                "value": "144×168像素"
+              },
+              {
+                "label": "实体按键",
+                "value": "4枚"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "表带好换，电池却难取",
+            "body": "初代产品用的是可以拆下的标准表带，磨坏了很容易换。拆解团队iFixit发现，表壳前部却靠大量胶黏剂密封，屏幕周围还有一圈边框，想把壳分开又保住屏幕相当困难。打开之后，电池、主板和振动马达又靠纤细的焊接点连在一起。",
+            "facts": [
+              {
+                "label": "外部耗材",
+                "value": "可拆卸表带"
+              },
+              {
+                "label": "内部连接",
+                "value": "电池与主板等焊接相连"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "表还能走，通知还能来吗",
+            "body": "2016年，原公司停止运营，志愿者接手了维持手表功能的工作。2025年1月，谷歌公开了大部分Pebble操作系统源码，但发布包里缺少部分芯片支持代码和蓝牙协议栈，无法直接编译链接。今天挑一块想戴很多年的手表，除了问哪里能换电池，还值得问一句，配套软件停更后，谁来维持它和新手机的连接？",
+            "facts": [
+              {
+                "label": "原公司停止运营",
+                "value": "2016年"
+              },
+              {
+                "label": "源码公开",
+                "value": "2025年1月27日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-promontory-steam-replicas-19790510",
+      "name": "图纸丢了，怎么从老照片里量出两台能开的蒸汽机车？",
+      "gist": "原车早已拆解。工程师把老照片放大，用几处已知尺寸还原比例，光是重新画图就花了两年。",
+      "source": "美国国家公园管理局、犹他州KSL电视台",
+      "sourceUrl": "https://www.nps.gov/gosp/learn/historyculture/everlasting-steam-the-story-of-jupiter-and-no-119.htm",
+      "occurredAt": "1979-05-10",
+      "image": "/images/cards/classic-promontory-steam-replicas-19790510.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "铁路工程",
+      "state": null,
+      "risk": "复原车按历史资料重建，无法逐件与已拆解的原车实测对比。",
+      "gap": "日期为复原机车投入使用日，配图为复原车。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/gosp/learn/historyculture/images/BOTH-LOCO.png",
+      "imageCredit": "美国国家公园管理局，NPS Photo，Jupiter and No. 119，公有领域。",
+      "imageLicenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "line": "精选",
+      "story": {
+        "brandLine": "木星号和119号 · 机车复原",
+        "opening": "假如照片里只有一辆火车，你能量出车轮直径吗？再给你一处已知尺寸，问题就变了。工程师还得判断，照片里的哪些距离可以放在一起比。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "车号也会变",
+            "body": "1869年5月10日，中央太平洋铁路的木星号和联合太平洋铁路的119号在美国犹他州普罗蒙特里峰参加铁路接轨仪式。此后两车继续干活，119号后来改编为343号。到二十世纪初，两台机车先后被拆解，连原始蓝图也没有留下来。",
+            "facts": [
+              {
+                "label": "原车会合",
+                "value": "1869年5月10日"
+              },
+              {
+                "label": "119号后来的编号",
+                "value": "343号"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把照片当成一把尺",
+            "body": "1975年，加利福尼亚州的奥康纳工程实验室接手了复原工作。工程师掌握着少数已知尺寸，他们把1869年的照片放大，用千分尺量取影像上的距离，再按比例推算实物大小。镜头有远近之分，同一把尺用到不同深度的零件上就可能走样。",
+            "facts": [
+              {
+                "label": "测量工具",
+                "value": "千分尺"
+              },
+              {
+                "label": "比例依据",
+                "value": "原车已知尺寸"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "照片看不到的地方怎么办",
+            "body": "目标是造出两台能靠蒸汽行驶的机车。外面的轮廓可以照着照片描，车架里面的构件怎样配合，还得参考同时代的造车方法。工程人员找来一本1870年的机车设计手册，花两年时间绘制了七百多张图纸，才把零散的尺寸变成一套制造依据。",
+            "facts": [
+              {
+                "label": "参考手册",
+                "value": "1870年版"
+              },
+              {
+                "label": "绘图耗时",
+                "value": "两年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "能开动就得一直养护",
+            "body": "四辆卡车把复原车运到犹他州。1979年5月4日交付，六天后两车正式投入使用。今天游客能看见它们在轨道上相向而行，也意味着工作人员得面对真实蒸汽机车的腐蚀问题。保留一件会动的展品，往后还要为定期检查和拆修留出时间。",
+            "facts": [
+              {
+                "label": "运输车辆",
+                "value": "4辆卡车"
+              },
+              {
+                "label": "投入使用",
+                "value": "1979年5月10日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-sthelens-seismic-spider-2004",
+      "name": "火山口的地震站被毁了，怎样从空中放下一只“蜘蛛”？",
+      "gist": "三条长腿、一个旋转吊环，让直升机能在没有停机坪的地方补上观测点。",
+      "source": "美国地质调查局、圣海伦斯火山科学学习中心",
+      "sourceUrl": "https://www.usgs.gov/volcanoes/mount-st.-helens/science/rapid-deployment-and-experimental-monitoring-methods-mount-st",
+      "occurredAt": "2004",
+      "image": "/images/cards/classic-sthelens-seismic-spider-2004.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "火山监测",
+      "state": null,
+      "risk": "不同批次载荷有别，重量为概数。",
+      "gap": "年份指本次喷发期间部署，配图为当年十二月记录的替换设备。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/vhp_img958.jpg",
+      "imageCredit": "美国地质调查局火山灾害项目，Seismic spider，2004年12月23日，公有领域。",
+      "imageLicenseUrl": "https://www.usgs.gov/media/images/seismic-spider-a-rapid-response-instrument-slung-a-helicopter",
+      "line": "精选",
+      "story": {
+        "brandLine": "圣海伦斯火山 · 临时地震台",
+        "opening": "火山刚炸掉一个观测点，最想知道的就是下一次震动从哪里来。可谁能进去，找一块平地把仪器架好？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "少了离震源最近的一双耳朵",
+            "body": "美国华盛顿州的圣海伦斯火山原本就布有地震台网。2004年10月1日，一次爆炸毁掉了火山口内一座关键台站。山外仍然听得见震动，可供比对的记录少了一份，研究人员判断地震发生位置的精度也跟着下降。",
+            "facts": [
+              {
+                "label": "受损地点",
+                "value": "火山口内"
+              },
+              {
+                "label": "爆炸日期",
+                "value": "2004年10月1日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "让箱子自己站稳",
+            "body": "直升机能飞到火山口上方，却很难在乱石堆上降落。工程人员把三条不锈钢腿向外张开，给仪器箱撑出宽大的底座。三处落脚点可以高低不同，长腿之间还留出了空隙。远看这副细脚架，人们干脆叫它“蜘蛛”。",
+            "facts": [
+              {
+                "label": "支架",
+                "value": "三条不锈钢腿"
+              },
+              {
+                "label": "整站重量",
+                "value": "约70千克"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "最后一步在空中完成",
+            "body": "铝箱内装电池，电子部件另有防风雨的塑料盒保护。载荷外面还有一道关键连接：吊索用螺栓固定在金属箱上，顶端的旋转吊环挂上直升机的吊钩。等支架落地，机组就能遥控脱钩，地面无需有人接应。",
+            "facts": [
+              {
+                "label": "外壳",
+                "value": "铝制箱体"
+              },
+              {
+                "label": "释放方式",
+                "value": "遥控脱钩"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一座会搬家的台站",
+            "body": "有的“蜘蛛”用地震仪记录振动，有的还用卫星定位追踪地表移动。观测数据通过无线电近实时传回华盛顿州温哥华市的喀斯喀特火山观测站。电池终有耗尽的一天，今天布设临时台网仍要考虑回收路线，才能把设备吊回检修，再送到下一个缺测点。",
+            "facts": [
+              {
+                "label": "数据传输",
+                "value": "无线电"
+              },
+              {
+                "label": "用途",
+                "value": "补充固定台网"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-wright-flyer-19031217",
+      "name": "莱特兄弟的飞机刚离地，驾驶员为什么要扭腰？",
+      "gist": "一条木轨解决了沙地起跑的难题。飞起来以后，奥维尔得靠身下那个能左右滑动的托架保持平衡。",
+      "source": "美国国家公园管理局、美国国家航空航天局",
+      "sourceUrl": "https://www.nps.gov/articles/wrightflyer.htm",
+      "occurredAt": "1903-12-17",
+      "image": "/images/cards/classic-wright-flyer-19031217.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航空工程",
+      "state": null,
+      "risk": "首飞距离为地面测得的距离，与相对空气飞行的距离不同。",
+      "gap": "正文采用当天第一次飞行数据，未混入第四次成绩。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/common/uploads/stories/images/nri/20160615/articles/4B361435-1DD8-B71B-0B8F7BFA3D5F7F36/4B361435-1DD8-B71B-0B8F7BFA3D5F7F36.jpg",
+      "imageCredit": "约翰·T·丹尼尔斯摄，1903年12月17日，美国国会图书馆藏，美国国家公园管理局提供，公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "莱特飞行者一号 · 飞行操纵",
+        "opening": "把双臂平伸，想象自己趴在机翼上。左边突然低下去，你能用左手把机头抬高，可怎样才能让两边重新一样高？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先在沙上铺出一条直线",
+            "body": "美国北卡罗来纳州海边的沙地松软，飞机很难顺畅地滑跑。莱特兄弟的飞行者一号没有轮式起落架。他们把四段各长十五英尺的木料接成一条约十八米长的起飞轨道。首飞照片上，飞机刚离开地面，身后的轨道还清晰可见。",
+            "facts": [
+              {
+                "label": "轨道长度",
+                "value": "60英尺"
+              },
+              {
+                "label": "轨道用料",
+                "value": "四段木料"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "一台发动机带动两副桨",
+            "body": "飞行员趴在下翼上，身旁的发动机通过链轮和链条把动力分给两副木制螺旋桨。两根桨轴相隔约三米，两副桨叶朝相反方向转动。一副向左旋，另一副向右旋，有助于减轻旋转部件对飞机姿态的影响。",
+            "facts": [
+              {
+                "label": "传动方式",
+                "value": "链轮与链条"
+              },
+              {
+                "label": "桨轴间距",
+                "value": "10英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "胯下的托架管左右",
+            "body": "奥维尔左手握着木杆，操纵前方的升降舵，管的是机头抬起还是压低。要管左右倾斜，他得横向移动髋部，带动托架，让两侧翼尖朝不同方向扭转。左右机翼产生的升力随之改变，托架还联动了机尾的方向舵。",
+            "facts": [
+              {
+                "label": "左手木杆",
+                "value": "操纵升降舵"
+              },
+              {
+                "label": "髋部托架",
+                "value": "联动翼尖和方向舵"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "十二秒留下的难题",
+            "body": "1903年12月17日上午十点三十五分，奥维尔离轨，十二秒后在约三十七米外落地。兄弟俩当天又飞了三次。今天常见的飞机靠副翼调节左右升力，柔性机翼仍有研究价值。一个世纪后，美国航空航天局又在试验中研究怎样利用机翼扭转控制滚转。",
+            "facts": [
+              {
+                "label": "首次留空",
+                "value": "12秒"
+              },
+              {
+                "label": "首次飞行距离",
+                "value": "120英尺"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-zybach-center-pivot-19520722",
+      "name": "农田里的大圆圈，最早靠水压推着走",
+      "gist": "同一根管子上，外圈的轮子要比内圈走得快。发明人从管道里分出一股水，让掉队的支架跟上来。",
+      "source": "美国国家发明家名人堂、内布拉斯加大学、Farm Progress",
+      "sourceUrl": "https://www.invent.org/inductees/frank-zybach",
+      "occurredAt": "1952-07-22",
+      "image": "/images/cards/classic-zybach-center-pivot-19520722.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "农业机械",
+      "state": null,
+      "risk": "四十英亩对应五塔试验机，不能套用到不同臂长的机型。",
+      "gap": "日期为美国专利授权日。封面展示后来的低能耗中心支轴喷灌机，并非当年样机。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/irrigation-sprinkler-large.jpg",
+      "imageCredit": "美国地质调查局水资源部门，内布拉斯加州低能耗中心支轴喷灌机，2016年，公有领域。",
+      "imageLicenseUrl": "https://www.usgs.gov/media/images/center-pivot-low-energy-sprinkler-irrigation-nebraska",
+      "line": "精选",
+      "story": {
+        "brandLine": "弗兰克·齐巴赫 · 中心支轴喷灌机",
+        "opening": "在地里拉一根长水管，浇完一条就得挪一次。要是把一头固定在水源旁，让另一头自己绕圈，谁来照看中间那一长排轮子？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先把水管架过庄稼",
+            "body": "弗兰克·齐巴赫曾看见农户用拖拉机牵引装着喷头的长管，来回给庄稼浇水。他想把反复挪管的活交给机器。早期试验装置用了两座塔架，钢索把两段管子悬在作物上方，喷头沿管道排开，底下则装着滑橇。",
+            "facts": [
+              {
+                "label": "早期支撑",
+                "value": "两座塔架"
+              },
+              {
+                "label": "悬挂方式",
+                "value": "钢索吊管"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "给每座塔装上钢轮",
+            "body": "到1949年，五座塔架已经能靠钢轮在地里移动，覆盖约四十英亩。麻烦也跟着来了。同样绕中心走一圈，离中心两倍远的轮子就得走两倍长的路。如果每座塔都按同一速度前进，长管很快就会被拉弯。",
+            "facts": [
+              {
+                "label": "试验机",
+                "value": "五塔钢轮结构"
+              },
+              {
+                "label": "覆盖面积",
+                "value": "约243亩"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "灌溉用水还负责推车",
+            "body": "齐巴赫为这排支架设计了双向水阀，从主管引出有压力的水，给车轮提供动力。某座塔架落后时，阀门还能调节驱动用水，帮助塔架重新排齐。1952年7月22日，这套自行喷灌装置获美国专利。",
+            "facts": [
+              {
+                "label": "动力来源",
+                "value": "主管内的压力水"
+              },
+              {
+                "label": "美国专利号",
+                "value": "2604359"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "圆圈外还有四个角",
+            "body": "1954年，瓦利制造公司取得专利权，开始改进机器的可靠性。今天农户可以在远处监看和控制喷灌机，地块形状却仍会影响选择。固定长度的喷灌臂在正方形田里转一圈，四角就留在圆外。估算能浇多少地，得先在田界内画出那个圆。",
+            "facts": [
+              {
+                "label": "产业化节点",
+                "value": "1954年转让专利权"
+              },
+              {
+                "label": "基本覆盖形状",
+                "value": "圆形"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
       "id": "arduino-ventuno-q-abx00181-eu",
       "name": "Arduino VENTUNO Q（ABX00181）机器人视觉开发板",
       "gist": "一块板分工处理画面识别和实时控制。12 月发布的 Debian 13 测试版给已有机器人项目多了一种迁移选择。大陆订货页标价 2550 元。",
@@ -17967,6 +19302,1815 @@
   ],
   "articles": [
     {
+      "id": "flash-baudlens-uart-stop-bit-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "Zachary Groves",
+      "sourceUrl": "https://github.com/zgroves24/baudlens/releases/tag/v1.0.0",
+      "locales": {
+        "zh": {
+          "title": "读数看起来正常，串口却报错了？Baudlens 公开演示第 15 帧出了什么问题",
+          "lead": "Zachary Groves 发布串口分析软件 Baudlens 1.0，带来一份可在浏览器离线打开的双通道示例。选中出错的字节，界面会把读数和每一位的采样点画在一起。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "样本里有一行温度读数，屏幕上显示的是 23.4。点一下「1 failed」，画面跳到第 15 帧，正好是数字 2 的位置。它的八个数据位仍能拼出十六进制的 32，对应的字符也确实是 2。报错的是紧接着的停止位，接收端在这里等一个高电平，图中的橙色采样点却落在低处。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "演示把两条串口信号放在同一份 CSV 里。发送通道 TX 用的是 38,400 波特，切到接收通道 RX，速率变成 9,600 波特，能读出一条 ping 消息。解码后的帧也可以导出成 CSV。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这份离线示例随 1.0.0 版提供。要复查自己的设备，得先有包含时间和数字电平的采集文件。工具不会自动判断奇偶校验，采集开始时已经传了一半的字节也无法补全。"
+            }
+          ],
+          "insight": "调试时容易只盯着最终字符串。把同一次传输的文本和波形对照起来，才能分辨是数字本身读错了，还是接收端没有等到这一帧结束的信号。"
+        }
+      },
+      "image": "/images/cards/flash-baudlens-uart-stop-bit-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/zgroves24/baudlens/a2d0ec748b619184f1ab1de2a47fd470d04c4991/preview.png",
+      "imageCredit": "© 2026 Zachary Groves，Baudlens v1.0.0 双通道演示截图，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/zgroves24/baudlens/a2d0ec748b619184f1ab1de2a47fd470d04c4991/LICENSE",
+      "launch": true,
+      "eventName": "Baudlens 1.0 串口分析软件双通道离线演示",
+      "eventSourceUrl": "https://github.com/zgroves24/baudlens/releases/tag/v1.0.0",
+      "verifiedSources": [
+        "https://github.com/zgroves24/baudlens/releases/tag/v1.0.0",
+        "https://raw.githubusercontent.com/zgroves24/baudlens/a2d0ec748b619184f1ab1de2a47fd470d04c4991/README.md"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-forwardscribe-pdf-export-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "ForwardScribe 项目组",
+      "sourceUrl": "https://github.com/bravo-pixels/ForwardScribe/releases/tag/1.3.0",
+      "locales": {
+        "zh": {
+          "title": "给家人的应急清单里该放什么？ForwardScribe 公开演示导出前的最后一关",
+          "lead": "12 月 16 日，ForwardScribe 首次公开发布 Mac 版。项目组用一份虚构的家庭档案演示了生成纸质应急清单的过程，导出前有四项资料默认留在电脑里。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "点开演示数据，先看到一份分门别类的家庭档案。遇到紧急情况该先找谁、重要文件收在哪里，可以分别填在联系人和文档页。到「Export & Backup」这一步，画面列出了首日行动清单、通知顺序和文件位置等将要写入 PDF 的内容。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "下面还有一行醒目的提示。样例中的四项资料被标为高度敏感，只有勾选才会随清单导出。演示里这个框一直空着，点下生成按钮，页面随即显示 PDF 已成功导出。以后有一项资料要交给家人，可以按栏目单独决定是否纳入。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次发布的 1.3.0 版要求使用苹果芯片的 Mac，系统至少为 macOS 11。原始档案以加密文件保存，导出的 PDF 本身没有加密。"
+            }
+          ],
+          "insight": "值得拿实际清单试一遍的是，家人只看打印件，能否找到第一位联系人和需要的文件。原档案里的细节再齐全，接手的人打不开电脑时也用不上。"
+        }
+      },
+      "image": "/images/cards/flash-forwardscribe-pdf-export-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/bravo-pixels/ForwardScribe/e343538da6e0076b0c91b9e8f0cb3273ddcb1071/pics/export.png",
+      "imageCredit": "© 2025 Life Binder Contributors，© 2026 ForwardScribe Contributors，ForwardScribe 1.3.0 示例数据导出界面，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/bravo-pixels/ForwardScribe/e343538da6e0076b0c91b9e8f0cb3273ddcb1071/LICENSE",
+      "launch": true,
+      "eventName": "ForwardScribe 1.3.0 首次公开发布与本地资料导出技术演示",
+      "eventSourceUrl": "https://github.com/bravo-pixels/ForwardScribe/releases/tag/1.3.0",
+      "verifiedSources": [
+        "https://github.com/bravo-pixels/ForwardScribe/releases/tag/1.3.0",
+        "https://raw.githubusercontent.com/bravo-pixels/ForwardScribe/e343538da6e0076b0c91b9e8f0cb3273ddcb1071/README.md"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-jinbay-survey-coordinate-check-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "Jinbay（ジンベイ株式会社）经 PR TIMES 发布",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000172.000143568.html",
+      "locales": {
+        "zh": {
+          "title": "Jinbay 公开演示 GenDrawer 检查测量图，找出相差 9 厘米的边长",
+          "lead": "12 月 16 日，日本 Jinbay 面向测绘人员公开演示了 GenDrawer 如何复核地籍测量图。图上标着 10.23 米，用两端的坐标重算却是 10.32 米，软件把这处差异交给审图人确认。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示用的是一张故意留有错误的虚构地块图。上传图纸后，AI 读取坐标表、面积计算表和图上的标注，程序再根据坐标计算边长和面积。除了核对 K3 到 K4 的距离，软件还发现，K6 点的纵坐标在面积计算表中写成了 18261.035，在坐标表里却是 18261.053，末两位数字调换了位置。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "读不准的数值会标成待确认。审图人逐条选择需要修改或没有问题，确认后可导出 PDF 检查记录和 Excel 表格。制图人员改完图，还可以再次上传复查。Jinbay 提供了电子图纸、纸图扫描件等三份输入样例和三份输出示例，企业也可提交一至三组自有图纸申请免费诊断。"
+            }
+          ],
+          "insight": "两张表对不上时，差异提示能帮审图人定位到具体界址点。要判断哪张表抄错了，仍需回查原始测量记录。若两张表沿用了同一个错误，单靠相互比对就可能漏检。"
+        }
+      },
+      "image": "/images/cards/flash-jinbay-survey-coordinate-check-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/143568/172/143568-172-6294210c686f55257dfe5da48591da1e-2400x1260.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Jinbay（ジンベイ株式会社）提供，GenDrawer 虚构地籍测量图核对示例，经 PR TIMES 分发，仅用于无偿新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "launch": true,
+      "eventName": "Jinbay GenDrawer 地籍测量图坐标与面积检算公开演示",
+      "eventSourceUrl": "https://prtimes.jp/main/html/rd/p/000000172.000143568.html",
+      "verifiedSources": [
+        "https://prtimes.jp/main/html/rd/p/000000172.000143568.html",
+        "https://jinbay.co.jp/gendrawer/usecase/survey-drawing-check"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-opendive-voice-desktop-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "yang-yizhe · OpenDive",
+      "sourceUrl": "https://github.com/yang-yizhe/OpenDive/releases/tag/v0.1.0",
+      "locales": {
+        "zh": {
+          "title": "OpenDive 公开演示用语音操作 Mac，删除文件前先等用户确认",
+          "lead": "12 月 16 日，开发者 yang-yizhe 首次公开发布开源语音助手 OpenDive v0.1.0，用四段实机录屏演示了它如何操作浏览器、邮箱、访达和天气应用。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在邮箱演示中，助手登录示例邮箱，打开收件箱里的第一封邮件，按口头要求概括内容，再把新邮件填进撰写窗口。演示停在填写草稿这一步。另一段录屏里，用户选中一个示例文件并要求删除，助手先弹出确认提示，得到肯定答复后才把文件移到废纸篓。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "另外两段录屏展示了连续操作。助手从桌面打开 Edge，搜索并开始玩 2048，还能在天气应用里从深圳切换到旧金山，打开当地预报。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "首版安装包适用于搭载苹果芯片、运行 macOS 14 或更高版本的 Mac。首次设置涉及麦克风、辅助功能和录屏权限。语音转写在本机完成，使用云端模型推理时需要自行提供 API 密钥。用户可连按两次 Esc 中止操作。"
+            }
+          ],
+          "insight": "填写邮件与发送邮件、移入废纸篓与永久删除，后果各不相同。四段录屏展示了助手在哪一步停下，尚不能说明它遇到同名文件或收件人时能否选对目标。"
+        }
+      },
+      "image": "/images/cards/flash-opendive-voice-desktop-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/docs/assets/manual/onboarding-permissions.png",
+      "imageCredit": "© 2026 OpenDive Contributors，OpenDive v0.1.0 中文用户手册中的权限引导窗口截图，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/LICENSE",
+      "launch": true,
+      "eventName": "OpenDive v0.1.0 首次开源发布及四段 macOS 语音操作演示",
+      "eventSourceUrl": "https://github.com/yang-yizhe/OpenDive/releases/tag/v0.1.0",
+      "video": {
+        "url": "https://yang-yizhe.github.io/OpenDive/",
+        "title": "OpenDive — Talk to your Mac. Watch it work.",
+        "source": "yang-yizhe · OpenDive",
+        "occurredAt": "2026-12-16"
+      },
+      "verifiedSources": [
+        "https://github.com/yang-yizhe/OpenDive/releases/tag/v0.1.0",
+        "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/README.md",
+        "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/docs/USER_GUIDE.zh-CN.md",
+        "https://yang-yizhe.github.io/OpenDive/"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-paihuo-script-replay-20261215",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "didiwei985-cloud · 拍伙中文跟读引擎",
+      "sourceUrl": "https://github.com/didiwei985-cloud/paihuo-script-follow/releases/tag/v0.1.0",
+      "locales": {
+        "zh": {
+          "title": "主持人读到一半突然重来，拍伙公开演示提词器何时该翻回开头",
+          "lead": "12 月 15 日，开发者 didiwei985-cloud 发布拍伙中文跟读引擎 v0.1.0，随版本提供十步交互回放，演示了如何区分临时离稿、回读和跳读。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "离线演示从一篇渡船故事的第七句开始。点「下一步」，主持人让人把灯光调暗一些，随后又说了一声「大家好」。稿头恰好也是这三个字，光标仍留在第七句。直到后面跟上了开头那段讲清晨渡船的话，提词器才回到第一句。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "再看一次向前跳读。读到第二句时，模拟转写中出现了第八句的开头。重复收到同样的半句话，位置依旧没动。等到后半句也出现，回放面板才显示「确认跳读」，画面上的高亮随之移到第八句。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "开发者可以把引擎接入浏览器或本地程序。这个开源版本只处理文字，语音转写需要另接服务。"
+            }
+          ],
+          "insight": "拍视频时，最打断节奏的可能是提词器误翻了一页。这个样例让人看见它何时选择等待。要判断能否用于直播，还得换成带口音、停顿和转写错误的真实输入。"
+        }
+      },
+      "image": "/images/cards/flash-paihuo-script-replay-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/docs/replay.png",
+      "imageCredit": "© 2026 didiwei985-cloud，拍伙中文跟读引擎 v0.1.0 离线回放的确认跳读画面，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/LICENSE",
+      "launch": true,
+      "eventName": "拍伙中文跟读引擎 v0.1.0 开源发布与跟读定位技术演示",
+      "eventSourceUrl": "https://github.com/didiwei985-cloud/paihuo-script-follow/releases/tag/v0.1.0",
+      "verifiedSources": [
+        "https://github.com/didiwei985-cloud/paihuo-script-follow/releases/tag/v0.1.0",
+        "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/README.md",
+        "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/README.zh-CN.md",
+        "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/docs/behavior.md"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-pinchscope-radio-width-20261215",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "wangjiajie265-svg · PinchScope",
+      "sourceUrl": "https://github.com/wangjiajie265-svg/PinchScope/releases/tag/v0.1.0",
+      "locales": {
+        "zh": {
+          "title": "按钮只在两种宽度下被挡住，PinchScope 公开演示如何找出这两处",
+          "lead": "12 月 15 日，开发者 wangjiajie265-svg 发布 PinchScope v0.1.0。随版本提供的离线演示用一页虚构的电台节目单，演示了如何找到只在特定窗口宽度下出现的按钮遮挡。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在海岸电台样例里选中 724 像素，再按一次加号，问题就消失了。原来有一层浮窗只在页面宽度为 723 和 724 像素时出现，挡住了「下一集」按钮上的三个采样点。725 像素处没有留存截图，查看器改用几何位置展示结果。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这份报告把页面高度固定在 600 像素，从 320 到 1000 像素逐格测量。每个控件取九个点，默认把中心被挡或至少三个点被挡记为异常。样例中有 94 种宽度触发这条规则，整理成六个区间。打开复现清单，只需检查 374、562、724 和 887 像素四种宽度，就能分别碰到全部六段问题。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "报告可在本地查看。要测自己的页面，还需另用项目提供的脚本采样。"
+            }
+          ],
+          "insight": "下次有人反馈「这个按钮偶尔点不到」，除了机型，也值得记下当时的页面宽度。样例里的重叠是特意设计的，首屏取样还无法判断实际触摸响应和键盘操作。"
+        }
+      },
+      "image": "/images/cards/flash-pinchscope-radio-width-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/docs/preview.png",
+      "imageCredit": "© 2026 wangjiajie265-svg，PinchScope v0.1.0 海岸电台交互报告截图，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/LICENSE",
+      "launch": true,
+      "eventName": "PinchScope v0.1.0 发布与海岸电台交互样例技术演示",
+      "eventSourceUrl": "https://github.com/wangjiajie265-svg/PinchScope/releases/tag/v0.1.0",
+      "verifiedSources": [
+        "https://github.com/wangjiajie265-svg/PinchScope/releases/tag/v0.1.0",
+        "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/README.md",
+        "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/tools/demo.html"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-stepcoda-dual-difficulty-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "dev0x42（StepCoda）",
+      "sourceUrl": "https://github.com/dev0x42/StepCoda/releases/tag/v0.5.0",
+      "locales": {
+        "zh": {
+          "title": "StepCoda 公开演示舞步编排软件，同一段舞步可对照两套难度评分",
+          "lead": "12 月 16 日，开发者 dev0x42 公开了 StepCoda 的双难度交互演示。用内置乐曲就能查看同一套舞步在十分制和十九分制下各有多难，也能按新难度重排舞步。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "打开示例曲《Signal Relay》，直接播放会看到四套手工编排的舞步。要试自动编排，先选“Generate demo steps”，再打开节拍和舞步设置，把难度标尺从 Classic 切到 Modern。默认选中的等级会从 7、8、9、10 变为 10、11、13、15。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两边都有 10 级，但换标尺后重新生成，箭头排列也会改变。预览时可以在这段 16 秒的音乐里切换等级，比较同一小节要踩哪些方向。不合适就选“Restore previous”，恢复原来的谱面和节拍设置。如果只想知道原谱换个标准能评几级，直接看难度面板里的两项估值即可，无需重排。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "演示可在浏览器中打开，也可下载单个网页文件，用桌面版 Chrome 离线运行。开发者提醒，现代标尺的 1、18 和 19 级估值仍有较大不确定性，慢歌实际踩起来可能比目标等级容易。"
+            }
+          ],
+          "insight": "比较两套评分时，先固定舞步，再看估值。若同时重新生成谱面，就很难分清难度差异来自评分标准，还是来自新排的跳步。"
+        }
+      },
+      "image": "/images/cards/flash-stepcoda-dual-difficulty-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/docs/screenshots/editor.png",
+      "imageCredit": "© 2026 DDR Song Creator contributors、© 2026 StepCoda contributors，MIT 许可。StepCoda v0.5.0 文档沿用的原创示例曲 Signal Relay 九级谱面编辑器截图。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/LICENSE",
+      "launch": true,
+      "eventName": "StepCoda v0.5.0 双难度谱面生成与对照技术演示",
+      "eventSourceUrl": "https://github.com/dev0x42/StepCoda/releases/tag/v0.5.0",
+      "verifiedSources": [
+        "https://github.com/dev0x42/StepCoda/releases/tag/v0.5.0",
+        "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/README.md",
+        "https://dev0x42.github.io/StepCoda/",
+        "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/docs/guide.md",
+        "https://raw.githubusercontent.com/dev0x42/StepCoda/28039a722296227dfccc40cc0a862628dc16f3ac/docs/difficulty.md"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-swoop-voice-corrections-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "nanfengy / Swoop",
+      "sourceUrl": "https://github.com/nanfengy/Swoop/releases/tag/v1.0.0",
+      "locales": {
+        "zh": {
+          "title": "Swoop 1.0 公开演示语音交办，讲解中途改口后，Codex 改了哪里？",
+          "lead": "开源项目 Swoop 发布 Windows 版，用桌面音箱的外观评审示范如何交办修改。讲解者先说要挪动充电口，几秒后又撤回这条要求。随发布包给出的网页，可以从两个角度检查最终改了哪里。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "项目作者用一段 56 秒的合成输入演示了这个过程。讲解者先想把橙色旋钮居中，第 26 秒又提出把背后的充电口移到接缝处。到第 32 秒，他改口说接口位置已经定了。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Swoop 把带旁白的画面和时间点交给 Codex。打开作者给出的离线评审网页，选「顶部」，可以对照旋钮中心从右偏 18 毫米移到居中的两个状态。切到「背面」，充电口还在原来的位置。评审记录里依然能找到那条被撤回的要求。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次演示没有提供原始设计文件，网页依据画面上的尺寸重建，不能直接拿去生产。首发版在 Windows 11 x64 上测试，程序尚未签名。常用口令可以在本机执行，录屏交办则需要登录 Codex CLI 并具备相应的模型权限和额度。"
+            }
+          ],
+          "insight": "用录屏交代修改时，可以让接收方同时交回一份带时间的修改记录。比起只看最后的效果图，这份记录更容易暴露已经取消、却仍被执行的要求。"
+        }
+      },
+      "image": "/images/cards/flash-swoop-voice-corrections-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/assets/handoff.png",
+      "imageCredit": "© 2026 nanfengy，Swoop 1.0 音箱外观评审回看界面，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/LICENSE",
+      "launch": true,
+      "eventName": "Swoop 1.0 Windows 语音交办软件首发演示",
+      "eventSourceUrl": "https://github.com/nanfengy/Swoop/releases/tag/v1.0.0",
+      "verifiedSources": [
+        "https://github.com/nanfengy/Swoop/releases/tag/v1.0.0",
+        "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/README.md",
+        "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/examples/turntable/README.md",
+        "https://raw.githubusercontent.com/nanfengy/Swoop/1b2047655988d99d51ed2023592322225b1ff93d/docs/guide.md"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-unlisted-request-review-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "erbmur · Unlisted",
+      "sourceUrl": "https://github.com/erbmur/unlisted-app/releases/tag/v0.4.0",
+      "locales": {
+        "zh": {
+          "title": "收到回复就算删完了吗？Unlisted 公开演示如何追踪数据删除请求",
+          "lead": "北京时间 12 月 16 日，开发者 erbmur 发布自托管软件 Unlisted v0.4.0，借一份可离线查看的交互样例，演示了如何分辨待核对的回信和对方报告已完成的请求。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "离线演示列出八条虚构请求。打开待复核列表，两条记录在这里停下的原因各不相同。「Orchid Index」把用户引向了偏好设置表单，另一家「Blue Finch Analytics」的消息未能得到验证。两种情况都留给用户决定下一步。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "回到总览，另外六条中有三条还在等待，两条显示对方报告已删除，还有一条显示对方未找到记录。读者可以切换到发件箱预览后续安排。演示使用样本数据，关闭了修改和真实发送功能。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "实际使用要自行部署并配置独立的 Gmail 邮箱，大陆用户还需确认服务能否正常连接。这里记录的是发布当天 v0.4.0 的界面，同日项目还发布了后续版本。"
+            }
+          ],
+          "insight": "一封回信能说明对方有回应。至于请求是否得到处理，还得看回信说了什么。即便看板标出对方已报告删除，使用者也无法凭这张表独立验证对方系统里的数据状态。"
+        }
+      },
+      "image": "/images/cards/flash-unlisted-request-review-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/docs/light.png",
+      "imageCredit": "© 2026 Unlisted contributors，Unlisted v0.4.0 公开演示中的虚构请求看板，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/LICENSE",
+      "launch": true,
+      "eventName": "Unlisted 初版 v0.4.0 发布与离线请求跟踪技术演示",
+      "eventSourceUrl": "https://github.com/erbmur/unlisted-app/releases/tag/v0.4.0",
+      "verifiedSources": [
+        "https://github.com/erbmur/unlisted-app/releases/tag/v0.4.0",
+        "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/README.md",
+        "https://raw.githubusercontent.com/erbmur/unlisted-app/57c84af46e3b26694efdb2ba41d4a6b3a0370220/docs/operations.md"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "flash-x-garden-draft-review-20261216",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "MuelsyseStudio · X Garden",
+      "sourceUrl": "https://github.com/MuelsyseStudio/x-garden/releases/tag/v0.5.1",
+      "locales": {
+        "zh": {
+          "title": "X Garden 公开演示回复草稿审阅，先翻出上周答应读者的事",
+          "lead": "12 月 16 日，MuelsyseStudio 发布 X Garden v0.5.1，附带一页无需登录 X 就能试用的离线演示。创作者可以改写回复、跳过一条建议，再把改动导出。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "示例里有八条待处理记录。虚构账号 paper_owl 做了一个笔记导出工具，想知道还漏了哪些使用场景。审阅页在原帖下方列出两条背景信息，第一版只处理纯文本，已经有人提过图片丢失的问题。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "再往下看，交流笔记里还记着上周答应对方想一个难题。回复草稿于是从「两本书都有」这个具体情形说起，追问两本书里的章节都叫“序”时，导出的文件会不会互相覆盖。读者可以直接编辑这段话，也能跳过当前记录，换一条再看。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "在这份离线样例里，点击「导出修改」得到的是本地 JSON 文件，页面不会发布评论。项目说明也提醒，示例文件只供预览，实际操作需要使用自己这一轮生成的清单。"
+            }
+          ],
+          "insight": "这次演示里最值得看的，是草稿旁边那几行往来记录。创作者能据此判断建议有没有重复别人的意见，也能发现一件早就答应、却还没做的事。"
+        }
+      },
+      "image": "/images/cards/flash-x-garden-draft-review-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/MuelsyseStudio/x-garden/553c958131bf0521e738eac238bb7da20b0d2d7f/examples/preview.png",
+      "imageCredit": "© 2026 X Garden contributors，X Garden v0.5.1 虚构账号审阅示例，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/MuelsyseStudio/x-garden/553c958131bf0521e738eac238bb7da20b0d2d7f/LICENSE",
+      "launch": true,
+      "eventName": "X Garden v0.5.1 公开发布与离线草稿审阅技术演示",
+      "eventSourceUrl": "https://github.com/MuelsyseStudio/x-garden/releases/tag/v0.5.1",
+      "verifiedSources": [
+        "https://github.com/MuelsyseStudio/x-garden/releases/tag/v0.5.1",
+        "https://raw.githubusercontent.com/MuelsyseStudio/x-garden/553c958131bf0521e738eac238bb7da20b0d2d7f/README.md"
+      ],
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-agc-kintone-factory-records-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Cybozu 株式会社",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000366.000027677.html",
+      "locales": {
+        "zh": {
+          "title": "工厂少抄一遍表能省多少时间？AGC 公布资质管理改造数据",
+          "lead": "AGC 化学品部门把各车间的资质登记改成统一填报、自动汇总。按企业测算，相关工厂单这一项每年就能省下约四千个工时。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在化工厂里，要查清哪些员工有资格上岗、谁的证书快到期，过去得先把各部门的表格拼在一起。日本材料企业 AGC 的化学品部门原先用 Excel 分头记录员工取得的资格和培训情况。各部门安排栏目的方式不同，管理人员拿到文件后，还要把内容逐一抄进汇总表。人员调动或证书续期，又会带来新的核对工作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月15日，软件商 Cybozu 公布了这家客户用低代码平台 kintone 改造业务的结果。负责登记的人现在直接在统一表单里录入，系统据此生成汇总数据。车间熟悉的资质一览表保留了下来，借助表格插件 krewSheet，管理人员仍能按行列查看员工和资质的对应关系，临近到期的项目会自动突出显示。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按案例给出的数据，相关工厂原先每月为这套工作投入约600个工时，改造后降到原来的一半或更少，折合每年节省约4000个工时。这部分已经算在化学品部门两年间完成的44项业务改善之中。涵盖工厂、办公室和供应链业务的总节省量按年计算超过1.5万个工时，不能再把资质管理的数字加一遍。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "应用交给谁维护，也在这轮改造中发生了变化。过去由数字化团队集中接单，有时光是弄清现场流程就要半年。自2026年起，团队逐步尝试先搭出能用的第一版，再把调整字段、修改流程的工作交给使用部门。一名熟悉电子表格公式、没有系统设计经验的员工，在团队协助下做出了考试报名应用。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "现场能改表单，人员基础数据仍由系统同步，应用还要遵守数据分类和使用规则。约130人参加过动手培训，参加培训的人数并不能说明有多少人能独立维护应用。企业希望今后至少一半的业务数字化项目由使用部门主导开发，这一目标仍有待验证。"
+            }
+          ],
+          "insight": "国内多厂区企业可以先挑一张各车间反复转抄的月报试点。统一字段后，连续记录填报、纠错和汇总用时，再扣掉一线维护应用和培训的时间，才能看清全厂到底省了多少工时。"
+        }
+      },
+      "image": "/images/cards/intel-agc-kintone-factory-records-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/27677/366/27677-366-ae9b6556d602df41bab0d08937dd67b8-1921x1080.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Cybozu 株式会社，AGC 案例中应用开发与维护移交的官方流程图，由发布方经 PR TIMES 提供，依企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-australia-humid-heat-trends-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "澳大利亚气象局与联邦科学与工业研究组织（CSIRO）",
+      "sourceUrl": "https://www.bom.gov.au/news-and-media/state-of-the-climate-2026-report",
+      "locales": {
+        "zh": {
+          "title": "澳大利亚气候报告新增湿热分析，单看气温会漏掉什么",
+          "lead": "澳大利亚气象局与 CSIRO 发布两年一度的气候报告。长期记录显示，极端湿热日自上世纪八十年代以来增多，北部变化尤其明显。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "同样的气温，在干燥的内陆和潮湿的海边，汗液蒸发的速度可以相差很大。12月15日，澳大利亚气象局和联邦科学与工业研究组织发布第九份《气候状况》报告，首次把湿热单独列为分析主题之一。对依靠气象站安排农场作业和户外施工的人来说，这项变化关系到监测系统究竟要看哪些数据。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "研究人员采用湿球温度来描述气温和湿度的共同作用。可以把它理解为给温度计的感温部分包上湿布，让空气流过，观察水分蒸发能把读数拉低多少。空气越接近饱和，水分就越难蒸发，湿球温度也越接近普通温度计显示的气温。即便当天最高气温没有刷新纪录，蒸发降温的余地也可能已经很小。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "研究团队回看长期记录发现，极端湿球温度日的增加在澳大利亚北部尤为明显。以2023至2024财年为例，澳大利亚平均出现约16个这样的日子，比1981至2010年的平均水平多约13天。这里比较的是一个财年和一段三十年基准期，不能据此推断每个地点今后每年都会多出13天。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "报告同时追踪干热条件下的变化。澳大利亚南部许多地方在凉季的降雨减少，多个地区适合大火迅速蔓延的极端天气日增多，火险季也在延长。封面记录了2025年1月28日维多利亚州两座国家公园的山火烟羽。卫星能看到那一天烟雾覆盖的范围，判断火险季是否变长则要依靠多年记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "南部一些地区长期少雨，与短时强降雨加剧也可以同时发生。一个指标合计几个月落下多少水，另一个指标关注短时间内降雨有多猛烈。对于既要储水抗旱又要排涝的农场，如果气象系统只保留每月总雨量，就很难复原一次暴雨给排水设施带来的压力。"
+            }
+          ],
+          "insight": "国内农场选购气象站时，可以先让供应商导出一段带时间戳的温度、湿度和降雨原始记录，检查能否复原同一时刻的湿热状况和短时雨强。澳大利亚的长期数据说明了保留这些记录的价值，具体预警阈值仍需用当地观测校准。"
+        }
+      },
+      "image": "/images/cards/intel-australia-humid-heat-trends-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/153000/153889/victoriafires_amo_20250128_lrg.jpg",
+      "imageCredit": "NASA Earth Observatory / Wanmei Liang，使用 NASA EOSDIS LANCE 与 GIBS/Worldview 的 Aqua MODIS 数据，2025年1月28日澳大利亚维多利亚州山火烟羽卫星实拍资料图。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-fastdesk-erp-retest-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Commerce Robotics 株式会社",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000104.000087427.html",
+      "locales": {
+        "zh": {
+          "title": "Fastdesk 公布客服复测结果，改对 62 道题后又有 12 道旧题出错",
+          "lead": "给操作手册补上客户常用的说法，能让智能客服答得更准吗？日本一家软件商公开了两轮测试数据，也披露了修改指令带来的副作用。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "用户想找送货单，却未必知道软件里这个功能叫什么。有人习惯用业务单据的俗称，有人把审批换成了近义词，还有人一次就问两个问题。遇到这些提问，即使客服机器人已经读过整套手册，也可能把用户引到错误的页面。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月15日，日本软件商 Commerce Robotics 公布了用 Fastdesk 为自家云端企业管理软件 eerp 搭建帮助入口后的测试结果。该入口于11月8日开放，测试由公司市场部门在11月9日至10日完成。团队导入报价、销售和账号管理等方面的33份操作文档，按照21种提问方式设计了434道题，其中也包括对软件并不具备的功能发问。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "第一轮有286个回答与手册相符，124个回答大意正确却漏掉了步骤或多说了没有依据的内容，另有24个回答含有错误。团队逐题排查发现，重设密码和重新发送登录验证码虽然都与登录有关，对应的操作却分散在不同页面，机器人有时会把两套流程混在一起。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队在手册的24个页面补充了客户常用的表达，又给回答指南加了四处说明，包括照录页面和按钮的名称、不要自行补充文档没有提供的处理办法。对首轮未能完整答对的148道题重新测试后，62道达到了手册要求，65道仍有遗漏或多余内容，21道含有错误。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "更值得留意的是另一组复测。团队从原本答对的286道题中抽出50道再问，发现其中12道出现遗漏或错误。由于还有236道原本正确的题没有重测，无法把新增的62道正确答案直接加回首轮成绩。公司披露的约42%，分母只是首轮未完全答对的148道题，也无法单独算出修改手册和调整指令各自贡献了多少。"
+            }
+          ],
+          "insight": "国内企业给客服知识库改版时，可以把容易混淆的操作成对保留，例如退款与撤销退款。每次更新都让新旧版本回答同一批问题，分别记录修好的题和新出错的题，才知道这次修改是否值得上线。"
+        }
+      },
+      "image": "/images/cards/intel-fastdesk-erp-retest-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/87427/104/87427-104-91b7ed86b84fa440b3bf5f20d03ba1ba-1600x900.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Commerce Robotics 株式会社，Fastdesk 434题验证结果原图，由发布方经 PR TIMES 提供，按企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-gemini-decision-2-claims-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Google DeepMind、TrueStandard、IT之家",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "locales": {
+        "zh": {
+          "title": "Gemini Decision 2 做题进步了，核对原文为什么会多错七条？",
+          "lead": "Google 在 12 月 15 日发布新版判断模型。TrueStandard 随后拿相同材料重测两代模型，发现考试题、截图判断和逐句查证给出的升级理由并不相同。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一家编辑部把产品发布稿交给模型，希望它发现文中凭空多出的价格、地区或适用条件。这和让模型从四个选项里选出一道考试题的答案，看起来都只需点一下鼠标。12 月 16 日，TrueStandard 公布的一组对照结果，却显示两类任务对模型变化的反应差别很大。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "测试人员先让两代模型回答同一组 600 道考试题。新版答对的比例为 81.8%，上一代为 70.5%。换成查证 108 个英文陈述时，问题会明确写出什么情况算是、什么情况算否。沿用原有问法，上一代判对 107 条，新版判对 100 条。样本里有 56 条得到材料支持，其余 52 条含有问题，有些只额外添加了一个原因、数字或适用范围。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "换一批样本，结论又变了。测试者给两个模型分别选用更适合自己的提问方式和判定阈值，再核对 632 条新陈述，两者都判对了 502 条。两组测试所用的材料和设置不同，不能把差距收窄完全归功于改写问题。它们能提醒使用者，已经上线的提示词和阈值也需要随版本一起测。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这和模型的工作方式有关。Google 表示，用户把文本、图片、音视频或 PDF 与预先写好的问题一起交给接口，它会直接为选项返回概率分数。业务系统还要决定多少分可以自动通过，哪些情况必须转给人看。Google AI Studio 已提供相关接口，企业端处于公开预览阶段。厂商标出的输入价是每百万词元 0.10 美元，输出词元不收费。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "如果打算用它给中文稿件做初筛，试验时可以保留一组原文，再有意把价格里的起售条件、活动的结束日期和地区限制逐个改掉。先记录哪类错误被放行，再记录多少正确陈述被送回重审。这样得到的工作量估算，比把英文小样本的正确率直接套在中文生产流程上更有用。"
+            }
+          ],
+          "insight": "最值得保留的回归样本，是看起来顺理成章、原文却没说过的那半句话。模型更新后应单列这些漏检，决定哪些字段仍需人工复核。"
+        }
+      },
+      "image": "/images/cards/intel-gemini-decision-2-claims-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Outside_Googleplex_in_Mountain_View%2C_California.jpg",
+      "imageCredit": "David Nagle 摄，2017 年 8 月 12 日 Google 山景城总部外景资料照。Wikimedia Commons，CC BY-SA 4.0，裁切转码沿用相同许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3AOutside_Googleplex_in_Mountain_View%2C_California.jpg",
+      "gap": "这组英文对照没有给出中文商品价格和适用地区的独立误放率。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-imec-high-na-curved-metal-20261214",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "imec、三星电子与 ASML",
+      "sourceUrl": "https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts",
+      "locales": {
+        "zh": {
+          "title": "三星、imec 与 ASML 用一次曝光印出间距 18 纳米的曲线互连",
+          "lead": "三方在晶圆上印出了弯曲的底层金属布线，并对钌线测试结构做了电学验证。多腾出 11% 的上层布线资源，则来自设计研究。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "芯片里的晶体管越挤越密，连接它们的线却很难跟着缩短。如果最靠近器件的一层金属只能沿平行轨道走，一根线想拐到旁边的轨道，就可能要借道上层金属，再通过连接上下两层的小孔回到底层。绕路会占掉其他电路原本可以利用的位置。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月14日，比利时微电子研究中心 imec 与三星电子、荷兰光刻设备商 ASML 公布了一项联合实验。研究团队用数值孔径为0.55的极紫外光刻技术，经过一次曝光，在晶圆上印出了能跨接多条布线轨道的曲线图案。这里的18纳米指相邻重复线路的节距，单根导线的宽度和芯片制造工艺的名称是另外两个概念。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队把曲线从电路版图一直保留到掩模和晶圆图形。公开的扫描电子显微镜照片可以用来对照设计轮廓和实际印出的弯折形状。要知道这些线能否正常导电，还要再过一道关。研究人员采用钌金属直接刻蚀工艺，在专门用来发现断路和短路的测试结构上做电学检查，报告称测到了没有这两类缺陷的18纳米节距线条。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项改动能给设计人员多大空间？在配套的设计与工艺协同优化研究中，团队把曲线引入最底层金属布线后，上一层可用于连接不同标准单元的布线资源增加了11%。把观察范围扩大到电路模块，第3至第13金属层的金属用量减少9%，第2至第12通孔层的通孔数量减少13%。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这些百分比描述的是特定版图的计算结果。晶圆测试解答了细线能否印出、能否连通的问题，完整处理器还要把大量不同形状的单元接到一起。公开数据尚不足以推算量产芯片的良率，也不能直接换算成整颗芯片的性能增幅。"
+            }
+          ],
+          "insight": "国内芯片设计团队评估这项工艺时，可以先拿布线最拥挤的模块重做布局。在相同面积和时序要求下，如果减少的通孔恰好落在限制时钟频率的路径上，曲线布线才更有机会转化成可测的性能收益。"
+        }
+      },
+      "image": "/images/cards/intel-imec-high-na-curved-metal-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.imec-int.com/_next/image?q=75&url=https%3A%2F%2Fdrupal.imec-int.com%2Fsites%2Fdefault%2Ffiles%2F2026-12%2FFigure%25201%2520-%2520Curvilinear%2520pitch%252018nm%2520M0%2520layer%2520design%2520and%2520SEM%2520image%2520after%2520High%2520NA%2520EUV%2520lithography.jpg&w=3840",
+      "imageCredit": "©imec，官方图1，左为底层金属布线设计，右为单次曝光后的晶圆扫描电镜实拍。按新闻报道许可使用原图。",
+      "imageLicenseUrl": "https://www.imec-int.com/en/terms-use-imec-pictures",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-king-of-time-help-handoff-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Human Technologies 株式会社",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000165.000010477.html",
+      "locales": {
+        "zh": {
+          "title": "KING OF TIME 分批启用生成式客服，转人工时可带上对话记录",
+          "lead": "日本人事管理平台先在系统日志、数据分析和管理中心开放新客服。厂商同时披露的转人工率降幅，全部发生在旧版机器人运行期间。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "企业管理员问一句“想改休假设置”，客服还得弄清楚，他想调整休假天数、修改申请，还是想查某个设置入口。日本人事管理平台 KING OF TIME 从12月15日起分批切换聊天机器人。开发商 Human Technologies 把过去让用户逐层选择菜单的操作，改成允许用户先用自己的话描述问题，再由机器人追问缺少的条件。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "新客服沿用原来的聊天入口。按照厂商公开的操作说明，机器人以在线帮助中心的最新文章为依据组织回答，同时给出相关页面的链接。管理员可以回到原文核对操作步骤。如果回答仍未解决问题，转接人工客服时，工作人员能看到此前的对话，接着已经问过的内容往下查。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "不同模块的用户用上新客服的时间有差别。官方帮助页把首批切换时间列为日本当地12月15日13时左右，对应北京时间中午12时，范围包括系统日志、数据分析和管理中心。人事劳务和工资模块排在日本时间17日零时15分左右，电子合同排在当天上午，考勤管理则排到18日。后续各批仍需按实际开通情况确认。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "能查帮助文档，也不意味着机器人已经读过这家企业的考勤设置。厂商把自动获取客户设置和汇总数据、据此给出个性化回答的能力列入2027年2月的计划。现阶段遇到加班时数对不上的问题，管理员仍得核对本企业启用的计算规则和实际记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "厂商还给出了一组容易混淆的数据。按机器人接到的咨询中用户选择接入人工聊天的比例计算，2022年7月至2023年3月为29.7%，2026年4月至11月为19.1%，相差10.6个百分点。后一段统计在新客服启用前就已结束。两组数字反映的都是旧版规则式机器人的运行情况，新版能否进一步减少人工接手，目前还没有可比结果。"
+            }
+          ],
+          "insight": "对国内企业软件团队，最值得先测的是客服接手后还要重复问几次。把同一模块的转接耗时、用户中途退出率和次日重复咨询率放在一起看，才能判断少转人工究竟源于问题解决，还是用户放弃了提问。"
+        }
+      },
+      "image": "/images/cards/intel-king-of-time-help-handoff-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/10477/165/10477-165-a4a4da94e656eb7a1d6cd6e4c6b1f5f7-715x765.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C75&width=1950",
+      "imageCredit": "Human Technologies 株式会社，KING OF TIME 生成式客服官方功能介绍图，展示帮助文档问答界面，由发布方经 PR TIMES 提供，依企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-lento-robot-decision-20261214",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "正行创新、清华大学、无问芯穹等研究团队",
+      "sourceUrl": "https://huggingface.co/RLinf/Lento-1.0",
+      "locales": {
+        "zh": {
+          "title": "Lento 1.0 开放权重，机械臂平均 0.89 秒做一次决策，完成一轮要 70.8 秒",
+          "lead": "正行创新等团队开放了机器人模型和推理工具。四组桌面实验显示，Lento 的决策等待时间更短，但遇到光照变化时，抓取仍会出错。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "把指定物品从一堆杂物中拿出来放到盘子里，机械臂要先找到目标，选好落爪位置，抓起后还得确认东西是否在手里。模型判断下一步该做什么，只占整个过程的一部分。正行创新联合清华大学、无问芯穹于12月14日开源 Lento 1.0 和推理工具 RUAInfer，开发者可以下载模型权重核查这段等待时间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队在12月11日提交的预印本里交代了训练方法。研究人员以 Qwen3.8-27B 为底座，用约6600条仿真操作轨迹训练模型。在这轮针对机器人任务的训练中，模型没有使用真实机械臂采集的数据。它通过一组基础动作接口指挥机械臂移动，观察执行结果，再决定是否需要纠正位置。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "论文报告的两组速度数据来自不同设备。仿真中，相邻动作之间的等待时间中位数为0.57秒，使用一张 B300。真实的 Franka 单臂实验用了八张 H100，剔除每轮第一次动作的预热和网络上传抖动后，稳定运行阶段每步平均耗时0.89秒，中位数为0.97秒。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "在同一张真机测试表中，对照模型 GPT-6 Astra 每步平均耗时11.10秒。常被引用的12.5倍差距来自这两项平均数。把机械臂实际移动等时间也算进去，Lento 和对照模型跑完一轮任务平均分别需要70.8秒和165.9秒，整轮耗时的差距缩小到约2.3倍。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "速度之外，实验还显示了任务成功率的差别。四组任务各做十次，Lento 在多物体挑选中十次全对，换灯光后只成功七次，更换桌布和按不同指令操作各成功八次。合计四十次中，Lento 成功三十三次，对照模型成功三十九次。每组只有十次尝试，结果还不足以预测生产线上连续多班运行的表现。"
+            }
+          ],
+          "insight": "国内分拣团队复测时，值得把失败后重新抓取、人工接管和网络等待全部计时，再按每小时正确交付的件数比较。灯光改变后少成功三次，可能抵消省下的决策时间，尤其是在一次误抓就要人工复位的工位上。"
+        }
+      },
+      "image": "/images/cards/intel-lento-robot-decision-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://arxiv.org/html/2612.18627v1/figs/fig_real_zero_shot.jpg",
+      "imageCredit": "Yixian Zhang、Yi Nie、Zuojun Li 等，Lento 1.0 论文图9，Franka 单臂实机操作连续画面，arXiv:2612.18627v1，CC BY 4.0，原图。",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-nasa-muse-spectrograph-focus-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "美国国家航空航天局（NASA）",
+      "sourceUrl": "https://science.nasa.gov/blogs/muse/2026/12/15/nasas-muse-targets-late-2027-launch-assembles-key-instruments/",
+      "locales": {
+        "zh": {
+          "title": "NASA 完成 MUSE 光谱仪调焦，35 道狭缝将同时追踪太阳活动",
+          "lead": "太阳耀斑变化很快，逐行扫描容易把不同时间的景象拼在一起。NASA 公布了多狭缝太阳探测器的地面装配进度，首次在轨观测仍需等待。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "太阳表面上方常能看见一束束明亮的弧线。它们沿着磁场延伸，形状和亮度都在变。封面是太阳动力学天文台在2018年7月拍到的一处活动区。假如其中一条弧线突然变亮，研究人员除了想看清它的轮廓，还想知道弧线不同位置的物质正在怎样运动。这就需要在同一段很短的时间里取得多个位置的光谱。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "美国国家航空航天局12月15日通报，多狭缝太阳探测器 MUSE 的团队近期已完成科学仪器装配，并成功为光谱仪调焦。调焦是地面校准的一步。按照这次更新，任务最早要到2027年晚些时候才会发射，计划从美国加利福尼亚州范登堡基地升空。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "常见的单狭缝光谱仪一次让一条狭长区域的光进入仪器，再按波长把光分开。要看一整片活动区，就得逐步移动观测位置。扫描到最后一条时，最先看过的地方可能已经发生变化。把这些数据拼成一幅图，空间上看起来相邻的两处结构，实际采样时间可能相隔很远。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按本次公布的配置，MUSE 用35道狭缝同时接收太阳不同位置的极紫外光。另一台极紫外成像仪负责拍摄日冕，让研究人员能在较大范围的图像上找到每组光谱对应的结构。这样才有机会把耀斑亮带的移动与局部气体状态的变化对照起来，追踪能量释放的过程。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "多开几道狭缝也带来一个难题。来自不同位置的谱线可能在探测器上交叠。团队早期的设计论文用模拟数据研究了相邻狭缝的信号污染，当时讨论的方案有37道狭缝，数量与这次装配通报不同。地面调焦解决了成像清晰度方面的一道关，强烈爆发期间能否稳定分辨各处信号，还要靠后续校准和实际观测检验。"
+            }
+          ],
+          "insight": "判断这套仪器的价值，可以看一次耀斑中有多少位置能同时给出可信的速度测量。若最亮区域的谱线干扰了旁边的微弱信号，即使扫描更快，也可能漏掉能量最先释放的位置。"
+        }
+      },
+      "image": "/images/cards/intel-nasa-muse-spectrograph-focus-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia22/pia22645/PIA22645.jpg?fit=clip&h=1536&w=1536",
+      "imageCredit": "NASA/GSFC/Solar Dynamics Observatory，PIA22645，SDO 的 AIA 仪器于2018年7月拍摄的太阳活动区日冕环，资料实拍图。",
+      "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-nvidia-nemotron-35-decision-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "英伟达（NVIDIA）",
+      "sourceUrl": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "locales": {
+        "zh": {
+          "title": "英伟达开放 80 亿参数决策模型，给工单分流要等多久？",
+          "lead": "Nemotron 3.5 Decision 直接给候选项打分。英伟达披露单次决策延迟中位数约 18 毫秒，独立机构测得每项任务平均 98 毫秒，两组数据分别来自不同的测试环境。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一张售后工单送到客服系统，先要判断是否紧急、由哪个部门处理、要不要交给人工。假如系统只需要这三个结果，先让语言模型写一段分析，再从中提取分类标签，就多了一道等待和解析的工序。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月15日，英伟达发布 Nemotron 3.5 Decision，并开放了这款80亿参数模型的权重。开发者可以把工单正文或结构化记录连同问题和备选项交给模型。它直接返回每个选项的概率，既能做是非判断，也能从列表中选出一项，或者按事先约定的等级评分。需要给客户解释退款原因时，仍要由其他程序或客服人员组织回复。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "同一份材料有多个问题时，开发者可以选择两种处理方式。快速模式只读取一次材料，在同一轮计算里处理多个问题。精确模式把每个问题分别和材料放在一起读。比如一份较长的维修记录，判断是否超出保修期主要看日期，判断要不要补发配件则要找故障描述。逐题阅读能让模型针对问题重新处理材料，代价是重复计算。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "英伟达引用的测试使用单张 RTX PRO 6000，单次决策的延迟中位数约为18毫秒。独立评测机构 Artificial Analysis 则在 DeepInfra 提供的预发布服务上测试了 NVFP4 版本，平均每项任务用时98毫秒。两边的运行环境和统计方法都不同，直接把两数相减，得不出网络传输所用的时间。配图中的 DGX Spark 是另一家机构 EXO Labs 测试时使用的机型。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "在 Artificial Analysis 当天公布的决策指数中，这款模型拿到66分，与同为开放权重的 Elephant 9B 持平。这个分数不能当成客服分类的正确率。国内团队如果要接入中文售后系统，还需要单独检查方言转写、型号缩写以及一张工单同时涉及退换货时的分流结果。"
+            }
+          ],
+          "insight": "工单系统最该先测的是漏掉多少紧急请求。固定同一批中文历史工单和可接受的漏判率，再比较两种模式的人工复核量与高峰期等待时间，才能判断省下的计算是否也减轻了客服负担。"
+        }
+      },
+      "image": "/images/cards/intel-nvidia-nemotron-35-decision-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Nvidia_DGX_front_view_dllu.jpg/1280px-Nvidia_DGX_front_view_dllu.jpg",
+      "imageCredit": "Daniel Lu（dllu）摄，NVIDIA DGX Spark 正面实拍，2026年5月16日，Wikimedia Commons，CC BY-SA 4.0，缩放转码后沿用相同许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX_front_view_dllu.jpg",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-osaka-sif-perovskite-facade-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "东京电力控股、TEPCO Customer Service 与 Senko 集团",
+      "sourceUrl": "https://www4.tepco.co.jp/press/release/2026/1673800_21588.html",
+      "locales": {
+        "zh": {
+          "title": "大阪一栋办公楼把 39 块钙钛矿薄膜电池装进窗间墙，可从室内更换",
+          "lead": "大阪 SIF 大楼将东侧六层楼的窗间墙用于发电。项目把检修入口留在了室内，实际年发电量和维护成本还没有公布。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一栋办公楼的屋顶面积有限，向上多建一层，屋顶也不会跟着多出一层。外墙却不同，每增加一层，就会多出一圈上下两排窗户之间的墙面。大阪市中央区一栋新落成的办公楼把其中一部分做成了发电设施，同时保留了办公区向外看的视野。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月15日，东京电力控股、旗下施工服务公司和物流企业 Senko 集团公布了大阪 SIF 大楼的安装方案。楼高十三层，施工方选择东侧八层至十三层的窗间墙，在墙体内部装入总计39块薄膜型钙钛矿太阳能电池。项目采用积水太阳能薄膜公司制造的组件，发出的电供楼内自行使用。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "从外面看，这些组件占用的是楼板边缘附近原本就不需要透视的区域。透明窗户仍然负责采光和提供视野。薄膜电池重量轻、可以弯曲，给设计人员留下了把发电部件放进外墙构造的空间。东京电力控股负责技术评估和设计支持，旗下服务公司研究具体施工方法并完成安装。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "工程团队还考虑了以后从哪里拆装。高层建筑外侧换一块组件，往往要先解决人员和设备如何抵达的问题。这栋楼预留了从建筑内部更换电池的条件。即使外墙已经封闭，维护人员也有机会从室内接近需要替换的部件。至于更换一次要占用多少办公空间、需要停用多久，项目方尚未给出实测数据。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "目前能确认的是安装位置、数量和用电去向。39块组件分布在六层楼的东侧，不能按整面外墙的面积估算产电能力。相邻楼宇投下的阴影、早晨太阳的入射角、各层实际受光时间，都会影响输出。公开资料没有列出整套系统的装机功率、建设成本和全年发电记录，暂时还算不出能覆盖大楼多少用电。"
+            }
+          ],
+          "insight": "对国内写字楼业主，这套设计最值得借鉴的是在幕墙定型前安排好更换路径。招标时要求供应商同时交付分楼层发电记录和一次实际拆换的工时，才有依据比较新增电量能否抵消维护开支。"
+        }
+      },
+      "image": "/images/cards/intel-osaka-sif-perovskite-facade-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/193319/4/193319-4-3003231f804e46bf411958e51bd4e3ce-1754x1148.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "东京电力控股，Senko 大阪 SIF 大楼外墙内部薄膜型钙钛矿电池施工实拍，经 PR TIMES 提供，依企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-salzgitter-syngas-pilot-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "萨尔茨吉特集团、Detrix Digital",
+      "sourceUrl": "https://www.salzgitter-ag.com/en/newsroom/press-releases/details/co-electrolysis-and-direct-reduction-successfully-coupled-for-the-first-time-27719.html",
+      "locales": {
+        "zh": {
+          "title": "钢厂尾气变回还原气，德国的联试走到了哪一步？",
+          "lead": "萨尔茨吉特集团公布了钢厂直接还原装置与高温共电解设备联试的进展。两台设备之间已经有了实际气流，能否用它稳定替代一部分外购气体，还有几道关口。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12 月 15 日，萨尔茨吉特集团和弗劳恩霍夫陶瓷技术与系统研究所披露了 BeWiSer 研究项目的新结果。自 12 月 2 日起，钢厂从名为 μDRAL 的直接还原示范装置分出二氧化碳，送进一套电功率为 12 千瓦的高温共电解设备。它和水蒸气经过电化学反应后，出口得到了氢气与一氧化碳的混合气。两家机构称，据其了解，这是全球首次在钢厂内接入直接还原工艺的真实气源完成这一步。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "理解这次联试，得先看看铁矿石里的氧去了哪里。直接还原让矿石在没有熔化时先脱去氧。如果使用含碳的还原气，反应后会产生二氧化碳。用电把其中一部分转成一氧化碳，等于给气体重新赋予带走氧的能力。再加上水蒸气转化得到的氢气，理论上就得到了一股可以送回前端的还原气。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "目前真实打通的是从示范装置到电解设备的单向流程。合作双方明确说，生成的气体还没有送回原装置。厂内管道接上之后，实际进气组成的变化会直接影响下一个工序。要判断能否回用，需要知道不同工况下合成气的成分是否合格，能稳定供应多久，以及波动时由谁承担缓冲和补气的成本。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这里最容易误读的数字是 12 千瓦。它说明共电解设备消耗电力的功率，单靠这个值推不出每吨铁的电耗，也算不出少买了多少天然气。对国内正在评估低碳冶炼方案的企业，更有用的对照是同样的矿石、产量和产品指标下，外购气体减少多少，分离、加热和电解多用了多少电。等到这些数据齐备，才有条件比较不同供电结构下的减排效果。"
+            }
+          ],
+          "insight": "下一次值得跟踪的是合成气实际回炉的连续运行记录。进气成分、供气波动与外购还原气变化放进同一张表，更容易判断这条路线能否用于生产。"
+        }
+      },
+      "image": "/images/cards/intel-salzgitter-syngas-pilot-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Salzgitter_Stahlwerk.jpg",
+      "imageCredit": "Holger Zernetsch（Jacobo）摄，萨尔茨吉特钢厂资料照，2006 年上传。Wikimedia Commons，作者释入公有领域，图中未展示本次联试设备。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3ASalzgitter_Stahlwerk.jpg",
+      "gap": "未见连续回炉时长、单位产气能耗、替代比例与吨铁成本数据。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-striemo-shiraishi-picking-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "株式会社 Striemo",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000135.000102850.html",
+      "locales": {
+        "zh": {
+          "title": "白石仓库把笼车挂上电动三轮车，穿过仓库从五分多钟缩至一分五十秒",
+          "lead": "日本宫城县白石仓库试用约三个月后，决定增配站立式电动三轮车。促成追加采购的关键改动，是让牵引车带着货笼在原有货架间掉头。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "拣货员在货架间停下来，取货、装笼，再往下一个货位走。等一笼货配齐，还得把越来越重的笼车推到货车装载区。日本宫城县白石仓库保留了这套拣货顺序，改变的是货笼由谁出力拖着走。12月15日，电动三轮车厂商 Striemo 公布，白石仓库已经结束试用，转入正式运行，并决定增加车辆。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项试验从今年9月开始。双方先给站立式三轮车装上牵引配件，使其能拖动仓库常用的带轮货笼。车辆到了现场，还要解决牵引后整组设备能否在货架间转过弯的问题。白石仓库业务负责人太宰拓真介绍，厂商根据货架间距和作业顺序，把牵引部分调整为适合现场的中型拖车。员工认可它在窄通道里的转向表现，仓库才决定增配。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按双方披露的作业方式，员工驾驶三轮车在货位间移动，拣出的货直接装进跟在后面的笼车，再把同一辆笼车拖到装载区。车辆停下时能自行站稳。厂商称，平衡辅助系统能让它在每小时一到两公里的低速下保持稳定，在这座仓库里还能带着货笼一次掉头。现场沿用了原有的货架布局和叉车，驾驶和拣选仍由人完成。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "从仓库一端走到另一端，原来步行需要五分钟以上，使用三轮车后为一分五十秒。按五分钟计算，单程至少省下三分十秒。两家物流媒体都报道了这组数字，数据来自企业，公开材料没有说明测了多少趟、每趟载重多少，也没有公布整班完成的订单数。一个订单如果大半时间花在核对货号和取放商品上，途中省下的时间只占其中一部分。"
+            }
+          ],
+          "insight": "国内电商仓可以先按每单行走距离把订单分组，分别记录从接单到交笼的总用时，再算上挂接、等车和充电时间。长距离订单若能稳定提前交笼，短距离订单却经常等车，就有理由只在跨区线路配车。"
+        }
+      },
+      "image": "/images/cards/intel-striemo-shiraishi-picking-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/102850/135/102850-135-a3078eec6b06f9534ff8346cd09c60c7-3900x2925.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+      "imageCredit": "株式会社 Striemo，白石仓库拣货牵引项目现场照片，由发布方经 PR TIMES 提供，依企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-umc-silicon-box-panel-interposer-20261216",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "Silicon Box 与联华电子联合公告",
+      "sourceUrl": "https://www.silicon-box.com/umc-and-silicon-box-collaborate-to-advance-panel-level-packaging-solution-for-ai-chip-integration",
+      "locales": {
+        "zh": {
+          "title": "联电与 Silicon Box 完成面板级封装整合演示，硅桥和深沟槽电容接入同一平台",
+          "lead": "面向 AI 芯片，两家公司把小芯片之间的高速连线和供电问题放在一起验证。新方案能沿用多少既有设计、量产成本能降多少，仍要看客户验证结果。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12月16日，新加坡封装企业 Silicon Box 与联华电子在新加坡和新竹联合宣布，双方已展示如何把联电的硅桥、深沟槽电容技术与 Silicon Box 的面板级重布线层中介层平台整合起来。联电负责晶圆制造、垂直供电和晶圆整合技术，Silicon Box 负责扇出型面板级封装。两家公司的共同目标是把计算芯片、高带宽内存和其他功能芯片装进一个封装体。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "一颗计算芯片要频繁地从旁边的内存取数，设计人员得在有限的空间里排下大量连线。中介层相当于芯片之间的布线底板，重布线层负责把不同位置的连接点引到需要的位置。在相邻芯片之间，硅桥可以为连接特别密集的区域提供局部通道。这样一来，设计团队可以分别考虑哪些位置需要密集短线，哪些位置由面板上的布线承担。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "另一个难点是供电。计算单元的负载快速变化时，电流需求也会跟着变。深沟槽电容利用硅中沟槽的侧壁增加有效面积，能在有限空间里储存电荷，帮助缓冲电压波动。联电还列出了集成稳压器等可搭配的器件。此次公告没有给出整套封装在负载突变时的电压波形，也没有公布同等算力下的功耗对比。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "判断这条路线离大批交付还有多远，得先分清两个名字。Silicon Box 披露，自2023年以来累计出货20亿颗的是 SiPlet-F，采用无中介层的扇出型面板级封装。本次介绍的 SiPlet-L 则带有中介层，面向系统级芯片、高带宽内存等多种裸片的组合。前一项数字说明厂商有面板级生产经验，无法据此推算后一款方案的良率。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对已经采用硅晶圆中介层的芯片设计团队，换用面板工艺的吸引力在于有机会保留部分设计。Silicon Box 表示，客户无需从头开始。双方还将推进客户协同设计和制造合作，目前没有披露具体客户的改版范围、通过可靠性测试的批次或新方案的交付规模。"
+            }
+          ],
+          "insight": "评估面板级封装能否节省成本，值得向供应商要两组同尺寸封装的数据。一组是每块面板最终能交付多少颗合格品，另一组是客户迁移设计后需要重做多少项验证。大面板能排下更多封装，但如果新增的布线、供电环节拉低良率，或首批订单要承担较高的改版费用，单颗成本优势就会缩小。"
+        }
+      },
+      "image": "/images/cards/intel-umc-silicon-box-panel-interposer-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.umc.com/upload/website/umc_United_Tower_20041314_614.jpg",
+      "imageCredit": "© UMC，联电 United Tower 楼宇实拍，企业资料图",
+      "imageLicenseUrl": "https://www.umc.com/en/Album/photo_gallery",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "intel-yorii-catl-grid-storage-20261215",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Q.ENEST Holdings",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000035.000126341.html",
+      "locales": {
+        "zh": {
+          "title": "宁德时代电池接入日本寄居储能站，运营商开始用第二套设备组合交易",
+          "lead": "日本 Q.ENEST 在埼玉县启用第二座电网侧储能站，按批发市场交易安排充放电。新站同时更换了电池和变流器供应商。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "电价低时买电存起来，电价高时再把电送回电网，听起来只需要判断价格。对同时经营多座电站的企业来说，还得知道每一座站在指定时段究竟能充进多少电、能送出多少电。当两座站采用不同厂家的电池和变流器时，同一份交易计划还要适应不同的设备条件。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月15日，日本能源企业 Q.ENEST Holdings 宣布位于埼玉县寄居町的高压储能站当天投入运营。该站采用中国宁德时代的电池、日本 DAIHEN 的储能变流器和NISHIMU 的能源管理系统。运营商根据日本批发电力交易所的交易安排控制充放电。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "新站额定功率为1998千瓦，标称容量为8146.8千瓦时。用容量除以功率，得到约4.08小时。这个数方便比较不同储能站的规模，实际能以额定功率持续送电多久，还要看开始放电时剩下多少电、允许使用多大比例的容量，以及电能转换和站内设备运行要消耗多少电。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "运营商此前在栃木县佐野市的第一座电站于今年5月开始按批发市场交易充放电，10月又进入供需调节市场。寄居站此次明确的业务范围是批发市场交易。两座站的电池和变流器均来自不同的供应商，首站已有的调节市场经历不能直接算作新站的业务成绩。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司披露，团队依据各设备和系统的规格核对了连接与控制要求。它提供的储能聚合服务还会结合市场预测与电力供需管理，帮助业主安排交易和充放电。寄居站刚开始运行，公告没有提供实际买卖电价、往返效率或电池损耗数据，也没有给出更换设备组合后增加了多少调试成本。"
+            }
+          ],
+          "insight": "对国内储能企业，寄居站值得跟踪的是跨厂商组合能否按时交付约定电量。把每个交易时段的计划电量与电表读数对齐，再分开看预测偏差、设备限功率和停机时间，才能判断复制第二座站的成本。"
+        }
+      },
+      "image": "/images/cards/intel-yorii-catl-grid-storage-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/126341/35/126341-35-b3211a769365aff07ad55864939bec4d-1920x1280.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Q.ENEST Holdings，寄居高压储能站电池设备现场照片，经 PR TIMES 提供，依企业条款第7条第3款限无偿新闻报道使用。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-aktoria-robot-recovery-20261215",
+      "channel": "startup",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Y Combinator、Business Standard、ELiA Robotics",
+      "sourceUrl": "https://www.ycombinator.com/companies/aktoria-robotics",
+      "locales": {
+        "zh": {
+          "title": "机器人卡住后，人接手的几秒钟成了 Aktoria 的训练样本",
+          "lead": "Aktoria Robotics 的操作员在机器人遇到困难时远程接手。公司披露 600 万美元种子轮融资，计划扩大印度诺伊达的运营场地，增加真实作业中的数据采集。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一只机械臂连续抓起一百个摆正的纸盒，可以留下大量成功示范。第一百零一个纸盒斜卡在围栏旁时，它还需要判断该从哪里撤回、如何调整方向、什么时候再抓一次。失败发生后到正常作业恢复之间的动作，恰好很少出现在只保留成功样本的数据里。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12 月 15 日，印度《商业标准报》披露了 Aktoria Robotics 获得的 600 万美元种子轮融资。Accel 领投，参与者包括 Y Combinator 和 Pioneer Fund。两位创始人 Jaskaran Singh Walia 和 Shreenabh Agrawal 先开发低延迟远程操控软件，接着组织操作员在人需要介入时接管客户的机器人，再把接管的过程记录下来。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家公司以旧金山为基地，在印度诺伊达有实际运营场地。其操作对象涵盖机械臂、带手臂的移动平台和人形机器人。一次远程操作可以留下操控指令、机器人视角的视频以及夹具的相关数据。对采购方，能不能把这些信息对齐到同一时间点，关系到能否复现机器从哪里开始偏离预期。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "数据业务和远程服务也可能出现目标差异。正在生产的客户希望尽快恢复作业，研究团队则需要看清接管前后发生了什么，还得知道哪些记录能用于下一轮训练。国内团队试用此类服务时，可以先把故障分成识别错误、抓取打滑和路径受阻，分别检查接管等待、任务恢复率与同类故障的再次发生率，并在合同里说清现场画面的保存与使用范围。"
+            }
+          ],
+          "insight": "远程接管能救回一次任务。要证明这些数据改善了模型，得在没参与训练的新场地复测同类故障，追踪后续还需多少人工介入。"
+        }
+      },
+      "image": "/images/cards/startup-aktoria-robot-recovery-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Noida_Sector_7X_Skyline.jpg",
+      "imageCredit": "SeekeroftheCosmos 摄，2026 年 9 月 24 日印度诺伊达 7X 区夜景，地区资料照。Wikimedia Commons，CC0 1.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3ANoida_Sector_7X_Skyline.jpg",
+      "founded": "2026 年",
+      "location": "美国旧金山，印度诺伊达设有运营场地",
+      "customerType": "需要远程接管服务与训练样本的机器人公司和模型团队",
+      "stage": "披露 600 万美元种子轮融资",
+      "gap": "暂缺分任务接管成功率、样本授权边界及模型更新后的独立复测结果。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-amogy-equinix-jurong-20261215",
+      "channel": "startup",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Amogy、Data Center Dynamics、Amogy 企业资料及裕廊岛项目公告",
+      "sourceUrl": "https://amogy.co/news/amogy-to-pilot-ammonia-to-power-solution-in-singapore-supported-by-equinix-funding?hsLang=en",
+      "locales": {
+        "zh": {
+          "title": "Equinix 资助 Amogy 新加坡试点，验证氨能否为数据中心供电",
+          "lead": "美国能源初创公司 Amogy 在裕廊岛已有制氢合作，新项目将验证从燃料到发电的完整过程。数据中心运营商 Equinix 已提供资金支持，双方未披露单项金额。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "数据中心需要的是随时可以调用的电力。对运营商来说，一种新燃料能否跨海运到厂区只是第一步，还要看它能否在需要的时候转化成电，能持续供应多久。12 月 15 日，美国初创公司 Amogy 公布了获得 Equinix 资金支持的新加坡发电试点，双方把运行目标定在 2028 年。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "项目落在新加坡裕廊岛。此前 Amogy 已与新加坡科技研究局合作，在当地的低碳技术测试平台推进利用氨制氢的项目。此次加入数据中心运营商，验证范围随之延长。团队希望把现场获得的氢用于发电，再评估这类供电系统适合承担日常负荷，还是在常规供电中断时作为备用电源。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Amogy 由四位麻省理工学院博士于 2020 年创办，总部设在纽约布鲁克林。公司随公告发布的照片记录了相关模块在三星重工接受出厂测试的场景。设备在工厂接受测试，与进入新加坡机房实际带载运行之间还有距离。项目尚未公布连续供电时长和实际发电成本。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Equinix 承诺到 2028 年为新加坡清洁能源转型和创新投入超过九百万新元。行业媒体 Data Center Dynamics 也在报道中说明，裕廊岛试点是这一计划支持的多个项目之一。因此，单凭这个总预算，既无法算出 Amogy 本次获得的资助额，也无法推算未来数据中心采购设备的合同规模。"
+            }
+          ],
+          "insight": "国内参与东南亚数据中心建设的团队，可以把主电源和备用电源分开评估。前者要看长期供电成本和可用率，后者还要看切换时间以及燃料补给能维持多久。"
+        }
+      },
+      "image": "/images/cards/startup-amogy-equinix-jurong-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://ml.globenewswire.com/Resource/Download/1d71a56c-2477-4b6b-b1c3-cd630b6655fe?size=3",
+      "imageCredit": "Amogy Inc. 供图，三星重工厂内接受出厂验收测试的 Amogy 模块，经 GlobeNewswire 随本次项目公告提供，仅用于新闻报道。",
+      "imageLicenseUrl": "https://www.globenewswire.com/news-release/2026/12/15/3421485/0/en/amogy-to-pilot-ammonia-to-power-solution-in-singapore-supported-by-equinix-funding.html",
+      "founded": "2020 年",
+      "location": "美国纽约市布鲁克林区",
+      "customerType": "数据中心运营商，本次项目由 Equinix 提供资金支持",
+      "stage": "新加坡发电试点获得项目资助，目标于 2028 年运行",
+      "gap": "未披露本项目单独资助额、实测供电能力、商业采购合同或全生命周期排放数据。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-botsync-mixed-fleet-20261118",
+      "channel": "startup",
+      "occurredAt": "2026-11-18",
+      "displayDate": "2026-11-18",
+      "line": "资讯",
+      "source": "Botsync、新加坡南洋理工大学、DealStreetAsia、Robotics Daily",
+      "sourceUrl": "https://www.botsync.co/blog/weve-raised-us11-million-to-help-factories-run-as-one",
+      "locales": {
+        "zh": {
+          "title": "一箱料在两套设备之间停下来，Botsync 想接管这段等待",
+          "lead": "新加坡工业自动化公司 Botsync 披露新一轮 1100 万美元融资。它既卖自主移动机器人，也要替工厂协调现有的机械臂、输送线和管理系统。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一辆搬运车按时到站，旁边的机械臂却还在处理上一箱零件。车留在原地会挡住后车，先开走又可能让下一道工序缺料。对设备分几年采购、控制系统来自不同厂商的工厂，谁收到到站信号、谁有权改派任务，经常比单台设备跑得多快更值得追问。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "11 月 18 日，Botsync 联合创始人 Rahul Nambiar 公布，公司完成由 IvyCap Ventures 领投的 1100 万美元融资，参投方包括 Capital 2B 和 AppWorks。公司另将年初由 SGInnovate 领投的 A 轮追加融资列在本次之前。按其披露，累计融资已经超过 2000 万美元。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司把工作分成两部分。MAG 系列负责托举、牵引和输送等搬运任务，旗下不同设备承担不同负载，最高达 1.5 吨。SyncOS 则把移动机器人、机械臂、输送机和企业系统连接在一起。客户采购软件时，手上往往已有一批设备，因此能接入哪些控制器、调整工序是否需要原厂到场，直接影响改造报价。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司沿革和南洋理工大学校友资料都把团队的起点放在 2017 年，部分融资报道采用了 2019 年。核算其产品成熟度时，更有参考价值的是同一套调度软件在多个车间复用的记录。国内工厂可以用一班真实订单做试验，故意延迟一个接料位置，分别记录改派次数、等料时间和工人介入次数。即使总搬运量提高了，也要看故障恢复有没有拖慢换班。"
+            }
+          ],
+          "insight": "让两家设备商同时参加验收，留下一次从任务下发到异常恢复的完整记录。交接处的责任和响应时间比孤立的设备利用率更能说明改造价值。"
+        }
+      },
+      "image": "/images/cards/startup-botsync-mixed-fleet-20261118.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Soon_Lee_Bus_Park_and_Jurong_Industrial_Estate_aerial_view.jpg",
+      "imageCredit": "Calvin Teo 摄，2006 年 5 月 7 日新加坡顺利巴士停车场与远处的裕廊工业区，地区资料照。Wikimedia Commons，CC BY-SA 2.5，裁切转码沿用相同许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File%3ASoon_Lee_Bus_Park_and_Jurong_Industrial_Estate_aerial_view.jpg",
+      "founded": "2017 年（据公司沿革及南洋理工大学资料）",
+      "location": "新加坡",
+      "customerType": "在多品牌设备间转运物料的制造厂与配送中心",
+      "stage": "公布由 IvyCap Ventures 领投的 1100 万美元融资",
+      "gap": "缺少分厂商接入成本、同等任务量下的排队时长和故障恢复实测。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-circujar-food-jar-return-20261125",
+      "channel": "startup",
+      "occurredAt": "2026-11-25",
+      "displayDate": "2026-11-25",
+      "line": "资讯",
+      "source": "Circujar、德国联邦环境基金会（DBU）",
+      "sourceUrl": "https://wirmachenmehrweg.de/",
+      "locales": {
+        "zh": {
+          "title": "Circujar 食品周转罐进入德国千余家门店，空罐能在饮料瓶回收机退押金",
+          "lead": "德国超市里的饮料瓶回收机也能收食品罐。慕尼黑初创公司 Circujar 把不同品牌的空罐集中收回、清洗和调配，灌装厂按次付费。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一罐汤喝完，空玻璃罐该交给谁？在德国部分 EDEKA 门店，消费者可以把 Circujar 食品罐放进原有的押金瓶回收机，取回每罐 0.25 欧元的押金。超市不用为每家食品厂单独设一个回收点，罐子上的品牌也不决定它洗净后要送往哪一家工厂。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "11 月 25 日，慕尼黑公司 Circujar 公布了这套系统的使用规模。按公司统计，德国已有超过 20 家生产商和超过 1000 家门店参与。EDEKA Hartmann 用这套罐子装自有品牌的汤，Fairytale Foods 用来装坚果酱，AllerLiebe 除了灌装自家的果酱和酱汁，还替其他品牌代工。德国联邦环境基金会次日也确认，多家有机食品连锁店和部分 EDEKA 门店已有相关商品在售。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "成立于 2021 年的 Circujar 把玻璃罐做成 220 毫升和 440 毫升两种规格，两种罐共用一种周转箱。食品厂支付使用费和押金，照常灌装、贴标和发货。Circujar 通过自建平台衔接生产商与批发商的业务流程，负责从零售端收走空罐、安排清洗，再把干净的罐子送回生产端。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "回收机能识别罐子，顾客还得知道罐子可以退。联合创始人克里斯蒂安·菲尔斯迈尔向基金会介绍，不同门店的退还率从 55% 到 95% 不等，他认为店内提示方式影响很大。这组数据没有给出各门店的销量权重，不能直接推算全国平均退还率。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "德国联邦环境基金会为这个项目提供了 12.5 万欧元资助，项目期从 2026 年 5 月持续至 2028 年 4 月。公司正筹划在德国多地布置清洗设施，以缩短运送空罐的距离。"
+            }
+          ],
+          "insight": "国内果酱、菌菇酱企业试用周转罐时，可以先在同一配送圈内记录每百罐退回多少、清洗后有多少能再用、返程货车能带回多少空箱。这三笔账决定了每次灌装要分摊多少包装成本。"
+        }
+      },
+      "image": "/images/cards/startup-circujar-food-jar-return-20261125.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.dbu.de/app/uploads/dbu-media-2026-kiste-mehrweg-circujargmbh-1920x1280.jpg",
+      "imageCredit": "© Circujar GmbH，德国联邦环境基金会（DBU）新闻页提供的两种规格食品罐共用周转箱实拍，仅用于报道该基金会支持的项目。",
+      "imageLicenseUrl": "https://www.dbu.de/impressum-datenschutz/",
+      "founded": "2021 年",
+      "location": "德国慕尼黑",
+      "customerType": "食品灌装商、批发商和零售商，包括 AllerLiebe 和 EDEKA Hartmann",
+      "stage": "已商业运营，获德国联邦环境基金会绿色初创项目资助",
+      "gap": "公司尚未公布每次使用费、单罐平均周转次数及分地区清洗成本。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-circular-grain-tremi-dbu-20261201",
+      "channel": "startup",
+      "occurredAt": "2026-12-01",
+      "displayDate": "2026-12-01",
+      "line": "资讯",
+      "source": "德国联邦环境基金会、Cleanthinking、Tremi、Unternehmen24",
+      "sourceUrl": "https://www.dbu.de/news/wie-bierbrauen-zu-einem-nachhaltigen-pflanzendrink-beitraegt/",
+      "locales": {
+        "zh": {
+          "title": "把酿酒剩下的麦糟做成植物饮料，Circular grain 获约 12.5 万欧元资助",
+          "lead": "德国初创公司 Circular grain 用啤酒厂的麦糟生产 Tremi，已在慕尼黑部分超市销售。要让更多酒厂参与，团队还得把加工地点和出料时间安排在一起。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "啤酒厂把麦汁分出来之后，留下的湿麦糟通常就近卖给养殖户。德国格拉芬的创业公司 Circular grain 在这条供应链上增加了一道工序，先从麦糟里取出能做饮料的成分，余下的部分仍可用作饲料。12 月 1 日，德国联邦环境基金会公布对这家公司的资助，金额约为 12.5 万欧元。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "三位创始人看中的是酿酒大麦经过糖分提取后仍然保留的蛋白质。直接用麦糟做饮料，苦味是个难题。团队开发了一套过滤工艺，尽量去掉影响口感的苦味成分，同时保留营养物质。她们把做出来的植物饮料取名为 Tremi，面向在咖啡、麦片等日常食品中使用植物饮品的消费者。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司于 2025 年 9 月登记成立。品牌官网的门店查询页已经列出慕尼黑的 REWE Tadesse 和 REWE Pagoulatos 等销售点。消费者也能在品牌网店购买。门店名录可以确认零售渠道，但还看不出每家店每周卖出多少，或者顾客多久会再买一次。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "接下来影响成本的是湿麦糟离开酒厂后的去向。如果要存放较长时间或者运往较远的工厂，就得先做保藏处理。团队希望与附近的啤酒厂协调，趁原料新鲜时加工，省去干燥所需的加热费用。创始人表示已经与酒厂做过测试，尚未披露合作酒厂的名字和长期供货量。"
+            }
+          ],
+          "insight": "国内食品厂评估类似项目，可以先把附近酒厂每周出料的时刻和自己的排产表放在一起。两边错开半天，原本打算省掉的储存和运输费用就可能重新出现。"
+        }
+      },
+      "image": "/images/cards/startup-circular-grain-tremi-dbu-20261201.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://cache.pressmailing.net/thumbnail/story_hires/035834ed-90fe-47ee-b86f-9b709e9d2f7e/Pflanzendrink_tremi_%C2%A9tremi%20Foods.jpg.jpg",
+      "imageCredit": "© tremi Foods，摄影署名 Deutsche Bundesstiftung Umwelt。基金会经 Presseportal 发布的 Tremi 植物饮品资料照，仅用于新闻报道。",
+      "imageLicenseUrl": "https://www.presseportal.de/nutzungsbedingungen",
+      "founded": "2025 年 9 月 17 日注册",
+      "location": "德国巴伐利亚州格拉芬，位于慕尼黑附近",
+      "customerType": "植物饮品消费者及食品零售商，销售网点包括慕尼黑的 REWE Tadesse 等门店",
+      "stage": "已进入区域零售市场，获得德国联邦环境基金会项目资助",
+      "gap": "尚未披露单位麦糟的饮料产量、酒厂供货合同和各零售点的复购数据。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-enerkite-ek100-funding-20261214",
+      "channel": "startup",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "EnerKíte、FairsOnline、FunderNation、德国联邦议院公开企业文件",
+      "sourceUrl": "https://www.presseportal.de/pm/169412/6409452",
+      "locales": {
+        "zh": {
+          "title": "一只系着缆绳的硬翼能给工厂供多少电？EnerKíte 获股东承诺追加 200 万欧元",
+          "lead": "德国风能初创公司 EnerKíte 把发电机留在地面，让硬翼升到高空找风。老股东承诺按研发进度分期出资，下一步要验证原型机能否连续运行。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12 月 14 日，德国企业 EnerKíte 公布了高空风能项目的新一轮融资进展。公司披露，现有股东在 12 月初承诺追加 200 万欧元，未来两年要按双方约定的里程碑拨款。公司在融资平台 FunderNation 上为本轮设定的目标上限为 300 万欧元，股东承诺和平台筹资进度存在重叠，不能直接相加。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "让股东决定继续投入的，是今年 9 月在黑森州客户 Seipp & Kehl 场地进行的一次试飞。传统风机把叶片和发电机架在塔上，EnerKíte 则用缆绳把一副自动飞行的硬翼连接到地面站。硬翼可以改变飞行高度，在最高约 300 米的空中寻找合适的风，控制和发电设备都放在地面。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "现场连续飞行了七小时。公司将飞行数据代入模型，估算在每秒四至七米的风速下，若采用 EK100-10 机型，试验所涉及的三天里，每天发出的电量都能覆盖这家企业当日用电量的八成以上。这个比例来自推算，工厂并没有公布连续三天从设备实际获得的电量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队为首款商用机型 EK100 设定的额定功率为 100 千瓦。接下来，试点要从一次持续数小时的飞行延长到连续运行。工厂白天开机、夜间停产，或临时加班，都会改变用电曲线。即使全天发电总量接近用电量，厂里最忙的那几个小时仍可能需要从电网买电。"
+            }
+          ],
+          "insight": "国内园区评估此类设备时，可以向供应商要一份按小时对齐的发电和车间负荷记录，再把停飞、回收和维护时段标出来。这样才能算出有多少电真正替代了外购电。"
+        }
+      },
+      "image": "/images/cards/startup-enerkite-ek100-funding-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://cache.pressmailing.net/thumbnail/story_hires/e39f0ff7-bf2c-4c35-a63b-f03d5687f7e7/EnerKite-2026-07-02_5957Woelffing.jpg.jpg",
+      "imageCredit": "© EnerKíte GmbH，摄影 Frank Woelffing。公司通过 Presseportal 随本次融资公告提供的项目资料照，仅限新闻报道。",
+      "imageLicenseUrl": "https://www.presseportal.de/nutzungsbedingungen",
+      "founded": "2010 年 11 月",
+      "location": "德国勃兰登堡州埃伯斯瓦尔德",
+      "customerType": "希望自发自用电力的中小型工厂，首家试点客户为 Seipp & Kehl",
+      "stage": "原型机已在客户现场试飞，首套商用系统尚在开发",
+      "gap": "尚缺连续运行实测曲线、首套交付价格和分期资金到账记录。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-farmqa-cnh-fieldops-20261105",
+      "channel": "startup",
+      "occurredAt": "2026-11-05",
+      "displayDate": "2026-11-05",
+      "line": "资讯",
+      "source": "FarmQA、US Farm News、FarmQA 客户案例与创始人资料",
+      "sourceUrl": "https://farmqa.com/farmqa-and-cnh-collaborate-to-connect-agronomic-intelligence-with-equipment-execution/",
+      "locales": {
+        "zh": {
+          "title": "从巡田记录到农机驾驶室，FarmQA 接入凯斯纽荷兰的 FieldOps",
+          "lead": "美国农业软件公司 FarmQA 让农艺师在自己的软件里接收田块数据，再把作业处方送回农机平台。农场采用不同品牌的机具时，还得逐台确认能否执行。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一块田里，靠沟边的区域和坡上的区域可能需要不同的施肥量。农艺师能在电脑上把差别画出来，开车下地的人却要在驾驶室里找到对应的地块、文件和版本。两套软件之间如果只能靠人转存文件，一次临时修改就要重新传一遍。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "11 月 5 日，总部位于美国法戈的 FarmQA 宣布与凯斯纽荷兰工业集团旗下的农机业务开展合作。双方共同服务的用户可以将 FieldOps 平台里的田间数据传入 FarmQA。反过来，农艺师在 FarmQA 里制作的作业处方和建议也能传回 FieldOps，再送到凯斯、纽荷兰和斯太尔品牌农机的驾驶室。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "FarmQA 由霍华德·达尔在 2015 年创立。它把巡田、土壤取样、影像查看和作业建议放进同一套软件。公司此前公布的用户中包括农资服务商 Boyd’s Farm Supply。这次披露的是两套系统已经能够交换数据，双方没有公布这家服务商是否也启用了新接口。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "处方进了驾驶室，机具能否按图作业还有一道关。以分区施肥为例，拖拉机上的显示终端要读懂处方，后方施肥机还得能按指定位置改变用量。农业媒体 US Farm News 在报道这次合作时也提醒，混用不同品牌的农场需要核对具体设备的兼容性。双方尚未公布各型号的实测结果。"
+            }
+          ],
+          "insight": "国内农机服务队可以挑一块跨区作业的田，临出发前改一次处方，再让机手回传实际作业记录。对照修改时间和施用位置，就能看出旧版本有没有被误用。"
+        }
+      },
+      "image": "/images/cards/startup-farmqa-cnh-fieldops-20261105.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://ml.globenewswire.com/Resource/Download/79d42125-9552-4947-a3d7-e3a3f2560d8a?size=3",
+      "imageCredit": "FarmQA 供图，FarmQA 与 CNH FieldOps 合作公告配图，由 GlobeNewswire 随新闻稿提供，仅用于本次合作报道。",
+      "imageLicenseUrl": "https://www.globenewswire.com/de/news-release/2026/11/05/3396720/0/en/farmqa-and-cnh-collaborate-to-connect-agronomic-intelligence-with-equipment-execution.html",
+      "founded": "2015 年 12 月",
+      "location": "美国北达科他州法戈市",
+      "customerType": "农艺顾问、农资经销商和种植户，已有用户包括 Boyd’s Farm Supply",
+      "stage": "农业软件已商业化，新增农机平台双向数据对接",
+      "gap": "未披露按型号划分的兼容清单、接入客户数量或作业差错率。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-hakuou-autofork-series-a-20261216",
+      "channel": "startup",
+      "occurredAt": "2026-12-16",
+      "displayDate": "2026-12-16",
+      "line": "资讯",
+      "source": "Hakuou Robotics、投资方 Prologis、日本ロジテム仓库应用案例",
+      "sourceUrl": "https://hakuou.co.jp/2026/12/16/pressrelease20261216/",
+      "locales": {
+        "zh": {
+          "title": "Hakuou Robotics 获 6 亿日元 A 轮融资，自动叉车接上仓库原有货梯",
+          "lead": "在日本ロジテム所泽营业所，叉车把托盘送进货梯后就返回一楼起点。货物独自上三楼，原来守着电梯的员工可以同时验货。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "从一楼往三楼送一批货，最耽误叉车司机的环节之一是等货梯。日本物流企业日本ロジテム在所泽营业所调整了这段流程。仓库保留原有货梯，加装通信装置，让一楼的自动叉车 AutoFork 能和货梯交换信号。其他楼层的员工可以远程查看车辆状态，直接下达搬运指令。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "接到指令后，叉车先到货梯前扫描临时摆放的托盘，数清有几板货，识别每块托盘的位置和偏转角度，再将货物送进轿厢。装够指定数量，叉车就向货梯发送关门和运送信号，随后退回起点。这样，叉车留在一楼，员工可以趁搬运的间隙完成验货。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "据设备商 Hakuou Robotics 公布的客户案例，所泽现场每小时搬运的托盘从 10 个增至 12 个，整个场地的作业时间从 8 小时缩短到 7 小时。这两个数字反映了该仓库把验货与搬运并行安排后的结果。其他仓库能省下多少时间，还要看原先等梯占了多久，以及收货端能否及时清空轿厢。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12 月 16 日，总部位于东京的 Hakuou Robotics 宣布通过定向增发完成 6 亿日元 A 轮融资。JIC Venture Growth Investments 领投，老股东 Prologis 同日确认追加投资。公司成立于 2022 年 12 月，2025 年 8 月与 Logisnext 合作解决车体供应问题，同年 12 月开始供应步行式 AutoFork 量产机型。公司称首批产品约三个月售罄，未披露批量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "本轮资金将用于扩大供应规模、充实销售和现场部署团队，并推进载重一吨的前移式叉车研发。公司把这款新车的量产时间定在 2027 年，目前在多个物流和制造现场运行的是先期推出的步行式车型。"
+            }
+          ],
+          "insight": "国内多层仓库评估自动叉车时，可以把一趟搬运拆成取货、等梯、装梯和卸货四段分别计时。如果主要耗时在等梯，先核算货梯联动能释放多少工时，才好判断值得添置几台车。"
+        }
+      },
+      "image": "/images/cards/startup-hakuou-autofork-series-a-20261216.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/128340/43/128340-43-46bd87925e1623e85a269ff45255d490-3900x2925.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "株式会社ハクオウロボティクス供图，AutoFork 与货梯联动作业实拍，取自 2026 年 12 月 16 日 A 轮融资公告，经 PR TIMES 发布，仅用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2022 年 12 月",
+      "location": "日本东京都荒川区",
+      "customerType": "多层仓库运营商、第三方物流企业和制造工厂，已落地客户包括日本ロジテム",
+      "stage": "完成 A 轮股权融资，步行式自动叉车已量产交付",
+      "gap": "首批交付台数、货梯改造成本和所泽项目的投资回收期尚未披露。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-halter-cattle-series-f-20261215",
+      "channel": "startup",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Halter、Crunchbase News、Halter 创业历程",
+      "sourceUrl": "https://www.halterhq.com/news/halter-raises-series-f",
+      "locales": {
+        "zh": {
+          "title": "给牛群划一块新草场，Halter 靠太阳能项圈拿到 2.55 亿美元融资",
+          "lead": "新西兰农业科技企业 Halter 宣布完成 F 轮融资，投后估值 53 亿美元。牧场主可以在手机上调整放牧范围，牛佩戴的项圈会用声音和振动引导它们移动。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在美国内布拉斯加州海明福德，李·杰斯珀森一家养了约九百头牛。按他在 Halter 公告中的介绍，这座牧场从 2025 年 5 月开始使用智能项圈。过去要把牛群赶到指定地块，往往得安排人手或者调整围栏。如今，他能按草场利用情况安排牛群去哪里吃草。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12 月 15 日，开发这套系统的 Halter 宣布完成 2.55 亿美元 F 轮融资，投后估值达到 53 亿美元。创投机构 Blackbird 领投，ICONIQ 和 DST Global 作为新投资方加入。公司同期还安排了员工向投资人出售部分已归属股份的交易，这部分老股转让与新融资分开计算。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Halter 由克雷格·皮戈特于 2016 年创立。每头牛佩戴太阳能供电的项圈，牧场主在手机上划定活动边界，项圈通过声音和振动给牛提示。针对缺少通信基站的偏远牧场，公司今年还推出了能直接连接卫星的版本。应用端可以安排轮牧，也能跟踪牛群健康和繁殖情况。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按公司披露的口径，全球累计售出超过二百五十万个项圈，其中美国超过七十万个。单看最近一个季度，公司生产的项圈已经超过一百万个。产量和累计销量都不能直接当成仍在使用的设备数。新资金将用于开发动物健康和牧草管理工具，并在美国、新西兰和澳大利亚扩充一线服务团队。"
+            }
+          ],
+          "insight": "国内山地牧场试用虚拟围栏，可以按坡向和通信条件分区，分别记录赶牛工时、越界次数和找回脱落项圈的时间。节约的人工能不能覆盖持续服务费，要看完整放牧季的记录。"
+        }
+      },
+      "image": "/images/cards/startup-halter-cattle-series-f-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://cdn.prod.website-files.com/693759106134f1ff8dd54dab/6b1e22b5b5f6ffbc25f2919d_Halter_NextPaddock_4_blog_1920x1080.jpg",
+      "imageCredit": "Halter 供图，F 轮官方媒体包 Announcement Video & Images 中的 Halter_NextPaddock_4，使用公司融资公告刊载版本，仅用于本次新闻报道。",
+      "imageLicenseUrl": "https://www.globenewswire.com/news-release/2026/12/15/3421815/0/en/halter-at-5-3b-raises-us-255m-to-build-more-of-what-ranchers-ask-for.html",
+      "founded": "2016 年",
+      "location": "新西兰奥克兰",
+      "customerType": "放牧型肉牛场和奶牛场，包括美国内布拉斯加州 Jespersen 家族牧场",
+      "stage": "F 轮融资完成，智能项圈已规模销售",
+      "gap": "尚未公布活跃项圈数、客户续费率及不同地形下的独立使用成本。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-leacron-leafnow-rice-20261207",
+      "channel": "startup",
+      "occurredAt": "2026-12-07",
+      "displayDate": "2026-12-07",
+      "line": "资讯",
+      "source": "Leacron、日本农业协同组合新闻、家电 Watch",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000012.000178950.html",
+      "locales": {
+        "zh": {
+          "title": "夹住稻叶五秒读出叶色，Leacron 公布三县约 3400 个测点的试验进展",
+          "lead": "日本初创公司 Leacron 将夹式叶色仪接上手机，给每次读数标注时间和位置。它能帮稻农比较不同田块的长势，具体追肥量仍需参考当地标准。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "决定施不施穗肥时，两个人站在同一块稻田里，可能对叶子够不够绿有不同看法。日本东京科学大学衍生企业 Leacron 在 12 月 7 日宣布开发出夹式叶色测量设备 LeafNow。公司披露，新潟、神奈川和群马三县的研究机构与试验田已经用原型机采集了约 3400 个测点的数据。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "测量时，农户用夹子夹住稻叶，按住按钮五秒。设备在这一段时间内连续采集十个点，剔除异常值后取平均。配套应用会在手机上显示反映叶色深浅的 SPAD 值，也能把数字读出来。操作者的双手还在拨叶子时，可以先听结果，结束后再查看记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "每条数据都会带上测量时间和位置，还能导出为电子表格。农技人员回到办公室后可以按田块归档，第二年再查同一时期的记录。不过，取哪一片叶子、用什么数值作参照，都跟品种和当地栽培标准有关。屏幕上的读数不能直接换算成每亩要施多少肥。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家成立于 2025 年的公司计划在 2027 年 2 月开售，预计起价为 1.98 万日元，最终日期还取决于量产进度。设备通过手机的 USB-C 接口供电。团队目前验证的是水稻，小麦和果蔬还处于准备采集数据的阶段。量产设备的详细测量报告也要等后续公布。"
+            }
+          ],
+          "insight": "国内合作社试用时，可以让几名农技员在同一田块按统一叶位各测一遍，再与现有仪器对照。先弄清换人、换机带来的差异，跨季节比较才有意义。"
+        }
+      },
+      "image": "/images/cards/startup-leacron-leafnow-rice-20261207.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/178950/12/178950-12-57c04510867807361fdf44148478c134-2933x1650.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "株式会社 Leacron 供图，LeafNow 开发公告首图，2026 年 12 月 7 日经 PR TIMES 发布，仅用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2025 年 1 月 30 日",
+      "location": "日本东京都涩谷区",
+      "customerType": "稻农、农技指导人员及试验田研究人员，原型由三县研究机构和试验田试用",
+      "stage": "原型机已在稻田试验，尚未正式发售",
+      "gap": "尚无量产机与标准仪器的对照误差、付费订单或跨作物验证结果。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-melt-knoxlabs-contactglove3-pro-20261202",
+      "channel": "startup",
+      "occurredAt": "2026-12-02",
+      "displayDate": "2026-12-02",
+      "line": "资讯",
+      "source": "Melt Interface Technologies、Knoxlabs、Melt 更名公告",
+      "sourceUrl": "https://melt-interface-technologies.com/news/522/",
+      "locales": {
+        "zh": {
+          "title": "Melt 的数据手套在美国开放预订，机器人团队可以就近找人做适配",
+          "lead": "日本初创公司 Melt 与美国经销商 Knoxlabs 签约，将采集五指动作的 ContactGlove3 Pro 引入其销售渠道。经销商计划把手套与机械手、动作捕捉设备配套。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "用机械手捏起一枚薄垫片，食指和拇指什么时候靠拢、接触时各朝哪个方向，都会影响示范动作能否复现。日本公司 Melt Interface Technologies 开发的数据手套 ContactGlove3 Pro 在五个指尖都装了测量线圈，用电磁场追踪每个指尖的位置和朝向。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "当地时间 12 月 1 日，美国加州经销商 Knoxlabs 公布了与 Melt 的合作。次日，Melt 在东京发布日文公告，确认双方已经签下美国市场的非独家销售代理协议。Knoxlabs 已接受四个尺码的预订，预计 2027 年 1 月下旬开始发货，具体日期仍要看供货分配和最终发运确认。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Melt 成立于 2021 年，原名 Diver-X，今年 7 月更名。它为开发者提供了两种常用编程语言的工具包，还支持机器人软件框架 ROS 2。团队可以用手套遥控机器人，也可以先记录人的手部动作，留作后续模仿学习的示范数据。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对实验室来说，拿到手套后还有一段适配工作。人手的关节分布和机械手不同，采集到的指尖位置要转成具体设备能执行的动作。Knoxlabs 表示，计划根据客户需要，把手套与兼容的机械手、动作捕捉和触觉设备组合起来。此次双方确认的商业进展是本地经销渠道已经开放，尚未披露终端客户名单或实际交付数量。"
+            }
+          ],
+          "insight": "国内团队验收数据手套时，可以让同一位操作员连续完成捏取、转动和松开，再换一只机械手回放。记录每次换设备需要重新标定的时间，比单看指尖定位精度更容易估算部署成本。"
+        }
+      },
+      "image": "/images/cards/startup-melt-knoxlabs-contactglove3-pro-20261202.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/79431/28/79431-28-629ce4ff7068ee6928891ea3bd0795bf-2400x1260.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "Melt Interface Technologies 株式会社供图，ContactGlove3 Pro 美国经销合作公告配图，经 PR TIMES 发布，仅用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2021 年 3 月",
+      "location": "日本东京都千代田区",
+      "customerType": "机器人开发企业和研究实验室，美国签约经销商为 Knoxlabs",
+      "stage": "已签署美国非独家经销协议，当地渠道接受预订",
+      "gap": "没有公开美国终端订单、到货记录或跨机械手适配的独立测试结果。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-naturenix-bangkok-series-a-20261120",
+      "channel": "startup",
+      "occurredAt": "2026-11-20",
+      "displayDate": "2026-11-20",
+      "line": "资讯",
+      "source": "naturenix、投资方 Ignysia、naturenix 曼谷业务资料",
+      "sourceUrl": "https://www.naturenix.co.jp/news/?id=20261119043901_032888",
+      "locales": {
+        "zh": {
+          "title": "曼谷骑手按月租电池，naturenix 完成 A 轮增资推进快充站量产",
+          "lead": "岛根大学衍生企业 naturenix 公布，成立以来累计融资约 4.8 亿日元。公司要把曼谷的电池订阅试点推向商业运营，同时完善电池包和充电站的量产设计。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在曼谷跑配送的骑手，买电动摩托车时要算一次电池成本，每次停下来补电还要算少接几单。日本电池企业 naturenix 尝试把这两笔账放在一起处理。骑手按月使用电池服务，补能时把电池留在车上，通过配套设备充电。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "11 月 20 日，naturenix 宣布以向特定投资者增发股份的方式完成 A 轮融资。公司在公告正文中写明，约 4.8 亿日元是从创立至今的累计筹资额。此次由 Value Chain Innovation Fund 领投，丰田铁工和日本能源企业 Ignysia 等参与。Ignysia 也在当天单独确认成为新股东。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司披露的曼谷付费试验涉及二十辆车和五处充电点。项目具备最多支持一百辆车的条件，实际参加试验的规模仍是前一个数字。团队计划把这轮资金用于增加当地运营所需的设备，推进电池包、充电站的量产设计和质量保证工作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项服务要把一部分原先由车主承担的成本移到运营方账上。电池要提前购置，充电点也要先铺设。即使按企业提出的目标把一次充电缩短到三分钟，骑手去站点的路程和到站后排队的时间仍会影响接单。公司还没有披露五处站点各自每天服务多少辆车，或者试用期过后有多少人继续付费。"
+            }
+          ],
+          "insight": "国内企业在东南亚试运营时，可以把骑手偏离原配送路线的时间也计入补能成本。把高峰期排队时间和每站续费人数放在一起看，才能判断先加充电设备还是另选站址。"
+        }
+      },
+      "image": "/images/cards/startup-naturenix-bangkok-series-a-20261120.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/180201/5/180201-5-3fb4458368165443d66aeba11710d165-1280x720.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C75&width=1950",
+      "imageCredit": "株式会社 naturenix 供图，2026 年 11 月 20 日 A 轮融资公告配图，经 PR TIMES 发布，仅用于本次融资报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2015 年 5 月",
+      "location": "日本东京都千代田区",
+      "customerType": "曼谷配送和摩托车出租行业的骑手，以及采购储能设备的企业",
+      "stage": "已完成 A 轮增资，曼谷电动摩托车电池服务处于付费试点阶段",
+      "gap": "本轮单独融资金额、每站利用率和骑手续费率未披露。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-nook-fukudasu-seed-20261215",
+      "channel": "startup",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "nook、Genesia Ventures、创业手帐",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000004.000140930.html",
+      "locales": {
+        "zh": {
+          "title": "二手店验货时顺手拍段视频，nook 获约 1 亿日元融资",
+          "lead": "东京初创公司 nook 把估价、量尺寸和写商品介绍接到门店验货环节。领投方确认参与种子轮，融资总额还包括两家金融机构的贷款。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一件旧外套收进店后，店员要看领标、找磨损、估收购价。要放到网上卖，又得拍照、量衣长、写清楚袖口哪里起了毛。对售价不高的衣服来说，第二遍整理花掉的工时，可能就让这笔线上生意失去吸引力。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12 月 15 日，东京二手零售技术公司 nook 宣布推出面向回收商的「フクダスAI」，同时披露约一亿日元的资金筹措结果。创投机构 Genesia Ventures 在同日公告中确认，旗下第四号基金领投了这家公司的种子轮。总金额还包含瑞穗银行和日本政策金融公库提供的贷款，公告没有分别列出股权和借款金额。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家成立于 2023 年的公司把摄像头架在收购柜台或商品整理区。店员按原有流程翻看衣物，系统从录像里提取整体外观、标签、破损和局部特征，再参考外部行情与门店自己的成交记录给出估价建议。收购后，同一批资料还能用来生成销售图片、估算尺寸、标注属性和撰写商品描述。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "二手店里的一件旧衣通常只有一件库存。顾客从货架上买走它，网店就得及时撤下。nook 把门店与电商库存同步也放进这套系统，方便商家把衣物留在店里陈列。公司仍在招募首批合作企业验证效果，尚未公布付费门店名单，也没有披露漏记瑕疵或重复售出的比例。"
+            }
+          ],
+          "insight": "国内二手商家试用时，可以从低客单价商品中抽一批，计入复核尺寸、修正描述和处理退货的时间，再比较每件成交商品耗费的总工时。"
+        }
+      },
+      "image": "/images/cards/startup-nook-fukudasu-seed-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/140930/4/140930-4-a0e9eac613a0cd2eab82b4078a2c0acd-600x600.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85&width=1950",
+      "imageCredit": "nook 株式会社供图，代表董事熊澤龍生肖像，取自公司经 PR TIMES 发布的本次融资公告，仅用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2023 年 9 月",
+      "location": "日本东京都涩谷区",
+      "customerType": "经营实体门店和电商渠道的二手商品回收商，首批试用企业正在招募",
+      "stage": "种子轮股权融资及贷款已披露，门店系统开始招募试用方",
+      "gap": "未披露债权和股权拆分、付费门店数量以及独立实测结果。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-orbit-fab-daedalus-grasp-20261203",
+      "channel": "startup",
+      "occurredAt": "2026-12-03",
+      "displayDate": "2026-12-03",
+      "line": "资讯",
+      "source": "Orbit Fab、英国研究与创新署（UKRI）、Astroscale 美国公司",
+      "sourceUrl": "https://www.orbitfab.com/news/orbit-fab-wins-esa-backing-to-ready-its-grasp-refuelling-system-for-space/",
+      "locales": {
+        "zh": {
+          "title": "Orbit Fab 获欧洲航天局支持，给通信卫星补充推进剂还差哪一步？",
+          "lead": "卫星上有了加注口，服务飞行器还得能与它接合。Orbit Fab 英国团队获选进入欧洲航天局支持计划，将验证两端设备能否在地球静止轨道的环境下配合工作。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一颗通信卫星的转发器还能工作，维持轨道位置所需的推进剂却快用完了。运营商如果想让它继续服役，除了找到能把补给送上去的服务商，还要确认卫星出厂时留下的接口能和几年后抵达的设备接得上。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12 月 3 日，欧洲航天局英国 Phi-Lab 计划在第 22 届阿普尔顿空间会议上公布了新一批入选企业。美国初创公司 Orbit Fab 的英国子公司凭借 Daedalus 项目入选。公司披露的项目总值为 224,847 欧元。英国研究与创新署公布的口径是两家入选企业各获近 19 万英镑支持，其中另一家开发海事数据应用。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次要验证的是服务飞行器一侧的设备。Orbit Fab 已有一种叫 RAFTI 的加注接口，装在接受补给的航天器上。英国团队研发的 GRASP 则装在主动靠近的一方，负责抓取和对接。团队计划与合作机构开展环境试验，并分别检查对接和推进剂转移功能。公司把地球静止轨道上的通信卫星列为目标市场，尚未公布这套系统完成在轨加注的记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项业务已经有买方。早在 2022 年，卫星服务商 Astroscale 的美国公司就公布了与 Orbit Fab 签订的供给协议，约定为旗下 LEXI 服务飞行器提供最多 1,000 公斤氙推进剂。这个上限对应整支机队，实际交付量和交付时间不能从合同上限推算。此次英国项目的经费也与那笔采购分开计算。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Orbit Fab 于 2018 年成立，总部位于美国科罗拉多州拉斐特市。承担这次研发的团队设在英国哈韦尔。对准备采购新卫星的运营商来说，预留接口的决定要在发射前作出，能否用上补给服务却可能要等到多年之后才能验证。"
+            }
+          ],
+          "insight": "评估卫星延寿业务时，值得把装有兼容接口的在轨卫星数量、服务端完成对接的记录和客户实际接收的推进剂数量分开看。三项数据分别回答有多少潜在客户、技术能否兑现，以及服务能否形成收入。"
+        }
+      },
+      "image": "/images/cards/startup-orbit-fab-daedalus-grasp-20261203.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.orbitfab.com/wp-content/uploads/Camille_540x720.jpg",
+      "imageCredit": "© Orbit Fab，官方媒体资料包提供的手持 RAFTI 加注接口实拍。图为接受补给一侧的接口，非 GRASP 在轨测试画面。",
+      "imageLicenseUrl": "https://www.orbitfab.com/mediakit/",
+      "founded": "2018 年",
+      "location": "美国科罗拉多州拉斐特市，项目由英国牛津郡哈韦尔子公司承担",
+      "customerType": "卫星运营商和在轨服务商，已签约客户包括 Astroscale 美国公司",
+      "stage": "已签署在轨供给协议，GRASP 系统进入设计迭代与测试准备阶段",
+      "gap": "尚未披露 GRASP 首次在轨服务日期、单次报价及上述供给协议的实际交付量。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-polipoli-policy-ai-series-b-20261208",
+      "channel": "startup",
+      "occurredAt": "2026-12-08",
+      "displayDate": "2026-12-08",
+      "line": "资讯",
+      "source": "PoliPoli、Z Venture Capital、日本经济产业省",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000393.000032735.html",
+      "locales": {
+        "zh": {
+          "title": "PoliPoli 获约 10.5 亿日元融资，想把居民意见和政策文件放在一起查",
+          "lead": "日本政策软件公司 PoliPoli 将加强人工智能分析工具开发，帮助公共部门整理意见，也让企业追踪规则变化。本轮约三分之一的资金来自债务融资安排。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "学生想创办一家解决社会问题的企业，最容易在哪一步遇到困难？日本经济产业省曾把这个问题放到 PoliPoli Gov 上，向公众征集创业的契机、障碍和解决办法。对承办人员来说，收集到的回答还要和相关制度、讨论记录逐项核对，才能判断哪些问题已经有政策回应。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12 月 8 日，运营这一平台的东京初创公司 PoliPoli 宣布完成约 10.5 亿日元的 B 轮融资。东京大学相关创投机构 UTEC 和 Z Venture Capital 是主要投资方，后者也单独披露了这笔投资。约七亿日元来自股权融资，另有约三亿五千万日元属于债务融资安排，其中包含授信额度，不能把全部金额当成已提取的贷款。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家成立于 2018 年的企业已经运营面向公众和行政机构的意见平台，也向企业提供政策研究服务。团队计划把分散在政策文件、审议会议和居民反馈里的资料整理起来，让人工智能辅助分析。地方政府可以据此梳理居民需求、准备预算，企业则能追踪可能影响新业务的制度变化。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司还把印度尼西亚、马来西亚和越南列为重点市场。此前团队与日本经济产业省和日本贸易振兴机构等合作举办过日本与东盟企业领导人峰会。会议合作给团队提供了接触当地机构的机会，这次融资公告尚未列出上述三个市场已签约的软件客户或合同金额。"
+            }
+          ],
+          "insight": "面向东南亚的企业如果采购政策检索工具，可以选一条曾经多次修订的规定做测试，看系统能否分别列出公众意见、讨论稿和现行条文，并给出每一版的原始出处。"
+        }
+      },
+      "image": "/images/cards/startup-polipoli-policy-ai-series-b-20261208.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/32735/393/32735-393-4d824297f3af57931c472d0629c3b8d1-2048x1639.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "株式会社 PoliPoli 供图，代表董事兼首席执行官伊藤和真，取自 B 轮融资公告，经 PR TIMES 发布，仅用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2018 年 2 月",
+      "location": "日本东京都千代田区",
+      "customerType": "政府部门、地方自治体及企业政策研究团队，日本经济产业省曾使用其意见征集服务",
+      "stage": "平台已投入使用，B 轮融资披露，人工智能分析工具继续开发",
+      "gap": "未披露东南亚付费客户数量、授信实际提款金额或新工具的独立准确率评估。",
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "startup-rlwrld-dexbench-seoul-20261109",
+      "channel": "startup",
+      "occurredAt": "2026-11-09",
+      "displayDate": "2026-11-09",
+      "line": "资讯",
+      "source": "RLWRLD、英伟达技术博客与首尔活动资料、TechCrunch",
+      "sourceUrl": "https://www.rlwrld.ai/en/news/117",
+      "locales": {
+        "zh": {
+          "title": "换个杯子还能倒准水吗？RLWRLD 在首尔展示机械手的 15 道考题",
+          "lead": "RLWRLD 把货架取放、装配和餐饮服务放进同一套仿真评测。英伟达披露，多家机器人开发企业已提前试用这套名为 DexBench 的工具。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "机械手可以在固定位置拿起杯子，把水倒进另一只杯子。换个杯型、改一下摆放位置，或者让杯子变重，原先练熟的动作还能不能用？机器人基础模型公司 RLWRLD 把这些变化拆开，分别考察机械手处理陌生物体、不同物理条件和空间布局的能力。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "11 月 9 日，RLWRLD 在英伟达首尔人工智能活动上展示了 DexBench 的核心功能和研发进度。双方合作开发的这套评测覆盖零售、物流、装配和酒店餐饮四种环境，总共设置了十五项任务。除了从货架上取放商品，还要从带轮笼车里卸货、插接连接器、拧螺丝、叠盘子和倾倒液体。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这些任务在模拟环境中运行。团队参照实际商品和工业设备的规格建立虚拟物体，用英伟达的 Isaac Lab Arena 组织测试，并通过 Newton 物理引擎模拟物体间的接触。开发人员可以保留同一项任务，只改变其中一个条件，观察失误集中出现在哪个环节。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家创立于 2024 年的公司已让外部团队参与验证。英伟达在技术文章中点名，Genesis AI 和 mimic robotics 正通过早期访问渠道评估这套工具。RLWRLD 在首尔披露的后续工作还包括开放训练数据、基准模型和成绩榜。现阶段试用记录能证明开发者已经接触这套测试，尚不能据此推算真实仓库里每小时能处理多少件货。"
+            }
+          ],
+          "insight": "国内集成商可以把客户经常更换的包装和货架布局留作验收样本。先记录仿真里最容易失手的组合，再拿同样的实物复测，更容易判断哪里还需要人工接管。"
+        }
+      },
+      "image": "/images/cards/startup-rlwrld-dexbench-seoul-20261109.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/183256/8/183256-8-96b69af5fc509bac3bc9b534df716090-3000x2250.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+      "imageCredit": "RLWRLD 日本法人リアルワールド株式会社供图，2026 年 11 月 9 日首尔活动 DexBench 介绍现场，经 PR TIMES 发布，仅用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2024 年",
+      "location": "美国加利福尼亚州旧金山总部，在韩国首尔和日本东京设有团队",
+      "customerType": "机器人开发商与工业自动化团队，早期评测方包括 Genesis AI 和 mimic robotics",
+      "stage": "研发验证阶段，已向部分合作方开放试用",
+      "gap": "没有披露试用方的横向成绩、实际产线节拍和付费合同。",
+      "admittedOn": "2026-12-17"
+    },
+    {
       "id": "intel-ams-layer-zero-iss-tools-20261215",
       "channel": "intel",
       "kind": "headline",
@@ -27366,6 +30510,1341 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-dji-agras-mg-1s-20161124",
+      "name": "飞过起伏的稻田，大疆MG-1S为什么要朝三个方向看？",
+      "gist": "沿着同一条水平线飞，离稻穗的距离却一直在变。三部雷达分工，让飞机有时间跟上坡面的起伏。",
+      "source": "大疆创新、中国农业新闻网、华南农业大学学报",
+      "sourceUrl": "https://www.dji.com/cn/newsroom/news/mg-1s",
+      "occurredAt": "2016-11-24",
+      "image": "/images/cards/classic-dji-agras-mg-1s-20161124.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "农业机械",
+      "state": null,
+      "risk": "雷达仿地与田间实测是不同环节，单项试验不能代表所有地块。",
+      "gap": "日期为北京发布日，配图为2017年实物照片，非发布现场。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3_%2839570188311%29.jpg",
+      "imageCredit": "contri，IMAG0133，2017年12月20日，Flickr / Wikimedia Commons，CC BY-SA 2.0，封面转码沿用原许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3_(39570188311).jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "大疆 MG-1S · 农田仿地飞行",
+        "opening": "让无人机保持高度，先得说清楚跟哪里比。站在田埂上看，远处一片稻子几乎是平的。换到稻穗上方，连一段缓坡都算得上大起伏。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "同一块田有两种高度",
+            "body": "2016年11月24日，大疆在北京发布农业植保机MG-1S。想象一架飞机沿水平线飞过一片缓坡，田里的水稻又恰好一段高、一段矮。哪怕机身离起飞点的高度一点没变，它和稻穗之间的空隙也会忽大忽小。飞手真正关心的，是后面这个距离。",
+            "facts": [
+              {
+                "label": "发布地点",
+                "value": "北京"
+              },
+              {
+                "label": "发布日",
+                "value": "2016年11月24日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "往返飞行，哪一头朝前",
+            "body": "机腹下的雷达能看见正下方的作物，可等到坡面已经到了脚下才发现变化，留给飞机调整的时间就短了。MG-1S在机身前后又各装了一部斜着看的毫米波雷达。来回飞时，两边轮流探看前方，再结合下方的读数，让飞行高度随地形起伏。",
+            "facts": [
+              {
+                "label": "雷达布局",
+                "value": "前斜视、后斜视和下视"
+              },
+              {
+                "label": "飞控系统",
+                "value": "A3"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "第二个飞手接班",
+            "body": "遥控器配有一块五点五英寸的高亮屏，内置卫星定位模块。飞手能在上面标出田界和障碍物，也能修改机器排出的路线。规划文件可以分享给同队的人，管理平台还会显示各架飞机的进度。换人接班时，上一趟飞到哪里，终于有了可以交接的记录。",
+            "facts": [
+              {
+                "label": "显示屏",
+                "value": "5.5英寸"
+              },
+              {
+                "label": "协作方式",
+                "value": "共享田块规划文件"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "屏幕上的线还差一份地面证据",
+            "body": "当年的高精度定位系统需要另选配件。即使知道飞机走过哪里，也没法只凭航迹判断作业效果。2019年《华南农业大学学报》刊登的一项水稻田间研究把MG-1S和一架单旋翼机放在一起比较，研究人员还要到田里分点取样。今天看作业报告时，航迹回答了飞机去过哪里，地面的样本才能告诉人们庄稼实际接收了什么。",
+            "facts": [
+              {
+                "label": "高精度定位",
+                "value": "RTK为选配"
+              },
+              {
+                "label": "田间对照机型",
+                "value": "HY-B-15L"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-falkirk-wheel-2002",
+      "name": "福尔柯克轮一头进了船，另一头为何不用加砝码？",
+      "gist": "苏格兰两条运河之间，一对盛水的船厢轮流升降。船开进去时，恰好有同样重量的水退了出去。",
+      "source": "英国土木工程师学会、设计事务所 RMJM",
+      "sourceUrl": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/falkirk-wheel",
+      "occurredAt": "2002",
+      "image": "/images/cards/classic-falkirk-wheel-2002.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "运河机械",
+      "state": null,
+      "risk": "旋转用电量取设计方数据，不含整段航道运行用电。",
+      "gap": "年份为升船机建成年。封面拍于2017年。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Falkirk_Wheel_%2840080810034%29.jpg",
+      "imageCredit": "Mike McBey，Falkirk Wheel，Wikimedia Commons，CC BY 2.0，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Falkirk_Wheel_(40080810034).jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "福尔柯克轮 · 旋转升船机",
+        "opening": "想象一架竖起来的跷跷板，两头各端着一盆水。下面那盆突然驶进一艘游船，电机要多使多少劲才能把它举起来？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "旧航线上的十一级台阶",
+            "body": "从苏格兰的福斯和克莱德运河驶往联合运河，船长过去得挨个过十一道船闸。每到一处，船都要等闸室水位变到另一侧的高度才能继续走。走完这段阶梯几乎要耗掉一整天。一九三三年，旧船闸被拆除了。",
+            "facts": [
+              {
+                "label": "旧线船闸",
+                "value": "11 道"
+              },
+              {
+                "label": "拆除年份",
+                "value": "1933 年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先给水留一条退路",
+            "body": "二〇〇二年建成的福尔柯克轮把船连水一起举升。看下方的船厢，船驶入时，入口还通着外面的水池。漂浮的船排开的水恰好和船一样重。只要水位保持不变，船厢接进一艘船，同时也送走了等重的水。",
+            "facts": [
+              {
+                "label": "船厢数量",
+                "value": "2 个"
+              },
+              {
+                "label": "平衡条件",
+                "value": "进船前后水位相同"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "电机还要做什么",
+            "body": "上面的船厢可以只装水，下面的船厢可以有船，两端依旧能配平。转起来时，一边下落释放的能量帮另一边爬升。电机仍要带动轮体起步，克服转动时的摩擦。设计方给出的单次旋转用电量约为一点五度。",
+            "facts": [
+              {
+                "label": "旋转耗电",
+                "value": "约 1.5 千瓦时"
+              },
+              {
+                "label": "升降方式",
+                "value": "两厢反向升降"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "出了轮子还得过闸",
+            "body": "今天从低处往上走，船用约十分钟就能升高二十四米，驶上架在空中的渡槽。可联合运河还要再高十一米。船离开渡槽，穿过一百六十八米长的隧道后，还得靠两道船闸爬完最后一段。沿着航线走一趟，就能看清新旧两种机械怎样分担高差。",
+            "facts": [
+              {
+                "label": "轮体提升高度",
+                "value": "24 米"
+              },
+              {
+                "label": "上游衔接",
+                "value": "另有两道船闸"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-hatteras-lighthouse-rails-1999",
+      "name": "给砖灯塔装上滚轮，每次只走一米半",
+      "gist": "海岸线步步逼近，工程队要把整座塔从松木地基上接过来。搬家最难的一步，发生在灯塔还没有向前移动的时候。",
+      "source": "美国国家公园管理局、美国土木工程师学会",
+      "sourceUrl": "https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm",
+      "occurredAt": "1999",
+      "image": "/images/cards/classic-hatteras-lighthouse-rails-1999.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "建筑移位",
+      "state": null,
+      "risk": "路线长度与垂直海岸线的距离不同，公制数值为近似换算。",
+      "gap": "年份为整体迁移工程实施年，起运、落座和恢复导航时间各异。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/caha/learn/historyculture/images/14450766454_571aea06e1_c.jpg",
+      "imageCredit": "NPS Photo，美国国家公园管理局，Moving Cape Hatteras Lighthouse，公有领域。",
+      "imageLicenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "line": "精选",
+      "story": {
+        "brandLine": "哈特拉斯角灯塔 · 建筑移位",
+        "opening": "给一座砖塔换地基，旧底座拆开一半的时候，剩下的重量压在哪里？1999年，美国北卡罗来纳州海边的一支工程队必须把这件事算清楚。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "松木下面的沙在流失",
+            "body": "1870年落成时，哈特拉斯角灯塔离海约457米。百年后，这段距离只剩约37米。塔底的黄松木浸在淡水里，垫在密实的沙层上，承托着砖石基础。要让这套基础继续工作，既得有水浸着木料，也得有足够的沙留在木料周围。",
+            "facts": [
+              {
+                "label": "落成时离海",
+                "value": "1500英尺"
+              },
+              {
+                "label": "1970年离海",
+                "value": "120英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先向上走一段",
+            "body": "工人分段拆除旧基础，用临时支撑接住塔身，在松木层上铺设钢梁。横梁和主梁逐步就位，临时构件才能依次退出。藏在主梁里的液压千斤顶每顶起一段，就用橡木垫实，再接着顶，直到塔底腾出约1.8米的空间装入滚轮和轨道梁。",
+            "facts": [
+              {
+                "label": "顶升高度",
+                "value": "6英尺"
+              },
+              {
+                "label": "垫木",
+                "value": "橡木"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "让六十个传感器盯住砖墙",
+            "body": "6月17日，灯塔开始向西南移动。推进装置夹住钢轨，把承托塔身的框架每次往前拉约1.5米。三组液压系统负责维持对齐，六十个自动传感器跟踪载荷转移、倾斜、振动和塔身直径的变化，塔顶的气象站还在记录风速和温度。",
+            "facts": [
+              {
+                "label": "单次行程",
+                "value": "5英尺"
+              },
+              {
+                "label": "传感器",
+                "value": "60个"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "搬完还要把灯点亮",
+            "body": "走完约884米，灯塔于7月9日落在新的钢筋混凝土和砖石基础上。先行搬走的守塔人住宅等建筑仍和塔保持原来的相对位置。直到11月13日，灯塔才恢复导航。今天评估一座在用建筑能否迁移，停用时间也得算到它重新提供服务的那一天。",
+            "facts": [
+              {
+                "label": "迁移路线",
+                "value": "2900英尺"
+              },
+              {
+                "label": "恢复导航",
+                "value": "1999年11月13日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-joides-418a-1985",
+      "name": "隔了八年，钻探船怎样找回近五千米水下的一个小孔？",
+      "gist": "海底留下的金属锥帮钻杆对准入口。真正进了孔，船上的人还得弄清里面有没有堵。",
+      "source": "大洋钻探计划档案、得克萨斯农工大学、美国国家科学院出版社",
+      "sourceUrl": "https://www.odplegacy.org/outreach/press_releases/leg102b.html",
+      "occurredAt": "1985",
+      "image": "/images/cards/classic-joides-418a-1985.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "海洋钻探",
+      "state": null,
+      "risk": "海水深度与钻孔进入海床的深度分开计算。",
+      "gap": "年份指第102航次重返418A孔。封面为同船后来停靠智利蓬塔阿雷纳斯的照片。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Picture1_0.png",
+      "imageCredit": "Dale Griffin 摄，美国地质调查局，JOIDES Resolution，公有领域。",
+      "imageLicenseUrl": "https://www.usgs.gov/media/images/joides-resolution",
+      "line": "精选",
+      "story": {
+        "brandLine": "决心号 · 深海钻孔重入",
+        "opening": "在陆地上找到一口旧井，顺着井沿就能往里放仪器。要是井口藏在几千米深的海水下面，脚下的船还在随浪起伏呢？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "八年前留下的入口",
+            "body": "1985年3月19日，科学钻探船“决心号”离开迈阿密，驶向波多黎各以北约360海里的418A孔。这里的海水深度超过三英里。早先的钻探已经穿过沉积层，进入了海洋地壳。沿原孔放下测量仪器，就能直接研究深处岩层的性质。",
+            "facts": [
+              {
+                "label": "航次",
+                "value": "第102航次"
+              },
+              {
+                "label": "目标孔",
+                "value": "418A"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "船要同时对付两种运动",
+            "body": "风和海流会把船横着推走，波浪又会把船上下抬动。船上十二台推进器听从计算机调度，帮助船守住海面上的位置。钻杆从船底贯通的开口伸入水下，升沉补偿装置则尽量减少船身起伏传到钻杆上的影响。",
+            "facts": [
+              {
+                "label": "定位装置",
+                "value": "12台推进器"
+              },
+              {
+                "label": "船底开口宽度",
+                "value": "约7米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "给钻杆留一只漏斗",
+            "body": "卫星导航帮船回到原来的海域，最后一段要靠声呐来找。前人已经在海床上安放了一个金属锥，宽口朝上，给钻杆留出比钻孔本身更大的入口。这样一来，即便深孔施工中途要把整串钻杆提回船上换钻头，换完也有路可循。",
+            "facts": [
+              {
+                "label": "水下定位",
+                "value": "声呐"
+              },
+              {
+                "label": "入口标记",
+                "value": "金属重入锥"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "找到了还得先清孔",
+            "body": "旧孔下部有两百米沉积层没装套管，船员还担心前次测量留下了仪器。他们先用清孔钻头探到底，遇到了局部堵塞，却没碰到担心的那件仪器。这次经历后来被写进钻探技术说明。今天要重用一口旧孔，除了坐标，还得找出套管和历次作业的记录。",
+            "facts": [
+              {
+                "label": "未下套管段",
+                "value": "约200米"
+              },
+              {
+                "label": "首次重入工具",
+                "value": "清孔钻头"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-kansai-terminal-jacking-1994",
+      "name": "关西机场的地面在下沉，为什么要给柱子垫铁板？",
+      "gist": "整座人工岛一起慢慢下沉，和相邻两根柱子沉得一快一慢，是两道不同的工程题。",
+      "source": "关西机场技术服务公司、日本土木学会、美国国家航空航天局",
+      "sourceUrl": "https://www.tech.kansai-airports.co.jp/maintenance_t/",
+      "occurredAt": "1994",
+      "image": "/images/cards/classic-kansai-terminal-jacking-1994.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "机场工程",
+      "state": null,
+      "risk": "开港年份与后续维护时间分开。柱脚调平不能阻止岛体沉降。",
+      "gap": "配图为2003年9月19日获取的机场卫星实测影像，经模拟自然色处理。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/4000/4215/kansai_ast_2003262_lrg.jpg",
+      "imageCredit": "NASA/METI/AIST/Japan Space Systems and U.S./Japan ASTER Science Team，关西机场，模拟自然色卫星影像。",
+      "imageLicenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "line": "精选",
+      "story": {
+        "brandLine": "关西国际机场 · 航站楼调平",
+        "opening": "推着行李车穿过候机楼，你希望地板从头到尾都是平的。可如果楼下几百根柱子的基础各自往下沉，地板该听哪一根的？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从海底的黏土说起",
+            "body": "1994年，日本关西国际机场在大阪湾的人工岛上开港。填海之前，施工人员把大量砂桩打进浅层黏土，让受压的土层更容易排水。这一层的大部分沉降在填海期间就已发生，更深处的黏土却还要用很长时间才能压密。",
+            "facts": [
+              {
+                "label": "开港年份",
+                "value": "1994年"
+              },
+              {
+                "label": "浅层处理",
+                "value": "砂桩排水固结"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "楼底为什么铺铁矿石",
+            "body": "第一航站楼各处挖出的土有轻有重，上面盖起来的建筑也有轻重之分。工程人员在楼底铺设铁矿石，尽量让地基各处承受的荷载接近。即便如此，相邻位置的下沉量仍有差别，楼板会出现坡度，结构也可能承受设计时没有预期的额外应力。",
+            "facts": [
+              {
+                "label": "配重材料",
+                "value": "铁矿石"
+              },
+              {
+                "label": "控制目标",
+                "value": "减小差异沉降"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "水面帮忙找出哪根柱子低",
+            "body": "支撑第一航站楼的柱子约有九百根。柱子上装有水位测量装置，计算机根据水位读数算出各处的沉降量，再求出建筑物的倾斜程度。这样一来，维修人员除了知道某处下沉了多少，还能判断哪一段的坡度快要达到管理限值。",
+            "facts": [
+              {
+                "label": "支柱数量",
+                "value": "约900根"
+              },
+              {
+                "label": "观测依据",
+                "value": "水位读数"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "千斤顶撤走后，铁板留下",
+            "body": "需要调整时，维修人员用液压千斤顶把柱子顶起，在柱脚腾出的缝隙中插入铁板。千斤顶卸力后，垫板把这次调出的高度保留下来。人工岛仍会沉降，航站楼则可以反复测量、局部调平。给柱脚留出能安放千斤顶的空间，几十年后依然用得上。",
+            "facts": [
+              {
+                "label": "顶升设备",
+                "value": "液压千斤顶"
+              },
+              {
+                "label": "保持高度",
+                "value": "柱脚钢垫板"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-maeslantkering-floating-gates-1997",
+      "name": "鹿特丹港外，两扇挡潮大门为什么要先浮后沉？",
+      "gist": "船要天天过，风暴潮只在少数时候来。荷兰工程师让两扇空心闸门平时退到岸上，合拢时才把水装进去。",
+      "source": "荷兰水利与公共工程管理局、荷兰洪灾博物馆",
+      "sourceUrl": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+      "occurredAt": "1997",
+      "image": "/images/cards/classic-maeslantkering-floating-gates-1997.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "水利工程",
+      "state": null,
+      "risk": "闸门宽度为单扇尺寸，不能将两扇门宽之和视为航道净宽。",
+      "gap": "年份取工程启用年。封面是2005年从船舶驾驶台向外海拍摄的通航景象。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Maeslantkering_view.jpg",
+      "imageCredit": "Welkinridge，Maeslantkering view，Wikimedia Commons，作者释入公有领域，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Maeslantkering_view.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "马斯兰特防风暴潮闸 · 浮式闸门",
+        "opening": "从北海往鹿特丹港送货，船长希望眼前是一条敞开的航道。住在堤后的人却需要一道能拦住海水的墙。这道墙平时放在哪儿？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "沿岸很难再垒高",
+            "body": "通往鹿特丹的新水道原本要一直保持通航。重新计算后，荷兰工程人员发现两岸堤防的高度不够。沿线加高会牵动已有建筑和文化遗产。设计竞赛给出的出路，是把平时敞开的河口留给船，等风暴潮来临再横着封住水道。",
+            "facts": [
+              {
+                "label": "工程位置",
+                "value": "荷兰角附近的新水道"
+              },
+              {
+                "label": "开工年份",
+                "value": "1991 年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "两只大浮箱从岸边转出来",
+            "body": "一九九七年启用的马斯兰特闸，每扇门宽二百一十米、高二十二米。这样一面钢墙如果一路贴着河床扫过去，光是沿途的起伏就很难处理。设计者把门做成中空的浮箱，借水的浮力托住门身，岸上的电机推动它转向河心。",
+            "facts": [
+              {
+                "label": "单扇门宽",
+                "value": "210 米"
+              },
+              {
+                "label": "单扇门高",
+                "value": "22 米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "到位才让水进门",
+            "body": "浮起来便于横移，挡潮却得把水下的通道也封住。等两扇门转到位，水就灌进空腔，闸门逐渐下沉到水底。支臂靠岸的一端装有球形铰链，直径足有十米。门身既要横着转，又要上下移动，这两种动作都得由岸边的连接处容纳。",
+            "facts": [
+              {
+                "label": "球铰直径",
+                "value": "10 米"
+              },
+              {
+                "label": "单个球铰重量",
+                "value": "680 吨"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "海水退后还要把门收好",
+            "body": "重新开放航道时，水泵把浮箱里的水抽出，门身上浮，转回两岸的干船坞。船员重新得到一条敞开的航道，检修人员也有了接近门体、处理锈蚀的地方。如今每年仍会试着把大门完整关一遍，检查两扇门能否按计划一起就位。",
+            "facts": [
+              {
+                "label": "复航步骤",
+                "value": "抽水上浮后回转"
+              },
+              {
+                "label": "维护安排",
+                "value": "每年试关"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-ntt-lasilla-19890323",
+      "name": "星光散成一团，拉西拉的望远镜先检查自己的镜面",
+      "gist": "同一座山上，测量大气的仪器说今晚能看得更清楚。新技术望远镜用一颗参考星找出了镜面该怎样调整。",
+      "source": "欧洲南方天文台、印度天体物理研究所馆藏论文",
+      "sourceUrl": "https://www.eso.org/public/news/eso8903/",
+      "occurredAt": "1989-03-23",
+      "image": "/images/cards/classic-ntt-lasilla-19890323.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "天文仪器",
+      "state": null,
+      "risk": "首光日期按台方记录，观测跨当地三月二十二日至二十三日夜间。",
+      "gap": "主动光学校正望远镜自身误差，大气湍流仍会影响成像。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://cdn.eso.org/images/screen/eso8903a.jpg",
+      "imageCredit": "ESO，New Technology Telescope on La Silla，eso8903a，CC BY 4.0，封面转码。",
+      "imageLicenseUrl": "https://www.eso.org/public/copyright/",
+      "line": "精选",
+      "story": {
+        "brandLine": "拉西拉天文台 · 主动光学",
+        "opening": "今晚的空气很稳，照片里的星点却比预想的胖。要是把原因全归给天气，可能就错过了改进望远镜的机会。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "山上的两份成绩单",
+            "body": "在智利拉西拉天文台，研究人员用专门的仪器测量空气扰动，估计当晚一颗星能拍得多小。他们常常发现，山上已有的望远镜交出的照片赶不上这个水平。好天气已经有了，接下来得把光从主镜一路送到相机，看看途中损失了多少清晰度。",
+            "facts": [
+              {
+                "label": "台址",
+                "value": "智利拉西拉"
+              },
+              {
+                "label": "比较对象",
+                "value": "大气条件与实拍星像"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "拿另一颗星当量具",
+            "body": "新技术望远镜的主镜直径达3.58米，重量却只有台里老式3.6米望远镜主镜的一半。薄镜面有一定柔性，背后的作动器可以微调它的形状。观测时用参考星检查成像偏差，计算机据此调整支撑力，再看星像有没有改善。",
+            "facts": [
+              {
+                "label": "主镜口径",
+                "value": "3.58米"
+              },
+              {
+                "label": "检测依据",
+                "value": "参考星像"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "镜子外面还有一层空气",
+            "body": "副镜的位置也能沿三个方向调整。可光线抵达镜面以前，还得穿过楼里的空气。设计人员用风洞试验确定了八角形外罩的形状，观测时外罩随望远镜一起转，通风板引导空气平稳掠过镜面，尽量少在楼里制造扰动。",
+            "facts": [
+              {
+                "label": "副镜调整",
+                "value": "三个方向"
+              },
+              {
+                "label": "外罩",
+                "value": "八角形旋转结构"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "第一夜的照片传回德国",
+            "body": "1989年3月23日凌晨，经过三个月调试的望远镜用焦点处的CCD相机拍下首批天文图像，经卫星链路传到德国加兴。主动光学能把镜面调回理想形状，仍得等头顶的空气足够平静。今天帕拉纳尔的甚大望远镜也沿用这套检查和修正镜面的办法。",
+            "facts": [
+              {
+                "label": "首光",
+                "value": "1989年3月23日"
+              },
+              {
+                "label": "后续应用",
+                "value": "甚大望远镜"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-okayama-tactile-paving-19670318",
+      "name": "盲道上的长条突然变成圆点，脚下在提示什么？",
+      "gist": "从冈山一所盲校附近的路口，到铁路站台的安全一侧，凸起的形状和位置分担了不同的任务。",
+      "source": "冈山市、日本国土交通省、日本网",
+      "sourceUrl": "https://www.mlit.go.jp/page/kanbo01_hy_009559.html",
+      "occurredAt": "1967-03-18",
+      "image": "/images/cards/classic-okayama-tactile-paving-19670318.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "无障碍设施",
+      "state": null,
+      "risk": "站台和分岔口的示例采用日本现行分类，不据此推断初代砖的纹样。",
+      "gap": "封面为2017年拍摄的冈山市原尾岛路口纪念碑，日期取首次铺设日。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Birthplace_of_tactile_paving_01.jpg",
+      "imageCredit": "Phronimoi，Birthplace of tactile paving 01，Wikimedia Commons，作者释入公有领域，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Birthplace_of_tactile_paving_01.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "三宅精一 · 触觉铺装",
+        "opening": "走到岔路口，指路牌能告诉你左转去哪里。可如果看不清牌子，连脚下这条直路在什么地方分了岔，又该从哪里知道？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先在盲校附近铺一段",
+            "body": "一九六五年，日本发明人三宅精一为帮助视障者独自出行，着手把提示做进路面。两年后，冈山盲校附近的原尾岛交叉口周边铺下了第一批盲道砖。选在这里，行人走近路口时，脚底就能接触到一块与普通路面不同的区域。",
+            "facts": [
+              {
+                "label": "首次铺设",
+                "value": "1967 年 3 月 18 日"
+              },
+              {
+                "label": "地点",
+                "value": "日本冈山市原尾岛"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "长条能让脚摸出方向",
+            "body": "试着把一块带平行凸条的砖转过九十度。砖还在原地，顺着长条走的人却会被引向侧面。在今天日本的人行道上，施工人员把一块块线状砖沿行进方向接起来，行人顺着凸条就能辨认路线的走向。",
+            "facts": [
+              {
+                "label": "线状砖",
+                "value": "指示前进方向"
+              },
+              {
+                "label": "铺设关键",
+                "value": "凸条与路线同向"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "圆点让人停下来辨认",
+            "body": "到了分岔处，沿一条直线走下去可能错过转弯。这里换用点状砖，提示行人留意周围。日本的指示牌前、障碍物前也会用到这样的圆点。因此脚下摸到圆点，只凭这一步还判断不出前方究竟是哪一种情况。",
+            "facts": [
+              {
+                "label": "分岔处",
+                "value": "提示留意路线变化"
+              },
+              {
+                "label": "其他位置",
+                "value": "指示牌或障碍物前"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "站台还得分出哪边靠里",
+            "body": "在铁路站台上，知道自己靠近边缘还不够，还得分清哪边是轨道。日本有一种站台砖，在成排的圆点旁又添了一条凸线，标出站台内侧。方向靠这条线在圆点的哪一边来传达。行李箱要是正好压住它，脚下就少了一条关键线索。",
+            "facts": [
+              {
+                "label": "站台砖",
+                "value": "圆点旁另设凸线"
+              },
+              {
+                "label": "凸线一侧",
+                "value": "站台内侧"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-paranal-4lgsf-20160426",
+      "name": "要拍清海王星，为什么先在地球上空点亮四颗星？",
+      "gist": "四个光点让望远镜看见空气怎样扰动星光。每秒重算一千次，镜面也跟着变形。",
+      "source": "欧洲南方天文台、光学与光子学新闻、TOPTICA",
+      "sourceUrl": "https://www.eso.org/public/news/eso1613/",
+      "occurredAt": "2016-04-26",
+      "image": "/images/cards/classic-paranal-4lgsf-20160426.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "天文光学",
+      "state": null,
+      "risk": "导星装置首光与窄视场成像测试分属不同年份。",
+      "gap": "照片为智利帕拉纳尔天文台四号望远镜的导星光束，未展示海王星观测结果。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://cdn.eso.org/images/screen/eso1613l.jpg",
+      "imageCredit": "ESO/F. Kamphues，eso1613l，CC BY 4.0，封面转码。",
+      "imageLicenseUrl": "https://www.eso.org/public/copyright/",
+      "line": "精选",
+      "story": {
+        "brandLine": "甚大望远镜四号机 · 激光导星",
+        "opening": "隔着一层不断流动的空气拍照，连一个亮点也会抖成一小团。要把这团光收回来，望远镜得先知道，在快门打开的这段时间里，空气对星光做了什么。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "给夜空放几个参照点",
+            "body": "2016年4月26日，智利帕拉纳尔天文台为一套新装置举行首光仪式。甚大望远镜四号机向上投出四束橙色激光，每束功率二十二瓦。光束一路向上，在海拔约九十公里处激发高空中的钠原子，从地面便能看见四个亮点。",
+            "facts": [
+              {
+                "label": "设备",
+                "value": "四激光导星装置"
+              },
+              {
+                "label": "单束功率",
+                "value": "22瓦"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "为什么一颗还不够",
+            "body": "光从高处返回，途中经过温度和密度不同的空气，抵达望远镜时，原本整齐的光波就有了起伏。只盯一颗导星，看到的是沿一个方向累积的结果。把四个方向的测量放到一起，研究人员便能更细致地推算不同高度的扰动。",
+            "facts": [
+              {
+                "label": "参考光源",
+                "value": "高空钠原子发光"
+              },
+              {
+                "label": "取样方向",
+                "value": "四个"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "让镜面追上空气的变化",
+            "body": "测出偏差后，计算机每秒要重算约一千次校正量。执行这项工作的部件是望远镜里一面很薄的副镜。它在指令下不断改变表面形状，让光反射以后，原先因穿过大气而产生的偏差得到补偿。隔一会儿再调，空气早已换了模样。",
+            "facts": [
+              {
+                "label": "校正计算",
+                "value": "约每秒1000次"
+              },
+              {
+                "label": "执行部件",
+                "value": "可变形副镜"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一张照片能照顾多大一片天",
+            "body": "2018年，天文台公布了用新窄视场模式拍摄的海王星测试图像。宽视场模式主要校正望远镜上方约一公里以内的扰动，窄视场模式则兼顾更高的气层。今天选择观测模式时，想看整片星群，还是看清一颗行星的细节，仍会得到不同的答案。",
+            "facts": [
+              {
+                "label": "成像仪器",
+                "value": "MUSE"
+              },
+              {
+                "label": "测试天体",
+                "value": "海王星"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-paw-paw-tunnel-1850",
+      "name": "运河钻进山里，拉船的骡子走哪儿？",
+      "gist": "为了绕开五个急弯，工程师在山里给船和骡子各留了一条路。预计两年能通航的隧道，十四年后才修完。",
+      "source": "美国国家公园管理局、切萨皮克与俄亥俄运河信托、西弗吉尼亚百科全书",
+      "sourceUrl": "https://www.nps.gov/choh/learn/kidsyouth/paw-paw-tunnel.htm",
+      "occurredAt": "1850",
+      "image": "/images/cards/classic-paw-paw-tunnel-1850.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "运河工程",
+      "state": null,
+      "risk": "十四年为开工至完工的跨度，包含停工期。",
+      "gap": "波波镇位于西弗吉尼亚州，隧道在河对岸的马里兰州。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/choh/learn/kidsyouth/images/PawPawTunnela.jpg?autorotate=false&maxwidth=650",
+      "imageCredit": "Nanette Nyce 摄，美国国家公园管理局，Paw Paw Tunnel 北入口，公有领域。",
+      "imageLicenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "line": "精选",
+      "story": {
+        "brandLine": "波波隧道 · 运河纤道",
+        "opening": "水里一条船，岸上一头骡子，中间牵着一根绳。到了山脚下，船可以沿着水道进洞，拉船的骡子也得有地方落脚。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "在五个弯和一座山之间选",
+            "body": "美国波托马克河流到波波镇附近，连续拐出五个马蹄形的弯。切萨皮克与俄亥俄运河若沿河修，就要贴着峭壁开凿约六英里的水道。工程师在马里兰州一侧选了一条近路，让运河直接穿过山脊，洞身只需约九百五十米。",
+            "facts": [
+              {
+                "label": "沿河方案",
+                "value": "约6英里"
+              },
+              {
+                "label": "隧道长度",
+                "value": "3118英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "洞里还得留出一条岸",
+            "body": "在骡子牵引运河船的年代，岸上的纤道也是运输系统的一部分。波波隧道把这段岸线一起带进了山里。船在水槽中前行，骡子在旁边的纤道上走。工地附近还烧制了大量砖块，今天从窑堆遗迹里仍能辨认出烧砖时留下的灰烬。",
+            "facts": [
+              {
+                "label": "牵引方式",
+                "value": "骡子沿纤道拉船"
+              },
+              {
+                "label": "衬砌材料",
+                "value": "砖"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "山上多出一堆堆碎石",
+            "body": "从洞口往里挖，运走碎石的路会越来越长。施工人员从山上向下开竖井，把石料从井里提走。这里的页岩、粉砂岩和砂岩层层弯折，开挖时常有坍塌。加上资金紧张与劳工冲突，工程在1842年停了下来。",
+            "facts": [
+              {
+                "label": "出渣通道",
+                "value": "竖井"
+              },
+              {
+                "label": "停工年份",
+                "value": "1842年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "两年的估算，十四年的等待",
+            "body": "工程从1836年开工，原估两年可成，直到1848年11月复工后，才在1850年10月完工。如今走进洞里，脚下仍是当年的纤道。山水从拱顶渗下，逐渐形成钟乳石，提醒人们即使货船不再通行，山体和水对隧道的影响仍在继续。",
+            "facts": [
+              {
+                "label": "复工",
+                "value": "1848年11月"
+              },
+              {
+                "label": "完工",
+                "value": "1850年10月"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-pebble-watch-20120411",
+      "name": "初代 Pebble 手表想多戴几年，难处藏在电池和蓝牙里",
+      "gist": "换根表带很容易，换电池却可能伤到屏幕。等到厂商退出，连手表和手机之间的连接也要有人接手。",
+      "source": "Pebble 创始人埃里克·米吉科夫斯基、Kickstarter、Wareable、Ars Technica、iFixit、谷歌开源博客",
+      "sourceUrl": "https://ericmigi.com/blog/success-and-failure-at-pebble/",
+      "occurredAt": "2012-04-11",
+      "image": "/images/cards/classic-pebble-watch-20120411.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "智能穿戴",
+      "state": null,
+      "risk": "拆解结论仅适用于当时受测的初代样机，源码缺项指谷歌发布时的版本。",
+      "gap": "日期取初代众筹启动日，照片拍于2013年，首批发货时间另列。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Pebble_Smart_Watch.jpg",
+      "imageCredit": "Genoist 摄，Pebble Smart Watch，2013年8月15日，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用原许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Pebble_Smart_Watch.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "初代 Pebble · 智能手表的使用寿命",
+        "opening": "一块表放了几年，充上电，屏幕又亮了。换了新手机以后，它还能像当初一样，在来电时轻轻振一下，告诉你是谁打来的吗？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把掏手机的动作省下来",
+            "body": "2012年4月11日，Pebble团队在众筹平台Kickstarter上推出一款能连接安卓手机和苹果手机的手表。那时要做的取舍很具体。电话来了，手机留在背包里，手表靠蓝牙接收来电信息，再用振动马达提醒你。低头看清是谁，就能决定要不要腾出手。",
+            "facts": [
+              {
+                "label": "众筹开始",
+                "value": "2012年4月11日"
+              },
+              {
+                "label": "提醒方式",
+                "value": "腕上振动和屏幕显示"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "黑白屏旁的四个按钮",
+            "body": "首批手表在2013年1月开始发货。表盘只有横向144、纵向168个像素，显示黑白画面。机身四个按键分别负责返回、向上、选择和向下。进入音乐界面，手指就能按键暂停播放或切到下一首。真正播放歌曲的还是口袋里的手机。",
+            "facts": [
+              {
+                "label": "屏幕分辨率",
+                "value": "144×168像素"
+              },
+              {
+                "label": "实体按键",
+                "value": "4枚"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "表带好换，电池却难取",
+            "body": "初代产品用的是可以拆下的标准表带，磨坏了很容易换。拆解团队iFixit发现，表壳前部却靠大量胶黏剂密封，屏幕周围还有一圈边框，想把壳分开又保住屏幕相当困难。打开之后，电池、主板和振动马达又靠纤细的焊接点连在一起。",
+            "facts": [
+              {
+                "label": "外部耗材",
+                "value": "可拆卸表带"
+              },
+              {
+                "label": "内部连接",
+                "value": "电池与主板等焊接相连"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "表还能走，通知还能来吗",
+            "body": "2016年，原公司停止运营，志愿者接手了维持手表功能的工作。2025年1月，谷歌公开了大部分Pebble操作系统源码，但发布包里缺少部分芯片支持代码和蓝牙协议栈，无法直接编译链接。今天挑一块想戴很多年的手表，除了问哪里能换电池，还值得问一句，配套软件停更后，谁来维持它和新手机的连接？",
+            "facts": [
+              {
+                "label": "原公司停止运营",
+                "value": "2016年"
+              },
+              {
+                "label": "源码公开",
+                "value": "2025年1月27日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-promontory-steam-replicas-19790510",
+      "name": "图纸丢了，怎么从老照片里量出两台能开的蒸汽机车？",
+      "gist": "原车早已拆解。工程师把老照片放大，用几处已知尺寸还原比例，光是重新画图就花了两年。",
+      "source": "美国国家公园管理局、犹他州KSL电视台",
+      "sourceUrl": "https://www.nps.gov/gosp/learn/historyculture/everlasting-steam-the-story-of-jupiter-and-no-119.htm",
+      "occurredAt": "1979-05-10",
+      "image": "/images/cards/classic-promontory-steam-replicas-19790510.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "铁路工程",
+      "state": null,
+      "risk": "复原车按历史资料重建，无法逐件与已拆解的原车实测对比。",
+      "gap": "日期为复原机车投入使用日，配图为复原车。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/gosp/learn/historyculture/images/BOTH-LOCO.png",
+      "imageCredit": "美国国家公园管理局，NPS Photo，Jupiter and No. 119，公有领域。",
+      "imageLicenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "line": "精选",
+      "story": {
+        "brandLine": "木星号和119号 · 机车复原",
+        "opening": "假如照片里只有一辆火车，你能量出车轮直径吗？再给你一处已知尺寸，问题就变了。工程师还得判断，照片里的哪些距离可以放在一起比。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "车号也会变",
+            "body": "1869年5月10日，中央太平洋铁路的木星号和联合太平洋铁路的119号在美国犹他州普罗蒙特里峰参加铁路接轨仪式。此后两车继续干活，119号后来改编为343号。到二十世纪初，两台机车先后被拆解，连原始蓝图也没有留下来。",
+            "facts": [
+              {
+                "label": "原车会合",
+                "value": "1869年5月10日"
+              },
+              {
+                "label": "119号后来的编号",
+                "value": "343号"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把照片当成一把尺",
+            "body": "1975年，加利福尼亚州的奥康纳工程实验室接手了复原工作。工程师掌握着少数已知尺寸，他们把1869年的照片放大，用千分尺量取影像上的距离，再按比例推算实物大小。镜头有远近之分，同一把尺用到不同深度的零件上就可能走样。",
+            "facts": [
+              {
+                "label": "测量工具",
+                "value": "千分尺"
+              },
+              {
+                "label": "比例依据",
+                "value": "原车已知尺寸"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "照片看不到的地方怎么办",
+            "body": "目标是造出两台能靠蒸汽行驶的机车。外面的轮廓可以照着照片描，车架里面的构件怎样配合，还得参考同时代的造车方法。工程人员找来一本1870年的机车设计手册，花两年时间绘制了七百多张图纸，才把零散的尺寸变成一套制造依据。",
+            "facts": [
+              {
+                "label": "参考手册",
+                "value": "1870年版"
+              },
+              {
+                "label": "绘图耗时",
+                "value": "两年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "能开动就得一直养护",
+            "body": "四辆卡车把复原车运到犹他州。1979年5月4日交付，六天后两车正式投入使用。今天游客能看见它们在轨道上相向而行，也意味着工作人员得面对真实蒸汽机车的腐蚀问题。保留一件会动的展品，往后还要为定期检查和拆修留出时间。",
+            "facts": [
+              {
+                "label": "运输车辆",
+                "value": "4辆卡车"
+              },
+              {
+                "label": "投入使用",
+                "value": "1979年5月10日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-sthelens-seismic-spider-2004",
+      "name": "火山口的地震站被毁了，怎样从空中放下一只“蜘蛛”？",
+      "gist": "三条长腿、一个旋转吊环，让直升机能在没有停机坪的地方补上观测点。",
+      "source": "美国地质调查局、圣海伦斯火山科学学习中心",
+      "sourceUrl": "https://www.usgs.gov/volcanoes/mount-st.-helens/science/rapid-deployment-and-experimental-monitoring-methods-mount-st",
+      "occurredAt": "2004",
+      "image": "/images/cards/classic-sthelens-seismic-spider-2004.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "火山监测",
+      "state": null,
+      "risk": "不同批次载荷有别，重量为概数。",
+      "gap": "年份指本次喷发期间部署，配图为当年十二月记录的替换设备。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/vhp_img958.jpg",
+      "imageCredit": "美国地质调查局火山灾害项目，Seismic spider，2004年12月23日，公有领域。",
+      "imageLicenseUrl": "https://www.usgs.gov/media/images/seismic-spider-a-rapid-response-instrument-slung-a-helicopter",
+      "line": "精选",
+      "story": {
+        "brandLine": "圣海伦斯火山 · 临时地震台",
+        "opening": "火山刚炸掉一个观测点，最想知道的就是下一次震动从哪里来。可谁能进去，找一块平地把仪器架好？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "少了离震源最近的一双耳朵",
+            "body": "美国华盛顿州的圣海伦斯火山原本就布有地震台网。2004年10月1日，一次爆炸毁掉了火山口内一座关键台站。山外仍然听得见震动，可供比对的记录少了一份，研究人员判断地震发生位置的精度也跟着下降。",
+            "facts": [
+              {
+                "label": "受损地点",
+                "value": "火山口内"
+              },
+              {
+                "label": "爆炸日期",
+                "value": "2004年10月1日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "让箱子自己站稳",
+            "body": "直升机能飞到火山口上方，却很难在乱石堆上降落。工程人员把三条不锈钢腿向外张开，给仪器箱撑出宽大的底座。三处落脚点可以高低不同，长腿之间还留出了空隙。远看这副细脚架，人们干脆叫它“蜘蛛”。",
+            "facts": [
+              {
+                "label": "支架",
+                "value": "三条不锈钢腿"
+              },
+              {
+                "label": "整站重量",
+                "value": "约70千克"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "最后一步在空中完成",
+            "body": "铝箱内装电池，电子部件另有防风雨的塑料盒保护。载荷外面还有一道关键连接：吊索用螺栓固定在金属箱上，顶端的旋转吊环挂上直升机的吊钩。等支架落地，机组就能遥控脱钩，地面无需有人接应。",
+            "facts": [
+              {
+                "label": "外壳",
+                "value": "铝制箱体"
+              },
+              {
+                "label": "释放方式",
+                "value": "遥控脱钩"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一座会搬家的台站",
+            "body": "有的“蜘蛛”用地震仪记录振动，有的还用卫星定位追踪地表移动。观测数据通过无线电近实时传回华盛顿州温哥华市的喀斯喀特火山观测站。电池终有耗尽的一天，今天布设临时台网仍要考虑回收路线，才能把设备吊回检修，再送到下一个缺测点。",
+            "facts": [
+              {
+                "label": "数据传输",
+                "value": "无线电"
+              },
+              {
+                "label": "用途",
+                "value": "补充固定台网"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-wright-flyer-19031217",
+      "name": "莱特兄弟的飞机刚离地，驾驶员为什么要扭腰？",
+      "gist": "一条木轨解决了沙地起跑的难题。飞起来以后，奥维尔得靠身下那个能左右滑动的托架保持平衡。",
+      "source": "美国国家公园管理局、美国国家航空航天局",
+      "sourceUrl": "https://www.nps.gov/articles/wrightflyer.htm",
+      "occurredAt": "1903-12-17",
+      "image": "/images/cards/classic-wright-flyer-19031217.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航空工程",
+      "state": null,
+      "risk": "首飞距离为地面测得的距离，与相对空气飞行的距离不同。",
+      "gap": "正文采用当天第一次飞行数据，未混入第四次成绩。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://www.nps.gov/common/uploads/stories/images/nri/20160615/articles/4B361435-1DD8-B71B-0B8F7BFA3D5F7F36/4B361435-1DD8-B71B-0B8F7BFA3D5F7F36.jpg",
+      "imageCredit": "约翰·T·丹尼尔斯摄，1903年12月17日，美国国会图书馆藏，美国国家公园管理局提供，公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "莱特飞行者一号 · 飞行操纵",
+        "opening": "把双臂平伸，想象自己趴在机翼上。左边突然低下去，你能用左手把机头抬高，可怎样才能让两边重新一样高？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先在沙上铺出一条直线",
+            "body": "美国北卡罗来纳州海边的沙地松软，飞机很难顺畅地滑跑。莱特兄弟的飞行者一号没有轮式起落架。他们把四段各长十五英尺的木料接成一条约十八米长的起飞轨道。首飞照片上，飞机刚离开地面，身后的轨道还清晰可见。",
+            "facts": [
+              {
+                "label": "轨道长度",
+                "value": "60英尺"
+              },
+              {
+                "label": "轨道用料",
+                "value": "四段木料"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "一台发动机带动两副桨",
+            "body": "飞行员趴在下翼上，身旁的发动机通过链轮和链条把动力分给两副木制螺旋桨。两根桨轴相隔约三米，两副桨叶朝相反方向转动。一副向左旋，另一副向右旋，有助于减轻旋转部件对飞机姿态的影响。",
+            "facts": [
+              {
+                "label": "传动方式",
+                "value": "链轮与链条"
+              },
+              {
+                "label": "桨轴间距",
+                "value": "10英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "胯下的托架管左右",
+            "body": "奥维尔左手握着木杆，操纵前方的升降舵，管的是机头抬起还是压低。要管左右倾斜，他得横向移动髋部，带动托架，让两侧翼尖朝不同方向扭转。左右机翼产生的升力随之改变，托架还联动了机尾的方向舵。",
+            "facts": [
+              {
+                "label": "左手木杆",
+                "value": "操纵升降舵"
+              },
+              {
+                "label": "髋部托架",
+                "value": "联动翼尖和方向舵"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "十二秒留下的难题",
+            "body": "1903年12月17日上午十点三十五分，奥维尔离轨，十二秒后在约三十七米外落地。兄弟俩当天又飞了三次。今天常见的飞机靠副翼调节左右升力，柔性机翼仍有研究价值。一个世纪后，美国航空航天局又在试验中研究怎样利用机翼扭转控制滚转。",
+            "facts": [
+              {
+                "label": "首次留空",
+                "value": "12秒"
+              },
+              {
+                "label": "首次飞行距离",
+                "value": "120英尺"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
+    {
+      "id": "classic-zybach-center-pivot-19520722",
+      "name": "农田里的大圆圈，最早靠水压推着走",
+      "gist": "同一根管子上，外圈的轮子要比内圈走得快。发明人从管道里分出一股水，让掉队的支架跟上来。",
+      "source": "美国国家发明家名人堂、内布拉斯加大学、Farm Progress",
+      "sourceUrl": "https://www.invent.org/inductees/frank-zybach",
+      "occurredAt": "1952-07-22",
+      "image": "/images/cards/classic-zybach-center-pivot-19520722.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "农业机械",
+      "state": null,
+      "risk": "四十英亩对应五塔试验机，不能套用到不同臂长的机型。",
+      "gap": "日期为美国专利授权日。封面展示后来的低能耗中心支轴喷灌机，并非当年样机。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/irrigation-sprinkler-large.jpg",
+      "imageCredit": "美国地质调查局水资源部门，内布拉斯加州低能耗中心支轴喷灌机，2016年，公有领域。",
+      "imageLicenseUrl": "https://www.usgs.gov/media/images/center-pivot-low-energy-sprinkler-irrigation-nebraska",
+      "line": "精选",
+      "story": {
+        "brandLine": "弗兰克·齐巴赫 · 中心支轴喷灌机",
+        "opening": "在地里拉一根长水管，浇完一条就得挪一次。要是把一头固定在水源旁，让另一头自己绕圈，谁来照看中间那一长排轮子？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先把水管架过庄稼",
+            "body": "弗兰克·齐巴赫曾看见农户用拖拉机牵引装着喷头的长管，来回给庄稼浇水。他想把反复挪管的活交给机器。早期试验装置用了两座塔架，钢索把两段管子悬在作物上方，喷头沿管道排开，底下则装着滑橇。",
+            "facts": [
+              {
+                "label": "早期支撑",
+                "value": "两座塔架"
+              },
+              {
+                "label": "悬挂方式",
+                "value": "钢索吊管"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "给每座塔装上钢轮",
+            "body": "到1949年，五座塔架已经能靠钢轮在地里移动，覆盖约四十英亩。麻烦也跟着来了。同样绕中心走一圈，离中心两倍远的轮子就得走两倍长的路。如果每座塔都按同一速度前进，长管很快就会被拉弯。",
+            "facts": [
+              {
+                "label": "试验机",
+                "value": "五塔钢轮结构"
+              },
+              {
+                "label": "覆盖面积",
+                "value": "约243亩"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "灌溉用水还负责推车",
+            "body": "齐巴赫为这排支架设计了双向水阀，从主管引出有压力的水，给车轮提供动力。某座塔架落后时，阀门还能调节驱动用水，帮助塔架重新排齐。1952年7月22日，这套自行喷灌装置获美国专利。",
+            "facts": [
+              {
+                "label": "动力来源",
+                "value": "主管内的压力水"
+              },
+              {
+                "label": "美国专利号",
+                "value": "2604359"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "圆圈外还有四个角",
+            "body": "1954年，瓦利制造公司取得专利权，开始改进机器的可靠性。今天农户可以在远处监看和控制喷灌机，地块形状却仍会影响选择。固定长度的喷灌臂在正方形田里转一圈，四角就留在圆外。估算能浇多少地，得先在田界内画出那个圆。",
+            "facts": [
+              {
+                "label": "产业化节点",
+                "value": "1954年转让专利权"
+              },
+              {
+                "label": "基本覆盖形状",
+                "value": "圆形"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-17"
+    },
     {
       "id": "classic-sydney-opera-shells-1962",
       "name": "悉尼歌剧院高低不同的屋顶，怎样用同一套曲率造出来？",

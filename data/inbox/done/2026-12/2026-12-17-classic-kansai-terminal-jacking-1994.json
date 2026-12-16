@@ -1,0 +1,94 @@
+{
+  "id": "classic-kansai-terminal-jacking-1994",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "关西机场的地面在下沉，为什么要给柱子垫铁板？",
+  "gist": "整座人工岛一起慢慢下沉，和相邻两根柱子沉得一快一慢，是两道不同的工程题。",
+  "source": "关西机场技术服务公司、日本土木学会、美国国家航空航天局",
+  "sourceUrl": "https://www.tech.kansai-airports.co.jp/maintenance_t/",
+  "verifiedSources": [
+    "https://www.tech.kansai-airports.co.jp/maintenance_t/",
+    "https://www.jsce.or.jp/journal/student/tachiirikinshi/202109.pdf",
+    "https://science.nasa.gov/earth/earth-observatory/kansai-airport-4215/",
+    "https://asterweb.jpl.nasa.gov/gallery-detail.asp?name=Kansai"
+  ],
+  "occurredAt": "1994",
+  "category": "机场工程",
+  "risk": "开港年份与后续维护时间分开。柱脚调平不能阻止岛体沉降。",
+  "gap": "配图为2003年9月19日获取的机场卫星实测影像，经模拟自然色处理。",
+  "image": null,
+  "imageSourceUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/4000/4215/kansai_ast_2003262_lrg.jpg",
+  "coverArchiveUrl": "https://asterweb.jpl.nasa.gov/gallery-detail.asp?name=Kansai",
+  "imageCredit": "NASA/METI/AIST/Japan Space Systems and U.S./Japan ASTER Science Team，关西机场，模拟自然色卫星影像。",
+  "imageLicenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "关西国际机场 · 航站楼调平",
+    "opening": "推着行李车穿过候机楼，你希望地板从头到尾都是平的。可如果楼下几百根柱子的基础各自往下沉，地板该听哪一根的？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "从海底的黏土说起",
+        "body": "1994年，日本关西国际机场在大阪湾的人工岛上开港。填海之前，施工人员把大量砂桩打进浅层黏土，让受压的土层更容易排水。这一层的大部分沉降在填海期间就已发生，更深处的黏土却还要用很长时间才能压密。",
+        "facts": [
+          {
+            "label": "开港年份",
+            "value": "1994年"
+          },
+          {
+            "label": "浅层处理",
+            "value": "砂桩排水固结"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "楼底为什么铺铁矿石",
+        "body": "第一航站楼各处挖出的土有轻有重，上面盖起来的建筑也有轻重之分。工程人员在楼底铺设铁矿石，尽量让地基各处承受的荷载接近。即便如此，相邻位置的下沉量仍有差别，楼板会出现坡度，结构也可能承受设计时没有预期的额外应力。",
+        "facts": [
+          {
+            "label": "配重材料",
+            "value": "铁矿石"
+          },
+          {
+            "label": "控制目标",
+            "value": "减小差异沉降"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "水面帮忙找出哪根柱子低",
+        "body": "支撑第一航站楼的柱子约有九百根。柱子上装有水位测量装置，计算机根据水位读数算出各处的沉降量，再求出建筑物的倾斜程度。这样一来，维修人员除了知道某处下沉了多少，还能判断哪一段的坡度快要达到管理限值。",
+        "facts": [
+          {
+            "label": "支柱数量",
+            "value": "约900根"
+          },
+          {
+            "label": "观测依据",
+            "value": "水位读数"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "千斤顶撤走后，铁板留下",
+        "body": "需要调整时，维修人员用液压千斤顶把柱子顶起，在柱脚腾出的缝隙中插入铁板。千斤顶卸力后，垫板把这次调出的高度保留下来。人工岛仍会沉降，航站楼则可以反复测量、局部调平。给柱脚留出能安放千斤顶的空间，几十年后依然用得上。",
+        "facts": [
+          {
+            "label": "顶升设备",
+            "value": "液压千斤顶"
+          },
+          {
+            "label": "保持高度",
+            "value": "柱脚钢垫板"
+          }
+        ]
+      }
+    ]
+  }
+}

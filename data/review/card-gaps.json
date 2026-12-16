@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "day": "2026-12-16",
+  "day": "2026-12-17",
   "summary": {
-    "total": 546,
-    "uniqueIds": 526,
-    "withGaps": 325,
+    "total": 601,
+    "uniqueIds": 581,
+    "withGaps": 334,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 17,
+      "video": 26,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -41,7 +41,7 @@
   },
   "byChannel": {
     "classic": {
-      "total": 138,
+      "total": 153,
       "withGaps": 65,
       "withCoreGaps": 65,
       "missing": {
@@ -98,8 +98,19 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 48,
+      "withGaps": 31,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 26,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
-      "total": 113,
+      "total": 127,
       "withGaps": 51,
       "withCoreGaps": 51,
       "missing": {
@@ -113,7 +124,7 @@
       }
     },
     "startup": {
-      "total": 70,
+      "total": 86,
       "withGaps": 13,
       "withCoreGaps": 13,
       "missing": {
@@ -127,17 +138,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "flash": {
-      "total": 38,
-      "withGaps": 22,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 17,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -4353,6 +4353,78 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-baudlens-uart-stop-bit-20261216",
+      "channel": "flash",
+      "title": "读数看起来正常，串口却报错了？Baudlens 公开演示第 15 帧出了什么问题",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-forwardscribe-pdf-export-20261216",
+      "channel": "flash",
+      "title": "给家人的应急清单里该放什么？ForwardScribe 公开演示导出前的最后一关",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-jinbay-survey-coordinate-check-20261216",
+      "channel": "flash",
+      "title": "Jinbay 公开演示 GenDrawer 检查测量图，找出相差 9 厘米的边长",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-paihuo-script-replay-20261215",
+      "channel": "flash",
+      "title": "主持人读到一半突然重来，拍伙公开演示提词器何时该翻回开头",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-pinchscope-radio-width-20261215",
+      "channel": "flash",
+      "title": "按钮只在两种宽度下被挡住，PinchScope 公开演示如何找出这两处",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-stepcoda-dual-difficulty-20261216",
+      "channel": "flash",
+      "title": "StepCoda 公开演示舞步编排软件，同一段舞步可对照两套难度评分",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-swoop-voice-corrections-20261216",
+      "channel": "flash",
+      "title": "Swoop 1.0 公开演示语音交办，讲解中途改口后，Codex 改了哪里？",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-unlisted-request-review-20261216",
+      "channel": "flash",
+      "title": "收到回复就算删完了吗？Unlisted 公开演示如何追踪数据删除请求",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-x-garden-draft-review-20261216",
+      "channel": "flash",
+      "title": "X Garden 公开演示回复草稿审阅，先翻出上周答应读者的事",
+      "missing": [
+        "video"
       ]
     },
     {

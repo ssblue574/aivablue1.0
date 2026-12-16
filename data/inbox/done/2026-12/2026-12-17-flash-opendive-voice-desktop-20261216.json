@@ -1,0 +1,33 @@
+{
+  "id": "flash-opendive-voice-desktop-20261216",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "OpenDive v0.1.0 首次开源发布及四段 macOS 语音操作演示",
+  "occurredAt": "2026-12-16",
+  "source": "yang-yizhe · OpenDive",
+  "sourceUrl": "https://github.com/yang-yizhe/OpenDive/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/yang-yizhe/OpenDive/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/yang-yizhe/OpenDive/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/README.md",
+    "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/docs/USER_GUIDE.zh-CN.md",
+    "https://yang-yizhe.github.io/OpenDive/"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/docs/assets/manual/onboarding-permissions.png",
+  "imageCredit": "© 2026 OpenDive Contributors，OpenDive v0.1.0 中文用户手册中的权限引导窗口截图，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/yang-yizhe/OpenDive/6c76779f8d6af316aa04ae69ec81760d5ef430e1/LICENSE",
+  "title": "OpenDive 公开演示用语音操作 Mac，删除文件前先等用户确认",
+  "lead": "12 月 16 日，开发者 yang-yizhe 首次公开发布开源语音助手 OpenDive v0.1.0，用四段实机录屏演示了它如何操作浏览器、邮箱、访达和天气应用。",
+  "content": "在邮箱演示中，助手登录示例邮箱，打开收件箱里的第一封邮件，按口头要求概括内容，再把新邮件填进撰写窗口。演示停在填写草稿这一步。另一段录屏里，用户选中一个示例文件并要求删除，助手先弹出确认提示，得到肯定答复后才把文件移到废纸篓。\n\n另外两段录屏展示了连续操作。助手从桌面打开 Edge，搜索并开始玩 2048，还能在天气应用里从深圳切换到旧金山，打开当地预报。\n\n首版安装包适用于搭载苹果芯片、运行 macOS 14 或更高版本的 Mac。首次设置涉及麦克风、辅助功能和录屏权限。语音转写在本机完成，使用云端模型推理时需要自行提供 API 密钥。用户可连按两次 Esc 中止操作。",
+  "insight": "填写邮件与发送邮件、移入废纸篓与永久删除，后果各不相同。四段录屏展示了助手在哪一步停下，尚不能说明它遇到同名文件或收件人时能否选对目标。",
+  "video": {
+    "url": "https://yang-yizhe.github.io/OpenDive/",
+    "title": "OpenDive — Talk to your Mac. Watch it work.",
+    "source": "yang-yizhe · OpenDive",
+    "occurredAt": "2026-12-16"
+  }
+}

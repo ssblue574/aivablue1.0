@@ -1,0 +1,25 @@
+{
+  "id": "flash-jinbay-survey-coordinate-check-20261216",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Jinbay GenDrawer 地籍测量图坐标与面积检算公开演示",
+  "occurredAt": "2026-12-16",
+  "source": "Jinbay（ジンベイ株式会社）经 PR TIMES 发布",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000172.000143568.html",
+  "eventSourceUrl": "https://prtimes.jp/main/html/rd/p/000000172.000143568.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000172.000143568.html",
+    "https://jinbay.co.jp/gendrawer/usecase/survey-drawing-check"
+  ],
+  "title": "Jinbay 公开演示 GenDrawer 检查测量图，找出相差 9 厘米的边长",
+  "lead": "12 月 16 日，日本 Jinbay 面向测绘人员公开演示了 GenDrawer 如何复核地籍测量图。图上标着 10.23 米，用两端的坐标重算却是 10.32 米，软件把这处差异交给审图人确认。",
+  "content": "演示用的是一张故意留有错误的虚构地块图。上传图纸后，AI 读取坐标表、面积计算表和图上的标注，程序再根据坐标计算边长和面积。除了核对 K3 到 K4 的距离，软件还发现，K6 点的纵坐标在面积计算表中写成了 18261.035，在坐标表里却是 18261.053，末两位数字调换了位置。\n\n读不准的数值会标成待确认。审图人逐条选择需要修改或没有问题，确认后可导出 PDF 检查记录和 Excel 表格。制图人员改完图，还可以再次上传复查。Jinbay 提供了电子图纸、纸图扫描件等三份输入样例和三份输出示例，企业也可提交一至三组自有图纸申请免费诊断。",
+  "insight": "两张表对不上时，差异提示能帮审图人定位到具体界址点。要判断哪张表抄错了，仍需回查原始测量记录。若两张表沿用了同一个错误，单靠相互比对就可能漏检。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/143568/172/143568-172-6294210c686f55257dfe5da48591da1e-2400x1260.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+  "imageCredit": "Jinbay（ジンベイ株式会社）提供，GenDrawer 虚构地籍测量图核对示例，经 PR TIMES 分发，仅用于无偿新闻报道。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "intel-umc-silicon-box-panel-interposer-20261216",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-16",
+  "source": "Silicon Box 与联华电子联合公告",
+  "sourceUrl": "https://www.silicon-box.com/umc-and-silicon-box-collaborate-to-advance-panel-level-packaging-solution-for-ai-chip-integration",
+  "verifiedSources": [
+    "https://www.silicon-box.com/umc-and-silicon-box-collaborate-to-advance-panel-level-packaging-solution-for-ai-chip-integration",
+    "https://ec.ltn.com.tw/article/breakingnews/5674501",
+    "https://news.nextapple.com/finance/20261216/D3389DFEE64458E2AD79C3D1DE42B739"
+  ],
+  "title": "联电与 Silicon Box 完成面板级封装整合演示，硅桥和深沟槽电容接入同一平台",
+  "lead": "面向 AI 芯片，两家公司把小芯片之间的高速连线和供电问题放在一起验证。新方案能沿用多少既有设计、量产成本能降多少，仍要看客户验证结果。",
+  "content": "12月16日，新加坡封装企业 Silicon Box 与联华电子在新加坡和新竹联合宣布，双方已展示如何把联电的硅桥、深沟槽电容技术与 Silicon Box 的面板级重布线层中介层平台整合起来。联电负责晶圆制造、垂直供电和晶圆整合技术，Silicon Box 负责扇出型面板级封装。两家公司的共同目标是把计算芯片、高带宽内存和其他功能芯片装进一个封装体。\n\n一颗计算芯片要频繁地从旁边的内存取数，设计人员得在有限的空间里排下大量连线。中介层相当于芯片之间的布线底板，重布线层负责把不同位置的连接点引到需要的位置。在相邻芯片之间，硅桥可以为连接特别密集的区域提供局部通道。这样一来，设计团队可以分别考虑哪些位置需要密集短线，哪些位置由面板上的布线承担。\n\n另一个难点是供电。计算单元的负载快速变化时，电流需求也会跟着变。深沟槽电容利用硅中沟槽的侧壁增加有效面积，能在有限空间里储存电荷，帮助缓冲电压波动。联电还列出了集成稳压器等可搭配的器件。此次公告没有给出整套封装在负载突变时的电压波形，也没有公布同等算力下的功耗对比。\n\n判断这条路线离大批交付还有多远，得先分清两个名字。Silicon Box 披露，自2023年以来累计出货20亿颗的是 SiPlet-F，采用无中介层的扇出型面板级封装。本次介绍的 SiPlet-L 则带有中介层，面向系统级芯片、高带宽内存等多种裸片的组合。前一项数字说明厂商有面板级生产经验，无法据此推算后一款方案的良率。\n\n对已经采用硅晶圆中介层的芯片设计团队，换用面板工艺的吸引力在于有机会保留部分设计。Silicon Box 表示，客户无需从头开始。双方还将推进客户协同设计和制造合作，目前没有披露具体客户的改版范围、通过可靠性测试的批次或新方案的交付规模。",
+  "insight": "评估面板级封装能否节省成本，值得向供应商要两组同尺寸封装的数据。一组是每块面板最终能交付多少颗合格品，另一组是客户迁移设计后需要重做多少项验证。大面板能排下更多封装，但如果新增的布线、供电环节拉低良率，或首批订单要承担较高的改版费用，单颗成本优势就会缩小。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.umc.com/upload/website/umc_United_Tower_20041314_614.jpg",
+  "imageCredit": "© UMC，联电 United Tower 楼宇实拍，企业资料图",
+  "imageLicenseUrl": "https://www.umc.com/en/Album/photo_gallery"
+}

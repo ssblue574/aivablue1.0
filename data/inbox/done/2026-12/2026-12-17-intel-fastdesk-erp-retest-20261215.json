@@ -1,0 +1,23 @@
+{
+  "id": "intel-fastdesk-erp-retest-20261215",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-15",
+  "source": "Commerce Robotics 株式会社",
+  "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000104.000087427.html",
+  "verifiedSources": [
+    "https://prtimes.jp/main/html/rd/p/000000104.000087427.html",
+    "https://news.dellows.jp/1667775/",
+    "https://news.3rd-in.co.jp/article/1e735c4e-f81e-11f1-a616-9ca3ba09c411"
+  ],
+  "title": "Fastdesk 公布客服复测结果，改对 62 道题后又有 12 道旧题出错",
+  "lead": "给操作手册补上客户常用的说法，能让智能客服答得更准吗？日本一家软件商公开了两轮测试数据，也披露了修改指令带来的副作用。",
+  "content": "用户想找送货单，却未必知道软件里这个功能叫什么。有人习惯用业务单据的俗称，有人把审批换成了近义词，还有人一次就问两个问题。遇到这些提问，即使客服机器人已经读过整套手册，也可能把用户引到错误的页面。\n\n12月15日，日本软件商 Commerce Robotics 公布了用 Fastdesk 为自家云端企业管理软件 eerp 搭建帮助入口后的测试结果。该入口于11月8日开放，测试由公司市场部门在11月9日至10日完成。团队导入报价、销售和账号管理等方面的33份操作文档，按照21种提问方式设计了434道题，其中也包括对软件并不具备的功能发问。\n\n第一轮有286个回答与手册相符，124个回答大意正确却漏掉了步骤或多说了没有依据的内容，另有24个回答含有错误。团队逐题排查发现，重设密码和重新发送登录验证码虽然都与登录有关，对应的操作却分散在不同页面，机器人有时会把两套流程混在一起。\n\n团队在手册的24个页面补充了客户常用的表达，又给回答指南加了四处说明，包括照录页面和按钮的名称、不要自行补充文档没有提供的处理办法。对首轮未能完整答对的148道题重新测试后，62道达到了手册要求，65道仍有遗漏或多余内容，21道含有错误。\n\n更值得留意的是另一组复测。团队从原本答对的286道题中抽出50道再问，发现其中12道出现遗漏或错误。由于还有236道原本正确的题没有重测，无法把新增的62道正确答案直接加回首轮成绩。公司披露的约42%，分母只是首轮未完全答对的148道题，也无法单独算出修改手册和调整指令各自贡献了多少。",
+  "insight": "国内企业给客服知识库改版时，可以把容易混淆的操作成对保留，例如退款与撤销退款。每次更新都让新旧版本回答同一批问题，分别记录修好的题和新出错的题，才知道这次修改是否值得上线。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/87427/104/87427-104-91b7ed86b84fa440b3bf5f20d03ba1ba-1600x900.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+  "imageCredit": "Commerce Robotics 株式会社，Fastdesk 434题验证结果原图，由发布方经 PR TIMES 提供，按企业条款第7条第3款限无偿新闻报道使用。",
+  "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku"
+}

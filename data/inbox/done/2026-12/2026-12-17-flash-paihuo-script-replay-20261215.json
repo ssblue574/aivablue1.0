@@ -1,0 +1,27 @@
+{
+  "id": "flash-paihuo-script-replay-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "sourceUrl": "https://github.com/didiwei985-cloud/paihuo-script-follow/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/didiwei985-cloud/paihuo-script-follow/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/didiwei985-cloud/paihuo-script-follow/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/README.md",
+    "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/README.zh-CN.md",
+    "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/docs/behavior.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/docs/replay.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/didiwei985-cloud/paihuo-script-follow/6be3272ae4db8d6680ad71ec096872c935082e65/LICENSE",
+  "imageCredit": "© 2026 didiwei985-cloud，拍伙中文跟读引擎 v0.1.0 离线回放的确认跳读画面，MIT 许可。",
+  "source": "didiwei985-cloud · 拍伙中文跟读引擎",
+  "eventName": "拍伙中文跟读引擎 v0.1.0 开源发布与跟读定位技术演示",
+  "title": "主持人读到一半突然重来，拍伙公开演示提词器何时该翻回开头",
+  "lead": "12 月 15 日，开发者 didiwei985-cloud 发布拍伙中文跟读引擎 v0.1.0，随版本提供十步交互回放，演示了如何区分临时离稿、回读和跳读。",
+  "content": "离线演示从一篇渡船故事的第七句开始。点「下一步」，主持人让人把灯光调暗一些，随后又说了一声「大家好」。稿头恰好也是这三个字，光标仍留在第七句。直到后面跟上了开头那段讲清晨渡船的话，提词器才回到第一句。\n\n再看一次向前跳读。读到第二句时，模拟转写中出现了第八句的开头。重复收到同样的半句话，位置依旧没动。等到后半句也出现，回放面板才显示「确认跳读」，画面上的高亮随之移到第八句。\n\n开发者可以把引擎接入浏览器或本地程序。这个开源版本只处理文字，语音转写需要另接服务。",
+  "insight": "拍视频时，最打断节奏的可能是提词器误翻了一页。这个样例让人看见它何时选择等待。要判断能否用于直播，还得换成带口音、停顿和转写错误的真实输入。"
+}

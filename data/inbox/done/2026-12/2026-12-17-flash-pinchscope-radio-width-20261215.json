@@ -1,0 +1,26 @@
+{
+  "id": "flash-pinchscope-radio-width-20261215",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-15",
+  "sourceUrl": "https://github.com/wangjiajie265-svg/PinchScope/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/wangjiajie265-svg/PinchScope/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/wangjiajie265-svg/PinchScope/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/README.md",
+    "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/tools/demo.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/docs/preview.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/wangjiajie265-svg/PinchScope/d54b1c1e6132245c8d0a541517b7bcbf48faaeef/LICENSE",
+  "imageCredit": "© 2026 wangjiajie265-svg，PinchScope v0.1.0 海岸电台交互报告截图，MIT 许可。",
+  "source": "wangjiajie265-svg · PinchScope",
+  "eventName": "PinchScope v0.1.0 发布与海岸电台交互样例技术演示",
+  "title": "按钮只在两种宽度下被挡住，PinchScope 公开演示如何找出这两处",
+  "lead": "12 月 15 日，开发者 wangjiajie265-svg 发布 PinchScope v0.1.0。随版本提供的离线演示用一页虚构的电台节目单，演示了如何找到只在特定窗口宽度下出现的按钮遮挡。",
+  "content": "在海岸电台样例里选中 724 像素，再按一次加号，问题就消失了。原来有一层浮窗只在页面宽度为 723 和 724 像素时出现，挡住了「下一集」按钮上的三个采样点。725 像素处没有留存截图，查看器改用几何位置展示结果。\n\n这份报告把页面高度固定在 600 像素，从 320 到 1000 像素逐格测量。每个控件取九个点，默认把中心被挡或至少三个点被挡记为异常。样例中有 94 种宽度触发这条规则，整理成六个区间。打开复现清单，只需检查 374、562、724 和 887 像素四种宽度，就能分别碰到全部六段问题。\n\n报告可在本地查看。要测自己的页面，还需另用项目提供的脚本采样。",
+  "insight": "下次有人反馈「这个按钮偶尔点不到」，除了机型，也值得记下当时的页面宽度。样例里的重叠是特意设计的，首屏取样还无法判断实际触摸响应和键盘操作。"
+}
