@@ -46,8 +46,8 @@
       "visible": 0,
       "pendingRelease": 20,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -102,13 +102,16 @@
         "intel-uk-hs2-civil-progress-20261216"
       ],
       "failed": [],
-      "untested": []
+      "untested": [
+        "startup-semiqon-vtt-cooling-20261216"
+      ]
     },
     "checkedAt": "2026-12-16T17:36:04.455Z",
     "eligibleIds": [
       "intel-amd-hyperloom-radeon-qwen-20261215",
       "intel-brazil-inmet-forecast-room-20261215",
-      "intel-uk-hs2-civil-progress-20261216"
+      "intel-uk-hs2-civil-progress-20261216",
+      "startup-semiqon-vtt-cooling-20261216"
     ],
     "skipped": [],
     "stalledIds": [
