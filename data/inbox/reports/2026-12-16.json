@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 20,
+      "admitted": 21,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 18,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 13,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 15,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 34,
       "nextDayDrafts": 13,
       "reserveGap": 0,
@@ -207,8 +207,8 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 67,
-  "totalAdmitted": 40,
+  "uniqueAdmitted": 69,
+  "totalAdmitted": 41,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -226,7 +226,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 20,
+      "admitted": 21,
       "waiting": 0,
       "reference": 10
     },
@@ -464,7 +464,7 @@
     },
     "intel": {
       "today": {
-        "total": 20,
+        "total": 21,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -509,13 +509,13 @@
             1
           ],
           [
-            "gov.uk",
+            "fullcast.ai",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 59,
+        "total": 60,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -613,8 +613,9 @@
     },
     "startup": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {
+          "ES": 1,
           "EG": 1,
           "DE": 1,
           "JP": 10,
@@ -629,6 +630,7 @@
           "JP": 10
         },
         "exposed": {
+          "ES": 1,
           "EG": 1,
           "DE": 1,
           "JP": 10,
@@ -650,22 +652,23 @@
             1
           ],
           [
+            "concept.vc",
+            1
+          ],
+          [
             "diraq.com",
             1
           ],
           [
             "ebrd.com",
             1
-          ],
-          [
-            "fishpass.jp",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 56,
+        "total": 57,
         "subjects": {
+          "ES": 1,
           "EG": 1,
           "DE": 5,
           "JP": 32,
@@ -685,6 +688,7 @@
           "CH": 2
         },
         "exposed": {
+          "ES": 1,
           "EG": 1,
           "DE": 5,
           "JP": 33,
@@ -788,7 +792,7 @@
   },
   "startup": {
     "since": "2026-12-16",
-    "admitted": 17,
+    "admitted": 18,
     "target": 10
   },
   "candidateIdsToday": 149,
@@ -867,6 +871,7 @@
     "intel-bq-meeting-desktop-sync-20261214",
     "intel-eurostar-antwerp-one-way-link-20261214",
     "intel-fukuoka-verbex-call-resolution-20261214",
+    "intel-fullcast-sales-planning-pricing-20261215",
     "intel-govolta-ghent-paris-service-20261214",
     "intel-holmen-ii-solar-storage-grid-20261214",
     "intel-hyderabad-sintered-magnets-20261214",
@@ -899,7 +904,8 @@
     "startup-redcliff-asteria-robotics-20261127",
     "startup-second-heart-steplife-seed-20261113",
     "startup-senxeed-cruzr-kanagawa-20261113",
-    "startup-terracemile-oisix-eggplant-20261201"
+    "startup-terracemile-oisix-eggplant-20261201",
+    "startup-zinco-advisory-acquisitions-20261215"
   ],
   "liveIds": [
     "classic-akashi-kaikyo-span-19950117",
@@ -967,10 +973,12 @@
   ],
   "awaitingReleaseIds": [
     "flash-formloop-calendar-replay-20261215",
+    "intel-fullcast-sales-planning-pricing-20261215",
     "intel-hyderabad-sintered-magnets-20261214",
     "intel-uk-hydrogen-kilns-har3-20261215",
     "startup-assemblean-manufacturing-series-a-20261215",
-    "startup-axis-egypt-business-payments-20261216"
+    "startup-axis-egypt-business-payments-20261216",
+    "startup-zinco-advisory-acquisitions-20261215"
   ],
   "waitingIds": [],
   "heldProducts": [
