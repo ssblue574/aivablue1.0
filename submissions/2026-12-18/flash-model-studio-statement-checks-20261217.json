@@ -1,0 +1,27 @@
+{
+  "id": "flash-model-studio-statement-checks-20261217",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Model Studio v0.1.0 软件首发与三张财务报表联动检查演示",
+  "occurredAt": "2026-12-17",
+  "source": "joaogcamargoo · Model Studio",
+  "sourceUrl": "https://github.com/joaogcamargoo/model-studio/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/joaogcamargoo/model-studio/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/joaogcamargoo/model-studio/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/joaogcamargoo/model-studio/413be07359d249a71aa43abae055e861fac43fc6/README.md",
+    "https://raw.githubusercontent.com/joaogcamargoo/model-studio/413be07359d249a71aa43abae055e861fac43fc6/docs/how-to-use.md",
+    "https://raw.githubusercontent.com/joaogcamargoo/model-studio/413be07359d249a71aa43abae055e861fac43fc6/docs/models.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/joaogcamargoo/model-studio/413be07359d249a71aa43abae055e861fac43fc6/docs/images/three-statements.png",
+  "imageCredit": "© 2026 joaogcamargoo，Model Studio v0.1.0 三张报表联动画布的官方界面截图，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/joaogcamargoo/model-studio/413be07359d249a71aa43abae055e861fac43fc6/LICENSE",
+  "title": "Model Studio 公开演示财务建模，取消一张报表后检查项从四项减至一项",
+  "lead": "北京时间 12 月 17 日，开发者 joaogcamargoo 发布开源软件 Model Studio v0.1.0，提供可离线操作的三张报表样例，展示建模任务清单如何随选项变化。",
+  "content": "在空白画布上选择三表模型，利润表、现金流量表和资产负债表会一起选中。打开 READ.md 预览，默认可以看到九项报表任务和四项额外检查。三项检查分别核对两张表之间的关联，第四项检查整个模型能否连贯运作。\n\n取消勾选资产负债表，预览就只剩六项任务和一项额外检查。用户仍需核对同期净利润如何转入间接法现金流量表。重新勾选资产负债表，期末现金余额、留存收益变动和整体模型的检查便会恢复。此时若直接关闭选择面板，原有方案会保持不变。\n\n用户可从发布页下载单个 HTML 文件，在桌面浏览器中离线试用，无需上传财务文件。确认选择后，可把任务、依赖关系和检查要求导出为 READ.md，交给建模人员或智能体使用。工具本身不会生成电子表格。",
+  "insight": "这份清单能帮助团队在动手建表前确认核对范围。示例中三项检查消失，是因为方案里少了一张表，不能据此判断已有数据通过了检查。"
+}
