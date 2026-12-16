@@ -1,18 +1,22 @@
 {
-  "policyDay": "2026-12-16",
-  "at": "2026-12-16T13:27:17+08:00",
-  "dry": false,
-  "total": 1,
-  "passed": 0,
-  "rejected": 1,
-  "note": "不合格稿已挪到 data/inbox/rejected/，原因见同名 .reason.txt",
-  "items": [
-    {
-      "file": "2026-12-16-raspberry-pi-ai-hat-plus-2-uk.json",
-      "PASS": false,
-      "reasons": [
-        "raspberry-pi-ai-hat-plus-2-uk priceSourceUrl 依据不可读（blocked HTTP 403）"
-      ]
-    }
-  ]
+  "at": "2026-12-16T15:41:01.108+08:00",
+  "accepted": 2,
+  "cards": 0,
+  "articles": 2,
+  "rejected": 0,
+  "skipped": 0,
+  "acceptedIds": [
+    "intel-hyderabad-sintered-magnets-20261214",
+    "intel-uk-hydrogen-kilns-har3-20261215"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
+  "rejectedDetail": [],
+  "pendingCovers": 0,
+  "pendingCoverDetail": [],
+  "totals": {
+    "cards": 320,
+    "articles": 214,
+    "classics": 138
+  }
 }

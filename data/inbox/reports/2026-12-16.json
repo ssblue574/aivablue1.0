@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 18,
+      "admitted": 20,
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 18,
-      "pendingRelease": 0,
+      "pendingRelease": 2,
       "openTopics": 13,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 11,
       "verifiedReserveGap": 0
     }
   },
@@ -97,6 +97,7 @@
     "day": "2026-12-17",
     "rehearsal": {
       "passed": [
+        "classic-dji-agras-mg-1s-20161124",
         "classic-hatteras-lighthouse-rails-1999",
         "classic-joides-418a-1985",
         "classic-kansai-terminal-jacking-1994",
@@ -145,11 +146,9 @@
         "startup-farmqa-cnh-fieldops-20261105",
         "startup-slip-robotics-heavy-loads-20261210"
       ],
-      "untested": [
-        "classic-dji-agras-mg-1s-20161124"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-16T06:49:16.845Z",
+    "checkedAt": "2026-12-16T07:37:00.638Z",
     "eligibleIds": [
       "classic-dji-agras-mg-1s-20161124",
       "classic-hatteras-lighthouse-rails-1999",
@@ -197,8 +196,8 @@
     "skipped": [],
     "stalledIds": []
   },
-  "uniqueAdmitted": 63,
-  "totalAdmitted": 38,
+  "uniqueAdmitted": 65,
+  "totalAdmitted": 40,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -216,7 +215,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 18,
+      "admitted": 20,
       "waiting": 0,
       "reference": 10
     },
@@ -454,11 +453,13 @@
     },
     "intel": {
       "today": {
-        "total": 18,
+        "total": 20,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 1,
+          "GB": 1,
           "JP": 8,
           "NL": 1,
           "AU": 1,
@@ -467,6 +468,8 @@
           "CA": 1
         },
         "exposed": {
+          "IN": 1,
+          "GB": 1,
           "JP": 8,
           "NL": 1,
           "AU": 1,
@@ -487,25 +490,27 @@
             1
           ],
           [
+            "ddindia.co.in",
+            1
+          ],
+          [
             "europeanenergy.com",
             1
           ],
           [
-            "govolta.nl",
-            1
-          ],
-          [
-            "lge.co.kr",
+            "gov.uk",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 57,
+        "total": 59,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 2,
+          "GB": 1,
           "JP": 21,
           "NL": 2,
           "AU": 1,
@@ -514,10 +519,11 @@
           "CA": 2,
           "HK": 1,
           "MY": 1,
-          "IN": 1,
           "CH": 2
         },
         "exposed": {
+          "IN": 2,
+          "GB": 1,
           "JP": 21,
           "NL": 2,
           "AU": 1,
@@ -526,7 +532,6 @@
           "CA": 2,
           "HK": 1,
           "MY": 1,
-          "IN": 1,
           "CH": 2
         },
         "concentrated": [
@@ -835,6 +840,7 @@
     "intel-fukuoka-verbex-call-resolution-20261214",
     "intel-govolta-ghent-paris-service-20261214",
     "intel-holmen-ii-solar-storage-grid-20261214",
+    "intel-hyderabad-sintered-magnets-20261214",
     "intel-kalgoorlie-flow-storage-selection-20261214",
     "intel-leo-group31-spectrum-20261214",
     "intel-lg-industrial-vla-ul3115-20261214",
@@ -845,6 +851,7 @@
     "intel-sun-paper-yandian-cfb-order-20261214",
     "intel-tenryo-aichi-crop-forecast-20261214",
     "intel-toray-polysulfone-fiber-spinning-20261214",
+    "intel-uk-hydrogen-kilns-har3-20261215",
     "intel-umiaile-saga-seafloor-20261214",
     "intel-vay-austin-remote-delivery-20261214",
     "startup-ashirase-indoorflow-web-20261125",
@@ -928,7 +935,9 @@
     "startup-terracemile-oisix-eggplant-20261201"
   ],
   "awaitingReleaseIds": [
-    "flash-formloop-calendar-replay-20261215"
+    "flash-formloop-calendar-replay-20261215",
+    "intel-hyderabad-sintered-magnets-20261214",
+    "intel-uk-hydrogen-kilns-har3-20261215"
   ],
   "waitingIds": [],
   "heldProducts": [
