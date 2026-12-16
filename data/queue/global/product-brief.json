@@ -8,18 +8,21 @@
     "firstSeen": 5,
     "reportToday": 0,
     "verify": 2,
-    "other": 2,
+    "other": 1,
     "undated": 3,
     "index": 28,
     "older": 7,
-    "hold": 9,
+    "hold": 10,
     "covered": 4,
     "priceConflicts": 1,
-    "pages": 23,
-    "readable": 21,
-    "nativePrice": 2,
+    "pages": 25,
+    "readable": 23,
+    "nativePrice": 4,
     "nativeCNY": 2,
     "nativeImages": 17,
+    "imageChecked": 3,
+    "imageHeaders": 3,
+    "salesReview": 1,
     "nativeFeatures": 16,
     "nativeSpecs": 11,
     "priceHints": 0,
@@ -39,18 +42,21 @@
         "firstSeen": 5,
         "reportToday": 0,
         "verify": 2,
-        "other": 2,
+        "other": 1,
         "undated": 3,
         "index": 28,
         "older": 7,
-        "hold": 9,
+        "hold": 10,
         "covered": 4,
         "priceConflicts": 1,
-        "pages": 23,
-        "readable": 21,
-        "nativePrice": 2,
+        "pages": 25,
+        "readable": 23,
+        "nativePrice": 4,
         "nativeCNY": 2,
         "nativeImages": 17,
+        "imageChecked": 3,
+        "imageHeaders": 3,
+        "salesReview": 1,
         "nativeFeatures": 16,
         "nativeSpecs": 11,
         "priceHints": 0,
@@ -156,7 +162,20 @@
       ],
       "releaseDate": null,
       "queue": "verify",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 699,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -237,9 +256,19 @@
         "sale"
       ],
       "releaseDate": null,
-      "queue": "other",
+      "queue": "hold",
       "evidence": [],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "salesReview": {
+        "dates": [
+          "2026-12-21",
+          "2027-12-21"
+        ],
+        "urls": [
+          "https://prtimes.jp/main/html/rd/p/000000003.000196044.html"
+        ],
+        "reason": "开售日期不一致"
+      }
     },
     {
       "id": "fd236b948ac34d4ed369",
@@ -285,7 +314,8 @@
         }
       ],
       "targets": [
-        "https://www.dfrobot.com.cn/goods-4361.html"
+        "https://www.dfrobot.com.cn/goods-4361.html",
+        "https://www.dfrobot.com/product-3152.html"
       ],
       "indexOnly": false,
       "latestReport": null,
@@ -296,7 +326,14 @@
       "releaseDate": null,
       "queue": "undated",
       "evidence": [],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "crossCheck": {
+        "sku": "DFR1283",
+        "match": true,
+        "local": "https://www.dfrobot.com.cn/goods-4361.html",
+        "foreign": "https://www.dfrobot.com/product-3152.html",
+        "documentDate": null
+      }
     },
     {
       "id": "626819c786d6b9a3b2c2",
@@ -314,7 +351,8 @@
         }
       ],
       "targets": [
-        "https://www.dfrobot.com.cn/goods-4356.html"
+        "https://www.dfrobot.com.cn/goods-4356.html",
+        "https://www.dfrobot.com/product-3154.html"
       ],
       "indexOnly": false,
       "latestReport": null,
@@ -327,7 +365,14 @@
       "evidence": [],
       "unverifiedPrices": [
         "https://www.dfrobot.com.cn/goods-4356.html"
-      ]
+      ],
+      "crossCheck": {
+        "sku": "DFR1303",
+        "match": false,
+        "local": "https://www.dfrobot.com.cn/goods-4356.html",
+        "foreign": "https://www.dfrobot.com/product-3154.html",
+        "documentDate": null
+      }
     },
     {
       "id": "e870634a8190fcfd189e",
@@ -345,7 +390,8 @@
         }
       ],
       "targets": [
-        "https://www.dfrobot.com.cn/goods-4346.html"
+        "https://www.dfrobot.com.cn/goods-4346.html",
+        "https://www.dfrobot.com/product-3135.html"
       ],
       "indexOnly": false,
       "latestReport": null,
@@ -1879,12 +1925,18 @@
           "无线连接"
         ],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 631183
       }
     },
     {
       "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
@@ -1903,10 +1955,20 @@
           "72hours",
           "12°C"
         ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png"
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
+        "reportedPrices": [
+          {
+            "value": 699,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 86906
       }
     },
     {
@@ -1935,6 +1997,11 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 211375
       }
     },
     {
@@ -1985,7 +2052,8 @@
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
       "day": "2026-12-16",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe(ビボモエ)」日本発売 | Tradeisland株式会社のプレスリリース",
@@ -1996,7 +2064,11 @@
           "155mm"
         ],
         "features": [],
-        "image": "https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+        "image": "https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+        "salesDates": [
+          "2026-12-21",
+          "2027-12-21"
+        ]
       }
     },
     {
@@ -2041,6 +2113,29 @@
       }
     },
     {
+      "url": "https://www.dfrobot.com/product-3152.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "EDGE101 ESP32 Industrial IoT Controller with 4G - DFRobot",
+        "model": "EDGE101 Industrial ESP32 IoT Programmable Controller with 4G CAT1 (RS485, CAN, Ethernet)",
+        "sku": "DFR1283",
+        "articleDate": null,
+        "features": [
+          "无线连接"
+        ],
+        "specs": [],
+        "image": null,
+        "market": "国际站",
+        "price": {
+          "value": 67,
+          "currency": "USD",
+          "basis": "国际站同货号标价"
+        }
+      }
+    },
+    {
       "url": "https://www.dfrobot.com.cn/goods-4356.html",
       "day": "2026-12-16",
       "attempts": 1,
@@ -2066,6 +2161,31 @@
         "conflict": true,
         "model": "RDK S100P 地瓜机器人AI智能开发套件(128 TOPS AI算力,欧标插头)",
         "sku": "DFR1303"
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com/product-3154.html",
+      "day": "2026-12-16",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "RDK S100P 128 TOPS AI Computing & Robot Control Development Kit EU Version - DFRobot",
+        "model": "RDK S100P Development Kit for Robotics (128 TOPS AI computing performance, EU Plug)",
+        "sku": "DFR1303",
+        "articleDate": null,
+        "features": [],
+        "specs": [
+          "128TOPS",
+          "24GB",
+          "64GB"
+        ],
+        "image": null,
+        "market": "国际站",
+        "price": {
+          "value": 899,
+          "currency": "USD",
+          "basis": "国际站同货号标价"
+        }
       }
     },
     {

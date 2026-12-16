@@ -1,7 +1,8 @@
 # 智能硬件核查清单 · 2026-12-16
 
 按北京时间统计。65 条原始线索合并为 55 组，减少 10 条重复。今天首次看到 5 组，报道日期为今天且通过初筛的直链 0 组。
-原站可读 21 / 23 页，其中 2 页列出人民币价且未发现冲突、16 页有功能线索、11 页有至少四项数值线索、17 页有图片链接。分项可重叠。
+原站可读 23 / 25 页，其中 2 页列出人民币价且未发现冲突、16 页有功能线索、11 页有至少四项数值线索、17 页有图片链接。分项可重叠。
+图片响应头抽查通过 3 / 3。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 当日收稿报告快照显示入库 0，可见 0，距产品合计目标差 10。按品牌还缺国货 4、海外 6。 [当日日报](../../inbox/reports/2026-12-16.json)
@@ -13,12 +14,20 @@
 | 优先查发布原文 | [元力星星](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) | 2026-12-15 | 2026-12-15 | 发布措辞 |
 | 优先查发布原文 | [Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan a](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 2026-12-14 | 2026-12-14 | 发布措辞 |
 | 近期报道 | [GeoShake T1 Pro](<https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/>) | 2026-12-15 | 2026-12-14 | 资料 |
-| 近期报道 | [Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe（ビボモエ）」日本発売](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) | 2026-12-15 | 2026-12-14 | 区域销售 |
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [Gravity：AI视觉姿势&手势传感器（I2C/UART）](<https://www.dfrobot.com.cn/goods-4346.html>) | 2026-12-14 | 待查 | 资料 |
 
-另有 28 组由索引发现（已补读原文或商城 4 组）、7 组旧报道、9 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 28 组由索引发现（已补读原文或商城 4 组）、7 组旧报道或已有资料、10 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+
+**暂缓**　[Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe（ビボモエ）」日本発売](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) · 开售日期不一致。原文标注 2026-12-21 / 2027-12-21。
+
+## 商城交叉核对
+
+只对照货号，分市场保留报价。资料日期不能用作发布日期。
+
+- DFR1283 · [大陆 CNY 469](<https://www.dfrobot.com.cn/goods-4361.html>) / [国际站 USD 67](<https://www.dfrobot.com/product-3152.html>) · 货号一致
+- DFR1303 · [大陆](<https://www.dfrobot.com.cn/goods-4356.html>) / [国际站 USD 899](<https://www.dfrobot.com/product-3154.html>) · 大陆页信息存在冲突，暂不配对
 
 **近期投稿关联**　4 组暂停重复补查。关联只用于安排复核，不代表已录用或同一销售规格。
 
@@ -34,6 +43,7 @@
 这里记录原文说法，供逐项核对。预售和建议零售价不等于当前在售价。
 
 - [元力星星](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) · 2026-12-15 · 厂商宣布亮相
+- [Baseus launches 200W 6-in-1 desktop charging station wit](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) · 2026-12-14 · 媒体报道大陆标价 CNY 699
 - [GeoShake T1 Pro](<https://geoshake.org/geoshake-t1-pro>) · 日期待核 · 厂商预售，海外预售价 USD 299，海外常规定价 USD 499
 - [Xiaomi 智能音箱 2 Pro](<https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/>) · 2026-12-10 · 媒体报道大陆标价 CNY 599
 - [Xiaomi 智能音箱 2 Pro](<https://www.ithome.com/1/040/128.htm>) · 2026-12-10 · 媒体报道开售，到手价 CNY 599
@@ -52,13 +62,15 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 | 页面与货号 | 结果 | 原站价或目录线索 | 功能与数值摘录 | 图片 | 补查状态 |
 |---|---|---|---|---|---|
 | [华为云携手任意门、元汐发布多场景交互AI硬件解决方案-华为云](<https://www.huaweicloud.com/news/2026/20261215104146222.html>) | 可读 | 待查 | 200毫秒、7×24小时 | 待查 | — |
-| [华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家](<https://www.ithome.com/1/042/144.htm>) | 可读 | 待查 | 无线连接、1.73英寸、10毫米 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto>) | — |
-| [Baseus launches 200W 6-in-1 desktop charging sta](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 可读 | 待查 | 无线连接、200W、245W、120.8x76.5x66mm、80cm | [查源](<https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png>) | — |
-| [GeoShake T1 Pro earthquake monitoring sensor fea](<https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/>) | 可读 | 待查 | 无线连接、4.5Hz、400MHz、32MB、2.4GHz | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg>) | — |
+| [华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家](<https://www.ithome.com/1/042/144.htm>) | 可读 | 待查 | 无线连接、1.73英寸、10毫米 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto>) | — |
+| [Baseus launches 200W 6-in-1 desktop charging sta](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 可读 | 待查 | 200W、245W、120.8x76.5x66mm、80cm | [响应正常](<https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png>) | — |
+| [GeoShake T1 Pro earthquake monitoring sensor fea](<https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/>) | 可读 | 待查 | 无线连接、4.5Hz、400MHz、32MB、2.4GHz | [响应正常](<https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg>) | — |
 | [GeoShake T1 Pro](<https://geoshake.org/geoshake-t1-pro>) | 可读 | 待查 | 无线连接、24V、2.4GHz、5V、11.1V | [查源](<https://geoshake.org/assets/t1-pro/og.jpg>) | — |
 | [Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe ビボモエ 」日本発](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) | 可读 | 待查 | 15.5cm、330g、155mm | [查源](<https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260>) | — |
 | [EDGE101工业级ESP32物联网可编程控制器 含4G CAT1,RS485/CAN/以太网 ](<https://www.dfrobot.com.cn/goods-4361.html>) · DFR1283 | 可读 | CNY 469 · 商品页标价 | 无线连接、9V、26V、240MHz、5V | [查源](<https://ws.dfrobot.com.cn/Fpe4TwvBwXJdSH_nWs4UDpZbETHl?imageView2/1/w/486/h/486>) | — |
+| [EDGE101 Industrial ESP32 IoT Programmable Contro](<https://www.dfrobot.com/product-3152.html>) · DFR1283 | 可读 | USD 67 · 国际站同货号标价 | 无线连接 | 待查 | — |
 | [RDK S100P 地瓜机器人AI智能开发套件 128 TOPS AI算力,欧标插头 ](<https://www.dfrobot.com.cn/goods-4356.html>) · DFR1303 | 可读 | 型号或价格冲突 | 本地推理、无线连接、128TOPS、24GB、60FPS、2.0GHz | [查源](<https://ws.dfrobot.com.cn/FjMh6VtN5Uw6ZCbQEYdY-KC_hlIA?imageView2/1/w/486/h/486>) | 需核对货号或金额 |
+| [RDK S100P Development Kit for Robotics  128 TOPS](<https://www.dfrobot.com/product-3154.html>) · DFR1303 | 可读 | USD 899 · 国际站同货号标价 | 128TOPS、24GB、64GB | 待查 | — |
 | [Gravity:AI视觉姿势&手势传感器 I2C/UART ](<https://www.dfrobot.com.cn/goods-4346.html>) · SEN0670 | 可读 | CNY 169 · 商品页标价 | 动作感知、37×37mm、3.3V、5V、0.5米 | [查源](<https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486>) | — |
 | [Echo Show 16: smart display with Fire TV, night ](<https://www.aboutamazon.com/news/devices/echo-show-16-smart-display>) | 可读 | 待查 | 无线连接 | 待查 | — |
 | [Ring announces Ring Robotics, ushering in a new ](<https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot>) | 可读 | 待查 | 无线连接 | 待查 | — |
@@ -79,6 +91,6 @@ Firecrawl 未配置，今日已请求 0 次。Apify 未配置，今日已请求 
 
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-16 | 65 | 55 | 21 | 2 | 11 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-16 | 65 | 55 | 23 | 4 | 11 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
