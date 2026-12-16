@@ -211,6 +211,56 @@ const cnSite = u=> /(?:\.cn)$/.test(u.hostname)||['www.vmall.com','www.ys7.com',
 function clean(s){
   return s.replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&nbsp;/gi,' ').replace(/\s+/gu,' ').trim();
 }
+// Apple accessory pages can expose a single consumer SKU in an inert
+// product manifest and a complete server-rendered purchase form. Read only.
+// The US and mainland part numbers must differ solely by the regional suffix.
+function accessoryPrice(raw,x,url,quote,expected){
+  const sku=url.match(/^https:\/\/www\.apple\.com\.cn\/shop\/product\/([a-z0-9]{5})ch\/a$/)?.[1];
+  const us=x.sourceUrl?.match(/^https:\/\/www\.apple\.com\/shop\/product\/([a-z0-9]{5})am\/a\/([a-z0-9-]+)$/);
+  if(!sku||us?.[1]!==sku||x.kind!=='product'||x.source!=='Apple'||x.market!=='美国'||
+    x.brand&&x.brand!=='Apple'||x.model&&x.model.toLowerCase()!==sku||
+    !/^Apple [a-z0-9 ]{2,68}$/i.test(x.name)||x.name.toLowerCase().replaceAll(' ','-')!==us[2]||
+    x.id!==us[2]+'-'+sku+'-us')return false;
+  const only=(input,re)=>{const items=[...input.matchAll(re)];return items.length===1?items[0]:null};
+  const html=raw.replace(/<!--[\s\S]*?-->|<(template|style|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+  const script=only(html,/<script\b[^>]*\sid="metrics"[^>]*>([\s\S]*?)<\/script>/gi);
+  if(!script||!script[0].startsWith('<script type="application/json" id="metrics">')||script[1].length>16384)return false;
+  let info;
+  try{info=JSON.parse(script[1]).data}catch{return false}
+  const part=sku.toUpperCase()+'CH/A',item=info?.products?.[0];
+  if(info?.node!=='standard/product/ProductDetailsAppleBillboard'||info.area!=='shop'||info.category!=='Accessories'||
+     info.pageName!=='AOS: Product Details - '+x.name||info.currency!=='CNY'||
+     info.properties?.storeSegmentVariable!=='AOS: CN Consumer'||info.properties?.langAttribute!=='zh-cn'||
+     !Array.isArray(info.products)||info.products.length!==1||item?.name!==x.name||item.sku!==sku.toUpperCase()||
+     item.category!=='Accessories'||item.partNumber!==part||!exact(item.price,'fullPrice')||
+     item.price.fullPrice!==expected||!Number.isSafeInteger(expected)||expected<=0)return false;
+  const doc=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ');
+  const canonical=only(doc,/<link\b[^>]*\srel="canonical"[^>]*>/gi);
+  if(canonical?.[0].match(/\shref="([^"]+)"/)?.[1]!==url||
+    clean(only(doc,/<title\b[^>]*>([^<]+)<\/title>/gi)?.[1]||'')!=='购买 '+x.name+' - Apple (中国大陆)')return false;
+  const blocks=[...doc.matchAll(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/gi)].map(m=>m[1])
+    .filter(b=>b.includes('product-details-form')||b.includes('rf-pdp-currentprice'));
+  const block=blocks[0]||'';
+  if(blocks.length!==1||block.length>65536||/售罄|缺货|预订|无货|暂不|预售|到货通知|已下架|disabled|aria-hidden="true"[^>]*>[^<]*添加到购物袋/i.test(block))return false;
+  const heading=only(block,/<h1\b[^>]*>([^<]+)<\/h1>/gi);
+  const price=only(block,/<div class="rf-pdp-currentprice">([^<]+)<\/div>/gi);
+  const form=only(block,/<form\b([^>]+)>([\s\S]*?)<\/form>/gi);
+  if(!heading?.[0].includes('data-autom="productTitle"')||clean(heading[1])!==x.name||
+    !price||!form||!(heading.index<price.index&&price.index<form.index))return false;
+  const amount=clean(price[1]);
+  const attrs=form[1],inside=form[2];
+  const input=only(inside,/<input\b[^>]*\sname="product"[^>]*>/gi);
+  const buy=only(inside,/<button\b([^>]+)>([^<]*)<\/button>/gi);
+  const surface=clean(block.replace(/<[^>]*>/g,' '));
+  return amount==='RMB '+expected.toLocaleString('en-US')&&(surface.match(/RMB|¥|￥/g)||[]).length===1&&
+    attrs.includes(' method="post"')&&attrs.includes(' action="/shop/pdpAddToBag/'+part+'"')&&
+    attrs.includes(' id="product-details-form"')&&attrs.includes(' data-part-number="'+part+'"')&&
+    attrs.includes(' data-eVar20="'+info.pageName+' | '+item.sku+' | Availability | 0 | 24 小时内"')&&
+    input?.[0].includes(' value="'+part+'"')&&!!buy&&!/hidden|display\s*:\s*none|formaction/i.test(buy[1]+attrs)&&
+    buy[1].includes(' type="submit"')&&buy[1].includes(' name="add-to-cart"')&&
+    buy[1].includes(' data-autom="add-to-cart"')&&clean(buy[2])==='添加到购物袋'&&
+    quote===x.name+' '+amount+' 添加到购物袋'&&surface.includes(quote);
+}
 function readPage(html){
   const withoutComments=html.replace(/<!--[\s\S]*?-->/g,' ');
   const data=[];
@@ -335,6 +385,11 @@ async function verify(d,x,day,fetchPage){
         [x.brand,x.source,'品牌官网','官方商店',x.brand&&x.brand+' 官方商店'].filter(text).includes(v[0].name),'仅接收署名匹配的单个官方购买页');
     }
     const page=await fetchPage(url);
+    if(f==='chinaPrice'&&u.hostname==='www.apple.com.cn'&&u.pathname.startsWith('/shop/product/')){
+      check(!page.data.some(item=>item['@type']==='Product')&&page.accessory(x,quote,v.value),
+        '无法确认同货号配件的大陆官方在售价或供货状态');
+      return;
+    }
     check(page.body.includes(quote),'官网未找到所引原文');
     const o=productOffer(page,x,url,market);
     check(!o.priceValidUntil||date(o.priceValidUntil)&&o.priceValidUntil>=day,'页面报价已过期');
@@ -417,7 +472,7 @@ function pageReader(request){
         r.bytes.toString('latin1',0,8192).match(/<meta\b[^>]*charset\s*=\s*["']?([\w-]+)/i))?.[1]??'utf-8';
       check(/^(?:utf-?8|shift[_-]jis|windows-31j|euc-jp|gbk|gb2312|gb18030|big5|euc-kr)$/i.test(charset),'官方页编码无法核实');
       const html=new TextDecoder(charset,{fatal:true}).decode(r.bytes);
-      return {...readPage(html),verifyDemo:()=>demoPlayer(url,html,request)};
+      return {...readPage(html),accessory:(x,quote,amount)=>accessoryPrice(html,x,url,quote,amount),verifyDemo:()=>demoPlayer(url,html,request)};
     })());
     return cache.get(url);
   };

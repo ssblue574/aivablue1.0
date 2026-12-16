@@ -62,6 +62,44 @@ test('已录用发布演示须同日、同发布主体、同场原文直链并�
   await assert.rejects(requestPublic('https://jinbay.co.jp/videos/official.mp4','video'),/响应头/);
 });
 
+test('同货号 Apple 配件须有大陆在售表单与一致的官方标价，不执行脚本或发起购买',async()=>{
+  const url='https://www.apple.com.cn/shop/product/mx2d3ch/a';
+  const x={id:'apple-pencil-pro-mx2d3-us',kind:'product',source:'Apple',name:'Apple Pencil Pro',market:'美国',
+    sourceUrl:'https://www.apple.com/shop/product/mx2d3am/a/apple-pencil-pro'};
+  const d=repair('chinaPrice',{value:999,currency:'CNY',sourceUrl:url,checkedOn:day},x.id,url,'Apple Pencil Pro RMB 999 添加到购物袋');
+  const item={name:x.name,sku:'MX2D3',partNumber:'MX2D3CH/A',price:{fullPrice:999},category:'Accessories'};
+  const data={node:'standard/product/ProductDetailsAppleBillboard',area:'shop',category:'Accessories',currency:'CNY',
+    pageName:'AOS: Product Details - '+x.name,properties:{langAttribute:'zh-cn',storeSegmentVariable:'AOS: CN Consumer'},products:[item]};
+  const form='<noscript><h1 data-autom="productTitle">Apple Pencil Pro</h1><div class="rf-pdp-currentprice">RMB 999</div>'+
+    '<form method="post" action="/shop/pdpAddToBag/MX2D3CH/A" id="product-details-form" data-part-number="MX2D3CH/A" '+
+    'data-eVar20="AOS: Product Details - Apple Pencil Pro | MX2D3 | Availability | 0 | 24 小时内">'+
+    '<input type="hidden" name="product" value="MX2D3CH/A" />'+
+    '<button type="submit" name="add-to-cart" data-autom="add-to-cart"> 添加到购物袋 </button></form></noscript>';
+  const make=(model=data)=>'<title>购买 Apple Pencil Pro - Apple (中国大陆)</title><link rel="canonical" href="'+url+'">'+
+    '<script type="application/json" id="metrics">'+JSON.stringify({data:model})+'</script>'+form;
+  const verify=(raw,card=x,doc=d)=>checkSupplementEvidence(doc,card,day,async(u,kind)=>{
+    assert.equal(u,url);assert.equal(kind,'page');return response(u,raw);
+  });
+  const valid=make();
+  await verify(valid);
+  for(const wrong of [make({...data,products:[item,item]}),make({...data,products:[{...item,sku:'MX9X2'}]}),
+      make({...data,products:[{...item,price:{fullPrice:999,sale:799}}]}),
+      valid.replace('application/json','text/javascript'),valid.replace('fullPrice":999','fullPrice":1999'),
+      valid.replace('CNY','USD'),valid.replace('CN Consumer','HK Consumer'),valid.replace('mx2d3ch','mx2d3am'),
+      valid.replace('RMB 999','RMB 899'),valid.replace('MX2D3CH/A','MX2D3AM/A'),valid.replace('24 小时内','暂无'),
+      valid.replace('<button ','<button disabled '),valid.replace('button type','button hidden type'),
+      valid.replace('添加到购物袋','已售罄'),valid.replace('name="product"','name="other"'),
+      valid.replace('pdpAddToBag','other'),valid.replace(form,'<!--'+form+'-->'),valid+form,form,
+      valid.replace('</form>','</form>暂不可用'),valid.replace('id="metrics"','id="tracking"')])
+    await assert.rejects(verify(wrong));
+  await assert.rejects(verify(valid,{...x,sourceUrl:x.sourceUrl.replace('mx2d3am','mx2d9am')}));
+  await assert.rejects(verify(valid,{...x,name:'Apple Pencil'}));
+  await assert.rejects(verify(valid,x,{...d,evidence:{url,quote:'RMB 999'}}));
+  await assert.rejects(verify(valid,x,{...d,value:{...d.value,value:998}}));
+  await assert.rejects(verify(valid,x,{...d,value:{...d.value,checkedOn:'2026-12-09'}}));
+  await assert.rejects(verify(valid,x,repair('purchaseLinks',[{name:'官方商店',url,market:'中国大陆'}],x.id,url,d.evidence.quote)));
+});
+
 test('页面声明的非 UTF-8 字符集正确解码，禁止用损坏数据当引文',async()=>{
   const q='NASA held a keynote on '+day+' 日本';
   const data=Buffer.concat([Buffer.from('<body>NASA held a keynote on '+day+' '),Buffer.from([0x93,0xfa,0x96,0x7b]),Buffer.from('</body>')]);
