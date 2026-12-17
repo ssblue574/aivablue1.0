@@ -1,6 +1,6 @@
 # 智能硬件核查清单 · 2026-12-17
 
-按北京时间统计。107 条原始线索合并为 91 组，减少 16 条重复。今天首次看到 8 组，报道日期为今天且通过初筛的直链 4 组，目录日期为今天的 0 组。
+按北京时间统计。108 条原始线索合并为 92 组，减少 16 条重复。今天首次看到 9 组，报道日期为今天且通过初筛的直链 4 组，目录日期为今天的 0 组。
 本日详情页已检查 **39 / 39**，还有 0 页未检查。本轮实际请求 0 页，包含复查。原站拒绝或限流 0 页，未转交第三方。
 含同日缓存，原站可读 39 / 39 页，其中 1 页列出人民币价且未发现冲突、29 页有功能线索、22 页有至少四项数值线索、29 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 6 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
@@ -34,7 +34,7 @@
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 
-另有 28 组由索引发现（已补读原文或商城 4 组）、16 组旧报道或已有资料、30 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 29 组由索引发现（已补读原文或商城 4 组）、16 组旧报道或已有资料、30 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 **暂缓**　[Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe（ビボモエ）」日本発売](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) · 开售日期不一致。原文标注 2026-12-21 / 2027-12-21。
 
@@ -133,7 +133,7 @@
 | 日期 | 原始条数 | 分组 | 原站可读 | 原站有价 | 原站 ≥4 数值线索 | ≥4 具名参数页 | Firecrawl 新增规格页 / 请求 | Apify 价格线索页 / 请求 | 实际入库 / 可见 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2026-12-16 | 100 | 85 | 35 | 9 | 20 | 未记录 | 0 / 0 | 0 / 0 | 5 / 0 |
-| 2026-12-17 | 107 | 91 | 39 | 9 | 22 | 10 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-12-17 | 108 | 92 | 39 | 9 | 22 | 10 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
 
@@ -141,23 +141,23 @@
 
 按商品地址去重，展示本日最后一次核价记录。前轮价格仅供选题，写稿前重新打开详情页核实同款、现货及实价。当天复查失败即撤下旧价，跨日清空。
 
-- 大疆中国商城智能清洁及收音设备 已查 11 款，最后一次核出报价 7 款。
+- 大疆中国商城智能清洁及收音设备 已查 11 款，最后一次核出报价 8 款。
   - 04:12 前轮，需复查 [dji-mic](https://store.dji.com/cn/product/dji-mic?set_region=CN) 未核出报价
   - 04:12 前轮，需复查 [dji-mic-2](https://store.dji.com/cn/product/dji-mic-2?set_region=CN) 未核出报价
   - 04:12 前轮，需复查 [DJI Mic 3（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 当时 ¥2299
-  - 06:06 本轮 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
-  - 06:06 本轮 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
-  - 06:06 本轮 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
-  - 01:29 前轮，需复查 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥5499
-  - 01:29 前轮，需复查 [dji-romo-a-water-tank-version](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 未核出报价
-  - 02:05 前轮，需复查 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥5999
+  - 06:06 前轮，需复查 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
+  - 06:06 前轮，需复查 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
+  - 06:06 前轮，需复查 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
+  - 08:41 本轮 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥5499
+  - 08:41 本轮 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
+  - 08:41 本轮 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥5999
   - 02:05 前轮，需复查 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
   - 02:05 前轮，需复查 [DJI ROMO S 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-s-water-tank-version?set_region=CN) 当时 ¥4299
 - 佳明中国官方在售运动设备 已查 7 款，最后一次核出报价 1 款。
-  - 06:06 本轮 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
-  - 06:06 本轮 [approach-s72-47-citron](https://www.garmin.com.cn/products/wearables/approach-s72-47-citron/) 未核出报价
-  - 02:05 前轮，需复查 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
-  - 04:12 前轮，需复查 [enduro-4](https://www.garmin.com.cn/products/wearables/enduro-4/) 未核出报价
-  - 04:12 前轮，需复查 [forerunner-570-47-flame](https://www.garmin.com.cn/products/wearables/forerunner-570-47-flame/) 未核出报价
+  - 06:06 前轮，需复查 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
+  - 06:06 前轮，需复查 [approach-s72-47-citron](https://www.garmin.com.cn/products/wearables/approach-s72-47-citron/) 未核出报价
+  - 08:41 本轮 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
+  - 08:41 本轮 [enduro-4](https://www.garmin.com.cn/products/wearables/enduro-4/) 未核出报价
+  - 08:41 本轮 [forerunner-570-47-flame](https://www.garmin.com.cn/products/wearables/forerunner-570-47-flame/) 未核出报价
   - 04:12 前轮，需复查 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
-  - 06:06 本轮 [garmin-active-6-frenchgray](https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/) 未核出报价
+  - 06:06 前轮，需复查 [garmin-active-6-frenchgray](https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/) 未核出报价
