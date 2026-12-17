@@ -11,7 +11,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 28,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -28,13 +28,13 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 17,
-      "openTopics": 0,
-      "nextDayDrafts": 7,
-      "reserveGap": 3,
+      "openTopics": 16,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 7,
-      "verifiedReserveGap": 3
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -45,7 +45,7 @@
       "stalled": 1,
       "visible": 0,
       "pendingRelease": 20,
-      "openTopics": 0,
+      "openTopics": 37,
       "nextDayDrafts": 7,
       "reserveGap": 3,
       "writeNow": 0,
@@ -62,7 +62,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 10,
-      "openTopics": 0,
+      "openTopics": 9,
       "nextDayDrafts": 2,
       "reserveGap": 8,
       "writeNow": 0,
@@ -79,13 +79,13 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 15,
-      "openTopics": 0,
-      "nextDayDrafts": 6,
-      "reserveGap": 4,
+      "openTopics": 13,
+      "nextDayDrafts": 7,
+      "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 3,
-      "verifiedReserveGap": 7
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     }
   },
   "priority": [
@@ -97,7 +97,11 @@
     "day": "2026-12-18",
     "rehearsal": {
       "passed": [
+        "classic-bombardier-b7-snowmobile-1937",
         "classic-buffalo-dart-elevator-1842",
+        "classic-crossness-beam-engines-18650404",
+        "classic-harrison-h4-longitude-1759",
+        "classic-honda-super-cub-c100-1958",
         "classic-howrah-suspended-span-19430203",
         "classic-wuhan-bridge-core-sampling-19571015",
         "flash-model-studio-statement-checks-20261217",
@@ -107,8 +111,10 @@
         "intel-brazil-inmet-forecast-room-20261215",
         "intel-chongqing-wanzhou-trial-20261215",
         "intel-fervo-cape-geothermal-20261216",
+        "intel-sbb-leman-express-award-20261216",
         "intel-taijing-six-antenna-20261216",
         "intel-uk-hs2-civil-progress-20261216",
+        "intel-uq-wear-alloys-20261215",
         "startup-eventfirst-berlin-preseed-20261124",
         "startup-jjcompanies-marine-series-a-20261216",
         "startup-meissa-kai-ground-software-20261214",
@@ -118,24 +124,18 @@
         "startup-semiqon-vtt-cooling-20261216"
       ],
       "failed": [
-        "classic-crossness-beam-engines-18650404",
         "flash-sheetpigeon-stocktake-20261217",
         "intel-east-anglia-three-hvdc-20261215",
         "intel-google-school-search-controls-20261216",
-        "intel-sbb-leman-express-award-20261216",
-        "intel-tencent-hy3d-flash-20261215",
-        "intel-uq-wear-alloys-20261215"
+        "intel-tencent-hy3d-flash-20261215"
       ],
-      "untested": [
-        "classic-bombardier-b7-snowmobile-1937",
-        "classic-harrison-h4-longitude-1759",
-        "classic-honda-super-cub-c100-1958"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-16T23:14:10.385Z",
+    "checkedAt": "2026-12-17T06:21:25.800Z",
     "eligibleIds": [
       "classic-bombardier-b7-snowmobile-1937",
       "classic-buffalo-dart-elevator-1842",
+      "classic-crossness-beam-engines-18650404",
       "classic-harrison-h4-longitude-1759",
       "classic-honda-super-cub-c100-1958",
       "classic-howrah-suspended-span-19430203",
@@ -147,8 +147,10 @@
       "intel-brazil-inmet-forecast-room-20261215",
       "intel-chongqing-wanzhou-trial-20261215",
       "intel-fervo-cape-geothermal-20261216",
+      "intel-sbb-leman-express-award-20261216",
       "intel-taijing-six-antenna-20261216",
       "intel-uk-hs2-civil-progress-20261216",
+      "intel-uq-wear-alloys-20261215",
       "startup-eventfirst-berlin-preseed-20261124",
       "startup-jjcompanies-marine-series-a-20261216",
       "startup-meissa-kai-ground-software-20261214",
@@ -163,7 +165,7 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-17T09:00:00+08:00",
+    "nextCheck": "2026-12-17T21:00:00+08:00",
     "threshold": 10,
     "pending": 77,
     "needed": 0,
@@ -477,19 +479,23 @@
         ]
       },
       "next": {
-        "total": 7,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "BR": 1,
           "CN": 2,
-          "GB": 1
+          "CH": 1,
+          "GB": 1,
+          "AU": 1
         },
         "exposed": {
           "BR": 1,
           "CN": 2,
-          "GB": 1
+          "CH": 1,
+          "GB": 1,
+          "AU": 1
         },
         "concentrated": [
           "CN"
@@ -710,16 +716,27 @@
     "admitted": 20,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 111,
+  "selectedIds": 77,
+  "assignedDistinct": 77,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 77,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 26,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "classic-dji-agras-mg-1s-20161124",
     "classic-falkirk-wheel-2002",
