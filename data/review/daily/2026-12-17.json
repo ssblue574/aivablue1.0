@@ -148,6 +148,44 @@
         "classics": 138
       },
       "liveFp": "8ffe31854bea575c"
+    },
+    {
+      "at": "2026-12-17T21:50:59.910+08:00",
+      "slot": "BJ-21",
+      "runId": "50068307998",
+      "attempt": "1",
+      "upstreamId": 50067994064,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 77 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 5,
+        "articles": 57,
+        "classics": 15
+      },
+      "products": {
+        "checked": [
+          "arduino-ventuno-q-abx00181-eu",
+          "garmin-edge-1060-cn",
+          "nvidia-jetson-agx-thor-developer-kit-us",
+          "nvidia-jetson-orin-nano-super-developer-kit-us",
+          "waveshare-esp32-s3-audio-board-32184-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 320,
+        "articles": 211,
+        "classics": 138
+      },
+      "liveFp": "8ffe31854bea575c"
     }
   ],
   "main": {
@@ -158,5 +196,5 @@
     },
     "fp": "c19ef381efc8c08a"
   },
-  "mainSha": "b433741553c781a553f0beab6669ce2684a831bb"
+  "mainSha": "07eea105001db34cdbdff1f55f85a3bb2f736704"
 }
