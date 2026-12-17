@@ -21,16 +21,16 @@
     "covered": 3,
     "priceConflicts": 2,
     "targets": 43,
-    "issued": 3,
-    "pending": 1,
+    "issued": 1,
+    "pending": 0,
     "restricted": 0,
-    "pages": 42,
-    "readable": 42,
+    "pages": 43,
+    "readable": 43,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 32,
-    "imageChecked": 13,
-    "imageHeaders": 13,
+    "nativeImages": 33,
+    "imageChecked": 14,
+    "imageHeaders": 14,
     "salesReview": 1,
     "nativeFeatures": 29,
     "nativeSpecs": 22,
@@ -116,16 +116,16 @@
         "covered": 3,
         "priceConflicts": 2,
         "targets": 43,
-        "issued": 3,
-        "pending": 1,
+        "issued": 1,
+        "pending": 0,
         "restricted": 0,
-        "pages": 42,
-        "readable": 42,
+        "pages": 43,
+        "readable": 43,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 32,
-        "imageChecked": 13,
-        "imageHeaders": 13,
+        "nativeImages": 33,
+        "imageChecked": 14,
+        "imageHeaders": 14,
         "salesReview": 1,
         "nativeFeatures": 29,
         "nativeSpecs": 22,
@@ -451,7 +451,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -3349,6 +3350,11 @@
         "specs": [],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 357657
       }
     },
     {
@@ -3425,6 +3431,19 @@
         "status": "headers-ok",
         "mime": "image/png",
         "bytes": 631183
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/220.htm",
+      "day": "2026-12-17",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "印度公布军用人形机器人 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
       }
     },
     {
