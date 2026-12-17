@@ -1,0 +1,29 @@
+{
+  "id": "flash-sheetpigeon-stocktake-20261217",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "收表鸽 SheetPigeon v1.0.0 软件发布与三家门店盘点交互演示",
+  "occurredAt": "2026-12-17",
+  "source": "YfengJ · SheetPigeon",
+  "sourceUrl": "https://github.com/YfengJ/sheetpigeon/releases/tag/v1.0.0",
+  "eventSourceUrl": "https://github.com/YfengJ/sheetpigeon/releases/tag/v1.0.0",
+  "verifiedSources": [
+    "https://github.com/YfengJ/sheetpigeon/releases/tag/v1.0.0",
+    "https://raw.githubusercontent.com/YfengJ/sheetpigeon/f409ce8a1afa4bd0532192d5f7bbfb95b63fc254/README.md",
+    "https://raw.githubusercontent.com/YfengJ/sheetpigeon/f409ce8a1afa4bd0532192d5f7bbfb95b63fc254/README.zh-CN.md",
+    "https://raw.githubusercontent.com/YfengJ/sheetpigeon/f409ce8a1afa4bd0532192d5f7bbfb95b63fc254/examples/README.md",
+    "https://raw.githubusercontent.com/YfengJ/sheetpigeon/f409ce8a1afa4bd0532192d5f7bbfb95b63fc254/docs/behavior.md",
+    "https://raw.githubusercontent.com/YfengJ/sheetpigeon/f409ce8a1afa4bd0532192d5f7bbfb95b63fc254/src/demo.ts"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/YfengJ/sheetpigeon/f409ce8a1afa4bd0532192d5f7bbfb95b63fc254/docs/review-en.png",
+  "imageCredit": "© 2026 YfengJ，SheetPigeon v1.0.0 三家门店虚构盘点样例的英文核对界面截图，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/YfengJ/sheetpigeon/f409ce8a1afa4bd0532192d5f7bbfb95b63fc254/LICENSE",
+  "title": "收表鸽公开演示合并 Excel 回表，同一货号报了两个数怎么选",
+  "lead": "北京时间 12 月 17 日，开发者 YfengJ 发布开源软件收表鸽 SheetPigeon v1.0.0，用三家虚构门店的四份盘点表演示如何核对冲突、追查漏报并导出合并副本。",
+  "content": "北岸店的帆布袋账面有 24 个，初盘填了 21，复盘又报了 23。在中文样例中，把四份回表一起导入后，软件按货号匹配记录，把两次填报的数字并排列出，并注明各自来自哪个文件、哪个单元格。核对人选中复盘值 23，导出的库存表就会在 F6 写入这个数。\n\n枫林店调换了行列顺序，仍能按编号找到对应记录。湖畔店漏交了货号 00112，核对人可以只为这一行生成补收表。用表格软件打开合并副本并重算公式后，样例汇总页显示已盘 11 行、实盘 283 件，还有 1 行待盘。\n\n发布页提供可离线使用的单文件网页版和中英文样例包。工具仅更新已有记录，不支持新增行或删除行。项目文件包含未加密的总表、回表和选择记录，分发时应给各店单独发送对应的工作簿。",
+  "insight": "盘点时，填零和漏填需要分别处理。样例中货号 00104 的实盘数为零，备注是“待到货”。如果把缺报也算成零，汇总数字就会掩盖还有哪家门店需要补交。"
+}

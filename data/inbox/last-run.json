@@ -1,15 +1,60 @@
 {
-  "at": "2026-12-17T21:50:35.315+08:00",
-  "accepted": 0,
+  "at": "2026-12-18T03:08:22.524+08:00",
+  "accepted": 25,
+  "cards": 0,
+  "articles": 18,
   "rejected": 0,
   "skipped": 0,
+  "acceptedIds": [
+    "classic-bombardier-b7-snowmobile-1937",
+    "classic-buffalo-dart-elevator-1842",
+    "classic-crossness-beam-engines-18650404",
+    "classic-harrison-h4-longitude-1759",
+    "classic-honda-super-cub-c100-1958",
+    "classic-howrah-suspended-span-19430203",
+    "classic-wuhan-bridge-core-sampling-19571015",
+    "flash-model-studio-statement-checks-20261217",
+    "flash-usesdelta-codecov-inputs-20261217",
+    "intel-adobe-generative-edit-controls-20261216",
+    "intel-amd-hyperloom-radeon-qwen-20261215",
+    "intel-brazil-inmet-forecast-room-20261215",
+    "intel-chongqing-wanzhou-trial-20261215",
+    "intel-fervo-cape-geothermal-20261216",
+    "intel-sbb-leman-express-award-20261216",
+    "intel-taijing-six-antenna-20261216",
+    "intel-uk-hs2-civil-progress-20261216",
+    "intel-uq-wear-alloys-20261215",
+    "startup-eventfirst-berlin-preseed-20261124",
+    "startup-jjcompanies-marine-series-a-20261216",
+    "startup-meissa-kai-ground-software-20261214",
+    "startup-netbox-labs-series-c-20261214",
+    "startup-nextesy-swisscom-seed-20261126",
+    "startup-rhinos-library-cleaning-20261208",
+    "startup-semiqon-vtt-cooling-20261216"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [],
   "pendingCovers": 1,
   "pendingCoverDetail": [
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "原图读取超时，保留原稿，2026-12-17T17:50:35.313Z 后重试"
+      "reason": "原图读取超时，保留原稿，2026-12-17T23:07:00.393Z 后重试"
     }
-  ]
+  ],
+  "pendingSourceDetail": [
+    {
+      "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
+      "id": "intel-east-anglia-three-hvdc-20261215",
+      "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
+      "retryAt": 1797535860899,
+      "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
+    }
+  ],
+  "totals": {
+    "cards": 347,
+    "articles": 286,
+    "classics": 160
+  }
 }

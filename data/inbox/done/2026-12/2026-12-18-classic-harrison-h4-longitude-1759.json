@@ -1,0 +1,94 @@
+{
+  "id": "classic-harrison-h4-longitude-1759",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "船开出港口，为什么要让一只表留在岸上的时间？",
+  "gist": "大海上没有经度路标。哈里森把出发港的时间带上船，表每天多走几秒，推算出来的船位就会一点点偏离。",
+  "source": "格林尼治皇家博物馆、美国国家标准与技术研究院馆藏论文、史密森尼国家航空航天博物馆",
+  "sourceUrl": "https://www.rmg.co.uk/collections/objects/rmgc-object-79142",
+  "verifiedSources": [
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-79142",
+    "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem",
+    "https://tf.nist.gov/general/pdf/2533.pdf",
+    "https://timeandnavigation.si.edu/navigating-at-sea/longitude-problem/solving-longitude-problem/innovation-in-england"
+  ],
+  "occurredAt": "1759",
+  "category": "航海计时",
+  "risk": "表盘直径采用馆藏实测记录。时间误差算例只说明经度换算关系。",
+  "gap": "1759 年为 H4 制成之年，牙买加试航另记。封面为 2009 年馆藏实拍。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Harrison_H4_chronometer.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Harrison_H4_chronometer.jpg",
+  "imageCredit": "Colonel Warden，Harrison H4 chronometer，Wikimedia Commons，CC BY-SA 3.0，封面转码并沿用原许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Harrison_H4_chronometer.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "约翰·哈里森 · H4 航海表",
+    "opening": "海上测得当地正午，表针却指着下午一点。先别拨表。假如它还准确地走着出发港的时间，这一小时恰好能告诉你，船在港口以西多远。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "四分钟就是一度",
+        "body": "船员可以观测太阳确定当地正午，另一个时刻则要从岸上带来。地球一天转过三百六十度，两地相差四分钟，经度就差一度。假使一只表每天快四秒，出海六十天便会多走四分钟。即使船员把太阳看准了，算出的经度也会差整整一度。",
+        "facts": [
+          {
+            "label": "换算关系",
+            "value": "4 分钟对应经度 1 度"
+          },
+          {
+            "label": "题中时差",
+            "value": "1 小时对应 15 度"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "从大钟转向怀表",
+        "body": "船身在浪里摇摆，陆地上走得准的钟到了海上也会失准。英国钟表匠约翰·哈里森钻研第三台航海钟时，另请约翰·杰弗里斯按自己的设计做了只怀表。小表的表现让他改变了方向。一七五九年完成的第四件作品，表盘直径只有一百零二毫米。",
+        "facts": [
+          {
+            "label": "馆藏编号",
+            "value": "H4"
+          },
+          {
+            "label": "制成年份",
+            "value": "1759 年"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "一秒里听见五声",
+        "body": "贴近表壳听，H4 每秒滴答五下。它的摆轮比当时普通怀表的摆轮振动得更快，摆幅也更大。摆轮和游丝组成的振荡系统还要补偿温度变化，否则从凉爽的港口驶进热带，计时的节拍也可能跟着变。",
+        "facts": [
+          {
+            "label": "节拍",
+            "value": "每秒 5 下"
+          },
+          {
+            "label": "调速部件",
+            "value": "摆轮与游丝"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "先看见哪一座岛",
+        "body": "一七六一年，哈里森的儿子威廉获准带表去牙买加试航。途中，他根据表上的时间判断，船会比船员预计的更早望见马德拉岛。返航后，评审仍要求更多证据。今天若想读懂这只表的用途，拿两个城市的当地太阳正午做比较，就能重现当年的经度算法。",
+        "facts": [
+          {
+            "label": "试航目的地",
+            "value": "牙买加"
+          },
+          {
+            "label": "途中参照",
+            "value": "马德拉岛"
+          }
+        ]
+      }
+    ]
+  }
+}
