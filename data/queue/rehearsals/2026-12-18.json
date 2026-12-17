@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 12,
-      "passed": 9
+      "passed": 8
     },
     "startup": {
       "eligible": 7,
@@ -76,6 +76,13 @@
       "reason": "intel-google-school-search-controls-20261216 A 来源只有 1 条可读（需 2 条）；不合格：https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law → blocked（来源访问受限）；https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/ → http-error（未返回 HTTP 200）；https://apnews.com/article/39f1e77e7fe235b8b00e10af06ef8b27 → blocked（来源访问受限）"
     },
     {
+      "id": "intel-sbb-leman-express-award-20261216",
+      "channel": "intel",
+      "file": "2026-12-18-intel-sbb-leman-express-award-20261216.json",
+      "passed": false,
+      "reason": "intel-sbb-leman-express-award-20261216 A 来源只有 1 条可读（需 2 条）；不合格：https://news.sbb.ch/fr/01a26541-d602-76a6-a728-07d2b506c0ee/les-cff-achetent-25-nouveaux-trains-aupres-dalstom-pour-le-leman-express → blocked（来源访问受限）；https://www.watson.ch/fr/suisse/transports/180879267-les-cff-vont-investir-un-demi-milliard-pour-le-leman-express → timeout（The operation was aborted）"
+    },
+    {
       "id": "intel-tencent-hy3d-flash-20261215",
       "channel": "intel",
       "file": "2026-12-18-intel-tencent-hy3d-flash-20261215.json",
@@ -106,12 +113,11 @@
     "startup-rhinos-library-cleaning-20261208",
     "classic-wuhan-bridge-core-sampling-19571015",
     "startup-semiqon-vtt-cooling-20261216",
-    "intel-sbb-leman-express-award-20261216",
     "intel-taijing-six-antenna-20261216",
     "intel-uk-hs2-civil-progress-20261216",
     "intel-uq-wear-alloys-20261215"
   ],
   "evidenceVersion": "22d2058e8dd0bac9f669436ac0f7150dc5ef9542436402232edbb29cf27ffaff",
-  "checkedAt": "2026-12-17T06:21:25.800Z",
-  "run": "49990894232"
+  "checkedAt": "2026-12-17T13:53:31.962Z",
+  "run": "50068307883"
 }
