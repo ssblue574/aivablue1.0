@@ -1,11 +1,11 @@
 {
   "day": "2026-12-19",
-  "searched": 88,
-  "examined": 21,
-  "apiCalls": 8,
-  "readme": 21,
+  "searched": 0,
+  "examined": 0,
+  "apiCalls": 1,
+  "readme": 0,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1348,21 +1348,8 @@
       "day": "2026-12-19"
     }
   ],
-  "searches": [
-    {
-      "date": "created",
-      "term": "\"live demo\" in:readme",
-      "returned": 60,
-      "eligible": 56
-    },
-    {
-      "date": "created",
-      "term": "\"interactive example\" in:readme",
-      "returned": 28,
-      "eligible": 28
-    }
-  ],
-  "releases": 2,
+  "searches": [],
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
