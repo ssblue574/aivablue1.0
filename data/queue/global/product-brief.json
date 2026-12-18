@@ -1,39 +1,39 @@
 {
   "schema": 1,
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "counts": {
-    "raw": 126,
-    "groups": 108,
+    "raw": 128,
+    "groups": 110,
     "merged": 18,
-    "firstSeen": 14,
-    "reportToday": 3,
-    "catalogueToday": 1,
+    "firstSeen": 3,
+    "reportToday": 2,
+    "catalogueToday": 0,
     "samePage": 0,
     "withFields": 0,
     "namedSpecPages": 2,
     "withNamedFields": 0,
-    "verify": 8,
-    "other": 10,
-    "undated": 5,
+    "verify": 9,
+    "other": 7,
+    "undated": 6,
     "index": 38,
-    "older": 18,
+    "older": 22,
     "hold": 28,
-    "covered": 1,
+    "covered": 0,
     "priceConflicts": 1,
-    "targets": 46,
+    "targets": 45,
     "issued": 8,
-    "pending": 38,
+    "pending": 37,
     "restricted": 0,
     "pages": 8,
     "readable": 6,
     "nativePrice": 1,
     "nativeCNY": 0,
-    "nativeImages": 4,
+    "nativeImages": 5,
     "imageChecked": 3,
     "imageHeaders": 3,
     "salesReview": 0,
-    "nativeFeatures": 2,
-    "nativeSpecs": 2,
+    "nativeFeatures": 3,
+    "nativeSpecs": 3,
     "priceHints": 0,
     "specHints": 0
   },
@@ -209,9 +209,139 @@
           "overseas": 6
         }
       }
+    },
+    {
+      "day": "2026-12-19",
+      "counts": {
+        "raw": 128,
+        "groups": 110,
+        "merged": 18,
+        "firstSeen": 3,
+        "reportToday": 2,
+        "catalogueToday": 0,
+        "samePage": 0,
+        "withFields": 0,
+        "namedSpecPages": 2,
+        "withNamedFields": 0,
+        "verify": 9,
+        "other": 7,
+        "undated": 6,
+        "index": 38,
+        "older": 22,
+        "hold": 28,
+        "covered": 0,
+        "priceConflicts": 1,
+        "targets": 45,
+        "issued": 8,
+        "pending": 37,
+        "restricted": 0,
+        "pages": 8,
+        "readable": 6,
+        "nativePrice": 1,
+        "nativeCNY": 0,
+        "nativeImages": 5,
+        "imageChecked": 3,
+        "imageHeaders": 3,
+        "salesReview": 0,
+        "nativeFeatures": 3,
+        "nativeSpecs": 3,
+        "priceHints": 0,
+        "specHints": 0
+      },
+      "usage": {
+        "firecrawl": 0,
+        "apify": 1
+      },
+      "checked": {
+        "firecrawl": [],
+        "apify": []
+      },
+      "paused": [],
+      "editorial": null
     }
   ],
   "groups": [
+    {
+      "id": "42f2fbd3d5683f833c87",
+      "model": null,
+      "firstSeen": "2026-12-19",
+      "links": [
+        {
+          "title": "从好莱坞工作室到车企与机器人团队，Seedance 客户生态亮相 FORCE 大会",
+          "url": "https://www.leiphone.com/category/industrynews/GY9mCJ8U13ouONut.html",
+          "source": "雷峰网",
+          "index": false,
+          "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-18",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-18",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "66eb3d9bf9a8bc6a8450",
+      "model": null,
+      "firstSeen": "2026-12-19",
+      "links": [
+        {
+          "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
+          "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
+          "source": "Robotics & Automation News",
+          "index": false,
+          "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-19",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-19",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "ef86ca0b7d1c64243e53",
+      "model": null,
+      "firstSeen": "2026-12-19",
+      "links": [
+        {
+          "title": "HEBI Robotics launches modular actuators for underwater robots",
+          "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
+          "source": "Robotics & Automation News",
+          "index": false,
+          "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-19",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-19",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "00b06c5f934a41b87001",
       "model": null,
@@ -257,33 +387,6 @@
       "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-17",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "011c9635387c2c0652b9",
-      "model": null,
-      "firstSeen": "2026-12-17",
-      "links": [
-        {
-          "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案",
-          "url": "https://www.qbitai.com/2026/12/517527.html",
-          "source": "量子位",
-          "index": false,
-          "firstSeen": "2026-12-17",
-          "reportDate": "2026-12-16",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -420,35 +523,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "bc19898ab961c5231705",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
-          "url": "https://www.ithome.com/1/043/078.htm",
-          "source": "IT之家",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-16",
-          "event": "announcement"
-        }
-      ],
-      "targets": [
-        "https://www.ithome.com/1/043/078.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "a43522fd9a6a1d19f59d",
       "model": null,
       "firstSeen": "2026-12-18",
@@ -559,33 +633,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "5f790785234dd59327bc",
-      "model": null,
-      "firstSeen": "2026-12-17",
-      "links": [
-        {
-          "title": "Seven ‘Apple Home Collection' products now available, including smart lock",
-          "url": "https://9to5mac.com/2026/12/16/seven-apple-home-collection-products-now-available-including-smart-lock/",
-          "source": "9to5Mac",
-          "index": false,
-          "firstSeen": "2026-12-17",
-          "reportDate": "2026-12-16",
-          "event": "sale"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
-      "headlineCNY": [],
-      "eventHints": [
-        "sale"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "6b606dd85aaade7bd444",
       "model": null,
       "firstSeen": "2026-12-17",
@@ -671,63 +718,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "9c43346fec5226cd0fb2",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "Ultrahuman drops the Dune Part 3 edition of its Ring Pro smart ring",
-          "url": "https://www.techradar.com/health-fitness/following-ringconns-lord-of-the-rings-collab-ultrahuman-joins-in-with-the-dune-part-3-edition-of-its-pro-smart-ring",
-          "source": "TechRadar",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-16",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "a12ea5df08ea9ff072e1",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞到下一段",
-          "url": "https://news.mydrivers.com/1/1173/1173752.htm",
-          "source": "快科技",
-          "index": false,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-12-16",
-          "event": "reference",
-          "originalReportDate": "2026-12-16"
-        }
-      ],
-      "targets": [
-        "https://news.mydrivers.com/1/1173/1173752.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-16",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "fd236b948ac34d4ed369",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -742,7 +732,9 @@
           "event": "reference"
         }
       ],
-      "targets": [],
+      "targets": [
+        "https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm"
+      ],
       "indexOnly": false,
       "latestReport": null,
       "headlineCNY": [],
@@ -750,8 +742,7 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "covered",
-      "relatedSubmission": "同系列 VENTUNO Q，规格需另核",
+      "queue": "undated",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -2077,6 +2068,60 @@
       "unverifiedPrices": []
     },
     {
+      "id": "011c9635387c2c0652b9",
+      "model": null,
+      "firstSeen": "2026-12-17",
+      "links": [
+        {
+          "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案",
+          "url": "https://www.qbitai.com/2026/12/517527.html",
+          "source": "量子位",
+          "index": false,
+          "firstSeen": "2026-12-17",
+          "reportDate": "2026-12-16",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "5f790785234dd59327bc",
+      "model": null,
+      "firstSeen": "2026-12-17",
+      "links": [
+        {
+          "title": "Seven ‘Apple Home Collection' products now available, including smart lock",
+          "url": "https://9to5mac.com/2026/12/16/seven-apple-home-collection-products-now-available-including-smart-lock/",
+          "source": "9to5Mac",
+          "index": false,
+          "firstSeen": "2026-12-17",
+          "reportDate": "2026-12-16",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "165ccc81b29ff3715ecd",
       "model": null,
       "firstSeen": "2026-12-16",
@@ -2099,6 +2144,62 @@
       "headlineCNY": [],
       "eventHints": [
         "catalogue"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "9c43346fec5226cd0fb2",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "Ultrahuman drops the Dune Part 3 edition of its Ring Pro smart ring",
+          "url": "https://www.techradar.com/health-fitness/following-ringconns-lord-of-the-rings-collab-ultrahuman-joins-in-with-the-dune-part-3-edition-of-its-pro-smart-ring",
+          "source": "TechRadar",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "a12ea5df08ea9ff072e1",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "硬核除冰机器人上线！10分钟啃完500米高压线：还能自己飞到下一段",
+          "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "reference"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1173/1173752.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
       ],
       "releaseDate": null,
       "queue": "older",
@@ -2164,6 +2265,35 @@
       "unverifiedPrices": []
     },
     {
+      "id": "bc19898ab961c5231705",
+      "model": null,
+      "firstSeen": "2026-12-16",
+      "links": [
+        {
+          "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+          "url": "https://www.ithome.com/1/043/078.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-16",
+          "reportDate": "2026-12-16",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/043/078.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-16",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "c09531d18701d157fa18",
       "model": null,
       "firstSeen": "2026-12-16",
@@ -2186,36 +2316,6 @@
       "headlineCNY": [],
       "eventHints": [
         "catalogue"
-      ],
-      "releaseDate": null,
-      "queue": "older",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "05dc298f10a29ebcd52c",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "Garmin 佳明发布 Descent X10 智能专业潜水电脑",
-          "url": "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
-          "source": "佳明大陆新品新闻室",
-          "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-11-18",
-          "event": "announcement"
-        }
-      ],
-      "targets": [
-        "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
-        "https://www.garmin.com.cn/products/wearables/descent-x10/"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-11-18",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
       ],
       "releaseDate": null,
       "queue": "older",
@@ -3413,7 +3513,7 @@
   "pages": [
     {
       "url": "https://www.ithome.com/1/043/337.htm",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -3425,13 +3525,13 @@
       },
       "imageCheck": {
         "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 113360
+        "mime": "image/png",
+        "bytes": 501834
       }
     },
     {
       "url": "https://www.ithome.com/1/043/322.htm",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -3444,7 +3544,7 @@
     },
     {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -3468,13 +3568,13 @@
       },
       "imageCheck": {
         "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 44880
+        "mime": "image/jpeg",
+        "bytes": 132092
       }
     },
     {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "attempts": 1,
       "listing": {
         "kind": "brand",
@@ -3485,35 +3585,64 @@
         "currency": "USD",
         "value": 24,
         "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14.webp?v=1797581177",
-        "observedOn": "2026-12-18"
+        "observedOn": "2026-12-19"
       },
       "status": "unconfirmed"
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "attempts": 1,
       "status": "unexpected-page"
     },
     {
-      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
-      "day": "2026-12-18",
+      "url": "https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm",
+      "day": "2026-12-19",
       "attempts": 1,
+      "listing": {
+        "value": 2624.99,
+        "model": "Arduino VENTUNO Q",
+        "source": "https://www.waveshare.net/left_column/new.htm",
+        "kind": "new-arrival"
+      },
       "status": "ok",
       "native": {
-        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
-        "articleDate": "2026-12-16",
+        "title": "Arduino VENTUNO Q 边缘AI计算机 高通和STM32双架构 40 dense TOPS 丰富工业/机器人扩展",
+        "articleDate": null,
         "specs": [
-          "10分钟",
-          "500米"
+          "250MHz",
+          "4MB",
+          "1.5MB",
+          "16GB",
+          "2×8GB",
+          "64GB",
+          "6GHz",
+          "20V",
+          "24V",
+          "-10°C",
+          "60°C",
+          "160×100×25.8mm"
         ],
-        "features": [],
-        "image": null
+        "features": [
+          "深度测量",
+          "无线连接"
+        ],
+        "image": "https://www.waveshare.net/photo/development-board/Arduino-VENTUNO-Q/Arduino-VENTUNO-Q-1.jpg",
+        "model": "Arduino VENTUNO Q",
+        "sku": "35981"
+      },
+      "apify": {
+        "status": "request-failed"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 253837
       }
     },
     {
       "url": "https://www.dfrobot.com.cn/goods-4361.html",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "attempts": 1,
       "listing": {
         "value": 469,
@@ -3583,16 +3712,11 @@
             "value": "335 g"
           }
         ]
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/jpeg",
-        "bytes": 18825
       }
     },
     {
       "url": "https://www.dfrobot.com/product-3152.html",
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "attempts": 1,
       "status": "ok",
       "native": {
