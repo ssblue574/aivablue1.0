@@ -22,17 +22,17 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 9,
-      "pendingRelease": 0,
-      "openTopics": 18,
+      "pendingRelease": 1,
+      "openTopics": 17,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -92,8 +92,7 @@
     "product",
     "flash",
     "startup",
-    "classic",
-    "intel"
+    "classic"
   ],
   "coreMet": false,
   "allMet": false,
@@ -104,7 +103,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-18T02:20:50.009Z",
     "eligibleIds": [],
     "skipped": [],
     "stalledIds": [
@@ -115,8 +114,8 @@
   "publication": {
     "nextCheck": "2026-12-18T21:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 1,
+    "needed": 9,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -124,8 +123,8 @@
     },
     "targetDay": "2026-12-18"
   },
-  "uniqueAdmitted": 25,
-  "totalAdmitted": 16,
+  "uniqueAdmitted": 26,
+  "totalAdmitted": 17,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -143,7 +142,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 9,
+      "admitted": 10,
       "waiting": 1,
       "reference": 10
     },
@@ -329,7 +328,7 @@
     },
     "intel": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -347,9 +346,7 @@
           "GB": 1,
           "AU": 1
         },
-        "concentrated": [
-          "CN"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "blog.adobe.com",
@@ -374,7 +371,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 89,
+        "total": 90,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -420,7 +417,7 @@
           ],
           [
             "nasa.gov",
-            4
+            5
           ],
           [
             "news.cn",
@@ -600,7 +597,7 @@
       "planned": 77,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -627,6 +624,7 @@
     "intel-brazil-inmet-forecast-room-20261215",
     "intel-chongqing-wanzhou-trial-20261215",
     "intel-fervo-cape-geothermal-20261216",
+    "intel-nasa-x-59-completes-50th-20261217",
     "intel-sbb-leman-express-award-20261216",
     "intel-taijing-six-antenna-20261216",
     "intel-uk-hs2-civil-progress-20261216",
@@ -666,7 +664,9 @@
     "startup-rhinos-library-cleaning-20261208",
     "startup-semiqon-vtt-cooling-20261216"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "intel-nasa-x-59-completes-50th-20261217"
+  ],
   "waitingIds": [
     "intel-east-anglia-three-hvdc-20261215",
     "startup-slip-robotics-heavy-loads-20261210"
