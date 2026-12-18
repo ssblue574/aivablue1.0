@@ -1,22 +1,15 @@
 {
-  "at": "2026-12-18T12:31:23.262+08:00",
-  "accepted": 1,
-  "cards": 0,
-  "articles": 1,
+  "at": "2026-12-18T16:51:29.261+08:00",
+  "accepted": 0,
   "rejected": 0,
   "skipped": 0,
-  "acceptedIds": [
-    "intel-nasa-x-59-completes-50th-20261217"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [],
   "pendingCovers": 1,
   "pendingCoverDetail": [
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "原图读取超时，保留原稿，2026-12-18T06:20:18.131Z 后重试"
+      "reason": "原图读取超时，保留原稿，2026-12-18T12:51:29.259Z 后重试"
     }
   ],
   "pendingSourceDetail": [
@@ -24,13 +17,8 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1797570071625,
+      "retryAt": 1797585632329,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     }
-  ],
-  "totals": {
-    "cards": 347,
-    "articles": 287,
-    "classics": 160
-  }
+  ]
 }
