@@ -28,7 +28,7 @@
       "stalled": 1,
       "visible": 9,
       "pendingRelease": 1,
-      "openTopics": 17,
+      "openTopics": 18,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 0,
@@ -103,7 +103,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": "2026-12-18T04:31:59.272Z",
+    "checkedAt": "2026-12-18T15:11:38.227Z",
     "eligibleIds": [],
     "skipped": [],
     "stalledIds": [
@@ -112,7 +112,7 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-18T21:00:00+08:00",
+    "nextCheck": "2026-12-19T09:00:00+08:00",
     "threshold": 10,
     "pending": 1,
     "needed": 9,
@@ -121,7 +121,7 @@
       "limit": 2,
       "left": 2
     },
-    "targetDay": "2026-12-18"
+    "targetDay": "2026-12-19"
   },
   "uniqueAdmitted": 26,
   "totalAdmitted": 17,
@@ -588,16 +588,26 @@
     "admitted": 7,
     "target": 10
   },
-  "candidateIdsToday": 106,
+  "candidateIdsToday": 119,
   "selectedIds": 77,
-  "assignedDistinct": 77,
+  "assignedDistinct": 81,
   "batches": [
+    {
+      "version": "f2471160247a45190c78696a84b85ce4ab7fd86fa8ee8fd93c8d32c80cc180a9",
+      "planned": 77,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 1,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "current",
       "planned": 77,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 1,
+      "admitted": 0,
       "waiting": 0,
       "held": 0,
       "live": 0
