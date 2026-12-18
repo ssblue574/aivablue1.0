@@ -2,18 +2,18 @@
   "schema": 1,
   "day": "2026-12-19",
   "counts": {
-    "raw": 129,
-    "groups": 111,
+    "raw": 130,
+    "groups": 112,
     "merged": 18,
-    "firstSeen": 4,
-    "reportToday": 2,
+    "firstSeen": 5,
+    "reportToday": 3,
     "catalogueToday": 0,
-    "samePage": 1,
-    "withFields": 1,
-    "namedSpecPages": 5,
-    "withNamedFields": 1,
+    "samePage": 2,
+    "withFields": 2,
+    "namedSpecPages": 6,
+    "withNamedFields": 2,
     "verify": 9,
-    "other": 7,
+    "other": 8,
     "undated": 3,
     "index": 39,
     "older": 25,
@@ -22,18 +22,18 @@
     "priceConflicts": 1,
     "targets": 45,
     "issued": 8,
-    "pending": 29,
-    "restricted": 0,
-    "pages": 16,
-    "readable": 14,
-    "nativePrice": 4,
+    "pending": 21,
+    "restricted": 1,
+    "pages": 24,
+    "readable": 21,
+    "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 8,
-    "imageChecked": 5,
-    "imageHeaders": 5,
+    "nativeImages": 13,
+    "imageChecked": 7,
+    "imageHeaders": 7,
     "salesReview": 0,
-    "nativeFeatures": 8,
-    "nativeSpecs": 5,
+    "nativeFeatures": 13,
+    "nativeSpecs": 7,
     "priceHints": 0,
     "specHints": 0
   },
@@ -213,18 +213,18 @@
     {
       "day": "2026-12-19",
       "counts": {
-        "raw": 129,
-        "groups": 111,
+        "raw": 130,
+        "groups": 112,
         "merged": 18,
-        "firstSeen": 4,
-        "reportToday": 2,
+        "firstSeen": 5,
+        "reportToday": 3,
         "catalogueToday": 0,
-        "samePage": 1,
-        "withFields": 1,
-        "namedSpecPages": 5,
-        "withNamedFields": 1,
+        "samePage": 2,
+        "withFields": 2,
+        "namedSpecPages": 6,
+        "withNamedFields": 2,
         "verify": 9,
-        "other": 7,
+        "other": 8,
         "undated": 3,
         "index": 39,
         "older": 25,
@@ -233,27 +233,29 @@
         "priceConflicts": 1,
         "targets": 45,
         "issued": 8,
-        "pending": 29,
-        "restricted": 0,
-        "pages": 16,
-        "readable": 14,
-        "nativePrice": 4,
+        "pending": 21,
+        "restricted": 1,
+        "pages": 24,
+        "readable": 21,
+        "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 8,
-        "imageChecked": 5,
-        "imageHeaders": 5,
+        "nativeImages": 13,
+        "imageChecked": 7,
+        "imageHeaders": 7,
         "salesReview": 0,
-        "nativeFeatures": 8,
-        "nativeSpecs": 5,
+        "nativeFeatures": 13,
+        "nativeSpecs": 7,
         "priceHints": 0,
         "specHints": 0
       },
       "usage": {
-        "firecrawl": 0,
+        "firecrawl": 1,
         "apify": 2
       },
       "checked": {
-        "firecrawl": [],
+        "firecrawl": [
+          "https://item.lenovo.com.cn/product/1059036.html"
+        ],
         "apify": [
           "https://www.mi.com/shop/buy/detail?product_id=26029"
         ]
@@ -530,6 +532,33 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "c5ab359edf9bf4e638cb",
+      "model": null,
+      "firstSeen": "2026-12-19",
+      "links": [
+        {
+          "title": "From digital fabrics to robot training: Style3D explores the physics of deformable objects",
+          "url": "https://roboticsandautomationnews.com/2026/12/18/from-digital-fabrics-to-robot-training-style3d-explores-the-physics-of-deformable-objects/108953/",
+          "source": "Robotics & Automation News",
+          "index": false,
+          "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-19",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-19",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1611,7 +1640,35 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ithome.com/1/040/128.htm",
+          "articleDate": "2026-12-10",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-10"
+          },
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": [
         "https://www.mi.com/shop/buy/detail?product_id=26029"
       ]
@@ -1651,7 +1708,17 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/030/405.htm",
+          "articleDate": "2026-11-21",
+          "event": {
+            "type": "媒体报道发布会",
+            "on": "2026-11-20"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -1789,7 +1856,20 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 2799,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2248,7 +2328,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -3664,6 +3745,11 @@
         "specs": [],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 42960
       }
     },
     {
@@ -4119,6 +4205,241 @@
         "json": true,
         "targetStatus": 200,
         "urlMatches": true
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W",
+          "20W",
+          "10W",
+          "150W",
+          "800mAh"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/040/128.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W"
+        ],
+        "features": [
+          "语音控制",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-10"
+        }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/030/405.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "优龙机器人发布如影系列外骨骼,1000台整机启动定向捐赠 - IT之家",
+        "articleDate": "2026-11-21",
+        "specs": [
+          "5000mAh",
+          "6小时"
+        ],
+        "features": [
+          "助力控制",
+          "语音控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/745b4507-e72d-4e0d-b1d9-c0a947665e13.jpg",
+        "eventHint": {
+          "type": "媒体报道发布会",
+          "on": "2026-11-20"
+        }
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "120fps",
+          "16hours"
+        ],
+        "features": [
+          "眼动追踪"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
+        "reportedPrices": [
+          {
+            "value": 2799,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      },
+      "firecrawl": {
+        "status": "no-new-specs",
+        "specs": [],
+        "credits": 1,
+        "apiStatus": 200,
+        "json": true,
+        "targetStatus": 200,
+        "urlMatches": true
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "currency": "USD",
+        "value": 8.95,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255",
+        "observedOn": "2026-12-19"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/U234",
+        "availability": "in-stock",
+        "price": {
+          "value": 8.95,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-19"
+        },
+        "title": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003) | M5Stack-Store",
+        "features": [
+          "气压测量",
+          "温湿度测量",
+          "智能家居控制"
+        ],
+        "specs": [
+          "85°C",
+          "0.5°C",
+          "24.0x24.0x16.0mm",
+          "5.5g"
+        ],
+        "specPairs": [
+          {
+            "label": "MCU",
+            "value": "STM32G031G8U6"
+          },
+          {
+            "label": "Temperature and Humidity Sensor",
+            "value": "AHT20"
+          },
+          {
+            "label": "Barometric Pressure Sensor",
+            "value": "SPA06"
+          },
+          {
+            "label": "Temperature Measurement Range",
+            "value": "-40 ~ 85 °C (AHT20)"
+          },
+          {
+            "label": "Temperature Accuracy",
+            "value": "±0.5 °C (AHT20)"
+          },
+          {
+            "label": "Humidity Measurement Range",
+            "value": "0 ~ 100 %RH (AHT20)"
+          },
+          {
+            "label": "Humidity Accuracy",
+            "value": "±5 %RH"
+          },
+          {
+            "label": "Pressure Measurement Range",
+            "value": "300 ~ 1100 hPa"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1_1600x.webp?v=1795145255"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 33922
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "10分钟",
+          "500米"
+        ],
+        "features": [],
+        "image": null
       }
     }
   ]
