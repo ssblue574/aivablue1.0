@@ -11,7 +11,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 28,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -26,9 +26,9 @@
       "gap": 1,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 9,
-      "openTopics": 0,
+      "visible": 9,
+      "pendingRelease": 0,
+      "openTopics": 18,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 1,
@@ -43,9 +43,9 @@
       "gap": 3,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 7,
-      "openTopics": 0,
+      "visible": 7,
+      "pendingRelease": 0,
+      "openTopics": 39,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 3,
@@ -60,9 +60,9 @@
       "gap": 8,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 2,
-      "openTopics": 0,
+      "visible": 2,
+      "pendingRelease": 0,
+      "openTopics": 10,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 8,
@@ -77,9 +77,9 @@
       "gap": 3,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 7,
-      "openTopics": 0,
+      "visible": 7,
+      "pendingRelease": 0,
+      "openTopics": 10,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 3,
@@ -113,10 +113,10 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-18T09:00:00+08:00",
+    "nextCheck": "2026-12-18T21:00:00+08:00",
     "threshold": 10,
-    "pending": 25,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -591,16 +591,27 @@
     "admitted": 7,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 106,
+  "selectedIds": 77,
+  "assignedDistinct": 77,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 77,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 28,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "classic-bombardier-b7-snowmobile-1937",
     "classic-buffalo-dart-elevator-1842",
@@ -628,8 +639,7 @@
     "startup-rhinos-library-cleaning-20261208",
     "startup-semiqon-vtt-cooling-20261216"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "classic-bombardier-b7-snowmobile-1937",
     "classic-buffalo-dart-elevator-1842",
     "classic-crossness-beam-engines-18650404",
@@ -656,6 +666,7 @@
     "startup-rhinos-library-cleaning-20261208",
     "startup-semiqon-vtt-cooling-20261216"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "intel-east-anglia-three-hvdc-20261215",
     "startup-slip-robotics-heavy-loads-20261210"
