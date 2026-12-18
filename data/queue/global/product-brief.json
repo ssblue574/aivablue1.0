@@ -1,45 +1,45 @@
 {
   "schema": 1,
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "counts": {
-    "raw": 113,
-    "groups": 96,
-    "merged": 17,
-    "firstSeen": 13,
-    "reportToday": 8,
-    "catalogueToday": 0,
-    "samePage": 6,
-    "withFields": 6,
-    "namedSpecPages": 10,
-    "withNamedFields": 6,
-    "verify": 7,
-    "other": 9,
-    "undated": 2,
-    "index": 29,
-    "older": 16,
-    "hold": 30,
-    "covered": 3,
-    "priceConflicts": 2,
-    "targets": 43,
-    "issued": 1,
-    "pending": 0,
+    "raw": 126,
+    "groups": 108,
+    "merged": 18,
+    "firstSeen": 14,
+    "reportToday": 3,
+    "catalogueToday": 1,
+    "samePage": 0,
+    "withFields": 0,
+    "namedSpecPages": 2,
+    "withNamedFields": 0,
+    "verify": 8,
+    "other": 10,
+    "undated": 5,
+    "index": 38,
+    "older": 18,
+    "hold": 28,
+    "covered": 1,
+    "priceConflicts": 1,
+    "targets": 46,
+    "issued": 8,
+    "pending": 38,
     "restricted": 0,
-    "pages": 43,
-    "readable": 43,
-    "nativePrice": 9,
-    "nativeCNY": 1,
-    "nativeImages": 33,
-    "imageChecked": 14,
-    "imageHeaders": 14,
-    "salesReview": 1,
-    "nativeFeatures": 29,
-    "nativeSpecs": 22,
+    "pages": 8,
+    "readable": 6,
+    "nativePrice": 1,
+    "nativeCNY": 0,
+    "nativeImages": 4,
+    "imageChecked": 3,
+    "imageHeaders": 3,
+    "salesReview": 0,
+    "nativeFeatures": 2,
+    "nativeSpecs": 2,
     "priceHints": 0,
     "specHints": 0
   },
   "providers": {
-    "firecrawl": "格式异常，未发送",
-    "apify": "格式异常，未发送"
+    "firecrawl": "按需启用",
+    "apify": "按需启用"
   },
   "days": [
     {
@@ -151,9 +151,121 @@
           "overseas": 6
         }
       }
+    },
+    {
+      "day": "2026-12-18",
+      "counts": {
+        "raw": 126,
+        "groups": 108,
+        "merged": 18,
+        "firstSeen": 14,
+        "reportToday": 3,
+        "catalogueToday": 1,
+        "samePage": 0,
+        "withFields": 0,
+        "namedSpecPages": 2,
+        "withNamedFields": 0,
+        "verify": 8,
+        "other": 10,
+        "undated": 5,
+        "index": 38,
+        "older": 18,
+        "hold": 28,
+        "covered": 1,
+        "priceConflicts": 1,
+        "targets": 46,
+        "issued": 8,
+        "pending": 38,
+        "restricted": 0,
+        "pages": 8,
+        "readable": 6,
+        "nativePrice": 1,
+        "nativeCNY": 0,
+        "nativeImages": 4,
+        "imageChecked": 3,
+        "imageHeaders": 3,
+        "salesReview": 0,
+        "nativeFeatures": 2,
+        "nativeSpecs": 2,
+        "priceHints": 0,
+        "specHints": 0
+      },
+      "usage": {
+        "firecrawl": 0,
+        "apify": 0
+      },
+      "checked": {
+        "firecrawl": [],
+        "apify": []
+      },
+      "paused": [],
+      "editorial": {
+        "admitted": 0,
+        "visible": 0,
+        "waiting": 0,
+        "gap": 10,
+        "balanceGap": {
+          "china": 4,
+          "overseas": 6
+        }
+      }
     }
   ],
   "groups": [
+    {
+      "id": "00b06c5f934a41b87001",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "CreateMe launches robot-made T-shirt without a single stitch",
+          "url": "https://roboticsandautomationnews.com/2026/12/17/createme-launches-robot-made-t-shirt-without-a-single-stitch/108886/",
+          "source": "Robotics & Automation News",
+          "index": false,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-18",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-18",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f4273898fb78c68bdad6",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "AIROB消费级四足机器人Brio首次公开亮相",
+          "url": "https://www.qbitai.com/2026/12/517780.html",
+          "source": "量子位",
+          "index": false,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-17",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-17",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "011c9635387c2c0652b9",
       "model": null,
@@ -282,6 +394,15 @@
           "reportDate": "2026-12-17",
           "event": "announcement",
           "originalReportDate": "2026-12-17"
+        },
+        {
+          "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYnVrUGhiLTVfZ1ZjQTN3cTdaZ3h3aXRJSWk4dWxRY0E0NUlaM1ZVVW5HTkljdjF1UUNDZGRyanRZWHdzT1BZaHhYNkF1TVZ3Wk5Vb2Rnd2d0YmVuYlhQdEc3Q3l2bUphc3JmczRVYjRKWWRVc2hNWDkyT1R6Qk10bEtPN2lKTWQ2N3hFOHZfM0lFVjFjZ1RUbWY2WFlOdw?oc=5",
+          "source": "Gizmochina",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-17",
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -310,8 +431,7 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "announcement",
-          "originalReportDate": "2026-12-16"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -329,32 +449,85 @@
       "unverifiedPrices": []
     },
     {
-      "id": "411325b58d7a9e4bc7a8",
-      "model": "元力星星",
-      "firstSeen": "2026-12-15",
+      "id": "a43522fd9a6a1d19f59d",
+      "model": null,
+      "firstSeen": "2026-12-18",
       "links": [
         {
-          "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案，首款终端“元力星星”亮相",
-          "url": "https://www.ithome.com/1/042/144.htm",
-          "source": "IT之家",
+          "title": "China maps out humanoid robot standards system, targeting 100 key standards by 2028",
+          "url": "https://www.digitimes.com/news/a20261218VL222/robot-2028-miit-2026-it.html",
+          "source": "DigiTimes",
           "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-15",
-          "event": "announcement",
-          "originalReportDate": "2026-12-15"
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-18",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-18",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "ac6f79dff2cc1fbadb26",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "“Pick Up That Banana!” How Google DeepMind Brings AI Agents to the SO-101 Robot Arm",
+          "url": "https://www.seeedstudio.com/blog/2026/12/18/how-google-deepmind-brings-ai-agents-to-the-so-101-robot-arm/",
+          "source": "矽递科技",
+          "index": false,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-18",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-18",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "cd8a170fab662bd27228",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+          "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+          "source": "M5Stack 官方商城上架记录",
+          "index": false,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-18",
+          "event": "catalogue"
         }
       ],
       "targets": [
-        "https://www.ithome.com/1/042/144.htm"
+        "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-15",
+      "latestReport": "2026-12-18",
       "headlineCNY": [],
       "eventHints": [
-        "announcement"
+        "catalogue"
       ],
       "releaseDate": null,
-      "queue": "verify",
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -451,8 +624,7 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference",
-          "originalReportDate": "2026-12-17"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -481,8 +653,7 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference",
-          "originalReportDate": "2026-12-17"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -555,144 +726,6 @@
       "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
-    },
-    {
-      "id": "7528e738c1ba3227da55",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "极米记得 AI 眼镜 MemoMind One 中框版本发售：无摄像头设计，2999 元",
-          "url": "https://www.ithome.com/1/042/025.htm",
-          "source": "IT之家",
-          "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-15",
-          "event": "variant",
-          "originalReportDate": "2026-12-15"
-        }
-      ],
-      "targets": [
-        "https://www.ithome.com/1/042/025.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-15",
-      "headlineCNY": [
-        2999
-      ],
-      "eventHints": [
-        "variant"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [
-        {
-          "url": "https://www.ithome.com/1/042/025.htm",
-          "articleDate": "2026-12-15",
-          "event": null,
-          "prices": [
-            {
-              "value": 2999,
-              "currency": "CNY",
-              "basis": "零售价"
-            }
-          ]
-        }
-      ],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "e0ebfb57e5c1b247049c",
-      "model": "小米智能屏显开关 2 · 双开四键",
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "179元！小米智能屏显开关2开售：自带彩屏、四控开关",
-          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-          "source": "快科技",
-          "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-15",
-          "event": "sale",
-          "originalReportDate": "2026-12-15"
-        },
-        {
-          "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
-          "url": "https://www.ithome.com/1/041/923.htm",
-          "source": "IT之家",
-          "index": false,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-12-15",
-          "event": "sale",
-          "originalReportDate": "2026-12-15"
-        }
-      ],
-      "targets": [
-        "https://news.mydrivers.com/1/1173/1173378.htm",
-        "https://www.ithome.com/1/041/923.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-15",
-      "headlineCNY": [
-        179
-      ],
-      "eventHints": [
-        "sale"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [
-        {
-          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-          "articleDate": "2026-12-15",
-          "event": {
-            "type": "媒体报道开售",
-            "on": "2026-12-15"
-          },
-          "prices": [
-            {
-              "value": 179,
-              "currency": "CNY",
-              "basis": "定价"
-            }
-          ]
-        },
-        {
-          "url": "https://www.ithome.com/1/041/923.htm",
-          "articleDate": "2026-12-15",
-          "event": null,
-          "prices": [
-            {
-              "value": 198.8,
-              "currency": "CNY",
-              "basis": "定价"
-            },
-            {
-              "value": 178.92,
-              "currency": "CNY",
-              "basis": "到手价"
-            }
-          ]
-        }
-      ],
-      "unverifiedPrices": [],
-      "reportedPriceConflicts": [
-        {
-          "currency": "CNY",
-          "basis": "定价",
-          "variant": null,
-          "items": [
-            {
-              "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-              "value": 179
-            },
-            {
-              "url": "https://www.ithome.com/1/041/923.htm",
-              "value": 198.8
-            }
-          ]
-        }
-      ]
     },
     {
       "id": "fd236b948ac34d4ed369",
@@ -800,16 +833,7 @@
       "releaseDate": null,
       "queue": "undated",
       "evidence": [],
-      "unverifiedPrices": [
-        "https://www.dfrobot.com.cn/goods-4356.html"
-      ],
-      "crossCheck": {
-        "sku": "DFR1303",
-        "match": false,
-        "local": "https://www.dfrobot.com.cn/goods-4356.html",
-        "foreign": "https://www.dfrobot.com/product-3154.html",
-        "documentDate": null
-      }
+      "unverifiedPrices": []
     },
     {
       "id": "e870634a8190fcfd189e",
@@ -837,16 +861,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older",
+      "queue": "undated",
       "evidence": [],
-      "unverifiedPrices": [],
-      "crossCheck": {
-        "sku": "SEN0670",
-        "match": true,
-        "local": "https://www.dfrobot.com.cn/goods-4346.html",
-        "foreign": "https://www.dfrobot.com/product-3135.html",
-        "documentDate": "2026-08-20"
-      }
+      "unverifiedPrices": []
     },
     {
       "id": "77393cd83cc8f739ccf2",
@@ -860,21 +877,20 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement",
-          "originalReportDate": "2026-10-28"
+          "event": "announcement"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display"
       ],
       "indexOnly": false,
-      "latestReport": "2026-10-28",
+      "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older",
+      "queue": "undated",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -890,21 +906,263 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement",
-          "originalReportDate": "2026-11-10"
+          "event": "announcement"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot"
       ],
       "indexOnly": false,
-      "latestReport": "2026-11-10",
+      "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older",
+      "queue": "undated",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "02be6c7ff4230df8ad41",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "Such a whirlwind of news Apple has not yet demonstrated. In a few months, he wants to introduce 4 AI devices - Jablíčkář.cz",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMnktLW5ocmFFYUFheEt5Q3VSamxTdFVGTV9GMGRoSnZ2cUFGT1RfWXoxYjl2eHdRSkgwelF4aEdoVFBxWm1WRE8yb0k4N2x3eUdZd3FvbFBvV1ljeTd5bDF5cHhFaWFLeXhLR3o3SE5QY2RMbjJKRzdoMXBkTlowT3REZGl6VU9Cc1BQZnlONTlxcnA3M2pHQzVpNlNvZFBwOWlEMXc3VFBSc0F5YVFoSDctTU5pTjQ?oc=5",
+          "source": "北美开发者大会与回放",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-16",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "072158ea3a5fcab4a5c9",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "Ibis、国防ロボット学会でオンデバイスAIの映像補正技術を公開 - 디지털투데이",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWDZTZGdiTUJRUTBLWUZ4MlJ4VTA2WlloZ05LaVNFUTAzZnBQSTc3Y2U2cV9WZF9PNVgwVXpPRXhDYlpGRTRYOHZVUTgwMFpmcm9NSVE5ZXdjNklCcTlzNTN5U0h5bEJSUnFTbDFNODlLSTlJTlh5SHFWUUk0UTI3bzNjQk03TGpXemd0LWNnSUJZdVhlTmVmRlQwTnpNanBKUm1VUWF6YVM0R0F2UTVHLUgwS05TeFZ0TlNKaVhFMk14RVQzZWt5UEJR?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-18",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "37f0dc96380547bca875",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "12月16日，苹果公司宣布，部分Apple Home Collection配件现已开售，包括LG视频门铃、室内摄像头、室外摄像头、泛光灯摄像头、智能一键锁、智能恒温器和温度传感器，将在部分地区的Apple Store零售店、Apple Store在线商店及Apple Store App内发售。Apple Hom - Webull",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBzMWQtWnQ5TGRadDc1ck9qZzY0VmxGR19tdXJycUdQaVZFM1NBWUk4SFNtWjc5a0dlbVN1UjlOUzZjY21JOEN3b0VJOGU5M3pCWFdDWEZKaWk?oc=5",
+          "source": "中国大陆传感与工业控制",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-17",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "3e5971bd26f283969c16",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "广东省制造业赋能·智能传感器 （广州增城）创新创业大赛晋级决赛项目名单公布 - 凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1UMVRxY1NQTmVjLU1WQmVYXzA3RnEyRmVCS09RVmtCWkNkOW5qV09FMmNiMkV6MFdRU2d4ZW5GUExxYUZtYXRzVmhfMTY?oc=5",
+          "source": "中国大陆传感与工业控制",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-07",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "4a6bfc0dc298f501f0bf",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "小米AI眼镜2代或12月中旬上市 与小米18标准版同步发布 - 凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE80UXktVHh2MkJNemVfVF9zcnlkYWp1VkhTSW9JTExnbzduUXM1NDk0NTJsdkNfV3NfRFg4czZQMEhZMFhMdWM4VkY2UTE?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-11-30",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "613ae728bcde10d69ae9",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "上市公司扎堆布局机器人传动部件业务 - 21财经",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSG1YdHd2SHhSOFNjVVZBX0luejRuYllXempyMk1BY0UxcWpMYy1YRVdXaDdqSlp2OG5CNkdiRHpBNmc3U1F0MVhRXzUwV21hMWdZeUxXMVJoVU8yZHR4N3pjanUyWGg5cW5sN3MtdzRScE9hWklNd2Nta1p2T0dsVWpidG5tLW8tbUlNbQ?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-18",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "8f7c5a949d0d487b79f8",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "Ibees亮相国防机器人学会，展示端侧AI视频增强技术 - 디지털투데이",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPckFvSmNYS1Q1V3M5czRTc1ppc1ZyTU85NVpKeG1GUkRpa2RPWWoxVm1IbGtVRldsUUtyZjR0UVJjeEVQQWJpUk9yMzRHNXozMUYwdlFwTVlGa2RsSnRMbzRvQzgtbmk0clJ2clJQeHdwZVZGNnpfSEt4T3hGV2VHR2huejdMQzNPZkJURnlEZjB3SThBa3N3QnZRU2RQMjJlQ29YVTBXdTAzNFlpUVF5Y2l3UVNDTmlSR2tXa21YUHU3RHJLV3NmZ3Vn?oc=5",
+          "source": "中国技术现场演示",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-18",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "994e19866b15d8c69867",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "12月15日，国家统计局新闻发言人、总经济师、国民经济综合统计司司长付凌晖在国新办新闻发布会上表示，智能化、绿色化的消费新产品不断迭代升级，日益受到广大消费者欢迎。前11个月，限额以上单位可穿戴智能设备零售额同比增长超过60%，高能效等级家电零售 - Webull",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9KYXdjRjJBQzZBZXRrSzE3TVR0bGpuenB6bUdaMnVjZC1VZ2kxMjczckt5NkpPUi1leFgxV2R5RDlSNWZHOU8wb0hnUUZHeFhHVU5xTUxMVU8?oc=5",
+          "source": "中国硬件与软件发布会",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-17",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f06d972203e184daaa16",
+      "model": null,
+      "firstSeen": "2026-12-18",
+      "links": [
+        {
+          "title": "JAM Project、『スーパーロボット大戦』主題歌41曲でギネス世界記録に認定！ 35周年コンプリートBOXが発売 - AppBank",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ybTNRYlhsVHRteXNlTmNqTFYxblQxek5jTEhPc0JWV1N5QUFJRFQ2bTkxNkVXWWJtVFZSWVlsZENielpqYnYzaFlNV3JKWnZoeWZweG1Yd0NQR1UwbjJYaA?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-18",
+          "reportDate": "2026-12-17",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1305,35 +1563,7 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [
-        {
-          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
-          "articleDate": "2026-12-10",
-          "event": null,
-          "prices": [
-            {
-              "value": 599,
-              "currency": "CNY",
-              "basis": "媒体报道大陆标价"
-            }
-          ]
-        },
-        {
-          "url": "https://www.ithome.com/1/040/128.htm",
-          "articleDate": "2026-12-10",
-          "event": {
-            "type": "媒体报道开售",
-            "on": "2026-12-10"
-          },
-          "prices": [
-            {
-              "value": 599,
-              "currency": "CNY",
-              "basis": "到手价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -1371,17 +1601,7 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [
-        {
-          "url": "https://www.ithome.com/1/030/405.htm",
-          "articleDate": "2026-11-21",
-          "event": {
-            "type": "媒体报道发布会",
-            "on": "2026-11-20"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -1519,32 +1739,7 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [
-        {
-          "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
-          "articleDate": null,
-          "event": null,
-          "prices": [
-            {
-              "currency": "CNY",
-              "value": 2799,
-              "basis": "商城目录标价，规格库存待核"
-            }
-          ]
-        },
-        {
-          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
-          "articleDate": "2026-12-10",
-          "event": null,
-          "prices": [
-            {
-              "value": 2799,
-              "currency": "CNY",
-              "basis": "媒体报道大陆标价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -1824,40 +2019,7 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [
-        {
-          "url": "https://www.ithome.com/1/031/160.htm",
-          "articleDate": "2026-11-23",
-          "event": null,
-          "prices": [
-            {
-              "value": 7999,
-              "currency": "CNY",
-              "basis": "定价"
-            },
-            {
-              "value": 6999,
-              "currency": "CNY",
-              "basis": "首发价"
-            }
-          ]
-        },
-        {
-          "url": "https://www.ithome.com/1/034/015.htm",
-          "articleDate": "2026-11-28",
-          "event": {
-            "type": "媒体报道开售",
-            "on": "2026-11-28"
-          },
-          "prices": [
-            {
-              "value": 6999,
-              "currency": "CNY",
-              "basis": "售价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -1998,17 +2160,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
-          "articleDate": "2026-12-12",
-          "event": {
-            "type": "厂商记录该版本发布",
-            "on": "2026-12-04"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2037,17 +2189,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
-          "articleDate": "2026-12-14",
-          "event": {
-            "type": "厂商记录该版本发布",
-            "on": "2026-12-11"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2065,7 +2207,10 @@
           "event": "announcement"
         }
       ],
-      "targets": [],
+      "targets": [
+        "https://www.garmin.com.cn/news/garmin/garmin-descent-x10/",
+        "https://www.garmin.com.cn/products/wearables/descent-x10/"
+      ],
       "indexOnly": false,
       "latestReport": "2026-11-18",
       "headlineCNY": [],
@@ -2073,36 +2218,36 @@
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "covered",
-      "relatedSubmission": "同一商品或原始链接",
+      "queue": "older",
       "evidence": [],
       "unverifiedPrices": []
     },
     {
-      "id": "30835d89eb2c3152c8f2",
-      "model": null,
+      "id": "411325b58d7a9e4bc7a8",
+      "model": "元力星星",
       "firstSeen": "2026-12-15",
       "links": [
         {
-          "title": "Garmin 佳明发布 Edge Explore 3 系列 GPS 智能碳骑迹码表",
-          "url": "https://www.garmin.com.cn/news/garmin/garmin-edge-explore3/",
-          "source": "佳明大陆新品新闻室",
+          "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案，首款终端“元力星星”亮相",
+          "url": "https://www.ithome.com/1/042/144.htm",
+          "source": "IT之家",
           "index": false,
           "firstSeen": "2026-12-15",
-          "reportDate": "2026-11-17",
+          "reportDate": "2026-12-15",
           "event": "announcement"
         }
       ],
-      "targets": [],
+      "targets": [
+        "https://www.ithome.com/1/042/144.htm"
+      ],
       "indexOnly": false,
-      "latestReport": "2026-11-17",
+      "latestReport": "2026-12-15",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "covered",
-      "relatedSubmission": "同一商品或原始链接",
+      "queue": "older",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -2118,8 +2263,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference",
-          "originalReportDate": "2026-12-05"
+          "event": "reference"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -2159,8 +2303,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference",
-          "originalReportDate": "2026-12-14"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -2175,28 +2318,38 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "7528e738c1ba3227da55",
+      "model": null,
+      "firstSeen": "2026-12-15",
+      "links": [
         {
-          "url": "https://geoshake.org/geoshake-t1-pro",
-          "articleDate": null,
-          "event": {
-            "type": "厂商预售",
-            "on": null
-          },
-          "prices": [
-            {
-              "value": 299,
-              "currency": "USD",
-              "basis": "海外预售价"
-            },
-            {
-              "value": 499,
-              "currency": "USD",
-              "basis": "海外常规定价"
-            }
-          ]
+          "title": "极米记得 AI 眼镜 MemoMind One 中框版本发售：无摄像头设计，2999 元",
+          "url": "https://www.ithome.com/1/042/025.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-12-15",
+          "event": "variant"
         }
       ],
+      "targets": [
+        "https://www.ithome.com/1/042/025.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-15",
+      "headlineCNY": [
+        2999
+      ],
+      "eventHints": [
+        "variant"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2211,8 +2364,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-02",
-          "event": "reference",
-          "originalReportDate": "2026-12-02"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -2265,34 +2417,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.switch-science.com/products/10975",
-          "articleDate": "2026-12-14",
-          "event": null,
-          "prices": [
-            {
-              "value": 20302,
-              "currency": "JPY",
-              "basis": "日本店标价（缺货）",
-              "variant": "左手"
-            }
-          ]
-        },
-        {
-          "url": "https://www.switch-science.com/products/10976",
-          "articleDate": "2026-12-14",
-          "event": null,
-          "prices": [
-            {
-              "value": 20302,
-              "currency": "JPY",
-              "basis": "日本店标价（缺货）",
-              "variant": "右手"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2307,8 +2432,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "sale",
-          "originalReportDate": "2026-12-14"
+          "event": "sale"
         }
       ],
       "targets": [
@@ -2321,19 +2445,9 @@
         "sale"
       ],
       "releaseDate": null,
-      "queue": "hold",
+      "queue": "older",
       "evidence": [],
-      "unverifiedPrices": [],
-      "salesReview": {
-        "dates": [
-          "2026-12-21",
-          "2027-12-21"
-        ],
-        "urls": [
-          "https://prtimes.jp/main/html/rd/p/000000003.000196044.html"
-        ],
-        "reason": "开售日期不一致"
-      }
+      "unverifiedPrices": []
     },
     {
       "id": "de28e287e2c641d378cd",
@@ -2361,20 +2475,48 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e0ebfb57e5c1b247049c",
+      "model": "小米智能屏显开关 2 · 双开四键",
+      "firstSeen": "2026-12-15",
+      "links": [
         {
-          "url": "https://www.switch-science.com/products/11505",
-          "articleDate": "2026-12-07",
-          "event": null,
-          "prices": [
-            {
-              "value": 4411,
-              "currency": "JPY",
-              "basis": "日本店标价（缺货）"
-            }
-          ]
+          "title": "179元！小米智能屏显开关2开售：自带彩屏、四控开关",
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-12-15",
+          "event": "sale"
+        },
+        {
+          "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
+          "url": "https://www.ithome.com/1/041/923.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-15",
+          "reportDate": "2026-12-15",
+          "event": "sale"
         }
       ],
+      "targets": [
+        "https://news.mydrivers.com/1/1173/1173378.htm",
+        "https://www.ithome.com/1/041/923.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-15",
+      "headlineCNY": [
+        179
+      ],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2389,8 +2531,7 @@
           "index": false,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-14",
-          "event": "announcement",
-          "originalReportDate": "2026-12-14"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -2404,20 +2545,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
-          "articleDate": "2026-12-14",
-          "event": null,
-          "prices": [
-            {
-              "value": 699,
-              "currency": "CNY",
-              "basis": "媒体报道大陆标价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2432,8 +2560,7 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement",
-          "originalReportDate": "2026-12-11"
+          "event": "announcement"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -2456,17 +2583,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
-          "articleDate": "2026-12-11",
-          "event": {
-            "type": "厂商展示升级款",
-            "on": "2026-12-10"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -2621,33 +2738,6 @@
       ],
       "targets": [],
       "indexOnly": false,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "context"
-      ],
-      "releaseDate": null,
-      "queue": "hold",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "2ef9f4fb2fabb43f7d9c",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "字节投的机器人公司，要上市了 - 36Kr",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9mV3NZSGw1Z0xtb2RwNDFlUXNMXzMwdzJ2UU91bk4xQjV6X1lZSnBBTTF0ZVcxNEpaZnpjeWJQdzRKM0NMY1JDOWQ3SGpmQQ?oc=5",
-          "source": "中国智能新品大陆定价",
-          "index": true,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-11-17",
-          "event": "context"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
       "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
@@ -3323,7 +3413,7 @@
   "pages": [
     {
       "url": "https://www.ithome.com/1/043/337.htm",
-      "day": "2026-12-17",
+      "day": "2026-12-18",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -3341,7 +3431,7 @@
     },
     {
       "url": "https://www.ithome.com/1/043/322.htm",
-      "day": "2026-12-17",
+      "day": "2026-12-18",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -3350,16 +3440,11 @@
         "specs": [],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/jpeg",
-        "bytes": 357657
       }
     },
     {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
-      "day": "2026-12-17",
+      "day": "2026-12-18",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -3388,90 +3473,31 @@
       }
     },
     {
-      "url": "https://www.ithome.com/1/043/078.htm",
-      "day": "2026-12-17",
+      "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-18",
       "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
-        "articleDate": "2026-12-16",
-        "specs": [
-          "70kg",
-          "25cm",
-          "-30°C",
-          "55°C"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "currency": "USD",
+        "value": 24,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14.webp?v=1797581177",
+        "observedOn": "2026-12-18"
       },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/jpeg",
-        "bytes": 505950
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/042/144.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "1.73英寸",
-          "10毫米"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/png",
-        "bytes": 631183
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/043/220.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "印度公布军用人形机器人 - IT之家",
-        "articleDate": "2026-12-17",
-        "specs": [],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
-      }
+      "status": "unconfirmed"
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
-      "day": "2026-12-17",
+      "day": "2026-12-18",
       "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Piezo Sonicの自律走行ロボット「Mighty-D4」が大田区中小企業新製品・新技術コンクールで最優秀賞を受賞 | 株式会社Piezo Sonicのプレスリリース",
-        "articleDate": "2026-12-17",
-        "specs": [
-          "30kg",
-          "50kg",
-          "12cm"
-        ],
-        "features": [],
-        "image": "https://prcdn.freetls.fastly.net/release_image/49450/28/49450-28-7fa7f1c76f51f4df5f75977edd4335c9-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
-        "salesDates": []
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 45000
-      }
+      "status": "unexpected-page"
     },
     {
       "url": "https://news.mydrivers.com/1/1173/1173752.htm",
-      "day": "2026-12-17",
+      "day": "2026-12-18",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -3486,116 +3512,15 @@
       }
     },
     {
-      "url": "https://www.ithome.com/1/042/025.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "极米记得 AI 眼镜 MemoMind One 中框版本发售:无摄像头设计,2999 元 - IT之家",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "16小时",
-          "46.6g",
-          "48.5g",
-          "30分钟",
-          "12小时",
-          "30小时"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ff619bf-cddb-45cd-ad3b-790f381d9305.png",
-        "reportedPrices": [
-          {
-            "value": 2999,
-            "currency": "CNY",
-            "basis": "零售价"
-          }
-        ]
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/png",
-        "bytes": 862457
-      }
-    },
-    {
-      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "7.9mm",
-          "24GHz",
-          "10分钟"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": null,
-        "reportedPrices": [
-          {
-            "value": 179,
-            "currency": "CNY",
-            "basis": "定价"
-          }
-        ],
-        "eventHint": {
-          "type": "媒体报道开售",
-          "on": "2026-12-15"
-        }
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/041/923.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "到手 179 元:小米智能屏显开关 2(双开四键)开售,单火、零火均可用 - IT之家",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "24GHz",
-          "7.9mm"
-        ],
-        "features": [
-          "智能家居控制",
-          "无线连接"
-        ],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/95ba60a3-e2f9-4faf-aa6a-3f207d5c447a.png",
-        "reportedPrices": [
-          {
-            "value": 198.8,
-            "currency": "CNY",
-            "basis": "定价"
-          },
-          {
-            "value": 178.92,
-            "currency": "CNY",
-            "basis": "到手价"
-          }
-        ]
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/png",
-        "bytes": 357436
-      }
-    },
-    {
       "url": "https://www.dfrobot.com.cn/goods-4361.html",
-      "day": "2026-12-17",
-      "attempts": 2,
+      "day": "2026-12-18",
+      "attempts": 1,
       "listing": {
         "value": 469,
         "model": null,
         "source": "https://www.dfrobot.com.cn/category-217.html",
         "kind": "new-arrival"
       },
-      "previousStatus": "ok",
       "status": "ok",
       "native": {
         "title": "EDGE101 工业级ESP32物联网可编程控制器 | 4G CAT1 + RS485/CAN/以太网 - DFRobot创客商城",
@@ -3667,9 +3592,8 @@
     },
     {
       "url": "https://www.dfrobot.com/product-3152.html",
-      "day": "2026-12-17",
-      "attempts": 2,
-      "previousStatus": "ok",
+      "day": "2026-12-18",
+      "attempts": 1,
       "status": "ok",
       "native": {
         "title": "EDGE101 ESP32 Industrial IoT Controller with 4G - DFRobot",
@@ -3712,1229 +3636,6 @@
           "value": 67,
           "currency": "USD",
           "basis": "国际站同货号标价"
-        }
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com.cn/goods-4356.html",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "RDK S100P AI开发套件欧标版本:128 TOPS 算控一体化机器人计算平台 - DFRobot创客商城",
-        "articleDate": null,
-        "specs": [
-          "128TOPS",
-          "24GB",
-          "60FPS",
-          "2.0GHz",
-          "1GHz",
-          "64GB",
-          "20V",
-          "120x121x51mm"
-        ],
-        "features": [
-          "本地推理",
-          "无线连接"
-        ],
-        "image": "https://ws.dfrobot.com.cn/FjMh6VtN5Uw6ZCbQEYdY-KC_hlIA?imageView2/1/w/486/h/486",
-        "conflict": true,
-        "model": "RDK S100P 地瓜机器人AI智能开发套件(128 TOPS AI算力,欧标插头)",
-        "sku": "DFR1303",
-        "availability": "unverified"
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com/product-3154.html",
-      "day": "2026-12-17",
-      "attempts": 2,
-      "previousStatus": "ok",
-      "status": "ok",
-      "native": {
-        "title": "RDK S100P 128 TOPS AI Computing & Robot Control Development Kit EU Version - DFRobot",
-        "model": "RDK S100P Development Kit for Robotics (128 TOPS AI computing performance, EU Plug)",
-        "sku": "DFR1303",
-        "articleDate": null,
-        "features": [],
-        "specs": [
-          "128TOPS",
-          "24GB",
-          "64GB"
-        ],
-        "specPairs": [
-          {
-            "label": "AI Performance",
-            "value": "128 TOPS"
-          },
-          {
-            "label": "CPU",
-            "value": "6x Arm Cortex-A78AE@2.0GHz"
-          },
-          {
-            "label": "MCU",
-            "value": "4x Arm Cortex-R52+@1.2GHz"
-          },
-          {
-            "label": "GPU",
-            "value": "1x Arm Mali-G78AE@100 GFLOPS"
-          },
-          {
-            "label": "Memory",
-            "value": "24GB LPDDR5, 96-bit"
-          },
-          {
-            "label": "Storage",
-            "value": "64GB eMMC；M.2 Key M (PCIe 3.0 x1) * 1"
-          },
-          {
-            "label": "Display",
-            "value": "HDMI 1.4 up to 2K@60FPS"
-          }
-        ],
-        "image": null,
-        "market": "国际站",
-        "price": {
-          "value": 899,
-          "currency": "USD",
-          "basis": "国际站同货号标价"
-        }
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com.cn/goods-4346.html",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)-AI 人工智能-DFRobot创客商城",
-        "articleDate": null,
-        "specs": [
-          "37×37mm",
-          "3.3V",
-          "5V",
-          "0.5米",
-          "2米",
-          "2.54mm",
-          "5FPS",
-          "10FPS",
-          "3.01mm",
-          "37mm",
-          "30mm",
-          "3.2mm"
-        ],
-        "features": [
-          "动作感知"
-        ],
-        "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
-        "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
-        "sku": "SEN0670",
-        "availability": "in-stock",
-        "price": {
-          "value": 169,
-          "currency": "CNY",
-          "basis": "商品页标价"
-        },
-        "specPairs": [
-          {
-            "label": "手部关键点",
-            "value": "21个关键点"
-          },
-          {
-            "label": "人体骨架关键点",
-            "value": "17个关键点"
-          },
-          {
-            "label": "固定手势识别类型",
-            "value": "13个固定手势"
-          },
-          {
-            "label": "手势有效识别距离",
-            "value": "良好光照条件下 0.1-1m，建议0.5m"
-          },
-          {
-            "label": "姿势有效识别距离",
-            "value": "良好光照条件下 2m-4m，建议2m"
-          },
-          {
-            "label": "手势识别帧率",
-            "value": "约 5 FPS"
-          },
-          {
-            "label": "骨架识别帧率",
-            "value": "约 10 FPS"
-          },
-          {
-            "label": "供电电压",
-            "value": "3.3V-5V"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com/product-3135.html",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "AI Pose Gesture Detection Sensor with Custom Learning - DFRobot",
-        "model": "Gravity: AI Pose & Gesture Recognition Sensor with Custom Learning (I2C / UART)",
-        "sku": "SEN0670",
-        "articleDate": null,
-        "features": [
-          "动作感知"
-        ],
-        "specs": [],
-        "specPairs": [
-          {
-            "label": "Hand Keypoints",
-            "value": "21 keypoints"
-          },
-          {
-            "label": "Human Skeleton Keypoints",
-            "value": "17 keypoints"
-          },
-          {
-            "label": "Fixed Gesture Types",
-            "value": "13 fixed gestures"
-          },
-          {
-            "label": "Custom Gesture Capacity",
-            "value": "Up to 8, deletable and re-learnable"
-          },
-          {
-            "label": "Custom Pose Capacity",
-            "value": "Up to 8, deletable and re-learnable"
-          },
-          {
-            "label": "Supply Voltage",
-            "value": "3.3V–5V"
-          },
-          {
-            "label": "Operating Current",
-            "value": "Typical 40mA@3.3V"
-          },
-          {
-            "label": "Communication",
-            "value": "I2C / UART"
-          }
-        ],
-        "image": null,
-        "market": "国际站",
-        "price": {
-          "value": 29.9,
-          "currency": "USD",
-          "basis": "国际站同货号标价"
-        },
-        "documentDate": "2026-08-20"
-      }
-    },
-    {
-      "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Echo Show 16: smart display with Fire TV, night vision camera",
-        "articleDate": "2026-10-28",
-        "specs": [],
-        "features": [
-          "多传感器融合",
-          "无线连接"
-        ],
-        "image": null
-      }
-    },
-    {
-      "url": "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Ring announces Ring Robotics, ushering in a new era of security",
-        "articleDate": "2026-11-10",
-        "specs": [],
-        "features": [
-          "无线连接"
-        ],
-        "image": null
-      }
-    },
-    {
-      "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Xiaomi 智能音箱 2 Pro立即购买-小米商城",
-        "model": "Xiaomi 智能音箱 2 Pro",
-        "productId": "26029",
-        "specs": [],
-        "features": [],
-        "image": null,
-        "articleDate": null
-      }
-    },
-    {
-      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
-        "articleDate": "2026-12-10",
-        "specs": [
-          "30W",
-          "20W",
-          "10W",
-          "150W",
-          "800mAh"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
-        "reportedPrices": [
-          {
-            "value": 599,
-            "currency": "CNY",
-            "basis": "媒体报道大陆标价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/040/128.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
-        "articleDate": "2026-12-10",
-        "specs": [
-          "30W"
-        ],
-        "features": [
-          "语音控制",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
-        "reportedPrices": [
-          {
-            "value": 599,
-            "currency": "CNY",
-            "basis": "到手价"
-          }
-        ],
-        "eventHint": {
-          "type": "媒体报道开售",
-          "on": "2026-12-10"
-        }
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/030/405.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "优龙机器人发布如影系列外骨骼,1000台整机启动定向捐赠 - IT之家",
-        "articleDate": "2026-11-21",
-        "specs": [
-          "5000mAh",
-          "6小时"
-        ],
-        "features": [
-          "助力控制",
-          "语音控制"
-        ],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/11/745b4507-e72d-4e0d-b1d9-c0a947665e13.jpg",
-        "eventHint": {
-          "type": "媒体报道发布会",
-          "on": "2026-11-20"
-        }
-      }
-    },
-    {
-      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "小米 AI 眼镜 Pro立即购买-小米商城",
-        "model": "小米 AI 眼镜 Pro",
-        "productId": "25988",
-        "specs": [],
-        "features": [],
-        "image": null,
-        "articleDate": null,
-        "reportedPrices": [
-          {
-            "currency": "CNY",
-            "value": 2799,
-            "basis": "商城目录标价，规格库存待核"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
-        "articleDate": "2026-12-10",
-        "specs": [
-          "120fps",
-          "16hours"
-        ],
-        "features": [
-          "眼动追踪"
-        ],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
-        "reportedPrices": [
-          {
-            "value": 2799,
-            "currency": "CNY",
-            "basis": "媒体报道大陆标价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://item.lenovo.com.cn/product/1059036.html",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
-        "articleDate": null,
-        "specs": [],
-        "features": [],
-        "image": null,
-        "model": "来酷外骨骼机器人 行者ONE",
-        "sku": "QY21Y06862"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/031/160.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家",
-        "articleDate": "2026-11-23",
-        "specs": [
-          "1.8kg",
-          "900W",
-          "3000mAh",
-          "3小时"
-        ],
-        "features": [
-          "助力控制"
-        ],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png",
-        "reportedPrices": [
-          {
-            "value": 7999,
-            "currency": "CNY",
-            "basis": "定价"
-          },
-          {
-            "value": 6999,
-            "currency": "CNY",
-            "basis": "首发价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/034/015.htm",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "联想来酷外骨骼机器人行者 ONE 开售:穿戴式助行设备、1.8kg 镁合金机身,6999 元 - IT之家",
-        "articleDate": "2026-11-28",
-        "specs": [
-          "1.8kg",
-          "900W",
-          "2×3000mAh",
-          "8小时",
-          "3小时"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/11/53604267-d691-412d-997e-bbbdae81313d.jpg?x-bce-process=image/format,f_auto",
-        "reportedPrices": [
-          {
-            "value": 6999,
-            "currency": "CNY",
-            "basis": "售价"
-          }
-        ],
-        "eventHint": {
-          "type": "媒体报道开售",
-          "on": "2026-11-28"
-        }
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
-        "sku": "U234",
-        "currency": "USD",
-        "value": 8.95,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255",
-        "observedOn": "2026-12-17"
-      },
-      "status": "ok",
-      "native": {
-        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
-        "sku": "U234",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/U234",
-        "availability": "in-stock",
-        "price": {
-          "value": 8.95,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-17"
-        },
-        "title": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003) | M5Stack-Store",
-        "features": [
-          "气压测量",
-          "温湿度测量",
-          "智能家居控制"
-        ],
-        "specs": [
-          "85°C",
-          "0.5°C",
-          "24.0x24.0x16.0mm",
-          "5.5g"
-        ],
-        "specPairs": [
-          {
-            "label": "MCU",
-            "value": "STM32G031G8U6"
-          },
-          {
-            "label": "Temperature and Humidity Sensor",
-            "value": "AHT20"
-          },
-          {
-            "label": "Barometric Pressure Sensor",
-            "value": "SPA06"
-          },
-          {
-            "label": "Temperature Measurement Range",
-            "value": "-40 ~ 85 °C (AHT20)"
-          },
-          {
-            "label": "Temperature Accuracy",
-            "value": "±0.5 °C (AHT20)"
-          },
-          {
-            "label": "Humidity Measurement Range",
-            "value": "0 ~ 100 %RH (AHT20)"
-          },
-          {
-            "label": "Humidity Accuracy",
-            "value": "±5 %RH"
-          },
-          {
-            "label": "Pressure Measurement Range",
-            "value": "300 ~ 1100 hPa"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1_1600x.webp?v=1795145255"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 33922
-      }
-    },
-    {
-      "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
-        "sourceUrl": "https://us.shelly.com/collections/new-shelly-products.atom",
-        "model": "Shelly BLU Gateway Gen3",
-        "sku": "3800235261934",
-        "currency": "USD",
-        "value": 24.99,
-        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
-        "observedOn": "2026-12-17"
-      },
-      "status": "ok",
-      "native": {
-        "model": "Shelly BLU Gateway Gen3",
-        "sku": "3800235261934",
-        "market": "Shelly 美国商城",
-        "articleDate": null,
-        "availability": "in-stock",
-        "price": {
-          "value": 24.99,
-          "currency": "USD",
-          "basis": "Shelly 美国商城目录与在售货号一致",
-          "observedOn": "2026-12-17"
-        },
-        "title": "Shelly BLU Gateway Gen3 - | Shelly USA",
-        "features": [
-          "蓝牙网关",
-          "无线连接"
-        ],
-        "specs": [
-          "60x27x11mm",
-          "10g",
-          "-20°C",
-          "40°C",
-          "5V",
-          "1W",
-          "5W",
-          "2480MHz",
-          "8MB"
-        ],
-        "specPairs": [
-          {
-            "label": "CPU",
-            "value": "Shelly ESP32 C3"
-          },
-          {
-            "label": "Flash",
-            "value": "8 MB"
-          },
-          {
-            "label": "Power supply",
-            "value": "5 V⎓ (from USB Type-A port)"
-          },
-          {
-            "label": "Power consumption",
-            "value": "< 1 W (up to 5 W peak)"
-          },
-          {
-            "label": "Ambient working temperature",
-            "value": "-20 °C to 40 °C / -5 °F to 105 °F"
-          },
-          {
-            "label": "Size (HxWxD)",
-            "value": "60x27x11 mm / 2.36x1.06x0.43 in"
-          },
-          {
-            "label": "Weight",
-            "value": "10 g / 0.35 oz"
-          }
-        ],
-        "image": "https://us.shelly.com/cdn/shop/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 13164
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B",
-        "sku": "K147-V1B",
-        "currency": "USD",
-        "value": 21,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
-        "observedOn": "2026-12-17"
-      },
-      "status": "ok",
-      "native": {
-        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B",
-        "sku": "K147-V1B",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
-        "eventHint": {
-          "type": "厂商记录该版本发布",
-          "on": "2026-12-04"
-        },
-        "availability": "in-stock",
-        "price": {
-          "value": 21,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-17"
-        },
-        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) v1B | M5Stack-Store",
-        "features": [
-          "语音识别",
-          "唤醒词",
-          "无线连接"
-        ],
-        "specs": [
-          "240MHz",
-          "8MB",
-          "2.4GHz",
-          "1W",
-          "24.0x24.0x12.9mm",
-          "24.0x24.0x14.1mm",
-          "6.6g",
-          "6.4g"
-        ],
-        "specPairs": [
-          {
-            "label": "SoC",
-            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
-          },
-          {
-            "label": "Flash",
-            "value": "8MB"
-          },
-          {
-            "label": "PSRAM",
-            "value": "8MB"
-          },
-          {
-            "label": "Color IPS Resolution",
-            "value": "128 x 128"
-          },
-          {
-            "label": "Wi-Fi",
-            "value": "2.4 GHz Wi-Fi"
-          },
-          {
-            "label": "Speaker",
-            "value": "2014 cavity speaker: 1W @ 8Ω"
-          },
-          {
-            "label": "Product Size",
-            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
-          },
-          {
-            "label": "Product Weight",
-            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 38736
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
-        "sku": "K128-LITE-V1B",
-        "currency": "USD",
-        "value": 44,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
-        "observedOn": "2026-12-17"
-      },
-      "status": "ok",
-      "native": {
-        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
-        "sku": "K128-LITE-V1B",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
-        "eventHint": {
-          "type": "厂商记录该版本发布",
-          "on": "2026-12-11"
-        },
-        "availability": "in-stock",
-        "price": {
-          "value": 44,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-17"
-        },
-        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
-        "features": [
-          "人脸识别",
-          "触控交互",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "specs": [
-          "240MHz",
-          "16MB",
-          "8MB",
-          "2.4GHz",
-          "0.3MP",
-          "1W",
-          "200mAh",
-          "54.0x54.0x16.5mm",
-          "54.0g"
-        ],
-        "specPairs": [
-          {
-            "label": "SoC",
-            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
-          },
-          {
-            "label": "Flash",
-            "value": "16MB"
-          },
-          {
-            "label": "PSRAM",
-            "value": "8MB"
-          },
-          {
-            "label": "LCD Screen",
-            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
-          },
-          {
-            "label": "6-Axis IMU",
-            "value": "BMI270"
-          },
-          {
-            "label": "Wi-Fi",
-            "value": "2.4 GHz Wi-Fi"
-          },
-          {
-            "label": "Speaker",
-            "value": "16-bit I2S amplifier chip AW88298@1W"
-          },
-          {
-            "label": "Product Size",
-            "value": "54.0 x 54.0 x 16.5mm"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 36214
-      }
-    },
-    {
-      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
-        "articleDate": "2026-12-05",
-        "specs": [
-          "16MB",
-          "32MB",
-          "2.4GHz",
-          "1W",
-          "400MHz",
-          "40MHz",
-          "5V",
-          "3.7V",
-          "4.2V",
-          "54.0x54.0x23.5mm",
-          "8MB",
-          "8MHz"
-        ],
-        "features": [
-          "触控交互",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
-        "sku": "C157",
-        "currency": "USD",
-        "value": 59,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
-        "observedOn": "2026-12-17"
-      },
-      "status": "ok",
-      "native": {
-        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
-        "sku": "C157",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
-        "availability": "in-stock",
-        "price": {
-          "value": 59,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-17"
-        },
-        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
-        "features": [
-          "触控交互",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "specs": [
-          "400MHz",
-          "40MHz",
-          "16MB",
-          "32MB",
-          "1W",
-          "5V",
-          "0.4V",
-          "3.7V",
-          "4.2V",
-          "54.0x54.0x23.5mm",
-          "51.7g"
-        ],
-        "specPairs": [
-          {
-            "label": "SoC",
-            "value": "ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz"
-          },
-          {
-            "label": "Flash",
-            "value": "16MB"
-          },
-          {
-            "label": "PSRAM",
-            "value": "32MB"
-          },
-          {
-            "label": "Display",
-            "value": "2.64\" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface"
-          },
-          {
-            "label": "Ethernet",
-            "value": "10/100 Mbps Ethernet, IP101GRI"
-          },
-          {
-            "label": "IMU",
-            "value": "LSM6DS3TR-C 6-axis motion sensor"
-          },
-          {
-            "label": "Speaker",
-            "value": "AW8737A amplifier, 1W @ 8Ω speaker"
-          },
-          {
-            "label": "Microphone",
-            "value": "ES7210 audio ADC, dual MEMS microphones, AEC support"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 130098
-      }
-    },
-    {
-      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
-        "articleDate": "2026-12-14",
-        "specs": [
-          "4.5Hz",
-          "400MHz",
-          "32MB",
-          "2.4GHz",
-          "1.25mm",
-          "28.8V",
-          "4g",
-          "8g",
-          "16g",
-          "2.5V",
-          "4.93V",
-          "3.3V"
-        ],
-        "features": [
-          "温湿度测量",
-          "无线连接"
-        ],
-        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
-      }
-    },
-    {
-      "url": "https://geoshake.org/geoshake-t1-pro",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
-        "articleDate": null,
-        "specs": [
-          "24V",
-          "2.4GHz",
-          "5V",
-          "11.1V",
-          "4.5Hz",
-          "28.8V",
-          "16g",
-          "2.5V",
-          "4.93V",
-          "3.3V",
-          "1.25mm",
-          "9V"
-        ],
-        "features": [
-          "温湿度测量",
-          "无线连接"
-        ],
-        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
-        "model": "GeoShake T1 Pro",
-        "reportedPrices": [
-          {
-            "value": 299,
-            "currency": "USD",
-            "basis": "海外预售价"
-          },
-          {
-            "value": 499,
-            "currency": "USD",
-            "basis": "海外常规定价"
-          }
-        ],
-        "eventHint": {
-          "type": "厂商预售",
-          "on": null
-        }
-      }
-    },
-    {
-      "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "TNY-360 V2 – An ESP32-S3 quadruped robot with 200Hz closed-loop control and modified MG996R servos - CNX Software",
-        "articleDate": "2026-12-02",
-        "specs": [
-          "360V",
-          "200Hz",
-          "240MHz",
-          "8MB",
-          "16MB",
-          "10cm",
-          "3MP",
-          "3W",
-          "6.7V",
-          "5V",
-          "3.3V",
-          "11.1V"
-        ],
-        "features": [
-          "触控交互",
-          "无线连接"
-        ],
-        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
-      }
-    },
-    {
-      "url": "https://www.switch-science.com/products/10975",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
-        "articleDate": null,
-        "specs": [
-          "400g",
-          "5V",
-          "5.5x2.5mm",
-          "1.89kg",
-          "40°C",
-          "150mm",
-          "2mm",
-          "10mm",
-          "16mm"
-        ],
-        "features": [
-          "差动控制"
-        ],
-        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
-        "model": "Amazing Hand - オープンソースロボットハンド(左手)",
-        "sku": "10975",
-        "supplierSku": "SEEED-100062181",
-        "availability": "out-of-stock",
-        "reportedPrices": [
-          {
-            "value": 20302,
-            "currency": "JPY",
-            "basis": "日本店标价（缺货）",
-            "variant": "左手"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.switch-science.com/products/10976",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
-        "articleDate": null,
-        "specs": [
-          "400g",
-          "5V",
-          "5.5x2.5mm",
-          "1.89kg",
-          "40°C",
-          "150mm",
-          "2mm",
-          "10mm",
-          "16mm"
-        ],
-        "features": [
-          "差动控制"
-        ],
-        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
-        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
-        "sku": "10976",
-        "supplierSku": "SEEED-100063642",
-        "availability": "out-of-stock",
-        "reportedPrices": [
-          {
-            "value": 20302,
-            "currency": "JPY",
-            "basis": "日本店标价（缺货）",
-            "variant": "右手"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Tradeisland株式会社、気持ちで寄り添うAIロボット「bibomoe(ビボモエ)」日本発売 | Tradeisland株式会社のプレスリリース",
-        "articleDate": "2026-12-14",
-        "specs": [
-          "15.5cm",
-          "330g",
-          "155mm"
-        ],
-        "features": [],
-        "image": "https://prcdn.freetls.fastly.net/release_image/196044/3/196044-3-bc5746e5d2afb13f160c1fae96ac8a48-1536x1536.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
-        "salesDates": [
-          "2026-12-21",
-          "2027-12-21"
-        ]
-      }
-    },
-    {
-      "url": "https://www.switch-science.com/products/11505",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈) — スイッチサイエンス",
-        "articleDate": null,
-        "specs": [
-          "240ms",
-          "3.3V",
-          "60cm",
-          "20cm",
-          "90cm",
-          "50°C",
-          "70°C",
-          "7.2mm",
-          "19mm"
-        ],
-        "features": [
-          "人脸识别",
-          "离线识别",
-          "掌静脉识别"
-        ],
-        "image": "https://www.switch-science.com/cdn/shop/files/7ab6cc0d-6b47-4095-ae30-16516014787a_1024x1024.jpg?v=1796616319",
-        "model": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈)",
-        "sku": "11505",
-        "supplierSku": "DFROBOT-SEN0736",
-        "availability": "out-of-stock",
-        "reportedPrices": [
-          {
-            "value": 4411,
-            "currency": "JPY",
-            "basis": "日本店标价（缺货）"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
-        "articleDate": "2026-12-14",
-        "specs": [
-          "200W",
-          "245W",
-          "120.8x76.5x66mm",
-          "80cm",
-          "120cm",
-          "140W",
-          "65W",
-          "22.5W",
-          "195W",
-          "90W",
-          "72hours",
-          "12°C"
-        ],
-        "features": [],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
-        "reportedPrices": [
-          {
-            "value": 699,
-            "currency": "CNY",
-            "basis": "媒体报道大陆标价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
-      "day": "2026-12-17",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
-        "articleDate": "2026-12-11",
-        "features": [
-          "地形感知",
-          "仿生操作"
-        ],
-        "specs": [],
-        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
-        "eventHint": {
-          "type": "厂商展示升级款",
-          "on": "2026-12-10"
         }
       }
     }
