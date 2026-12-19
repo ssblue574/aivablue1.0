@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 1,
-      "openTopics": 17,
+      "pendingRelease": 2,
+      "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -104,7 +104,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-19T01:27:48.954Z",
     "eligibleIds": [],
     "skipped": [],
     "stalledIds": [
@@ -113,10 +113,10 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-19T09:00:00+08:00",
+    "nextCheck": "2026-12-19T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 3,
+    "needed": 7,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -124,8 +124,8 @@
     },
     "targetDay": "2026-12-19"
   },
-  "uniqueAdmitted": 1,
-  "totalAdmitted": 1,
+  "uniqueAdmitted": 2,
+  "totalAdmitted": 2,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -143,7 +143,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 10
     },
@@ -329,7 +329,7 @@
     },
     "intel": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -342,13 +342,17 @@
         "concentrated": [],
         "topSources": [
           [
+            "blog.linuxmint.com",
+            1
+          ],
+          [
             "sinica.edu.tw",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 91,
+        "total": 92,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -538,7 +542,7 @@
       "planned": 73,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -551,10 +555,12 @@
   "plannedInLibrary": 0,
   "plannedExplicitA": 0,
   "admittedIds": [
+    "intel-linux-mint-27-goes-20261219",
     "intel-taiwan-launches-major-proteomics-20261218"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
+    "intel-linux-mint-27-goes-20261219",
     "intel-taiwan-launches-major-proteomics-20261218"
   ],
   "waitingIds": [

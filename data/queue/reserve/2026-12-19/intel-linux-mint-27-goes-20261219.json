@@ -1,0 +1,27 @@
+{
+  "id": "intel-linux-mint-27-goes-20261219",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-18",
+  "source": "Linux Mint / GamingOnLinux",
+  "sourceUrl": "https://blog.linuxmint.com/?p=5131",
+  "referenceUrls": [
+    "https://www.gamingonlinux.com/2026/12/linux-mint-27-adrien-released-with-full-wayland-support/",
+    "https://www.linuxmint.com/rel_adrien_cinnamon_whatsnew.php"
+  ],
+  "title": "Linux Mint 27 正式发布，Cinnamon 把 Wayland 从试验功能带入正式支持",
+  "lead": "Linux Mint 27 于 12 月 18 日发布，Cinnamon 6.8 正式支持 Wayland 的图形加速和分数缩放。旧显示会话并未因此立即退出。",
+  "content": "Linux Mint 团队于12月18日发布桌面操作系统 Linux Mint 27，代号 Adrien，并给出支持至2031年的长期维护安排。Cinnamon 6.8 正式支持 Wayland。项目的版本说明明确列出三维加速、高分辨率屏幕适配和分数缩放。原来因兼容性留在旧会话的用户，现在可以评估迁移。\n\n分数缩放解决的是屏幕上内容太小、放大一整倍又太大的问题，尤其涉及分辨率不同的外接显示器。GamingOnLinux 报道新版也改善了 Wayland 下多屏和显示切换设备的支持，并让经由 XWayland 运行的旧应用具备硬件加速。这里仍需要区分正式支持与具体设备的实际效果：系统能提供功能，不代表旧应用、显卡驱动和显示器的每种组合都已验证。\n\n新版还把休眠重新放回系统管理界面，提供混合睡眠和先挂起、低电量时转休眠的选项。挂起通常仍要供电；休眠把会话保存到磁盘，再关闭电源，恢复时也可能更慢。官方说明指出休眠需要足够的交换空间，因此菜单出现不意味着所有配置已经能用。新版锁屏同时支持 Wayland 和 X11，也说明这不是一夜之间撤掉旧会话。\n\n升级是否划算，要看常用程序、中文输入、外屏唤醒与休眠恢复能否一起正常。后续值得跟踪的是不同显卡与多屏组合的反馈，以及依赖旧显示接口的软件在兼容层中的表现。对 Linux 桌面来说，更有意义的指标是普通用户能否在自己的设备上长期使用新会话，而不是正式版发布当天就宣称兼容问题已经结束。",
+  "insight": "正式支持降低了尝试门槛；工作设备迁移仍要实测外屏、输入法和唤醒恢复。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.linuxmint.com/pictures/screenshots/adrien/cinnamon.png",
+  "imageCredit": "Linux Mint 团队，Linux Mint 27 Adrien Cinnamon 官方版本截图；依官方 FAQ 的文章及网站转载许可使用，不暗示关联。",
+  "imageLicenseUrl": "https://linuxmint.com/faq.php",
+  "verifiedSources": [
+    "https://blog.linuxmint.com/?p=5131",
+    "https://www.gamingonlinux.com/2026/12/linux-mint-27-adrien-released-with-full-wayland-support/",
+    "https://www.linuxmint.com/rel_adrien_cinnamon_whatsnew.php"
+  ]
+}
