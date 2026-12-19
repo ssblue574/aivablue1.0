@@ -2,44 +2,44 @@
   "schema": 1,
   "day": "2026-12-20",
   "counts": {
-    "raw": 140,
-    "groups": 121,
+    "raw": 141,
+    "groups": 122,
     "merged": 19,
-    "firstSeen": 1,
+    "firstSeen": 2,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 1,
-    "withFields": 1,
-    "namedSpecPages": 5,
-    "withNamedFields": 1,
+    "samePage": 2,
+    "withFields": 2,
+    "namedSpecPages": 6,
+    "withNamedFields": 2,
     "verify": 6,
     "other": 7,
     "undated": 3,
-    "index": 42,
+    "index": 43,
     "older": 34,
     "hold": 29,
     "covered": 0,
     "priceConflicts": 1,
     "targets": 48,
     "issued": 8,
-    "pending": 32,
-    "restricted": 1,
-    "pages": 16,
-    "readable": 14,
-    "nativePrice": 4,
+    "pending": 24,
+    "restricted": 2,
+    "pages": 24,
+    "readable": 20,
+    "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 8,
-    "imageChecked": 4,
-    "imageHeaders": 4,
+    "nativeImages": 13,
+    "imageChecked": 5,
+    "imageHeaders": 5,
     "salesReview": 0,
-    "nativeFeatures": 9,
-    "nativeSpecs": 5,
+    "nativeFeatures": 13,
+    "nativeSpecs": 8,
     "priceHints": 0,
     "specHints": 0
   },
   "providers": {
     "firecrawl": "按需启用",
-    "apify": "按需启用"
+    "apify": "已达当日上限"
   },
   "days": [
     {
@@ -275,44 +275,44 @@
     {
       "day": "2026-12-20",
       "counts": {
-        "raw": 140,
-        "groups": 121,
+        "raw": 141,
+        "groups": 122,
         "merged": 19,
-        "firstSeen": 1,
+        "firstSeen": 2,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 1,
-        "withFields": 1,
-        "namedSpecPages": 5,
-        "withNamedFields": 1,
+        "samePage": 2,
+        "withFields": 2,
+        "namedSpecPages": 6,
+        "withNamedFields": 2,
         "verify": 6,
         "other": 7,
         "undated": 3,
-        "index": 42,
+        "index": 43,
         "older": 34,
         "hold": 29,
         "covered": 0,
         "priceConflicts": 1,
         "targets": 48,
         "issued": 8,
-        "pending": 32,
-        "restricted": 1,
-        "pages": 16,
-        "readable": 14,
-        "nativePrice": 4,
+        "pending": 24,
+        "restricted": 2,
+        "pages": 24,
+        "readable": 20,
+        "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 8,
-        "imageChecked": 4,
-        "imageHeaders": 4,
+        "nativeImages": 13,
+        "imageChecked": 5,
+        "imageHeaders": 5,
         "salesReview": 0,
-        "nativeFeatures": 9,
-        "nativeSpecs": 5,
+        "nativeFeatures": 13,
+        "nativeSpecs": 8,
         "priceHints": 0,
         "specHints": 0
       },
       "usage": {
         "firecrawl": 0,
-        "apify": 1
+        "apify": 2
       },
       "checked": {
         "firecrawl": [],
@@ -906,6 +906,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f040bb6f6bcfdd9cc051",
+      "model": null,
+      "firstSeen": "2026-12-20",
+      "links": [
+        {
+          "title": "禹泰电工智能插座Mesh2.0使用说明书 - 米家",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeWV6NzlSeDV1cHNXSVNTbzA1WW9qZl9oUEg4aVVSbVhsajljZ3d6eTdfWFZieVVYSldubTNvWGVPcU14Rm14QjNrcndjVkdKZnF1WXRiaFVxS2ZtLUhKTnFSTml0MU1NUlRaSElIX3FnWGFsb040NkxENnc0VkdIRjBHMFhqSk5IaUtZeXdGNUk?oc=5",
+          "source": "小米",
+          "index": true,
+          "firstSeen": "2026-12-20",
+          "reportDate": "2026-12-19",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1732,7 +1759,17 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/030/405.htm",
+          "articleDate": "2026-11-21",
+          "event": {
+            "type": "媒体报道发布会",
+            "on": "2026-11-20"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -1870,7 +1907,20 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 2799,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2150,7 +2200,25 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/031/160.htm",
+          "articleDate": "2026-11-23",
+          "event": null,
+          "prices": [
+            {
+              "value": 7999,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 6999,
+              "currency": "CNY",
+              "basis": "首发价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2385,7 +2453,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         },
         {
           "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
@@ -4493,6 +4562,224 @@
           "type": "媒体报道开售",
           "on": "2026-12-10"
         }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/030/405.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "优龙机器人发布如影系列外骨骼,1000台整机启动定向捐赠 - IT之家",
+        "articleDate": "2026-11-21",
+        "specs": [
+          "5000mAh",
+          "6小时"
+        ],
+        "features": [
+          "助力控制",
+          "语音控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/745b4507-e72d-4e0d-b1d9-c0a947665e13.jpg",
+        "eventHint": {
+          "type": "媒体报道发布会",
+          "on": "2026-11-20"
+        }
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "120fps",
+          "16hours"
+        ],
+        "features": [
+          "眼动追踪"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
+        "reportedPrices": [
+          {
+            "value": 2799,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      },
+      "apify": {
+        "status": "request-failed"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/031/160.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家",
+        "articleDate": "2026-11-23",
+        "specs": [
+          "1.8kg",
+          "900W",
+          "3000mAh",
+          "3小时"
+        ],
+        "features": [
+          "助力控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png",
+        "reportedPrices": [
+          {
+            "value": 7999,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 6999,
+            "currency": "CNY",
+            "basis": "首发价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
+        "articleDate": "2026-12-17",
+        "specs": [
+          "000mAh",
+          "165W",
+          "140W",
+          "100W",
+          "65W",
+          "34cm",
+          "14.5cm",
+          "22.5W",
+          "90W",
+          "2.2hours",
+          "45W"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "currency": "USD",
+        "value": 8.95,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1.webp?v=1795145255",
+        "observedOn": "2026-12-20"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003)",
+        "sku": "U234",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/U234",
+        "availability": "in-stock",
+        "price": {
+          "value": 8.95,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-20"
+        },
+        "title": "Chain ENV with Temperature Humidity Air Pressure Sensor (AHT2+SPA06-003) | M5Stack-Store",
+        "features": [
+          "气压测量",
+          "温湿度测量",
+          "智能家居控制"
+        ],
+        "specs": [
+          "85°C",
+          "0.5°C",
+          "24.0x24.0x16.0mm",
+          "5.5g"
+        ],
+        "specPairs": [
+          {
+            "label": "MCU",
+            "value": "STM32G031G8U6"
+          },
+          {
+            "label": "Temperature and Humidity Sensor",
+            "value": "AHT20"
+          },
+          {
+            "label": "Barometric Pressure Sensor",
+            "value": "SPA06"
+          },
+          {
+            "label": "Temperature Measurement Range",
+            "value": "-40 ~ 85 °C (AHT20)"
+          },
+          {
+            "label": "Temperature Accuracy",
+            "value": "±0.5 °C (AHT20)"
+          },
+          {
+            "label": "Humidity Measurement Range",
+            "value": "0 ~ 100 %RH (AHT20)"
+          },
+          {
+            "label": "Humidity Accuracy",
+            "value": "±5 %RH"
+          },
+          {
+            "label": "Pressure Measurement Range",
+            "value": "300 ~ 1100 hPa"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1_1600x.webp?v=1795145255"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 33922
       }
     }
   ]
