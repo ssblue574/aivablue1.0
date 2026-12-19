@@ -2,18 +2,18 @@
   "schema": 1,
   "day": "2026-12-19",
   "counts": {
-    "raw": 130,
-    "groups": 112,
+    "raw": 131,
+    "groups": 113,
     "merged": 18,
-    "firstSeen": 5,
-    "reportToday": 3,
+    "firstSeen": 6,
+    "reportToday": 4,
     "catalogueToday": 0,
-    "samePage": 2,
-    "withFields": 2,
-    "namedSpecPages": 6,
-    "withNamedFields": 2,
+    "samePage": 5,
+    "withFields": 5,
+    "namedSpecPages": 9,
+    "withNamedFields": 5,
     "verify": 9,
-    "other": 8,
+    "other": 9,
     "undated": 3,
     "index": 39,
     "older": 25,
@@ -22,18 +22,18 @@
     "priceConflicts": 1,
     "targets": 45,
     "issued": 8,
-    "pending": 21,
+    "pending": 13,
     "restricted": 1,
-    "pages": 24,
-    "readable": 21,
-    "nativePrice": 5,
+    "pages": 32,
+    "readable": 29,
+    "nativePrice": 8,
     "nativeCNY": 1,
-    "nativeImages": 13,
-    "imageChecked": 7,
-    "imageHeaders": 7,
+    "nativeImages": 21,
+    "imageChecked": 9,
+    "imageHeaders": 9,
     "salesReview": 0,
-    "nativeFeatures": 13,
-    "nativeSpecs": 7,
+    "nativeFeatures": 20,
+    "nativeSpecs": 15,
     "priceHints": 0,
     "specHints": 0
   },
@@ -213,18 +213,18 @@
     {
       "day": "2026-12-19",
       "counts": {
-        "raw": 130,
-        "groups": 112,
+        "raw": 131,
+        "groups": 113,
         "merged": 18,
-        "firstSeen": 5,
-        "reportToday": 3,
+        "firstSeen": 6,
+        "reportToday": 4,
         "catalogueToday": 0,
-        "samePage": 2,
-        "withFields": 2,
-        "namedSpecPages": 6,
-        "withNamedFields": 2,
+        "samePage": 5,
+        "withFields": 5,
+        "namedSpecPages": 9,
+        "withNamedFields": 5,
         "verify": 9,
-        "other": 8,
+        "other": 9,
         "undated": 3,
         "index": 39,
         "older": 25,
@@ -233,18 +233,18 @@
         "priceConflicts": 1,
         "targets": 45,
         "issued": 8,
-        "pending": 21,
+        "pending": 13,
         "restricted": 1,
-        "pages": 24,
-        "readable": 21,
-        "nativePrice": 5,
+        "pages": 32,
+        "readable": 29,
+        "nativePrice": 8,
         "nativeCNY": 1,
-        "nativeImages": 13,
-        "imageChecked": 7,
-        "imageHeaders": 7,
+        "nativeImages": 21,
+        "imageChecked": 9,
+        "imageHeaders": 9,
         "salesReview": 0,
-        "nativeFeatures": 13,
-        "nativeSpecs": 7,
+        "nativeFeatures": 20,
+        "nativeSpecs": 15,
         "priceHints": 0,
         "specHints": 0
       },
@@ -532,6 +532,33 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "12079ba0e1471af62fcf",
+      "model": null,
+      "firstSeen": "2026-12-19",
+      "links": [
+        {
+          "title": "Govee Security Flaws Exposed 37 Million Smart Home Devices",
+          "url": "https://www.macrumors.com/2026/12/18/govee-security-flaws/",
+          "source": "MacRumors",
+          "index": false,
+          "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-19",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-19",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -2149,7 +2176,40 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/031/160.htm",
+          "articleDate": "2026-11-23",
+          "event": null,
+          "prices": [
+            {
+              "value": 7999,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 6999,
+              "currency": "CNY",
+              "basis": "首发价"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ithome.com/1/034/015.htm",
+          "articleDate": "2026-11-28",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-11-28"
+          },
+          "prices": [
+            {
+              "value": 6999,
+              "currency": "CNY",
+              "basis": "售价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2401,7 +2461,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2459,7 +2529,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "articleDate": "2026-12-14",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-11"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2503,7 +2583,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -2543,7 +2624,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -2558,7 +2640,28 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4344,6 +4447,68 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/031/160.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家",
+        "articleDate": "2026-11-23",
+        "specs": [
+          "1.8kg",
+          "900W",
+          "3000mAh",
+          "3小时"
+        ],
+        "features": [
+          "助力控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png",
+        "reportedPrices": [
+          {
+            "value": 7999,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 6999,
+            "currency": "CNY",
+            "basis": "首发价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/034/015.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "联想来酷外骨骼机器人行者 ONE 开售:穿戴式助行设备、1.8kg 镁合金机身,6999 元 - IT之家",
+        "articleDate": "2026-11-28",
+        "specs": [
+          "1.8kg",
+          "900W",
+          "2×3000mAh",
+          "8小时",
+          "3小时"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/53604267-d691-412d-997e-bbbdae81313d.jpg?x-bce-process=image/format,f_auto",
+        "reportedPrices": [
+          {
+            "value": 6999,
+            "currency": "CNY",
+            "basis": "售价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-11-28"
+        }
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003",
       "day": "2026-12-19",
       "attempts": 1,
@@ -4440,6 +4605,372 @@
         ],
         "features": [],
         "image": null
+      }
+    },
+    {
+      "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+        "sourceUrl": "https://us.shelly.com/collections/new-shelly-products.atom",
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "currency": "USD",
+        "value": 24.99,
+        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
+        "observedOn": "2026-12-19"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "market": "Shelly 美国商城",
+        "articleDate": null,
+        "availability": "in-stock",
+        "price": {
+          "value": 24.99,
+          "currency": "USD",
+          "basis": "Shelly 美国商城目录与在售货号一致",
+          "observedOn": "2026-12-19"
+        },
+        "title": "Shelly BLU Gateway Gen3 - | Shelly USA",
+        "features": [
+          "蓝牙网关",
+          "无线连接"
+        ],
+        "specs": [
+          "60x27x11mm",
+          "10g",
+          "-20°C",
+          "40°C",
+          "5V",
+          "1W",
+          "5W",
+          "2480MHz",
+          "8MB"
+        ],
+        "specPairs": [
+          {
+            "label": "CPU",
+            "value": "Shelly ESP32 C3"
+          },
+          {
+            "label": "Flash",
+            "value": "8 MB"
+          },
+          {
+            "label": "Power supply",
+            "value": "5 V⎓ (from USB Type-A port)"
+          },
+          {
+            "label": "Power consumption",
+            "value": "< 1 W (up to 5 W peak)"
+          },
+          {
+            "label": "Ambient working temperature",
+            "value": "-20 °C to 40 °C / -5 °F to 105 °F"
+          },
+          {
+            "label": "Size (HxWxD)",
+            "value": "60x27x11 mm / 2.36x1.06x0.43 in"
+          },
+          {
+            "label": "Weight",
+            "value": "10 g / 0.35 oz"
+          }
+        ],
+        "image": "https://us.shelly.com/cdn/shop/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 13164
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2026-12-19"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-19"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 38736
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "currency": "USD",
+        "value": 44,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
+        "observedOn": "2026-12-19"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-11"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 44,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-19"
+        },
+        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
+        "features": [
+          "人脸识别",
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "16MB",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "200mAh",
+          "54.0x54.0x16.5mm",
+          "54.0g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "LCD Screen",
+            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
+          },
+          {
+            "label": "6-Axis IMU",
+            "value": "BMI270"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "16-bit I2S amplifier chip AW88298@1W"
+          },
+          {
+            "label": "Product Size",
+            "value": "54.0 x 54.0 x 16.5mm"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
+        "articleDate": "2026-12-05",
+        "specs": [
+          "16MB",
+          "32MB",
+          "2.4GHz",
+          "1W",
+          "400MHz",
+          "40MHz",
+          "5V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "4GB",
+          "8MB"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "4.5Hz",
+          "400MHz",
+          "32MB",
+          "2.4GHz",
+          "1.25mm",
+          "28.8V",
+          "4g",
+          "8g",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
+      }
+    },
+    {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
       }
     }
   ]
