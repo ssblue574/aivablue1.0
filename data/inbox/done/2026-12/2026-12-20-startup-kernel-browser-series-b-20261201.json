@@ -1,0 +1,34 @@
+{
+  "id": "startup-kernel-browser-series-b-20261201",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2025 年",
+  "location": "美国旧金山",
+  "customerType": "开发 AI 助手和网页自动化服务的企业，已披露客户包括 Town、Vanta 和 Vercel",
+  "stage": "完成 B 轮融资，已有企业客户在正式服务中使用",
+  "occurredAt": "2026-12-01",
+  "title": "Kernel 获 6000 万美元 B 轮融资，给 AI 助手提供能登录和付款的云浏览器",
+  "lead": "企业让 AI 助手代订服务，除了读懂网页，还要处理登录、授权和付款。旧金山创业公司 Kernel 把这些环节做成开发团队可以调用的浏览器服务。",
+  "content": "用户让助手预约一次服务，网站却要求先登录，选好时间后还要支付订金。对开发助手的团队来说，每次任务都要解决几个具体问题。网站怎样辨认来访的程序，谁有权使用账户，付款前后又能查到哪些操作记录？\n\n12 月 1 日，Kernel 宣布完成 6000 万美元 B 轮融资，估值为 6 亿美元。Dealroom 报道，本轮由光速创投领投。老股东 Accel 和 Y Combinator 也参与了投资。按 Y Combinator 的公司档案，Kernel 于 2025 年成立，位于美国旧金山。\n\nKernel 为开发者在云端启动浏览器，让助手可以在连续任务之间保留登录状态。网站收到带有签名的请求后，可以核验来访助手的身份。企业还可以通过与密码管理工具 1Password 的集成完成登录，让模型在执行任务时无需接触密码。付款环节则对接了 Stripe 等服务商。\n\n最能看出实际使用程度的是客户 Town 的经历。该公司联合创始人兼首席执行官 Jean-Denis Greze 在融资公告中说，团队从早期测试扩展到面向企业用户正式开放服务，现有的大多数浏览器会话都由 Kernel 支持。Greze 本人也参与了这轮投资。\n\nKernel 披露，平台累计为超过 4000 家企业创建了超过两亿个浏览器实例。同一企业可以反复创建实例，这个数字无法直接说明有多少人使用，也无法说明完成了多少笔交易。公司计划用新资金继续开发身份认证、操作追踪和交易功能，并扩充支持企业部署的团队。",
+  "insight": "国内团队采购云浏览器服务时，可以按成功完成一次预约的总成本比较报价。把重复启动、登录失效和人工接手都计入，才能看出哪些环节最值得自己开发。",
+  "gap": "未披露付费企业占比、交易完成率和单次成功任务的平均成本。",
+  "source": "Kernel、Dealroom、Y Combinator",
+  "sourceUrl": "https://www.kernel.sh/blog/series-b-announcement",
+  "referenceUrls": [
+    "https://dealroom.co/news/177484-ai-browser-startup-kernel-raises-60m-at-600m-valuation/",
+    "https://www.ycombinator.com/companies/kernel",
+    "https://www.newswire.co.kr/newsRead.php?no=1048631"
+  ],
+  "verifiedSources": [
+    "https://www.kernel.sh/blog/series-b-announcement",
+    "https://dealroom.co/news/177484-ai-browser-startup-kernel-raises-60m-at-600m-valuation/",
+    "https://www.ycombinator.com/companies/kernel",
+    "https://www.newswire.co.kr/newsRead.php?no=1048631"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/12/31017998_20261203111040_4563883446.png",
+  "imageCredit": "Kernel 提供，Business Wire 经韩国 Newswire 发布。团队在旧金山办公室的合影。",
+  "imageLicenseUrl": "https://www.newswire.co.kr/?od=302"
+}

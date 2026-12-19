@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -116,8 +116,8 @@
   "publication": {
     "nextCheck": "2026-12-20T09:00:00+08:00",
     "threshold": 10,
-    "pending": 8,
-    "needed": 2,
+    "pending": 9,
+    "needed": 1,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -125,7 +125,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 1,
+  "uniqueAdmitted": 2,
   "totalAdmitted": 0,
   "lines": {
     "科技": {
@@ -402,8 +402,9 @@
     },
     "startup": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {
+          "US": 1,
           "KR": 1
         },
         "subjectUnknown": 0,
@@ -412,10 +413,15 @@
           "KR": 1
         },
         "exposed": {
+          "US": 1,
           "KR": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "kernel.sh",
+            1
+          ],
           [
             "newswire.co.kr",
             1
@@ -423,10 +429,10 @@
         ]
       },
       "lastSevenDays": {
-        "total": 75,
+        "total": 76,
         "subjects": {
+          "US": 13,
           "KR": 5,
-          "US": 12,
           "DE": 8,
           "CH": 1,
           "FI": 1,
@@ -452,8 +458,8 @@
           "JP": 33
         },
         "exposed": {
+          "US": 13,
           "KR": 5,
-          "US": 12,
           "DE": 8,
           "CH": 1,
           "FI": 1,
@@ -518,7 +524,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 1,
+    "admitted": 2,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -532,10 +538,12 @@
   "plannedInLibrary": null,
   "plannedExplicitA": null,
   "admittedIds": [
+    "startup-kernel-browser-series-b-20261201",
     "startup-onest-aqua-scan-sonar-20261211"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
+    "startup-kernel-browser-series-b-20261201",
     "startup-onest-aqua-scan-sonar-20261211"
   ],
   "waitingIds": [
