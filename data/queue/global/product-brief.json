@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-19",
   "counts": {
-    "raw": 131,
-    "groups": 113,
+    "raw": 132,
+    "groups": 114,
     "merged": 18,
-    "firstSeen": 6,
+    "firstSeen": 7,
     "reportToday": 4,
     "catalogueToday": 0,
-    "samePage": 5,
-    "withFields": 5,
-    "namedSpecPages": 9,
-    "withNamedFields": 5,
+    "samePage": 6,
+    "withFields": 6,
+    "namedSpecPages": 10,
+    "withNamedFields": 6,
     "verify": 9,
     "other": 9,
     "undated": 3,
-    "index": 39,
+    "index": 40,
     "older": 25,
     "hold": 28,
     "covered": 0,
     "priceConflicts": 1,
     "targets": 45,
     "issued": 8,
-    "pending": 13,
+    "pending": 5,
     "restricted": 1,
-    "pages": 32,
-    "readable": 29,
-    "nativePrice": 8,
+    "pages": 40,
+    "readable": 36,
+    "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 21,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 27,
+    "imageChecked": 10,
+    "imageHeaders": 10,
     "salesReview": 0,
-    "nativeFeatures": 20,
-    "nativeSpecs": 15,
+    "nativeFeatures": 26,
+    "nativeSpecs": 20,
     "priceHints": 0,
     "specHints": 0
   },
@@ -213,38 +213,38 @@
     {
       "day": "2026-12-19",
       "counts": {
-        "raw": 131,
-        "groups": 113,
+        "raw": 132,
+        "groups": 114,
         "merged": 18,
-        "firstSeen": 6,
+        "firstSeen": 7,
         "reportToday": 4,
         "catalogueToday": 0,
-        "samePage": 5,
-        "withFields": 5,
-        "namedSpecPages": 9,
-        "withNamedFields": 5,
+        "samePage": 6,
+        "withFields": 6,
+        "namedSpecPages": 10,
+        "withNamedFields": 6,
         "verify": 9,
         "other": 9,
         "undated": 3,
-        "index": 39,
+        "index": 40,
         "older": 25,
         "hold": 28,
         "covered": 0,
         "priceConflicts": 1,
         "targets": 45,
         "issued": 8,
-        "pending": 13,
+        "pending": 5,
         "restricted": 1,
-        "pages": 32,
-        "readable": 29,
-        "nativePrice": 8,
+        "pages": 40,
+        "readable": 36,
+        "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 21,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 27,
+        "imageChecked": 10,
+        "imageHeaders": 10,
         "salesReview": 0,
-        "nativeFeatures": 20,
-        "nativeSpecs": 15,
+        "nativeFeatures": 26,
+        "nativeSpecs": 20,
         "priceHints": 0,
         "specHints": 0
       },
@@ -997,6 +997,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "68e12b88a09edac55559",
+      "model": null,
+      "firstSeen": "2026-12-19",
+      "links": [
+        {
+          "title": "Meta rolls out Muse AI agent to Ray-Ban and Oakley smart glasses in the US - Cryptopolitan",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1IaTZRMGMyS2xiZ0dQWFd6dW9tYnByaWhUbzRyU3oxd282NDY5REN2OE1NTjJ3MHM5aUJSRDlmZGVSS19RSDAta2l6Ql9VTC16Q0RYSHp6V0wtdGw0SlQ1amM5RnFBRnotckF6ZWtUR2dRZWpmNmNJcg?oc=5",
+          "source": "北美开发者大会与回放",
+          "index": true,
+          "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-17",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -2486,7 +2513,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -2554,7 +2582,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -2707,7 +2736,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-02",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-02"
         }
       ],
       "targets": [
@@ -2760,7 +2790,34 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.switch-science.com/products/10975",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "左手"
+            }
+          ]
+        },
+        {
+          "url": "https://www.switch-science.com/products/10976",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "右手"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2833,7 +2890,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         },
         {
           "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
@@ -2859,7 +2917,23 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-15"
+          },
+          "prices": [
+            {
+              "value": 179,
+              "currency": "CNY",
+              "basis": "定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4781,6 +4855,24 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "70kg",
+          "25cm",
+          "-30°C",
+          "55°C"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
       "day": "2026-12-19",
       "attempts": 1,
@@ -4866,6 +4958,29 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 36214
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/042/144.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "1.73英寸",
+          "10毫米"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto"
       }
     },
     {
@@ -4896,6 +5011,91 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "currency": "USD",
+        "value": 59,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
+        "observedOn": "2026-12-19"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
+        "availability": "in-stock",
+        "price": {
+          "value": 59,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-19"
+        },
+        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "400MHz",
+          "40MHz",
+          "16MB",
+          "32MB",
+          "1W",
+          "5V",
+          "0.4V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "51.7g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "32MB"
+          },
+          {
+            "label": "Display",
+            "value": "2.64\" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface"
+          },
+          {
+            "label": "Ethernet",
+            "value": "10/100 Mbps Ethernet, IP101GRI"
+          },
+          {
+            "label": "IMU",
+            "value": "LSM6DS3TR-C 6-axis motion sensor"
+          },
+          {
+            "label": "Speaker",
+            "value": "AW8737A amplifier, 1W @ 8Ω speaker"
+          },
+          {
+            "label": "Microphone",
+            "value": "ES7210 audio ADC, dual MEMS microphones, AEC support"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
       }
     },
     {
@@ -4970,6 +5170,145 @@
         "eventHint": {
           "type": "厂商预售",
           "on": null
+        }
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "TNY-360 V2 – An ESP32-S3 quadruped robot with 200Hz closed-loop control and modified MG996R servos - CNX Software",
+        "articleDate": "2026-12-02",
+        "specs": [
+          "360V",
+          "200Hz",
+          "240MHz",
+          "8MB",
+          "16MB",
+          "10cm",
+          "3MP",
+          "3W",
+          "6.7V",
+          "5V",
+          "3.3V",
+          "11.1V"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10975",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
+        "model": "Amazing Hand - オープンソースロボットハンド(左手)",
+        "sku": "10975",
+        "supplierSku": "SEEED-100062181",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "左手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10976",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
+        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
+        "sku": "10976",
+        "supplierSku": "SEEED-100063642",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "右手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "7.9mm",
+          "24GHz",
+          "10分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 179,
+            "currency": "CNY",
+            "basis": "定价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-15"
         }
       }
     }
