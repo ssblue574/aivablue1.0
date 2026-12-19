@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-19",
   "counts": {
-    "raw": 132,
-    "groups": 114,
+    "raw": 133,
+    "groups": 115,
     "merged": 18,
-    "firstSeen": 7,
+    "firstSeen": 8,
     "reportToday": 4,
     "catalogueToday": 0,
     "samePage": 6,
@@ -15,25 +15,25 @@
     "verify": 9,
     "other": 9,
     "undated": 3,
-    "index": 40,
+    "index": 41,
     "older": 25,
     "hold": 28,
     "covered": 0,
-    "priceConflicts": 1,
+    "priceConflicts": 2,
     "targets": 45,
-    "issued": 8,
-    "pending": 5,
+    "issued": 5,
+    "pending": 0,
     "restricted": 1,
-    "pages": 40,
-    "readable": 36,
+    "pages": 45,
+    "readable": 41,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 27,
-    "imageChecked": 10,
-    "imageHeaders": 10,
+    "nativeImages": 32,
+    "imageChecked": 11,
+    "imageHeaders": 11,
     "salesReview": 0,
-    "nativeFeatures": 26,
-    "nativeSpecs": 20,
+    "nativeFeatures": 30,
+    "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0
   },
@@ -213,10 +213,10 @@
     {
       "day": "2026-12-19",
       "counts": {
-        "raw": 132,
-        "groups": 114,
+        "raw": 133,
+        "groups": 115,
         "merged": 18,
-        "firstSeen": 7,
+        "firstSeen": 8,
         "reportToday": 4,
         "catalogueToday": 0,
         "samePage": 6,
@@ -226,25 +226,25 @@
         "verify": 9,
         "other": 9,
         "undated": 3,
-        "index": 40,
+        "index": 41,
         "older": 25,
         "hold": 28,
         "covered": 0,
-        "priceConflicts": 1,
+        "priceConflicts": 2,
         "targets": 45,
-        "issued": 8,
-        "pending": 5,
+        "issued": 5,
+        "pending": 0,
         "restricted": 1,
-        "pages": 40,
-        "readable": 36,
+        "pages": 45,
+        "readable": 41,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 27,
-        "imageChecked": 10,
-        "imageHeaders": 10,
+        "nativeImages": 32,
+        "imageChecked": 11,
+        "imageHeaders": 11,
         "salesReview": 0,
-        "nativeFeatures": 26,
-        "nativeSpecs": 20,
+        "nativeFeatures": 30,
+        "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0
       },
@@ -997,6 +997,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "22736df24bc7b197ab11",
+      "model": null,
+      "firstSeen": "2026-12-19",
+      "links": [
+        {
+          "title": "宇树上市！中国人形机器人核心供应商分析 - 集微网",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBFYXJueDhPWXB0bkstUW9JVXdlY2lEZGVnem5YQklFMDhCRmpnbHRyNkZ1MmpXanUtSkhGUFFmYS0wcW9NM21z?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-06",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -2705,7 +2732,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "variant"
+          "event": "variant",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -2721,7 +2749,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/042/025.htm",
+          "articleDate": "2026-12-15",
+          "event": null,
+          "prices": [
+            {
+              "value": 2999,
+              "currency": "CNY",
+              "basis": "零售价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2875,7 +2916,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.switch-science.com/products/11505",
+          "articleDate": "2026-12-07",
+          "event": null,
+          "prices": [
+            {
+              "value": 4411,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2900,7 +2954,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -2932,9 +2987,43 @@
               "basis": "定价"
             }
           ]
+        },
+        {
+          "url": "https://www.ithome.com/1/041/923.htm",
+          "articleDate": "2026-12-15",
+          "event": null,
+          "prices": [
+            {
+              "value": 198.8,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 178.92,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
         }
       ],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "reportedPriceConflicts": [
+        {
+          "currency": "CNY",
+          "basis": "定价",
+          "variant": null,
+          "items": [
+            {
+              "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+              "value": 179
+            },
+            {
+              "url": "https://www.ithome.com/1/041/923.htm",
+              "value": 198.8
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "25776a36c0f29b4f152e",
@@ -2948,7 +3037,8 @@
           "index": false,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-14",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -2962,7 +3052,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 699,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2977,7 +3080,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-11"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -3000,7 +3104,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "articleDate": "2026-12-11",
+          "event": {
+            "type": "厂商展示升级款",
+            "on": "2026-12-10"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -5096,6 +5210,11 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 130098
       }
     },
     {
@@ -5171,6 +5290,35 @@
           "type": "厂商预售",
           "on": null
         }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/042/025.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "极米记得 AI 眼镜 MemoMind One 中框版本发售:无摄像头设计,2999 元 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "16小时",
+          "46.6g",
+          "48.5g",
+          "30分钟",
+          "12小时",
+          "30小时"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ff619bf-cddb-45cd-ad3b-790f381d9305.png",
+        "reportedPrices": [
+          {
+            "value": 2999,
+            "currency": "CNY",
+            "basis": "零售价"
+          }
+        ]
       }
     },
     {
@@ -5283,6 +5431,44 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.switch-science.com/products/11505",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "240ms",
+          "3.3V",
+          "60cm",
+          "20cm",
+          "90cm",
+          "50°C",
+          "70°C",
+          "7.2mm",
+          "19mm"
+        ],
+        "features": [
+          "人脸识别",
+          "离线识别",
+          "掌静脉识别"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/7ab6cc0d-6b47-4095-ae30-16516014787a_1024x1024.jpg?v=1796616319",
+        "model": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈)",
+        "sku": "11505",
+        "supplierSku": "DFROBOT-SEN0736",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 4411,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）"
+          }
+        ]
+      }
+    },
+    {
       "url": "https://news.mydrivers.com/1/1173/1173378.htm",
       "day": "2026-12-19",
       "attempts": 1,
@@ -5309,6 +5495,90 @@
         "eventHint": {
           "type": "媒体报道开售",
           "on": "2026-12-15"
+        }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/041/923.htm",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手 179 元:小米智能屏显开关 2(双开四键)开售,单火、零火均可用 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "24GHz",
+          "7.9mm"
+        ],
+        "features": [
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/95ba60a3-e2f9-4faf-aa6a-3f207d5c447a.png",
+        "reportedPrices": [
+          {
+            "value": 198.8,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 178.92,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "200W",
+          "245W",
+          "120.8x76.5x66mm",
+          "80cm",
+          "120cm",
+          "140W",
+          "65W",
+          "22.5W",
+          "195W",
+          "90W",
+          "72hours",
+          "12°C"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
+        "reportedPrices": [
+          {
+            "value": 699,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "day": "2026-12-19",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+        "articleDate": "2026-12-11",
+        "features": [
+          "地形感知",
+          "仿生操作"
+        ],
+        "specs": [],
+        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
+        "eventHint": {
+          "type": "厂商展示升级款",
+          "on": "2026-12-10"
         }
       }
     }
