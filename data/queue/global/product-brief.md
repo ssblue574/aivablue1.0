@@ -1,11 +1,11 @@
 # 智能硬件核查清单 · 2026-12-19
 
-按北京时间统计。133 条原始线索合并为 115 组，减少 18 条重复。今天首次看到 8 组，报道日期为今天且通过初筛的直链 4 组，目录日期为今天的 0 组。
-本日详情页已检查 **45 / 45**，还有 0 页未检查。本轮实际请求 5 页，包含复查。原站拒绝或限流 1 页，未转交第三方。
-含同日缓存，原站可读 41 / 45 页，其中 1 页列出人民币价且未发现冲突、30 页有功能线索、23 页有至少四项数值线索、32 页有图片链接。分项可重叠。
+按北京时间统计。136 条原始线索合并为 118 组，减少 18 条重复。今天首次看到 11 组，报道日期为今天且通过初筛的直链 6 组，目录日期为今天的 0 组。
+本日详情页已检查 **46 / 46**，还有 0 页未检查。本轮实际请求 1 页，包含复查。原站拒绝或限流 1 页，未转交第三方。
+含同日缓存，原站可读 42 / 46 页，其中 1 页列出人民币价且未发现冲突、30 页有功能线索、23 页有至少四项数值线索、33 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 6 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
 原厂规格表中，有 10 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 6 组。
-图片响应头抽查通过 11 / 11。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
+图片响应头抽查通过 12 / 12。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 **平台验证**
@@ -29,7 +29,9 @@
 | 优先查发布原文 | [机器人将有数字身份，《机器人产品标识码》国标正式发布](<https://www.ithome.com/1/043/322.htm>) | 2026-12-17 | 2026-12-17 | 发布措辞 |
 | 优先查发布原文 | [Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and sm](<https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/>) | 2026-12-17 | 2026-12-17 | 发布措辞 |
 | 近期报道 | [Govee Security Flaws Exposed 37 Million Smart Home Devices](<https://www.macrumors.com/2026/12/18/govee-security-flaws/>) | 2026-12-19 | 2026-12-19 | 资料 |
+| 近期报道 | [Don’t buy a smart home gift this Christmas until you do these 5 checks — from Ma](<https://www.tomsguide.com/home/smart-home/dont-buy-a-smart-home-gift-this-christmas-until-you-do-these-5-checks-from-matter-compatibility-to-ring-subscription-traps>) | 2026-12-19 | 2026-12-19 | 资料 |
 | 近期报道 | [From digital fabrics to robot training: Style3D explores the physics of deformab](<https://roboticsandautomationnews.com/2026/12/18/from-digital-fabrics-to-robot-training-style3d-explores-the-physics-of-deformable-objects/108953/>) | 2026-12-19 | 2026-12-19 | 资料 |
+| 近期报道 | [全球首例！众擎量产版人形机器人 T800 完成三周空翻特技](<https://www.ithome.com/1/044/525.htm>) | 2026-12-19 | 2026-12-19 | 资料 |
 | 近期报道 | [China maps out humanoid robot standards system, targeting 100 key standards by 2](<https://www.digitimes.com/news/a20261218VL222/robot-2028-miit-2026-it.html>) | 2026-12-18 | 2026-12-18 | 资料 |
 | 近期报道 | [“Pick Up That Banana!” How Google DeepMind Brings AI Agents to the SO-101 Robot ](<https://www.seeedstudio.com/blog/2026/12/18/how-google-deepmind-brings-ai-agents-to-the-so-101-robot-arm/>) | 2026-12-18 | 2026-12-18 | 资料 |
 | 近期报道 | [AtomS3R-CAM AI Chatbot Kit  8MB PSRAM  V1B](<https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b>) | 2026-12-18 | 2026-12-18 | 商店目录 |
@@ -41,7 +43,7 @@
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
 
-另有 41 组由索引发现（已补读原文或商城 4 组）、25 组旧报道或已有资料、28 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 42 组由索引发现（已补读原文或商城 4 组）、25 组旧报道或已有资料、28 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 ## 商城交叉核对
 
@@ -89,6 +91,7 @@
 | [Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家](<https://www.ithome.com/1/043/337.htm>) | 可读 | 待查 | 待查 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto>) | — |
 | [机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家](<https://www.ithome.com/1/043/322.htm>) | 可读 | 待查 | 待查 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg>) | — |
 | [Ugreen launches 25,000mAh 165W power bank with d](<https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/>) | 可读 | 待查 | 000mAh、165W、140W、100W | [响应正常](<https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg>) | — |
+| [全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家](<https://www.ithome.com/1/044/525.htm>) | 可读 | 待查 | 1.73米、75kg、14000W | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg>) | — |
 | [shop.m5stack.com](<https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b>) | 内容待确认 | 目录 USD 24 | 待查 | 待查 | — |
 | [印度公布军用人形机器人 - IT之家](<https://www.ithome.com/1/043/220.htm>) | 可读 | 待查 | 待查 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg>) | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000028.000049450.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
@@ -139,7 +142,7 @@
 | 2026-12-16 | 100 | 85 | 35 | 9 | 20 | 未记录 | 0 / 0 | 0 / 0 | 5 / 0 |
 | 2026-12-17 | 113 | 96 | 43 | 9 | 22 | 10 | 0 / 0 | 0 / 0 | 0 / 0 |
 | 2026-12-18 | 126 | 108 | 6 | 1 | 2 | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
-| 2026-12-19 | 133 | 115 | 41 | 9 | 23 | 10 | 0 / 1 | 0 / 2 | 0 / 0 |
+| 2026-12-19 | 136 | 118 | 42 | 9 | 23 | 10 | 0 / 1 | 0 / 2 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
 
@@ -148,24 +151,24 @@
 按商品地址去重，展示本日最后一次核价记录。前轮价格仅供选题，写稿前重新打开详情页核实同款、现货及实价。当天复查失败即撤下旧价，跨日清空。
 
 - 大疆中国商城智能清洁及收音设备 已查 11 款，最后一次核出报价 8 款。
-  - 12:33 本轮 [dji-mic](https://store.dji.com/cn/product/dji-mic?set_region=CN) 未核出报价
-  - 12:33 本轮 [dji-mic-2](https://store.dji.com/cn/product/dji-mic-2?set_region=CN) 未核出报价
-  - 12:33 本轮 [DJI Mic 3（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 当时 ¥2299
-  - 07:31 前轮，需复查 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
-  - 07:31 前轮，需复查 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
-  - 09:28 前轮，需复查 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
+  - 12:33 前轮，需复查 [dji-mic](https://store.dji.com/cn/product/dji-mic?set_region=CN) 未核出报价
+  - 12:33 前轮，需复查 [dji-mic-2](https://store.dji.com/cn/product/dji-mic-2?set_region=CN) 未核出报价
+  - 12:33 前轮，需复查 [DJI Mic 3（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 当时 ¥2299
+  - 17:29 本轮 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
+  - 17:29 本轮 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
+  - 17:29 本轮 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
   - 09:28 前轮，需复查 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥5499
   - 09:28 前轮，需复查 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
   - 11:33 前轮，需复查 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥5999
   - 11:33 前轮，需复查 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
   - 11:33 前轮，需复查 [DJI ROMO S 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-s-water-tank-version?set_region=CN) 当时 ¥4299
 - 佳明中国官方在售运动设备 已查 9 款，最后一次核出报价 3 款。
-  - 09:28 前轮，需复查 [Edge 1060](https://www.garmin.com.cn/products/sports-recreation/edge-1060/) 当时 ¥6390
-  - 09:28 前轮，需复查 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
-  - 09:28 前轮，需复查 [approach-s72-47-citron](https://www.garmin.com.cn/products/wearables/approach-s72-47-citron/) 未核出报价
+  - 17:29 本轮 [Edge 1060](https://www.garmin.com.cn/products/sports-recreation/edge-1060/) 当时 ¥6390
+  - 17:29 本轮 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
+  - 17:29 本轮 [approach-s72-47-citron](https://www.garmin.com.cn/products/wearables/approach-s72-47-citron/) 未核出报价
   - 11:33 前轮，需复查 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
   - 11:33 前轮，需复查 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
   - 11:33 前轮，需复查 [enduro-4](https://www.garmin.com.cn/products/wearables/enduro-4/) 未核出报价
-  - 12:33 本轮 [forerunner-570-47-flame](https://www.garmin.com.cn/products/wearables/forerunner-570-47-flame/) 未核出报价
-  - 12:33 本轮 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
-  - 12:33 本轮 [garmin-active-6-frenchgray](https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/) 未核出报价
+  - 12:33 前轮，需复查 [forerunner-570-47-flame](https://www.garmin.com.cn/products/wearables/forerunner-570-47-flame/) 未核出报价
+  - 12:33 前轮，需复查 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
+  - 12:33 前轮，需复查 [garmin-active-6-frenchgray](https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/) 未核出报价
