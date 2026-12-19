@@ -1,0 +1,92 @@
+{
+  "id": "classic-75ea1e25a1f42046",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "微软 .NET Gadgeteer：把编程课从屏幕搬到相机和传感器上",
+  "gist": "免焊模块让学生先搭出能动的设备，再学习代码怎么控制它。",
+  "category": "教育硬件",
+  "risk": "早期试点记录反映参与者体验，不能据此量化普遍教学成效。",
+  "gap": "2012 年 12 月 19 日是项目回顾发表日，配图则是 2014 年另一个公开项目。",
+  "occurredAt": "2012-12-19",
+  "source": "Microsoft Research / GHI Electronics / Pete Brown",
+  "sourceUrl": "https://www.microsoft.com/en-us/research/blog/net-gadgeteer-gets-youths-excited-about-computer-science/",
+  "verifiedSources": [
+    "https://www.microsoft.com/en-us/research/blog/net-gadgeteer-gets-youths-excited-about-computer-science/",
+    "https://www.microsoft.com/en-us/research/project/net-gadgeteer/",
+    "https://www.microsoft.com/en-us/research/publication/net-gadgeteer-a-new-platform-for-k-12-computer-science-education/",
+    "https://old.ghielectronics.com/2024/12/20/a-gadgeteer-upgrade-coming-to-you-happy-holidays/"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Gadgeteer_MIDI_1.2_%2816020363142%29.jpg",
+  "imageCredit": "Pete Brown，《Gadgeteer MIDI 1.2》，Wikimedia Commons，CC BY 2.0；2014 年实物档案图，封面转码。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Gadgeteer_MIDI_1.2_(16020363142).jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Gadgeteer_MIDI_1.2_(16020363142).jpg",
+  "story": {
+    "brandLine": "Microsoft Research · .NET Gadgeteer",
+    "opening": "按下亲手接好的按钮，屏幕上真出现一张照片。对第一次学编程的学生，这是一个比看输出框更直接的反馈。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先接出一台机器",
+        "body": "微软研究院原先用 .NET Gadgeteer 做内部原型。主板、按钮、屏幕和相机可以用带插头的线组在一起。学生不必先学焊接，就可以看到代码怎样让按钮触发一次拍摄。",
+        "facts": [
+          {
+            "label": "平台",
+            "value": ".NET Gadgeteer"
+          },
+          {
+            "label": "起点",
+            "value": "微软研究院内部原型工具"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "课堂从数字相机起步",
+        "body": "微软在2012年回顾了两次英国试点。第一轮有七十多名十三至十六岁的学员，课程包括数字相机、秒表和游戏。前几周跟着做，最后几周改做自己的作品。",
+        "facts": [
+          {
+            "label": "第一轮参与",
+            "value": "70 多人"
+          },
+          {
+            "label": "第一轮教学",
+            "value": "10 周"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "同一套模块，不止一门课",
+        "body": "第二轮有人做了检查热饮温度的装置，也有人在触摸屏上做足球游戏。封面是 Pete Brown 在2014年拍摄的 Gadgeteer MIDI 项目实物，它展示同一平台在课堂之外的用途，不是试点现场。",
+        "facts": [
+          {
+            "label": "课堂示例",
+            "value": "热饮温度装置"
+          },
+          {
+            "label": "封面拍摄",
+            "value": "2014 年 12 月 14 日"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "留下的是教学方法",
+        "body": "到了2024年，供应商 GHI 已说明旧 Gadgeteer 模块早年停产。这套旧平台不适合当今天的采购推荐，但仍值得借鉴：先让学生做出可观察的硬件反馈，再把修改、调试和取舍交还给他们。",
+        "facts": [
+          {
+            "label": "停产说明",
+            "value": "GHI，2024 年"
+          },
+          {
+            "label": "教学论文",
+            "value": "SIGCSE，2013 年"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,8 +1,15 @@
 {
-  "at": "2026-12-19T18:49:20.240+08:00",
-  "accepted": 0,
+  "at": "2026-12-19T19:31:55.574+08:00",
+  "accepted": 1,
+  "cards": 0,
+  "articles": 0,
   "rejected": 0,
   "skipped": 0,
+  "acceptedIds": [
+    "classic-75ea1e25a1f42046"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [],
   "pendingCovers": 1,
   "pendingCoverDetail": [
@@ -17,8 +24,13 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1797678058249,
+      "retryAt": 1797681699002,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 349,
+    "articles": 291,
+    "classics": 162
+  }
 }

@@ -73,16 +73,16 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
-      "openTopics": 7,
+      "pendingRelease": 2,
+      "openTopics": 6,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -115,8 +115,8 @@
   "publication": {
     "nextCheck": "2026-12-19T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -124,8 +124,8 @@
     },
     "targetDay": "2026-12-19"
   },
-  "uniqueAdmitted": 5,
-  "totalAdmitted": 4,
+  "uniqueAdmitted": 6,
+  "totalAdmitted": 5,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -148,7 +148,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 10
     }
@@ -555,7 +555,7 @@
       "planned": 73,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 5,
+      "admitted": 6,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -565,7 +565,7 @@
       "planned": 71,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -578,6 +578,7 @@
   "plannedInLibrary": 0,
   "plannedExplicitA": 0,
   "admittedIds": [
+    "classic-75ea1e25a1f42046",
     "classic-ec519899645696a5",
     "intel-apod-2026-december-18-20261218",
     "intel-linux-mint-27-goes-20261219",
@@ -586,6 +587,7 @@
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
+    "classic-75ea1e25a1f42046",
     "classic-ec519899645696a5",
     "intel-apod-2026-december-18-20261218",
     "intel-linux-mint-27-goes-20261219",
