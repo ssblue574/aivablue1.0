@@ -80,8 +80,8 @@
       "visible": 0,
       "pendingRelease": 5,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 5,
       "met": false,
       "rehearsed": 0,
@@ -102,10 +102,14 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "classic-apollo8-sivb-restart-19681221"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "classic-apollo8-sivb-restart-19681221"
+    ],
     "skipped": [],
     "stalledIds": [
       "intel-east-anglia-three-hvdc-20261215",
