@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -91,9 +91,9 @@
   "priority": [
     "product",
     "intel",
-    "startup",
     "flash",
-    "classic"
+    "classic",
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -115,8 +115,8 @@
   "publication": {
     "nextCheck": "2026-12-20T09:00:00+08:00",
     "threshold": 10,
-    "pending": 7,
-    "needed": 3,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -124,7 +124,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 0,
+  "uniqueAdmitted": 1,
   "totalAdmitted": 0,
   "lines": {
     "科技": {
@@ -401,21 +401,32 @@
     },
     "startup": {
       "today": {
-        "total": 0,
-        "subjects": {},
+        "total": 1,
+        "subjects": {
+          "KR": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "KR": 1
+        },
+        "exposed": {
+          "KR": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "newswire.co.kr",
+            1
+          ]
+        ]
       },
       "lastSevenDays": {
-        "total": 74,
+        "total": 75,
         "subjects": {
+          "KR": 5,
           "US": 12,
           "DE": 8,
-          "KR": 4,
           "CH": 1,
           "FI": 1,
           "EG": 2,
@@ -434,15 +445,15 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "KR": 3,
+          "KR": 4,
           "CH": 1,
           "DE": 3,
           "JP": 33
         },
         "exposed": {
+          "KR": 5,
           "US": 12,
           "DE": 8,
-          "KR": 4,
           "CH": 1,
           "FI": 1,
           "EG": 2,
@@ -468,7 +479,7 @@
           ],
           [
             "newswire.co.kr",
-            2
+            3
           ],
           [
             "amogy.co",
@@ -506,7 +517,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 0,
+    "admitted": 1,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -519,9 +530,13 @@
   },
   "plannedInLibrary": null,
   "plannedExplicitA": null,
-  "admittedIds": [],
+  "admittedIds": [
+    "startup-onest-aqua-scan-sonar-20261211"
+  ],
   "liveIds": [],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "startup-onest-aqua-scan-sonar-20261211"
+  ],
   "waitingIds": [
     "intel-east-anglia-three-hvdc-20261215",
     "startup-slip-robotics-heavy-loads-20261210"
