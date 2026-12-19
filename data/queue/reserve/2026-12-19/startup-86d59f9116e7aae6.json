@@ -1,0 +1,36 @@
+{
+  "id": "startup-86d59f9116e7aae6",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2022 年（Frigade）",
+  "location": "美国旧金山",
+  "customerType": "需要记录回看会议、整理待办的个人和工作团队",
+  "stage": "Yogurt 已公开发布，开源；未披露独立付费模式",
+  "occurredAt": "2026-11-11",
+  "title": "Frigade 把内部会议工具 Yogurt 开源，语音转写和摘要留在本机",
+  "lead": "Yogurt 面向想减少会议录音上传的团队。核心转写和摘要可离线运行，不代表所有可选功能都不联网。",
+  "content": "旧金山软件公司 Frigade 把一个内部会议记录工具对外开源了。项目 Yogurt 的第一个公开发行记录是11月11日的 v0.3.1，随后创始人在 Y Combinator 的发布页介绍了它的来历。这个工具面向需要回找原话、整理会议待办的个人和团队，不需要一个会议机器人以额外参会者的身份加入通话。\n\n据项目说明，应用在用户选择录制后，从麦克风和电脑正在播放的声音取音。用户可以在会议中看转写，也能把自己的随手笔记与会后摘要对照。下载模型后，转写和摘要可在本机运行，避免为这两项核心功能把录音先传给云端处理。这并不是说安装和全部使用过程从不联网：下载模型、更新和用户主动启用的部分功能仍有各自的网上请求。\n\n独立科技媒体 Starfield 指出，录音在默认设置下会保留，用户可以关闭保存。它也提醒，开放给其他本地应用的访问并不意味着下游应用也会把内容留在本机。该媒体没有独立测试全部隐私承诺。因此，不让机器人进会和不保存录音是两件事；企业如果对会议资料有限制，还要核对录音告知、文件保留和外部共享的设置。\n\nFrigade 创立于2022年，原业务是面向软件团队的应用内引导。Yogurt 现阶段是已公开发行的开源工具，不等于它已验证独立的付费模式。下一步值得看的不是下载榜，而是同一场中文或多语会议在普通办公电脑上的识别质量、资源占用，以及团队能否用一套清楚的权限和保留规则持续使用。",
+  "insight": "会议内容是否留在本机，取决于录音保存、共享以及外部应用访问这几项设置，不只取决于转写在哪运行。",
+  "gap": "未见跨硬件和中文会议的独立效果测试，也未见本产品付费客户数据。",
+  "source": "Frigade / Starfield / Y Combinator",
+  "sourceUrl": "https://github.com/FrigadeHQ/yogurt/releases/tag/v0.3.1",
+  "referenceUrls": [
+    "https://starfield.net/news/yogurt-open-source-granola-alternative/",
+    "https://www.ycombinator.com/companies/frigade",
+    "https://www.ycombinator.com/launches/Ymv-yogurt-free-private-open-source-alternative-to-granola",
+    "https://yogurt.so/"
+  ],
+  "verifiedSources": [
+    "https://github.com/FrigadeHQ/yogurt/releases/tag/v0.3.1",
+    "https://starfield.net/news/yogurt-open-source-granola-alternative/",
+    "https://www.ycombinator.com/companies/frigade",
+    "https://www.ycombinator.com/launches/Ymv-yogurt-free-private-open-source-alternative-to-granola",
+    "https://yogurt.so/"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://raw.githubusercontent.com/FrigadeHQ/yogurt/f6252aa3783880d2968342c30b88805c52c56bcf/docs/assets/yogurt-screenshot.webp",
+  "imageCredit": "© 2026 Frigade。Yogurt 开源仓库的官方文档界面截图（演示会话），按仓库 MIT 许可并保留署名与许可说明。",
+  "imageLicenseUrl": "https://github.com/FrigadeHQ/yogurt/blob/f6252aa3783880d2968342c30b88805c52c56bcf/LICENSE"
+}
