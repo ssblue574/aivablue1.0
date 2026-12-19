@@ -28,7 +28,7 @@
       "stalled": 1,
       "visible": 0,
       "pendingRelease": 3,
-      "openTopics": 15,
+      "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 7,
@@ -104,7 +104,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": "2026-12-19T04:32:14.101Z",
+    "checkedAt": "2026-12-19T09:27:23.765Z",
     "eligibleIds": [],
     "skipped": [],
     "stalledIds": [
@@ -546,12 +546,12 @@
     "admitted": 1,
     "target": 10
   },
-  "candidateIdsToday": 101,
-  "selectedIds": 73,
-  "assignedDistinct": 73,
+  "candidateIdsToday": 104,
+  "selectedIds": 71,
+  "assignedDistinct": 77,
   "batches": [
     {
-      "version": "current",
+      "version": "e945b60ee7cd6eeb4667b9405a2815f33238ae59c5cb957942ff780beee52977",
       "planned": 73,
       "inLibrary": 0,
       "explicitA": 0,
@@ -559,10 +559,20 @@
       "waiting": 0,
       "held": 0,
       "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 71,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
     }
   ],
   "alternates": {
-    "available": 25,
+    "available": 24,
     "admitted": 0
   },
   "plannedInLibrary": 0,
