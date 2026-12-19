@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 2,
-      "review": 156,
+      "review": 157,
       "blocked": 0,
       "deferred": 0
     }
@@ -7014,6 +7014,24 @@
       "evidence": {
         "url": "https://tetris.com/corporate-bios",
         "quote": "In June 1984, while working in his spare time, Alexey created a groundbreaking new electronic puzzle game called Tetris."
+      }
+    },
+    {
+      "id": "milestone_1985_13",
+      "file": "repairs/milestone_1985_13/microsoft-retail.json",
+      "blob": "c478dd3eb8ee840449a3a1fd5955bea68273f6ea",
+      "ref": "5c7e4b489a32294e4134b3011a169f776cf2c475",
+      "day": "2026-12-20",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "sourceUrl",
+        "note": "请原审核对 Windows 1.0 的来源链接。微软新闻中心回顾明确写出版本与 1985 年 11 月 20 日零售发货日期。微软年表 https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1985 同日记录发货。仅补来源，不据此推断市场地位或图片使用权。"
+      },
+      "evidence": {
+        "url": "https://news.microsoft.com/de-de/30jahrewindows/",
+        "quote": "Mit diesen schlichten Worten kündigt Microsoft am 20. November 1985 das Erscheinen von Windows 1.0 an."
       }
     },
     {
