@@ -20103,6 +20103,102 @@
   ],
   "articles": [
     {
+      "id": "flash-releaselens-command-panel-20261219",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-19",
+      "displayDate": "2026-12-19",
+      "line": "资讯",
+      "source": "Lance-Gan · ReleaseLens",
+      "sourceUrl": "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+      "locales": {
+        "zh": {
+          "title": "ReleaseLens 公开演示一行填入两个版本，查出三个缺失的安装包文件名",
+          "lead": "北京时间 12 月 19 日，开发者 Lance-Gan 发布开源软件 ReleaseLens v0.4.0，用中文操作短片和可离线打开的样例，演示怎样在改动安装脚本前查出失效的文件名。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示从一行文字开始。按 Ctrl K 或 ⌘ K 打开命令面板，输入「sharkdp/bat v0.26.1 v0.27.0」，回车后，仓库名和两个版本号会分别填进对应的栏位。此时仍可修改，点“对比”才会联网读取 GitHub 发布清单。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两边各有 21 个附件，按旧文件名替换版本号后却只有 18 个对得上。点“未匹配”可筛出另外 3 个。以旧版的 i686 安装包为例，沿带问号的虚线能跳到新版的 i386 文件。两者的处理器标记不同，仍要查上游说明才能决定能否替换。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "短片还演示了批量检查。点击预览行号会跳回对应的输入行，运行示例后，三项中一项通过、两项需要复核。每批最多 25 项。读者可在浏览器打开单文件版复查内置示例，无需注册。工具只核对清单，不会下载运行安装包，也无法确认实际安装能否成功。"
+            }
+          ],
+          "insight": "附件总数相同，安装脚本仍可能找不到文件。把缺失的名称和可能的替代项分开列出，维护者就能先查清哪些下载路径需要改，再逐项判断兼容性。"
+        }
+      },
+      "image": "/images/cards/flash-releaselens-command-panel-20261219.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/media/commands.png",
+      "imageCredit": "© 2026 Lance-Gan，ReleaseLens v0.4.0 命令面板示例界面，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/LICENSE",
+      "launch": true,
+      "eventName": "Lance-Gan 发布 ReleaseLens v0.4.0 软件并演示命令面板与批量核对",
+      "eventSourceUrl": "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+      "verifiedSources": [
+        "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+        "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/README.md",
+        "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/README.zh-CN.md",
+        "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/docs/watch/demo-zh.vtt",
+        "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/examples/bat-review.json"
+      ],
+      "admittedOn": "2026-12-20"
+    },
+    {
+      "id": "startup-fluorok-battery-salts-series-a-20261105",
+      "channel": "startup",
+      "occurredAt": "2026-11-05",
+      "displayDate": "2026-11-05",
+      "line": "资讯",
+      "source": "FluoRok、BGF、牛津大学化学系、英国公司注册处",
+      "sourceUrl": "https://www.fluorok.com/news/fluorok-raises-30m-series-a",
+      "locales": {
+        "zh": {
+          "title": "牛津大学孵化的 FluoRok 获 3000 万美元融资，准备放大锂电池电解质盐生产",
+          "lead": "这家英国材料公司想让电池材料厂多一种原料选择。除开采的萤石外，它还在研究利用工业废物流中回收的含氟原料。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "锂离子电池的电解液里，一种常用的盐叫六氟磷酸锂。对于采购方，一批样品达到要求之后，还要看供应商换一批原料、把生产规模扩大以后，交来的产品是否依然稳定。英国牛津的 FluoRok 准备用一轮新融资来回答这个问题。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "11 月 5 日，FluoRok 宣布完成 3000 万美元 A 轮融资，约合 2280 万英镑。Orano Venture Fund 与 Supernova Invest 牵头，Bidra Innovation Ventures 参与，牛津大学、BGF 等原有投资方继续出资。公司披露，本轮还包括英国创新署约 100 万英镑的资助，不能把这部分再加到融资总额上。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "英国公司注册处记录显示，FluoRok 成立于 2022 年 6 月。公司源于牛津大学化学系教授 Véronique Gouverneur 的研究。传统含氟化学品制造依赖氟化氢，工厂要为这种危险化学品配置专门的设施。团队开发的路线绕开了这一环节，也放宽了对萤石品位的要求。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项技术首先面向两类市场。一类是医药和农化生产使用的无机氟化物，另一类是以六氟磷酸锂为代表的电池电解质盐。公司称已经完成中试资格验证，下一步计划为试剂和电池材料建设示范设施，连续生产多个批次，并把更大批量的产品交给客户验证。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "投资方 BGF 也确认了上述扩产计划。到本轮公告为止，团队没有列出验证客户的名称、示范设施的年产能或长期采购数量。客户验证距离稳定供货还有一道关口，要看不同来源的回收原料能否持续满足同一套质量标准。"
+            }
+          ],
+          "insight": "国内电解液厂评估回收原料路线时，可把不同批次的杂质检测结果与处理成本放在一起看。如果原料便宜却需要更多提纯和复检，材料成本未必同步下降。"
+        }
+      },
+      "image": "/images/cards/startup-fluorok-battery-salts-series-a-20261105.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/11/3717472907_20261105153104_6656098285.jpg",
+      "imageCredit": "FluoRok 提供，韩国 Newswire 发布。公司 A 轮融资公告所附团队合影。",
+      "imageLicenseUrl": "https://www.newswire.co.kr/?od=302",
+      "founded": "2022 年 6 月",
+      "location": "英国牛津",
+      "customerType": "锂电池电解液、医药和农化材料企业，尚未公布验证客户名单",
+      "stage": "完成 A 轮融资和中试资格验证，准备建设工业示范设施",
+      "gap": "示范设施投运时间、客户订单量与量产单位成本未披露。",
+      "admittedOn": "2026-12-20"
+    },
+    {
       "id": "startup-kernel-browser-series-b-20261201",
       "channel": "startup",
       "occurredAt": "2026-12-01",

@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-20",
   "summary": {
-    "total": 642,
-    "uniqueIds": 622,
-    "withGaps": 336,
+    "total": 644,
+    "uniqueIds": 624,
+    "withGaps": 337,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 28,
+      "video": 29,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -98,8 +98,19 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 51,
+      "withGaps": 34,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 29,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "startup": {
-      "total": 100,
+      "total": 101,
       "withGaps": 13,
       "withCoreGaps": 13,
       "missing": {
@@ -127,17 +138,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 50,
-      "withGaps": 33,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 28,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -4353,6 +4353,14 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-releaselens-command-panel-20261219",
+      "channel": "flash",
+      "title": "ReleaseLens 公开演示一行填入两个版本，查出三个缺失的安装包文件名",
+      "missing": [
+        "video"
       ]
     },
     {

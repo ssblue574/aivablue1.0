@@ -1,0 +1,28 @@
+{
+  "id": "flash-releaselens-command-panel-20261219",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Lance-Gan 发布 ReleaseLens v0.4.0 软件并演示命令面板与批量核对",
+  "occurredAt": "2026-12-19",
+  "source": "Lance-Gan · ReleaseLens",
+  "sourceUrl": "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+  "eventSourceUrl": "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+  "verifiedSources": [
+    "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+    "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/README.md",
+    "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/README.zh-CN.md",
+    "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/docs/watch/demo-zh.vtt",
+    "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/examples/bat-review.json"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/media/commands.png",
+  "imageCredit": "© 2026 Lance-Gan，ReleaseLens v0.4.0 命令面板示例界面，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/Lance-Gan/ReleaseLens/62c47b9fd2fbace9846ee6255887e43940507503/LICENSE",
+  "title": "ReleaseLens 公开演示一行填入两个版本，查出三个缺失的安装包文件名",
+  "lead": "北京时间 12 月 19 日，开发者 Lance-Gan 发布开源软件 ReleaseLens v0.4.0，用中文操作短片和可离线打开的样例，演示怎样在改动安装脚本前查出失效的文件名。",
+  "content": "演示从一行文字开始。按 Ctrl K 或 ⌘ K 打开命令面板，输入「sharkdp/bat v0.26.1 v0.27.0」，回车后，仓库名和两个版本号会分别填进对应的栏位。此时仍可修改，点“对比”才会联网读取 GitHub 发布清单。\n\n两边各有 21 个附件，按旧文件名替换版本号后却只有 18 个对得上。点“未匹配”可筛出另外 3 个。以旧版的 i686 安装包为例，沿带问号的虚线能跳到新版的 i386 文件。两者的处理器标记不同，仍要查上游说明才能决定能否替换。\n\n短片还演示了批量检查。点击预览行号会跳回对应的输入行，运行示例后，三项中一项通过、两项需要复核。每批最多 25 项。读者可在浏览器打开单文件版复查内置示例，无需注册。工具只核对清单，不会下载运行安装包，也无法确认实际安装能否成功。",
+  "insight": "附件总数相同，安装脚本仍可能找不到文件。把缺失的名称和可能的替代项分开列出，维护者就能先查清哪些下载路径需要改，再逐项判断兼容性。"
+}
