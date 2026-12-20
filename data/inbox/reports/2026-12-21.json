@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 9,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 1,
       "met": false,
       "rehearsed": 0,
@@ -100,10 +100,14 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-vietnam-bac-kan-cao-bang-20261220"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-vietnam-bac-kan-cao-bang-20261220"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-wii-pointer-20061202",
