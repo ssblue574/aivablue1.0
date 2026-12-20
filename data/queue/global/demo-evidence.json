@@ -1,11 +1,11 @@
 {
   "day": "2026-12-20",
-  "searched": 120,
-  "examined": 21,
-  "apiCalls": 17,
-  "readme": 21,
+  "searched": 0,
+  "examined": 0,
+  "apiCalls": 2,
+  "readme": 0,
   "refused": 0,
-  "status": "ok",
+  "status": "unavailable",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -2006,18 +2006,16 @@
   "searches": [
     {
       "date": "created",
-      "term": "\"watch the demo\" in:readme",
-      "returned": 60,
-      "eligible": 53
+      "term": "\"demo.gif\" in:readme",
+      "unavailable": true
     },
     {
       "date": "created",
-      "term": "\"demo.html\" in:readme",
-      "returned": 60,
-      "eligible": 45
+      "term": "\"offline example\" in:readme",
+      "unavailable": true
     }
   ],
-  "releases": 5,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }

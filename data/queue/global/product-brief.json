@@ -2,9 +2,9 @@
   "schema": 1,
   "day": "2026-12-20",
   "counts": {
-    "raw": 147,
+    "raw": 148,
     "groups": 128,
-    "merged": 19,
+    "merged": 20,
     "firstSeen": 8,
     "reportToday": 4,
     "catalogueToday": 0,
@@ -21,7 +21,7 @@
     "covered": 2,
     "priceConflicts": 2,
     "targets": 49,
-    "issued": 1,
+    "issued": 0,
     "pending": 0,
     "restricted": 2,
     "pages": 49,
@@ -276,9 +276,9 @@
     {
       "day": "2026-12-20",
       "counts": {
-        "raw": 147,
+        "raw": 148,
         "groups": 128,
-        "merged": 19,
+        "merged": 20,
         "firstSeen": 8,
         "reportToday": 4,
         "catalogueToday": 0,
@@ -295,7 +295,7 @@
         "covered": 2,
         "priceConflicts": 2,
         "targets": 49,
-        "issued": 1,
+        "issued": 0,
         "pending": 0,
         "restricted": 2,
         "pages": 49,
@@ -323,7 +323,7 @@
       "paused": [],
       "editorial": {
         "admitted": 1,
-        "visible": 0,
+        "visible": 1,
         "waiting": 0,
         "gap": 9,
         "balanceGap": {
@@ -2298,6 +2298,15 @@
           "index": true,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
+          "event": "announcement"
+        },
+        {
+          "title": "不到2公斤，15秒穿上 来酷发布行者ONE外骨骼机器人 - 中华网",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBLYTJqTHNBOFJ4U3QwQ2oyNFJLekdzbFRCOWJFN1dGQkJvU2xTOV9ON19pYVAtSGJlSlBmdm9jYXo0SUlDa0ljQzNETU1sU2RGM2pWY1gtOWs0UWo4TXowRzVnekx0UDVTaXZBZjhR?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-20",
+          "reportDate": "2026-12-04",
           "event": "announcement"
         },
         {
@@ -6023,16 +6032,6 @@
     },
     {
       "hour": 2,
-      "family": "智能感知",
-      "title": "OAK-D-S2",
-      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
-      "listedCNY": 2810,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 3,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -6042,11 +6041,21 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 4,
+      "hour": 3,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
       "listedCNY": 494.9,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 4,
+      "family": "智能感知",
+      "title": "OAK-D-S2",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
+      "listedCNY": 2810,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
@@ -6099,22 +6108,22 @@
     },
     {
       "hour": 10,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 11,
       "family": "移动机器人",
       "title": "UGV Beast PT PI4B ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
       "listedCNY": 5152.01,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 11,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
