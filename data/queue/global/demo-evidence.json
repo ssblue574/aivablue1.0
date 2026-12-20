@@ -1,11 +1,11 @@
 {
   "day": "2026-12-20",
   "searched": 120,
-  "examined": 21,
-  "apiCalls": 14,
-  "readme": 21,
+  "examined": 2,
+  "apiCalls": 3,
+  "readme": 2,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1905,23 +1905,34 @@
       "updated": "2026-12-18T07:23:24Z",
       "day": "2026-12-20",
       "retryAt": 1797775710793
+    },
+    {
+      "name": "anushaprakash10/FalseGreen",
+      "updated": "2026-12-20T10:02:22Z",
+      "day": "2026-12-20"
+    },
+    {
+      "name": "mawmawmawm/temp-range-card",
+      "updated": "2026-12-19T22:59:06Z",
+      "day": "2026-12-20",
+      "retryAt": 1797782795712
     }
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"演示视频\" in:readme",
+      "date": "pushed",
+      "term": "\"recorded demo\" in:readme",
       "returned": 60,
-      "eligible": 54
+      "eligible": 52
     },
     {
       "date": "created",
-      "term": "\"离线\" \"样例\" in:readme",
+      "term": "\"demo data\" \"releases\" in:readme",
       "returned": 60,
-      "eligible": 54
+      "eligible": 56
     }
   ],
-  "releases": 5,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
