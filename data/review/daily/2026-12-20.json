@@ -130,17 +130,50 @@
       "match": true,
       "seconds": 61,
       "error": ""
+    },
+    {
+      "at": "2026-12-20T13:44:58.704+08:00",
+      "slot": "BJ-09",
+      "runId": "50587468239",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 1,
+        "limit": 2,
+        "left": 1
+      },
+      "pending": {
+        "cards": 1,
+        "articles": 11,
+        "classics": 4
+      },
+      "products": {
+        "checked": [
+          "luxonis-oak-d-s2-poe-af-us"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 355,
+        "articles": 298,
+        "classics": 168
+      },
+      "liveFp": "9d31abc1fec42045"
     }
   ],
   "main": {
     "counts": {
-      "cards": 355,
-      "articles": 298,
-      "classics": 168
+      "cards": 360,
+      "articles": 309,
+      "classics": 172
     },
-    "fp": "9d31abc1fec42045"
+    "fp": "cc66524a779b40a6"
   },
-  "mainSha": "d4382aa2a9f3233f380e3c9094fa82cd79576d4e",
+  "mainSha": "e8eb46e73b137fc405d6a985c00e2c6025f66192",
   "lastRelease": {
     "at": "2026-12-20T09:02:56.156+08:00",
     "fp": "9d31abc1fec42045",
