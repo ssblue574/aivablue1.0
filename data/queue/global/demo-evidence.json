@@ -1,11 +1,11 @@
 {
   "day": "2026-12-21",
-  "searched": 51,
-  "examined": 21,
-  "apiCalls": 12,
-  "readme": 21,
+  "searched": 35,
+  "examined": 5,
+  "apiCalls": 3,
+  "readme": 5,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1012,20 +1012,9 @@
       "day": "2026-12-20"
     },
     {
-      "name": "keroway/code-tactics-lp",
-      "updated": "2026-12-19T16:40:54Z",
-      "day": "2026-12-20"
-    },
-    {
       "name": "hirahira-dev/ai-generated-html-mock",
       "updated": "2026-12-18T12:04:12Z",
       "day": "2026-12-20"
-    },
-    {
-      "name": "sui-sfc/Lucid",
-      "updated": "2026-12-19T06:44:54Z",
-      "day": "2026-12-20",
-      "retryAt": 1797739492329
     },
     {
       "name": "chaenmasahiro0425/wechat-cli",
@@ -1053,11 +1042,6 @@
     {
       "name": "rookerylabs-lab/endy-aviutl2",
       "updated": "2026-12-18T02:12:45Z",
-      "day": "2026-12-20"
-    },
-    {
-      "name": "HrmsTrsmgs/SpreadsheetAsData",
-      "updated": "2026-12-19T21:38:24Z",
       "day": "2026-12-20"
     },
     {
@@ -2109,23 +2093,49 @@
       "name": "AmashiNiw/brainterm",
       "updated": "2026-12-20T19:35:25Z",
       "day": "2026-12-21"
+    },
+    {
+      "name": "HrmsTrsmgs/SpreadsheetAsData",
+      "updated": "2026-12-20T21:01:09Z",
+      "day": "2026-12-21"
+    },
+    {
+      "name": "qohol/canvas-editor",
+      "updated": "2026-12-20T05:42:27Z",
+      "day": "2026-12-21"
+    },
+    {
+      "name": "keroway/code-tactics-lp",
+      "updated": "2026-12-20T19:42:13Z",
+      "day": "2026-12-21"
+    },
+    {
+      "name": "zya2/kasane",
+      "updated": "2026-12-20T10:47:08Z",
+      "day": "2026-12-21"
+    },
+    {
+      "name": "sui-sfc/Lucid",
+      "updated": "2026-12-20T12:59:26Z",
+      "day": "2026-12-21",
+      "retryAt": 1797825947449
     }
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"scripted\" \"tour\" in:readme",
-      "returned": 34,
-      "eligible": 31
+      "date": "pushed",
+      "term": "\"デモ動画\" in:readme",
+      "returned": 22,
+      "eligible": 14
     },
     {
       "date": "created",
-      "term": "\"self-contained demo\" in:readme",
-      "returned": 17,
-      "eligible": 13
+      "term": "\"デモ\" \"ダウンロード\" in:readme",
+      "returned": 13,
+      "eligible": 12
     }
   ],
-  "releases": 4,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }

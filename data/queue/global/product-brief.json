@@ -8,10 +8,10 @@
     "firstSeen": 5,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 1,
-    "withFields": 1,
-    "namedSpecPages": 5,
-    "withNamedFields": 1,
+    "samePage": 4,
+    "withFields": 4,
+    "namedSpecPages": 8,
+    "withNamedFields": 4,
     "verify": 9,
     "other": 5,
     "undated": 2,
@@ -22,18 +22,18 @@
     "priceConflicts": 1,
     "targets": 48,
     "issued": 8,
-    "pending": 24,
+    "pending": 16,
     "restricted": 2,
-    "pages": 24,
-    "readable": 20,
-    "nativePrice": 4,
+    "pages": 32,
+    "readable": 28,
+    "nativePrice": 7,
     "nativeCNY": 1,
-    "nativeImages": 12,
-    "imageChecked": 4,
-    "imageHeaders": 4,
+    "nativeImages": 20,
+    "imageChecked": 7,
+    "imageHeaders": 7,
     "salesReview": 0,
-    "nativeFeatures": 9,
-    "nativeSpecs": 6,
+    "nativeFeatures": 17,
+    "nativeSpecs": 13,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 35
@@ -341,10 +341,10 @@
         "firstSeen": 5,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 1,
-        "withFields": 1,
-        "namedSpecPages": 5,
-        "withNamedFields": 1,
+        "samePage": 4,
+        "withFields": 4,
+        "namedSpecPages": 8,
+        "withNamedFields": 4,
         "verify": 9,
         "other": 5,
         "undated": 2,
@@ -355,18 +355,18 @@
         "priceConflicts": 1,
         "targets": 48,
         "issued": 8,
-        "pending": 24,
+        "pending": 16,
         "restricted": 2,
-        "pages": 24,
-        "readable": 20,
-        "nativePrice": 4,
+        "pages": 32,
+        "readable": 28,
+        "nativePrice": 7,
         "nativeCNY": 1,
-        "nativeImages": 12,
-        "imageChecked": 4,
-        "imageHeaders": 4,
+        "nativeImages": 20,
+        "imageChecked": 7,
+        "imageHeaders": 7,
         "salesReview": 0,
-        "nativeFeatures": 9,
-        "nativeSpecs": 6,
+        "nativeFeatures": 17,
+        "nativeSpecs": 13,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 35
@@ -1988,7 +1988,17 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/030/405.htm",
+          "articleDate": "2026-11-21",
+          "event": {
+            "type": "媒体报道发布会",
+            "on": "2026-11-20"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2428,7 +2438,25 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/031/160.htm",
+          "articleDate": "2026-11-23",
+          "event": null,
+          "prices": [
+            {
+              "value": 7999,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 6999,
+              "currency": "CNY",
+              "basis": "首发价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3051,7 +3079,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3109,7 +3147,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "articleDate": "2026-12-14",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-11"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3153,7 +3201,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -3193,7 +3242,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -3208,7 +3258,28 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4421,6 +4492,11 @@
         ],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 66517
       }
     },
     {
@@ -4874,6 +4950,29 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/030/405.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "优龙机器人发布如影系列外骨骼,1000台整机启动定向捐赠 - IT之家",
+        "articleDate": "2026-11-21",
+        "specs": [
+          "5000mAh",
+          "6小时"
+        ],
+        "features": [
+          "助力控制",
+          "语音控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/745b4507-e72d-4e0d-b1d9-c0a947665e13.jpg",
+        "eventHint": {
+          "type": "媒体报道发布会",
+          "on": "2026-11-20"
+        }
+      }
+    },
+    {
       "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
       "day": "2026-12-21",
       "attempts": 1,
@@ -4920,6 +5019,38 @@
       },
       "apify": {
         "status": "request-failed"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/031/160.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家",
+        "articleDate": "2026-11-23",
+        "specs": [
+          "1.8kg",
+          "900W",
+          "3000mAh",
+          "3小时"
+        ],
+        "features": [
+          "助力控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png",
+        "reportedPrices": [
+          {
+            "value": 7999,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 6999,
+            "currency": "CNY",
+            "basis": "首发价"
+          }
+        ]
       }
     },
     {
@@ -4985,6 +5116,372 @@
         "features": [],
         "image": null
       }
+    },
+    {
+      "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+        "sourceUrl": "https://us.shelly.com/collections/new-shelly-products.atom",
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "currency": "USD",
+        "value": 24.99,
+        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
+        "observedOn": "2026-12-21"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "market": "Shelly 美国商城",
+        "articleDate": null,
+        "availability": "in-stock",
+        "price": {
+          "value": 24.99,
+          "currency": "USD",
+          "basis": "Shelly 美国商城目录与在售货号一致",
+          "observedOn": "2026-12-21"
+        },
+        "title": "Shelly BLU Gateway Gen3 - | Shelly USA",
+        "features": [
+          "蓝牙网关",
+          "无线连接"
+        ],
+        "specs": [
+          "60x27x11mm",
+          "10g",
+          "-20°C",
+          "40°C",
+          "5V",
+          "1W",
+          "5W",
+          "2480MHz",
+          "8MB"
+        ],
+        "specPairs": [
+          {
+            "label": "CPU",
+            "value": "Shelly ESP32 C3"
+          },
+          {
+            "label": "Flash",
+            "value": "8 MB"
+          },
+          {
+            "label": "Power supply",
+            "value": "5 V⎓ (from USB Type-A port)"
+          },
+          {
+            "label": "Power consumption",
+            "value": "< 1 W (up to 5 W peak)"
+          },
+          {
+            "label": "Ambient working temperature",
+            "value": "-20 °C to 40 °C / -5 °F to 105 °F"
+          },
+          {
+            "label": "Size (HxWxD)",
+            "value": "60x27x11 mm / 2.36x1.06x0.43 in"
+          },
+          {
+            "label": "Weight",
+            "value": "10 g / 0.35 oz"
+          }
+        ],
+        "image": "https://us.shelly.com/cdn/shop/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 13164
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2026-12-21"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-21"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 38736
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "currency": "USD",
+        "value": 44,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
+        "observedOn": "2026-12-21"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-11"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 44,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-21"
+        },
+        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
+        "features": [
+          "人脸识别",
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "16MB",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "200mAh",
+          "54.0x54.0x16.5mm",
+          "54.0g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "LCD Screen",
+            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
+          },
+          {
+            "label": "6-Axis IMU",
+            "value": "BMI270"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "16-bit I2S amplifier chip AW88298@1W"
+          },
+          {
+            "label": "Product Size",
+            "value": "54.0 x 54.0 x 16.5mm"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
+        "articleDate": "2026-12-05",
+        "specs": [
+          "16MB",
+          "32MB",
+          "2.4GHz",
+          "1W",
+          "400MHz",
+          "40MHz",
+          "5V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "4GB",
+          "8MB"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "4.5Hz",
+          "400MHz",
+          "32MB",
+          "2.4GHz",
+          "1.25mm",
+          "28.8V",
+          "4g",
+          "8g",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
+      }
+    },
+    {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
+      }
     }
   ],
   "worklist": [
@@ -5006,7 +5503,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-3?set_region=CN",
       "listedCNY": 2299,
       "stock": true,
-      "checkedAt": "2026-12-20T16:52:04.663Z",
+      "checkedAt": "2026-12-20T22:07:48.578Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -5016,7 +5513,7 @@
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
-      "checkedAt": "2026-12-20T16:52:02.351Z",
+      "checkedAt": "2026-12-20T22:07:45.919Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
