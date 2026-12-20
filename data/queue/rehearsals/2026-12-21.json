@@ -11,7 +11,7 @@
     },
     "startup": {
       "eligible": 1,
-      "passed": 1
+      "passed": 0
     },
     "flash": {
       "eligible": 0,
@@ -36,12 +36,19 @@
     "classic-victoria-incline-18880530": "d231017435fbe693167b1d436b0faf342da533955bca871fae51aa837a4bd5df",
     "classic-westminster-penny-18590531": "09f5a0ed16ff813ee41b67fd33cdc2fa8a40b5adb4f5bb83f7cad5fdd4202105"
   },
-  "failed": [],
+  "failed": [
+    {
+      "id": "startup-pointsolution-deus-buffer-20261112",
+      "channel": "startup",
+      "file": "2026-12-21-startup-pointsolution-deus-buffer-20261112.json",
+      "passed": false,
+      "reason": "startup-pointsolution-deus-buffer-20261112 A 来源只有 1 条可读（需 2 条）；不合格：https://www.startuptimes.kr/article/%EB%8D%B0%EC%9A%B0%EC%8A%A4%ED%8F%AC%EC%9D%B8%ED%8A%B8%EC%86%94%EB%A3%A8%EC%85%98-AI-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%83%89%EA%B0%81-%ED%9A%A8%EC%9C%A8-%ED%96%A5%EC%83%81-%EC%9C%84%ED%95%9C-%EC%97%85%EB%AC%B4%ED%98%91%EC%95%BD-%EC%B2%B4%EA%B2%B0 → too-short；https://www.etnews.com/20261124000255 → timeout（The operation was aborted）；https://www.saramin.co.kr/zf_user/company-info/view/csn/a3ZMYjFLN1M3Z3NLaVpaTGpmY0xwQT09/company_nm/%28%EC%A3%BC%29%ED%8F%AC%EC%9D%B8%ED%8A%B8%EC%86%94%EB%A3%A8%EC%85%98?nomo=1 → timeout（The operation was aborted）"
+    }
+  ],
   "skipped": [],
   "passed": [
     "classic-apollo8-sivb-restart-19681221",
     "intel-google-vids-regional-voices-20261218",
-    "startup-pointsolution-deus-buffer-20261112",
     "classic-beijing-etfe-20080128",
     "classic-bernina-rotor-1910",
     "classic-chippenham-cyclone-1993",
@@ -53,6 +60,6 @@
     "classic-westminster-penny-18590531"
   ],
   "evidenceVersion": "be58db0577cccfdedd6fccb99952e21fa68741496e1c05290e34f06bb1cf83fc",
-  "checkedAt": "2026-12-20T08:09:52.281Z",
-  "run": "50600037719"
+  "checkedAt": "2026-12-20T08:59:05.150Z",
+  "run": "50604594368"
 }
