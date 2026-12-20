@@ -1,0 +1,40 @@
+{
+  "id": "startup-plurai-team8-simulation-20261111",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2025 年",
+  "location": "以色列特拉维夫（以色列公司注册地，团队亦在美国运营）",
+  "customerType": "开发客服等智能体的企业团队，已服务未具名大型企业客户",
+  "stage": "种子轮，仿真平台已向开发者开放",
+  "occurredAt": "2026-11-11",
+  "title": "Plurai 获 1300 万美元种子融资，向开发者开放 AI 客服仿真测试",
+  "lead": "用户说订单被扣了两次款，客服能否查对交易再处理退款？Plurai 把订单记录、企业规则和模拟用户放进同一个测试环境，让开发者在上线前检查智能体做了什么。",
+  "content": "11 月 11 日，以色列创业公司 Plurai 宣布获得 1300 万美元种子轮融资。领投方 Team8 同日确认投资，参投方包括 U&I、Velocity 和 Mercer。过去只有部分合作伙伴和客户能使用的仿真平台当天向开发者开放，并提供免费版本。\n\n两位创始人 Ilan Kadar 和 Elad Levi 曾在 Nexar 从事自动驾驶相关研究，2025 年共同创办 Plurai。他们把过去在模拟道路上反复测试系统的经验带到了企业软件。这里需要还原的是用户提出要求时，后台究竟存着什么记录，以及企业允许软件做哪些操作。\n\n公司技术文章用了一个重复扣款的例子。模拟顾客报出订单编号，测试环境里就得有这张订单和相应交易记录。这样，研发人员才能检查客服有没有核对扣款、有没有调错工具。即使回复听起来礼貌又合理，只要后台操作与记录对不上，团队就有理由重新检查这次处理。\n\nPlurai 还利用模拟交互数据训练面向特定任务的小模型，让它们在服务上线后检查实际交互，再把新发现的问题加入下一轮测试。公司披露，它与英伟达和 Nebius 围绕一家大型企业客户开展了模型优化工作，未公开客户名称。两家技术合作方与最终使用方在项目中承担不同角色。\n\n对国内电商团队而言，一个可复用的验收办法是把同一句投诉分别配上一次扣款、两次扣款和退款已到账三种记录，逐项比对客服留下的操作结果。这样才能分辨系统究竟读懂了账单，还是每次都给用户同一句退款承诺。",
+  "insight": "客服自动化的验收可以从一笔订单开始。让不同版本的智能体面对相同的交易记录，同时比较处理准确率、人工接手次数和单笔成本。",
+  "gap": "公司尚未披露这家企业客户的合同金额或免费版本的付费转化率。",
+  "source": "Plurai",
+  "sourceUrl": "https://www.plurai.ai/blog/introducing-plurai-simulation-self-improving-layer-for-ai-agents",
+  "referenceUrls": [
+    "https://www.plurai.ai/blog/how-plurai-tests-real-agents-in-simulated-worlds",
+    "https://team8.vc/why-we-invested-in-plurai/",
+    "https://www.calcalistech.com/ctechnews/article/skzt6lmagl",
+    "https://israelifounders.com/companies/plurai",
+    "https://www.israel.com/companies/517172367",
+    "https://www.prnewswire.com/news-releases/plurai-raises-13m-to-build-the-simulation-infrastructure-for-trustworthy-self-improving-ai-agents-302936422.html"
+  ],
+  "verifiedSources": [
+    "https://www.plurai.ai/blog/introducing-plurai-simulation-self-improving-layer-for-ai-agents",
+    "https://www.plurai.ai/blog/how-plurai-tests-real-agents-in-simulated-worlds",
+    "https://team8.vc/why-we-invested-in-plurai/",
+    "https://www.calcalistech.com/ctechnews/article/skzt6lmagl",
+    "https://israelifounders.com/companies/plurai",
+    "https://www.israel.com/companies/517172367",
+    "https://www.prnewswire.com/news-releases/plurai-raises-13m-to-build-the-simulation-infrastructure-for-trustworthy-self-improving-ai-agents-302936422.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2032713/Plurai-founders-Dr-Elad-Levi-and-Dr-Ilan-Kadar-Credit-Guy-Hamoy.jpg?id=OA3072229&p=publish",
+  "imageCredit": "摄影 Guy Hamoy，Plurai 经 PR Newswire 提供。左为 Elad Levi，右为 Ilan Kadar。",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}
