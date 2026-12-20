@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
+      "admitted": 4,
+      "gap": 6,
       "waiting": 2,
       "stalled": 2,
       "visible": 3,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 7,
+      "writeNow": 6,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -121,8 +121,8 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 3,
-    "needed": 7,
+    "pending": 4,
+    "needed": 6,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -130,7 +130,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 16,
+  "uniqueAdmitted": 17,
   "totalAdmitted": 11,
   "lines": {
     "科技": {
@@ -436,8 +436,9 @@
     },
     "startup": {
       "today": {
-        "total": 3,
+        "total": 4,
         "subjects": {
+          "DE": 1,
           "GB": 1,
           "US": 1,
           "KR": 1
@@ -448,11 +449,17 @@
           "KR": 1
         },
         "exposed": {
+          "DE": 1,
           "GB": 1,
           "US": 1,
           "KR": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "DE",
+          "GB",
+          "KR",
+          "US"
+        ],
         "topSources": [
           [
             "fluorok.com",
@@ -465,16 +472,20 @@
           [
             "newswire.co.kr",
             1
+          ],
+          [
+            "sparxity.ai",
+            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 77,
+        "total": 78,
         "subjects": {
+          "DE": 9,
           "GB": 3,
           "US": 13,
           "KR": 5,
-          "DE": 8,
           "CH": 1,
           "FI": 1,
           "EG": 2,
@@ -498,10 +509,10 @@
           "JP": 33
         },
         "exposed": {
+          "DE": 9,
           "GB": 3,
           "US": 13,
           "KR": 5,
-          "DE": 8,
           "CH": 1,
           "FI": 1,
           "EG": 2,
@@ -564,7 +575,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 3,
+    "admitted": 4,
     "target": 10
   },
   "candidateIdsToday": 108,
@@ -604,7 +615,8 @@
     "intel-openai-gpt-live-1-2-video-20261218",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
-    "startup-onest-aqua-scan-sonar-20261211"
+    "startup-onest-aqua-scan-sonar-20261211",
+    "startup-sparxity-series-a-compute-20261110"
   ],
   "liveIds": [
     "classic-clay-street-cable-grip-18730901",
@@ -624,7 +636,8 @@
   "awaitingReleaseIds": [
     "flash-vibelint-polyglot-dashboard-20261219",
     "intel-eskom-availability-recovery-20261218",
-    "intel-openai-gpt-live-1-2-video-20261218"
+    "intel-openai-gpt-live-1-2-video-20261218",
+    "startup-sparxity-series-a-compute-20261110"
   ],
   "waitingIds": [
     "intel-east-anglia-three-hvdc-20261215",
