@@ -1,0 +1,24 @@
+{
+  "id": "intel-sdl-352-wayland-preview-20261219",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-19",
+  "source": "SDL 项目发布目录与工程变更记录",
+  "sourceUrl": "https://libsdl.org/release/",
+  "verifiedSources": [
+    "https://libsdl.org/release/",
+    "https://discourse.libsdl.org/t/sdl-added-change-notes-for-sdl-3-6-0/70493",
+    "https://www.phoronix.com/news/SDL-3.6-Beta",
+    "https://discourse.libsdl.org/t/sdl-updated-to-version-3-5-2-for-preview-release/70482"
+  ],
+  "title": "SDL 3.6 预览版开放下载，Wayland 全屏缩放默认保留画面比例",
+  "lead": "12月19日，SDL 项目发布版本号为 3.5.2 的测试包。使用这套跨平台开发库的游戏团队，现在可以测试宽高比不一致时的留边效果，以及小鸡三款手柄的输入支持。",
+  "content": "把一款按四比三画幅设计的老游戏放到十六比九屏幕上，角色的脸会不会变宽，取决于最后一步怎样把画面铺到屏幕上。SDL 为游戏提供窗口、图形和输入等跨平台接口。12月19日，项目在官方下载目录放出 3.5.2 版源码包和多个平台的开发包，供开发者在 3.6 正式发布前测试。下载时看到的版本号与预览目标不同，做兼容性记录时应保留实际使用的包名。\n\n这次变化涉及 Linux 桌面使用的 Wayland 显示协议。在由 SDL 处理全屏模式缩放时，新的默认策略会保持原图比例，让多出来的显示区域留空。以宽屏显示四比三画面为例，左右各留一条边，原来的圆仍是圆。此前默认拉伸填满屏幕，同一个圆就可能变成椭圆。如果游戏已经自行把场景拉宽再交给窗口系统，末端保留比例也无法还原场景里的物体。\n\n输入端的改动与国内外设厂商有关。项目为小鸡 GameSir G7 Pro、G7 Pro 8K 和 Tarantula 8K 增加了通过 HIDAPI 读取手柄的支持，也给应用保留了关闭这条输入路径的设置。遇到扳机行程异常或同一次按键触发两次，开发者可以在同一台机器上切换这一设置，比较程序收到的轴值与按键事件。型号中的数字不能直接当作游戏实测的输入频率。\n\n图形接口也扩大了可测试范围。开发者可以通过 SDL 的 GPU 接口使用 WebGPU，还可以为 OpenXR 应用建立会话并管理轮流提交显示画面的图像。新版同时加入时间戳查询，便于拆分观察图形处理各阶段的耗时。对已经发行的游戏，玩家能否用到这些功能，还取决于游戏实际加载的库版本、程序是否调用新接口，以及设备的驱动和运行环境。发布记录没有给出跨设备的帧率提升数据。",
+  "insight": "移植团队可以先用一幅带圆形标尺和四角按钮的测试画面，分别在宽屏、掌机屏和外接显示器上切换全屏。圆形保持原样只说明显示比例正确，四角按钮也能准确点中，才能确认输入坐标和画面一起完成了缩放。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/4K_Linux_desktop_on_Steam_Deck.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:4K_Linux_desktop_on_Steam_Deck.jpg",
+  "imageCredit": "Daisuke Murase（typester）／Wikimedia Commons，2023年3月29日 Steam Deck 的 Linux 桌面资料照片，非此次预览版实测。封面转码，按 CC BY-SA 2.0 同许可共享，https://creativecommons.org/licenses/by-sa/2.0/ 。"
+}
