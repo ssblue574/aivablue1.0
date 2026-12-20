@@ -29,8 +29,8 @@
       "visible": 3,
       "pendingRelease": 8,
       "openTopics": 16,
-      "nextDayDrafts": 3,
-      "reserveGap": 7,
+      "nextDayDrafts": 4,
+      "reserveGap": 6,
       "writeNow": 0,
       "met": true,
       "rehearsed": 1,
@@ -46,12 +46,12 @@
       "visible": 3,
       "pendingRelease": 7,
       "openTopics": 38,
-      "nextDayDrafts": 1,
-      "reserveGap": 9,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 1,
-      "verifiedReserveGap": 9
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
     },
     "flash": {
       "label": "发布快讯",
@@ -108,16 +108,18 @@
         "classic-tsugaru-pumps-19880313",
         "classic-victoria-incline-18880530",
         "classic-westminster-penny-18590531",
-        "intel-google-vids-regional-voices-20261218",
+        "intel-google-vids-regional-voices-20261218"
+      ],
+      "failed": [
         "startup-pointsolution-deus-buffer-20261112"
       ],
-      "failed": [],
       "untested": [
         "intel-changjiu-rail-dynamic-tests-20261218",
-        "intel-desi-1917-heavy-elements-20261218"
+        "intel-desi-1917-heavy-elements-20261218",
+        "intel-korea-ai4all-active-use-20261218"
       ]
     },
-    "checkedAt": "2026-12-20T08:09:52.281Z",
+    "checkedAt": "2026-12-20T08:59:05.150Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221",
       "classic-beijing-etfe-20080128",
@@ -132,7 +134,7 @@
       "intel-changjiu-rail-dynamic-tests-20261218",
       "intel-desi-1917-heavy-elements-20261218",
       "intel-google-vids-regional-voices-20261218",
-      "startup-pointsolution-deus-buffer-20261112"
+      "intel-korea-ai4all-active-use-20261218"
     ],
     "skipped": [],
     "stalledIds": [
@@ -603,25 +605,14 @@
         ]
       },
       "next": {
-        "total": 1,
-        "subjects": {
-          "KR": 1
-        },
+        "total": 0,
+        "subjects": {},
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {
-          "KR": 1
-        },
-        "exposed": {
-          "KR": 1
-        },
+        "sources": {},
+        "exposed": {},
         "concentrated": [],
-        "topSources": [
-          [
-            "startuptimes.kr",
-            1
-          ]
-        ]
+        "topSources": []
       }
     }
   },
