@@ -2,8 +2,8 @@
   "version": 1,
   "day": "2026-12-20",
   "summary": {
-    "total": 650,
-    "uniqueIds": 630,
+    "total": 651,
+    "uniqueIds": 631,
     "withGaps": 337,
     "withCoreGaps": 295,
     "missing": {
@@ -98,6 +98,20 @@
         "sourceUrl": 40
       }
     },
+    "intel": {
+      "total": 144,
+      "withGaps": 51,
+      "withCoreGaps": 51,
+      "missing": {
+        "imageLicenseUrl": 51,
+        "content": 18,
+        "imageSourceUrl": 33,
+        "imageCredit": 33,
+        "sourceUrl": 1,
+        "occurredAt": 13,
+        "image": 5
+      }
+    },
     "flash": {
       "total": 51,
       "withGaps": 34,
@@ -124,20 +138,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "intel": {
-      "total": 143,
-      "withGaps": 51,
-      "withCoreGaps": 51,
-      "missing": {
-        "imageLicenseUrl": 51,
-        "content": 18,
-        "imageSourceUrl": 33,
-        "imageCredit": 33,
-        "sourceUrl": 1,
-        "occurredAt": 13,
-        "image": 5
       }
     }
   },
