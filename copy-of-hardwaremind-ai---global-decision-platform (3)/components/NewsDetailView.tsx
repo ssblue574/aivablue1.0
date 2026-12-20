@@ -5,7 +5,8 @@ import { hasPublishedImage, newestFirst, sourceLink, type EditorialRuntime, type
 import { ImageCreditLine, OfficialRenderBadge } from './OfficialRenderImage';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import { LaunchVideo } from './LaunchVideo';
-import { recordedDate, validVideo } from '../data/editorialSupplements';
+import { recordedDate } from '../data/editorialSupplements';
+import { launchVideoFor } from '../data/launchMedia';
 import './DetailLayout.css';
 
 function usable(value?: string | null) {
@@ -80,8 +81,7 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
     const location = usable(article.location) ?? founding?.[2];
     const customers = usable(article.customerType) ?? foundingLine?.match(/主要为([^。；]+?)做营销/)?.[1];
     const stage = usable(article.stage) ?? foundingLine?.match(/公开版免费浏览[^。]*/)?.[0];
-    const video = article.kind === 'flash' && article.launch !== false && recordedDate(article.occurredAt)
-        && recordedDate(article.displayDate) && validVideo(article.video) ? article.video : undefined;
+    const video = recordedDate(article.occurredAt) && recordedDate(article.displayDate) ? launchVideoFor(article) : undefined;
     const audience = !startup ? insight?.match(/^(?:这件事)?影响谁[？?][\r\n]+([^。\n]+)/)?.[1] : undefined;
     const category = usable(card?.category) ?? (!startup && /机器人/.test(lead) && /评测/.test(conclusion) ? '机器人评测' : undefined);
     const facts = (startup && (founded || location || customers || stage)

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { RuntimeArticle, StandaloneVideo } from '../data/editorialRuntime';
-import { beijingDate, isWebLink, recordedDate, validStandalone, validVideo } from '../data/editorialSupplements';
+import { beijingDate, isWebLink, recordedDate, validStandalone } from '../data/editorialSupplements';
+import { launchVideoFor } from '../data/launchMedia';
 import { LaunchVideo } from './LaunchVideo';
 
 export function LaunchReports({ articles, standaloneVideos, isZh }: {
@@ -15,9 +16,10 @@ export function LaunchReports({ articles, standaloneVideos, isZh }: {
     const launches: RuntimeArticle[] = [];
     const archive: RuntimeArticle[] = [];
     for (const item of reports) {
-        if (item.launch !== false && validVideo(item.video) && isWebLink(item.sourceUrl) && !videos.has(item.video.url)) {
-            videos.set(item.video.url, {
-                video: { ...item.video, sourceUrl: item.sourceUrl, summary: item.locales.zh.lead }, article: item,
+        const video = launchVideoFor(item);
+        if (video && isWebLink(item.sourceUrl) && !videos.has(video.url)) {
+            videos.set(video.url, {
+                video: { ...video, sourceUrl: item.sourceUrl, summary: item.locales.zh.lead }, article: item,
             });
         } else if (item.launch === true && isWebLink(item.sourceUrl) && item.displayDate >= start) {
             launches.push(item);
@@ -42,7 +44,7 @@ export function LaunchReports({ articles, standaloneVideos, isZh }: {
         {cards.length > 0 && <section aria-label={isZh ? '发布会视频' : 'Launch videos'}>
             <h2 className="mb-4 text-xl font-bold">{isZh ? '发布会视频' : 'Launch videos'}</h2>
             <ul className="grid items-start gap-5 md:grid-cols-2">
-                {cards.map(({ video, article }) => <li key={video.url} className="space-y-3 rounded-2xl border border-current/15 p-4">
+                {cards.map(({ video, article }) => <li key={video.url} className="min-w-0 space-y-3 rounded-2xl border border-current/15 p-4">
                     <h3 className="text-lg font-semibold">{video.title}</h3>
                     <LaunchVideo video={video} isZh={isZh} poster={article?.image} />
                     {video.summary && <p className="text-sm leading-relaxed">{video.summary}</p>}
