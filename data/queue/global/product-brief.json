@@ -14,28 +14,29 @@
     "withNamedFields": 6,
     "verify": 7,
     "other": 8,
-    "undated": 3,
+    "undated": 2,
     "index": 43,
-    "older": 34,
+    "older": 33,
     "hold": 29,
-    "covered": 0,
-    "priceConflicts": 1,
-    "targets": 49,
-    "issued": 2,
-    "pending": 1,
+    "covered": 2,
+    "priceConflicts": 2,
+    "targets": 47,
+    "issued": 1,
+    "pending": 0,
     "restricted": 2,
-    "pages": 48,
-    "readable": 43,
+    "pages": 47,
+    "readable": 42,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 34,
-    "imageChecked": 10,
-    "imageHeaders": 10,
+    "nativeImages": 33,
+    "imageChecked": 9,
+    "imageHeaders": 9,
     "salesReview": 0,
-    "nativeFeatures": 28,
-    "nativeSpecs": 23,
+    "nativeFeatures": 27,
+    "nativeSpecs": 21,
     "priceHints": 0,
-    "specHints": 0
+    "specHints": 0,
+    "researchLeads": 30
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -287,28 +288,29 @@
         "withNamedFields": 6,
         "verify": 7,
         "other": 8,
-        "undated": 3,
+        "undated": 2,
         "index": 43,
-        "older": 34,
+        "older": 33,
         "hold": 29,
-        "covered": 0,
-        "priceConflicts": 1,
-        "targets": 49,
-        "issued": 2,
-        "pending": 1,
+        "covered": 2,
+        "priceConflicts": 2,
+        "targets": 47,
+        "issued": 1,
+        "pending": 0,
         "restricted": 2,
-        "pages": 48,
-        "readable": 43,
+        "pages": 47,
+        "readable": 42,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 34,
-        "imageChecked": 10,
-        "imageHeaders": 10,
+        "nativeImages": 33,
+        "imageChecked": 9,
+        "imageHeaders": 9,
         "salesReview": 0,
-        "nativeFeatures": 28,
-        "nativeSpecs": 23,
+        "nativeFeatures": 27,
+        "nativeSpecs": 21,
         "priceHints": 0,
-        "specHints": 0
+        "specHints": 0,
+        "researchLeads": 30
       },
       "usage": {
         "firecrawl": 0,
@@ -766,9 +768,7 @@
           "event": "reference"
         }
       ],
-      "targets": [
-        "https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm"
-      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": null,
       "headlineCNY": [],
@@ -776,7 +776,8 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "covered",
+      "relatedSubmission": "同系列 VENTUNO Q，规格需另核",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -3198,9 +3199,7 @@
           "event": "catalogue"
         }
       ],
-      "targets": [
-        "https://www.switch-science.com/products/11505"
-      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-07",
       "headlineCNY": [],
@@ -3208,21 +3207,9 @@
         "catalogue"
       ],
       "releaseDate": null,
-      "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.switch-science.com/products/11505",
-          "articleDate": "2026-12-07",
-          "event": null,
-          "prices": [
-            {
-              "value": 4411,
-              "currency": "JPY",
-              "basis": "日本店标价（缺货）"
-            }
-          ]
-        }
-      ],
+      "queue": "covered",
+      "relatedSubmission": "同货号 SEN0736",
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -3247,7 +3234,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -3279,9 +3267,43 @@
               "basis": "定价"
             }
           ]
+        },
+        {
+          "url": "https://www.ithome.com/1/041/923.htm",
+          "articleDate": "2026-12-15",
+          "event": null,
+          "prices": [
+            {
+              "value": 198.8,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 178.92,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
         }
       ],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "reportedPriceConflicts": [
+        {
+          "currency": "CNY",
+          "basis": "定价",
+          "variant": null,
+          "items": [
+            {
+              "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+              "value": 179
+            },
+            {
+              "url": "https://www.ithome.com/1/041/923.htm",
+              "value": 198.8
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "25776a36c0f29b4f152e",
@@ -4321,51 +4343,6 @@
         "observedOn": "2026-12-20"
       },
       "status": "unconfirmed"
-    },
-    {
-      "url": "https://www.waveshare.net/shop/Arduino-VENTUNO-Q.htm",
-      "day": "2026-12-20",
-      "attempts": 1,
-      "listing": {
-        "value": 2624.99,
-        "model": "Arduino VENTUNO Q",
-        "source": "https://www.waveshare.net/left_column/new.htm",
-        "kind": "new-arrival"
-      },
-      "status": "ok",
-      "native": {
-        "title": "Arduino VENTUNO Q 边缘AI计算机 高通和STM32双架构 40 dense TOPS 丰富工业/机器人扩展",
-        "articleDate": null,
-        "specs": [
-          "250MHz",
-          "4MB",
-          "1.5MB",
-          "16GB",
-          "2×8GB",
-          "64GB",
-          "6GHz",
-          "20V",
-          "24V",
-          "-10°C",
-          "60°C",
-          "160×100×25.8mm"
-        ],
-        "features": [
-          "深度测量",
-          "无线连接"
-        ],
-        "image": "https://www.waveshare.net/photo/development-board/Arduino-VENTUNO-Q/Arduino-VENTUNO-Q-1.jpg",
-        "model": "Arduino VENTUNO Q",
-        "sku": "35981"
-      },
-      "apify": {
-        "status": "request-failed"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/jpeg",
-        "bytes": 253837
-      }
     },
     {
       "url": "https://www.dfrobot.com.cn/goods-4361.html",
@@ -5739,44 +5716,6 @@
       "status": "unexpected-page"
     },
     {
-      "url": "https://www.switch-science.com/products/11505",
-      "day": "2026-12-20",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈) — スイッチサイエンス",
-        "articleDate": null,
-        "specs": [
-          "240ms",
-          "3.3V",
-          "60cm",
-          "20cm",
-          "90cm",
-          "50°C",
-          "70°C",
-          "7.2mm",
-          "19mm"
-        ],
-        "features": [
-          "人脸识别",
-          "离线识别",
-          "掌静脉识别"
-        ],
-        "image": "https://www.switch-science.com/cdn/shop/files/7ab6cc0d-6b47-4095-ae30-16516014787a_1024x1024.jpg?v=1796616319",
-        "model": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈)",
-        "sku": "11505",
-        "supplierSku": "DFROBOT-SEN0736",
-        "availability": "out-of-stock",
-        "reportedPrices": [
-          {
-            "value": 4411,
-            "currency": "JPY",
-            "basis": "日本店标价（缺货）"
-          }
-        ]
-      }
-    },
-    {
       "url": "https://news.mydrivers.com/1/1173/1173378.htm",
       "day": "2026-12-20",
       "attempts": 1,
@@ -5804,6 +5743,37 @@
           "type": "媒体报道开售",
           "on": "2026-12-15"
         }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/041/923.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手 179 元:小米智能屏显开关 2(双开四键)开售,单火、零火均可用 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "24GHz",
+          "7.9mm"
+        ],
+        "features": [
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/95ba60a3-e2f9-4faf-aa6a-3f207d5c447a.png",
+        "reportedPrices": [
+          {
+            "value": 198.8,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 178.92,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ]
       }
     },
     {
@@ -5858,6 +5828,295 @@
           "on": "2026-12-10"
         }
       }
+    }
+  ],
+  "worklist": [
+    {
+      "hour": 23,
+      "family": "智能感知",
+      "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
+      "url": "https://www.dfrobot.com.cn/goods-4346.html",
+      "listedCNY": 169,
+      "stock": true,
+      "sku": "SEN0670",
+      "paired": "https://www.dfrobot.com/product-3135.html",
+      "firstCheck": "核对近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 0,
+      "family": "语音交互",
+      "title": "ESP32-P4-WIFI6-DB",
+      "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
+      "listedCNY": 176.75,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 1,
+      "family": "移动机器人",
+      "title": "WAVE ROVER",
+      "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
+      "listedCNY": 494.9,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 2,
+      "family": "智能感知",
+      "title": "OAK-D-S2",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
+      "listedCNY": 2810,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 3,
+      "family": "机器人套件",
+      "title": "WAVEGO",
+      "url": "https://www.waveshare.net/shop/WAVEGO.htm",
+      "listedCNY": 1530.15,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 4,
+      "family": "边缘推理",
+      "title": "RDK S100P",
+      "url": "https://www.waveshare.net/shop/RDK-S100P.htm",
+      "listedCNY": 6299,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 5,
+      "family": "机械臂与抓取",
+      "title": "RoArm-M3-S",
+      "url": "https://www.waveshare.net/shop/RoArm-M3-S.htm",
+      "listedCNY": 1353.4,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 6,
+      "family": "机器人",
+      "title": "PUDU D9 升级款",
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "reportDate": "2026-12-11",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 7,
+      "family": "运动与辅助",
+      "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指，定制沙漠金配色",
+      "url": "https://www.ithome.com/1/043/337.htm",
+      "reportDate": "2026-12-17",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 8,
+      "family": "移动机器人",
+      "title": "UGV Beast PT PI4B ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
+      "listedCNY": 5152.01,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 9,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 10,
+      "family": "机器人套件",
+      "title": "JetBot ROS AI Kit套餐 B",
+      "url": "https://www.waveshare.net/shop/JetBot-ROS-AI-Kit.htm",
+      "listedCNY": 4841,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 11,
+      "family": "边缘推理",
+      "title": "Jetson AGX Orin 64GB Developer Kit",
+      "url": "https://www.waveshare.net/shop/Jetson-AGX-Orin-64GB-Developer-Kit.htm",
+      "listedCNY": 32399,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 12,
+      "family": "机械臂与抓取",
+      "title": "Robot Arm for Pi",
+      "url": "https://www.waveshare.net/shop/Robot-Arm-for-Pi.htm",
+      "listedCNY": 253.51,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 13,
+      "family": "机器人",
+      "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 14,
+      "family": "移动机器人",
+      "title": "UGV Rover M2 PI5 AI Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
+      "listedCNY": 3532.98,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 15,
+      "family": "机器人套件",
+      "title": "JetRacer ROS AI Kit套餐 B",
+      "url": "https://www.waveshare.net/shop/JetRacer-ROS-AI-Kit.htm",
+      "listedCNY": 5140,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 16,
+      "family": "边缘推理",
+      "title": "Jetson Orin Nano Developer Kit",
+      "url": "https://www.waveshare.net/shop/Jetson-Orin-Nano-Developer-Kit.htm",
+      "listedCNY": 3999,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 17,
+      "family": "机械臂与抓取",
+      "title": "SO-ARM100 No-3DP Jetson Orin Nano Kit",
+      "url": "https://www.waveshare.net/shop/SO-ARM100-No-3DP-Jetson-Orin-Nano-Kit.htm",
+      "listedCNY": 5790.33,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 18,
+      "family": "机器人",
+      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 19,
+      "family": "移动机器人",
+      "title": "UGV Rover PT PI5 ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-PI5-ROS2-Kit.htm",
+      "listedCNY": 5323.71,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 20,
+      "family": "机器人套件",
+      "title": "PiRacer Pro PI4B 3GB AI Kit",
+      "url": "https://www.waveshare.net/shop/PiRacer-Pro-PI4B-3GB-AI-Kit.htm",
+      "listedCNY": 1896.78,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 21,
+      "family": "边缘推理",
+      "title": "Raspberry Pi AI HAT+ (26T)",
+      "url": "https://www.waveshare.net/shop/Raspberry-Pi-AI-HAT-Plus-26TOPS.htm",
+      "listedCNY": 1006,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 22,
+      "family": "机械臂与抓取",
+      "title": "SO-ARM101 No-3DP Jetson Orin Nano Kit (SE)",
+      "url": "https://www.waveshare.net/shop/SO-ARM101-No-3DP-Jetson-Orin-Nano-Kit-SE.htm",
+      "listedCNY": 5574.19,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 23,
+      "family": "机器人",
+      "title": "HEBI Robotics launches modular actuators for underwater robots",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 0,
+      "family": "机械臂与抓取",
+      "title": "RDK X5 8GB Roarm-M3 Kit 套餐",
+      "url": "https://www.waveshare.net/shop/RDK-X5-8GB-Roarm-M3-Kit.htm",
+      "listedCNY": 2746.19,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 1,
+      "family": "机器人",
+      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "reportDate": "2026-12-16",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 2,
+      "family": "机械臂与抓取",
+      "title": "RoArm-M1",
+      "url": "https://www.waveshare.net/shop/RoArm-M1.htm",
+      "listedCNY": 1775.58,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 3,
+      "family": "机器人",
+      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "reportDate": "2026-12-20",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 4,
+      "family": "机械臂与抓取",
+      "title": "RoArm-M2-S",
+      "url": "https://www.waveshare.net/shop/RoArm-M2-S.htm",
+      "listedCNY": 1088.78,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     }
   ]
 }
