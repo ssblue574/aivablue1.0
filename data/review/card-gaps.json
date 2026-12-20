@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 4,
-      "review": 157,
+      "review": 158,
       "blocked": 0,
       "deferred": 0
     }
@@ -222,18 +222,6 @@
       "needsNewEvidence": false
     },
     {
-      "id": "flash-releaselens-command-panel-20261219",
-      "title": "ReleaseLens 公开演示一行填入两个版本，查出三个缺失的安装包文件名",
-      "field": "video",
-      "route": "发布原文与同版中文字幕",
-      "links": [
-        "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
-        "https://lance-gan.github.io/ReleaseLens/watch/?film=demo&lang=zh"
-      ],
-      "lastGap": true,
-      "needsNewEvidence": false
-    },
-    {
       "id": "flash-jinbay-survey-coordinate-check-20261216",
       "title": "Jinbay 公开演示 GenDrawer 检查测量图，找出相差 9 厘米的边长",
       "field": "video",
@@ -377,6 +365,18 @@
       ],
       "lastGap": false,
       "needsNewEvidence": false
+    },
+    {
+      "id": "flash-releaselens-command-panel-20261219",
+      "title": "ReleaseLens 公开演示一行填入两个版本，查出三个缺失的安装包文件名",
+      "field": "video",
+      "route": "发布原文与同版中文字幕",
+      "links": [
+        "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+        "https://lance-gan.github.io/ReleaseLens/watch/?film=demo&lang=zh"
+      ],
+      "lastGap": true,
+      "needsNewEvidence": true
     },
     {
       "id": "sanwa-supply-sw-kvm22hccdk-jp",
@@ -7089,6 +7089,21 @@
         "url": "https://prtimes.jp/main/html/rd/p/000000170.000143568.html",
         "quote": "鉄骨・板金・製缶向け2業務）に、デモ動画4本と"
       }
+    },
+    {
+      "id": "flash-releaselens-command-panel-20261219",
+      "file": "repairs/flash-releaselens-command-panel-20261219/official-player-20261220.json",
+      "blob": "ef82b2bd73be2fdfb894f7bf79fcc1bffd891167",
+      "ref": "6c0c7572691cd9f4f08419853f284812a5a5c261",
+      "day": "2026-12-20",
+      "status": "review",
+      "field": "video",
+      "evidence": {
+        "url": "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+        "quote": "核对 GitHub 发布附件"
+      },
+      "targetHash": "a9904024f8632faaa53f3b300dfb6491091d5e2789923822aa3df492d5dbbcf2",
+      "reason": "公开发布记录不可核实 HTTP 403"
     },
     {
       "id": "google-nano-banana-3-beijing-2026-12-09",
