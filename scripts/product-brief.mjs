@@ -298,6 +298,108 @@ function providerSummary(provider,providerName,providers,usage,pages){
   return providerName+' '+notes.join('，');
 }
 
+// Combine today's priced domestic leads with dated reporting. Keep separate
+// evidence types. A report date, a catalogue and a shop are not launch proof.
+const cnDetail=url=>typeof url==='string'&&url.length<=300&&(
+  /^https:\/\/www\.waveshare\.net\/shop\/[\w.()+-]+\.htm$/.test(url)||
+  /^https:\/\/www\.dfrobot\.com\.cn\/goods-\d{2,9}\.html$/.test(url)||
+  /^https:\/\/store\.dji\.com\/cn\/product\/dji-[a-z0-9-]+\?set_region=CN$/.test(url)||
+  /^https:\/\/www\.garmin\.com\.cn\/products\/(?:sports-recreation|wearables)\/[a-z0-9-]+\/$/.test(url));
+function researchFamily(title){
+  const s=normalized(title);
+  if(/配件|底盘|选配|扩展板|驱动板|屏幕模组|触摸屏开发板|墨水屏|屏幕开发板|显示屏开发板|灯带控制|液晶屏|扫[拖地]机器人|智能手表|耳机|手表|平板电脑|液晶模组|手机|笔记本|服务器|镜头|相机|摄影|充电宝|(?:^|\W)(?:accessories|acce|parts|case|adapter|camera|smartphone|laptop|charger|cable|power bank|standards?|smartwatch|lcd|epaper|wled|rlcd|cam[ -]kit|headphones|earbuds)(?:$|\W)/i.test(s))return;
+  if(/^(?:ugv (?:rover|beast)|wave rover|pr2|pirover)|机器狗|四足机器人/.test(s))return '移动机器人';
+  if(/(?:roarm|机械臂|robot arm|so-arm|robotic arm|amazing hand)/.test(s))return '机械臂与抓取';
+  if(/jetbot|jetracer|piracer|wavego/.test(s))return '机器人套件';
+  if(/智能[家屏门]|门锁|smart home|智能开关|家居/.test(s))return '智能家居';
+  if(/机器人|humanoid|\brobot\b|robotics/.test(s))return '机器人';
+  if(/语音|chatbot|voice|智能音箱/.test(s))return '语音交互';
+  if(/雷达|lidar|手势|视觉识别|姿势|^oak-d|depth sensor|sensor fusion/.test(s))return '智能感知';
+  if(/外骨骼|助听|无障碍|运动手表|智能戒指|骑行|garmin|exoskeleton|wearable|smart ring/.test(s))return '运动与辅助';
+  if(/raspberry pi ai hat|^rdk s\d+p$|^jetson (?:agx|orin).*developer kit/.test(s))return '边缘推理';
+}
+const safeResearchLink=s=>{
+  if(typeof s!=='string'||s.length>450||!/^(?:https:\/\/)[a-z0-9.-]+\.[a-z]{2,24}\/[^<>"'\s#\\]+$/.test(s))return false;
+  try{return new URL(s).href===s&&!/[?&](?:url|redirect|ref|token|key|auth|utm_\w+)=/i.test(s)}catch{return false}
+};
+export function productWorklist({day,groups,pages},offers,covered){
+  const denied=new Set(covered);
+  for(const link of relatedOffers)if(link.urls.some(u=>covered.has(u)))for(const u of link.urls)denied.add(u);
+  const live=new Map(pages.map(p=>[p.url,p]));
+  const byURL=new Map(),conflict=new Set();
+  for(const o of offers){
+    if(!o||o.observedOn!==day||!cnDetail(o.url)||denied.has(o.url)||!Number.isFinite(o.listedCNY)||o.listedCNY<=0)continue;
+    const p=live.get(o.url),n=p?.native;
+    if(p&&(p.status!=='ok'||n?.conflict||p.apify?.status==='conflict'||n?.availability==='out-of-stock'||
+      n?.price?.currency==='CNY'&&n.price.value!==o.listedCNY||n?.sku&&o.sku&&n.sku!==o.sku))continue;
+    const title=short(o.model||o.title),family=researchFamily([title,o.title].filter(Boolean).join(' '));
+    if(!family||!title)continue;
+    const old=byURL.get(o.url);
+    if(old&&(old.listedCNY!==o.listedCNY||old.sku&&o.sku&&old.sku!==o.sku))conflict.add(o.url);
+    const stock=o.basis==='同款官方商城在售报价';
+    if(old&&(!stock||old.stock))continue;
+    const cross=groups.find(g=>g.crossCheck?.match&&g.crossCheck.local===o.url)?.crossCheck;
+    const paired=cross&&safeResearchLink(cross.foreign)&&!denied.has(cross.foreign)?cross.foreign:null;
+    const sku=short(o.sku||n?.sku||'');
+    byURL.set(o.url,{family,title,url:o.url,listedCNY:o.listedCNY,stock,
+      ...(sku?{sku}:{}),...(paired?{paired}:{}),...(o.sourceUrl!==o.url&&safeResearchLink(o.sourceUrl)?{listing:o.sourceUrl}:{}),
+      firstCheck:stock?'核对近30天首次发布或实装、独立图权':'先查同型号可下单状态和版本，再查首次发布与图权'});
+  }
+  // One route per product family. Rotate alternatives, never combine their facts.
+  const families=new Map(),dayNumber=Math.floor(Date.parse(day)/DAY);
+  for(const row of byURL.values()){
+    if(conflict.has(row.url))continue;
+    const model=normalized(row.title);
+    const key=model.match(/^(?:ugv (?:rover|beast)(?: m\d+)?|roarm-m\d+|so-arm\d+|rdk x\d+|oak-d|piracer|jetbot|jetracer|wavego|raspberry pi ai hat\+|jetson (?:orin|agx) \w+)/)?.[0]||
+      (/\bwavego\b/.test(model)?'wavego':row.url);
+    if(!families.has(key))families.set(key,[]);
+    families.get(key).push(row);
+  }
+  const prices=[];
+  for(const rows of families.values()){
+    const same=rows.some(r=>r.stock)?rows.filter(r=>r.stock):rows;
+    same.sort((a,b)=>a.url.localeCompare(b.url));
+    prices.push(same[dayNumber%same.length]);
+  }
+  const release=[],seen=new Set();
+  for(const g of groups){
+    if(['hold','index','covered'].includes(g.queue)||g.salesReview||g.reportedPriceConflicts?.length||
+      g.headlineCNY.length>1||!dayOf(g.latestReport)||g.latestReport>day||Date.parse(day)-Date.parse(g.latestReport)>30*DAY)continue;
+    const link=g.links.find(l=>!l.index&&['announcement','sale','update'].includes(l.event)&&
+      (l.originalReportDate||l.reportDate)===g.latestReport&&safeResearchLink(l.url)&&!denied.has(l.url)&&
+      (!live.has(l.url)||live.get(l.url).status==='ok'));
+    if(!link||!g.eventHints.includes('update')&&g.targets.some(u=>denied.has(u)))continue;
+    const family=researchFamily(link.title);
+    if(!family||/解决方案|大会|标准发布|国标|行业标准|官方回应|供应链|robot-made|security flaw|funding|投资|融资|首次公开亮相/i.test(link.title))continue;
+    const title=short(g.model||link.title);
+    const key=normalized(title.match(/[\p{Script=Han}]{2}\s*\d+\.\d+/u)?.[0]||title).replace(/[\s\p{P}]/gu,'');
+    if(!key||seen.has(key)||byURL.has(link.url))continue;
+    seen.add(key);
+    release.push({family,title,url:link.url,reportDate:g.latestReport,
+      firstCheck:'核对厂商原文与大陆同款在售货号、独立图权'});
+  }
+  // Interleave families and rotate within each one daily. Each shift has
+  // distinct primary leads; fallback research can continue outside the list.
+  const bins=new Map();
+  for(const row of [...prices,...release]){
+    const key=(row.stock?'stock':row.reportDate?'report':'listing')+'/'+row.family;
+    if(!bins.has(key))bins.set(key,[]);
+    bins.get(key).push(row);
+  }
+  const queues=[...bins.values()];
+  for(const q of queues){
+    q.sort((a,b)=>a.url.localeCompare(b.url));
+    q.push(...q.splice(0,dayNumber%q.length));
+  }
+  queues.sort((a,b)=>Number(b[0].stock||false)-Number(a[0].stock||false));
+  const result=[];
+  while(queues.some(q=>q.length))for(const q of queues)if(q.length){
+    const row=q.shift();
+    result.push({hour:(dayNumber+result.length)%24,...row});
+  }
+  return result;
+}
+
 export function briefMarkdown(b){
   const {day,counts:c,groups,pages,providers,days}=b;
   const {editorial,usage}=days.at(-1);
@@ -309,6 +411,16 @@ export function briefMarkdown(b){
     '原厂规格表中，有 '+c.namedSpecPages+' 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 '+c.withNamedFields+' 组。',
     '图片响应头抽查通过 '+c.imageHeaders+' / '+c.imageChecked+'。只核对链接、格式和文件大小，不代表图片内容或授权已核实。',
     '标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。',''];
+  if(b.worklist?.length){
+    out.push('## 本日优先查证','','按北京时间分配首查，先看本小时，再看未查的其它组。目录价需先查能否下单，报道日期不等于发布日期。原图许可和实际新功能均须独立核实。本表不计入库。','');
+    for(const r of b.worklist){
+      const clue=r.reportDate?'报道 '+r.reportDate:(r.stock?'在售页核价':'目录标价')+' ¥'+r.listedCNY;
+      out.push('- '+String(r.hour).padStart(2,'0')+' 时 · '+r.family+' · ['+escape(r.title)+'](<'+r.url+'>)'+
+        (r.sku?' · '+escape(r.sku):'')+' · '+clue+(r.listing?' · [目录](<'+r.listing+'>)':'')+
+        (r.paired?' · [同货号对照](<'+r.paired+'>)':'')+' · '+r.firstCheck);
+    }
+    out.push('');
+  }
   out.push('**平台验证**','',
     '- '+providerSummary('firecrawl','Firecrawl',providers,usage,pages)+'。',
     '- '+providerSummary('apify','Apify',providers,usage,pages)+'。','');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {productBrief,groupProducts,productEvent,briefMarkdown} from '../product-brief.mjs';
+import {productBrief,productWorklist,groupProducts,productEvent,briefMarkdown} from '../product-brief.mjs';
 import {nativeFields,productTarget,supplement,providerKeys} from '../product-pages.mjs';
 
 const day='2026-12-16';
@@ -759,4 +759,35 @@ test('已缓存的大陆货号只补一次缺失的具名规格，缺货和货�
   assert.equal(third.pages[0].native.specPairs,undefined);
   assert.equal(reads,1);
   assert.equal(paid,0);
+});
+
+test('大陆查价与事件按班分配，历史成交入口不重复，冲突和缺货不排优先',async()=>{
+  const base='https://www.waveshare.net/shop/',listing='https://www.waveshare.net/left_column/AI-Board-Kit.htm';
+  const offer=(model,value=88)=>({url:base+model+'.htm',model,observedOn:day,listedCNY:value,sourceUrl:listing});
+  const rover=offer('UGV-Rover');
+  rover.model='UGV Rover AI Kit';
+  const old=offer('OAK-D-Lite'),bad=offer('RoArm-M3'),unavailable=offer('OAK-D-S2');
+  const fresh={...offer('SEN0670'),model:'AI视觉手势传感器',url:df,sku:'SEN0670',basis:'同款官方商城在售报价'};
+  const covered=new Set([old.url,'https://store.arduino.cc/products/ventuno-q']);
+  const inputs=[old,rover,fresh,bad,{...bad,listedCNY:95},unavailable,offer('SO-ARM100-Parts'),offer('Camera'),
+    {...offer('RoArm-Old'),observedOn:'2026-12-15'},{...offer('RoArm-X'),url:'https://untrusted.test/store/123'}];
+  const pages=[{url:unavailable.url,status:'ok',native:{availability:'out-of-stock'}}];
+  const recent={links:[{title:'智能家居机器人正式发布',url:story,event:'announcement',reportDate:day}],
+    targets:[story],eventHints:['announcement'],queue:'verify',headlineCNY:[],latestReport:day};
+  const groups=[recent,{...recent,queue:'hold'},{...recent,queue:'index'}];
+  const b={groups,pages,day};
+  const variants=[offer('RoArm-M3-Pro'),offer('RoArm-M3-S'),offer('RoArm-M3-Pro-AI-Kit')];
+  assert.equal(productWorklist(b,variants,covered).filter(x=>x.listedCNY).length,1);
+  assert.deepEqual(productWorklist({...b,groups:[]},[offer('SO-ARM100-CAM-Kit'),offer('ESP32-LCD-Kit'),offer('普通数码相机')],covered),[]);
+  const jobs=productWorklist(b,inputs,covered);
+  assert.deepEqual(jobs.map(x=>x.url),[df,rover.url,story]);
+  assert.deepEqual(jobs.map(x=>x.stock),[true,false,undefined]);
+  assert.equal(jobs[0].reportDate,undefined);
+  assert.equal(jobs[2].reportDate,day);
+  assert.equal(jobs[2].listedCNY,undefined);
+  assert.equal(new Set(jobs.map(x=>x.hour)).size,3);
+  assert.deepEqual(productWorklist(b,inputs,covered),jobs);
+  const prior=await productBrief({day,rows:[]});
+  assert.match(briefMarkdown({...prior,worklist:jobs}),/同型号可下单状态/);
+  assert.equal(productWorklist({...b,groups:[{...recent,latestReport:'2026-11-01'}]},[],covered).length,0);
 });

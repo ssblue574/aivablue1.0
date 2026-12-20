@@ -8,7 +8,7 @@ import {indexFiles} from './receive-drafts.mjs';
 import {key as sourceKey} from './stage-reserve.mjs';
 import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
-import {productBrief,briefMarkdown,showPreview} from './product-brief.mjs';
+import {productBrief,productWorklist,briefMarkdown,showPreview} from './product-brief.mjs';
 import {puduContent,providerKeys} from './product-pages.mjs';
 import {brandFeed,catalogueEntries,catalogueLanes} from './brand-catalogue.mjs';
 import {merchantLinks,collectPrices,localStock,storeObservations} from './merchant-prices.mjs';
@@ -376,9 +376,18 @@ export function fair(rows){
 // Discovery and intake must agree on which primary URLs are already taken.
 // Reusing a supporting reference alone is not a duplicate. Keep the raw
 // feed intact for research, and suppress exact primary matches in all lanes.
-export async function claimedSources(base=root){
+export async function claimedSources(base=root,productLinks=new Set()){
   const primary=new Set();
   function record(x){
+    // Purchase URLs only suppress another lookup in product research.
+    // Never treat a shared catalogue or supporting reference as a primary.
+    if(x?.kind==='product'||x?.channel==='product'||x?.kind==='catalog'){
+      if(typeof x.sourceUrl==='string'&&x.sourceUrl.startsWith('https://'))productLinks.add(x.sourceUrl);
+      for(const key of ['purchaseLinks','channels'])if(Array.isArray(x[key]))for(const link of x[key]){
+        const u=link?.url;
+        if(typeof u==='string'&&/^https:\/\/[^/]+\/[^?#\s]+/.test(u)&&u.length<=2048&&!waveCatalogue(u))productLinks.add(u);
+      }
+    }
     const url=x?.sourceUrl||x?.primaryUrl;
     if(!url)return;
     try{primary.add(sourceKey(url))}catch{ /* identical to receive-drafts */ }
@@ -386,6 +395,13 @@ export async function claimedSources(base=root){
   const f=path.join(base,'copy-of-hardwaremind-ai---global-decision-platform (3)','public','editorial-runtime.json');
   const rt=await fs.readFile(f,'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return {};throw e});
   for(const k of ['cards','articles','classics'])for(const item of rt[k]??[])record(item);
+  // Some historic catalogue cards have a verified shop only in the overlay.
+  const extra=await fs.readFile(path.join(path.dirname(f),'editorial-supplements.json'),'utf8')
+    .then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return {};throw e});
+  for(const item of rt.cards??[]){
+    const links=extra?.items?.[item.id]?.purchaseLinks;
+    if(Array.isArray(links))record({kind:'catalog',purchaseLinks:links});
+  }
   for(const folder of ['inbox','library','queue/reserve'])await indexFiles(path.join(base,'data',folder),record);
   return primary;
 }
@@ -533,7 +549,9 @@ async function scan(){
     }
   }
   const priorDemos=await read('queue/global/demo-evidence.json').catch(e=>{if(e.code==='ENOENT')return {};throw e});
-  const [seenDrafts,primary]=await Promise.all([recentSubmissions(day),claimedSources()]);
+  const productLinks=new Set();
+  const [seenDrafts,primary]=await Promise.all([recentSubmissions(day),claimedSources(root,productLinks)]);
+  for(const u of seenDrafts.product)productLinks.add(u);
   for(const url of primary)seenDrafts.flash.add(url);
   const [demos]=await Promise.all([scanDemos(day,priorDemos,requestPublic,Date.now(),seenDrafts),...Array.from({length:6},worker)]);
   await retryShelves(coverage,shelves);
@@ -584,10 +602,12 @@ async function scan(){
       const optional=key=>read(key).catch(error=>{if(error.code==='ENOENT')return {};throw error});
       const previous=await optional('queue/global/product-brief.json');
       const priorOffers=catalogue.filter(x=>!x.indexUrl).map(x=>({...x,kind:'catalogue'}));
-      const unusedOffers=[...offers,...priorOffers,...storeQuotes].filter(item=>!seenDrafts.product.has(item.url));
-      const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:seenDrafts.product,
+      const unusedOffers=[...offers,...priorOffers,...storeQuotes].filter(item=>!productLinks.has(item.url));
+      const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:productLinks,
         head:requestPublic,
         keys:providerKeys(process.env)});
+      brief.worklist=productWorklist(brief,[...localStock(brief.pages,day),...offers,...catalogue],productLinks);
+      brief.counts.researchLeads=brief.worklist.length;
       const markdown=[briefMarkdown(brief),...storeNotes(summary.storeChecks)].join('\n');
       await write('product-brief',brief);
       await fs.writeFile(path.join(dir,'product-brief.md'),markdown);
