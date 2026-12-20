@@ -1,0 +1,30 @@
+{
+  "id": "flash-open-grand-afterlight-piano-20261220",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Open Grand v1.1.0 钢琴软件发布与 Afterlight 六种音色交互演示",
+  "occurredAt": "2026-12-20",
+  "source": "Open Grand contributors",
+  "sourceUrl": "https://github.com/o-zhu/open_grand/releases/tag/v1.1.0",
+  "eventSourceUrl": "https://github.com/o-zhu/open_grand/releases/tag/v1.1.0",
+  "verifiedSources": [
+    "https://github.com/o-zhu/open_grand/releases/tag/v1.1.0",
+    "https://raw.githubusercontent.com/o-zhu/open_grand/393e3fa941362c7180e9ac02bc2750f4a6b4a283/README.md",
+    "https://raw.githubusercontent.com/o-zhu/open_grand/393e3fa941362c7180e9ac02bc2750f4a6b4a283/plugin/README.md",
+    "https://raw.githubusercontent.com/o-zhu/open_grand/393e3fa941362c7180e9ac02bc2750f4a6b4a283/plugin/NOTICES.md",
+    "https://raw.githubusercontent.com/o-zhu/open_grand/393e3fa941362c7180e9ac02bc2750f4a6b4a283/docs/instrument.md",
+    "https://raw.githubusercontent.com/o-zhu/open_grand/393e3fa941362c7180e9ac02bc2750f4a6b4a283/docs/credits.md",
+    "https://github.com/o-zhu/open_grand/releases/download/v1.1.0/Open-Grand.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/o-zhu/open_grand/393e3fa941362c7180e9ac02bc2750f4a6b4a283/src/open-grand.jpg",
+  "imageCredit": "© 2026 Open Grand contributors，Open Grand 项目文档中的三角钢琴结构分解图，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/o-zhu/open_grand/393e3fa941362c7180e9ac02bc2750f4a6b4a283/LICENSE",
+  "title": "Open Grand 公开演示 Mac 钢琴插件，用同一段旋律听六种音色",
+  "lead": "北京时间 12 月 20 日，Open Grand 开发团队发布 v1.1.0，首次提供 Mac 原生钢琴插件和独立应用。随包的原创示例曲《Afterlight》让用户能固定演奏方式，单独听琴槌和房间反射声的变化。",
+  "content": "在 Logic Pro 中新建软件乐器轨道，选中 Open Grand 的立体声乐器，再把 Afterlight.mid 拖到轨道上。这段六八拍旋律的原始速度为每分钟 90 拍，文件里还记录了制音踏板的变化。开发团队用 VST3 插件把同一段旋律分别渲染成六份试听音频。\n\n播放时，从 Concert Grand 切到 Close Studio，房间反射声会消失，左右声场也会收窄。换到 Felt & Wood，琴槌敲击琴弦的起音更柔和。六种预设共用一套钢琴物理模型。想自己试奏，可以在独立应用里点击白键靠下的位置，听重击时的声音。\n\n这一版提供 AU 和 VST3 两种插件，要求搭载苹果芯片的 Mac 和 macOS 12 或更高版本。安装包未经苹果公证，系统或音乐软件可能阻止加载。其他电脑可用桌面浏览器打开离线版，播放内置曲目，拖动视角观察琴槌运动。",
+  "insight": "比较音色时，演奏力度和踏板时机会影响听感。固定同一个 MIDI 片段，再切换预设，更容易听出差别来自落槌的一瞬间，还是琴声在房间里消散的过程。"
+}
