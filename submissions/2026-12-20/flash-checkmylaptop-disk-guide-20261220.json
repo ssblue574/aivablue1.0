@@ -1,0 +1,30 @@
+{
+  "id": "flash-checkmylaptop-disk-guide-20261220",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "CheckMyLaptop v0.5.0 软件发布与双语故障排查指南交互演示",
+  "occurredAt": "2026-12-20",
+  "source": "raiju365 · CheckMyLaptop",
+  "sourceUrl": "https://github.com/raiju365/CheckMyLaptop/releases/tag/v0.5.0",
+  "eventSourceUrl": "https://github.com/raiju365/CheckMyLaptop/releases/tag/v0.5.0",
+  "verifiedSources": [
+    "https://github.com/raiju365/CheckMyLaptop/releases/tag/v0.5.0",
+    "https://raw.githubusercontent.com/raiju365/CheckMyLaptop/7ce28d8611679b2d9aa93bc90f8b71a6b8607fdc/README.md",
+    "https://github.com/raiju365/CheckMyLaptop/releases/download/v0.5.0/CheckMyLaptop-Sample.html",
+    "https://raw.githubusercontent.com/raiju365/CheckMyLaptop/7ce28d8611679b2d9aa93bc90f8b71a6b8607fdc/docs/diagnostics.md",
+    "https://raw.githubusercontent.com/raiju365/CheckMyLaptop/7ce28d8611679b2d9aa93bc90f8b71a6b8607fdc/checkmylaptop/demo.py",
+    "https://raw.githubusercontent.com/raiju365/CheckMyLaptop/7ce28d8611679b2d9aa93bc90f8b71a6b8607fdc/checkmylaptop/guidance.py",
+    "https://raw.githubusercontent.com/raiju365/CheckMyLaptop/7ce28d8611679b2d9aa93bc90f8b71a6b8607fdc/checkmylaptop/playbook.py"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/raiju365/CheckMyLaptop/7ce28d8611679b2d9aa93bc90f8b71a6b8607fdc/docs/checkmylaptop-banner.webp",
+  "imageCredit": "© 2026 CheckMyLaptop contributors，CheckMyLaptop 项目官方横幅，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/raiju365/CheckMyLaptop/7ce28d8611679b2d9aa93bc90f8b71a6b8607fdc/LICENSE",
+  "title": "CheckMyLaptop 公开演示硬盘排查，三条警告如何指向同一块盘",
+  "lead": "北京时间 12 月 20 日，CheckMyLaptop 团队发布开源软件 v0.5.0，首次在模拟扫描报告中加入英语和印尼语排查指南。读者可以离线查看工具如何从 34 种排查方案中挑出下一步。",
+  "content": "用浏览器打开发行页提供的 CheckMyLaptop-Sample.html，在检查结果里筛选磁盘记录，再展开英文版排查指南（Repair guide）。报告用的是虚拟笔记本的数据，打开文件不会扫描读者的电脑。\n\n示例里的 0 号固态硬盘有 4 次未纠正的读取错误。单看这个数字，无法判断错误是不是刚刚发生的。工具又查到本次开机后有两次访问重试，并根据盘符映射，确认被 Windows 标记为需要检查的 C 盘也在这块硬盘上。三项记录合在一起，指南把保护数据放在首位，提示硬盘和控制器都有可能与异常有关。\n\n在 Windows 11 x64 应用中，点选 Try sample 可以体验模拟检查。进入双语指南，输入简短症状并点击 Match，程序会在本机查找相符的已有记录。描述不够明确时可能匹配不到，紧急警告仍会优先显示。程序不会自动修复，项目提供的 Windows 程序包尚未签名。",
+  "insight": "排查时容易漏看的是盘符和物理硬盘的对应关系。只有把 C 盘的文件系统标记和重试记录对到同一块盘上，才能判断这两条线索能否互相印证。"
+}
