@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash, randomUUID } from 'node:crypto';
 import { requestPublic } from './fetch-cover.mjs';
+import { djiOffer } from './merchant-prices.mjs';
 import { heldIds } from './product-release.mjs';
 import { publishedDemo } from './editorial-policy.mjs';
 
@@ -65,6 +66,16 @@ async function put(file,value){
 
 // No IP literals, Unicode hostnames, affiliate parameters, arbitrary query payloads,
 // shortened storefront redirects or credentials. Network requests also require a trusted origin.
+// Only the manufacturer's explicit mainland selector, never arbitrary query strings.
+const tankStore=/^https:\/\/store\.dji\.com\/cn\/product\/dji-romo-[a-z]\d?(?:-\d)?-water-tank-version\?set_region=CN$/;
+function mainlandTank(x,url){
+  const m=/^大疆 (DJI ROMO [A-Z]\d? 扫[地拖]机器人)国行水箱版$/.exec(x.name);
+  if(!m||x.kind!=='catalog'||x.category!=='机器人'||!['中国大陆','中国大陆（版本）'].includes(x.market)||
+    x.brand&&!['DJI','大疆'].includes(x.brand)||x.source&&!['DJI','大疆','大疆商城'].includes(x.source)||
+    x.sourceUrl&&x.sourceUrl!==url&&x.sourceUrl!==url.split('?')[0]||
+    x.model&&x.model!==m[1].split(' 扫')[0]||x.price&&x.price.currency!=='CNY')return;
+  return m[1]+'（水箱版）';
+}
 export function safeLink(s){
   if(!label(s,768)||!/^https:\/\/[a-z0-9.-]+(?:\/|$)/.test(s)||/[\s\\#"'<>]|%(?:0[0-9a-f]|1[0-9a-f]|25|2e|2f|3a|40|5c|7f)/i.test(s))return false;
   try{
@@ -74,6 +85,7 @@ export function safeLink(s){
        /\.(?:test|local|localhost|internal|invalid|example|onion|home|lan|arpa)$/.test(u.hostname)||
        /\/\/|(?:^|\/)(?:redirect|out|go|login|account|checkout|cart|search|affiliate)(?:\/|$)/i.test(u.pathname))return false;
     if(/[\p{C}\\]/u.test(decodeURIComponent(s)))return false;
+    if(tankStore.test(s))return true;
     const params=[...u.searchParams];
     return params.length<=1 && params.every(([k,v])=>/^(?:id|code|sku|variant|v|p|product_id)$/.test(k)&&/^[\w-]{1,90}$/.test(v));
   }catch{return false}
@@ -374,7 +386,9 @@ async function verify(d,x,day,fetchPage){
   const {field:f,value:v,evidence:{url,quote}}=d;
   const u=new URL(url);
   if(commerce.has(f)){
-    check(vendor(x).includes(u.hostname),'非已核准的该品牌官方商店');
+    const tank=tankStore.test(url);
+    const tankName=tank&&mainlandTank(x,url);
+    check(tank?tankName:vendor(x).includes(u.hostname),'非已核准的该品牌官方商店');
     const market=f==='chinaPrice'?'中国大陆':v[0].market;
     check(Object.hasOwn(currency,market)&&(market==='中国大陆'?cnSite(u):market===x.market&&!cnSite(u)),'不能确认销售地区');
     if(f==='chinaPrice'){
@@ -385,6 +399,14 @@ async function verify(d,x,day,fetchPage){
         [x.brand,x.source,'品牌官网','官方商店',x.brand&&x.brand+' 官方商店'].filter(text).includes(v[0].name),'仅接收署名匹配的单个官方购买页');
     }
     const page=await fetchPage(url);
+    if(tank){
+      const offer=page.tank();
+      check(market==='中国大陆'&&offer&&offer.model===tankName&&
+        (f!=='chinaPrice'||offer.value===v.value)&&
+        quote===tankName+' ¥'+offer.value&&page.body.includes(quote),
+        '大陆水箱版、商城在售型号、人民币实价或原文不符');
+      return;
+    }
     if(f==='chinaPrice'&&u.hostname==='www.apple.com.cn'&&u.pathname.startsWith('/shop/product/')){
       check(!page.data.some(item=>item['@type']==='Product')&&page.accessory(x,quote,v.value),
         '无法确认同货号配件的大陆官方在售价或供货状态');
@@ -465,14 +487,15 @@ function pageReader(request){
   return url=>{
     if(!cache.has(url))cache.set(url,(async()=>{
       let r;
-      try {r=await request(url,'page')}catch{throw Error('联网不可用，请重新核验来源')}
+      // Merchant snapshots can be gzip encoded. Reuse the bounded catalogue reader.
+      try {r=await request(url,tankStore.test(url)?'feed':'page')}catch{throw Error('联网不可用，请重新核验来源')}
       check(r.status===200&&r.url===url&&/^text\/html\b|^application\/xhtml\+xml\b/i.test(r.headers['content-type']??''),'官方页不可读或重定向');
       check(r.bytes?.length>0&&r.bytes.length<=2097152,'官方页过大或无正文');
       const charset=(r.headers['content-type'].match(/charset\s*=\s*["']?([\w-]+)/i)??
         r.bytes.toString('latin1',0,8192).match(/<meta\b[^>]*charset\s*=\s*["']?([\w-]+)/i))?.[1]??'utf-8';
       check(/^(?:utf-?8|shift[_-]jis|windows-31j|euc-jp|gbk|gb2312|gb18030|big5|euc-kr)$/i.test(charset),'官方页编码无法核实');
       const html=new TextDecoder(charset,{fatal:true}).decode(r.bytes);
-      return {...readPage(html),accessory:(x,quote,amount)=>accessoryPrice(html,x,url,quote,amount),verifyDemo:()=>demoPlayer(url,html,request)};
+      return {...readPage(html),tank:()=>djiOffer(url.split('?')[0],html),accessory:(x,quote,amount)=>accessoryPrice(html,x,url,quote,amount),verifyDemo:()=>demoPlayer(url,html,request)};
     })());
     return cache.get(url);
   };

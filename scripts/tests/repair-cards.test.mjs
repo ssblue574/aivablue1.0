@@ -287,3 +287,31 @@ test('per-run budget advances past immutable receipts, without resending or touc
   assert.deepEqual(await f.run(),second);assert.deepEqual(await f.read(runtime),f.snapshot);
   assert.deepEqual(f.calls,[]);
 });
+
+test('大陆水箱版目录补件须有完整国行身份、同款主价、在售结构与可用下单控件',async()=>{
+  const url='https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN';
+  const canonical=url.split('?')[0], name='DJI ROMO A2 扫拖机器人（水箱版）';
+  const x={id:'legacy-robot',kind:'catalog',category:'机器人',market:'中国大陆（版本）',name:'大疆 DJI ROMO A2 扫拖机器人国行水箱版'};
+  const q=name+' ¥5499';
+  const d=repair('chinaPrice',{value:5499,currency:'CNY',sourceUrl:url,checkedOn:day},x.id,url,q);
+  const buy=repair('purchaseLinks',[{name:'官方商店',market:'中国大陆',url}],x.id,url,q);
+  const data={'@context':'https://schema.org','@type':'Product',url:canonical,name,brand:{'@type':'Brand',name:'DJI'},
+    offers:{'@type':'Offer',url:canonical,price:5499,priceCurrency:'CNY',availability:'https://schema.org/InStock'}};
+  const doc='<link rel="canonical" href="'+canonical+'"><script type="application/ld+json">'+JSON.stringify(data)+'</script>'+
+    '<h1>'+name+'</h1><div class="money-wrapper"><span class="normal-price">¥5499</span></div>'+
+    '<button id="gtm_AddtoCart"><span>加入购物车</span></button>';
+  const run=(req,card=x,body=doc)=>checkSupplementEvidence(req,card,day,async (u,kind)=>{assert.equal(kind,'feed');return response(u,body)});
+  assert.equal(safeLink(url),true);
+  for(const u of [url+'&v=123',url.replace('CN','US'),url.replace('store.dji.com','www.dji.com')])
+    assert.equal(safeLink(u),false);
+  for(const req of [d,buy]){
+    await run(req);
+    for(const card of [{brand:'其他'},{market:'美国'},{name:x.name.replace('A2','A')},{model:'DJI ROMO P2'},
+      {name:x.name.replace('水箱','上下水')},{sourceUrl:'https://store.dji.com/cn/product/unrelated'}])
+      await assert.rejects(run(req,{...x,...card}));
+    for(const bad of [doc.replace('InStock','OutOfStock'),doc.replace('¥5499','¥4999'),
+      doc.replace('<button','<button disabled'),doc.replace('CNY','JPY')])
+      await assert.rejects(run(req,x,bad));
+  }
+  await assert.rejects(run({...d,value:{...d.value,value:4499}}));
+});
