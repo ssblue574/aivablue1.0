@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 5,
-      "gap": 5,
+      "admitted": 6,
+      "gap": 4,
       "waiting": 2,
       "stalled": 2,
       "visible": 3,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 5,
+      "writeNow": 4,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -107,7 +107,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": "2026-12-20T04:23:23.318Z",
+    "checkedAt": "2026-12-20T04:33:08.867Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221",
       "classic-beijing-etfe-20080128",
@@ -123,7 +123,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 11,
+    "pending": 12,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -132,8 +132,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 24,
-  "totalAdmitted": 16,
+  "uniqueAdmitted": 25,
+  "totalAdmitted": 17,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -151,7 +151,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 5,
+      "admitted": 6,
       "waiting": 1,
       "reference": 10
     },
@@ -337,7 +337,7 @@
     },
     "intel": {
       "today": {
-        "total": 5,
+        "total": 6,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -356,6 +356,10 @@
             1
           ],
           [
+            "deutschebahn.com",
+            1
+          ],
+          [
             "energy.gov",
             1
           ],
@@ -366,15 +370,11 @@
           [
             "infrastructure.gov.au",
             1
-          ],
-          [
-            "openai.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 90,
+        "total": 91,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -630,6 +630,7 @@
     "flash-releaselens-command-panel-20261219",
     "flash-vibelint-polyglot-dashboard-20261219",
     "intel-coffs-harbour-bypass-20261217",
+    "intel-db-infrago-rail-renewal-20261218",
     "intel-eskom-availability-recovery-20261218",
     "intel-gemini-helium-token-cost-20261218",
     "intel-inl-marvel-microreactor-20261217",
@@ -663,6 +664,7 @@
     "classic-parkes-feed-19611031",
     "classic-woolwich-sector-1982",
     "flash-vibelint-polyglot-dashboard-20261219",
+    "intel-db-infrago-rail-renewal-20261218",
     "intel-eskom-availability-recovery-20261218",
     "intel-openai-gpt-live-1-2-video-20261218",
     "luxonis-oak-d-s2-poe-af-us",
