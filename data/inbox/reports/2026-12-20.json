@@ -73,17 +73,17 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 0,
       "stalled": 0,
       "visible": 6,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 14,
       "nextDayDrafts": 1,
       "reserveGap": 9,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 1,
       "verifiedReserveGap": 9
     }
@@ -92,8 +92,7 @@
     "product",
     "flash",
     "intel",
-    "startup",
-    "classic"
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -120,7 +119,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 10,
+    "pending": 11,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -129,8 +128,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 23,
-  "totalAdmitted": 15,
+  "uniqueAdmitted": 24,
+  "totalAdmitted": 16,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -153,7 +152,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 9,
+      "admitted": 10,
       "waiting": 0,
       "reference": 10
     }
@@ -618,6 +617,7 @@
     "classic-mmu-freeflight-19840207",
     "classic-nanjing-caisson-19681229",
     "classic-nikon-f-motor-drive-1959",
+    "classic-parkes-feed-19611031",
     "classic-qiantang-tidal-girder-19370926",
     "classic-qinglongqiao-switchback-1909",
     "classic-woolwich-sector-1982",
@@ -654,6 +654,7 @@
   "awaitingReleaseIds": [
     "classic-mmu-freeflight-19840207",
     "classic-nanjing-caisson-19681229",
+    "classic-parkes-feed-19611031",
     "classic-woolwich-sector-1982",
     "flash-vibelint-polyglot-dashboard-20261219",
     "intel-eskom-availability-recovery-20261218",
