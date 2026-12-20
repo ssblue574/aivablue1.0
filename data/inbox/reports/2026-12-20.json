@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 3,
-      "pendingRelease": 7,
+      "pendingRelease": 8,
       "openTopics": 16,
       "nextDayDrafts": 1,
       "reserveGap": 9,
@@ -50,8 +50,8 @@
       "reserveGap": 9,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "flash": {
       "label": "发布快讯",
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 3,
-      "verifiedReserveGap": 7
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -100,22 +100,21 @@
       "passed": [
         "classic-apollo8-sivb-restart-19681221",
         "classic-beijing-etfe-20080128",
-        "classic-otonabee-ram-19040709",
-        "intel-google-vids-regional-voices-20261218"
-      ],
-      "failed": [],
-      "untested": [
         "classic-bernina-rotor-1910",
         "classic-chippenham-cyclone-1993",
         "classic-mriya-tail-19881221",
+        "classic-otonabee-ram-19040709",
         "classic-pudong-gap-20021231",
         "classic-tsugaru-pumps-19880313",
         "classic-victoria-incline-18880530",
         "classic-westminster-penny-18590531",
+        "intel-google-vids-regional-voices-20261218",
         "startup-pointsolution-deus-buffer-20261112"
-      ]
+      ],
+      "failed": [],
+      "untested": []
     },
-    "checkedAt": "2026-12-20T06:05:34.857Z",
+    "checkedAt": "2026-12-20T08:09:52.281Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221",
       "classic-beijing-etfe-20080128",
@@ -140,7 +139,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 21,
+    "pending": 22,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -149,8 +148,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 34,
-  "totalAdmitted": 22,
+  "uniqueAdmitted": 35,
+  "totalAdmitted": 23,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -168,7 +167,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 10,
+      "admitted": 11,
       "waiting": 1,
       "reference": 10
     },
@@ -354,7 +353,7 @@
     },
     "intel": {
       "today": {
-        "total": 10,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -375,6 +374,10 @@
         "concentrated": [],
         "topSources": [
           [
+            "aboutamazon.com",
+            1
+          ],
+          [
             "blog.google",
             1
           ],
@@ -389,15 +392,11 @@
           [
             "energy.gov",
             1
-          ],
-          [
-            "eskom.co.za",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 95,
+        "total": 96,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -599,14 +598,25 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 1,
+        "subjects": {
+          "KR": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "KR": 1
+        },
+        "exposed": {
+          "KR": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "startuptimes.kr",
+            1
+          ]
+        ]
       }
     }
   },
@@ -660,6 +670,7 @@
     "classic-woolwich-sector-1982",
     "flash-releaselens-command-panel-20261219",
     "flash-vibelint-polyglot-dashboard-20261219",
+    "intel-amazon-leo-lf04-orbit-20261219",
     "intel-brazil-salto-caxias-peak-20261217",
     "intel-britain-grid-queue-phase-two-20261218",
     "intel-canada-centreport-twinrail-20261218",
@@ -704,6 +715,7 @@
     "classic-parkes-feed-19611031",
     "classic-woolwich-sector-1982",
     "flash-vibelint-polyglot-dashboard-20261219",
+    "intel-amazon-leo-lf04-orbit-20261219",
     "intel-brazil-salto-caxias-peak-20261217",
     "intel-britain-grid-queue-phase-two-20261218",
     "intel-canada-centreport-twinrail-20261218",
