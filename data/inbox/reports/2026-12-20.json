@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -84,14 +84,14 @@
       "reserveGap": 9,
       "writeNow": 4,
       "met": false,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     }
   },
   "priority": [
     "product",
-    "intel",
     "flash",
+    "intel",
     "startup",
     "classic"
   ],
@@ -100,13 +100,13 @@
   "inventory": {
     "day": "2026-12-21",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-apollo8-sivb-restart-19681221"
-      ]
+      ],
+      "failed": [],
+      "untested": []
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-20T00:57:01.615Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221"
     ],
@@ -121,7 +121,7 @@
   "publication": {
     "nextCheck": "2026-12-20T09:00:00+08:00",
     "threshold": 10,
-    "pending": 18,
+    "pending": 19,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -130,8 +130,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 11,
-  "totalAdmitted": 7,
+  "uniqueAdmitted": 12,
+  "totalAdmitted": 8,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -149,7 +149,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 1,
       "reference": 10
     },
@@ -324,7 +324,7 @@
     },
     "intel": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -337,13 +337,17 @@
         "concentrated": [],
         "topSources": [
           [
+            "energy.gov",
+            1
+          ],
+          [
             "infrastructure.gov.au",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 86,
+        "total": 87,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -398,7 +402,7 @@
             3
           ],
           [
-            "gov.uk",
+            "energy.gov",
             2
           ]
         ]
@@ -577,6 +581,7 @@
     "classic-qinglongqiao-switchback-1909",
     "flash-releaselens-command-panel-20261219",
     "intel-coffs-harbour-bypass-20261217",
+    "intel-inl-marvel-microreactor-20261217",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-onest-aqua-scan-sonar-20261211"
@@ -591,6 +596,7 @@
     "classic-qinglongqiao-switchback-1909",
     "flash-releaselens-command-panel-20261219",
     "intel-coffs-harbour-bypass-20261217",
+    "intel-inl-marvel-microreactor-20261217",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-onest-aqua-scan-sonar-20261211"
