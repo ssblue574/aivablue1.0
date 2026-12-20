@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 10,
+      "pendingRelease": 11,
       "openTopics": 0,
       "nextDayDrafts": 4,
       "reserveGap": 6,
@@ -142,7 +142,7 @@
   "publication": {
     "nextCheck": "2026-12-21T09:00:00+08:00",
     "threshold": 10,
-    "pending": 36,
+    "pending": 37,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -151,8 +151,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 36,
-  "totalAdmitted": 25,
+  "uniqueAdmitted": 37,
+  "totalAdmitted": 26,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -170,7 +170,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 10,
+      "admitted": 11,
       "waiting": 0,
       "reference": 10
     },
@@ -345,11 +345,12 @@
     },
     "intel": {
       "today": {
-        "total": 10,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 1,
           "CN": 2,
           "BR": 1,
           "ES": 1,
@@ -358,6 +359,7 @@
           "NZ": 1
         },
         "exposed": {
+          "IN": 1,
           "CN": 2,
           "BR": 1,
           "ES": 1,
@@ -390,11 +392,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 96,
+        "total": 97,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 3,
           "CN": 8,
           "BR": 3,
           "ES": 1,
@@ -409,10 +412,10 @@
           "CH": 1,
           "NL": 3,
           "JP": 22,
-          "IN": 2,
           "MY": 1
         },
         "exposed": {
+          "IN": 3,
           "CN": 8,
           "BR": 3,
           "ES": 1,
@@ -427,7 +430,6 @@
           "CH": 1,
           "NL": 3,
           "JP": 22,
-          "IN": 2,
           "MY": 1
         },
         "concentrated": [
@@ -660,6 +662,7 @@
     "intel-glenn-quarc-air-ground-20261218",
     "intel-google-vids-regional-voices-20261218",
     "intel-hongkong-hsk-west-transit-20261218",
+    "intel-india-semicon-design-access-20261218",
     "intel-korea-ai4all-active-use-20261218",
     "intel-langley-twtr1-wind-tunnel-20261218",
     "intel-nz-waikato-cambridge-extension-20261218",
@@ -699,6 +702,7 @@
     "intel-glenn-quarc-air-ground-20261218",
     "intel-google-vids-regional-voices-20261218",
     "intel-hongkong-hsk-west-transit-20261218",
+    "intel-india-semicon-design-access-20261218",
     "intel-korea-ai4all-active-use-20261218",
     "intel-langley-twtr1-wind-tunnel-20261218",
     "intel-nz-waikato-cambridge-extension-20261218",
