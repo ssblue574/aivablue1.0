@@ -1,0 +1,24 @@
+{
+  "id": "intel-openai-gpt-live-1-2-video-20261218",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-18",
+  "source": "OpenAI 产品公告与模型说明",
+  "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+  "verifiedSources": [
+    "https://openai.com/index/introducing-gpt-live-1-2/",
+    "https://deploymentsafety.openai.com/gpt-live-1-2",
+    "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+    "https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-just-got-a-new-voice-model-that-can-see-listen-and-speak-all-at-the-same-time-on-ios-and-android"
+  ],
+  "title": "ChatGPT 新语音模型能边看边说，快速动作和小字仍可能漏读",
+  "lead": "OpenAI于12月18日发布 GPT-Live-1.2，把手机摄像头和共享屏幕接入双工语音对话。用户可以在模型回答时继续操作或插话。官方同时提醒，模型有时会把跳过的步骤误判为已经完成。",
+  "content": "把镜头对准一台正在设置的设备，用户说到一半切换菜单，画面里的按钮也随之变化。过去给助手发一张截图，下一步还要解释屏幕变成了什么样。OpenAI这次把实时视频接入GPT-Live系列原有的双工语音架构，让模型在说话时仍能接收用户的声音和不断变化的画面。\n\n按OpenAI公布的工作方式，用户主动开启视频后，模型会持续处理摄像头传来的画面和对话。用户也可以选择共享手机屏幕，让助手围绕当前页面解释操作。模型在接收信息的同时判断何时回应，遇到较复杂的推理任务还可以交给其他模型处理。共享屏幕让助手看见界面，点选和提交仍由用户自己完成。\n\n具体能用到哪一步，取决于账号和客户端。OpenAI把GPT-Live-1.2设为ChatGPT的Plus、Pro、Business和Enterprise用户的默认语音模型，在iOS和安卓客户端向这些用户提供实时视频和屏幕共享。Free和Go用户默认使用轻量版本Quip。开发者可以通过接口使用完整版的视频能力，Quip则没有开放相同的接口。\n\n此次更新还为ChatGPT新增了15种声音，其中包括普通话选项。能听见熟悉的口音，和能读对镜头里一行密集的中文参数，是两个需要分别验证的问题。OpenAI在发布说明中列举了具体失误，包括看漏快速动作、误读细小文字，以及在使用者跳过某一步时错误地确认操作已经完成。\n\n这会影响远程产品支持的设计。例如用户把路由器翻过来给助手看标签，又很快切回正面，助手可能跟上了对话，却没有准确读出型号后缀。客服可以先让助手复述看见的型号和指示灯状态，由用户核对，再继续介绍菜单。这样能把识别错误留在第一步，减少后续整段说明都针对另一款设备的情况。",
+  "insight": "检验这类助手能否用于售后，可以让测试者故意漏做一步，或在回答中途换到相似页面，记录助手有多少次仍然宣布操作成功。对需要逐步确认的任务，这个误报率比声音是否流畅更能说明还需要多少人工复核。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/1515_Third_Street.jpg",
+  "imageCredit": "Coolcaesar／Wikimedia Commons，CC BY 4.0。2025年6月摄于美国旧金山第三街1515号，拍摄时为OpenAI总部。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg"
+}

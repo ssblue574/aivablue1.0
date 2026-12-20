@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
+      "admitted": 4,
+      "gap": 6,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 7,
+      "writeNow": 6,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -91,8 +91,8 @@
   "priority": [
     "product",
     "flash",
-    "intel",
     "startup",
+    "intel",
     "classic"
   ],
   "coreMet": false,
@@ -121,7 +121,7 @@
   "publication": {
     "nextCheck": "2026-12-20T09:00:00+08:00",
     "threshold": 10,
-    "pending": 20,
+    "pending": 21,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -130,8 +130,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 13,
-  "totalAdmitted": 9,
+  "uniqueAdmitted": 14,
+  "totalAdmitted": 10,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -149,7 +149,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 3,
+      "admitted": 4,
       "waiting": 1,
       "reference": 10
     },
@@ -324,7 +324,7 @@
     },
     "intel": {
       "today": {
-        "total": 3,
+        "total": 4,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -334,7 +334,9 @@
         "exposed": {
           "AU": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "AU"
+        ],
         "topSources": [
           [
             "blog.google",
@@ -347,11 +349,15 @@
           [
             "infrastructure.gov.au",
             1
+          ],
+          [
+            "openai.com",
+            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 88,
+        "total": 89,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -587,6 +593,7 @@
     "intel-coffs-harbour-bypass-20261217",
     "intel-gemini-helium-token-cost-20261218",
     "intel-inl-marvel-microreactor-20261217",
+    "intel-openai-gpt-live-1-2-video-20261218",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-onest-aqua-scan-sonar-20261211"
@@ -603,6 +610,7 @@
     "intel-coffs-harbour-bypass-20261217",
     "intel-gemini-helium-token-cost-20261218",
     "intel-inl-marvel-microreactor-20261217",
+    "intel-openai-gpt-live-1-2-video-20261218",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-onest-aqua-scan-sonar-20261211"
