@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
+      "admitted": 5,
+      "gap": 5,
       "waiting": 2,
       "stalled": 2,
       "visible": 3,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -91,8 +91,8 @@
   "priority": [
     "product",
     "flash",
-    "startup",
     "intel",
+    "startup",
     "classic"
   ],
   "coreMet": false,
@@ -121,8 +121,8 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -130,7 +130,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 17,
+  "uniqueAdmitted": 18,
   "totalAdmitted": 11,
   "lines": {
     "科技": {
@@ -436,11 +436,11 @@
     },
     "startup": {
       "today": {
-        "total": 4,
+        "total": 5,
         "subjects": {
+          "US": 2,
           "DE": 1,
           "GB": 1,
-          "US": 1,
           "KR": 1
         },
         "subjectUnknown": 0,
@@ -449,15 +449,12 @@
           "KR": 1
         },
         "exposed": {
+          "US": 2,
           "DE": 1,
           "GB": 1,
-          "US": 1,
           "KR": 1
         },
         "concentrated": [
-          "DE",
-          "GB",
-          "KR",
           "US"
         ],
         "topSources": [
@@ -474,17 +471,21 @@
             1
           ],
           [
+            "quaise.com",
+            1
+          ],
+          [
             "sparxity.ai",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 78,
+        "total": 79,
         "subjects": {
+          "US": 14,
           "DE": 9,
           "GB": 3,
-          "US": 13,
           "KR": 5,
           "CH": 1,
           "FI": 1,
@@ -509,9 +510,9 @@
           "JP": 33
         },
         "exposed": {
+          "US": 14,
           "DE": 9,
           "GB": 3,
-          "US": 13,
           "KR": 5,
           "CH": 1,
           "FI": 1,
@@ -575,7 +576,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 4,
+    "admitted": 5,
     "target": 10
   },
   "candidateIdsToday": 108,
@@ -616,6 +617,7 @@
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-onest-aqua-scan-sonar-20261211",
+    "startup-quaise-google-obsidian-20261117",
     "startup-sparxity-series-a-compute-20261110"
   ],
   "liveIds": [
@@ -637,6 +639,7 @@
     "flash-vibelint-polyglot-dashboard-20261219",
     "intel-eskom-availability-recovery-20261218",
     "intel-openai-gpt-live-1-2-video-20261218",
+    "startup-quaise-google-obsidian-20261117",
     "startup-sparxity-series-a-compute-20261110"
   ],
   "waitingIds": [
