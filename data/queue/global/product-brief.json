@@ -2,17 +2,17 @@
   "schema": 1,
   "day": "2026-12-20",
   "counts": {
-    "raw": 143,
-    "groups": 124,
+    "raw": 144,
+    "groups": 125,
     "merged": 19,
-    "firstSeen": 4,
-    "reportToday": 2,
+    "firstSeen": 5,
+    "reportToday": 3,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
-    "verify": 7,
+    "verify": 8,
     "other": 8,
     "undated": 2,
     "index": 43,
@@ -20,20 +20,20 @@
     "hold": 29,
     "covered": 2,
     "priceConflicts": 2,
-    "targets": 47,
-    "issued": 0,
+    "targets": 48,
+    "issued": 1,
     "pending": 0,
     "restricted": 2,
-    "pages": 47,
-    "readable": 42,
+    "pages": 48,
+    "readable": 43,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 33,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 34,
+    "imageChecked": 10,
+    "imageHeaders": 10,
     "salesReview": 0,
     "nativeFeatures": 27,
-    "nativeSpecs": 21,
+    "nativeSpecs": 22,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 31
@@ -276,17 +276,17 @@
     {
       "day": "2026-12-20",
       "counts": {
-        "raw": 143,
-        "groups": 124,
+        "raw": 144,
+        "groups": 125,
         "merged": 19,
-        "firstSeen": 4,
-        "reportToday": 2,
+        "firstSeen": 5,
+        "reportToday": 3,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
-        "verify": 7,
+        "verify": 8,
         "other": 8,
         "undated": 2,
         "index": 43,
@@ -294,20 +294,20 @@
         "hold": 29,
         "covered": 2,
         "priceConflicts": 2,
-        "targets": 47,
-        "issued": 0,
+        "targets": 48,
+        "issued": 1,
         "pending": 0,
         "restricted": 2,
-        "pages": 47,
-        "readable": 42,
+        "pages": 48,
+        "readable": 43,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 33,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 34,
+        "imageChecked": 10,
+        "imageHeaders": 10,
         "salesReview": 0,
         "nativeFeatures": 27,
-        "nativeSpecs": 21,
+        "nativeSpecs": 22,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 31
@@ -334,6 +334,36 @@
     }
   ],
   "groups": [
+    {
+      "id": "391e10c279ba610810f1",
+      "model": null,
+      "firstSeen": "2026-12-20",
+      "links": [
+        {
+          "title": "Meta 在美推出 Hologram 高拟真虚拟分身功能：登陆雷朋智能眼镜，支持 WhatsApp 视频通话",
+          "url": "https://www.ithome.com/1/044/701.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-20",
+          "reportDate": "2026-12-20",
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/044/701.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-20",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "4a99859bc92f7b007b50",
       "model": null,
@@ -4252,6 +4282,30 @@
   ],
   "pages": [
     {
+      "url": "https://www.ithome.com/1/044/701.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Meta 在美推出 Hologram 高拟真虚拟分身功能:登陆雷朋智能眼镜,支持 WhatsApp 视频通话 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [
+          "5分钟",
+          "500毫秒",
+          "160毫秒",
+          "80毫秒",
+          "240毫秒"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e440ddbd-7c89-4e8a-badd-9dfbf2a3443d.png?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 118810
+      }
+    },
+    {
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
       "day": "2026-12-20",
       "attempts": 1,
@@ -5854,6 +5908,16 @@
     },
     {
       "hour": 1,
+      "family": "智能感知",
+      "title": "OAK-D-S2",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
+      "listedCNY": 2810,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 2,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -5863,21 +5927,11 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 2,
+      "hour": 3,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
       "listedCNY": 494.9,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 3,
-      "family": "智能感知",
-      "title": "OAK-D-S2",
-      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
-      "listedCNY": 2810,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
@@ -5930,22 +5984,22 @@
     },
     {
       "hour": 9,
-      "family": "移动机器人",
-      "title": "UGV Beast PT PI4B ROS2 Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
-      "listedCNY": 5152.01,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 10,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
       "listedCNY": 1799,
       "stock": false,
       "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 10,
+      "family": "移动机器人",
+      "title": "UGV Beast PT PI4B ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
+      "listedCNY": 5152.01,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
