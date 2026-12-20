@@ -34,7 +34,7 @@
     },
     "repairStatus": {
       "applied": 5,
-      "review": 160,
+      "review": 162,
       "blocked": 0,
       "deferred": 0
     }
@@ -8008,6 +8008,24 @@
       }
     },
     {
+      "id": "nanodock-nanodock-home-backup-unverified",
+      "file": "repairs/nanodock-nanodock-home-backup-unverified/family-accounts.json",
+      "blob": "375bff44c51eb6d1ec8b00f349dd03442f0f0834",
+      "ref": "3b6c307dab5bc12c339173586df63f9ab7abb0d9",
+      "day": "2026-12-20",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "customerType",
+        "note": "请原审核对初创栏的目标客户为家庭用户。项目方在多人共用条目说明，首次绑定的主账户逐台授权家庭设备，最多可授权两个子账户。仅说明目标用户和使用场景，不代表已有付费客户或确认大陆配送。"
+      },
+      "evidence": {
+        "url": "https://www.kickstarter.com/projects/nanodock/nanodock-the-wireless-auto-backup-for-your-home/faqs",
+        "quote": "The main account (the one bound during initial setup) must authorize each family device."
+      }
+    },
+    {
       "id": "nasa-europa-clipper-completes-earth-gravity-assist",
       "file": "repairs/nasa-europa-clipper-completes-earth-gravity-assist/flyby-credit.json",
       "blob": "cdf85e4d7dfcb8c272e1525ac7ba298b038bb44f",
@@ -8167,6 +8185,24 @@
       "evidence": {
         "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
         "quote": "experimental Ubuntu and Omarchy support comes to NVIDIA RTX Spark laptops"
+      }
+    },
+    {
+      "id": "origin3d-orbit-6dof-unverified",
+      "file": "repairs/origin3d-orbit-6dof-unverified/cad-applications.json",
+      "blob": "3118149f77deb2f7bef16fff6a22e7aa857e2e95",
+      "ref": "3b6c307dab5bc12c339173586df63f9ab7abb0d9",
+      "day": "2026-12-20",
+      "status": "review",
+      "field": "request",
+      "reason": "原图、正文等补证须经原审核流程",
+      "request": {
+        "field": "features",
+        "note": "请原审核对目录卡的应用兼容范围。项目方列出 Blender、FreeCAD、Rhino 9、Fusion 360、SketchUp、Houdini 和 SOLIDWORKS。具体软件版本与操作系统仍以项目方测试清单为限，不能推断所有版本均支持。"
+      },
+      "evidence": {
+        "url": "https://www.kickstarter.com/projects/origin3d/orbit-a-6-dof-controller-for-cad/faqs",
+        "quote": "Orbit works with Blender, FreeCAD, Rhino 9, Fusion 360, SketchUp, Houdini, and SOLIDWORKS."
       }
     },
     {

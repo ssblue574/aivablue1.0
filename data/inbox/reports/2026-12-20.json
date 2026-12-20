@@ -33,8 +33,8 @@
       "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 6,
-      "verifiedReserveGap": 4
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 3,
-      "verifiedReserveGap": 7
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
@@ -113,31 +113,30 @@
         "intel-brazil-br230-cabedelo-20261218",
         "intel-changjiu-rail-dynamic-tests-20261218",
         "intel-desi-1917-heavy-elements-20261218",
-        "intel-google-vids-regional-voices-20261218",
-        "intel-korea-ai4all-active-use-20261218",
-        "intel-nz-waikato-cambridge-extension-20261218",
-        "startup-aisp-wasabi-scout-20261127",
-        "startup-plan4better-eit-goat-20261202",
-        "startup-pointsolution-deus-buffer-20261112"
-      ],
-      "failed": [
-        "classic-wii-pointer-20061202"
-      ],
-      "untested": [
         "intel-glenn-quarc-air-ground-20261218",
+        "intel-google-vids-regional-voices-20261218",
         "intel-hongkong-hsk-west-transit-20261218",
+        "intel-korea-ai4all-active-use-20261218",
         "intel-langley-twtr1-wind-tunnel-20261218",
+        "intel-nz-waikato-cambridge-extension-20261218",
         "startup-active-surfaces-roll-solar-20261201",
+        "startup-aisp-wasabi-scout-20261127",
         "startup-gracex-private-memory-20261215",
         "startup-humyn-robot-data-20261118",
         "startup-mnzil-workforce-housing-20261216",
         "startup-nanos-pet-oral-film-20261203",
+        "startup-plan4better-eit-goat-20261202",
+        "startup-pointsolution-deus-buffer-20261112",
         "startup-stackship-tregion-cloud-20261130",
         "startup-vero-agent-controls-20261118",
         "startup-ziina-merchant-checkout-20261130"
-      ]
+      ],
+      "failed": [
+        "classic-wii-pointer-20061202"
+      ],
+      "untested": []
     },
-    "checkedAt": "2026-12-20T12:58:53.053Z",
+    "checkedAt": "2026-12-20T14:37:52.626Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221",
       "classic-beijing-etfe-20080128",
@@ -309,7 +308,7 @@
     "withGaps": 337,
     "core": 295,
     "applied": 5,
-    "review": 160,
+    "review": 162,
     "blocked": 0,
     "deferred": 0
   },
@@ -502,7 +501,7 @@
         ]
       },
       "next": {
-        "total": 6,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -510,6 +509,7 @@
           "BR": 1,
           "CN": 1,
           "ES": 1,
+          "HK": 1,
           "KR": 1,
           "NZ": 1
         },
@@ -517,11 +517,16 @@
           "BR": 1,
           "CN": 1,
           "ES": 1,
+          "HK": 1,
           "KR": 1,
           "NZ": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "nasa.gov",
+            2
+          ],
           [
             "beehive.govt.nz",
             1
@@ -536,10 +541,6 @@
           ],
           [
             "iac.es",
-            1
-          ],
-          [
-            "m.korea.kr",
             1
           ]
         ]
@@ -673,32 +674,52 @@
         ]
       },
       "next": {
-        "total": 3,
+        "total": 11,
         "subjects": {
+          "US": 2,
           "KR": 2,
-          "DE": 1
+          "IT": 1,
+          "IN": 1,
+          "SA": 1,
+          "DE": 1,
+          "SE": 1,
+          "IL": 1
         },
-        "subjectUnknown": 0,
+        "subjectUnknown": 1,
         "markets": {},
         "sources": {
           "KR": 2
         },
         "exposed": {
+          "US": 2,
           "KR": 2,
-          "DE": 1
+          "IT": 1,
+          "IN": 1,
+          "SA": 1,
+          "DE": 1,
+          "SE": 1,
+          "IL": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "prnewswire.com",
+            2
+          ],
+          [
+            "dealroom.co",
+            1
+          ],
           [
             "eit.europa.eu",
             1
           ],
           [
-            "newswire.co.kr",
+            "fwdstart.me",
             1
           ],
           [
-            "startuptimes.kr",
+            "gracex.ai",
             1
           ]
         ]
