@@ -194,3 +194,28 @@ test('合并凭据绑定审核日期、原稿 SHA256，试跑及仅改换行均�
     assert.throws(()=>assertReceipt(x,day,{...gate,...change},file,raw,cfg));
   assert.throws(()=>assertReceipt(x,day,gate,file,raw+'\n',cfg));
 });
+
+test('额外购买入口不可读时写明云端失败类别，保留全部核验，不回显对方正文',async()=>{
+  const url='https://second.fixture.cn/products/ax12';
+  const x=product();
+  x.verifiedSources.push(url);
+  x.purchaseLinks.push({name:'另一家授权商店',market:'中国大陆',url});
+  for (const [result,status,expected,retry] of [
+    ['blocked',403,'访问受限 HTTP 403',false],
+    ['blocked',200,'访问受限 HTTP 200',false],
+    ['blocked',429,'限流 HTTP 429',true],
+    ['too-short',200,'可读正文不足200字 HTTP 200',false],
+    ['timeout',null,'超时',true],
+    ['http-error',503,'响应异常 HTTP 503',true],
+    ['network-error',null,'连接失败',false],
+  ]) {
+    const r=await probe(x,{[url]:{result,status,reason:'private-data'}});
+    assert.equal(r.pass,false);
+    assert.equal(!!r.temporary,retry);
+    assert.ok(r.reason.includes(url+'（购买页，'+expected+'）'),r.reason);
+    assert.ok(!r.reason.includes('private-data'));
+  }
+  const q=await probe(x,{[price]:{result:'blocked',status:403}});
+  assert.ok(q.reason.includes('大陆报价页，访问受限 HTTP 403'));
+  assert.equal(q.pass,false);
+});

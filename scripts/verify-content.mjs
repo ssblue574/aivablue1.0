@@ -326,6 +326,27 @@ export async function probeWithRetry(input,request=probe,pause=ms=>new Promise(r
   return request(input,first.result==='timeout'?timeLimit*2:timeLimit);
 }
 
+// Preserve the runner's observation in the receipt without forwarding remote error
+// text, private addresses or response bodies. A readable primary shop does not
+// excuse a broken additional purchase link.
+function evidenceFailure(entry, url, row) {
+  if (!row || !url || entry.channel !== 'product') return '';
+  const role = url === entry.chinaPrice?.sourceUrl ? '大陆报价页' :
+    url === entry.smartSourceUrl ? '智能功能原文' :
+    entry.purchaseLinks?.some(link=>link.url===url) ? '购买页' : '产品证据页';
+  const status = Number.isInteger(row.status) ? ' HTTP '+row.status : '';
+  const reason = ({
+    'too-short': '可读正文不足200字',
+    'timeout': '超时',
+    'blocked': row.status===429 ? '限流' : '访问受限',
+    'network-error': '连接失败',
+    'http-error': '响应异常',
+    'redirect-error': '重定向异常',
+    'unreadable': '正文格式不可读',
+  })[row.result] ?? '缺少可核验正文';
+  return '（'+role+'，'+reason+status+'）';
+}
+
 export async function sources(entry, { probeSource = probeWithRetry, cache = new Map(), min = minSourcesFor(entry.channel),
   newProduct = false, policyDay, policyConfig } = {}) {
   const active = applies(entry,policyDay,policyConfig);
@@ -414,7 +435,8 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
     catch (e) {
       const unavailable=results.filter(p=>p.input===normalizeUrl(e.unreadableUrl)?.href);
       if(entry.channel==='flash' && e.demoProbe)unavailable.push(e.demoProbe);
-      return { pass:false,distinctReadable:count,required:min,urls:results,reason:e.message,...networkHold(unavailable) };
+      return { pass:false,distinctReadable:count,required:min,urls:results,
+        reason:e.message+evidenceFailure(entry,e.unreadableUrl,unavailable[0]),...networkHold(unavailable) };
     }
   }
   return { pass: count >= min, distinctReadable: count, required: min, urls: results,
