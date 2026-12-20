@@ -248,9 +248,9 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 338,
+    "withGaps": 337,
     "core": 295,
-    "applied": 4,
+    "applied": 5,
     "review": 158,
     "blocked": 0,
     "deferred": 0
@@ -584,10 +584,12 @@
   "flash": {
     "admitted": 2,
     "target": 10,
-    "videoIds": [],
-    "withVideo": 0,
+    "videoIds": [
+      "flash-releaselens-command-panel-20261219"
+    ],
+    "withVideo": 1,
     "liveVideoIds": [],
-    "videoGap": 1
+    "videoGap": 0
   },
   "startup": {
     "since": "2026-12-20",

@@ -4,7 +4,7 @@
   "summary": {
     "total": 664,
     "uniqueIds": 644,
-    "withGaps": 338,
+    "withGaps": 337,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 30,
+      "video": 29,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -33,7 +33,7 @@
       "stage": 11
     },
     "repairStatus": {
-      "applied": 4,
+      "applied": 5,
       "review": 158,
       "blocked": 0,
       "deferred": 0
@@ -117,10 +117,10 @@
     },
     "flash": {
       "total": 52,
-      "withGaps": 35,
+      "withGaps": 34,
       "withCoreGaps": 5,
       "missing": {
-        "video": 30,
+        "video": 29,
         "imageSourceUrl": 5,
         "imageCredit": 5,
         "imageLicenseUrl": 5
@@ -365,18 +365,6 @@
       ],
       "lastGap": false,
       "needsNewEvidence": false
-    },
-    {
-      "id": "flash-releaselens-command-panel-20261219",
-      "title": "ReleaseLens 公开演示一行填入两个版本，查出三个缺失的安装包文件名",
-      "field": "video",
-      "route": "发布原文与同版中文字幕",
-      "links": [
-        "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
-        "https://lance-gan.github.io/ReleaseLens/watch/?film=demo&lang=zh"
-      ],
-      "lastGap": true,
-      "needsNewEvidence": true
     },
     {
       "id": "sanwa-supply-sw-kvm22hccdk-jp",
@@ -4677,14 +4665,6 @@
       ]
     },
     {
-      "id": "flash-releaselens-command-panel-20261219",
-      "channel": "flash",
-      "title": "ReleaseLens 公开演示一行填入两个版本，查出三个缺失的安装包文件名",
-      "missing": [
-        "video"
-      ]
-    },
-    {
       "id": "flash-model-studio-statement-checks-20261217",
       "channel": "flash",
       "title": "Model Studio 公开演示财务建模，取消一张报表后检查项从四项减至一项",
@@ -7104,6 +7084,28 @@
       },
       "targetHash": "a9904024f8632faaa53f3b300dfb6491091d5e2789923822aa3df492d5dbbcf2",
       "reason": "公开发布记录不可核实 HTTP 403"
+    },
+    {
+      "id": "flash-releaselens-command-panel-20261219",
+      "file": "repairs/flash-releaselens-command-panel-20261219/release-assets-20261220.json",
+      "blob": "d3360da572786755adb82176717398d5707eb12e",
+      "ref": "99268fcb3f3d57111e41a8fb329632fc15c90c58",
+      "day": "2026-12-20",
+      "status": "applied",
+      "field": "video",
+      "evidence": {
+        "url": "https://github.com/Lance-Gan/ReleaseLens/releases/tag/v0.4.0",
+        "quote": "核对 GitHub 发布附件",
+        "assetsUrl": "https://github.com/Lance-Gan/ReleaseLens/releases/expanded_assets/v0.4.0",
+        "digest": "sha256:87c5f508fb4a5a2e4cbd2f0a436b760e512996060ce6ed215936075d24a0e8e4"
+      },
+      "targetHash": "a9904024f8632faaa53f3b300dfb6491091d5e2789923822aa3df492d5dbbcf2",
+      "value": {
+        "url": "https://lance-gan.github.io/ReleaseLens/watch/?film=demo&lang=zh",
+        "title": "核对 GitHub 发布附件",
+        "source": "Lance-Gan · ReleaseLens",
+        "occurredAt": "2026-12-19"
+      }
     },
     {
       "id": "google-nano-banana-3-beijing-2026-12-09",
