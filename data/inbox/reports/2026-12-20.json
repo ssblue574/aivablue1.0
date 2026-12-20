@@ -39,17 +39,17 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 3,
-      "pendingRelease": 6,
+      "pendingRelease": 7,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -90,8 +90,7 @@
   },
   "priority": [
     "product",
-    "flash",
-    "startup"
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -125,7 +124,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 19,
+    "pending": 20,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -134,7 +133,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 32,
+  "uniqueAdmitted": 33,
   "totalAdmitted": 21,
   "lines": {
     "科技": {
@@ -457,11 +456,11 @@
     },
     "startup": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {
+          "US": 3,
           "KR": 4,
           "ES": 1,
-          "US": 2,
           "DE": 1,
           "GB": 1
         },
@@ -471,9 +470,9 @@
           "KR": 4
         },
         "exposed": {
+          "US": 3,
           "KR": 4,
           "ES": 1,
-          "US": 2,
           "DE": 1,
           "GB": 1
         },
@@ -505,11 +504,11 @@
         ]
       },
       "lastSevenDays": {
-        "total": 83,
+        "total": 84,
         "subjects": {
+          "US": 15,
           "KR": 8,
           "ES": 2,
-          "US": 14,
           "DE": 9,
           "GB": 3,
           "CH": 1,
@@ -534,9 +533,9 @@
           "JP": 33
         },
         "exposed": {
+          "US": 15,
           "KR": 8,
           "ES": 2,
-          "US": 14,
           "DE": 9,
           "GB": 3,
           "CH": 1,
@@ -602,7 +601,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 9,
+    "admitted": 10,
     "target": 10
   },
   "candidateIdsToday": 108,
@@ -658,6 +657,7 @@
     "startup-quaise-google-obsidian-20261117",
     "startup-samatti-ottok-retail-20261211",
     "startup-sparxity-series-a-compute-20261110",
+    "startup-vast-haven-station-cld-20261215",
     "startup-xoople-multiverse-earth-20261217"
   ],
   "liveIds": [
@@ -694,6 +694,7 @@
     "startup-quaise-google-obsidian-20261117",
     "startup-samatti-ottok-retail-20261211",
     "startup-sparxity-series-a-compute-20261110",
+    "startup-vast-haven-station-cld-20261215",
     "startup-xoople-multiverse-earth-20261217"
   ],
   "waitingIds": [
