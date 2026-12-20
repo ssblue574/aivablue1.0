@@ -143,7 +143,8 @@ describe('补充资料与原稿隔离', () => {
             articles={merged.articles} standaloneVideos={merged.standaloneVideos} /></ThemeProvider></MemoryRouter>);
         expect(screen.getByText('独立发布')).toBeTruthy();
         expect(screen.getByText('阅读快讯').getAttribute('href')).toBe('/news/news');
-        expect(screen.getAllByText(/前往原站观看/)).toHaveLength(2);
+        expect(screen.queryByText(/前往原站观看/)).toBeNull();
+        expect(screen.getByText('暂无站内视频')).toBeTruthy();
         expect(document.querySelector('video')?.src).toBe(video.url);
         expect(document.querySelector('details a')?.getAttribute('href')).toBe('/news/old');
         expect(document.querySelector('details')?.open).toBe(false);
@@ -161,6 +162,37 @@ describe('补充资料与原稿隔离', () => {
         rerender(<LaunchVideo video={{ ...video, url: 'https://youtu.be/abcdefghijk' }} />);
         fireEvent.click(screen.getByRole('button'));
         expect(document.querySelector('iframe')?.src).toContain('https://www.youtube-nocookie.com/embed/abcdefghijk');
+    });
+
+    it('同一场发布会可以在站内切换片段，下载链接跟随选中片段，失败后可重试', () => {
+        const demo = { ...video, url: 'https://yang-yizhe.github.io/OpenDive/' };
+        const { rerender } = render(<LaunchVideo video={demo} />);
+        const player = () => document.querySelector('video')!;
+        expect(player().getAttribute('src')).toBe('/videos/launch/opendive-2048.mp4');
+        expect(player().preload).toBe('none');
+        expect(player().autoplay).toBe(false);
+        expect(screen.getAllByRole('button', { pressed: false })).toHaveLength(3);
+        fireEvent.click(screen.getByRole('button', { name: /删除前确认/ }));
+        expect(player().getAttribute('src')).toBe('/videos/launch/opendive-confirm.mp4');
+        expect(player().autoplay).toBe(true);
+        expect(document.querySelector<HTMLAnchorElement>('a[download]')?.href).toBe(player().src);
+        expect(document.querySelector('a[target="_blank"],iframe')).toBeNull();
+        fireEvent.error(player());
+        fireEvent.click(screen.getByRole('button', { name: '重新播放' }));
+        expect(player().getAttribute('src')).toBe('/videos/launch/opendive-confirm.mp4');
+        rerender(<LaunchVideo video={{ ...video, url: 'https://saadkamal.github.io/opensky/' }} />);
+        expect(player().getAttribute('src')).toBe('/videos/launch/opensky-shopping.mp4');
+        expect(player().querySelector('track')?.getAttribute('src')).toBe('/videos/launch/opensky-shopping.vtt');
+    });
+
+    it('仅已核实的官方回放页在点击后加载对应播放器', () => {
+        const url = 'https://www.nvidia.cn/gtc/dc/spotlight-sessions/';
+        const { rerender } = render(<LaunchVideo video={{ ...video, url }} />);
+        expect(document.querySelector('iframe')).toBeNull();
+        fireEvent.click(screen.getByRole('button'));
+        expect(document.querySelector('iframe')?.src).toContain('https://live.nvidia.cn/common/player.html?');
+        rerender(<LaunchVideo video={{ ...video, url: url + '?redirect=other' }} />);
+        expect(document.querySelector('iframe, video, button')).toBeNull();
     });
 
     it('初创详情直接显示结构化事实和待核缺口', () => {
