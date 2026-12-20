@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 1,
       "stalled": 1,
       "visible": 3,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 2,
+      "writeNow": 1,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -125,7 +125,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 18,
+    "pending": 19,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -134,7 +134,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 31,
+  "uniqueAdmitted": 32,
   "totalAdmitted": 21,
   "lines": {
     "科技": {
@@ -457,10 +457,10 @@
     },
     "startup": {
       "today": {
-        "total": 8,
+        "total": 9,
         "subjects": {
+          "KR": 4,
           "ES": 1,
-          "KR": 3,
           "US": 2,
           "DE": 1,
           "GB": 1
@@ -468,11 +468,11 @@
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "KR": 3
+          "KR": 4
         },
         "exposed": {
+          "KR": 4,
           "ES": 1,
-          "KR": 3,
           "US": 2,
           "DE": 1,
           "GB": 1
@@ -482,6 +482,10 @@
           "US"
         ],
         "topSources": [
+          [
+            "newswire.co.kr",
+            2
+          ],
           [
             "bizdata.kr",
             1
@@ -497,18 +501,14 @@
           [
             "m.korea.kr",
             1
-          ],
-          [
-            "newswire.co.kr",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 82,
+        "total": 83,
         "subjects": {
+          "KR": 8,
           "ES": 2,
-          "KR": 7,
           "US": 14,
           "DE": 9,
           "GB": 3,
@@ -528,14 +528,14 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "KR": 6,
+          "KR": 7,
           "CH": 1,
           "DE": 3,
           "JP": 33
         },
         "exposed": {
+          "KR": 8,
           "ES": 2,
-          "KR": 7,
           "US": 14,
           "DE": 9,
           "GB": 3,
@@ -562,7 +562,7 @@
           ],
           [
             "newswire.co.kr",
-            3
+            4
           ],
           [
             "amogy.co",
@@ -602,7 +602,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 8,
+    "admitted": 9,
     "target": 10
   },
   "candidateIdsToday": 108,
@@ -656,6 +656,7 @@
     "startup-labincube-lg-mof-20261216",
     "startup-onest-aqua-scan-sonar-20261211",
     "startup-quaise-google-obsidian-20261117",
+    "startup-samatti-ottok-retail-20261211",
     "startup-sparxity-series-a-compute-20261110",
     "startup-xoople-multiverse-earth-20261217"
   ],
@@ -691,6 +692,7 @@
     "startup-bizdata-naiad-canada-20261127",
     "startup-labincube-lg-mof-20261216",
     "startup-quaise-google-obsidian-20261117",
+    "startup-samatti-ottok-retail-20261211",
     "startup-sparxity-series-a-compute-20261110",
     "startup-xoople-multiverse-earth-20261217"
   ],
