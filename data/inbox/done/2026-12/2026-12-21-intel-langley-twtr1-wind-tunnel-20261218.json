@@ -1,0 +1,24 @@
+{
+  "id": "intel-langley-twtr1-wind-tunnel-20261218",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-18",
+  "source": "美国航空航天局兰利研究中心",
+  "sourceUrl": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+  "verifiedSources": [
+    "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+    "https://ntrs.nasa.gov/citations/20260011439",
+    "https://evtoltimes.com/nasa-publishes-first-wind-tunnel-data-from-its-tilt-wing-test-rig/",
+    "https://www.nasa.gov/centers-and-facilities/armstrong/nasa-uses-wind-tunnel-to-test-advanced-air-mobility-aircraft-wing/"
+  ],
+  "title": "倾转机翼的升力算得准吗？NASA公开六种风洞构型数据",
+  "lead": "12月18日，NASA公开倾转机翼试验台首轮风洞测量数据。工程师可以分别查看裸翼、装上短舱和加装桨叶后的结果，再对照襟翼放下60度时的变化，追查仿真误差从哪一步开始。",
+  "content": "一架倾转机翼飞机从悬停转向平飞时，机翼和螺旋桨一起转动。桨叶加速后的气流吹过机翼，也会改变襟翼附近的流动。如果计算出来的升力偏高，工程师需要判断，问题究竟出在机翼本身、安装电机的短舱，还是螺旋桨与机翼之间的相互影响。只有一组装好全部部件后的测量值，很难分清这几种因素。\n\n12月18日，美国航空航天局兰利研究中心在官网发布了首轮倾转机翼试验台数据，编号为TWTR1。团队早在2025年就把约2.13米长的机翼模型装进兰利的14英尺乘22英尺亚声速风洞。本次开放的是这轮试验的部分记录和配套技术报告，另有一套在2026年取得的单桨数据。\n\n试验人员先收起襟翼，从干净的机翼开始，接着装上短舱，最后再装上桨叶。把襟翼放到60度后，团队按相同顺序重复了三种组合。这样一来，在来流条件相同的记录中，设计人员可以先检查软件能否算对裸翼的表现，然后观察加入每一组部件后，计算值与实测值之间的偏差如何改变。\n\n单桨数据来自另一座低速气动声学风洞。研究人员把试验台上的一套电机与螺旋桨组件拆开单测，给出了脱离机翼影响的参照。公开页面把这部分数据、静压测孔名称表和各构型数据分成三个下载入口。配套报告还列出了模型设计、仪器和试验条件，方便使用者把文件中的测点对应到机翼上的具体位置。\n\n对开发电动垂直起降飞行器的团队，这批资料可以用来检查计算工具在特定模型上的误差。换成另一种桨间距、翼型或者全尺寸飞机后，气流相互作用也会变化。单凭这批缩比试验，还无法判断某一款载人飞机能否安全完成整个过渡飞行。",
+  "insight": "复算时可以留出襟翼放下60度、带桨叶的一组数据，先用其余构型校准，再看模型能否预测留出的结果。若总升力接近而局部压力分布差得远，几处误差可能恰好抵消，直接用它估算局部结构载荷仍有风险。",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.nasa.gov/wp-content/uploads/2025/08/lrc-2025-ocio-p-02326.jpg?w=2048",
+  "imageCredit": "NASA／Mark Knopp，诺曼·谢弗勒在兰利风洞调整7英尺倾转机翼模型的螺旋桨，2025年试验资料照。",
+  "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+}

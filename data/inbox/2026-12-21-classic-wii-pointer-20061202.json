@@ -1,0 +1,95 @@
+{
+  "id": "classic-wii-pointer-20061202",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "Wii 遥控器已经能感到挥动，电视旁为什么还要放一根横条？",
+  "gist": "挥了一下手和指中屏幕上的按钮，是两道不同的测量题。任天堂给第二道题加了两个看不见的参照点。",
+  "source": "任天堂、GAME Watch、WiiBrew",
+  "sourceUrl": "https://www.nintendo.co.jp/corporate/release/2006/060914.html",
+  "verifiedSources": [
+    "https://www.nintendo.co.jp/corporate/release/2006/060914.html",
+    "https://iwataasks.nintendo.com/interviews/wii/wii_remote/0/2/",
+    "https://game.watch.impress.co.jp/docs/20061202/shinjuku.htm",
+    "https://www.wiibrew.org/wiki/Sensor_Bar",
+    "https://en-americas-support.nintendo.com/app/answers/detail/a_id/2912"
+  ],
+  "occurredAt": "2006-12-02",
+  "category": "交互设备",
+  "risk": "日期为日本市场发售日。加速度感应和光学指向分别叙述。",
+  "gap": "封面为 Wii 遥控器接上双节棍扩展控制器的实拍，拍摄于 2020 年。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Nintendo-Wii-Remote-wNunchuck.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Nintendo-Wii-Remote-wNunchuck.jpg",
+  "imageCredit": "Evan-Amos，Nintendo-Wii-Remote-wNunchuck，2020 年 11 月 22 日，Wikimedia Commons，作者声明全球公有领域。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nintendo-Wii-Remote-wNunchuck.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "任天堂 · Wii Remote",
+    "opening": "坐在沙发上把遥控器从膝盖抬到胸前，顺手指向电视里的一行字。换个座位再做一遍，手腕可以动得几乎一样，指向的位置却已经变了。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "手动了，电视在哪儿",
+        "body": "2006 年 12 月 2 日，任天堂在日本发售 Wii。包装里既有一支细长的遥控器，也有一根要放到电视旁的感应条。开发人员后来解释，加速度传感器可以感知手的运动，可要让指向操作可靠，还得在电视附近放一个位置固定的参照物。",
+        "facts": [
+          {
+            "label": "日本发售日",
+            "value": "2006 年 12 月 2 日"
+          },
+          {
+            "label": "动作感应",
+            "value": "加速度传感器"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "名字叫感应条，工作却是发光",
+        "body": "这根横条两端各有一组红外发光二极管，亮起来时人眼看不见。接收红外信号的是握在手里的遥控器。横条可以放在电视上方，也能摆在下方，水平方向都要对准屏幕中央。这样一来，遥控器看见两端的光点，就有了判断指向的依据。",
+        "facts": [
+          {
+            "label": "发光位置",
+            "value": "横条两端"
+          },
+          {
+            "label": "接收端",
+            "value": "遥控器"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "为什么还多出一根线",
+        "body": "既然横条只需要亮起来，装上电池似乎更省事。任天堂团队确实讨论过这个方案，顾虑是用户还要惦记电视旁那组电池什么时候用完。主机本来就要放在能接到电视的地方，于是工程师让它通过一根线给横条供电。",
+        "facts": [
+          {
+            "label": "供电来源",
+            "value": "Wii 主机"
+          },
+          {
+            "label": "曾考虑的方案",
+            "value": "电池供电"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "窗帘也会影响指针",
+        "body": "光学参照有个弱点，客厅里会发红外光的东西远不止感应条。任天堂的故障排查说明把直射阳光、蜡烛和壁炉都列为可能的干扰源。今天再遇到遥控器还能响应按键、屏幕指针却乱跳的情况，可以先看看窗外的光有没有照进来，横条两端有没有被挡住。",
+        "facts": [
+          {
+            "label": "环境干扰",
+            "value": "阳光、烛火等"
+          },
+          {
+            "label": "检查位置",
+            "value": "感应条与遥控器之间"
+          }
+        ]
+      }
+    ]
+  }
+}

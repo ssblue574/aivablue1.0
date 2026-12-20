@@ -1,0 +1,94 @@
+{
+  "id": "classic-iss-walkoff-20010422",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "空间站的机械臂，怎样把手掌变成底座",
+  "gist": "加拿大二代机械臂可以两头轮流固定。它第一次从运输托盘迈向实验舱，还得先解决一条没有响应的备用供电线路。",
+  "source": "美国航天局、加拿大航天局",
+  "sourceUrl": "https://www.nasa.gov/mission/sts-100/",
+  "verifiedSources": [
+    "https://www.nasa.gov/mission/sts-100/",
+    "https://www.asc-csa.gc.ca/eng/iss/canadarm2/about.asp",
+    "https://www.asc-csa.gc.ca/eng/iss/canadarm2/data-sheet.asp",
+    "https://science.nasa.gov/image-article/apod-2001-may-9-space-station-shows-off-new-robot-arm/"
+  ],
+  "occurredAt": "2001-04-22",
+  "category": "空间机器人",
+  "risk": "换支点需要专用接口，不能随意抓住舱外扶手取电。",
+  "gap": "在轨设备如何越过一条机械臂的工作半径？",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Canadarm2_Latching_End_Effector_%28ISS049-E-004178%29.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Canadarm2_Latching_End_Effector_(ISS049-E-004178).jpg",
+  "imageCredit": "NASA，ISS049-E-004178，2016年9月16日在轨拍摄的Canadarm2锁紧式末端执行器，Wikimedia Commons，美国联邦政府作品，公有领域，封面转码。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Canadarm2_Latching_End_Effector_(ISS049-E-004178).jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "加拿大航天局 · Canadarm2",
+    "opening": "一只手抓住货船，另一头得撑在空间站上。如果下次作业地点离底座太远，谁来搬走这条17米长的机械臂？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先在托盘里伸直",
+        "body": "2001年4月22日，克里斯·哈德菲尔德和斯科特·帕拉津斯基在国际空间站外展开加拿大二代机械臂。这时机械臂还固定在运输托盘内。两人先把一端接到美国的命运号实验舱，接好通信电缆，再紧固臂杆，给后面的移动做好准备。",
+        "facts": [
+          {
+            "label": "首次出舱安装",
+            "value": "2001年4月22日"
+          },
+          {
+            "label": "任务编号",
+            "value": "STS-100"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "手掌里还要通电",
+        "body": "这条机械臂有七个自由度，两端都能当固定端。空间站外壁的几个关键位置装有专用抓取接口。机械臂只要把一端锁在接口上，就能从那里获得电力和数据连接。普通扶手即便能承受拉力，也没法把舱内的操作指令传给它。",
+        "facts": [
+          {
+            "label": "臂长",
+            "value": "17米"
+          },
+          {
+            "label": "自由度",
+            "value": "7个"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "备用线路没有回答",
+        "body": "4月24日，两名航天员再次出舱，为命运号上的抓取接口接通线路。舱内的苏珊·赫尔姆斯从工作站发出指令，备用供电回路却没有响应。舱外的同事把机械臂底部的电缆拔下再接上，备用通路才恢复。换个落脚点，连供电也要跟着搬家。",
+        "facts": [
+          {
+            "label": "第二次出舱",
+            "value": "4月24日"
+          },
+          {
+            "label": "故障位置",
+            "value": "备用供电回路"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "把旧底座松开",
+        "body": "当自由端抓牢下一处接口，原来固定在托盘上的一端就能松开，转过来承担抓取工作。这样的换手动作可以沿舱壁反复进行。机械臂也允许在轨更换零件，2002年6月，航天员就换过一个腕部滚转关节。给长期服役的机器人设计接口，还得想到日后谁能伸手修到它。",
+        "facts": [
+          {
+            "label": "移动方式",
+            "value": "两端交替锚定"
+          },
+          {
+            "label": "腕部关节更换",
+            "value": "2002年6月"
+          }
+        ]
+      }
+    ]
+  }
+}
