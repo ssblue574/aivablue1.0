@@ -1,7 +1,7 @@
 import { placeLabel } from '../data/editorialMix.mjs';
 import React, { KeyboardEvent } from 'react';
 import { Product } from '../data';
-import { cardPriceLabel, marketDateLabel } from '../data/editorialRuntime';
+import { cardPriceLabel, legacyPriceText, marketDateLabel } from '../data/editorialRuntime';
 import { Check, AlertTriangle, Lock, ArrowUpRight, Rocket, Sparkles, Heart, ShoppingCart, Zap, TrendingUp, Star, Gift, Tag, Compass, FileText, Video, MessageCircle, Globe } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useTheme } from '../ThemeContext';
@@ -338,8 +338,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     </div>
 
                     {!facts && <div className="absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
-                        <span className="text-xs font-semibold text-white tabular-nums drop-shadow-sm">
-                            {product.priceEstimate}
+                        <span translate="no" className="notranslate text-xs font-semibold text-white tabular-nums drop-shadow-sm">
+                            {legacyPriceText(product.priceEstimate, isZh)}
                         </span>
                         <span className="text-[10px] text-white/65 tabular-nums">
                             {product.launchDate}
@@ -366,7 +366,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     {price && <dl data-card-price="" className={clsx("flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
                         isDark ? "text-white" : "text-black")}>
                         <dt className="order-2 text-[10px] opacity-60">{price.label}</dt>
-                        <dd className="order-1 text-base font-semibold leading-tight tracking-tight tabular-nums">{price.amount}</dd>
+                        <dd translate="no" className="notranslate order-1 text-base font-semibold leading-tight tracking-tight tabular-nums">{price.amount}</dd>
                     </dl>}
                     {facts ? (date || facts.state || product.category) && <dl className={clsx(
                         "flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1 border-t text-[11px]",
@@ -597,8 +597,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                                 </span>
                             </div>
                             {/* Price */}
-                            <span className="text-xs sm:text-sm font-bold text-white">
-                                {product.priceEstimate}
+                            <span translate="no" className="notranslate text-xs sm:text-sm font-bold text-white">
+                                {product.editorialFacts
+                                    ? cardPriceLabel(product.editorialFacts.price ?? null, isZh)?.amount
+                                    : legacyPriceText(product.priceEstimate, isZh)}
                             </span>
                         </div>
                     </div>

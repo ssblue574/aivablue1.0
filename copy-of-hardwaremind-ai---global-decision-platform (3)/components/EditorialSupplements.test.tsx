@@ -112,8 +112,8 @@ describe('补充资料与原稿隔离', () => {
         expect(result.price).toEqual(card.price);
         expect(card.chinaPrice).toBeUndefined();
         render(<MemoryRouter><RuntimeProductDetail card={result} catalog={[result]} /></MemoryRouter>);
-        expect(screen.getByText('¥510')).toBeTruthy();
-        expect(screen.getByText(/JPY 8,100/)).toBeTruthy();
+        expect(screen.getByText('510 元').getAttribute('translate')).toBe('no');
+        expect(screen.getByText(/8,100 日元/).getAttribute('translate')).toBe('no');
         expect(screen.getByText(/大陆价格出处/).closest('a')?.href).toBe(chinaPrice.sourceUrl);
         const last = document.querySelector('article')?.lastElementChild;
         expect(Array.from(last!.querySelectorAll('a')).map(a => a.href)).toEqual([purchase.url, 'https://example.org/japan']);

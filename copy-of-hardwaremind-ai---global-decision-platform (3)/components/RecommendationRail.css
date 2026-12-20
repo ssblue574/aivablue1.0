@@ -1,8 +1,7 @@
 .aiva-rail {
     --aiva-rail-edge: #fff;
-    --aiva-rail-card-height: 230px;
-    height: 244px;
-    overflow: hidden;
+    --aiva-rail-inset: 1rem;
+    padding-bottom: 12px;
 }
 .dark .aiva-rail { --aiva-rail-edge: #09090b; }
 .aiva-rail-viewport {
@@ -10,6 +9,7 @@
     touch-action: pan-y;
     cursor: grab;
     scrollbar-width: none;
+    padding-inline: var(--aiva-rail-inset);
 }
 .aiva-rail-viewport[data-dragging] { cursor: grabbing; user-select: none; }
 .aiva-rail-viewport::-webkit-scrollbar { display: none; }
@@ -29,10 +29,10 @@
     padding: 0 16px 0 0;
     list-style: none;
 }
-.aiva-rail-slot { flex: 0 0 220px; width: 220px; height: var(--aiva-rail-card-height); }
+.aiva-rail-slot { flex: 0 0 220px; width: 220px; }
 .aiva-rail-slot [data-rail-card] { height: 100%; }
 .aiva-rail-slot [data-home-card-media]:not([data-no-image]) { height: 128px; }
-.aiva-rail-fade { position: absolute; inset-block: 0; width: 48px; pointer-events: none; }
+.aiva-rail-fade { position: absolute; inset-block: 0; width: min(24px, var(--aiva-rail-inset)); pointer-events: none; }
 .aiva-rail-fade-left { left: 0; background: linear-gradient(to right, var(--aiva-rail-edge), transparent); }
 .aiva-rail-fade-right { right: 0; background: linear-gradient(to left, var(--aiva-rail-edge), transparent); }
 @keyframes aiva-rail-slide {
@@ -42,8 +42,13 @@
 @media (hover: hover) {
     .aiva-rail:hover .aiva-rail-track { animation-play-state: paused; }
 }
+@media (min-width: 640px) {
+    .aiva-rail { --aiva-rail-inset: 1.5rem; }
+}
+@media (min-width: 1024px) {
+    .aiva-rail { --aiva-rail-inset: max(2rem, calc((100% - 1440px) / 2 + 2rem)); }
+}
 @media (max-width: 639px) {
-    .aiva-rail { --aiva-rail-card-height: 208px; height: auto; padding-bottom: 12px; }
     .aiva-rail-slot [data-home-card-media]:not([data-no-image]) { height: 106px; }
 }
 @media (any-pointer: coarse), (prefers-reduced-motion: reduce) {

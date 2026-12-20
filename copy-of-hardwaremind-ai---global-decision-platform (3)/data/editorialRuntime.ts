@@ -148,15 +148,37 @@ export function sourceLink(url: string | null) {
     return url && publicUrl.test(url) ? url : undefined;
 }
 
-export function cardPriceLabel(price: RuntimeCard['price'], isZh = true) {
+// Never emit a bare yen/yuan glyph: both currencies share it, and browser
+// translation can turn an otherwise correct Mainland quote into Japanese yen.
+export function priceAmount(price: Pick<NonNullable<RuntimeCard['price']>, 'value' | 'currency'> | null, isZh = true) {
     if (!price || !Number.isFinite(price.value) || price.value <= 0
-        || !price.currency || !/^[A-Z]{3}$/.test(price.currency)) return undefined;
-    const locale = isZh ? 'zh-CN' : 'en-US';
-    const format = new Intl.NumberFormat(locale, {
-        style: 'currency', currency: price.currency,
-        currencyDisplay: price.currency === 'CNY' ? 'narrowSymbol' : 'code',
-        minimumFractionDigits: 0, maximumFractionDigits: 2,
+        || !price.currency || !/^[A-Z]{3}$/.test(price.currency)
+        || price.currency === 'XXX' || price.currency === 'XTS') return undefined;
+    const amount = price.value.toLocaleString(isZh ? 'zh-CN' : 'en-US', {
+        minimumFractionDigits: 0, maximumFractionDigits: 6,
     });
+    if (isZh && price.currency === 'CNY') return amount + ' 元';
+    if (isZh && price.currency === 'JPY') return amount + ' 日元';
+    return price.currency + ' ' + amount;
+}
+
+// Legacy strings sometimes contain the ambiguous ¥/￥ without any stated
+// currency. Preserve the amount, never guess from language or brand country.
+export function legacyPriceText(value: string | null | undefined, isZh = true) {
+    if (!value) return value ?? '';
+    const explicit = value.replace(/\b(CNY|RMB|JPY|CN|JP)\s*[¥￥]\s*/gi, (_, prefix: string) =>
+        (/^(?:JP|JPY)$/i.test(prefix) ? 'JPY' : 'CNY') + ' ');
+    if (!/[¥￥]/.test(explicit)) return explicit;
+    const amountWithLabel = explicit.replace(/[¥￥]\s*/g, '');
+    if (/人民币|日元|円|(?:[\d,]+(?:\.\d+)?)\s*元(?:\b|$|[\s/／，。])|\b(?:RMB|CNY|JPY)\b/i.test(amountWithLabel)) {
+        return amountWithLabel.trim();
+    }
+    return amountWithLabel.trim() + (isZh ? '（币种未注明）' : ' (currency unspecified)');
+}
+
+export function cardPriceLabel(price: RuntimeCard['price'], isZh = true) {
+    const amount = priceAmount(price, isZh);
+    if (!amount || !price) return undefined;
     const type = price.type?.trim();
     const labels: Record<string, string> = isZh ? {
         '当期': '当期价', '参考': '参考价', '首发': '首发价',
@@ -167,13 +189,13 @@ export function cardPriceLabel(price: RuntimeCard['price'], isZh = true) {
         '建议零售': 'List price', '国补后价': 'After subsidy', '预售定金': 'Preorder deposit',
         '历史官网标价': 'Previous listed price',
     };
-    return { amount: format.format(price.value), label: type && type !== '未标'
+    return { amount, label: type && type !== '未标'
         ? (labels[type] ?? type) : (isZh ? '公开标价' : 'Listed price') };
 }
 
 export function displayPrice(price: RuntimeCard['price']) {
-    if (!price) return '官方未标价';
-    return [price.currency, price.value.toLocaleString('zh-CN'), price.type].filter(Boolean).join(' ');
+    const amount = priceAmount(price);
+    return amount ? [amount, price?.type].filter(Boolean).join(' ') : '官方未标价';
 }
 
 export function uniqueById<T extends { id: string }>(items: readonly T[]): T[] {

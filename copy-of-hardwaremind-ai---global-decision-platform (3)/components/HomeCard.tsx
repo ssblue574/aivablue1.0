@@ -4,7 +4,7 @@ import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
 import { ArrowUpRight, ChevronDown, ChevronUp, Box, Camera, Gamepad2, Headphones, History, Radio, Rocket, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { classicHasDetail, displayPrice, hasPublishedImage, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
+import { cardPriceLabel, classicHasDetail, displayPrice, hasPublishedImage, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
 import { OfficialRenderBadge } from './OfficialRenderImage';
 import { preferredPrice } from '../data/editorialSupplements';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
@@ -133,14 +133,13 @@ export function HomeCard(props: HomeCardProps) {
     if (rail) {
         const location = placeLabel(brandRegion(item.card), market);
         const railMetadata = Array.from(new Set([location || credit, realMetadata(item.card?.category), date].filter(Boolean)));
-        const railPrice = item.card && item.card.kind !== 'classic' ? preferredPrice(item.card) : null;
-        const symbol: Record<string, string> = { CNY: '¥', USD: '$', EUR: '€', JPY: 'JP¥', SEK: 'kr ', GBP: '£' };
+        const railPrice = item.card && item.card.kind !== 'classic' ? cardPriceLabel(preferredPrice(item.card)) : undefined;
         const priceLine = railPrice && (
             <p data-product-price="" className="flex min-w-0 items-baseline gap-1.5">
-                <span className="truncate text-[13px] font-bold leading-tight tabular-nums text-violet-700 dark:text-violet-300">
-                    {symbol[railPrice.currency ?? ''] ?? (railPrice.currency ? railPrice.currency + ' ' : '')}{railPrice.value.toLocaleString('zh-CN')}
+                <span translate="no" className="notranslate shrink-0 whitespace-nowrap text-[13px] font-bold leading-tight tabular-nums text-violet-700 dark:text-violet-300">
+                    {railPrice.amount}
                 </span>
-                <span className="truncate text-[10px] font-normal text-zinc-500 dark:text-zinc-400">{railPrice.type ?? '参考价'}</span>
+                <span className="truncate text-[10px] font-normal text-zinc-500 dark:text-zinc-400">{railPrice.label}</span>
             </p>
         );
         return (
@@ -149,7 +148,7 @@ export function HomeCard(props: HomeCardProps) {
                     {media}
                 </div>}
                 <div className="min-w-0 space-y-1 px-3 py-2">
-                    <h3 className="truncate text-sm font-bold">{item.title}</h3>
+                    <h3 className="line-clamp-2 min-h-[2.5rem] break-words text-sm font-bold leading-5" title={item.title}>{item.title}</h3>
                     {priceLine}
                     <p className="truncate text-xs text-zinc-700 dark:text-zinc-300">{item.desc}</p>
                     <div className="flex items-center gap-1">
@@ -184,7 +183,7 @@ export function HomeCard(props: HomeCardProps) {
                             : <span className="shrink-0">日期待核</span>}
                     </p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] sm:text-sm">
-                    {preferredPrice(card) && <span data-product-price="" className="font-semibold tabular-nums">{displayPrice(preferredPrice(card))}</span>}
+                    {preferredPrice(card) && <span data-product-price="" translate="no" className="notranslate font-semibold tabular-nums">{displayPrice(preferredPrice(card))}</span>}
                         <span data-product-state="" className="rounded bg-violet-50 px-1.5 py-0.5 text-violet-800 dark:bg-violet-950 dark:text-violet-200">
                             {card.state ?? '未核实'}
                         </span>
@@ -251,7 +250,7 @@ export function RuntimeCardFacts({ card }: { card: RuntimeCard }) {
         <>
             <dl className="space-y-2">
                 {card.market && <div><dt className="font-semibold">地区</dt><dd>{card.market}</dd></div>}
-                {card.kind !== 'classic' && <div><dt className="font-semibold">价格</dt><dd>{displayPrice(preferredPrice(card))}</dd></div>}
+                {card.kind !== 'classic' && <div><dt className="font-semibold">价格</dt><dd translate="no" className="notranslate">{displayPrice(preferredPrice(card))}</dd></div>}
                 {card.category && <div><dt className="font-semibold">类别</dt><dd>{card.category}</dd></div>}
                 <div><dt className="font-semibold">状态</dt><dd>{card.state ?? '未核实'}</dd></div>
                 <div><dt className="font-semibold">风险</dt><dd>{card.risk}</dd></div>
