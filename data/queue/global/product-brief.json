@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-21",
   "counts": {
-    "raw": 151,
-    "groups": 131,
+    "raw": 152,
+    "groups": 132,
     "merged": 20,
-    "firstSeen": 4,
+    "firstSeen": 5,
     "reportToday": 0,
     "catalogueToday": 0,
     "samePage": 1,
@@ -15,25 +15,25 @@
     "verify": 9,
     "other": 5,
     "undated": 2,
-    "index": 47,
+    "index": 48,
     "older": 37,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 1,
     "targets": 48,
     "issued": 8,
-    "pending": 32,
+    "pending": 24,
     "restricted": 2,
-    "pages": 16,
-    "readable": 14,
+    "pages": 24,
+    "readable": 20,
     "nativePrice": 4,
     "nativeCNY": 1,
-    "nativeImages": 8,
-    "imageChecked": 3,
-    "imageHeaders": 3,
+    "nativeImages": 12,
+    "imageChecked": 4,
+    "imageHeaders": 4,
     "salesReview": 0,
-    "nativeFeatures": 7,
-    "nativeSpecs": 5,
+    "nativeFeatures": 9,
+    "nativeSpecs": 6,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 35
@@ -335,10 +335,10 @@
     {
       "day": "2026-12-21",
       "counts": {
-        "raw": 151,
-        "groups": 131,
+        "raw": 152,
+        "groups": 132,
         "merged": 20,
-        "firstSeen": 4,
+        "firstSeen": 5,
         "reportToday": 0,
         "catalogueToday": 0,
         "samePage": 1,
@@ -348,32 +348,32 @@
         "verify": 9,
         "other": 5,
         "undated": 2,
-        "index": 47,
+        "index": 48,
         "older": 37,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 1,
         "targets": 48,
         "issued": 8,
-        "pending": 32,
+        "pending": 24,
         "restricted": 2,
-        "pages": 16,
-        "readable": 14,
+        "pages": 24,
+        "readable": 20,
         "nativePrice": 4,
         "nativeCNY": 1,
-        "nativeImages": 8,
-        "imageChecked": 3,
-        "imageHeaders": 3,
+        "nativeImages": 12,
+        "imageChecked": 4,
+        "imageHeaders": 4,
         "salesReview": 0,
-        "nativeFeatures": 7,
-        "nativeSpecs": 5,
+        "nativeFeatures": 9,
+        "nativeSpecs": 6,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 35
       },
       "usage": {
         "firecrawl": 0,
-        "apify": 0
+        "apify": 1
       },
       "checked": {
         "firecrawl": [],
@@ -771,7 +771,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -1050,6 +1051,33 @@
       "headlineCNY": [],
       "eventHints": [
         "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "bb40624442843d5628e6",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "贸泽开售可提供智能传感器端功能并尽可能延长电池续航的Bosch BMI423 IMU - 新浪财经",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5UN212RENISUVIRUVsWnNSOUY5ZUd1LVc4VFpTaV9oUl85MFRwcHRDaHRMbnBnUXJSZ1dOZ0tPakRFUjdBSDVhT0JpSTRrNjVwM2tCX0FkSzZ0Y0V3cElXdl9xOWo2Tld1OURrZHVzRHp0S2pIYnNYNEViM1lGb00?oc=5",
+          "source": "中国大陆传感与工业控制",
+          "index": true,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-07",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -1906,6 +1934,21 @@
               "basis": "媒体报道大陆标价"
             }
           ]
+        },
+        {
+          "url": "https://www.ithome.com/1/040/128.htm",
+          "articleDate": "2026-12-10",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-10"
+          },
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
         }
       ],
       "unverifiedPrices": []
@@ -2083,7 +2126,20 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 2799,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2744,7 +2800,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         },
         {
           "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
@@ -2921,7 +2978,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -4342,6 +4400,11 @@
         "specs": [],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/eb893f6f-b708-44ef-9472-2c92a0c57c05.png?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 169536
       }
     },
     {
@@ -4358,6 +4421,23 @@
         ],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/525.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "1.73米",
+          "75kg",
+          "14000W"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg"
       }
     },
     {
@@ -4764,10 +4844,147 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/040/128.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W"
+        ],
+        "features": [
+          "语音控制",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-10"
+        }
+      }
+    },
+    {
       "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
       "day": "2026-12-21",
       "attempts": 1,
       "status": "http-403"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "120fps",
+          "16hours"
+        ],
+        "features": [
+          "眼动追踪"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
+        "reportedPrices": [
+          {
+            "value": 2799,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      },
+      "apify": {
+        "status": "request-failed"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "currency": "USD",
+        "value": 24,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14.webp?v=1797581177",
+        "observedOn": "2026-12-21"
+      },
+      "status": "unconfirmed"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
+        "articleDate": "2026-12-17",
+        "specs": [
+          "000mAh",
+          "165W",
+          "140W",
+          "100W",
+          "65W",
+          "34cm",
+          "14.5cm",
+          "22.5W",
+          "90W",
+          "2.2hours",
+          "45W"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "10分钟",
+          "500米"
+        ],
+        "features": [],
+        "image": null
+      }
     }
   ],
   "worklist": [
