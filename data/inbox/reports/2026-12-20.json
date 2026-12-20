@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -121,7 +121,7 @@
   "publication": {
     "nextCheck": "2026-12-20T09:00:00+08:00",
     "threshold": 10,
-    "pending": 19,
+    "pending": 20,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -130,8 +130,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 12,
-  "totalAdmitted": 8,
+  "uniqueAdmitted": 13,
+  "totalAdmitted": 9,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -149,7 +149,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 2,
+      "admitted": 3,
       "waiting": 1,
       "reference": 10
     },
@@ -324,7 +324,7 @@
     },
     "intel": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -337,6 +337,10 @@
         "concentrated": [],
         "topSources": [
           [
+            "blog.google",
+            1
+          ],
+          [
             "energy.gov",
             1
           ],
@@ -347,7 +351,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 87,
+        "total": 88,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -402,7 +406,7 @@
             3
           ],
           [
-            "energy.gov",
+            "blog.google",
             2
           ]
         ]
@@ -581,6 +585,7 @@
     "classic-qinglongqiao-switchback-1909",
     "flash-releaselens-command-panel-20261219",
     "intel-coffs-harbour-bypass-20261217",
+    "intel-gemini-helium-token-cost-20261218",
     "intel-inl-marvel-microreactor-20261217",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
@@ -596,6 +601,7 @@
     "classic-qinglongqiao-switchback-1909",
     "flash-releaselens-command-panel-20261219",
     "intel-coffs-harbour-bypass-20261217",
+    "intel-gemini-helium-token-cost-20261218",
     "intel-inl-marvel-microreactor-20261217",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",

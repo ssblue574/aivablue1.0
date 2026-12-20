@@ -20637,6 +20637,51 @@
   ],
   "articles": [
     {
+      "id": "intel-gemini-helium-token-cost-20261218",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-18",
+      "displayDate": "2026-12-18",
+      "line": "资讯",
+      "source": "Google 官方博客",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "locales": {
+        "zh": {
+          "title": "谷歌推出 Gemini Helium，单价未降，怎样把多步任务做得更便宜？",
+          "lead": "谷歌12月18日开始在开发接口和多款应用中推出 Gemini Helium。它沿用前代的标准输入和输出单价，节省费用的关键在于完成同一任务时，模型能否少生成一些计费内容。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "用模型给十万条商品描述分类，和让它替工程师逐步修改代码，账单里最贵的部分可能完全不同。前者要读入大量文字，最后只返回几个标签。后者可能要多轮推理、修改和复查，每一步都会增加输出。谷歌这次发布的Gemini Helium，主要从减少完成任务所需的输出量入手。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按谷歌公布的标准价，每百万输入词元收费1.5美元，每百万输出词元收费7.5美元，上下文窗口为一百万词元。科技媒体VentureBeat核对了前代Gemini Hydrogen的价格，两代模型这两项单价相同。以不涉及缓存折扣和额外工具费用的一组调用为例，输入一百万词元、输出十万词元需要2.25美元。若输入不变，输出减少四成，费用降到1.95美元，整张账单只减少约13%。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "谷歌报告的四成以上降幅有具体测试条件。按其公布的评估，Helium在默认思考设置下达到Hydrogen的最高智能评分，所用输出词元减少超过四成。换到内部实时编程测试，中等思考档的估算费用下降20%至30%。最快可达两倍的编程轮次速度则来自另一档更高的思考设置。这些数字不能直接拼成同一次任务的表现。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对高频调用，开发者还可以选择重新提供的最低思考档。比如先把售后单据分配到物流、退货和技术支持三个队列，再让需要核对多份记录的工单进入更高思考档。这样分配有个前提，第一步的分类错误不能带来大量后续重试。仅看首轮响应时间，很容易把返工成本漏掉。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "谷歌列出的推出渠道包括Gemini API、Google AI Studio、Antigravity和Gemini应用。搜索中的AI模式另有订阅范围。不同渠道的账号权限和计费方式各有区别，开发接口的单价也不能直接套在个人订阅上。目前公布的测试还不足以判断中文长文档、行业缩写和混合表格任务能节省多少费用。"
+            }
+          ],
+          "insight": "比较两个模型时，可以固定同一批中文工单、相同工具权限和验收条件，记录整批费用与一次通过率，再算每张正确完成的工单花了多少钱。若输入占账单大头，缩短重复发送的上下文可能比切换模型更有效。"
+        }
+      },
+      "image": "/images/cards/intel-gemini-helium-token-cost-20261218.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Google-headquarters.jpg",
+      "imageCredit": "Steven Arnold／Wikimedia Commons，CC BY 3.0。美国加州山景城谷歌早期总部办公楼资料图。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Google-headquarters.jpg",
+      "admittedOn": "2026-12-20"
+    },
+    {
       "id": "intel-inl-marvel-microreactor-20261217",
       "channel": "intel",
       "kind": "headline",
