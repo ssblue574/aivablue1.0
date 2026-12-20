@@ -1,11 +1,11 @@
 # 智能硬件核查清单 · 2026-12-20
 
 按北京时间统计。143 条原始线索合并为 124 组，减少 19 条重复。今天首次看到 4 组，报道日期为今天且通过初筛的直链 2 组，目录日期为今天的 0 组。
-本日详情页已检查 **40 / 49**，还有 9 页未检查。本轮实际请求 8 页，包含复查。原站拒绝或限流 2 页，未转交第三方。
-含同日缓存，原站可读 35 / 40 页，其中 1 页列出人民币价且未发现冲突、23 页有功能线索、19 页有至少四项数值线索、27 页有图片链接。分项可重叠。
+本日详情页已检查 **46 / 49**，还有 3 页未检查。本轮实际请求 6 页，包含复查。原站拒绝或限流 2 页，未转交第三方。
+含同日缓存，原站可读 41 / 46 页，其中 1 页列出人民币价且未发现冲突、26 页有功能线索、22 页有至少四项数值线索、32 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 6 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
 原厂规格表中，有 10 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 6 组。
-图片响应头抽查通过 9 / 9。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
+图片响应头抽查通过 10 / 10。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 **平台验证**
@@ -66,6 +66,10 @@
 - [GeoShake T1 Pro](<https://geoshake.org/geoshake-t1-pro>) · 日期待核 · 厂商预售，海外预售价 USD 299，海外常规定价 USD 499
 - [Amazing Hand · 左右手分列](<https://www.switch-science.com/products/10975>) · 2026-12-14 · 左手 日本店标价（缺货） JPY 20302
 - [Amazing Hand · 左右手分列](<https://www.switch-science.com/products/10976>) · 2026-12-14 · 右手 日本店标价（缺货） JPY 20302
+- [DFRobot FP01 · SEN0736](<https://www.switch-science.com/products/11505>) · 2026-12-07 · 日本店标价（缺货） JPY 4411
+- [小米智能屏显开关 2 · 双开四键](<https://news.mydrivers.com/1/1173/1173378.htm>) · 2026-12-15 · 媒体报道开售，定价 CNY 179
+- [Baseus launches 200W 6-in-1 desktop charging station wit](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) · 2026-12-14 · 媒体报道大陆标价 CNY 699
+- [PUDU D9 升级款](<https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en>) · 事件 2026-12-10，报道 2026-12-11 · 厂商展示升级款
 
 ## 原站与补查
 
@@ -101,20 +105,26 @@
 | [Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家](<https://www.ithome.com/1/043/337.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto>) | — |
 | [机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家](<https://www.ithome.com/1/043/322.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg>) | — |
 | [Ugreen launches 25,000mAh 165W power bank with d](<https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/>) | 可读 | 待查 | 000mAh、165W、140W、100W | [查源](<https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg>) | — |
+| [印度公布军用人形机器人 - IT之家](<https://www.ithome.com/1/043/220.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg>) | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000028.000049450.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [Chain ENV with Temperature Humidity Air Pressure](<https://shop.m5stack.com/products/chain-env-with-temperature-humidity-air-pressure-sensor-aht2-spa06-003>) · U234 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/U234>) | 可读 | USD 8.95 · M5Stack 国际商城目录与在售货号一致 | 气压测量、温湿度测量、智能家居控制、MCU `STM32G031G8U6`、Temperature and Humidity Sensor `AHT20`、Barometric Pressure Sensor `SPA06`、Temperature Measurement Range `-40 ~ 85 °C (AHT20)` | [响应正常](<https://shop.m5stack.com/cdn/shop/files/U234_Chain_ENV_with_Temperature_Humidity_Air_Pressure_Sensor_1_1600x.webp?v=1795145255>) | — |
 | [硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来](<https://news.mydrivers.com/1/1173/1173752.htm>) | 可读 | 待查 | 10分钟、500米 | 待查 | — |
 | [Shelly BLU Gateway Gen3](<https://us.shelly.com/products/shelly-blu-gateway-gen3>) · 3800235261934 | 可读 | USD 24.99 · Shelly 美国商城目录与在售货号一致 | 蓝牙网关、无线连接、CPU `Shelly ESP32 C3`、Flash `8 MB`、Power supply `5 V⎓ (from USB Type-A port)`、Power consumption `< 1 W (up to 5 W peak)` | [响应正常](<https://us.shelly.com/cdn/shop/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848>) | — |
 | [AtomS3R AI Chatbot Kit  8MB PSRAM  V1B](<https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b>) · K147-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K147-V1B>) | 可读 | USD 21 · M5Stack 国际商城目录与在售货号一致 | 语音识别、唤醒词、无线连接、SoC `ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz`、Flash `8MB`、PSRAM `8MB`、Color IPS Resolution `128 x 128` | [响应正常](<https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129>) | — |
+| [全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家](<https://www.ithome.com/1/043/078.htm>) | 可读 | 待查 | 70kg、25cm、-30°C、55°C | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto>) | — |
 | [M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B](<https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b>) · K128-LITE-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K128-LITE-V1B>) | 可读 | USD 44 · M5Stack 国际商城目录与在售货号一致 | 人脸识别、触控交互、智能家居控制、SoC `ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz`、Flash `16MB`、PSRAM `8MB`、LCD Screen `2.0" @ 320 x 240 ILI9342C / ILI9342E` | [响应正常](<https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765>) | — |
 | [M5Stack CoreP4X – An ESP32-P4X IoT controller wi](<https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/>) | 可读 | 待查 | 触控交互、智能家居控制、无线连接、16MB、32MB、2.4GHz、1W | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png>) | — |
-| [M5Stack CoreP4X Dev Kit with 2.64 inch Display  ](<https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4>) · C157 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/C157>) | 可读 | USD 59 · M5Stack 国际商城目录与在售货号一致 | 触控交互、智能家居控制、无线连接、SoC `ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz`、Flash `16MB`、PSRAM `32MB`、Display `2.64" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface` | [查源](<https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473>) | — |
+| [M5Stack CoreP4X Dev Kit with 2.64 inch Display  ](<https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4>) · C157 · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/C157>) | 可读 | USD 59 · M5Stack 国际商城目录与在售货号一致 | 触控交互、智能家居控制、无线连接、SoC `ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz`、Flash `16MB`、PSRAM `32MB`、Display `2.64" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface` | [响应正常](<https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473>) | — |
 | [GeoShake T1 Pro earthquake monitoring sensor fea](<https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/>) | 可读 | 待查 | 温湿度测量、无线连接、4.5Hz、400MHz、32MB、2.4GHz | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg>) | — |
 | [GeoShake T1 Pro](<https://geoshake.org/geoshake-t1-pro>) | 可读 | 待查 | 温湿度测量、无线连接、24V、2.4GHz、5V、11.1V | [查源](<https://geoshake.org/assets/t1-pro/og.jpg>) | — |
 | [TNY-360 V2 – An ESP32-S3 quadruped robot with 20](<https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/>) | 可读 | 待查 | 触控交互、无线连接、360V、200Hz、240MHz、8MB | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg>) | — |
 | [Amazing Hand - オープンソースロボットハンド 左手 ](<https://www.switch-science.com/products/10975>) · 10975 / SEEED-100062181 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | [查源](<https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720>) | — |
 | [Amazing Hand - オープンソースロボットハンド 右手 ](<https://www.switch-science.com/products/10976>) · 10976 / SEEED-100063642 | 可读 | 缺货，仅留标价 | 差动控制、400g、5V、5.5x2.5mm、1.89kg | [查源](<https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320>) | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000003.000196044.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
+| [FP01オフラインAIビジョン認識センサ 顔/手のひら静脈 ](<https://www.switch-science.com/products/11505>) · 11505 / DFROBOT-SEN0736 | 可读 | 缺货，仅留标价 | 人脸识别、离线识别、掌静脉识别、240ms、3.3V、60cm、20cm | [查源](<https://www.switch-science.com/cdn/shop/files/7ab6cc0d-6b47-4095-ae30-16516014787a_1024x1024.jpg?v=1796616319>) | — |
+| [179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来](<https://news.mydrivers.com/1/1173/1173378.htm>) | 可读 | 待查 | 无线连接、7.9mm、24GHz、10分钟 | 待查 | — |
+| [Baseus launches 200W 6-in-1 desktop charging sta](<https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/>) | 可读 | 待查 | 200W、245W、120.8x76.5x66mm、80cm | [查源](<https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png>) | — |
+| [Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, ](<https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en>) | 可读 | 待查 | 地形感知、仿生操作 | [查源](<https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG>) | — |
 
 ## 近七天对照
 
@@ -124,7 +134,7 @@
 | 2026-12-17 | 113 | 96 | 43 | 9 | 22 | 10 | 0 / 0 | 0 / 0 | 0 / 0 |
 | 2026-12-18 | 126 | 108 | 6 | 1 | 2 | 2 | 0 / 0 | 0 / 0 | 0 / 0 |
 | 2026-12-19 | 138 | 119 | 43 | 9 | 23 | 10 | 0 / 1 | 0 / 2 | 0 / 0 |
-| 2026-12-20 | 143 | 124 | 35 | 9 | 19 | 10 | 0 / 0 | 0 / 2 | 0 / 0 |
+| 2026-12-20 | 143 | 124 | 41 | 9 | 22 | 10 | 0 / 0 | 0 / 2 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
 
@@ -135,12 +145,12 @@
 - 大疆中国商城智能清洁及收音设备 已查 11 款，最后一次核出报价 8 款。
   - 06:06 前轮，需复查 [dji-mic](https://store.dji.com/cn/product/dji-mic?set_region=CN) 未核出报价
   - 06:06 前轮，需复查 [dji-mic-2](https://store.dji.com/cn/product/dji-mic-2?set_region=CN) 未核出报价
-  - 08:12 本轮 [DJI Mic 3（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 当时 ¥2299
-  - 08:12 本轮 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
-  - 08:12 本轮 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
-  - 03:52 前轮，需复查 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
-  - 03:52 前轮，需复查 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥5499
-  - 05:08 前轮，需复查 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
+  - 08:12 前轮，需复查 [DJI Mic 3（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 当时 ¥2299
+  - 08:12 前轮，需复查 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
+  - 08:12 前轮，需复查 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
+  - 10:09 本轮 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
+  - 10:09 本轮 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥5499
+  - 10:09 本轮 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
   - 05:08 前轮，需复查 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥5999
   - 05:08 前轮，需复查 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
   - 06:06 前轮，需复查 [DJI ROMO S 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-s-water-tank-version?set_region=CN) 当时 ¥4299
@@ -148,9 +158,9 @@
   - 06:06 前轮，需复查 [Edge 1060](https://www.garmin.com.cn/products/sports-recreation/edge-1060/) 当时 ¥6390
   - 06:06 前轮，需复查 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
   - 06:06 前轮，需复查 [approach-s72-47-citron](https://www.garmin.com.cn/products/wearables/approach-s72-47-citron/) 未核出报价
-  - 08:12 本轮 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
-  - 08:12 本轮 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
-  - 08:12 本轮 [enduro-4](https://www.garmin.com.cn/products/wearables/enduro-4/) 未核出报价
-  - 05:08 前轮，需复查 [forerunner-570-47-flame](https://www.garmin.com.cn/products/wearables/forerunner-570-47-flame/) 未核出报价
-  - 05:08 前轮，需复查 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
-  - 05:08 前轮，需复查 [garmin-active-6-frenchgray](https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/) 未核出报价
+  - 08:12 前轮，需复查 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
+  - 08:12 前轮，需复查 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
+  - 08:12 前轮，需复查 [enduro-4](https://www.garmin.com.cn/products/wearables/enduro-4/) 未核出报价
+  - 10:09 本轮 [forerunner-570-47-flame](https://www.garmin.com.cn/products/wearables/forerunner-570-47-flame/) 未核出报价
+  - 10:09 本轮 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
+  - 10:09 本轮 [garmin-active-6-frenchgray](https://www.garmin.com.cn/products/wearables/garmin-active-6-frenchgray/) 未核出报价

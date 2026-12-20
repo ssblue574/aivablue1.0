@@ -21,19 +21,19 @@
     "covered": 0,
     "priceConflicts": 1,
     "targets": 49,
-    "issued": 8,
-    "pending": 9,
+    "issued": 6,
+    "pending": 3,
     "restricted": 2,
-    "pages": 40,
-    "readable": 35,
+    "pages": 46,
+    "readable": 41,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 27,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 32,
+    "imageChecked": 10,
+    "imageHeaders": 10,
     "salesReview": 0,
-    "nativeFeatures": 23,
-    "nativeSpecs": 19,
+    "nativeFeatures": 26,
+    "nativeSpecs": 22,
     "priceHints": 0,
     "specHints": 0
   },
@@ -294,19 +294,19 @@
         "covered": 0,
         "priceConflicts": 1,
         "targets": 49,
-        "issued": 8,
-        "pending": 9,
+        "issued": 6,
+        "pending": 3,
         "restricted": 2,
-        "pages": 40,
-        "readable": 35,
+        "pages": 46,
+        "readable": 41,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 27,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 32,
+        "imageChecked": 10,
+        "imageHeaders": 10,
         "salesReview": 0,
-        "nativeFeatures": 23,
-        "nativeSpecs": 19,
+        "nativeFeatures": 26,
+        "nativeSpecs": 22,
         "priceHints": 0,
         "specHints": 0
       },
@@ -2620,7 +2620,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -2832,7 +2833,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -3192,7 +3194,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.switch-science.com/products/11505",
+          "articleDate": "2026-12-07",
+          "event": null,
+          "prices": [
+            {
+              "value": 4411,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3207,7 +3222,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         },
         {
           "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
@@ -3233,7 +3249,23 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-15"
+          },
+          "prices": [
+            {
+              "value": 179,
+              "currency": "CNY",
+              "basis": "定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3248,7 +3280,8 @@
           "index": false,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-14",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -3262,7 +3295,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 699,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3277,7 +3323,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-11"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -3300,7 +3347,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "articleDate": "2026-12-11",
+          "event": {
+            "type": "厂商展示升级款",
+            "on": "2026-12-10"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4914,6 +4971,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/220.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "印度公布军用人形机器人 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
       "day": "2026-12-20",
       "attempts": 1,
@@ -5192,6 +5262,24 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "70kg",
+          "25cm",
+          "-30°C",
+          "55°C"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
       "day": "2026-12-20",
       "attempts": 1,
@@ -5397,6 +5485,11 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 130098
       }
     },
     {
@@ -5582,6 +5675,127 @@
       "day": "2026-12-20",
       "attempts": 1,
       "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.switch-science.com/products/11505",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "240ms",
+          "3.3V",
+          "60cm",
+          "20cm",
+          "90cm",
+          "50°C",
+          "70°C",
+          "7.2mm",
+          "19mm"
+        ],
+        "features": [
+          "人脸识别",
+          "离线识别",
+          "掌静脉识别"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/7ab6cc0d-6b47-4095-ae30-16516014787a_1024x1024.jpg?v=1796616319",
+        "model": "FP01オフラインAIビジョン認識センサ(顔/手のひら静脈)",
+        "sku": "11505",
+        "supplierSku": "DFROBOT-SEN0736",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 4411,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "7.9mm",
+          "24GHz",
+          "10分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 179,
+            "currency": "CNY",
+            "basis": "定价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-15"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "200W",
+          "245W",
+          "120.8x76.5x66mm",
+          "80cm",
+          "120cm",
+          "140W",
+          "65W",
+          "22.5W",
+          "195W",
+          "90W",
+          "72hours",
+          "12°C"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
+        "reportedPrices": [
+          {
+            "value": 699,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+        "articleDate": "2026-12-11",
+        "features": [
+          "地形感知",
+          "仿生操作"
+        ],
+        "specs": [],
+        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
+        "eventHint": {
+          "type": "厂商展示升级款",
+          "on": "2026-12-10"
+        }
+      }
     }
   ]
 }
