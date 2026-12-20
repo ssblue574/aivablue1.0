@@ -33,8 +33,8 @@
       "reserveGap": 9,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "startup": {
       "label": "初创雷达",
@@ -100,15 +100,15 @@
       "passed": [
         "classic-apollo8-sivb-restart-19681221",
         "classic-beijing-etfe-20080128",
-        "classic-otonabee-ram-19040709"
+        "classic-otonabee-ram-19040709",
+        "intel-google-vids-regional-voices-20261218"
       ],
       "failed": [],
       "untested": [
-        "intel-google-vids-regional-voices-20261218",
         "startup-pointsolution-deus-buffer-20261112"
       ]
     },
-    "checkedAt": "2026-12-20T04:33:08.867Z",
+    "checkedAt": "2026-12-20T06:05:34.857Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221",
       "classic-beijing-etfe-20080128",
@@ -446,14 +446,19 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 1,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {},
         "exposed": {},
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "workspaceupdates.googleblog.com",
+            1
+          ]
+        ]
       }
     },
     "startup": {
