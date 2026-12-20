@@ -1,0 +1,174 @@
+{
+  "id": "arduino-uno-q-4gb-abx00173-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino UNO Q 4GB 双处理器智能开发板",
+  "gist": "App Lab 0.13.0 为 UNO Q 增加视觉语言模型支持。可以给板子一张照片，再用文字追问画面内容。国内 4GB 版与 2GB 版的料号和报价不同。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "UNO Q 4GB",
+  "category": "边缘智能开发板",
+  "price": {
+    "value": 82.9,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城含税标价"
+  },
+  "source": "Arduino",
+  "occurredAt": "2026-12-17",
+  "occurredAtBasis": "Arduino 团队标注日期为 2026 年 12 月 17 日的 App Lab 0.13.0 正式版本说明列出 UNO Q 新增视觉语言模型支持。此日期为功能更新日，硬件此前已上市。",
+  "priceSourceUrl": "https://store.arduino.cc/products/uno-q-4gb",
+  "sourceUrl": "https://store.arduino.cc/products/uno-q-4gb",
+  "smartFeature": "结合输入图像和文字问题运行视觉语言模型，给出画面描述，再由程序判断是否需要人工复核。",
+  "smartSourceUrl": "https://store.arduino.cc/products/uno-q-4gb",
+  "chinaPrice": {
+    "value": 479,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.waveshare.net/left_column/Arduino-Products.htm",
+    "checkedOn": "2026-12-20"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪电子（34607，4GB 版）",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/Arduino-UNO-Q-04032.htm"
+    },
+    {
+      "name": "RS 欧时（708-753，ABX00173）",
+      "market": "中国大陆",
+      "url": "https://www.rsonline.cn/web/p/arduino/0708753"
+    },
+    {
+      "name": "Arduino 官方商城（ABX00173）",
+      "url": "https://store.arduino.cc/products/uno-q-4gb",
+      "market": "欧盟"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/uno-q-4gb",
+    "https://raw.githubusercontent.com/arduino/docs-content/5cc06eafa430b9010ef9186b5fc8942fba6577fa/content/software/app-lab/9.release-notes/01.release-0-13/content.md",
+    "https://raw.githubusercontent.com/arduino/docs-content/5cc06eafa430b9010ef9186b5fc8942fba6577fa/content/hardware/uno/boards/uno-q/datasheet/en-datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://www.waveshare.net/left_column/Arduino-Products.htm",
+    "https://www.waveshare.net/shop/Arduino-UNO-Q-04032.htm",
+    "https://www.rsonline.cn/web/p/arduino/0708753",
+    "https://blog.arduino.cc/2026/12/09/running-a-local-llm-on-the-arduino-uno-q-board-a-hands-on-project-using-arduino-app-lab/"
+  ],
+  "risk": "视觉语言模型有可能读错物品和数量。速度与可用内存受模型、图像分辨率和其他进程影响。没有实测吞吐量，不适合据此承诺实时控制。",
+  "gap": "购买前核对 4GB 与 32GB 组合、供电和相机连接方式。微雪与 RS 的交付、开票和运费条件分别确认。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/5cc06eafa430b9010ef9186b5fc8942fba6577fa/content/hardware/uno/boards/uno-q/datasheet/assets/featured.png",
+  "imageCredit": "© Arduino，UNO Q（含 ABX00173）官方数据手册封面图，来源 Arduino Documentation。按 CC BY-SA 4.0 许可缩放并转为 WebP，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/5cc06eafa430b9010ef9186b5fc8942fba6577fa/LICENSE.md",
+  "features": [
+    "用 App Lab 0.13.0 的视觉语言模型组件结合图片与问题生成文字回复。",
+    "Linux 侧运行模型与应用，微控制器侧运行传感器读取和确定性控制逻辑。",
+    "板载无线通信，支持 USB-C 扩展外设，保留 Arduino 扩展板接口。"
+  ],
+  "specs": [
+    {
+      "label": "原厂料号",
+      "value": "ABX00173"
+    },
+    {
+      "label": "微雪货号",
+      "value": "34607"
+    },
+    {
+      "label": "内存",
+      "value": "4 GB LPDDR4X"
+    },
+    {
+      "label": "板载存储",
+      "value": "32 GB eMMC"
+    },
+    {
+      "label": "应用处理器",
+      "value": "Qualcomm Dragonwing QRB2210，四核 Cortex-A53"
+    },
+    {
+      "label": "微控制器",
+      "value": "STM32U585，Cortex-M33"
+    },
+    {
+      "label": "无线连接",
+      "value": "双频 Wi-Fi 5、蓝牙 5.1"
+    },
+    {
+      "label": "接口",
+      "value": "USB-C，支持视频输出"
+    }
+  ],
+  "title": "Arduino UNO Q 4GB 双处理器智能开发板",
+  "story": {
+    "brandLine": "Arduino · UNO Q 4GB",
+    "opening": "工位上多出一根线，模型能说清它插在哪里吗？UNO Q 的新功能给了开发者一种测试方法，先把图片交给模型，再拿回答和真实接线逐项对照。",
+    "chapters": [
+      {
+        "kicker": "01｜先看问题",
+        "title": "同一张图可以换着问",
+        "body": "假设你在做一个整理电子零件的小工具。相机拍到桌面，你想知道托盘里有没有一块开发板，还想追问板子旁边放着什么。图像分类通常只能返回预先定义的类别，换一个问题往往得重新设计标签。Arduino 在十二月的 App Lab 版本说明中明确为 UNO Q 加入了视觉语言模型支持。它能把图片与提问放在一起处理，再用文字回答。可以先把相同照片交给模型，用两种问法比较答案是否一致，然后再决定这个工具要不要接入实时画面。",
+        "facts": [
+          {
+            "label": "软件版本",
+            "value": "App Lab 0.13.0"
+          },
+          {
+            "label": "新增能力",
+            "value": "UNO Q 可用视觉语言模型组件"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜板上的分工",
+        "title": "等回答时，按钮仍要有人管",
+        "body": "板上有两颗分工不同的处理器。高通的四核应用处理器运行 Debian，可以负责图像、模型和用户界面。另一颗 STM32U585 微控制器运行基于 Zephyr 的 Arduino 程序，可以读按钮、控制指示灯。两个程序通过 Bridge 通信。做一个样机时，可以让微控制器先确认按键已经按下并点亮等待灯，再把任务交给运行模型的程序。模型返回答案后，用户在界面上检查原图。这样可以把模型耗时和按钮是否正常响应分开测试。",
+        "facts": [
+          {
+            "label": "应用侧",
+            "value": "QRB2210 运行 Debian"
+          },
+          {
+            "label": "控制侧",
+            "value": "STM32U585 运行 Arduino 程序"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜划清能力范围",
+        "title": "先用几张已知答案的照片验证",
+        "body": "版本说明同时列出了多种组件，各自支持的设备并不相同。UNO Q 这次明确增加的是视觉语言模型支持。文档把新增的文字识别和视频目标跟踪组件列给了另一款 VENTUNO Q，不能照搬到这块板的能力清单。试用时不妨先做一个小样本组，拍下零件齐全、少一件和有反光的三种托盘。每次保留照片、提问和模型回复，单独记下漏报。若任务涉及读出细小的器件编号，应拿原始照片人工核对，避免把流畅的回答当作测量结果。",
+        "facts": [
+          {
+            "label": "输入组合",
+            "value": "图片和文字问题"
+          },
+          {
+            "label": "需另核实",
+            "value": "具体模型的内存开销和响应时间"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购与核价",
+        "title": "看清后五位数字和存储组合",
+        "body": "这张卡对应原厂料号 ABX00173，内存为 4 GB，板载存储为 32 GB。微雪把这个组合标作 04032，货号 34607，核查时大陆目录列价 479 元，商品页选中的也是这个版本。更便宜的 02016 对应另一套内存和存储。RS 欧时的 708-753 同样指向 ABX00173，核查时单件含税报价 686.83 元，页面提示库存可能从其他地点发货。Arduino 欧洲商城标价 82.90 欧元，已含当地税。先比较两个大陆渠道的交期和开票条件，再把电源、相机及所需扩展接口算进项目预算。",
+        "facts": [
+          {
+            "label": "大陆主报价",
+            "value": "微雪电子 479 元"
+          },
+          {
+            "label": "另一个大陆渠道",
+            "value": "RS 欧时 708-753"
+          }
+        ]
+      }
+    ]
+  }
+}

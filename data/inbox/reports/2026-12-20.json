@@ -9,8 +9,8 @@
       "gap": 9,
       "waiting": 0,
       "stalled": 0,
-      "visible": null,
-      "pendingRelease": null,
+      "visible": 0,
+      "pendingRelease": 1,
       "openTopics": 25,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -26,8 +26,8 @@
       "gap": 5,
       "waiting": 2,
       "stalled": 2,
-      "visible": null,
-      "pendingRelease": null,
+      "visible": 3,
+      "pendingRelease": 2,
       "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -43,8 +43,8 @@
       "gap": 4,
       "waiting": 1,
       "stalled": 1,
-      "visible": null,
-      "pendingRelease": null,
+      "visible": 3,
+      "pendingRelease": 3,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -60,8 +60,8 @@
       "gap": 8,
       "waiting": 0,
       "stalled": 0,
-      "visible": null,
-      "pendingRelease": null,
+      "visible": 1,
+      "pendingRelease": 1,
       "openTopics": 4,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -77,15 +77,15 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": null,
-      "pendingRelease": null,
+      "visible": 6,
+      "pendingRelease": 4,
       "openTopics": 14,
       "nextDayDrafts": 3,
       "reserveGap": 7,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 1,
-      "verifiedReserveGap": 9
+      "rehearsed": 3,
+      "verifiedReserveGap": 7
     }
   },
   "priority": [
@@ -100,15 +100,14 @@
     "day": "2026-12-21",
     "rehearsal": {
       "passed": [
-        "classic-apollo8-sivb-restart-19681221"
-      ],
-      "failed": [],
-      "untested": [
+        "classic-apollo8-sivb-restart-19681221",
         "classic-beijing-etfe-20080128",
         "classic-otonabee-ram-19040709"
-      ]
+      ],
+      "failed": [],
+      "untested": []
     },
-    "checkedAt": "2026-12-20T03:00:29.172Z",
+    "checkedAt": "2026-12-20T04:23:23.318Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221",
       "classic-beijing-etfe-20080128",
@@ -124,8 +123,8 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": null,
-    "needed": null,
+    "pending": 11,
+    "needed": 0,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -231,7 +230,7 @@
         "country": "US",
         "cny": 4290,
         "links": 1,
-        "live": null
+        "live": false
       },
       {
         "id": "garmin-forerunner-170-music-cn",
@@ -242,7 +241,7 @@
         "country": "US",
         "cny": 2780,
         "links": 1,
-        "live": null
+        "live": false
       }
     ],
     "check": []
@@ -588,7 +587,7 @@
       "flash-releaselens-command-panel-20261219"
     ],
     "withVideo": 1,
-    "liveVideoIds": null,
+    "liveVideoIds": [],
     "videoGap": 0
   },
   "startup": {
@@ -608,7 +607,7 @@
       "admitted": 0,
       "waiting": 0,
       "held": 0,
-      "live": null
+      "live": 0
     }
   ],
   "alternates": {
@@ -643,8 +642,34 @@
     "startup-quaise-google-obsidian-20261117",
     "startup-sparxity-series-a-compute-20261110"
   ],
-  "liveIds": null,
-  "awaitingReleaseIds": null,
+  "liveIds": [
+    "classic-clay-street-cable-grip-18730901",
+    "classic-dfh1-reflective-skirt-19700424",
+    "classic-luoyang-crawler-19580720",
+    "classic-nikon-f-motor-drive-1959",
+    "classic-qiantang-tidal-girder-19370926",
+    "classic-qinglongqiao-switchback-1909",
+    "flash-releaselens-command-panel-20261219",
+    "intel-coffs-harbour-bypass-20261217",
+    "intel-gemini-helium-token-cost-20261218",
+    "intel-inl-marvel-microreactor-20261217",
+    "startup-fluorok-battery-salts-series-a-20261105",
+    "startup-kernel-browser-series-b-20261201",
+    "startup-onest-aqua-scan-sonar-20261211"
+  ],
+  "awaitingReleaseIds": [
+    "classic-mmu-freeflight-19840207",
+    "classic-nanjing-caisson-19681229",
+    "classic-parkes-feed-19611031",
+    "classic-woolwich-sector-1982",
+    "flash-vibelint-polyglot-dashboard-20261219",
+    "intel-eskom-availability-recovery-20261218",
+    "intel-openai-gpt-live-1-2-video-20261218",
+    "luxonis-oak-d-s2-poe-af-us",
+    "startup-labincube-lg-mof-20261216",
+    "startup-quaise-google-obsidian-20261117",
+    "startup-sparxity-series-a-compute-20261110"
+  ],
   "waitingIds": [
     "intel-east-anglia-three-hvdc-20261215",
     "intel-hornsea-three-first-power-20261217",
