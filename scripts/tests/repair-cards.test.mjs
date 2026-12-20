@@ -348,6 +348,32 @@ test('仅接受正式版本直链且同日、同字幕、同一播放器的实�
     if(file.endsWith('.mp4')){assert.equal(kind,'video');assert.equal(opt.method,'HEAD')}
     return reply(type,file===corrupt?'!'+body.slice(1):body);
   };
+  const assetsUrl=sourceUrl.replace('/tag/','/expanded_assets/');
+  const annotated={...d,evidence:{...d.evidence,assetsUrl,digest:asset.digest}};
+  const web=(alter='')=>async(u,k,opt)=>{
+    if(u===sourceUrl)return response(u,'<a href="/Maker">Maker</a> released this <relative-time datetime="'+instant+'"></relative-time>'+
+      '<a href="/Maker/Reader/tree/v1.0.0"></a><a href="/Maker/Reader/commit/'+rev+'"></a>'+
+      '<a href="'+url.replace('&','&amp;')+'">'+title+'</a><include-fragment src="'+assetsUrl+'"></include-fragment>');
+    if(u===assetsUrl)return response(u,'<li><a href="/Maker/Reader/releases/download/v1.0.0/'+name+'"></a><span>'+asset.digest+'</span>'+
+      '<button value="'+asset.digest+'"></button><span>24 MB</span><relative-time datetime="'+instant+'"></relative-time></li>');
+    if(u.startsWith(raw+'docs/watch/')){
+      const file=u.split('/').at(-1);
+      if(file==='demo-zh.mp4'){
+        assert.equal(opt.method,'HEAD');
+        return {status:200,url:u,headers:{'content-type':'application/octet-stream','content-length':'15001'}};
+      }
+      return {...response(u,files.find(row=>row[1]===file)[3]+(file===alter?'!':'')),headers:{'content-type':'text/plain'}};
+    }
+    assert.ok(u.startsWith(base));
+    return mock()(u,k,opt);
+  };
+  const f2=await fixture(t,{runtime:{cards:[],articles:[x],classics:[]}});
+  await f2.submit({release:annotated});
+  const run=await f2.run({request:web()});
+  assert.equal(run.repairs[0].status,'applied',run.repairs[0].reason);
+  for(const patch of [{assetsUrl:cn},{digest:'sha256:'+'1'.repeat(64)}])
+    await assert.rejects(checkSupplementEvidence({...annotated,evidence:{...annotated.evidence,...patch}},x,day,web()));
+  await assert.rejects(checkSupplementEvidence(annotated,x,day,web('player.js')));
   const f=await fixture(t,{runtime:{cards:[],articles:[x],classics:[]}});
   assert.equal(safeLink(url),false);
   assert.equal((await f.run()).worklist[0].links[1],url);

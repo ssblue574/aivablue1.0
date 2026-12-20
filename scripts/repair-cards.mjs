@@ -401,12 +401,37 @@ function watchIdentity(x){
   if(!['README.md','README.zh-CN.md'].every(f=>refs.includes(prefix+rev+'/'+f)))return;
   return {project,owner,repo,tag,rev,player,url:player+'?film=demo&lang=zh'};
 }
-async function checkWatch(d,x,day,request){
-  const a=watchIdentity(x),v=d.value;
-  check(a&&d.evidence.url===x.sourceUrl&&v.url===a.url&&exact(v,'url','title','source','occurredAt')&&
-    v.source===x.source&&v.occurredAt===x.occurredAt&&x.admittedOn<=day&&
-    label(v.title)&&v.title===d.evidence.quote,'未匹配已入库发布、中文播放器、署名或字幕依据');
-  const {project,owner,repo,tag,rev,player}=a;
+// The release HTML and its expanded asset list are public, independent of
+// REST quotas. Require the exact trusted release, pinned source files and
+// corresponding MP4. A failed proof never falls back to a less strict route.
+async function publicRelease(d,x,a,request){
+  const {project,tag,rev,owner,repo}=a;
+  const url=x.sourceUrl,assets=url.replace('/tag/','/expanded_assets/');
+  const digest=d.evidence.digest;
+  check(assets===d.evidence.assetsUrl&&/^sha256:[a-f0-9]{64}$/.test(digest),'未核实附件清单或摘要');
+  async function page(link){
+    const r=await request(link,'feed');
+    check(r.status===200&&r.url===link&&/^text\/html\b/.test(r.headers['content-type'])&&r.bytes?.length<=2097152,'发布原文或附件页不可读');
+    return readPage(new TextDecoder('utf8',{fatal:true}).decode(r.bytes)).plain;
+  }
+  const html=await page(url);
+  const author=html.match(/href="\/([a-z0-9-]+)">\1<\/a>\s*released this\s*<relative-time\b[^>]*datetime="([^"]+)"/i);
+  const direct=[...html.matchAll(/<a href="([^"]+)"[^>]*>([^<>]+)<\/a>/g)].filter(m=>
+    m[1].replaceAll('&amp;','&')===d.value.url&&m[2]===d.evidence.quote);
+  check(author?.[1]===owner&&beijing(author[2])===x.occurredAt&&direct.length===1&&
+    !/>\s*(Pre-release|Draft)\s*</i.test(html)&&html.includes('href="/'+project+'/tree/'+tag+'"')&&
+    html.includes('href="/'+project+'/commit/'+rev+'"')&&html.includes('src="'+assets+'"'),
+    '正式版本、原文、直链或发布日期不匹配');
+  const path='/'+project+'/releases/download/'+tag+'/'+repo+'-Demo.zh-CN.mp4';
+  const rows=(await page(assets)).split('</li>').filter(s=>s.includes('href="'+path+'"'));
+  const item=rows[0]||'';
+  check(rows.length===1&&item.includes('>'+digest+'</span>')&&item.includes('value="'+digest+'"')&&
+    beijing(item.match(/<relative-time\b[^>]*datetime="([^"]+)"/)?.[1])===x.occurredAt&&
+    />(?:[1-9]\d*(?:\.\d+)? MB|[1-9]\d{2,} KB)<\/span>/.test(item),'正式附件摘要、发布日期或大小不匹配');
+}
+const gitBlob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+async function releaseTree(x,a,v,request){
+  const {project,owner,repo,tag,rev}=a;
   const api='https://api.github.com/repos/'+project;
   const rel=await publicJson(api+'/releases/tags/'+tag,request);
   const asset=repo+'-Demo.zh-CN.mp4';
@@ -420,17 +445,40 @@ async function checkWatch(d,x,day,request){
   check(await tagCommit(api,tag,request)===rev,'演示版本与已录用原稿不符');
   const tree=await publicJson(api+'/git/trees/'+rev+'?recursive=1',request);
   check(tree.sha===rev&&tree.truncated===false,'无法核实播放器版本');
+  return tree;
+}
+async function checkWatch(d,x,day,request){
+  const a=watchIdentity(x),v=d.value;
+  check(a&&d.evidence.url===x.sourceUrl&&v.url===a.url&&exact(v,'url','title','source','occurredAt')&&
+    v.source===x.source&&v.occurredAt===x.occurredAt&&x.admittedOn<=day&&
+    label(v.title)&&v.title===d.evidence.quote,'未匹配已入库发布、中文播放器、署名或字幕依据');
+  const {player,project,rev,tag}=a;
+  const useManifest=Object.hasOwn(d.evidence,'assetsUrl');
+  const tree=useManifest?await publicRelease(d,x,a,request):await releaseTree(x,a,v,request);
   async function read(file,url,type,head=false){
-    const paths=list(tree.tree).filter(o=>o.path==='docs/watch/'+file),b=paths[0];
-    check(paths.length===1&&b.type==='blob'&&b.mode==='100644'&&Number.isSafeInteger(b.size)&&b.size>0,'版本缺原始媒体记录');
+    const path='docs/watch/'+file;
+    let size,sha;
+    if(useManifest){
+      const raw='https://raw.githubusercontent.com/'+project+'/'+rev+'/'+path;
+      const pinned=head?await request(raw,'video',{method:'HEAD'}):await request(raw,'text');
+      const mime=pinned.headers?.['content-type']||'';
+      check(pinned.status===200&&pinned.url===raw&&(head?/^(?:video\/mp4|application\/octet-stream)\b/i.test(mime):
+        /^text\/plain\b/i.test(mime)&&pinned.bytes?.length<=524288),'固定版本文件不可核对');
+      size=head?Number(pinned.headers['content-length']):pinned.bytes.length;
+      if(!head)sha=gitBlob(pinned.bytes);
+    }else{
+      const paths=list(tree.tree).filter(o=>o.path===path),b=paths[0];
+      check(paths.length===1&&b.type==='blob'&&b.mode==='100644','版本缺原始媒体记录');
+      ({size,sha}=b);
+    }
+    check(Number.isSafeInteger(size)&&size>0,'版本缺原始文件大小');
     const r=head?await request(url,'video',{method:'HEAD'}):await request(url,'page');
     check(r.status===200&&r.url===url&&type.test(r.headers['content-type']||''),'播放器资源不可读或发生跳转');
     if(head){
-      check(b.size>10000&&Number(r.headers['content-length'])===b.size,'播放文件与原版大小不符');
+      check(size>10000&&Number(r.headers['content-length'])===size,'播放文件与原版大小不符');
       return;
     }
-    check(b.size<=524288&&r.bytes.length===b.size&&
-      createHash('sha1').update('blob '+b.size+'\0').update(r.bytes).digest('hex')===b.sha,'在线文件与正式版本不符');
+    check(size<=524288&&r.bytes.length===size&&gitBlob(r.bytes)===sha,'在线文件与正式版本不符');
     return new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
   }
   const js='player.js?v='+tag.slice(1);
@@ -538,7 +586,9 @@ async function proposal(root,meta){
   check(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')===meta.blob,'原件摘要不符');
   const d=parse(raw);
   check(exact(d,'version','id','field','value','evidence')&&d.version===1&&d.id===meta.id&&fields.has(d.field),'补录字段、版本或路径不合规');
-  check(exact(d.evidence,'url','quote')&&safeLink(d.evidence.url)&&label(d.evidence.quote,450)&&d.evidence.quote.length>=6,'缺少安全证据链接或可核对原文');
+  const manifest=d.field==='video'&&watchUrl.test(d.value?.url)&&exact(d.evidence,'url','quote','assetsUrl','digest')&&
+    safeLink(d.evidence.assetsUrl)&&/^sha256:[a-f0-9]{64}$/.test(d.evidence.digest);
+  check((manifest||exact(d.evidence,'url','quote'))&&safeLink(d.evidence.url)&&label(d.evidence.quote,450)&&d.evidence.quote.length>=6,'缺少安全证据链接或可核对原文');
   if(d.field==='request'){
     check(exact(d.value,'field','note')&&/^[a-zA-Z][a-zA-Z0-9]{0,39}$/.test(d.value.field)&&label(d.value.note,500),'待审补证格式有误');
   }else if(d.field==='purchaseLinks'){
