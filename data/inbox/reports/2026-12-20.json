@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 5,
-      "gap": 5,
+      "admitted": 6,
+      "gap": 4,
       "waiting": 2,
       "stalled": 2,
       "visible": 3,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 5,
+      "writeNow": 4,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -121,8 +121,8 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -130,7 +130,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 18,
+  "uniqueAdmitted": 19,
   "totalAdmitted": 11,
   "lines": {
     "科技": {
@@ -436,25 +436,26 @@
     },
     "startup": {
       "today": {
-        "total": 5,
+        "total": 6,
         "subjects": {
+          "KR": 2,
           "US": 2,
           "DE": 1,
-          "GB": 1,
-          "KR": 1
+          "GB": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "KR": 1
+          "KR": 2
         },
         "exposed": {
+          "KR": 2,
           "US": 2,
           "DE": 1,
-          "GB": 1,
-          "KR": 1
+          "GB": 1
         },
         "concentrated": [
+          "KR",
           "US"
         ],
         "topSources": [
@@ -467,26 +468,26 @@
             1
           ],
           [
+            "m.korea.kr",
+            1
+          ],
+          [
             "newswire.co.kr",
             1
           ],
           [
             "quaise.com",
             1
-          ],
-          [
-            "sparxity.ai",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 79,
+        "total": 80,
         "subjects": {
+          "KR": 6,
           "US": 14,
           "DE": 9,
           "GB": 3,
-          "KR": 5,
           "CH": 1,
           "FI": 1,
           "EG": 2,
@@ -504,16 +505,16 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "KR": 4,
+          "KR": 5,
           "CH": 1,
           "DE": 3,
           "JP": 33
         },
         "exposed": {
+          "KR": 6,
           "US": 14,
           "DE": 9,
           "GB": 3,
-          "KR": 5,
           "CH": 1,
           "FI": 1,
           "EG": 2,
@@ -576,7 +577,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 5,
+    "admitted": 6,
     "target": 10
   },
   "candidateIdsToday": 108,
@@ -616,6 +617,7 @@
     "intel-openai-gpt-live-1-2-video-20261218",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
+    "startup-labincube-lg-mof-20261216",
     "startup-onest-aqua-scan-sonar-20261211",
     "startup-quaise-google-obsidian-20261117",
     "startup-sparxity-series-a-compute-20261110"
@@ -639,6 +641,7 @@
     "flash-vibelint-polyglot-dashboard-20261219",
     "intel-eskom-availability-recovery-20261218",
     "intel-openai-gpt-live-1-2-video-20261218",
+    "startup-labincube-lg-mof-20261216",
     "startup-quaise-google-obsidian-20261117",
     "startup-sparxity-series-a-compute-20261110"
   ],
