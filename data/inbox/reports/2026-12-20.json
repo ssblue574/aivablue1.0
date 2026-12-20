@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 6,
-      "gap": 4,
+      "admitted": 7,
+      "gap": 3,
       "waiting": 1,
       "stalled": 1,
       "visible": 3,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 4,
+      "writeNow": 3,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -125,7 +125,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 16,
+    "pending": 17,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -134,7 +134,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 29,
+  "uniqueAdmitted": 30,
   "totalAdmitted": 21,
   "lines": {
     "科技": {
@@ -457,9 +457,9 @@
     },
     "startup": {
       "today": {
-        "total": 6,
+        "total": 7,
         "subjects": {
-          "KR": 2,
+          "KR": 3,
           "US": 2,
           "DE": 1,
           "GB": 1
@@ -467,10 +467,10 @@
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "KR": 2
+          "KR": 3
         },
         "exposed": {
-          "KR": 2,
+          "KR": 3,
           "US": 2,
           "DE": 1,
           "GB": 1
@@ -480,6 +480,10 @@
           "US"
         ],
         "topSources": [
+          [
+            "bizdata.kr",
+            1
+          ],
           [
             "fluorok.com",
             1
@@ -495,17 +499,13 @@
           [
             "newswire.co.kr",
             1
-          ],
-          [
-            "quaise.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 80,
+        "total": 81,
         "subjects": {
-          "KR": 6,
+          "KR": 7,
           "US": 14,
           "DE": 9,
           "GB": 3,
@@ -526,13 +526,13 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "KR": 5,
+          "KR": 6,
           "CH": 1,
           "DE": 3,
           "JP": 33
         },
         "exposed": {
-          "KR": 6,
+          "KR": 7,
           "US": 14,
           "DE": 9,
           "GB": 3,
@@ -571,7 +571,7 @@
             1
           ],
           [
-            "bmwiventures.com",
+            "bizdata.kr",
             1
           ]
         ]
@@ -600,7 +600,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 6,
+    "admitted": 7,
     "target": 10
   },
   "candidateIdsToday": 108,
@@ -648,6 +648,7 @@
     "intel-inl-marvel-microreactor-20261217",
     "intel-openai-gpt-live-1-2-video-20261218",
     "luxonis-oak-d-s2-poe-af-us",
+    "startup-bizdata-naiad-canada-20261127",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-labincube-lg-mof-20261216",
@@ -684,6 +685,7 @@
     "intel-iea-renewable-capacity-gap-20261218",
     "intel-openai-gpt-live-1-2-video-20261218",
     "luxonis-oak-d-s2-poe-af-us",
+    "startup-bizdata-naiad-canada-20261127",
     "startup-labincube-lg-mof-20261216",
     "startup-quaise-google-obsidian-20261117",
     "startup-sparxity-series-a-compute-20261110"
