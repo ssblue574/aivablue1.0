@@ -21,19 +21,19 @@
     "covered": 0,
     "priceConflicts": 1,
     "targets": 49,
-    "issued": 6,
-    "pending": 3,
+    "issued": 2,
+    "pending": 1,
     "restricted": 2,
-    "pages": 46,
-    "readable": 41,
+    "pages": 48,
+    "readable": 43,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 32,
+    "nativeImages": 34,
     "imageChecked": 10,
     "imageHeaders": 10,
     "salesReview": 0,
-    "nativeFeatures": 26,
-    "nativeSpecs": 22,
+    "nativeFeatures": 28,
+    "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0
   },
@@ -294,19 +294,19 @@
         "covered": 0,
         "priceConflicts": 1,
         "targets": 49,
-        "issued": 6,
-        "pending": 3,
+        "issued": 2,
+        "pending": 1,
         "restricted": 2,
-        "pages": 46,
-        "readable": 41,
+        "pages": 48,
+        "readable": 43,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 32,
+        "nativeImages": 34,
         "imageChecked": 10,
         "imageHeaders": 10,
         "salesReview": 0,
-        "nativeFeatures": 26,
-        "nativeSpecs": 22,
+        "nativeFeatures": 28,
+        "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0
       },
@@ -320,13 +320,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 0,
+        "admitted": 1,
         "visible": 0,
         "waiting": 0,
-        "gap": 10,
+        "gap": 9,
         "balanceGap": {
           "china": 4,
-          "overseas": 6
+          "overseas": 5
         }
       }
     }
@@ -2902,7 +2902,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -3024,7 +3025,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "variant"
+          "event": "variant",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -3040,7 +3042,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/042/025.htm",
+          "articleDate": "2026-12-15",
+          "event": null,
+          "prices": [
+            {
+              "value": 2999,
+              "currency": "CNY",
+              "basis": "零售价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -5373,6 +5388,24 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/042/144.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "1.73英寸",
+          "10毫米"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
       "day": "2026-12-20",
       "attempts": 1,
@@ -5565,6 +5598,35 @@
           "type": "厂商预售",
           "on": null
         }
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/042/025.htm",
+      "day": "2026-12-20",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "极米记得 AI 眼镜 MemoMind One 中框版本发售:无摄像头设计,2999 元 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "16小时",
+          "46.6g",
+          "48.5g",
+          "30分钟",
+          "12小时",
+          "30小时"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ff619bf-cddb-45cd-ad3b-790f381d9305.png",
+        "reportedPrices": [
+          {
+            "value": 2999,
+            "currency": "CNY",
+            "basis": "零售价"
+          }
+        ]
       }
     },
     {

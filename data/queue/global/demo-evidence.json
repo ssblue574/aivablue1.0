@@ -1,11 +1,11 @@
 {
   "day": "2026-12-20",
   "searched": 120,
-  "examined": 21,
-  "apiCalls": 15,
-  "readme": 21,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1378,12 +1378,6 @@
       "day": "2026-12-20"
     },
     {
-      "name": "Jihoo125/skydive",
-      "updated": "2026-12-20T00:46:10Z",
-      "day": "2026-12-20",
-      "retryAt": 1797754069019
-    },
-    {
       "name": "MT-IS-REAL/dragon-vision",
       "updated": "2026-12-18T11:32:34Z",
       "day": "2026-12-20",
@@ -1417,6 +1411,12 @@
       "updated": "2026-12-19T11:59:32Z",
       "day": "2026-12-20",
       "retryAt": 1797754069019
+    },
+    {
+      "name": "Jihoo125/skydive",
+      "updated": "2026-12-20T03:03:05Z",
+      "day": "2026-12-20",
+      "retryAt": 1797757438267
     }
   ],
   "searches": [
@@ -1424,16 +1424,16 @@
       "date": "created",
       "term": "\"demo.mp4\" in:readme",
       "returned": 60,
-      "eligible": 50
+      "eligible": 41
     },
     {
       "date": "created",
       "term": "\"demo.html\" in:readme",
       "returned": 60,
-      "eligible": 57
+      "eligible": 48
     }
   ],
-  "releases": 6,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
