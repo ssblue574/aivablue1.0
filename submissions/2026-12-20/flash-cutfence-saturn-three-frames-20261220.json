@@ -1,0 +1,29 @@
+{
+  "id": "flash-cutfence-saturn-three-frames-20261220",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "CutFence v0.4.0 软件发布与土星画面逐帧对比交互演示",
+  "occurredAt": "2026-12-20",
+  "source": "HesmII · CutFence",
+  "sourceUrl": "https://github.com/HesmII/CutFence/releases/tag/v0.4.0",
+  "eventSourceUrl": "https://github.com/HesmII/CutFence/releases/tag/v0.4.0",
+  "verifiedSources": [
+    "https://github.com/HesmII/CutFence/releases/tag/v0.4.0",
+    "https://raw.githubusercontent.com/HesmII/CutFence/5c835104a3bd01d230051e0c0592f5a27d54af16/README.md",
+    "https://raw.githubusercontent.com/HesmII/CutFence/5c835104a3bd01d230051e0c0592f5a27d54af16/docs/assets/README.md",
+    "https://raw.githubusercontent.com/HesmII/CutFence/5c835104a3bd01d230051e0c0592f5a27d54af16/showcase/README.md",
+    "https://raw.githubusercontent.com/HesmII/CutFence/5c835104a3bd01d230051e0c0592f5a27d54af16/showcase/result.json",
+    "https://raw.githubusercontent.com/HesmII/CutFence/5c835104a3bd01d230051e0c0592f5a27d54af16/docs/guide.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/HesmII/CutFence/5c835104a3bd01d230051e0c0592f5a27d54af16/docs/assets/cover.png",
+  "imageCredit": "© 2026 CutFence contributors，CutFence 项目原创土星演示封面，采用较早的相机角度，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/HesmII/CutFence/5c835104a3bd01d230051e0c0592f5a27d54af16/LICENSE",
+  "title": "CutFence 公开演示逐帧审片，找出只闪了三帧的粉色轮廓",
+  "lead": "北京时间 12 月 20 日，开发者 HesmII 发布开源软件 CutFence v0.4.0，用一段合成的土星画面演示怎样在修改标题后，检查画面其他位置有没有跟着变。",
+  "content": "演示者给标题加了一条薄荷绿色下划线，又故意让土星边缘闪过一圈粉色。两处变化同时出现，但编辑计划只允许标题下方的指定区域改变。样片每秒 24 帧，共 72 帧。下划线按要求出现了 48 帧，整段视频仍被判为不通过。\n\n从发行页下载交互报告，在浏览器里打开，拖动分隔线就能对照修改前后的土星。切换到差异视图（Difference），可以单独看出那圈多余的轮廓。报告标出了编号 34 至 36 的三帧，合计只有 0.125 秒。编号 34 的一帧变化最明显，涉及 1312 个像素。\n\n查看这份报告无需安装剪辑软件。自行检测需要 Python 3.10 或更高版本、FFmpeg 6 或更高版本及 ffprobe。两段画面要逐帧对齐，并采用标准动态范围。有损转码也可能改变像素，工具无法判断台词和字幕的意思是否相符。",
+  "insight": "审片时可以先把允许修改的区域和出现时段写清楚。这样，剪辑师既能确认下划线确实加上了，也能把复查范围缩到土星边缘闪动的三帧。"
+}
