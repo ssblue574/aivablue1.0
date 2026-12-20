@@ -1,0 +1,95 @@
+{
+  "id": "classic-khodad-mesh-20011004",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "直径 45 米的射电望远镜，为什么能用一张透风的网？",
+  "gist": "印度科达德的三十面天线把金属网绷成抛物面。网眼从里向外分了三档，最外圈每边足有两厘米。",
+  "source": "印度国家射电天体物理中心、印度时报、印度快报",
+  "sourceUrl": "https://www.ncra.tifr.res.in/gmrt/aboutgmrt/specification",
+  "verifiedSources": [
+    "https://www.ncra.tifr.res.in/gmrt/aboutgmrt/specification",
+    "https://www.gmrt.ncra.tifr.res.in/doc/WEBLF/LFRA/node163.html",
+    "https://conf1.ncra.tifr.res.in/event/8/",
+    "https://timesofindia.indiatimes.com/city/pune/gmrt-dedicated-to-scientific-community/articleshow/739481779.cms",
+    "https://indianexpress.com/article/cities/pune/one-petabyte-data-pune-now-home-to-indias-largest-astronomical-archives-6294719/"
+  ],
+  "occurredAt": "2001-10-04",
+  "category": "射电天文",
+  "risk": "日期为向全球天文界正式开放的仪式日期。网孔尺寸按反射面面积分区，非等半径分区。",
+  "gap": "封面为 2017 年实拍的阵列单天线。风速为设计参数，未作为现场实测值。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/GMRT_Khodad_largest_radio_telesopes_on_the_Earth.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:GMRT_Khodad_largest_radio_telesopes_on_the_Earth.jpg",
+  "imageCredit": "Vishvaradhya，GMRT Khodad largest radio telesopes on the Earth，2017 年 3 月 1 日，Wikimedia Commons，CC BY-SA 4.0，封面转码沿用原许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:GMRT_Khodad_largest_radio_telesopes_on_the_Earth.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "印度科达德 · 巨型米波射电望远镜",
+    "opening": "风一吹，撑开一把伞就比提着一只网兜费劲。要让直径几十米的天线在风里稳稳指向一颗星，能不能也把伞面换成网？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "三十面大锅都得转得动",
+        "body": "2001 年 10 月 4 日，印度科达德举行仪式，向天文界正式开放巨型米波射电望远镜。整个阵列有三十面天线，每面直径 45 米。这样大的反射面既要由支架托住，还得转动起来跟踪天体。每面天线少背一点重量，三十套支撑机构都能受益。",
+        "facts": [
+          {
+            "label": "天线数量",
+            "value": "30 面"
+          },
+          {
+            "label": "单面直径",
+            "value": "45 米"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "光能漏过去，电波却能反射",
+        "body": "站在金属网后面能看见天光，因为网眼远大于可见光的波长。换成波长一米的无线电波，哪怕两厘米宽的孔也只有波长的五十分之一。对这样的长波，导电的网面仍能起到反射作用。工程师把网片固定到索桁架上，调节连接线的张力，让网面弯成抛物面。",
+        "facts": [
+          {
+            "label": "反射面材料",
+            "value": "金属网片"
+          },
+          {
+            "label": "成形方法",
+            "value": "调节连接线张力"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "从中心到边缘，网眼逐渐变大",
+        "body": "天线的反射面按面积分成三份。最内侧用边长 10 毫米的方孔，中间那一带放宽到 15 毫米，外圈再放宽到 20 毫米。网面能让风穿过去，减轻风对天线的推力，却不能消除风的影响。设计表给出的正常工作风速上限为每小时 40 公里。",
+        "facts": [
+          {
+            "label": "内区网孔",
+            "value": "10 毫米见方"
+          },
+          {
+            "label": "外区网孔",
+            "value": "20 毫米见方"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "网孔也给使用范围划了界",
+        "body": "如果接收的波长越来越短，网眼相对波长就会越来越大，不能指望用同一张网替代光学望远镜的镜面。这套专门接收无线电波的设备留下了另一种可反复使用的东西。到 2020 年，浦那保存的观测数据已约有一拍字节，研究团队还做了专门的处理系统，方便重新提取旧观测。",
+        "facts": [
+          {
+            "label": "资料保存地",
+            "value": "印度浦那"
+          },
+          {
+            "label": "2020 年报道的档案量",
+            "value": "约 1 PB"
+          }
+        ]
+      }
+    ]
+  }
+}
