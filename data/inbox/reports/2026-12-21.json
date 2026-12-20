@@ -22,17 +22,17 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 9,
+      "pendingRelease": 10,
       "openTopics": 0,
       "nextDayDrafts": 1,
       "reserveGap": 9,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -90,8 +90,7 @@
   },
   "priority": [
     "product",
-    "flash",
-    "intel"
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -119,7 +118,7 @@
   "publication": {
     "nextCheck": "2026-12-21T09:00:00+08:00",
     "threshold": 10,
-    "pending": 35,
+    "pending": 36,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -128,8 +127,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 35,
-  "totalAdmitted": 24,
+  "uniqueAdmitted": 36,
+  "totalAdmitted": 25,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -147,7 +146,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 9,
+      "admitted": 10,
       "waiting": 0,
       "reference": 10
     },
@@ -322,21 +321,21 @@
     },
     "intel": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 2,
           "BR": 1,
-          "CN": 1,
           "ES": 1,
           "HK": 1,
           "KR": 1,
           "NZ": 1
         },
         "exposed": {
+          "CN": 2,
           "BR": 1,
-          "CN": 1,
           "ES": 1,
           "HK": 1,
           "KR": 1,
@@ -367,13 +366,13 @@
         ]
       },
       "lastSevenDays": {
-        "total": 95,
+        "total": 96,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 8,
           "BR": 3,
-          "CN": 7,
           "ES": 1,
           "HK": 2,
           "KR": 2,
@@ -390,8 +389,8 @@
           "MY": 1
         },
         "exposed": {
+          "CN": 8,
           "BR": 3,
-          "CN": 7,
           "ES": 1,
           "HK": 2,
           "KR": 2,
@@ -424,11 +423,11 @@
             4
           ],
           [
-            "gov.br",
-            3
+            "news.cn",
+            4
           ],
           [
-            "gov.uk",
+            "gov.br",
             3
           ]
         ]
@@ -632,6 +631,7 @@
     "classic-westminster-penny-18590531",
     "intel-brazil-br230-cabedelo-20261218",
     "intel-changjiu-rail-dynamic-tests-20261218",
+    "intel-china-yaogan-50-05-20261219",
     "intel-desi-1917-heavy-elements-20261218",
     "intel-glenn-quarc-air-ground-20261218",
     "intel-google-vids-regional-voices-20261218",
@@ -670,6 +670,7 @@
     "classic-westminster-penny-18590531",
     "intel-brazil-br230-cabedelo-20261218",
     "intel-changjiu-rail-dynamic-tests-20261218",
+    "intel-china-yaogan-50-05-20261219",
     "intel-desi-1917-heavy-elements-20261218",
     "intel-glenn-quarc-air-ground-20261218",
     "intel-google-vids-regional-voices-20261218",
