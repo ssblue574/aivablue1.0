@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
+      "admitted": 8,
+      "gap": 2,
       "waiting": 1,
       "stalled": 1,
       "visible": 3,
-      "pendingRelease": 4,
+      "pendingRelease": 5,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 3,
+      "writeNow": 2,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -125,7 +125,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 17,
+    "pending": 18,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -134,7 +134,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 30,
+  "uniqueAdmitted": 31,
   "totalAdmitted": 21,
   "lines": {
     "科技": {
@@ -457,8 +457,9 @@
     },
     "startup": {
       "today": {
-        "total": 7,
+        "total": 8,
         "subjects": {
+          "ES": 1,
           "KR": 3,
           "US": 2,
           "DE": 1,
@@ -470,6 +471,7 @@
           "KR": 3
         },
         "exposed": {
+          "ES": 1,
           "KR": 3,
           "US": 2,
           "DE": 1,
@@ -503,8 +505,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 81,
+        "total": 82,
         "subjects": {
+          "ES": 2,
           "KR": 7,
           "US": 14,
           "DE": 9,
@@ -517,7 +520,6 @@
           "SG": 1,
           "JP": 34,
           "NZ": 1,
-          "ES": 1,
           "AE": 1,
           "AU": 1,
           "NL": 1,
@@ -532,6 +534,7 @@
           "JP": 33
         },
         "exposed": {
+          "ES": 2,
           "KR": 7,
           "US": 14,
           "DE": 9,
@@ -544,7 +547,6 @@
           "SG": 1,
           "JP": 35,
           "NZ": 1,
-          "ES": 1,
           "AE": 1,
           "AU": 1,
           "NL": 1,
@@ -600,7 +602,7 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 7,
+    "admitted": 8,
     "target": 10
   },
   "candidateIdsToday": 108,
@@ -654,7 +656,8 @@
     "startup-labincube-lg-mof-20261216",
     "startup-onest-aqua-scan-sonar-20261211",
     "startup-quaise-google-obsidian-20261117",
-    "startup-sparxity-series-a-compute-20261110"
+    "startup-sparxity-series-a-compute-20261110",
+    "startup-xoople-multiverse-earth-20261217"
   ],
   "liveIds": [
     "classic-clay-street-cable-grip-18730901",
@@ -688,7 +691,8 @@
     "startup-bizdata-naiad-canada-20261127",
     "startup-labincube-lg-mof-20261216",
     "startup-quaise-google-obsidian-20261117",
-    "startup-sparxity-series-a-compute-20261110"
+    "startup-sparxity-series-a-compute-20261110",
+    "startup-xoople-multiverse-earth-20261217"
   ],
   "waitingIds": [
     "intel-east-anglia-three-hvdc-20261215",

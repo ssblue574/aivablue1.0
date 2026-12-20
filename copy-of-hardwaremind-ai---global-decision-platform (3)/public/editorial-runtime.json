@@ -21166,6 +21166,51 @@
   ],
   "articles": [
     {
+      "id": "startup-xoople-multiverse-earth-20261217",
+      "channel": "startup",
+      "occurredAt": "2026-12-17",
+      "displayDate": "2026-12-17",
+      "line": "资讯",
+      "source": "Xoople、Multiverse Computing、Tecnología Today、TechCrunch",
+      "sourceUrl": "https://www.xoople.com/resources/xoople-and-multiverse-computing-announce-strategic-partnership-to-advance-ai-powered-earth-intelligence/",
+      "locales": {
+        "zh": {
+          "title": "西班牙 Xoople 联手模型压缩团队，研究如何让 AI 读懂连续卫星观测",
+          "lead": "同一块农田在不同日期的影像，怎样才能变成可反复查询的变化记录？12月17日，Xoople 和 Multiverse Computing 宣布合作，将地表观测数据接入模型，并研究如何降低运行成本。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "卫星拍到一片积水，农业保险公司还需要知道它落在哪些地块、持续了几天，以及下一次观测时水面有没有退去。把多次观测按地点和时间组织起来，才能让理赔人员把影像与保单、报案日期联系起来。这是理解西班牙初创公司 Xoople 新合作的一种方式。两家公司把保险和农业都列入了探索范围，目前没有公布保险公司的采购合同。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月17日，Xoople 在马德里宣布与另一家西班牙企业 Multiverse Computing 达成战略合作。前者负责提供持续更新、按统一结构组织的地球观测数据，后者擅长压缩模型和优化计算。双方将研究如何把观测数据接入模型，联合开发应用，先从企业和公共部门筛选值得投入的具体任务。能源、基础设施和供应链也在候选领域之列。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Xoople 成立于2019年，办公地点位于马德里自治区特雷斯坎托斯市。据科技媒体 TechCrunch 对公司联合创始人法布里齐奥·皮龙迪尼的采访，团队早期利用政府卫星采集的数据搭建技术系统，同时与云服务商对接。公司此前已完成由 Nazca Capital 领投的1.3亿美元 B 轮融资。那笔钱对应公司此前的融资，本次合作没有披露交易金额。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "模型压缩的收益需要放到具体任务中衡量。仍以农田积水为例，如果把同一片区域连续多天的观测交给两个版本的模型，可以同时比较计算开销、漏掉的小面积积水和误报次数。双方此次公布的是合作分工，还没有给出同一数据集上压缩前后的对照结果，也未公布首个部署地点。"
+            }
+          ],
+          "insight": "国内农业服务团队可以先拿有巡田记录的地块做验证，把卫星没有及时观测到的变化和模型看漏的变化分开统计。前者需要补充数据，后者才适合通过调整模型解决。"
+        }
+      },
+      "image": "/images/cards/startup-xoople-multiverse-earth-20261217.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/12/3717472907_20261218173709_8426256468.jpg",
+      "imageCredit": "Xoople 提供，韩国 Newswire 分发。图为 Xoople 与 Multiverse Computing 双方代表合影。",
+      "imageLicenseUrl": "https://www.newswire.co.kr/?od=302",
+      "founded": "2019 年",
+      "location": "西班牙特雷斯坎托斯市（马德里自治区）",
+      "customerType": "面向农业、能源、保险及公共部门的地球观测数据用户，联合项目尚未披露付费客户",
+      "stage": "B 轮，已达成联合研发合作",
+      "gap": "联合方案的客户名单、部署时间和实测成本未公布。",
+      "admittedOn": "2026-12-20"
+    },
+    {
       "id": "startup-bizdata-naiad-canada-20261127",
       "channel": "startup",
       "occurredAt": "2026-11-27",
