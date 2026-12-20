@@ -1,0 +1,36 @@
+{
+  "id": "startup-jamie-kombucha-speakers-20261124",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2022 年 9 月",
+  "location": "德国柏林市（团队运营地，运营主体登记在勒斯拉特）",
+  "customerType": "投资机构、企业管理团队及语音应用开发者，已有客户包括私募股权机构 Draycott",
+  "stage": "会议记录软件已商用，发言人识别模型已开放开发接口",
+  "occurredAt": "2026-11-24",
+  "title": "德国 Jamie 向开发者开放发言人识别模型，会议进行中就能区分谁在说话",
+  "lead": "会议纪要把一句承诺记到另一个人名下，跟进任务也会跟着分错。Jamie 已把 Kombucha-1 用于自家应用的全部会议，并允许其他软件接入这项能力。",
+  "content": "“我来跟客户确认”只有七个字。会议记录即使一字不差，标错发言人，第二天仍可能有人白等回复。柏林创业团队 Jamie 试图在录音转成文字的同时，把每段话归到对应的说话人名下。\n\n11 月 24 日，Jamie 宣布向外部开发者开放 Kombucha-1 接口。开发者可以持续传入会议音频，在谈话尚未结束时拿到发言人区分结果。对已经有转写和任务管理功能的软件团队来说，可以单独接入这一步，再把带有发言人标记的文字交给后续工具处理。\n\n团队在 2022 年 9 月创立 Jamie，次年在柏林推出会议平台。在公司公开的客户案例中，私募股权机构 Draycott 用它整理项目储备、尽职调查和投后管理会议。该机构提到，线上会议和面对面交谈都需要分清发言者，部分讨论还使用葡萄牙语。案例描述的是整套软件的使用情况，没有单独测量新模型带来的变化。\n\nJamie 公布的测试包含 237 场真实会议，共计 121 小时录音。公司先对每位发言者计算被错误归属的词所占比例，在每场会议内取平均，再对各场结果取平均。按这个算法，Kombucha-1 的错配率为 4.1%，在至少三人发言的会议中为 4.8%。瑞士科技媒体 PCtipp 在报道中注明数据来自厂商测试。这个数值衡量的是词被分给了谁，不能用来推算一份纪要中有多少行动项分配正确。",
+  "insight": "采购会议助手时，可以单列一组多人插话、临时改派任务的中文录音，让参会者核对最后的责任人。这个结果比整场转写的平均分更接近日常协作成本。",
+  "gap": "未见按中文口音、重叠发言时长分组的独立测试，也未披露接口付费客户数。",
+  "source": "Jamie、PCtipp、Startup Insider",
+  "sourceUrl": "https://www.presseportal.de/pm/183991/6397090",
+  "referenceUrls": [
+    "https://www.pctipp.ch/themen/news/berliner-start-up-jamie-bringt-ki-modell-fuer-sprecherzuordnung",
+    "https://www.podcast.de/episode/699549629/meeting-protokolle-durch-ki-wie-jamie-mehrere-millionen-arr-erreicht-benedikt-boeringer-jamie",
+    "https://www.meetjamie.ai/customer-stories/draycott",
+    "https://www.meetjamie.ai/imprint"
+  ],
+  "verifiedSources": [
+    "https://www.presseportal.de/pm/183991/6397090",
+    "https://www.pctipp.ch/themen/news/berliner-start-up-jamie-bringt-ki-modell-fuer-sprecherzuordnung",
+    "https://www.podcast.de/episode/699549629/meeting-protokolle-durch-ki-wie-jamie-mehrere-millionen-arr-erreicht-benedikt-boeringer-jamie",
+    "https://www.meetjamie.ai/customer-stories/draycott",
+    "https://www.meetjamie.ai/imprint"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://www.meetjamie.ai/brand-kit/product-shots/jamie-all-meetings.jpg",
+  "imageCredit": "Jamie 官方品牌素材，桌面应用 All Meetings 会议列表界面截图，依品牌素材页授权用于报道。",
+  "imageLicenseUrl": "https://www.meetjamie.ai/brand"
+}
