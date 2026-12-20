@@ -142,10 +142,20 @@ describe('补充资料与原稿隔离', () => {
         render(<MemoryRouter><ThemeProvider><KeynoteView keynotes={[]} t={() => 'zh-CN'}
             articles={merged.articles} standaloneVideos={merged.standaloneVideos} /></ThemeProvider></MemoryRouter>);
         expect(screen.getByText('独立发布')).toBeTruthy();
+        expect(document.querySelector('video,iframe')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: '播放 独立发布' }));
+        expect(screen.getByText('暂无站内视频')).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: '关闭播放器' }));
+        fireEvent.click(screen.getByRole('button', { name: '播放 示例发布会' }));
         expect(screen.getByText('阅读快讯').getAttribute('href')).toBe('/news/news');
         expect(screen.queryByText(/前往原站观看/)).toBeNull();
-        expect(screen.getByText('暂无站内视频')).toBeTruthy();
         expect(document.querySelector('video')?.src).toBe(video.url);
+        fireEvent.click(screen.getByRole('button', { name: '关闭播放器' }));
+        expect(document.querySelector('video,iframe,dialog')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: '视频' }));
+        expect(document.querySelector('details')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: '图文' }));
+        expect(screen.queryByText('独立发布')).toBeNull();
         expect(document.querySelector('details a')?.getAttribute('href')).toBe('/news/old');
         expect(document.querySelector('details')?.open).toBe(false);
     });

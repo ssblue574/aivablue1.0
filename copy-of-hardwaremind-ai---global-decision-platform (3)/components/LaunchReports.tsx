@@ -1,18 +1,39 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { RuntimeArticle, StandaloneVideo } from '../data/editorialRuntime';
 import { beijingDate, isWebLink, recordedDate, validStandalone } from '../data/editorialSupplements';
 import { launchVideoFor } from '../data/launchMedia';
-import { LaunchVideo } from './LaunchVideo';
+import { dateLabel, FilmPreview, previewOf, ScreeningDialog, Spotlight, type Screening } from './LaunchLibrary';
+import './LaunchReports.css';
+
+type Filter = 'all' | 'videos' | 'reports';
+
+function Stories({ items, isZh }: { items: RuntimeArticle[]; isZh: boolean }) {
+    return <ul className="launch-rows">{items.map(item => <li key={item.id}>
+        <Link to={'/news/' + encodeURIComponent(item.id)}>
+            <div className="story-text">
+                <time dateTime={item.displayDate}>{dateLabel(item.displayDate, isZh)}</time>
+                <h3>{item.locales.zh.title}</h3>
+            </div>
+            {item.image?.startsWith('/images/') && <img src={item.image} loading="lazy" alt="" />}
+            <ChevronRight size={20} strokeWidth={1.6} aria-hidden="true" />
+        </Link>
+    </li>)}</ul>;
+}
 
 export function LaunchReports({ articles, standaloneVideos, isZh }: {
     articles: RuntimeArticle[]; standaloneVideos: StandaloneVideo[]; isZh: boolean;
 }) {
+    const [filter, setFilter] = useState<Filter>('all');
+    const [playing, setPlaying] = useState<Screening>();
+    const header = useRef<HTMLDivElement>(null);
     const today = beijingDate();
     const start = beijingDate(Date.now() - 6 * 86_400_000);
     const reports = articles.filter(item => item.kind === 'flash' &&
         recordedDate(item.occurredAt, today) && recordedDate(item.displayDate, today))
         .sort((a, b) => b.displayDate.localeCompare(a.displayDate));
-    const videos = new Map<string, { video: StandaloneVideo; article?: RuntimeArticle }>();
+    const videos = new Map<string, Screening>();
     const launches: RuntimeArticle[] = [];
     const archive: RuntimeArticle[] = [];
     for (const item of reports) {
@@ -31,40 +52,49 @@ export function LaunchReports({ articles, standaloneVideos, isZh }: {
         if (validStandalone(video) && !videos.has(video.url)) videos.set(video.url, { video });
     }
     const cards = [...videos.values()].sort((a, b) => b.video.occurredAt.localeCompare(a.video.occurredAt));
-    const reportRows = (items: RuntimeArticle[]) => <ul className="divide-y divide-current/10">
-        {items.map(item => <li key={item.id}>
-            <Link to={'/news/' + encodeURIComponent(item.id)} className="flex items-center gap-4 py-4 hover:underline">
-                {item.image?.startsWith('/images/') && <img className="h-16 w-24 shrink-0 rounded-lg object-cover" loading="lazy" src={item.image} alt="" />}
-                <div><time className="text-xs opacity-75" dateTime={item.displayDate}>{item.displayDate}</time>
-                    <h3 className="mt-1 font-semibold">{item.locales.zh.title}</h3></div>
-            </Link>
-        </li>)}
-    </ul>;
-    return <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
-        {cards.length > 0 && <section aria-label={isZh ? '发布会视频' : 'Launch videos'}>
-            <h2 className="mb-4 text-xl font-bold">{isZh ? '发布会视频' : 'Launch videos'}</h2>
-            <ul className="grid items-start gap-5 md:grid-cols-2">
-                {cards.map(({ video, article }) => <li key={video.url} className="min-w-0 space-y-3 rounded-2xl border border-current/15 p-4">
-                    <h3 className="text-lg font-semibold">{video.title}</h3>
-                    <LaunchVideo video={video} isZh={isZh} poster={article?.image} />
-                    {video.summary && <p className="text-sm leading-relaxed">{video.summary}</p>}
-                    <div className="flex flex-wrap gap-4 text-sm font-medium underline-offset-4">
-                        {article && <Link className="underline" to={'/news/' + encodeURIComponent(article.id)}>{isZh ? '阅读快讯' : 'Read briefing'}</Link>}
-                        {video.sourceUrl !== video.url && <a className="underline" href={video.sourceUrl} target="_blank" rel="noopener noreferrer">
-                            {isZh ? '官方资料' : 'Official source'} ↗
-                        </a>}
-                    </div>
-                </li>)}
-            </ul>
-        </section>}
-        {launches.length > 0 && <section>
-            <h2 className="text-xl font-bold">{isZh ? '近期发布会图文' : 'Recent launch briefings'}</h2>
-            {reportRows(launches)}
-        </section>}
-        {!cards.length && !launches.length && <p>{isZh ? '暂无已核实的发布会视频或近期图文。' : 'No verified event videos or recent launch reports yet.'}</p>}
-        {archive.length > 0 && <details className="border-t border-current/15 pt-4">
-            <summary className="cursor-pointer font-semibold">{isZh ? '历史图文快讯' : 'Briefing archive'} · {archive.length}</summary>
-            {reportRows(archive)}
-        </details>}
+
+    const feature = filter === 'all' ? cards.find(item => previewOf(item, isZh).file === 'astra') : undefined;
+    const rest = cards.filter(item => item !== feature);
+    const visible = filter === 'all' ? rest.slice(0, 6) : rest;
+    const filters: [Filter, string][] = [
+        ['all', isZh ? '全部' : 'All'], ['videos', isZh ? '视频' : 'Videos'], ['reports', isZh ? '图文' : 'Stories'],
+    ];
+    return <div className="launch-library">
+        <div className="launch-wrap">
+            <div className="launch-header" ref={header}>
+                <h1>{isZh ? '发布快讯' : 'Launch news'}</h1>
+                <div className="launch-filter" role="group" aria-label={isZh ? '内容类型' : 'Content type'}>
+                    {filters.map(([value, text]) => <button type="button" key={value}
+                        aria-pressed={filter === value} onClick={() => setFilter(value)}>{text}</button>)}
+                </div>
+            </div>
+            {feature && <Spotlight item={feature} isZh={isZh} onPlay={() => setPlaying(feature)} />}
+            {filter !== 'reports' && visible.length > 0 && <section className="launch-section" aria-labelledby="launch-videos">
+                <div className="launch-section-heading">
+                    <h2 id="launch-videos">{filter === 'all' ? (isZh ? '最新视频' : 'Latest videos') : (isZh ? '全部视频' : 'All videos')}</h2>
+                    {visible.length < rest.length && <button type="button" onClick={() => {
+                        setFilter('videos');
+                        header.current?.querySelectorAll('button')[1].focus({ preventScroll: true });
+                        header.current?.scrollIntoView({ block: 'start' });
+                    }}>{isZh ? '查看全部视频' : 'All videos'}<ChevronRight size={16} /></button>}
+                </div>
+                <ul className="launch-grid">
+                    {visible.map(item => <FilmPreview key={item.video.url} item={item} isZh={isZh} onPlay={() => setPlaying(item)} />)}
+                </ul>
+            </section>}
+            {filter === 'videos' && !cards.length && <p>{isZh ? '暂无发布会视频' : 'No launch videos available.'}</p>}
+            {filter !== 'videos' && <>
+                {launches.length > 0 && <section className="launch-section">
+                    <div className="launch-section-heading"><h2>{isZh ? '近期图文' : 'Recent briefings'}</h2></div>
+                    <Stories items={launches} isZh={isZh} />
+                </section>}
+                {!launches.length && (!cards.length || filter === 'reports') && <p>{isZh ? '暂无近期图文快讯' : 'No recent stories.'}</p>}
+                {archive.length > 0 && <details className="launch-archive">
+                    <summary>{isZh ? '历史图文快讯' : 'Briefing archive'}<span>{archive.length}</span><ChevronDown size={22} /></summary>
+                    <Stories items={archive} isZh={isZh} />
+                </details>}
+            </>}
+        </div>
+        {playing && <ScreeningDialog item={playing} isZh={isZh} onClose={() => setPlaying(undefined)} />}
     </div>;
 }

@@ -4,6 +4,7 @@ import type { LaunchVideo as Video } from '../data/editorialRuntime';
 import { validVideo } from '../data/editorialSupplements';
 import { launchClips, launchFrames, launchStreams } from '../data/launchMedia';
 import { LaunchStream } from './LaunchStream';
+import './LaunchVideo.css';
 
 // Never frame a supplied URL directly. Only known player URLs built from a validated ID.
 function playerUrl(url: URL) {
@@ -22,17 +23,17 @@ function playerUrl(url: URL) {
     if (host === 'vimeo.com' && /^\d+$/.test(kind)) return 'https://player.vimeo.com/video/' + kind + '?autoplay=1';
 }
 
-type Props = { video: Video; poster?: string; isZh?: boolean };
+type Props = { video: Video; poster?: string; isZh?: boolean; startPlaying?: boolean };
 const media = '/videos/launch/';
 
 export function LaunchVideo(props: Props) {
     return validVideo(props.video) ? <Player key={props.video.url} {...props} /> : null;
 }
 
-function Player({ video, poster, isZh = true }: Props) {
+function Player({ video, poster, isZh = true, startPlaying = false }: Props) {
     const native = useRef<HTMLVideoElement>(null);
     const [selected, setSelected] = useState(0);
-    const [requested, setRequested] = useState(false);
+    const [requested, setRequested] = useState(startPlaying);
     const [failed, setFailed] = useState(false);
     const onFailure = useCallback(() => setFailed(true), []);
     const clips = launchClips.get(video.url);
@@ -51,7 +52,7 @@ function Player({ video, poster, isZh = true }: Props) {
         setRequested(true);
     }
 
-    return <div className="space-y-3" data-launch-video="">
+    return <div className="launch-player" data-launch-video="">
         {failed ? <div className="grid aspect-video place-content-center justify-items-center gap-3 rounded-xl bg-zinc-900 text-white">
             <p role="alert" className="text-sm">{isZh ? '视频暂时无法加载' : 'Video could not load'}</p>
             <button type="button" onClick={() => { setRequested(true); setFailed(false); }}
@@ -86,7 +87,7 @@ function Player({ video, poster, isZh = true }: Props) {
             </span>
         </button> : <p className="text-sm">{isZh ? '暂无站内视频' : 'Video not available here yet'}</p>}
         {clips && clips.length > 1 && <div role="group" aria-label={isZh ? '选择片段' : 'Select clip'}
-            className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            className="launch-chapters">
             {clips.map((item, index) => <button key={item.file} type="button" aria-pressed={index === selected}
                 onClick={() => {
                     setFailed(false);
@@ -94,17 +95,17 @@ function Player({ video, poster, isZh = true }: Props) {
                     setSelected(index);
                     setRequested(true);
                 }}
-                className={'ml-0 flex min-w-0 items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left text-sm ' +
-                    (index === selected ? 'border-orange-500 bg-orange-500/10 font-semibold' : 'border-current/15 hover:border-orange-500/60')}>
+                className="launch-chapter">
+                <span className="launch-chapter-no">{index === selected ? <Play size={12} fill="currentColor" aria-hidden="true" /> : String(index + 1).padStart(2, '0')}</span>
                 <span>{isZh ? item.zh : item.en}</span>
-                <span className="text-xs tabular-nums opacity-75">{item.duration}</span>
+                <span className="launch-time">{item.duration}</span>
             </button>)}
         </div>}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div className="launch-byline">
             <span>{video.source} · <time dateTime={video.occurredAt}>{video.occurredAt}</time></span>
-            {clip && <a className="inline-flex items-center gap-1 px-0 font-medium underline underline-offset-4"
+            {clip && <a className="launch-save"
                 href={file} download={clip.file + '.mp4'}>
-                <Download size={14} aria-hidden="true" />{isZh ? '下载视频' : 'Download video'}
+                <Download size={16} aria-hidden="true" />{isZh ? '下载视频' : 'Download video'}
             </a>}
         </div>
     </div>;
