@@ -73,16 +73,16 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 0,
       "stalled": 0,
       "visible": 6,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 14,
       "nextDayDrafts": 1,
       "reserveGap": 9,
-      "writeNow": 2,
+      "writeNow": 1,
       "met": false,
       "rehearsed": 1,
       "verifiedReserveGap": 9
@@ -120,8 +120,8 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 9,
-    "needed": 1,
+    "pending": 10,
+    "needed": 0,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -129,8 +129,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 22,
-  "totalAdmitted": 14,
+  "uniqueAdmitted": 23,
+  "totalAdmitted": 15,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -153,7 +153,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 8,
+      "admitted": 9,
       "waiting": 0,
       "reference": 10
     }
@@ -615,6 +615,7 @@
     "classic-clay-street-cable-grip-18730901",
     "classic-dfh1-reflective-skirt-19700424",
     "classic-luoyang-crawler-19580720",
+    "classic-mmu-freeflight-19840207",
     "classic-nanjing-caisson-19681229",
     "classic-nikon-f-motor-drive-1959",
     "classic-qiantang-tidal-girder-19370926",
@@ -651,6 +652,7 @@
     "startup-onest-aqua-scan-sonar-20261211"
   ],
   "awaitingReleaseIds": [
+    "classic-mmu-freeflight-19840207",
     "classic-nanjing-caisson-19681229",
     "classic-woolwich-sector-1982",
     "flash-vibelint-polyglot-dashboard-20261219",
