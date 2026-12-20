@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-20",
   "summary": {
-    "total": 655,
-    "uniqueIds": 635,
-    "withGaps": 337,
+    "total": 656,
+    "uniqueIds": 636,
+    "withGaps": 338,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 29,
+      "video": 30,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -98,6 +98,17 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 52,
+      "withGaps": 35,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 30,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 148,
       "withGaps": 51,
@@ -110,17 +121,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 51,
-      "withGaps": 34,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 29,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -4353,6 +4353,14 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-vibelint-polyglot-dashboard-20261219",
+      "channel": "flash",
+      "title": "VibeLint 公开演示离线代码审查，点开图表查找重复函数",
+      "missing": [
+        "video"
       ]
     },
     {

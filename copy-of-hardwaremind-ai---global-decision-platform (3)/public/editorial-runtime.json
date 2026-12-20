@@ -20637,6 +20637,52 @@
   ],
   "articles": [
     {
+      "id": "flash-vibelint-polyglot-dashboard-20261219",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-19",
+      "displayDate": "2026-12-19",
+      "line": "资讯",
+      "source": "zyron-orion · VibeLint",
+      "sourceUrl": "https://github.com/zyron-orion/VibeLint/releases/tag/v0.2.0",
+      "locales": {
+        "zh": {
+          "title": "VibeLint 公开演示离线代码审查，点开图表查找重复函数",
+          "lead": "北京时间 12 月 19 日，VibeLint 开发团队发布开源软件 v0.2.0，首次提供可离线操作的多语言扫描报告。读者不用安装分析工具，就能跟着示例复查 Python、Go 和 Java 项目里的重复代码。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "从发行页下载 vibelint-demo.html，用浏览器打开，报告列出 12 条待查记录，其中 9 条标为中等、3 条标为低。点击图表可以缩小范围。示例中，标记为 DUP001 的三条记录分别来自 Go、Java 和 Python 项目。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按斜杠键搜索 legacyTotal，展开对应的 Java 记录，可以看到两个同名函数分别位于 DupOne.java 和 DupTwo.java。工具把它们列在一起，是因为代码结构相似。要决定能否共用一份实现，还得比较输入、边界情况和出错时的处理方式。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "报告支持在英语和波斯语之间切换，切换时保留筛选条件和展开的详情。打印时只包含筛选后的记录，另存为 JSON 则会导出整份报告。要检查自己的项目，需另行运行本地扫描程序。报告会保留文件路径和分析依据，分享前应检查其中的项目资料。"
+            }
+          ],
+          "insight": "复查代码时，最容易把“结构相似”误读成“可以合并”。把两处函数的位置同时列出来，开发者就能逐项核对它们在异常输入下是否仍有相同表现。"
+        }
+      },
+      "image": "/images/cards/flash-vibelint-polyglot-dashboard-20261219.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/zyron-orion/VibeLint/3ccb74b4ba9e53dba54c3806900cb8cbd64f93ec/docs/dashboard.png",
+      "imageCredit": "© 2026 VibeLint contributors，VibeLint v0.2.0 多语言扫描报告界面截图，MIT 许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/zyron-orion/VibeLint/3ccb74b4ba9e53dba54c3806900cb8cbd64f93ec/LICENSE",
+      "launch": true,
+      "eventName": "VibeLint v0.2.0 软件发布与多语言代码审查报告交互演示",
+      "eventSourceUrl": "https://github.com/zyron-orion/VibeLint/releases/tag/v0.2.0",
+      "verifiedSources": [
+        "https://github.com/zyron-orion/VibeLint/releases/tag/v0.2.0",
+        "https://raw.githubusercontent.com/zyron-orion/VibeLint/3ccb74b4ba9e53dba54c3806900cb8cbd64f93ec/README.md",
+        "https://raw.githubusercontent.com/zyron-orion/VibeLint/3ccb74b4ba9e53dba54c3806900cb8cbd64f93ec/docs/examples/scan-polyglot.html",
+        "https://raw.githubusercontent.com/zyron-orion/VibeLint/3ccb74b4ba9e53dba54c3806900cb8cbd64f93ec/docs/accuracy.md"
+      ],
+      "admittedOn": "2026-12-20"
+    },
+    {
       "id": "intel-eskom-availability-recovery-20261218",
       "channel": "intel",
       "kind": "headline",

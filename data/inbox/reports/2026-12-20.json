@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 1,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 4,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -121,8 +121,8 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 3,
+    "needed": 7,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -130,7 +130,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 15,
+  "uniqueAdmitted": 16,
   "totalAdmitted": 11,
   "lines": {
     "科技": {
@@ -245,7 +245,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 337,
+    "withGaps": 338,
     "core": 295,
     "applied": 2,
     "review": 157,
@@ -555,7 +555,7 @@
     }
   },
   "flash": {
-    "admitted": 1,
+    "admitted": 2,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -596,6 +596,7 @@
     "classic-qiantang-tidal-girder-19370926",
     "classic-qinglongqiao-switchback-1909",
     "flash-releaselens-command-panel-20261219",
+    "flash-vibelint-polyglot-dashboard-20261219",
     "intel-coffs-harbour-bypass-20261217",
     "intel-eskom-availability-recovery-20261218",
     "intel-gemini-helium-token-cost-20261218",
@@ -621,6 +622,7 @@
     "startup-onest-aqua-scan-sonar-20261211"
   ],
   "awaitingReleaseIds": [
+    "flash-vibelint-polyglot-dashboard-20261219",
     "intel-eskom-availability-recovery-20261218",
     "intel-openai-gpt-live-1-2-video-20261218"
   ],
