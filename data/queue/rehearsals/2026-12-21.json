@@ -6,12 +6,12 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 1,
-      "passed": 1
+      "eligible": 5,
+      "passed": 5
     },
     "startup": {
-      "eligible": 1,
-      "passed": 0
+      "eligible": 3,
+      "passed": 3
     },
     "flash": {
       "eligible": 0,
@@ -19,17 +19,23 @@
     },
     "classic": {
       "eligible": 10,
-      "passed": 10
+      "passed": 9
     }
   },
   "hashes": {
     "classic-apollo8-sivb-restart-19681221": "f2112362773f2818a4d6fbdc197a46cadc8c2e1dd9d7266e4d6774b8ab68018f",
+    "intel-changjiu-rail-dynamic-tests-20261218": "72879aa909f2557c5e62ffa8840ae34ea0fcba01d8ca5428e5cc8714d8a59e44",
+    "startup-aisp-wasabi-scout-20261127": "8034c9b725b7c74bbe2852fd9c02864feced2aa61a724e2f1e1db8fc2efe4358",
+    "classic-beijing-etfe-20080128": "8bb2f38cf237f36cff9f86cfaa30b44cd38c45bb394c5a87ffcab36379be9da0",
+    "intel-desi-1917-heavy-elements-20261218": "483739af8678e545c56c512ba587ba149d9633c220c726466e61cb5cfeaf9290",
+    "startup-plan4better-eit-goat-20261202": "9303ac304fda520b107af2cc390d202e3fe25daab75f4adaaec66c7f4323a7dc",
+    "classic-bernina-rotor-1910": "1b58bb4f9e1f500d3daed8236aa3fdd28305ebf7f5d30426bba8ff40deaf01c8",
     "intel-google-vids-regional-voices-20261218": "4d4a8151a03879d6b668cbe52b69d38d7f002615549078812e362f404ae6a25c",
     "startup-pointsolution-deus-buffer-20261112": "fba3d01edf247ff2cf6616d88b3d01536bde3cc697f3c90ea36120cc36d95f23",
-    "classic-beijing-etfe-20080128": "8bb2f38cf237f36cff9f86cfaa30b44cd38c45bb394c5a87ffcab36379be9da0",
-    "classic-bernina-rotor-1910": "1b58bb4f9e1f500d3daed8236aa3fdd28305ebf7f5d30426bba8ff40deaf01c8",
     "classic-chippenham-cyclone-1993": "e43cb108e29c043da2f17efd2299ba5cf7dc4ecdceccd5be7fcc68a61fe160c2",
+    "intel-korea-ai4all-active-use-20261218": "773b797ee4b9518a59d103e6cde6e5fe4bb21f191747a3fde4ef18e234be1701",
     "classic-mriya-tail-19881221": "5504c7e841a7378974a59e3dc0f4d071a2bddfbaf6ee049e5baa8ef5150f8d2d",
+    "intel-nz-waikato-cambridge-extension-20261218": "952f2a78d0903d94080134459960b14414912c7a143348b3164b527f7778d4a8",
     "classic-otonabee-ram-19040709": "6fecb24d867a6455683f4ddc04e0eca17bf5ada9a1bd134fa2d282d6b2ede015",
     "classic-pudong-gap-20021231": "a3c048d014119a671699a7a4c420031080d7602c5b1f48b801a6ec93b44aa344",
     "classic-tsugaru-pumps-19880313": "66f4e568384b22b51f824352739916c0834459361135137315e9d18ae28c38c6",
@@ -38,21 +44,27 @@
   },
   "failed": [
     {
-      "id": "startup-pointsolution-deus-buffer-20261112",
-      "channel": "startup",
-      "file": "2026-12-21-startup-pointsolution-deus-buffer-20261112.json",
+      "id": "classic-apollo8-sivb-restart-19681221",
+      "channel": "classic",
+      "file": "2026-12-21-classic-apollo8-sivb-restart-19681221.json",
       "passed": false,
-      "reason": "startup-pointsolution-deus-buffer-20261112 A 来源只有 1 条可读（需 2 条）；不合格：https://www.startuptimes.kr/article/%EB%8D%B0%EC%9A%B0%EC%8A%A4%ED%8F%AC%EC%9D%B8%ED%8A%B8%EC%86%94%EB%A3%A8%EC%85%98-AI-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%83%89%EA%B0%81-%ED%9A%A8%EC%9C%A8-%ED%96%A5%EC%83%81-%EC%9C%84%ED%95%9C-%EC%97%85%EB%AC%B4%ED%98%91%EC%95%BD-%EC%B2%B4%EA%B2%B0 → too-short；https://www.etnews.com/20261124000255 → timeout（The operation was aborted）；https://www.saramin.co.kr/zf_user/company-info/view/csn/a3ZMYjFLN1M3Z3NLaVpaTGpmY0xwQT09/company_nm/%28%EC%A3%BC%29%ED%8F%AC%EC%9D%B8%ED%8A%B8%EC%86%94%EB%A3%A8%EC%85%98?nomo=1 → timeout（The operation was aborted）"
+      "reason": "classic-apollo8-sivb-restart-19681221 A 来源只有 0 条可读（需 1 条）；不合格：https://www.nasa.gov/missions/apollo/apollo-8-mission-details/ → blocked（来源访问受限）；https://www.lpi.usra.edu/lunar/missions/apollo/apollo_8/ → blocked（来源访问受限）；https://www.nasa.gov/mission/apollo-8/ → blocked（来源访问受限）"
     }
   ],
   "skipped": [],
   "passed": [
-    "classic-apollo8-sivb-restart-19681221",
-    "intel-google-vids-regional-voices-20261218",
+    "intel-changjiu-rail-dynamic-tests-20261218",
+    "startup-aisp-wasabi-scout-20261127",
     "classic-beijing-etfe-20080128",
+    "intel-desi-1917-heavy-elements-20261218",
+    "startup-plan4better-eit-goat-20261202",
     "classic-bernina-rotor-1910",
+    "intel-google-vids-regional-voices-20261218",
+    "startup-pointsolution-deus-buffer-20261112",
     "classic-chippenham-cyclone-1993",
+    "intel-korea-ai4all-active-use-20261218",
     "classic-mriya-tail-19881221",
+    "intel-nz-waikato-cambridge-extension-20261218",
     "classic-otonabee-ram-19040709",
     "classic-pudong-gap-20021231",
     "classic-tsugaru-pumps-19880313",
@@ -60,6 +72,6 @@
     "classic-westminster-penny-18590531"
   ],
   "evidenceVersion": "be58db0577cccfdedd6fccb99952e21fa68741496e1c05290e34f06bb1cf83fc",
-  "checkedAt": "2026-12-20T08:59:05.150Z",
-  "run": "50604594368"
+  "checkedAt": "2026-12-20T11:09:33.728Z",
+  "run": "50617177570"
 }
