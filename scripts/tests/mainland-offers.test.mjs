@@ -239,3 +239,42 @@ test('跨市场机器视觉版本须有原厂选中项、商品总价、大陆�
   await assert.rejects(run({},raw,visible,plain,html,line+line));
   await assert.rejects(run({},raw,visible,plain,html,line,desc.replace('RVC2','RVC4')));
 });
+
+test('Arduino 4GB 同时验证出厂料号、微雪所选行、含税欧元价及 RS 大陆同一货号库存',async()=>{
+  const day='2026-12-20',shop='https://store.arduino.cc/products/uno-q-4gb',root='https://www.waveshare.net';
+  const path='/shop/Arduino-UNO-Q-04032.htm',sale=root+path,shelf=root+'/left_column/Arduino-Products.htm';
+  const rs='https://www.rsonline.cn/web/p/arduino/0708753';
+  const x={channel:'product',brand:'Arduino',name:'视觉开发板',brandCountry:'IT',model:'UNO Q 4GB',market:'欧盟',
+    brandOriginUrl:'https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/',category:'边缘智能',occurredAt:day,
+    sourceUrl:shop,smartSourceUrl:shop,smartFeature:'让视觉模型识别图中物体并按问题生成文字描述',
+    price:{value:82.9,currency:'EUR'},priceSourceUrl:shop,chinaPrice:{value:479,currency:'CNY',sourceUrl:shelf,checkedOn:day},
+    specs:[{label:'原厂料号',value:'ABX00173'},{label:'微雪货号',value:'34607'}],
+    purchaseLinks:[{market:'欧盟',name:'Arduino',url:shop},{market:'中国大陆',name:'微雪',url:sale},{market:'中国大陆',name:'RS',url:rs}],
+    verifiedSources:[shop,shelf,sale,rs]};
+  const ld=p=>'<script type="application/ld+json">'+JSON.stringify({'@type':'Product',brand:{name:'Arduino'},...p})+'</script>';
+  const offer={'@type':'Offer',availability:'https://schema.org/InStock'};
+  const board={sku:'ABX00173',requires_shipping:true,taxable:true,featured_image:null,available:true,name:'Arduino® UNO™ Q 4GB'};
+  const eur=ld({...board,mpn:'7630049205727',offers:{...offer,url:shop+'?variant=56485750473079',price:82.9,priceCurrency:'EUR'}});
+  const cn=ld({'@id':rs,sku:'708-753',mpn:'ABX00173',name:'Arduino UNO Q 4GB, STM32U585处理器',
+    offers:{...offer,price:'607.81',priceCurrency:'CNY',seller:{name:'RS'}}});
+  const item='<li><a href="'+path+'">商品</a><span class="price">¥479.00</span><em>Arduino UNO Q 04032</em></li>';
+  const option='<a class="new-buy-now">立即购买</a><textarea id="sku-attr-data">'+JSON.stringify({
+    attr_ids:[674],skus:[{path_url:path,sku_status_key:'normal',attrs:{674:1685}}],current:{674:1685},current_path:path})+'</textarea>';
+  const plain='型号 Arduino UNO Q 04032 SKU 34607 品牌 Arduino 4GB RAM + 32GB eMMC 加入购物车 立即购买';
+  const run=(patch={},e=eur,r=cn,o=option,q=item,body=plain)=>verifyEditorial({...x,...patch},day,async u=>({
+    result:'pass',finalUrl:u,signals:u===shop?signalsFor(e,'UNO Q 4GB ABX00173 AI €82,90 VAT included Quantity Add to cart',u):
+      u===rs?signalsFor(r,'UNO Q 4GB ABX00173 RMB607.81 添加到购物车 有库存',u):
+      u===sale?signalsFor(o,body,u):signalsFor(q,'目录',u)
+  }),{editorialPolicy:{activeFrom:day}});
+  await run();
+  for(const patch of [{brandCountry:'CN'},{model:'UNO Q 2GB'},{price:{currency:'USD',value:82.9}},
+    {chinaPrice:{...x.chinaPrice,value:350}},{specs:x.specs.slice(1)}])await assert.rejects(run(patch));
+  for(const s of [eur.replace('InStock','OutOfStock'),eur.replace('ABX00173','ABX00162'),eur+eur,eur.replace('82.9','88.9')])
+    await assert.rejects(run({},s));
+  for(const s of [cn.replace('InStock','OutOfStock'),cn.replace('173','162'),cn.replace('607.81','620.00')])
+    await assert.rejects(run({},eur,s));
+  await assert.rejects(run({},eur,cn,option.replace('normal','soldout')));
+  await assert.rejects(run({},eur,cn,option.replace('1685','1684')));
+  await assert.rejects(run({},eur,cn,option,item+item));
+  await assert.rejects(run({},eur,cn,option,item,plain.replace('34607','34608')));
+});

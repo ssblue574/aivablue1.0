@@ -267,7 +267,7 @@ function publicPlayer(html,url) {
 
 // In-memory probe evidence only. Never include a remote document in a gate receipt.
 const waveStore='https://www.waveshare.net';
-const waveShelves=new Set(['new','ESP32-Board-Kit','AI-Board-Kit','AI-Robotics','AI-Display']
+const waveShelves=new Set(['new','ESP32-Board-Kit','AI-Board-Kit','AI-Robotics','AI-Display','Arduino-Products']
   .map(name=>waveStore+'/left_column/'+name+'.htm'));
 export const waveCatalogue=url=>waveShelves.has(url);
 const waveShop=/^https:\/\/www\.waveshare\.net\/shop\/[\w.()+-]+\.htm$/;
@@ -275,8 +275,54 @@ const waveSeller=b=>/^(?:waveshare|微雪电子|微雪|waveshare 微雪电子)$/
 // A reseller's brand and country never replace the maker's. Only accept
 // product families with an independent, exact model on a first-party page.
 const aiShelf=waveStore+'/left_column/AI-Board-Kit.htm';
-// The shop labels the current RGB option, and also embeds offers for other
-// variants. Bind visible SKU, selected option and basket total to one offer.
+// For this dual-memory product the store's order code, selected reseller
+// path and manufacturer documentation must agree. An alternate seller's
+// ex-tax price never substitutes for the quoted mainland SKU.
+const unoShop='https://store.arduino.cc/products/uno-q-4gb';
+const unoShelf=waveStore+'/left_column/Arduino-Products.htm';
+const unoWave=waveStore+'/shop/Arduino-UNO-Q-04032.htm';
+const unoRS='https://www.rsonline.cn/web/p/arduino/0708753';
+function boardOffer(url,html,plain){
+  if(url!==unoShop&&url!==unoRS)return;
+  const items=[];
+  const data=html.replace(/<!--[\s\S]*?-->|<(template|noscript)\b[^>]*>[\s\S]*?<\/\1>/ig,'');
+  for(const m of data.matchAll(/<script\b[^>]{0,1024}\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/ig)){
+    let p;
+    try{p=JSON.parse(m[1])}catch{return}
+    if(p?.['@type']==='Product')items.push(p);
+  }
+  if(items.length!==1)return;
+  const [p]=items,o=p.offers,price=Number(o?.price);
+  if(p.brand?.name!=='Arduino'||o?.['@type']!=='Offer'||!/^https?:\/\/schema\.org\/InStock$/.test(o.availability)||
+    !asCents(price)||!plain.includes('ABX00173')||/已售罄|暂不可售|缺货/.test(plain))return;
+  if(url===unoRS){
+    if(p['@id']!==url||p.sku!=='708-753'||p.mpn!=='ABX00173'||!/^Arduino UNO Q 4GB,/.test(p.name)||
+      o.priceCurrency!=='CNY'||o.seller?.name!=='RS'||!plain.includes('UNO Q 4GB')||
+      !/添加到购物车\s*有库存/.test(plain)||!plain.includes('RMB'+price.toFixed(2)))return;
+    return {sku:p.mpn,currency:'CNY',beforeTax:price};
+  }
+  const amount=price.toFixed(2).replace('.',',');
+  if(p.sku!=='ABX00173'||p.name!=='Arduino® UNO™ Q 4GB'||p.mpn!=='7630049205727'||
+    o.priceCurrency!=='EUR'||o.url!==url+'?variant=56485750473079'||
+    !plain.includes('€'+amount)||!/VAT included[\s\S]{0,64}Add to cart/i.test(plain)||
+    !data.includes('"sku":"ABX00173","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"Arduino® UNO™ Q 4GB"'))return;
+  return {sku:p.sku,currency:'EUR',price};
+}
+function boardMatch(x,manufacturer,quote,sale,link){
+  const item=manufacturer.board,row=sale.variant;
+  const prices=quote.catalogue?.filter(r=>r.url===unoWave);
+  const spec=(label,value)=>x.specs?.filter(s=>s.label===label).length===1&&x.specs.some(s=>s.label===label&&s.value===value);
+  return x.brand==='Arduino'&&x.brandCountry==='IT'&&x.market==='欧盟'&&x.model==='UNO Q 4GB'&&
+    x.sourceUrl===unoShop&&x.priceSourceUrl===unoShop&&item?.sku==='ABX00173'&&item.currency==='EUR'&&
+    x.price?.currency==='EUR'&&item.price===x.price.value&&x.purchaseLinks.some(l=>l.url===unoShop&&l.market==='欧盟')&&
+    spec('原厂料号','ABX00173')&&spec('微雪货号','34607')&&link.url===unoWave&&link.market==='中国大陆'&&
+    x.chinaPrice.sourceUrl===unoShelf&&quote.catalogueUrl===unoShelf&&prices?.length===1&&
+    prices[0].model==='Arduino UNO Q 04032'&&prices[0].value===x.chinaPrice.value&&
+    row?.url===unoWave&&row.sku==='34607'&&row.model===prices[0].model&&
+    /品牌\s*Arduino\b/.test(sale.text)&&/4GB RAM\s*\+\s*32GB eMMC/.test(sale.text)&&
+    !/缺货|预售|下架|已售罄/.test(sale.text);
+}
+// Bind the current RGB option to the visible SKU, variant and basket total.
 const oakShop='https://shop.luxonis.com/products/oak-d-s2-poe';
 const oakDocs='https://docs.luxonis.com/hardware/products/oak-d-s2-poe';
 const oakSale=waveStore+'/shop/OAK-D-S2-POE.htm';
@@ -417,7 +463,8 @@ function catalogueData(url,html,text) {
   if(!waveShop.test(url))return {};
   if(url===oakSale)return resaleData(url,html,text);
   if(/品牌\s*(?:NVIDIA|Raspberry Pi)(?=\s|$)/i.test(text))return resaleData(url,html,text);
-  const fields=text.match(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌\s*Waveshare\b/i);
+  const fields=url===unoWave?text.match(/型号\s*(Arduino UNO Q 04032)\s*SKU\s*(34607)\s*品牌\s*Arduino\b/):
+    text.match(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌\s*Waveshare\b/i);
   const tags=[...html.matchAll(/<textarea\b[^>]*\bid=["']sku-attr-data["'][^>]*>([^<]{1,65536})<\/textarea>/gi)];
   if(!fields||tags.length!==1||!/加入购物车\s*立即购买/.test(text)||
     !/<a\b[^>]*class=["']new-buy-now["'][^>]*>\s*立即购买\s*<\/a>/i.test(html))return {};
@@ -505,7 +552,8 @@ export function signalsFor(html, plain, url) {
   if (/"@type"\s*:\s*"VideoObject"/i.test(html) && /"(?:contentUrl|embedUrl)"\s*:\s*"https:\/\/[^"]+(?:\.(?:mp4|webm|m3u8|mov)(?:[?"]|$)|\/embed\/)/i.test(html)) player = true;
   const storeAlias=manufacturerButton(url,html);
   const demoTitle=/<title\b[^>]*>[^<]{0,150}(?:公開デモ|操作デモ|体験デモ)[^<]{0,100}<\/title>/i.test(html);
-  return { text:plain, ...(String(url)===oakShop?{oak:oakOffer(html,plain)}:{}), player:publicPlayer(html,url)??player, links, ...(clips.length?{clips}:{}), ...(storeAlias?{storeAlias}:{}),
+  const board=boardOffer(String(url),html,plain);
+  return { text:plain, ...(board?{board}:{}), ...(String(url)===oakShop?{oak:oakOffer(html,plain)}:{}), player:publicPlayer(html,url)??player, links, ...(clips.length?{clips}:{}), ...(storeAlias?{storeAlias}:{}),
     ...(demoTitle?{demoTitle:true}:{}),
     ...(dfListing(url)?{dfOffer:dfAvailability(html)}:{}),
     ...catalogueData(String(url),html,plain) };
@@ -587,7 +635,13 @@ export async function verifyEditorial(x, day, read, cfg) {
     const resale=x.purchaseLinks.filter(l=>waveShop.test(l.url)&&l.url!==x.sourceUrl);
     const thirdParty=resale.length>0;
     const waves=waveShop.test(x.sourceUrl)||waveCatalogue(x.priceSourceUrl)||(!thirdParty&&waveCatalogue(x.chinaPrice.sourceUrl));
-    if(thirdParty){
+    const uno=thirdParty&&resale[0].url===unoWave;
+    if(uno){
+      ensure(!waves&&resale.length===1&&x.verifiedSources.includes(unoShelf)&&
+        (await read(unoShop)).finalUrl===unoShop&&(await read(unoShelf)).finalUrl===unoShelf&&
+        (await read(unoWave)).finalUrl===unoWave&&boardMatch(x,manufacturer,quote,await page(unoWave),resale[0]),
+        '主板原厂货号、所选内存、商城价格、在售状态或大陆货号不符');
+    }else if(thirdParty){
       ensure(!waves&&resale.length===1&&x.verifiedSources.includes(aiShelf)&&
         (!waveCatalogue(x.chinaPrice.sourceUrl)||x.chinaPrice.sourceUrl===aiShelf)&&
         !waveShop.test(x.chinaPrice.sourceUrl)&&
@@ -611,7 +665,7 @@ export async function verifyEditorial(x, day, read, cfg) {
     }
     const priceText = quote.text.normalize('NFKC');
     const dynamic = offerPage((await read(x.chinaPrice.sourceUrl)).finalUrl);
-    let confirmed = waves || (thirdParty&&x.chinaPrice.sourceUrl===aiShelf) || (dynamic && matches(priceText) && offerMatches(quote.offer,x));
+    let confirmed = uno || waves || (thirdParty&&x.chinaPrice.sourceUrl===aiShelf) || (dynamic && matches(priceText) && offerMatches(quote.offer,x));
     if (!dynamic&&!confirmed) for (const m of priceText.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
       if (Number(m[0].replace(/,/g,'')) !== x.chinaPrice.value) continue;
       const s = priceText.slice(Math.max(m.index-350,0),m.index+350);
@@ -624,6 +678,11 @@ export async function verifyEditorial(x, day, read, cfg) {
       const final = detail((await read(link.url)).finalUrl);
       ensure(!seen.has(final), '购买渠道重定向后重复'); seen.add(final);
       requireDfStock(link.url,final,purchase,link.url===x.chinaPrice.sourceUrl?x.chinaPrice.value:undefined);
+      if(final===unoRS||link.url===unoRS){
+        ensure(uno&&link.url===final&&link.market==='中国大陆'&&purchase.board?.sku==='ABX00173'&&
+          purchase.board.currency==='CNY','RS 大陆在售货号或订单入口不匹配');
+        continue;
+      }
       if(waveShop.test(final)){
         if(thirdParty&&final===resale[0].url&&link.url===final)continue;
         ensure(waves&&final===x.sourceUrl&&link.url===final&&link.market==='中国大陆'&&
