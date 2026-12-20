@@ -1,11 +1,11 @@
 {
   "day": "2026-12-20",
-  "searched": 38,
-  "examined": 21,
-  "apiCalls": 9,
-  "readme": 21,
+  "searched": 120,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -280,12 +280,6 @@
       "name": "sadamasha21-code/ecommerce-visual-workflow",
       "updated": "2026-12-18T07:38:25Z",
       "day": "2026-12-19"
-    },
-    {
-      "name": "V3sr/chonk.cpp",
-      "updated": "2026-12-19T01:20:21Z",
-      "day": "2026-12-19",
-      "retryAt": 1797665217483
     },
     {
       "name": "nadkilani/jump-master",
@@ -1327,23 +1321,29 @@
       "name": "wagu0/x-utility",
       "updated": "2026-12-18T19:08:53Z",
       "day": "2026-12-20"
+    },
+    {
+      "name": "V3sr/chonk.cpp",
+      "updated": "2026-12-19T23:55:44Z",
+      "day": "2026-12-20",
+      "retryAt": 1797747020815
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"デモ動画\" in:readme",
-      "returned": 25,
-      "eligible": 23
+      "date": "created",
+      "term": "demo in:readme stars:>=5",
+      "returned": 60,
+      "eligible": 50
     },
     {
       "date": "created",
-      "term": "\"デモ\" \"ダウンロード\" in:readme",
-      "returned": 13,
-      "eligible": 13
+      "term": "\"offline demo\" in:readme",
+      "returned": 60,
+      "eligible": 57
     }
   ],
-  "releases": 4,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
