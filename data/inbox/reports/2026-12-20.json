@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 3,
-      "pendingRelease": 7,
+      "pendingRelease": 8,
       "openTopics": 38,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -62,7 +62,7 @@
       "stalled": 0,
       "visible": 1,
       "pendingRelease": 1,
-      "openTopics": 4,
+      "openTopics": 2,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 8,
@@ -148,7 +148,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 22,
+    "pending": 23,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -157,7 +157,7 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 35,
+  "uniqueAdmitted": 36,
   "totalAdmitted": 23,
   "lines": {
     "科技": {
@@ -485,8 +485,9 @@
     },
     "startup": {
       "today": {
-        "total": 10,
+        "total": 11,
         "subjects": {
+          "SE": 1,
           "US": 3,
           "KR": 4,
           "ES": 1,
@@ -499,6 +500,7 @@
           "KR": 4
         },
         "exposed": {
+          "SE": 1,
           "US": 3,
           "KR": 4,
           "ES": 1,
@@ -533,8 +535,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 84,
+        "total": 85,
         "subjects": {
+          "SE": 1,
           "US": 15,
           "KR": 8,
           "ES": 2,
@@ -562,6 +565,7 @@
           "JP": 33
         },
         "exposed": {
+          "SE": 1,
           "US": 15,
           "KR": 8,
           "ES": 2,
@@ -630,16 +634,26 @@
   },
   "startup": {
     "since": "2026-12-20",
-    "admitted": 10,
+    "admitted": 11,
     "target": 10
   },
-  "candidateIdsToday": 108,
-  "selectedIds": 74,
-  "assignedDistinct": 74,
+  "candidateIdsToday": 109,
+  "selectedIds": 72,
+  "assignedDistinct": 75,
   "batches": [
     {
-      "version": "current",
+      "version": "66fb26a45ddd815c8d19de3255a9acaf81d531d5c2cf0e27ef6a7726cf332df2",
       "planned": 74,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 72,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -681,6 +695,7 @@
     "intel-openai-gpt-live-1-2-video-20261218",
     "luxonis-oak-d-s2-poe-af-us",
     "startup-bizdata-naiad-canada-20261127",
+    "startup-candela-p12-expansion-20261217",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-labincube-lg-mof-20261216",
@@ -723,6 +738,7 @@
     "intel-openai-gpt-live-1-2-video-20261218",
     "luxonis-oak-d-s2-poe-af-us",
     "startup-bizdata-naiad-canada-20261127",
+    "startup-candela-p12-expansion-20261217",
     "startup-labincube-lg-mof-20261216",
     "startup-quaise-google-obsidian-20261117",
     "startup-samatti-ottok-retail-20261211",
