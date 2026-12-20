@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 25,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -106,7 +106,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": "2026-12-20T00:57:01.615Z",
+    "checkedAt": "2026-12-20T03:00:29.172Z",
     "eligibleIds": [
       "classic-apollo8-sivb-restart-19681221"
     ],
@@ -120,8 +120,8 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -129,8 +129,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 19,
-  "totalAdmitted": 11,
+  "uniqueAdmitted": 20,
+  "totalAdmitted": 12,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -138,7 +138,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 18
     },
@@ -163,17 +163,17 @@
     "through": "2026-12-20",
     "today": {
       "china": 0,
-      "overseas": 0,
+      "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": null
+      "shareKnown": 0
     },
     "lastSevenDays": {
       "china": 3,
-      "overseas": 6,
+      "overseas": 7,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.3333333333333333
+      "shareKnown": 0.3
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": false,
@@ -192,7 +192,7 @@
       },
       "gap": {
         "china": 4,
-        "overseas": 6
+        "overseas": 5
       },
       "met": false
     },
@@ -254,33 +254,44 @@
   "regions": {
     "product": {
       "today": {
-        "total": 0,
-        "subjects": {},
+        "total": 1,
+        "subjects": {
+          "US": 1
+        },
         "subjectUnknown": 0,
-        "markets": {},
+        "markets": {
+          "US": 1
+        },
         "sources": {},
-        "exposed": {},
+        "exposed": {
+          "US": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "docs.luxonis.com",
+            1
+          ]
+        ]
       },
       "lastSevenDays": {
-        "total": 9,
+        "total": 10,
         "subjects": {
+          "US": 6,
           "IT": 1,
-          "US": 5,
           "CN": 3
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 6,
-          "US": 2
+          "US": 3,
+          "CN": 6
         },
         "sources": {
           "CN": 4
         },
         "exposed": {
+          "US": 6,
           "IT": 1,
-          "US": 5,
           "CN": 6
         },
         "concentrated": [
@@ -305,7 +316,7 @@
             1
           ],
           [
-            "store.arduino.cc",
+            "docs.luxonis.com",
             1
           ]
         ]
@@ -614,6 +625,7 @@
     "intel-gemini-helium-token-cost-20261218",
     "intel-inl-marvel-microreactor-20261217",
     "intel-openai-gpt-live-1-2-video-20261218",
+    "luxonis-oak-d-s2-poe-af-us",
     "startup-fluorok-battery-salts-series-a-20261105",
     "startup-kernel-browser-series-b-20261201",
     "startup-labincube-lg-mof-20261216",
@@ -640,6 +652,7 @@
     "flash-vibelint-polyglot-dashboard-20261219",
     "intel-eskom-availability-recovery-20261218",
     "intel-openai-gpt-live-1-2-video-20261218",
+    "luxonis-oak-d-s2-poe-af-us",
     "startup-labincube-lg-mof-20261216",
     "startup-quaise-google-obsidian-20261117",
     "startup-sparxity-series-a-compute-20261110"

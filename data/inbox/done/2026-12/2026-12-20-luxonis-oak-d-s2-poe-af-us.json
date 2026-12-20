@@ -1,0 +1,174 @@
+{
+  "id": "luxonis-oak-d-s2-poe-af-us",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "美国",
+  "state": "在售",
+  "name": "Luxonis OAK-D S2 PoE 机器人双目视觉套件（自动对焦版）",
+  "gist": "用双目视觉测出目标距离，网线同时传数据和供电。新开放的 Studio 公测版让团队能用现场画面试跑识别应用。",
+  "brand": "Luxonis",
+  "brandCountry": "US",
+  "brandOriginUrl": "https://www.luxonis.com/terms-of-service",
+  "model": "OAK-D-S2-POE",
+  "category": "机器人视觉",
+  "price": {
+    "currency": "USD",
+    "value": 479,
+    "type": "美国官网自动对焦版在售价"
+  },
+  "source": "Luxonis",
+  "occurredAt": "2026-12-11",
+  "occurredAtBasis": "Luxonis 于 2026 年 12 月 10 日 21:04 UTC（北京时间 12 月 11 日）开放 Studio 公测，明确第二代 OAK 可通过 Build with OAK 以自然语言构建并在电脑端运行连接实机的视觉应用。本次为平台能力更新，设备此前已上市。",
+  "priceSourceUrl": "https://shop.luxonis.com/products/oak-d-s2-poe",
+  "sourceUrl": "https://docs.luxonis.com/hardware/products/oak-d-s2-poe",
+  "smartFeature": "利用双目视差估算深度，在设备端运行神经网络识别并追踪物体，给主机返回目标与距离信息。",
+  "smartSourceUrl": "https://docs.luxonis.com/hardware/products/oak-d-s2-poe",
+  "chinaPrice": {
+    "value": 4190,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+    "checkedOn": "2026-12-20"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪电子（货号 27827）",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2-POE.htm"
+    },
+    {
+      "name": "Luxonis 官方商店（A00576）",
+      "market": "美国",
+      "url": "https://shop.luxonis.com/products/oak-d-s2-poe"
+    },
+    {
+      "name": "Waveshare 国际站（货号 27827）",
+      "market": "国际站",
+      "url": "https://www.waveshare.com/oak-d-s2-poe.htm"
+    }
+  ],
+  "verifiedSources": [
+    "https://docs.luxonis.com/hardware/products/oak-d-s2-poe",
+    "https://shop.luxonis.com/products/oak-d-s2-poe",
+    "https://www.luxonis.com/terms-of-service",
+    "https://discuss.luxonis.com/d/7112-luxonis-studio-public-beta-set-up-run-and-build-oak-apps-in-one-place",
+    "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+    "https://www.waveshare.net/shop/OAK-D-S2-POE.htm",
+    "https://www.waveshare.com/oak-d-s2-poe.htm"
+  ],
+  "risk": "公测版，智能助手需联网登录并有用量限制。第二代机型需要主机运行 Studio 应用。中国大陆网络可达性、中文交互和本地售后范围未经实测。",
+  "gap": "请确认自动对焦版和 PoE 供电条件，购前向渠道核对发货、保修和线材清单。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/luxonis/docs-content/014aeaf7129eed2241f33fd477031605e68852e9/assets/static/images/hardware/oak-d-s2-poe.webp",
+  "imageCredit": "Luxonis 产品文档图，Copyright (c) 2026 Luxonis LLC，MIT License，见原厂许可全文",
+  "imageLicenseUrl": "https://github.com/luxonis/docs-content/blob/014aeaf7129eed2241f33fd477031605e68852e9/LICENSE",
+  "features": [
+    "由两路同步黑白画面估算深度，配合彩色画面定位目标。",
+    "设备端进行神经网络推理与目标跟踪，可把距离和目标联系起来。",
+    "通过 M12 网口接入千兆以太网，支持 PoE 供电。",
+    "在 Studio 公测版中描述任务，用联网的设备和主机试跑识别应用。"
+  ],
+  "specs": [
+    {
+      "label": "原厂料号",
+      "value": "A00576"
+    },
+    {
+      "label": "微雪货号",
+      "value": "27827"
+    },
+    {
+      "label": "视觉平台",
+      "value": "RVC2"
+    },
+    {
+      "label": "彩色通道",
+      "value": "IMX378，1200 万像素，自动对焦"
+    },
+    {
+      "label": "双目通道",
+      "value": "2 × OV9282，全局快门"
+    },
+    {
+      "label": "有线网络",
+      "value": "千兆以太网，M12 接口"
+    },
+    {
+      "label": "供电",
+      "value": "IEEE 802.3af PoE"
+    },
+    {
+      "label": "防护等级",
+      "value": "IP65"
+    }
+  ],
+  "story": {
+    "brandLine": "Luxonis · 机器人视觉",
+    "opening": "仓库口架起设备，想知道周转箱有没有越过警戒线。人眼容易看出来，程序得先分清画面里的箱子，再判断它离线有多远。",
+    "chapters": [
+      {
+        "kicker": "01｜装在工位上",
+        "title": "同一个周转箱，停在哪一排",
+        "body": "从上方拍货架，靠近设备的小纸箱可能和远处的大纸箱占据差不多大的画面。只靠检测框的宽度猜位置，换一种箱子就容易出错。OAK-D S2 PoE 把一颗彩色传感器放在两颗黑白传感器之间。彩色画面可以交给识别模型，左右两张黑白图则用来估算同一点到设备的距离。把目标框与深度数据对齐，程序才有机会分开贴着货架的箱子和靠近通道的箱子。要在现场试这一招，先用卷尺标出几个已知距离，再看输出的误差有多大。",
+        "facts": [
+          {
+            "label": "深度通道",
+            "value": "双 OV9282 全局快门"
+          },
+          {
+            "label": "彩色通道",
+            "value": "IMX378 自动对焦"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜这次更新",
+        "title": "把要测的东西说清楚，再看实机输出",
+        "body": "北京时间十二月十一日，Luxonis 开放 Studio 公测，已经部署第二代设备的团队也能用上。过去，从装 Python 和 DepthAI 到选模型、把目标框和深度对齐，都要自己串起来。现在可以先从应用库调出示例，再在 Build with OAK 里描述需求。比如先让程序列出最近一个箱子的距离，要求它把选中的目标和读数叠在画面上。构建助手会参考厂商已有的示例和模型，生成应用并连接设备试跑。现场能不能认出半遮挡的箱子，还得把它移到货架转角实际测一次。",
+        "facts": [
+          {
+            "label": "功能落地",
+            "value": "Studio 公开测试"
+          },
+          {
+            "label": "适用系统",
+            "value": "Windows、Linux、搭载 Apple 芯片的 Mac"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜部署边界",
+        "title": "一根网线省掉的是工位旁的电源线",
+        "body": "这个版本用 M12 接头连接千兆以太网，接入兼容的 PoE 交换机后，数据和电力可以共用一根线。现场如果只有普通网口，得预留适配供电设备的费用。双目深度计算和神经网络推理能在设备上执行，第二代设备用 Studio 试跑应用时仍需电脑参与。新工具里把应用直接安装到设备并独立运行的流程只开放给第四代。厂商也将构建助手标为公测，调用需要联网登录并受用量限制。涉及仓储画面时，先确认企业允许的网络和数据处理范围。",
+        "facts": [
+          {
+            "label": "供电标准",
+            "value": "IEEE 802.3af"
+          },
+          {
+            "label": "主机要求",
+            "value": "第二代通过电脑运行 Studio 应用"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜怎么买",
+        "title": "先核对自动对焦版的两个货号",
+        "body": "大陆微雪电子的目录将货号 27827 对应到 OAK-D-S2-POE，核价时为 4,190 元。商品页把自动对焦标为当前发货版本，定焦款另行咨询。美国原厂商店选中自动对焦时显示料号 A00576，单件 479 美元。微雪国际站的同货号另标 654.99 美元，三处价格分开看。付款前请商家把自动对焦、网口类型、供电器与线材是否另购写进清单。这个型号没有主动红外投射器，墙面缺少纹理或者夜班照度偏低时，建议先拿真实工位试拍一段，再决定是否批量布置。",
+        "facts": [
+          {
+            "label": "大陆渠道",
+            "value": "微雪电子 27827，自动对焦版"
+          },
+          {
+            "label": "原厂渠道",
+            "value": "Luxonis A00576，自动对焦版"
+          }
+        ]
+      }
+    ]
+  },
+  "title": "Luxonis OAK-D S2 PoE 机器人双目视觉套件（自动对焦版）"
+}
