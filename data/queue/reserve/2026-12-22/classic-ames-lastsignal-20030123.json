@@ -1,0 +1,94 @@
+{
+  "id": "classic-ames-lastsignal-20030123",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "先驱者10号最后一次来电，为什么没有传回数据",
+  "gist": "地面还能听见探测器，却已经收不到最后一份遥测之后的新读数。两张日期不同的记录，写出了深空通信的供电极限。",
+  "source": "美国国家航空航天局、行星学会",
+  "sourceUrl": "https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/",
+  "verifiedSources": [
+    "https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/",
+    "https://science.nasa.gov/mission/pioneer-10/",
+    "https://www.planetary.org/space-missions/pioneer",
+    "https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/missions/"
+  ],
+  "occurredAt": "2003-01-23",
+  "category": "深空探测",
+  "risk": "最后收到无线电信号的日期不能用作探测器所有设备停止工作的日期。",
+  "gap": "接收到微弱的无线电信号，距离读出设备状态还有多远？",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Pioneer_F_%28Pioneer-10%29_spacecraft_delivered_to_NASA_at_Cape_Kennedy_from_TRW_%28ARC-1972-AC72-2134%29.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Pioneer_F_(Pioneer-10)_spacecraft_delivered_to_NASA_at_Cape_Kennedy_from_TRW_(ARC-1972-AC72-2134).jpg",
+  "imageCredit": "NASA Ames Research Center，Pioneer F 交付肯尼迪角，ARC-1972-AC72-2134，Wikimedia Commons，美国联邦政府作品，公有领域。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Pioneer_F_(Pioneer-10)_spacecraft_delivered_to_NASA_at_Cape_Kennedy_from_TRW_(ARC-1972-AC72-2134).jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "美国航天局 · 先驱者10号",
+    "opening": "如果家里的收音机只能听出某个频率上有电台，却听不清播音员说话，你会把哪一刻记成最后一次收到消息？追踪先驱者10号的人留下了两个日期。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "去阳光更弱的地方",
+        "body": "1972年3月2日，先驱者10号从美国佛罗里达州升空。它在当年7月进入小行星带，次年2月才穿出去。越往木星方向飞，照到探测器上的阳光就越弱。要让相机拍下木星，还要把照片送回地球，电源得一路跟着飞。",
+        "facts": [
+          {
+            "label": "发射日期（当地）",
+            "value": "1972年3月2日"
+          },
+          {
+            "label": "穿出小行星带",
+            "value": "1973年2月"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "把发电和保温分开看",
+        "body": "飞船带了四台SNAP-19型放射性同位素热电机，利用衰变产生的热量发电。另外还有十二个同位素加热单元，直接给设备保温。这样飞船不必靠太阳照着电池板才能工作。代价是热电机能提供的电功率会逐渐下降，无线电发射机也得分用这份日渐缩小的供电。",
+        "facts": [
+          {
+            "label": "热电机",
+            "value": "4台SNAP-19"
+          },
+          {
+            "label": "加热单元",
+            "value": "12个"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "最后一份能读懂的消息",
+        "body": "1997年3月31日，先驱者10号的科学任务结束，地面的深空网络仍在跟踪它。2002年4月27日，探测器传回最后一份遥测数据。遥测能把设备的状态编进无线电信号。此后地面即使还能辨认出发射机的微弱信号，也没有再读到新的遥测记录。",
+        "facts": [
+          {
+            "label": "科学任务结束",
+            "value": "1997年3月31日"
+          },
+          {
+            "label": "最后遥测",
+            "value": "2002年4月27日"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "十一小时二十分钟",
+        "body": "2003年1月23日，地球收到最后的微弱信号，它在路上走了11小时20分钟。2月7日再尝试联络，深空网络已经听不到回应。工程师判断，衰减的电源难以继续支撑发射机。今天读深空任务的寿命记录，得先分清记录者问的是哪件事，仪器还在测量，还是地面仍能听见它？",
+        "facts": [
+          {
+            "label": "末次信号接收",
+            "value": "2003年1月23日"
+          },
+          {
+            "label": "单程传播时间",
+            "value": "11小时20分钟"
+          }
+        ]
+      }
+    ]
+  }
+}
