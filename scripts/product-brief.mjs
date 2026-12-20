@@ -305,6 +305,19 @@ const cnDetail=url=>typeof url==='string'&&url.length<=300&&(
   /^https:\/\/www\.dfrobot\.com\.cn\/goods-\d{2,9}\.html$/.test(url)||
   /^https:\/\/store\.dji\.com\/cn\/product\/dji-[a-z0-9-]+\?set_region=CN$/.test(url)||
   /^https:\/\/www\.garmin\.com\.cn\/products\/(?:sports-recreation|wearables)\/[a-z0-9-]+\/$/.test(url));
+// storeObservations already discarded stale, ambiguous and failed checks.
+// Carry same-day successful lookups into the assignment list only.
+export function observedOffers(day,stores){
+  const offers=[];
+  for(const {observations} of stores)for(const row of observations||[]){
+    if(!row?.model||!Number.isFinite(row.listedCNY)||row.listedCNY<=0||!Number.isFinite(Date.parse(row.at))||
+      new Date(Date.parse(row.at)+8*3600000).toISOString().slice(0,10)!==day||typeof row.url!=='string')continue;
+    const url=row.url.startsWith('https://store.dji.com/cn/product/')?row.url+'?set_region=CN':row.url;
+    if(!cnDetail(url)||!/^https:\/\/(?:store\.dji\.com|www\.garmin\.com\.cn)\//.test(url))continue;
+    offers.push({url,model:row.model,listedCNY:row.listedCNY,observedOn:day,checkedAt:row.at,basis:'同款官方商城在售报价'});
+  }
+  return offers;
+}
 function researchFamily(title){
   const s=normalized(title);
   if(/配件|底盘|选配|扩展板|驱动板|屏幕模组|触摸屏开发板|墨水屏|屏幕开发板|显示屏开发板|灯带控制|液晶屏|扫[拖地]机器人|智能手表|耳机|手表|平板电脑|液晶模组|手机|笔记本|服务器|镜头|相机|摄影|充电宝|(?:^|\W)(?:accessories|acce|parts|case|adapter|camera|smartphone|laptop|charger|cable|power bank|standards?|smartwatch|lcd|epaper|wled|rlcd|cam[ -]kit|headphones|earbuds)(?:$|\W)/i.test(s))return;
@@ -313,6 +326,8 @@ function researchFamily(title){
   if(/jetbot|jetracer|piracer|wavego/.test(s))return '机器人套件';
   if(/智能[家屏门]|门锁|smart home|智能开关|家居/.test(s))return '智能家居';
   if(/机器人|humanoid|\brobot\b|robotics/.test(s))return '机器人';
+  if(/^dji mic\b/.test(s))return '智能收音';
+  if(/^(?:edge (?:mtb|explore|\d+)|descent [a-z]\d+|approach [a-z]\d+)/.test(s))return '骑行与户外装备';
   if(/语音|chatbot|voice|智能音箱/.test(s))return '语音交互';
   if(/雷达|lidar|手势|视觉识别|姿势|^oak-d|depth sensor|sensor fusion/.test(s))return '智能感知';
   if(/外骨骼|助听|无障碍|运动手表|智能戒指|骑行|garmin|exoskeleton|wearable|smart ring/.test(s))return '运动与辅助';
@@ -337,20 +352,20 @@ export function productWorklist({day,groups,pages},offers,covered){
     const old=byURL.get(o.url);
     if(old&&(old.listedCNY!==o.listedCNY||old.sku&&o.sku&&old.sku!==o.sku))conflict.add(o.url);
     const stock=o.basis==='同款官方商城在售报价';
-    if(old&&(!stock||old.stock))continue;
+    if(old&&(!stock||old.stock&&!o.checkedAt))continue;
     const cross=groups.find(g=>g.crossCheck?.match&&g.crossCheck.local===o.url)?.crossCheck;
     const paired=cross&&safeResearchLink(cross.foreign)&&!denied.has(cross.foreign)?cross.foreign:null;
     const sku=short(o.sku||n?.sku||'');
     byURL.set(o.url,{family,title,url:o.url,listedCNY:o.listedCNY,stock,
-      ...(sku?{sku}:{}),...(paired?{paired}:{}),...(o.sourceUrl!==o.url&&safeResearchLink(o.sourceUrl)?{listing:o.sourceUrl}:{}),
-      firstCheck:stock?'核对近30天首次发布或实装、独立图权':'先查同型号可下单状态和版本，再查首次发布与图权'});
+      ...(o.checkedAt?{checkedAt:o.checkedAt}:{}),...(sku?{sku}:{}),...(paired?{paired}:{}),...(o.sourceUrl!==o.url&&safeResearchLink(o.sourceUrl)?{listing:o.sourceUrl}:{}),
+      firstCheck:stock?'先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权':'先查同型号可下单状态和版本，再查首次发布与图权'});
   }
   // One route per product family. Rotate alternatives, never combine their facts.
   const families=new Map(),dayNumber=Math.floor(Date.parse(day)/DAY);
   for(const row of byURL.values()){
     if(conflict.has(row.url))continue;
     const model=normalized(row.title);
-    const key=model.match(/^(?:ugv (?:rover|beast)(?: m\d+)?|roarm-m\d+|so-arm\d+|rdk x\d+|oak-d|piracer|jetbot|jetracer|wavego|raspberry pi ai hat\+|jetson (?:orin|agx) \w+)/)?.[0]||
+    const key=model.match(/^(?:dji mic|edge explore \d+|ugv (?:rover|beast)(?: m\d+)?|roarm-m\d+|so-arm\d+|rdk x\d+|oak-d|piracer|jetbot|jetracer|wavego|raspberry pi ai hat\+|jetson (?:orin|agx) \w+)/)?.[0]||
       (/\bwavego\b/.test(model)?'wavego':row.url);
     if(!families.has(key))families.set(key,[]);
     families.get(key).push(row);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {productBrief,productWorklist,groupProducts,productEvent,briefMarkdown} from '../product-brief.mjs';
+import {productBrief,productWorklist,observedOffers,groupProducts,productEvent,briefMarkdown} from '../product-brief.mjs';
 import {nativeFields,productTarget,supplement,providerKeys} from '../product-pages.mjs';
 
 const day='2026-12-16';
@@ -790,4 +790,19 @@ test('大陆查价与事件按班分配，历史成交入口不重复，冲突�
   const prior=await productBrief({day,rows:[]});
   assert.match(briefMarkdown({...prior,worklist:jobs}),/同型号可下单状态/);
   assert.equal(productWorklist({...b,groups:[{...recent,latestReport:'2026-11-01'}]},[],covered).length,0);
+});
+
+test('跨轮次核过的官方报价可回查，跨日、失效、跨区及已入库页不占班',()=>{
+  const mic='https://store.dji.com/cn/product/dji-mic-3',edge='https://www.garmin.com.cn/products/sports-recreation/edge-550/';
+  const a={url:mic,at:'2026-12-15T17:00:00.000Z',model:'DJI Mic 3（两发一收，含充电盒）',listedCNY:2299};
+  const b={url:edge,at:a.at,model:'Edge 550',listedCNY:3290};
+  const offers=observedOffers(day,[{observations:[a,b,{...a,listedCNY:undefined},{...b,at:'2026-12-15T15:59:59Z'},
+    {...a,url:'https://store.dji.com/us/product/dji-mic-3'}]}]);
+  const url=mic+'?set_region=CN';
+  assert.deepEqual(offers.map(x=>x.url),[url,edge]);
+  const brief={day,groups:[],pages:[]};
+  const jobs=productWorklist(brief,offers,new Set());
+  assert.deepEqual(jobs.map(x=>x.family),['智能收音','骑行与户外装备']);
+  assert.ok(jobs.every(x=>x.checkedAt===a.at&&x.stock&&!x.reportDate));
+  assert.deepEqual(productWorklist(brief,offers,new Set([url,edge])),[]);
 });

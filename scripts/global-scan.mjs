@@ -8,7 +8,7 @@ import {indexFiles} from './receive-drafts.mjs';
 import {key as sourceKey} from './stage-reserve.mjs';
 import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
-import {productBrief,productWorklist,briefMarkdown,showPreview} from './product-brief.mjs';
+import {productBrief,productWorklist,observedOffers,briefMarkdown,showPreview} from './product-brief.mjs';
 import {puduContent,providerKeys} from './product-pages.mjs';
 import {brandFeed,catalogueEntries,catalogueLanes} from './brand-catalogue.mjs';
 import {merchantLinks,collectPrices,localStock,storeObservations} from './merchant-prices.mjs';
@@ -606,7 +606,8 @@ async function scan(){
       const brief=await productBrief({day,rows:productRows,offers:unusedOffers,previous,report:daily,covered:productLinks,
         head:requestPublic,
         keys:providerKeys(process.env)});
-      brief.worklist=productWorklist(brief,[...localStock(brief.pages,day),...offers,...catalogue],productLinks);
+      brief.worklist=productWorklist(brief,[...localStock(brief.pages,day),...offers,...catalogue,
+        ...observedOffers(day,summary.storeChecks)],productLinks);
       brief.counts.researchLeads=brief.worklist.length;
       const markdown=[briefMarkdown(brief),...storeNotes(summary.storeChecks)].join('\n');
       await write('product-brief',brief);
