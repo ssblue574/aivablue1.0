@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 2,
       "stalled": 2,
       "visible": 3,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 16,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 2,
+      "writeNow": 1,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -123,7 +123,7 @@
   "publication": {
     "nextCheck": "2026-12-20T21:00:00+08:00",
     "threshold": 10,
-    "pending": 14,
+    "pending": 15,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -132,8 +132,8 @@
     },
     "targetDay": "2026-12-20"
   },
-  "uniqueAdmitted": 27,
-  "totalAdmitted": 19,
+  "uniqueAdmitted": 28,
+  "totalAdmitted": 20,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -151,7 +151,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 8,
+      "admitted": 9,
       "waiting": 1,
       "reference": 10
     },
@@ -337,16 +337,18 @@
     },
     "intel": {
       "today": {
-        "total": 8,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "BR": 1,
           "CA": 1,
           "ZA": 1,
           "AU": 1
         },
         "exposed": {
+          "BR": 1,
           "CA": 1,
           "ZA": 1,
           "AU": 1
@@ -376,16 +378,16 @@
         ]
       },
       "lastSevenDays": {
-        "total": 93,
+        "total": 94,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "BR": 2,
           "CA": 3,
           "ZA": 1,
           "AU": 4,
           "TW": 1,
-          "BR": 1,
           "CN": 6,
           "CH": 2,
           "GB": 2,
@@ -397,11 +399,11 @@
           "MY": 1
         },
         "exposed": {
+          "BR": 2,
           "CA": 3,
           "ZA": 1,
           "AU": 4,
           "TW": 1,
-          "BR": 1,
           "CN": 6,
           "CH": 2,
           "GB": 2,
@@ -631,6 +633,7 @@
     "classic-woolwich-sector-1982",
     "flash-releaselens-command-panel-20261219",
     "flash-vibelint-polyglot-dashboard-20261219",
+    "intel-brazil-salto-caxias-peak-20261217",
     "intel-canada-centreport-twinrail-20261218",
     "intel-coffs-harbour-bypass-20261217",
     "intel-db-infrago-rail-renewal-20261218",
@@ -668,6 +671,7 @@
     "classic-parkes-feed-19611031",
     "classic-woolwich-sector-1982",
     "flash-vibelint-polyglot-dashboard-20261219",
+    "intel-brazil-salto-caxias-peak-20261217",
     "intel-canada-centreport-twinrail-20261218",
     "intel-db-infrago-rail-renewal-20261218",
     "intel-eskom-availability-recovery-20261218",
