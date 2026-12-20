@@ -1,11 +1,11 @@
 {
   "day": "2026-12-21",
-  "searched": 109,
-  "examined": 21,
-  "apiCalls": 9,
-  "readme": 21,
+  "searched": 93,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -851,12 +851,6 @@
       "name": "a842869143-source/inkrewind",
       "updated": "2026-12-19T16:55:35Z",
       "day": "2026-12-20"
-    },
-    {
-      "name": "RitOnchain/opentick",
-      "updated": "2026-12-19T18:52:02Z",
-      "day": "2026-12-20",
-      "retryAt": 1797731466282
     },
     {
       "name": "Ryze282747/RegexStudio",
@@ -2022,23 +2016,29 @@
       "name": "ldbumble/taskuary",
       "updated": "2026-12-20T16:38:49Z",
       "day": "2026-12-21"
+    },
+    {
+      "name": "RitOnchain/opentick",
+      "updated": "2026-12-20T10:27:21Z",
+      "day": "2026-12-21",
+      "retryAt": 1797811407974
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"try the demo\" in:readme",
+      "date": "created",
+      "term": "\"live demo\" in:readme",
       "returned": 60,
-      "eligible": 55
+      "eligible": 53
     },
     {
       "date": "created",
-      "term": "\"离线演示\" in:readme",
-      "returned": 49,
-      "eligible": 48
+      "term": "\"interactive example\" in:readme",
+      "returned": 33,
+      "eligible": 31
     }
   ],
-  "releases": 4,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }

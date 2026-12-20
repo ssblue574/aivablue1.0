@@ -2,41 +2,41 @@
   "schema": 1,
   "day": "2026-12-21",
   "counts": {
-    "raw": 150,
-    "groups": 130,
+    "raw": 151,
+    "groups": 131,
     "merged": 20,
-    "firstSeen": 3,
+    "firstSeen": 4,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 0,
-    "withFields": 0,
-    "namedSpecPages": 3,
-    "withNamedFields": 0,
+    "samePage": 1,
+    "withFields": 1,
+    "namedSpecPages": 5,
+    "withNamedFields": 1,
     "verify": 9,
     "other": 5,
-    "undated": 4,
-    "index": 46,
-    "older": 35,
+    "undated": 2,
+    "index": 47,
+    "older": 37,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 1,
     "targets": 48,
     "issued": 8,
-    "pending": 40,
-    "restricted": 0,
-    "pages": 8,
-    "readable": 8,
-    "nativePrice": 2,
-    "nativeCNY": 0,
-    "nativeImages": 4,
-    "imageChecked": 2,
-    "imageHeaders": 2,
+    "pending": 32,
+    "restricted": 2,
+    "pages": 16,
+    "readable": 14,
+    "nativePrice": 4,
+    "nativeCNY": 1,
+    "nativeImages": 8,
+    "imageChecked": 3,
+    "imageHeaders": 3,
     "salesReview": 0,
-    "nativeFeatures": 4,
-    "nativeSpecs": 3,
+    "nativeFeatures": 7,
+    "nativeSpecs": 5,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 34
+    "researchLeads": 35
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -335,41 +335,41 @@
     {
       "day": "2026-12-21",
       "counts": {
-        "raw": 150,
-        "groups": 130,
+        "raw": 151,
+        "groups": 131,
         "merged": 20,
-        "firstSeen": 3,
+        "firstSeen": 4,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 0,
-        "withFields": 0,
-        "namedSpecPages": 3,
-        "withNamedFields": 0,
+        "samePage": 1,
+        "withFields": 1,
+        "namedSpecPages": 5,
+        "withNamedFields": 1,
         "verify": 9,
         "other": 5,
-        "undated": 4,
-        "index": 46,
-        "older": 35,
+        "undated": 2,
+        "index": 47,
+        "older": 37,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 1,
         "targets": 48,
         "issued": 8,
-        "pending": 40,
-        "restricted": 0,
-        "pages": 8,
-        "readable": 8,
-        "nativePrice": 2,
-        "nativeCNY": 0,
-        "nativeImages": 4,
-        "imageChecked": 2,
-        "imageHeaders": 2,
+        "pending": 32,
+        "restricted": 2,
+        "pages": 16,
+        "readable": 14,
+        "nativePrice": 4,
+        "nativeCNY": 1,
+        "nativeImages": 8,
+        "imageChecked": 3,
+        "imageHeaders": 3,
         "salesReview": 0,
-        "nativeFeatures": 4,
-        "nativeSpecs": 3,
+        "nativeFeatures": 7,
+        "nativeSpecs": 5,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 34
+        "researchLeads": 35
       },
       "usage": {
         "firecrawl": 0,
@@ -549,7 +549,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -578,7 +579,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -929,9 +931,16 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "crossCheck": {
+        "sku": "SEN0670",
+        "match": true,
+        "local": "https://www.dfrobot.com.cn/goods-4346.html",
+        "foreign": "https://www.dfrobot.com/product-3135.html",
+        "documentDate": "2026-08-20"
+      }
     },
     {
       "id": "77393cd83cc8f739ccf2",
@@ -975,20 +984,21 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-11-10"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot"
       ],
       "indexOnly": false,
-      "latestReport": null,
+      "latestReport": "2026-11-10",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1013,6 +1023,33 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "35d1197307106b67bafa",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "LG WashTower_tE2 (Temperature sensor error 2) Error - LG",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMlE1TDBGYklXVVZBNGVQeGRpQUstenJWXzJBTW5oTmFiSXJYNV8xRnhqd05aMlVqNmNlTTZrR2Q2UER6Q2toZlNRQkl2TlZaVklBalVfODRiYnl5bTNPM0lKTGV2SUhwQ0w5ZHA2blRpa1NvVUhUUDgtU2U2Vi1JaUI2N2tnUWdxOWdEeW9CQmJSRjg2VEZBYmM1NjVVNGEwVWtn?oc=5",
+          "source": "LG Newsroom",
+          "index": true,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-16",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -1857,7 +1894,20 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4274,6 +4324,40 @@
         ],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/44023536-b90e-4918-9b98-5c9e15433bdb.png"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 708907
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "对 21 世纪一无所知,复古 AI 聊天机器人 ChatY2K 亮相 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/eb893f6f-b708-44ef-9472-2c92a0c57c05.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/595.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "北京人形发布最新款轮式人形机器人天轶 3.0,平均无故障工作时间达千小时级 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "11kg",
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
       }
     },
     {
@@ -4489,6 +4573,134 @@
       }
     },
     {
+      "url": "https://www.dfrobot.com.cn/goods-4346.html",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)-AI 人工智能-DFRobot创客商城",
+        "articleDate": null,
+        "specs": [
+          "37×37mm",
+          "3.3V",
+          "5V",
+          "0.5米",
+          "2米",
+          "2.54mm",
+          "5FPS",
+          "10FPS",
+          "3.01mm",
+          "37mm",
+          "30mm",
+          "3.2mm"
+        ],
+        "features": [
+          "动作感知"
+        ],
+        "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
+        "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
+        "sku": "SEN0670",
+        "availability": "in-stock",
+        "price": {
+          "value": 169,
+          "currency": "CNY",
+          "basis": "商品页标价"
+        },
+        "specPairs": [
+          {
+            "label": "手部关键点",
+            "value": "21个关键点"
+          },
+          {
+            "label": "人体骨架关键点",
+            "value": "17个关键点"
+          },
+          {
+            "label": "固定手势识别类型",
+            "value": "13个固定手势"
+          },
+          {
+            "label": "手势有效识别距离",
+            "value": "良好光照条件下 0.1-1m，建议0.5m"
+          },
+          {
+            "label": "姿势有效识别距离",
+            "value": "良好光照条件下 2m-4m，建议2m"
+          },
+          {
+            "label": "手势识别帧率",
+            "value": "约 5 FPS"
+          },
+          {
+            "label": "骨架识别帧率",
+            "value": "约 10 FPS"
+          },
+          {
+            "label": "供电电压",
+            "value": "3.3V-5V"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com/product-3135.html",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "AI Pose Gesture Detection Sensor with Custom Learning - DFRobot",
+        "model": "Gravity: AI Pose & Gesture Recognition Sensor with Custom Learning (I2C / UART)",
+        "sku": "SEN0670",
+        "articleDate": null,
+        "features": [
+          "动作感知"
+        ],
+        "specs": [],
+        "specPairs": [
+          {
+            "label": "Hand Keypoints",
+            "value": "21 keypoints"
+          },
+          {
+            "label": "Human Skeleton Keypoints",
+            "value": "17 keypoints"
+          },
+          {
+            "label": "Fixed Gesture Types",
+            "value": "13 fixed gestures"
+          },
+          {
+            "label": "Custom Gesture Capacity",
+            "value": "Up to 8, deletable and re-learnable"
+          },
+          {
+            "label": "Custom Pose Capacity",
+            "value": "Up to 8, deletable and re-learnable"
+          },
+          {
+            "label": "Supply Voltage",
+            "value": "3.3V–5V"
+          },
+          {
+            "label": "Operating Current",
+            "value": "Typical 40mA@3.3V"
+          },
+          {
+            "label": "Communication",
+            "value": "I2C / UART"
+          }
+        ],
+        "image": null,
+        "market": "国际站",
+        "price": {
+          "value": 29.9,
+          "currency": "USD",
+          "basis": "国际站同货号标价"
+        },
+        "documentDate": "2026-08-20"
+      }
+    },
+    {
       "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display",
       "day": "2026-12-21",
       "attempts": 1,
@@ -4503,11 +4715,75 @@
         ],
         "image": null
       }
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ring announces Ring Robotics, ushering in a new era of security",
+        "articleDate": "2026-11-10",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W",
+          "20W",
+          "10W",
+          "150W",
+          "800mAh"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "http-403"
     }
   ],
   "worklist": [
     {
       "hour": 0,
+      "family": "智能感知",
+      "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
+      "url": "https://www.dfrobot.com.cn/goods-4346.html",
+      "listedCNY": 169,
+      "stock": true,
+      "sku": "SEN0670",
+      "paired": "https://www.dfrobot.com/product-3135.html",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 1,
       "family": "智能收音",
       "title": "DJI Mic 3（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-3?set_region=CN",
@@ -4517,7 +4793,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 1,
+      "hour": 2,
       "family": "骑行与户外装备",
       "title": "Edge Explore 3 Plus",
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
@@ -4527,7 +4803,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 2,
+      "hour": 3,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
@@ -4537,7 +4813,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 3,
+      "hour": 4,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -4547,7 +4823,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 4,
+      "hour": 5,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-AI-Kit.htm",
@@ -4557,7 +4833,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 5,
+      "hour": 6,
       "family": "机器人套件",
       "title": "JetBot AI Kit套餐 B",
       "url": "https://www.waveshare.net/shop/JetBot-AI-Kit.htm",
@@ -4567,7 +4843,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 6,
+      "hour": 7,
       "family": "边缘推理",
       "title": "Jetson AGX Orin 64GB Developer Kit",
       "url": "https://www.waveshare.net/shop/Jetson-AGX-Orin-64GB-Developer-Kit.htm",
@@ -4577,7 +4853,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 7,
+      "hour": 8,
       "family": "机械臂与抓取",
       "title": "Robot Arm for Pi",
       "url": "https://www.waveshare.net/shop/Robot-Arm-for-Pi.htm",
@@ -4587,7 +4863,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 8,
+      "hour": 9,
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
@@ -4595,7 +4871,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 9,
+      "hour": 10,
       "family": "运动与辅助",
       "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指，定制沙漠金配色",
       "url": "https://www.ithome.com/1/043/337.htm",
@@ -4603,7 +4879,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 10,
+      "hour": 11,
       "family": "智能家居",
       "title": "小米智能屏显开关 2 · 双开四键",
       "url": "https://news.mydrivers.com/1/1173/1173378.htm",
@@ -4611,7 +4887,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 11,
+      "hour": 12,
       "family": "智能感知",
       "title": "OAK-D-Lite",
       "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
@@ -4621,7 +4897,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 12,
+      "hour": 13,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
@@ -4631,7 +4907,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 13,
+      "hour": 14,
       "family": "机器人套件",
       "title": "JetRacer AI Kit套餐 B",
       "url": "https://www.waveshare.net/shop/JetRacer-AI-Kit.htm",
@@ -4641,7 +4917,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 14,
+      "hour": 15,
       "family": "边缘推理",
       "title": "Jetson Orin Nano Developer Kit",
       "url": "https://www.waveshare.net/shop/Jetson-Orin-Nano-Developer-Kit.htm",
@@ -4651,7 +4927,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 15,
+      "hour": 16,
       "family": "机械臂与抓取",
       "title": "SO-ARM100 Jetson Orin Nano Kit",
       "url": "https://www.waveshare.net/shop/SO-ARM100-Jetson-Orin-Nano-Kit.htm",
@@ -4661,7 +4937,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 16,
+      "hour": 17,
       "family": "机器人",
       "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
       "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
@@ -4669,7 +4945,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 17,
+      "hour": 18,
       "family": "移动机器人",
       "title": "UGV Rover PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-AI-Kit.htm",
@@ -4679,7 +4955,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 18,
+      "hour": 19,
       "family": "机器人套件",
       "title": "PI4B-4GB WAVEGO KIT",
       "url": "https://www.waveshare.net/shop/PI4B-4GB-WAVEGO-KIT.htm",
@@ -4689,7 +4965,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 19,
+      "hour": 20,
       "family": "边缘推理",
       "title": "Raspberry Pi AI HAT+ (13T)",
       "url": "https://www.waveshare.net/shop/Raspberry-Pi-AI-HAT-Plus-13TOPS.htm",
@@ -4699,7 +4975,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 20,
+      "hour": 21,
       "family": "机械臂与抓取",
       "title": "SO-ARM101 Jetson Orin Nano Kit (SE)",
       "url": "https://www.waveshare.net/shop/SO-ARM101-Jetson-Orin-Nano-Kit-SE.htm",
@@ -4709,7 +4985,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 21,
+      "hour": 22,
       "family": "机器人",
       "title": "HEBI Robotics launches modular actuators for underwater robots",
       "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
@@ -4717,7 +4993,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 22,
+      "hour": 23,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
@@ -4727,7 +5003,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 23,
+      "hour": 0,
       "family": "机器人套件",
       "title": "PiRacer AI Kit套餐",
       "url": "https://www.waveshare.net/shop/PiRacer-AI-Kit.htm",
@@ -4737,7 +5013,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 0,
+      "hour": 1,
       "family": "边缘推理",
       "title": "RDK S100P",
       "url": "https://www.waveshare.net/shop/RDK-S100P.htm",
@@ -4747,7 +5023,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 1,
+      "hour": 2,
       "family": "机械臂与抓取",
       "title": "RDK X5 4GB Roarm-M3 Kit 套餐",
       "url": "https://www.waveshare.net/shop/RDK-X5-4GB-Roarm-M3-Kit.htm",
@@ -4757,7 +5033,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 2,
+      "hour": 3,
       "family": "机器人",
       "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
       "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
@@ -4765,7 +5041,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 3,
+      "hour": 4,
       "family": "机械臂与抓取",
       "title": "RoArm-M1",
       "url": "https://www.waveshare.net/shop/RoArm-M1.htm",
@@ -4775,7 +5051,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 4,
+      "hour": 5,
       "family": "机器人",
       "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
       "url": "https://www.ithome.com/1/043/078.htm",
@@ -4783,7 +5059,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 5,
+      "hour": 6,
       "family": "机械臂与抓取",
       "title": "RoArm-M2-GA",
       "url": "https://www.waveshare.net/shop/RoArm-M2-GA.htm",
@@ -4793,7 +5069,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 6,
+      "hour": 7,
       "family": "机器人",
       "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
       "url": "https://www.ithome.com/1/044/638.htm",
@@ -4801,7 +5077,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 7,
+      "hour": 8,
       "family": "机械臂与抓取",
       "title": "RoArm-M3-Pro-AI-Kit",
       "url": "https://www.waveshare.net/shop/RoArm-M3-Pro-AI-Kit.htm",
@@ -4811,7 +5087,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 8,
+      "hour": 9,
       "family": "机器人",
       "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
       "url": "https://www.ithome.com/1/044/790.htm",
@@ -4819,7 +5095,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 9,
+      "hour": 10,
       "family": "机器人",
       "title": "PUDU D9 升级款",
       "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
