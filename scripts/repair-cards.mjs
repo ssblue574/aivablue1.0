@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash, randomUUID } from 'node:crypto';
 import { requestPublic } from './fetch-cover.mjs';
+import { beijing, publicJson, releaseUrl, tagCommit } from './open-demo.mjs';
 import { djiOffer } from './merchant-prices.mjs';
 import { heldIds } from './product-release.mjs';
 import { publishedDemo } from './editorial-policy.mjs';
@@ -180,7 +181,7 @@ async function inspect(dir,{x,channel},extra,held){
     need('purchaseLinks',hasBuy(x)||list(extra.purchaseLinks).some(validLink));
   }
   const video=x.video??extra.video;
-  if((extra.launch??x.launch)===true)need('video',safeLink(x.videoUrl)||(safeLink(video?.url)||releasedPlayer(x,video))&&text(video.title)&&text(video.source)&&date(video.occurredAt));
+  if((extra.launch??x.launch)===true)need('video',safeLink(x.videoUrl)||(safeLink(video?.url)||releasedPlayer(x,video)||video&&video===extra.video&&watchIdentity(x)?.url===video.url&&watchUrl.test(video.url))&&text(video.title)&&text(video.source)&&date(video.occurredAt));
   // A launch is a positive classification, not a universal requirement.
   return {id:x.id,channel,title:x.name||zh?.title||x.title||x.id,missing,...(held?{held:true}:{})};
 }
@@ -382,7 +383,70 @@ async function demoPlayer(url,html,request){
     Number(head.headers['content-length'])>1024;
 }
 
-async function verify(d,x,day,fetchPage){
+// An existing launch may have an official language-specific walkthrough.
+// Keep query exceptions local to the player, never to evidence or storefront URLs.
+const watchUrl=/^https:\/\/[a-z0-9-]+\.github\.io\/[a-zA-Z0-9][\w.-]{0,95}\/watch\/\?film=demo&lang=zh$/;
+function watchIdentity(x){
+  const m=releaseUrl.exec(x.sourceUrl);
+  if(!m||x.kind!=='flash'||x.launch!==true||x.eventSourceUrl!==x.sourceUrl||
+     !date(x.admittedOn)||!date(x.occurredAt)||x.admittedOn<x.occurredAt||!/^v\d+\.\d+\.\d+$/.test(m[2]))return;
+  const [,project,tag]=m,[owner,repo]=project.split('/'),refs=list(x.verifiedSources);
+  const player='https://'+owner.toLowerCase()+'.github.io/'+repo+'/watch/';
+  if(!watchUrl.test(player+'?film=demo&lang=zh')||!safeLink(player)||!refs.includes(x.sourceUrl)||
+    x.source!==owner+' · '+repo)return;
+  const prefix='https://raw.githubusercontent.com/'+project+'/';
+  const ids=refs.filter(r=>typeof r==='string'&&r.startsWith(prefix)&&/^[a-f0-9]{40}\/docs\/watch\/demo-zh\.vtt$/.test(r.slice(prefix.length)));
+  if(ids.length!==1)return;
+  const rev=ids[0].slice(prefix.length,prefix.length+40);
+  if(!['README.md','README.zh-CN.md'].every(f=>refs.includes(prefix+rev+'/'+f)))return;
+  return {project,owner,repo,tag,rev,player,url:player+'?film=demo&lang=zh'};
+}
+async function checkWatch(d,x,day,request){
+  const a=watchIdentity(x),v=d.value;
+  check(a&&d.evidence.url===x.sourceUrl&&v.url===a.url&&exact(v,'url','title','source','occurredAt')&&
+    v.source===x.source&&v.occurredAt===x.occurredAt&&x.admittedOn<=day&&
+    label(v.title)&&v.title===d.evidence.quote,'未匹配已入库发布、中文播放器、署名或字幕依据');
+  const {project,owner,repo,tag,rev,player}=a;
+  const api='https://api.github.com/repos/'+project;
+  const rel=await publicJson(api+'/releases/tags/'+tag,request);
+  const asset=repo+'-Demo.zh-CN.mp4';
+  const files=list(rel.assets).filter(o=>o.name===asset),f=files[0];
+  check(rel.draft===false&&rel.prerelease===false&&rel.author?.login===owner&&rel.html_url===x.sourceUrl&&
+    rel.tag_name===tag&&beijing(rel.published_at)===x.occurredAt&&
+    rel.body?.includes('['+v.title+']('+v.url+')')&&files.length===1&&f.state==='uploaded'&&
+    f.browser_download_url==='https://github.com/'+project+'/releases/download/'+tag+'/'+asset&&
+    f.content_type==='video/mp4'&&f.size>10000&&/^sha256:[a-f0-9]{64}$/.test(f.digest)&&
+    beijing(f.created_at)===x.occurredAt&&beijing(f.updated_at)===x.occurredAt,'发布原文、日期或演示附件不符');
+  check(await tagCommit(api,tag,request)===rev,'演示版本与已录用原稿不符');
+  const tree=await publicJson(api+'/git/trees/'+rev+'?recursive=1',request);
+  check(tree.sha===rev&&tree.truncated===false,'无法核实播放器版本');
+  async function read(file,url,type,head=false){
+    const paths=list(tree.tree).filter(o=>o.path==='docs/watch/'+file),b=paths[0];
+    check(paths.length===1&&b.type==='blob'&&b.mode==='100644'&&Number.isSafeInteger(b.size)&&b.size>0,'版本缺原始媒体记录');
+    const r=head?await request(url,'video',{method:'HEAD'}):await request(url,'page');
+    check(r.status===200&&r.url===url&&type.test(r.headers['content-type']||''),'播放器资源不可读或发生跳转');
+    if(head){
+      check(b.size>10000&&Number(r.headers['content-length'])===b.size,'播放文件与原版大小不符');
+      return;
+    }
+    check(b.size<=524288&&r.bytes.length===b.size&&
+      createHash('sha1').update('blob '+b.size+'\0').update(r.bytes).digest('hex')===b.sha,'在线文件与正式版本不符');
+    return new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
+  }
+  const js='player.js?v='+tag.slice(1);
+  const html=await read('index.html',v.url,/^text\/html\b/i);
+  check(/<video id="video"[^>]*\bcontrols\b/.test(html)&&html.includes('<script defer src="'+js+'"></script>')&&
+    html.includes('href="demo-zh.mp4"')&&html.includes('href="'+x.sourceUrl+'"'),'官方页面缺同版播放器');
+  const code=await read('player.js',player+js,/^(?:application|text)\/javascript\b/i);
+  const captions=await read('demo-zh.vtt',player+'demo-zh.vtt',/^text\/vtt\b/i);
+  check(code.includes("params.get('film') === 'demo'")&&code.includes("params.get('lang') === 'zh'")&&
+    code.includes("const file = film + '-' + lang;")&&code.includes("video.src = file + '.mp4';")&&
+    code.includes("'"+v.title+"'")&&captions.startsWith('WEBVTT')&&captions.split(/\r?\n/).includes(v.title)&&
+    (captions.match(/ --> /g)||[]).length>=3,'演示选择、标题或字幕不符');
+  await read('demo-zh.mp4',player+'demo-zh.mp4',/^video\/mp4\b/i,true);
+}
+
+async function verify(d,x,day,fetchPage,request){
   const {field:f,value:v,evidence:{url,quote}}=d;
   const u=new URL(url);
   if(commerce.has(f)){
@@ -422,6 +486,7 @@ async function verify(d,x,day,fetchPage){
     }
     return;
   }
+  if(f==='video'&&watchUrl.test(v.url))return checkWatch(d,x,day,request);
   check(officialSource(x,u),'视频和发布会证据须为本卡已登记的官方原文');
   const page=await fetchPage(url);
   check(page.body.includes(quote),'官方原文不含引文');
@@ -478,7 +543,7 @@ async function proposal(root,meta){
     check(exact(d.value,'field','note')&&/^[a-zA-Z][a-zA-Z0-9]{0,39}$/.test(d.value.field)&&label(d.value.note,500),'待审补证格式有误');
   }else if(d.field==='purchaseLinks'){
     check(Array.isArray(d.value)&&d.value.length===1&&safeLink(d.value[0]?.url),'一次只能核验一条购买链接');
-  }else if(d.field==='video')check(safeLink(d.value?.url),'视频链接不安全');
+  }else if(d.field==='video')check(safeLink(d.value?.url)||watchUrl.test(d.value?.url),'视频链接不安全');
   else if(d.field==='chinaPrice')check(safeLink(d.value?.sourceUrl),'报价链接不安全');
   return d;
 }
@@ -503,7 +568,42 @@ function pageReader(request){
 // Same evidence check for the offline tests and a read-only source preflight.
 export async function checkSupplementEvidence(d,x,day,request=requestPublic){
   check(date(day)&&d.id===x.id&&safeLink(d.evidence.url),'不匹配的补录或来源');
-  return verify(d,x,day,pageReader(request));
+  return verify(d,x,day,pageReader(request),request);
+}
+
+// This is a research queue, never an approval. Suppress duplicate manual
+// requests and ambiguous IDs. A missing field is not proof a shop sells it.
+function repairWorklist(items,byId,repairs){
+  const attempts=new Set(repairs.filter(r=>r.status==='review'||r.status==='blocked')
+    .map(r=>r.id+'/'+(r.request?.field||r.field)));
+  const jobs=[];
+  for(const it of items){
+    const matches=byId.get(it.id);
+    if(it.held||matches.length!==1)continue;
+    const {x}=matches[0];
+    for(const field of it.missing){
+      if(recorded(x,field))continue;
+      let route,links;
+      if(field==='video'&&x.launch===true&&safeLink(x.sourceUrl)&&date(x.occurredAt)){
+        const watch=watchIdentity(x);
+        if(watch){route='发布原文与同版中文字幕';links=[x.sourceUrl,watch.url]}
+        else if(officialSource(x,new URL(x.sourceUrl))){
+          const clips=list(x.verifiedSources).filter(u=>safeLink(u)&&(videoKey(u)||/^https:\/\/jinbay\.co\.jp\/gendrawer\/usecase\/[a-z0-9-]+$/.test(u)));
+          if(new URL(x.sourceUrl).hostname==='prtimes.jp'&&!clips.length)continue;
+          route='同场演示与官方播放器';links=[x.sourceUrl,...clips];
+        }
+      }else if(commerce.has(field)){
+        const hosts=vendor(x);
+        if(!hosts.length||!text(x.name))continue;
+        links=[x.priceSourceUrl,x.sourceUrl,...list(x.verifiedSources)].filter(u=>safeLink(u)&&hosts.includes(new URL(u).hostname));
+        if(!links.length)continue;
+        route='同规格、市场与在售报价';
+      }
+      if(route)jobs.push({id:it.id,title:it.title,field,route,links:[...new Set(links)].slice(0,4),
+        lastGap:it.missing.length===1,needsNewEvidence:attempts.has(it.id+'/'+field)});
+    }
+  }
+  return jobs.sort((a,b)=>Number(a.needsNewEvidence)-Number(b.needsNewEvidence)||Number(b.lastGap)-Number(a.lastGap));
 }
 
 export async function repairCards({root=home,day=today(),write=false,request=requestPublic}={}){
@@ -571,7 +671,7 @@ export async function repairCards({root=home,day=today(),write=false,request=req
         }
         row.status='review';row.evidence=d.evidence;
         row.targetHash=hash(JSON.stringify(target.x));
-        await verify(d,target.x,day,fetchPage);
+        await verify(d,target.x,day,fetchPage,request);
         overlay.items[id]={...current,[f]:f==='purchaseLinks'?[...list(current.purchaseLinks),...v]:v};
         row.status='applied';row.value=v;
       }
@@ -597,7 +697,7 @@ export async function repairCards({root=home,day=today(),write=false,request=req
   }
   const summary={total:rows.length,uniqueIds:byId.size,withGaps:items.length,withCoreGaps,missing:counts,
     repairStatus:Object.fromEntries(['applied','review','blocked','deferred'].map(s=>[s,repairs.filter(r=>r.status===s).length]))};
-  const report={version:1,day,summary,byChannel,items,repairs};
+  const report={version:1,day,summary,byChannel,worklist:repairWorklist(items,byId,repairs),items,repairs};
   if(write){
     if(!original||receipts.some(e=>e.row.status==='applied'))await put(spec,overlay);
     for(const {filename,row} of receipts){

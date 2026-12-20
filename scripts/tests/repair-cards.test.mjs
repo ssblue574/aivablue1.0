@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -314,4 +315,63 @@ test('大陆水箱版目录补件须有完整国行身份、同款主价、在�
       await assert.rejects(run(req,x,bad));
   }
   await assert.rejects(run({...d,value:{...d.value,value:4499}}));
+});
+
+test('仅接受正式版本直链且同日、同字幕、同一播放器的实际操作演示',async t=>{
+  const project='Maker/Reader',tag='v1.0.0',rev='1'.repeat(40);
+  const api='https://api.github.com/repos/'+project,sourceUrl='https://github.com/'+project+'/releases/tag/'+tag;
+  const raw='https://raw.githubusercontent.com/'+project+'/'+rev+'/';
+  const base='https://maker.github.io/Reader/watch/',url=base+'?film=demo&lang=zh',title='识别前后版本的演示';
+  const x={...article,source:'Maker · Reader',channel:'flash',kind:'flash',admittedOn:day,launch:true,sourceUrl,eventSourceUrl:sourceUrl,
+    verifiedSources:[sourceUrl,raw+'README.md',raw+'README.zh-CN.md',raw+'docs/watch/demo-zh.vtt']};
+  const d=repair('video',{source:x.source,occurredAt:day,title,url},x.id,sourceUrl,title);
+  const instant=day+'T05:43:21Z',name='Reader-Demo.zh-CN.mp4';
+  const asset={name,state:'uploaded',content_type:'video/mp4',size:18001,digest:'sha256:'+'b'.repeat(64),
+    browser_download_url:'https://github.com/'+project+'/releases/download/'+tag+'/'+name,created_at:instant,updated_at:instant};
+  const rel={tag_name:tag,draft:false,prerelease:false,author:{login:'Maker'},html_url:sourceUrl,
+    body:'['+title+']('+url+')',published_at:instant,assets:[asset]};
+  const code="params.get('film') === 'demo'; params.get('lang') === 'zh'; const file = film + '-' + lang; video.src = file + '.mp4'; '"+title+"'";
+  const doc='<script defer src="player.js?v=1.0.0"></script><video id="video" controls></video><a href="'+sourceUrl+'"></a><a href="demo-zh.mp4"></a>';
+  const captions='WEBVTT\n\n00:00:01.000 --> 00:00:07.000\n'+title+'\n00:00:07.000 --> 00:00:12.000\n操作\n00:00:12.000 --> 00:00:15.000\n完成';
+  const files=[[url,'index.html','text/html',doc],[base+'player.js?v=1.0.0','player.js','application/javascript',code],
+    [base+'demo-zh.vtt','demo-zh.vtt','text/vtt',captions],[base+'demo-zh.mp4','demo-zh.mp4','video/mp4','']];
+  const tree=files.map(([,file,,data])=>{
+    const size=data?Buffer.byteLength(data):15001;
+    return {path:'docs/watch/'+file,size,type:'blob',mode:'100644',sha:createHash('sha1').update('blob '+size+'\0'+data).digest('hex')};
+  });
+  const mock=(patch={},corrupt='')=>async(u,kind,opt)=>{
+    const reply=(type,body)=>({...response(u,body),headers:{'content-type':type,'content-length':corrupt==='length'?'12567':'15001'}});
+    if(u===api+'/releases/tags/'+tag)return reply('application/json',JSON.stringify({...rel,...patch}));
+    if(u===api+'/git/ref/tags/'+tag)return reply('application/json',JSON.stringify({object:{type:'commit',sha:rev}}));
+    if(u===api+'/git/trees/'+rev+'?recursive=1')return reply('application/json',JSON.stringify({sha:rev,truncated:false,tree}));
+    const [,file,type,body]=files.find(([link])=>link===u);
+    if(file.endsWith('.mp4')){assert.equal(kind,'video');assert.equal(opt.method,'HEAD')}
+    return reply(type,file===corrupt?'!'+body.slice(1):body);
+  };
+  const f=await fixture(t,{runtime:{cards:[],articles:[x],classics:[]}});
+  assert.equal(safeLink(url),false);
+  assert.equal((await f.run()).worklist[0].links[1],url);
+  await f.submit({movie:d});
+  const r=await f.run({request:mock()});
+  assert.equal(r.repairs[0].status,'applied',r.repairs[0].reason);
+  assert.deepEqual((await f.read(supplements)).items[x.id].video,d.value);
+  assert.equal(r.summary.missing.video,undefined);
+  assert.deepEqual(r.worklist,[]);
+  for(const patch of [{draft:true},{prerelease:true},{published_at:'2026-12-12T00:00:00Z'},{body:title},{assets:[{...asset,digest:null}]},
+    {author:{login:'Other'}},{assets:[asset,asset]}])await assert.rejects(checkSupplementEvidence(d,x,day,mock(patch)));
+  for(const file of ['index.html','demo-zh.vtt','player.js','length'])await assert.rejects(checkSupplementEvidence(d,x,day,mock({},file)));
+  for(const patch of [{admittedOn:null},{verifiedSources:[sourceUrl]},{launch:false},{eventSourceUrl:url}])
+    await assert.rejects(checkSupplementEvidence(d,{...x,...patch},day,mock()));
+  for(const target of [url+'&next=1',url.replace('demo','trailer'),url.replace('maker.','other.')])
+    await assert.rejects(checkSupplementEvidence({...d,value:{...d.value,url:target}},x,day,mock()));
+});
+
+test('优先表排除已补项，区分待原审和未查项，保留原始缺项',async t=>{
+  const f=await fixture(t);
+  const initial=await f.run();
+  assert.deepEqual(initial.worklist.map(x=>x.field),['chinaPrice','purchaseLinks']);
+  await f.submit({note:repair('request',{field:'chinaPrice',note:'原厂报价待复核'})});
+  const r=await f.run();
+  assert.deepEqual(r.worklist.map(x=>[x.field,x.needsNewEvidence]),[['purchaseLinks',false],['chinaPrice',true]]);
+  assert.equal(r.summary.missing.chinaPrice,1);
 });
