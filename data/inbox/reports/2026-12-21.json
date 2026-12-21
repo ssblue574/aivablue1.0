@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 12,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 17,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 11,
+    "pending": 12,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 49,
-  "totalAdmitted": 34,
+  "uniqueAdmitted": 50,
+  "totalAdmitted": 35,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -204,7 +204,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 14,
+      "admitted": 15,
       "waiting": 0,
       "reference": 10
     },
@@ -379,30 +379,34 @@
     },
     "intel": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "KR": 2,
           "IN": 1,
           "CN": 2,
           "BR": 1,
           "ES": 1,
           "HK": 1,
-          "KR": 1,
           "NZ": 1
         },
         "exposed": {
+          "KR": 2,
           "IN": 1,
           "CN": 2,
           "BR": 1,
           "ES": 1,
           "HK": 1,
-          "KR": 1,
           "NZ": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "m.korea.kr",
+            2
+          ],
           [
             "nasa.gov",
             2
@@ -418,25 +422,21 @@
           [
             "finance.sina.cn",
             1
-          ],
-          [
-            "gov.br",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 100,
+        "total": 101,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "KR": 3,
           "IN": 3,
           "CN": 8,
           "BR": 3,
           "ES": 1,
           "HK": 2,
-          "KR": 2,
           "NZ": 1,
           "GB": 3,
           "CA": 3,
@@ -449,12 +449,12 @@
           "MY": 1
         },
         "exposed": {
+          "KR": 3,
           "IN": 3,
           "CN": 8,
           "BR": 3,
           "ES": 1,
           "HK": 2,
-          "KR": 2,
           "NZ": 1,
           "GB": 3,
           "CA": 3,
@@ -792,6 +792,7 @@
     "intel-hongkong-hsk-west-transit-20261218",
     "intel-india-semicon-design-access-20261218",
     "intel-korea-ai4all-active-use-20261218",
+    "intel-korea-chipshare-20261221",
     "intel-langley-twtr1-wind-tunnel-20261218",
     "intel-nz-waikato-cambridge-extension-20261218",
     "intel-yunyang-jianglong-bridges-20261220",
@@ -858,6 +859,7 @@
     "classic-springfield-rim-18911221",
     "classic-waterloo-pony-1949",
     "intel-china-lm8a-constellation32-20261221",
+    "intel-korea-chipshare-20261221",
     "intel-yunyang-jianglong-bridges-20261220",
     "startup-centercheck-store-sales-20261215",
     "startup-coframe-website-series-a-20261109",
