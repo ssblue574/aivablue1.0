@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 11,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 38,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 14,
+    "pending": 15,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,7 +185,7 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 52,
+  "uniqueAdmitted": 53,
   "totalAdmitted": 36,
   "lines": {
     "科技": {
@@ -534,8 +534,9 @@
     },
     "startup": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {
+          "CH": 1,
           "US": 5,
           "SG": 1,
           "KR": 3,
@@ -552,6 +553,7 @@
           "KR": 2
         },
         "exposed": {
+          "CH": 1,
           "US": 5,
           "SG": 1,
           "KR": 3,
@@ -568,7 +570,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            5
+            6
           ],
           [
             "dealroom.co",
@@ -589,8 +591,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 89,
+        "total": 90,
         "subjects": {
+          "CH": 2,
           "US": 20,
           "SG": 2,
           "KR": 10,
@@ -602,7 +605,6 @@
           "IL": 1,
           "ES": 2,
           "GB": 3,
-          "CH": 1,
           "FI": 1,
           "EG": 2,
           "CN": 1,
@@ -622,6 +624,7 @@
           "JP": 22
         },
         "exposed": {
+          "CH": 2,
           "US": 20,
           "SG": 2,
           "KR": 10,
@@ -633,7 +636,6 @@
           "IL": 1,
           "ES": 2,
           "GB": 3,
-          "CH": 1,
           "FI": 1,
           "EG": 2,
           "CN": 1,
@@ -654,11 +656,11 @@
             15
           ],
           [
-            "newswire.co.kr",
-            5
+            "prnewswire.com",
+            6
           ],
           [
-            "prnewswire.com",
+            "newswire.co.kr",
             5
           ],
           [
@@ -736,7 +738,7 @@
   },
   "startup": {
     "since": "2026-12-21",
-    "admitted": 16,
+    "admitted": 17,
     "target": 10
   },
   "candidateIdsToday": 95,
@@ -801,6 +803,7 @@
     "startup-aisp-wasabi-scout-20261127",
     "startup-centercheck-store-sales-20261215",
     "startup-coframe-website-series-a-20261109",
+    "startup-coprod-modular-robotics-20261123",
     "startup-facadevision-solar-wash-20261217",
     "startup-gracex-private-memory-20261215",
     "startup-humyn-robot-data-20261118",
@@ -866,6 +869,7 @@
     "intel-yunyang-jianglong-bridges-20261220",
     "startup-centercheck-store-sales-20261215",
     "startup-coframe-website-series-a-20261109",
+    "startup-coprod-modular-robotics-20261123",
     "startup-facadevision-solar-wash-20261217",
     "startup-meissa-aerial-labels-20261208",
     "startup-ridero-vehicle-residual-20261109"

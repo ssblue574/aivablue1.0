@@ -1,0 +1,36 @@
+{
+  "id": "startup-coprod-modular-robotics-20261123",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2024 年",
+  "location": "瑞士普里伊市（沃州注册地，洛桑地区）",
+  "customerType": "机器人集成商、高校机器人团队与研究实验室",
+  "stage": "种子前轮，已有原型应用，首批商业组件筹备中",
+  "occurredAt": "2026-11-23",
+  "title": "瑞士 coprod 融资 600 万美元，苏黎世学生用其模块搭出能走路的人形机器人",
+  "lead": "一家从车库起步的机器人公司把传感、运动和供电模块接到同一条总线上。新资金将用于首条商业组件产品线和洛桑原型工场，公司也披露了在深圳生产的计划。",
+  "content": "11月23日，瑞士机器人初创公司 coprod 公布600万美元种子前轮融资，由 Founderful 和 PROTOTYPE 领投，General Catalyst、Pace Ventures 等参投。三名创始人均毕业于洛桑联邦理工学院，2024年末组建公司，最早在阿尔卑斯山区的一间车库里搭出双足机器人样机。\n\n团队现在对外提供的是一组能搭配使用的零部件。以机器人迈步为例，传感器读数和电机动作需要对齐时间。如果更换一个部件就要改动通信程序，机械设计的一次小调整也会牵动控制软件。coprod 把传感、运动和电源模块接入统一的 EtherCAT 架构，让开发者通过同一套实时控制接口调用硬件。\n\n首个可观察的应用来自苏黎世。按公司披露，苏黎世联邦理工学院机器人俱乐部的学生将其组件用在一台人形机器人上，样机已经迈出第一步。公司还在与集成商和实验室合作验证原型，未披露学生团队采购金额或后续批量订单。\n\n新资金的一项用途是把机械加工和电子测试放进洛桑同一间工场。团队计划配备数控车床、铣床、激光设备及电子测试仪器，目标是把一次开发迭代从两周压缩到24小时。这个时间针对原型修改，整条产品线完成认证并上市的目标则设在2027年底。\n\n对深圳零部件厂商来说，值得注意的是量产分工。公司计划把规模生产放在深圳和美国得克萨斯州，研发团队留在瑞士。跨地区生产时，同一个软件接口能否驱动两地不同批次的模块，可以通过对比校准数据、控制时延和替换后的测试结果来判断。",
+  "insight": "对集成商来说，换掉一批执行器后能否沿用原有控制程序和测试流程，是衡量模块化能节省多少工程时间的直接办法。",
+  "gap": "尚未公布批量出货、深圳生产伙伴和工场实际迭代周期。",
+  "source": "coprod 经 PR Newswire 发布、瑞士大日内瓦伯尔尼地区经济发展署、Prospex",
+  "sourceUrl": "https://www.prnewswire.com/news-releases/coprod-raises-6m-to-make-robot-hardware-as-easy-to-build-as-software-302947695.html",
+  "referenceUrls": [
+    "https://ggba.swiss/en/coprod-raises-usd-6-million-to-simplify-robot-hardware/",
+    "https://coprod.co/",
+    "https://prospex.ch/fr/entreprises/coprod-sa-che-196-128-127/",
+    "https://europeanstartupinsider.com/articles/lausanne-s-coprod-makes-robot-modules-that-share-one-ethercat-bus-and-one-api"
+  ],
+  "verifiedSources": [
+    "https://www.prnewswire.com/news-releases/coprod-raises-6m-to-make-robot-hardware-as-easy-to-build-as-software-302947695.html",
+    "https://ggba.swiss/en/coprod-raises-usd-6-million-to-simplify-robot-hardware/",
+    "https://coprod.co/",
+    "https://prospex.ch/fr/entreprises/coprod-sa-che-196-128-127/",
+    "https://europeanstartupinsider.com/articles/lausanne-s-coprod-makes-robot-modules-that-share-one-ethercat-bus-and-one-api"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2040719/announcement-thumbnail.jpg?id=OA3094500&p=original",
+  "imageCredit": "coprod 经 PR Newswire 提供，三位联合创始人在起步时使用的车库内合影。",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}
