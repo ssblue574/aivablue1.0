@@ -5,6 +5,7 @@ import { hasPublishedImage, newestFirst, sourceLink, type EditorialRuntime, type
 import { ImageCreditLine, OfficialRenderBadge } from './OfficialRenderImage';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import { LaunchVideo } from './LaunchVideo';
+import { resolveFlashPlayback } from '../data/flashPlayback';
 import { recordedDate, validVideo } from '../data/editorialSupplements';
 import './DetailLayout.css';
 
@@ -81,7 +82,7 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
     const customers = usable(article.customerType) ?? foundingLine?.match(/主要为([^。；]+?)做营销/)?.[1];
     const stage = usable(article.stage) ?? foundingLine?.match(/公开版免费浏览[^。]*/)?.[0];
     const video = article.kind === 'flash' && article.launch !== false && recordedDate(article.occurredAt)
-        && recordedDate(article.displayDate) && validVideo(article.video) ? article.video : undefined;
+        && recordedDate(article.displayDate) && validVideo(article.video) && resolveFlashPlayback(article.video.url) ? article.video : undefined;
     const audience = !startup ? insight?.match(/^(?:这件事)?影响谁[？?][\r\n]+([^。\n]+)/)?.[1] : undefined;
     const category = usable(card?.category) ?? (!startup && /机器人/.test(lead) && /评测/.test(conclusion) ? '机器人评测' : undefined);
     const facts = (startup && (founded || location || customers || stage)
@@ -130,7 +131,7 @@ export function NewsDetailView({ runtime, error }: { runtime?: EditorialRuntime;
             </header>
             {video && <section className="my-6 space-y-3" aria-label="发布会视频">
                 <h2 className="text-xl font-semibold">{video.title}</h2>
-                <LaunchVideo key={video.url} video={video} poster={cover} />
+                <LaunchVideo key={video.url} video={video} poster={cover} strictFlash />
             </section>}
             {facts.length > 0 && <dl className="detail-facts" style={{ '--detail-fact-count': facts.length } as CSSProperties}>
                 {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}

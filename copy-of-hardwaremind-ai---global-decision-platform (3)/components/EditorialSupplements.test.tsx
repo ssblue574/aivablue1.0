@@ -21,7 +21,7 @@ const card: RuntimeCard = {
 };
 const chinaPrice = { currency: 'CNY' as const, value: 510, sourceUrl: 'https://example.org/price', checkedOn: today };
 const purchase = { name: '品牌店', url: 'https://example.org/shop', market: '中国大陆' };
-const video = { title: '示例发布会', url: 'https://example.org/event.mp4', source: '品牌方', occurredAt: today };
+const video = { title: '示例发布会', url: 'https://m0-ar.github.io/sceneproof/app/proof.html', source: '品牌方', occurredAt: today };
 const news: RuntimeArticle = {
     id: 'news', kind: 'flash', channel: 'intel', source: '媒体', sourceUrl: 'https://example.org/news', image: '',
     imageStatus: 'fallback', occurredAt: today, displayDate: today,
@@ -141,10 +141,10 @@ describe('补充资料与原稿隔离', () => {
         expect(merged.standaloneVideos).toHaveLength(1);
         render(<MemoryRouter><ThemeProvider><KeynoteView keynotes={[]} t={() => 'zh-CN'}
             articles={merged.articles} standaloneVideos={merged.standaloneVideos} /></ThemeProvider></MemoryRouter>);
-        expect(screen.getByText('独立发布')).toBeTruthy();
+        expect(screen.queryByText('独立发布')).toBeNull();
         expect(screen.getByText('阅读快讯').getAttribute('href')).toBe('/news/news');
-        expect(screen.getAllByText(/前往原站观看/)).toHaveLength(2);
-        expect(document.querySelector('video')?.src).toBe(video.url);
+        expect(screen.queryByText(/前往原站观看/)).toBeNull();
+        expect(document.querySelector('video')?.getAttribute('src')).toContain('sceneproof-aura.mp4');
         expect(document.querySelector('details a')?.getAttribute('href')).toBe('/news/old');
         expect(document.querySelector('details')?.open).toBe(false);
     });
@@ -153,14 +153,21 @@ describe('补充资料与原稿隔离', () => {
         const articles = [{ ...news, video }];
         render(<MemoryRouter initialEntries={['/news/news']}><Routes><Route path="/news/:id"
             element={<NewsDetailView runtime={{ ...runtime, articles }} error={false} />} /></Routes></MemoryRouter>);
-        expect(document.querySelector('video')?.src).toBe(video.url);
+        expect(document.querySelector('video')?.getAttribute('src')).toContain('sceneproof-aura.mp4');
         expect(screen.getByText('原稿仍可查阅')).toBeTruthy();
         cleanup();
         const { rerender } = render(<LaunchVideo video={{ ...video, url: 'https://example.org/watch' }} />);
         expect(document.querySelector('video,iframe')).toBeNull();
+        expect(screen.queryByRole('link')).toBeNull();
         rerender(<LaunchVideo video={{ ...video, url: 'https://youtu.be/abcdefghijk' }} />);
         fireEvent.click(screen.getByRole('button'));
         expect(document.querySelector('iframe')?.src).toContain('https://www.youtube-nocookie.com/embed/abcdefghijk');
+        expect(screen.queryByRole('link')).toBeNull();
+        rerender(<LaunchVideo key="unreviewed" video={{ ...video, url: 'https://example.org/unknown-rights.mp4' }} strictFlash />);
+        expect(document.querySelector('video,iframe')).toBeNull();
+        rerender(<LaunchVideo video={{ ...video, url: 'https://developer.apple.com/cn/videos/play/wwdc2026/101/' }} strictFlash />);
+        fireEvent.click(screen.getByRole('button'));
+        expect(document.querySelector('iframe')?.src).toContain('/embed/hF8swzNR1-o');
     });
 
     it('初创详情直接显示结构化事实和待核缺口', () => {
