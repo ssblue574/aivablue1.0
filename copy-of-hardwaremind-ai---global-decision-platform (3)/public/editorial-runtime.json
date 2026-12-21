@@ -23124,6 +23124,51 @@
   ],
   "articles": [
     {
+      "id": "intel-mixxx-257-cue-routing-20261219",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-19",
+      "displayDate": "2026-12-19",
+      "line": "资讯",
+      "source": "Mixxx 项目发布说明与控制器手册、Pioneer DJ 产品档案、Marius Nestor 在 Tux Machines 发布的版本短讯",
+      "sourceUrl": "https://mixxx.org/news/2026-12-19-mixxx-2_5_7-released/",
+      "locales": {
+        "zh": {
+          "title": "Mixxx 2.5.7 修复耳机和返听单声道混音，更新多款老控制器映射",
+          "lead": "用开源软件 Mixxx 给现场活动放音乐，台下音箱、台上返听和耳机里听到的内容可能各不相同。12月19日发布的新版修复了其中两路在单声道模式下的混音问题，也调整了先锋 DDJ-SX 等设备的控制映射。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在活动现场，调音台旁的人常要一边听正在播放的音乐，一边从耳机里找下一首歌的起拍点。返听音箱让操作者听清现场节奏，耳机则可以单独预听还没送到主音箱的曲目。只检查观众席的声音，很容易漏掉另外两路的问题。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "开源打碟软件 Mixxx 在12月19日发布了2.5.7版。项目团队把它列为2.5系列收尾的维护版本，明确列出一项音频修复。选择单声道模式时，软件现在能在耳机和现场返听输出端正确地把左右声道混合起来。如果一段素材把人声和伴奏分放在左右两边，只取其中一边就会丢掉另一部分。把两边的内容合到一起，才能让单声道监听保留两侧的信息。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "另一个变化发生在实体控制器和软件之间。更新映射的设备包括先锋 DDJ-400、DDJ-SX、Hercules DJControl Inpulse 500 和 Numark DJ2GO2 Touch 等。以四通道的 DDJ-SX 为例，先锋的产品资料列出了独立返听接口和两组主输出。早在 Mixxx 2.4 版手册里，就能查到这款控制器的分轨预听按键、耳机音源选择旋钮和返听音量控制。此次改动延续了已有支持，用户无需把它理解为第一次适配这台设备。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对于在不同场地之间携带曲库的人，这次维护还涉及从 Rekordbox 使用的移动存储设备导入音乐。开发团队修复了识别隐藏目录 .PIONEER 时的问题，也处理了在 macOS 沙盒环境下导入时发生的崩溃。曲库扫描如果中途取消，现在可以继续扫描。删除历史记录条目时，曲目上次播放的时间也能保留下来。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "项目发布说明没有逐个列出每款控制器改动了哪些按键，也没有给出不同声卡下的延迟测试结果。打算沿用自定义映射的用户，仍需在自己的系统上确认旋钮、耳机预听和返听输出能否按原来的方式配合。"
+            }
+          ],
+          "insight": "现场换版前，可以用左右声道分别报出不同数字的短录音，逐路检查耳机和返听音箱能否在单声道模式下听到两组数字，再切换预听按键确认主输出没有跟着改变。这两步分别检查混音和控制映射，比只在主音箱上试听一首歌更容易定位问题。"
+        }
+      },
+      "image": "/images/cards/intel-mixxx-257-cue-routing-20261219.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Pioneer_DDJ-SX%2C_2x_MacBook_Pro%2C_and_Arturia_Minilab_%282015-05-22_16.00.21_by_Jan-Willem_Reusin%29.jpg",
+      "imageCredit": "Jan-Willem Reusink（Flickr 用户 Jimmy Benson）／Wikimedia Commons，2015年5月22日摄，Pioneer DDJ-SX 与其他现场音乐设备资料照，非新版软件实测。CC BY 2.0，裁切转码，https://creativecommons.org/licenses/by/2.0/ 。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Pioneer_DDJ-SX%2C_2x_MacBook_Pro%2C_and_Arturia_Minilab_%282015-05-22_16.00.21_by_Jan-Willem_Reusin%29.jpg",
+      "admittedOn": "2026-12-21"
+    },
+    {
       "id": "intel-korea-chipshare-20261221",
       "channel": "intel",
       "kind": "headline",
