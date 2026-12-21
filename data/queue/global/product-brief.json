@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-21",
   "counts": {
-    "raw": 155,
-    "groups": 135,
+    "raw": 156,
+    "groups": 136,
     "merged": 20,
-    "firstSeen": 8,
-    "reportToday": 0,
+    "firstSeen": 9,
+    "reportToday": 1,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
     "namedSpecPages": 9,
     "withNamedFields": 5,
     "verify": 9,
-    "other": 5,
+    "other": 6,
     "undated": 2,
     "index": 51,
     "older": 37,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 1,
-    "targets": 48,
-    "issued": 8,
-    "pending": 8,
+    "targets": 49,
+    "issued": 5,
+    "pending": 4,
     "restricted": 2,
-    "pages": 40,
-    "readable": 35,
+    "pages": 45,
+    "readable": 40,
     "nativePrice": 8,
     "nativeCNY": 1,
-    "nativeImages": 26,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 31,
+    "imageChecked": 11,
+    "imageHeaders": 11,
     "salesReview": 0,
-    "nativeFeatures": 22,
-    "nativeSpecs": 18,
+    "nativeFeatures": 24,
+    "nativeSpecs": 20,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 35
@@ -335,38 +335,38 @@
     {
       "day": "2026-12-21",
       "counts": {
-        "raw": 155,
-        "groups": 135,
+        "raw": 156,
+        "groups": 136,
         "merged": 20,
-        "firstSeen": 8,
-        "reportToday": 0,
+        "firstSeen": 9,
+        "reportToday": 1,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
         "namedSpecPages": 9,
         "withNamedFields": 5,
         "verify": 9,
-        "other": 5,
+        "other": 6,
         "undated": 2,
         "index": 51,
         "older": 37,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 1,
-        "targets": 48,
-        "issued": 8,
-        "pending": 8,
+        "targets": 49,
+        "issued": 5,
+        "pending": 4,
         "restricted": 2,
-        "pages": 40,
-        "readable": 35,
+        "pages": 45,
+        "readable": 40,
         "nativePrice": 8,
         "nativeCNY": 1,
-        "nativeImages": 26,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 31,
+        "imageChecked": 11,
+        "imageHeaders": 11,
         "salesReview": 0,
-        "nativeFeatures": 22,
-        "nativeSpecs": 18,
+        "nativeFeatures": 24,
+        "nativeSpecs": 20,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 35
@@ -648,6 +648,36 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "837336e1cfc0748f9e4e",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding)",
+          "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
+          "source": "CNX Software 嵌入式新品",
+          "index": false,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-21",
+          "event": "reference",
+          "originalReportDate": "2026-12-21"
+        }
+      ],
+      "targets": [
+        "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-21",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -2896,7 +2926,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -3018,7 +3049,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -3633,7 +3665,8 @@
           "index": false,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-14",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -3647,7 +3680,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 699,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3662,7 +3708,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-11"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -3685,7 +3732,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "articleDate": "2026-12-11",
+          "event": {
+            "type": "厂商展示升级款",
+            "on": "2026-12-10"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4642,6 +4699,39 @@
       }
     },
     {
+      "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding) - CNX Software",
+        "articleDate": "2026-12-21",
+        "specs": [
+          "240MHz",
+          "8MB",
+          "16MB",
+          "2.4GHz",
+          "2.0GHz",
+          "845MHz",
+          "160MHz",
+          "2GB",
+          "4GB",
+          "32GB",
+          "8MP",
+          "200Hz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 214365
+      }
+    },
+    {
       "url": "https://www.ithome.com/1/044/525.htm",
       "day": "2026-12-21",
       "attempts": 1,
@@ -5261,6 +5351,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/322.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
       "day": "2026-12-21",
       "attempts": 1,
@@ -5283,6 +5386,19 @@
         ],
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/220.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "印度公布军用人形机器人 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
       }
     },
     {
@@ -5686,6 +5802,11 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 130098
       }
     },
     {
@@ -5899,6 +6020,59 @@
         "eventHint": {
           "type": "媒体报道开售",
           "on": "2026-12-15"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "200W",
+          "245W",
+          "120.8x76.5x66mm",
+          "80cm",
+          "120cm",
+          "140W",
+          "65W",
+          "22.5W",
+          "195W",
+          "90W",
+          "72hours",
+          "12°C"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
+        "reportedPrices": [
+          {
+            "value": 699,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+        "articleDate": "2026-12-11",
+        "features": [
+          "地形感知",
+          "仿生操作"
+        ],
+        "specs": [],
+        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
+        "eventHint": {
+          "type": "厂商展示升级款",
+          "on": "2026-12-10"
         }
       }
     }
