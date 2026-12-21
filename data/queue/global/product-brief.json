@@ -2,18 +2,18 @@
   "schema": 1,
   "day": "2026-12-22",
   "counts": {
-    "raw": 167,
-    "groups": 146,
+    "raw": 169,
+    "groups": 148,
     "merged": 21,
-    "firstSeen": 6,
-    "reportToday": 5,
+    "firstSeen": 8,
+    "reportToday": 7,
     "catalogueToday": 0,
-    "samePage": 1,
-    "withFields": 1,
-    "namedSpecPages": 5,
-    "withNamedFields": 1,
-    "verify": 8,
-    "other": 10,
+    "samePage": 2,
+    "withFields": 2,
+    "namedSpecPages": 6,
+    "withNamedFields": 2,
+    "verify": 9,
+    "other": 11,
     "undated": 2,
     "index": 51,
     "older": 45,
@@ -22,18 +22,18 @@
     "priceConflicts": 1,
     "targets": 50,
     "issued": 8,
-    "pending": 34,
-    "restricted": 0,
-    "pages": 16,
-    "readable": 15,
-    "nativePrice": 4,
+    "pending": 26,
+    "restricted": 2,
+    "pages": 24,
+    "readable": 20,
+    "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 8,
-    "imageChecked": 4,
-    "imageHeaders": 4,
+    "nativeImages": 11,
+    "imageChecked": 6,
+    "imageHeaders": 6,
     "salesReview": 0,
-    "nativeFeatures": 7,
-    "nativeSpecs": 5,
+    "nativeFeatures": 10,
+    "nativeSpecs": 7,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 36
@@ -394,18 +394,18 @@
     {
       "day": "2026-12-22",
       "counts": {
-        "raw": 167,
-        "groups": 146,
+        "raw": 169,
+        "groups": 148,
         "merged": 21,
-        "firstSeen": 6,
-        "reportToday": 5,
+        "firstSeen": 8,
+        "reportToday": 7,
         "catalogueToday": 0,
-        "samePage": 1,
-        "withFields": 1,
-        "namedSpecPages": 5,
-        "withNamedFields": 1,
-        "verify": 8,
-        "other": 10,
+        "samePage": 2,
+        "withFields": 2,
+        "namedSpecPages": 6,
+        "withNamedFields": 2,
+        "verify": 9,
+        "other": 11,
         "undated": 2,
         "index": 51,
         "older": 45,
@@ -414,29 +414,31 @@
         "priceConflicts": 1,
         "targets": 50,
         "issued": 8,
-        "pending": 34,
-        "restricted": 0,
-        "pages": 16,
-        "readable": 15,
-        "nativePrice": 4,
+        "pending": 26,
+        "restricted": 2,
+        "pages": 24,
+        "readable": 20,
+        "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 8,
-        "imageChecked": 4,
-        "imageHeaders": 4,
+        "nativeImages": 11,
+        "imageChecked": 6,
+        "imageHeaders": 6,
         "salesReview": 0,
-        "nativeFeatures": 7,
-        "nativeSpecs": 5,
+        "nativeFeatures": 10,
+        "nativeSpecs": 7,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 36
       },
       "usage": {
         "firecrawl": 0,
-        "apify": 0
+        "apify": 1
       },
       "checked": {
         "firecrawl": [],
-        "apify": []
+        "apify": [
+          "https://www.mi.com/shop/buy/detail?product_id=25988"
+        ]
       },
       "paused": [],
       "editorial": {
@@ -470,6 +472,33 @@
       "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-21",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "50302ddeed00b852d252",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "(PR) Longsys Launches Its First LPDIMM, Bringing Low-Power, High-Bandwidth Memory to Edge AI Devices",
+          "url": "https://www.techpowerup.com/356011/longsys-launches-its-first-lpdimm-bringing-low-power-high-bandwidth-memory-to-edge-ai-devices",
+          "source": "TechPowerUp",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -775,6 +804,33 @@
           "title": "Robots humanoides Z01 de Zoomlion y RobotOps en el RoboCup Asia-Pacific Changsha Invitational 2026",
           "url": "https://www.prnewswire.com/news-releases/robots-humanoides-z01-de-zoomlion-y-robotops-en-el-robocup-asia-pacific-changsha-invitational-2026-302972947.html",
           "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "5eaee20e4a4e97d8a674",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Lumotive and onsemi develop long-range 3D sensing kit for autonomous robots",
+          "url": "https://roboticsandautomationnews.com/2026/12/21/lumotive-and-onsemi-develop-long-range-3d-sensing-kit-for-autonomous-robots/109184/",
+          "source": "Robotics & Automation News",
           "index": false,
           "firstSeen": "2026-12-22",
           "reportDate": "2026-12-22",
@@ -2226,7 +2282,23 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/040/128.htm",
+          "articleDate": "2026-12-10",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-10"
+          },
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -2364,8 +2436,23 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
+      "evidence": [
+        {
+          "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+          "articleDate": null,
+          "event": null,
+          "prices": [
+            {
+              "currency": "CNY",
+              "value": 2799,
+              "basis": "商城目录标价，规格库存待核"
+            }
+          ]
+        }
+      ],
+      "unverifiedPrices": [
+        "https://www.mi.com/shop/buy/detail?product_id=25988"
+      ]
     },
     {
       "id": "1cb37bd9f2d2e546f58c",
@@ -2671,7 +2758,25 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/031/160.htm",
+          "articleDate": "2026-11-23",
+          "event": null,
+          "prices": [
+            {
+              "value": 7999,
+              "currency": "CNY",
+              "basis": "定价"
+            },
+            {
+              "value": 6999,
+              "currency": "CNY",
+              "basis": "首发价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3055,7 +3160,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-18",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-18"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4813,6 +4928,11 @@
         ],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/44023536-b90e-4918-9b98-5c9e15433bdb.png"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 708907
       }
     },
     {
@@ -5244,6 +5364,223 @@
         "image": null,
         "articleDate": null
       }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://www.ithome.com/1/040/128.htm",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W"
+        ],
+        "features": [
+          "语音控制",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-10"
+        }
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "小米 AI 眼镜 Pro立即购买-小米商城",
+        "model": "小米 AI 眼镜 Pro",
+        "productId": "25988",
+        "specs": [],
+        "features": [],
+        "image": null,
+        "articleDate": null,
+        "reportedPrices": [
+          {
+            "currency": "CNY",
+            "value": 2799,
+            "basis": "商城目录标价，规格库存待核"
+          }
+        ]
+      },
+      "apify": {
+        "status": "conflict",
+        "prices": [
+          2799
+        ],
+        "currency": "CNY",
+        "conditions": [
+          "多规格"
+        ],
+        "apiStatus": 200,
+        "json": true,
+        "targetStatus": 200,
+        "urlMatches": true
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/031/160.htm",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备,6999 元 - IT之家",
+        "articleDate": "2026-11-23",
+        "specs": [
+          "1.8kg",
+          "900W",
+          "3000mAh",
+          "3小时"
+        ],
+        "features": [
+          "助力控制"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/91c31209-5f8a-4caa-bce3-155e72ffeec3.png",
+        "reportedPrices": [
+          {
+            "value": 7999,
+            "currency": "CNY",
+            "basis": "定价"
+          },
+          {
+            "value": 6999,
+            "currency": "CNY",
+            "basis": "首发价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "currency": "USD",
+        "value": 24,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14.webp?v=1797581177",
+        "observedOn": "2026-12-22"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-CAM-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-18"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 24,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-22"
+        },
+        "title": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "24.0x24.0x13.5mm",
+          "24.0x24.0x14.1mm",
+          "7.3g",
+          "6.5g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R-CAM: 24.0 x 24.0 x 13.5mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R-CAM: 7.3g Atomic Voice Base: 6.5g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14_1200x.webp?v=1797581177"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 40520
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "unexpected-page"
     }
   ],
   "worklist": [
@@ -5260,16 +5597,6 @@
     },
     {
       "hour": 2,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-21T18:06:28.485Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 3,
       "family": "智能收音",
       "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
@@ -5279,7 +5606,27 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
+      "hour": 3,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-21T18:06:28.485Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
       "hour": 4,
+      "family": "智能感知",
+      "title": "OAK-D-POE",
+      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
+      "listedCNY": 4030,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 5,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -5289,23 +5636,13 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 5,
+      "hour": 6,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 6,
-      "family": "智能感知",
-      "title": "OAK-D-POE",
-      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
-      "listedCNY": 4030,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -5364,22 +5701,22 @@
     },
     {
       "hour": 13,
-      "family": "移动机器人",
-      "title": "UGV Rover PT Jetson Orin ROS2 Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
-      "listedCNY": 7020.51,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 14,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
       "listedCNY": 1799,
       "stock": false,
       "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 14,
+      "family": "移动机器人",
+      "title": "UGV Rover PT Jetson Orin ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
+      "listedCNY": 7020.51,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
