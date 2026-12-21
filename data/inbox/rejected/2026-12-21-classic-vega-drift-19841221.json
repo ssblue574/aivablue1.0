@@ -1,0 +1,93 @@
+{
+  "id": "classic-vega-drift-19841221",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "维加二号把气球送进金星云层，地球上的天线怎么测风？",
+  "gist": "气球只在云中漂了不到两天。地球上相隔遥远的天线一起听，连它发信时所在的位置也成了观测数据。",
+  "source": "欧洲航天局、美国国家航空航天局、喷气推进实验室",
+  "sourceUrl": "https://www.esa.int/articles/about-us/directorates/science/history-of-cometary-missions",
+  "verifiedSources": [
+    "https://www.esa.int/articles/about-us/directorates/science/history-of-cometary-missions",
+    "https://tmo.jpl.nasa.gov/progress_report/42-85/85Q.PDF",
+    "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/d/DSC_monograph24.pdf"
+  ],
+  "occurredAt": "1984-12-21",
+  "category": "行星探测仪器",
+  "risk": "日期为维加二号发射日。金星气球实验和飞掠哈雷彗星分属随后两年。",
+  "gap": "封面拍摄于史密森尼乌德瓦尔－哈齐中心，展示维加计划气球展品。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Russian_%22Vega%22_balloon_mission_to_Venus_on_display_at_the_Udvar-Hazy_museum.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Russian_%22Vega%22_balloon_mission_to_Venus_on_display_at_the_Udvar-Hazy_museum.jpg",
+  "imageCredit": "Geoffrey A. Landis（Geoffrey.landis），维加金星气球展品，2011，Wikimedia Commons，CC BY-SA 4.0，转码沿用原许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Russian_%22Vega%22_balloon_mission_to_Venus_on_display_at_the_Udvar-Hazy_museum.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "维加二号 · 金星气球实验",
+    "opening": "把风速计固定在地面，空气会从它身边吹过。要是把仪器挂在随风飘走的气球下面，又该拿什么作参照？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "让一部分仪器停在半空",
+        "body": "1984 年 12 月 21 日，苏联发射维加二号。它要赶去拍摄哈雷彗星，途中还要探访金星。次年 6 月 15 日，着陆器降到金星表面，另一组仪器却由气球托着，在离地约五十四公里的高度随大气漂移。",
+        "facts": [
+          {
+            "label": "发射日期",
+            "value": "1984 年 12 月 21 日"
+          },
+          {
+            "label": "抵达金星",
+            "value": "1985 年 6 月 15 日"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "吊舱里的仪器各看一个方向",
+        "body": "气球带着温度和压力传感器，还有一台专门测垂直风的风速计。要知道整只气球往水平方向走了多远，研究人员还得从外面看它。最合用的标记就在吊舱里，正是把测量结果送回地球的无线电发射机。",
+        "facts": [
+          {
+            "label": "漂浮高度",
+            "value": "约 54 公里"
+          },
+          {
+            "label": "原位测量",
+            "value": "温度、气压和垂直风"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "拿经过金星的飞船当参照",
+        "body": "地球上相距很远的射电天线同时接收气球和飞掠器发来的信号。研究人员比较两组信号到达各站的时间差，用差分甚长基线干涉测量追踪气球。把各次测出的位置按时间排开，就能估算它随风移动的速度。",
+        "facts": [
+          {
+            "label": "参照信号",
+            "value": "维加飞掠器"
+          },
+          {
+            "label": "接收网络",
+            "value": "包括深空网 64 米天线"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "每次只开机发报五分半",
+        "body": "为了省电，气球每小时只发射一到两次，每次三百三十秒。维加二号的气球传了四十六个半小时的数据。今天再读这份实验记录，仍能看出测风仪器的边界有多远。吊舱里的传感器记录当地空气的变化，远在地球的天线补上了它走过的路。",
+        "facts": [
+          {
+            "label": "单次发射",
+            "value": "330 秒"
+          },
+          {
+            "label": "传输历时",
+            "value": "46.5 小时"
+          }
+        ]
+      }
+    ]
+  }
+}
