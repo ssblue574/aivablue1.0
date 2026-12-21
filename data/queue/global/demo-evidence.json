@@ -1,11 +1,11 @@
 {
   "day": "2026-12-22",
-  "searched": 108,
-  "examined": 1,
-  "apiCalls": 3,
-  "readme": 1,
+  "searched": 92,
+  "examined": 21,
+  "apiCalls": 12,
+  "readme": 21,
   "refused": 0,
-  "status": "http-403",
+  "status": "ok",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -113,12 +113,6 @@
       "updated": "2026-12-19T16:34:49Z",
       "day": "2026-12-20",
       "retryAt": 1797720688771
-    },
-    {
-      "name": "3merillon/mote",
-      "updated": "2026-12-19T17:26:12Z",
-      "day": "2026-12-20",
-      "retryAt": 1797731466282
     },
     {
       "name": "Junghwan0516/agent-commonroom",
@@ -1281,12 +1275,6 @@
       "retryAt": 1797825947449
     },
     {
-      "name": "RitOnchain/opentick",
-      "updated": "2026-12-20T10:27:21Z",
-      "day": "2026-12-21",
-      "retryAt": 1797836047901
-    },
-    {
       "name": "newbeeyu/code-history-short",
       "updated": "2026-12-19T03:42:17Z",
       "day": "2026-12-21",
@@ -1971,23 +1959,138 @@
       "updated": "2026-12-21T16:13:53Z",
       "day": "2026-12-22",
       "retryAt": 1797891381501
+    },
+    {
+      "name": "RitOnchain/opentick",
+      "updated": "2026-12-20T10:27:21Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "halsulaiman/tibyan",
+      "updated": "2026-12-20T08:47:55Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "3merillon/mote",
+      "updated": "2026-12-21T14:12:48Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "structural-explainability/se-illuminator-partial-evidence",
+      "updated": "2026-12-20T18:46:20Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "samiahraf/proxy-server",
+      "updated": "2026-12-21T11:59:33Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "JB243/cup-echo",
+      "updated": "2026-12-20T04:40:07Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "sidhanshumonga/uxe-skills",
+      "updated": "2026-12-21T12:33:19Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "pablo-cano/overdot",
+      "updated": "2026-12-21T14:37:35Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "tingwei628/KokoroNui",
+      "updated": "2026-12-20T14:12:22Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "istiaqdev/diagram-design",
+      "updated": "2026-12-19T23:24:47Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "Michalogene/cloud-atlas",
+      "updated": "2026-12-21T18:03:13Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "phil8-li/open-genui-protocol",
+      "updated": "2026-12-21T11:58:29Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "oxbfnohom/nullcap",
+      "updated": "2026-12-20T16:13:13Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "aiherd-dev/aih",
+      "updated": "2026-12-21T10:14:26Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "ravshanbek-ds/uzmatch",
+      "updated": "2026-12-21T17:37:57Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "sokmo-io/website",
+      "updated": "2026-12-21T18:03:24Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "JesseCHale/HaleHound-ASCII-Crowned-Skull-King",
+      "updated": "2026-12-21T01:42:53Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "Skitzy1/NightUI",
+      "updated": "2026-12-21T17:22:58Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
+    },
+    {
+      "name": "JesseCHale/HaleHound-ASCII-Death-of-Christmas",
+      "updated": "2026-12-21T03:32:22Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "lcww1/turmites-macos",
+      "updated": "2026-12-20T22:51:25Z",
+      "day": "2026-12-22"
+    },
+    {
+      "name": "esahin99/german-bureaucracy-rag",
+      "updated": "2026-12-20T21:07:10Z",
+      "day": "2026-12-22",
+      "retryAt": 1797897870367
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"try the demo\" in:readme",
+      "date": "created",
+      "term": "\"live demo\" in:readme",
       "returned": 60,
-      "eligible": 60
+      "eligible": 59
     },
     {
       "date": "created",
-      "term": "\"离线演示\" in:readme",
-      "returned": 48,
-      "eligible": 44
+      "term": "\"interactive example\" in:readme",
+      "returned": 32,
+      "eligible": 32
     }
   ],
-  "releases": 0,
+  "releases": 1,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
