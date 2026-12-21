@@ -1,0 +1,24 @@
+{
+  "id": "intel-linux-74-amdgpu-frl-20261220",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-20",
+  "source": "Linus Torvalds 在 Linux 内核邮件列表发布的正式版公告",
+  "sourceUrl": "https://lore-kernel.gnuweeb.org/lkml/CAHk-%3Dwjv%2BK2fdecBN%3D0Sv4dVO2ycdBzM%3DdHT96_zQk9w7rkzhg%40mail.gmail.com/T/",
+  "verifiedSources": [
+    "https://lore-kernel.gnuweeb.org/lkml/CAHk-%3Dwjv%2BK2fdecBN%3D0Sv4dVO2ycdBzM%3DdHT96_zQk9w7rkzhg%40mail.gmail.com/T/",
+    "https://www.phoronix.com/news/Linux-7.4-Released",
+    "https://www.phoronix.com/news/Linux-7.4-Graphics-Drivers",
+    "https://www.hdmi.org/spec21sub/ultrahighspeedcable"
+  ],
+  "title": "Linux 7.4 正式发布，AMD 显卡默认启用 HDMI 2.1 高带宽传输",
+  "lead": "北京时间12月21日凌晨，Linux 7.4 正式发布。使用开源 AMDGPU 驱动连接高刷新率电视的用户，可以在兼容设备上直接使用固定速率链路，省去手动开启这项功能的步骤。",
+  "content": "客厅里有一台支持高刷新率的电视，电脑也能在游戏中渲染出足够多的画面，为什么用 HDMI 连接后，系统的显示设置里仍然找不到想要的刷新率？对使用 Linux 和 AMD 显卡的人来说，过去需要检查的一项设置是内核驱动是否开启了固定速率链路。世界协调时12月20日20时48分，林纳斯·托瓦兹在内核邮件列表宣布发布 Linux 7.4。这个版本改变了上述功能的默认设置。\n\n固定速率链路的英文缩写是 FRL。它为 HDMI 传输更高分辨率和刷新率的画面提供了带宽。以同样的分辨率和色彩设置为例，每秒传送一百二十幅完整画面，需要处理的原始像素数量是六十幅时的两倍。显卡渲染完一帧后，显示接口还要能按时把它交给电视。驱动没有启用双方都支持的高速传输方式，也会限制最终可选的显示模式。\n\n这项改动分了几步落地。开源驱动在 Linux 7.2 阶段已经合入初步支持，当时默认关闭。随后开发者补上了通过 HDMI 使用可变刷新率、FreeSync 和自动低延迟模式等功能。到了 7.4，驱动才把固定速率链路改为默认开启。对曾经需要手动调整参数的用户，这次升级首先简化了配置。\n\n几项功能解决的问题各不相同。可变刷新率允许屏幕随显卡交付画面的节奏调整刷新时机，自动低延迟模式则让兼容电视切换到延迟较低的处理方式。两者都不能增加显卡每秒完成渲染的帧数。即使系统列出了高刷新率选项，游戏在复杂场景里仍可能跟不上屏幕。\n\n实际使用还取决于显卡输出端、电视所选插口、线缆和中间设备。若电脑先接影音功放再转接电视，功放也要能传递相应信号。发行版何时提供这版内核另有各自的更新安排，不能从上游发布日期推断每台设备都已切换。",
+  "insight": "判断升级是否有效，可以先固定显卡、线缆和电视端口，记录更新前后系统能选的分辨率、刷新率和色深，再比较游戏帧率。若直连电视能选高刷、接回功放就消失，优先检查中间设备的透传能力，比反复调整游戏画质更容易找到原因。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/HDMI-Connector.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg",
+  "imageCredit": "Evan-Amos／Wikimedia Commons，标准 HDMI 插头实拍，作者已释入公有领域。接口外形资料图，不代表特定速率认证。"
+}

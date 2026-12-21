@@ -33,8 +33,8 @@
       "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 5,
-      "verifiedReserveGap": 5
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
@@ -109,11 +109,14 @@
         "classic-sanyo-nose-19970322",
         "classic-xinyi-pendulum-20041231",
         "intel-alxa-haoning-grid-20261219",
+        "intel-c919-macao-inflight-wifi-20261219",
+        "intel-dubai-mustaqbal-underpasses-20261220",
         "intel-fjnu-daqian-research-datasets-20261219",
         "intel-sdl-352-wayland-preview-20261219",
         "intel-vietnam-bac-kan-cao-bang-20261220",
         "intel-yokohama-kamiseya-overpass-20261219",
         "startup-aries-global-cvf-20261201",
+        "startup-cloudbackend-seed-20261118",
         "startup-jamie-kombucha-speakers-20261124",
         "startup-linq-doordash-messaging-20261118",
         "startup-mottu-uber-fleet-20261208",
@@ -124,13 +127,9 @@
         "startup-xebo-egf-feedback-20261126"
       ],
       "failed": [],
-      "untested": [
-        "intel-c919-macao-inflight-wifi-20261219",
-        "intel-dubai-mustaqbal-underpasses-20261220",
-        "startup-cloudbackend-seed-20261118"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-21T00:56:22.175Z",
+    "checkedAt": "2026-12-21T03:25:39.176Z",
     "eligibleIds": [
       "classic-ames-lastsignal-20030123",
       "classic-anderton-caisson-18750726",
@@ -488,7 +487,7 @@
         ]
       },
       "next": {
-        "total": 5,
+        "total": 7,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -509,19 +508,19 @@
             1
           ],
           [
+            "chinanews.com",
+            1
+          ],
+          [
             "city.yokohama.lg.jp",
             1
           ],
           [
+            "gulfnews.com",
+            1
+          ],
+          [
             "libsdl.org",
-            1
-          ],
-          [
-            "office.fjnu.edu.cn",
-            1
-          ],
-          [
-            "thinktank.cnfin.com",
             1
           ]
         ]
@@ -665,9 +664,10 @@
         ]
       },
       "next": {
-        "total": 9,
+        "total": 10,
         "subjects": {
           "GB": 1,
+          "SE": 1,
           "DE": 1,
           "US": 3,
           "BR": 1,
@@ -682,6 +682,7 @@
         },
         "exposed": {
           "GB": 1,
+          "SE": 1,
           "DE": 1,
           "US": 3,
           "BR": 1,
@@ -698,6 +699,10 @@
             1
           ],
           [
+            "cloudbackend.com",
+            1
+          ],
+          [
             "egf.gov.ae",
             1
           ],
@@ -707,10 +712,6 @@
           ],
           [
             "nextview.vc",
-            1
-          ],
-          [
-            "plurai.ai",
             1
           ]
         ]
