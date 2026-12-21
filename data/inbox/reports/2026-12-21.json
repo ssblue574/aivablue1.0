@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 12,
       "openTopics": 17,
-      "nextDayDrafts": 6,
-      "reserveGap": 4,
+      "nextDayDrafts": 7,
+      "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "flash": {
       "label": "发布快讯",
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -97,9 +97,7 @@
   "inventory": {
     "day": "2026-12-22",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-ames-lastsignal-20030123",
         "classic-anderton-caisson-18750726",
         "classic-coonoor-rack-18990615",
@@ -111,7 +109,6 @@
         "classic-sanyo-nose-19970322",
         "classic-xinyi-pendulum-20041231",
         "intel-alxa-haoning-grid-20261219",
-        "intel-dubai-mustaqbal-underpasses-20261220",
         "intel-fjnu-daqian-research-datasets-20261219",
         "intel-sdl-352-wayland-preview-20261219",
         "intel-vietnam-bac-kan-cao-bang-20261220",
@@ -125,9 +122,14 @@
         "startup-stepsecurity-elephant-20261118",
         "startup-tristar-film-inspection-20261112",
         "startup-xebo-egf-feedback-20261126"
+      ],
+      "failed": [],
+      "untested": [
+        "intel-c919-macao-inflight-wifi-20261219",
+        "intel-dubai-mustaqbal-underpasses-20261220"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-21T00:56:22.175Z",
     "eligibleIds": [
       "classic-ames-lastsignal-20030123",
       "classic-anderton-caisson-18750726",
@@ -140,6 +142,7 @@
       "classic-sanyo-nose-19970322",
       "classic-xinyi-pendulum-20041231",
       "intel-alxa-haoning-grid-20261219",
+      "intel-c919-macao-inflight-wifi-20261219",
       "intel-dubai-mustaqbal-underpasses-20261220",
       "intel-fjnu-daqian-research-datasets-20261219",
       "intel-sdl-352-wayland-preview-20261219",
@@ -483,14 +486,43 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 5,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "CN": 1,
+          "VN": 1,
+          "JP": 1
+        },
+        "exposed": {
+          "CN": 1,
+          "VN": 1,
+          "JP": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "baochinhphu.vn",
+            1
+          ],
+          [
+            "city.yokohama.lg.jp",
+            1
+          ],
+          [
+            "libsdl.org",
+            1
+          ],
+          [
+            "office.fjnu.edu.cn",
+            1
+          ],
+          [
+            "thinktank.cnfin.com",
+            1
+          ]
+        ]
       }
     },
     "startup": {
@@ -629,14 +661,55 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
-        "subjectUnknown": 0,
+        "total": 9,
+        "subjects": {
+          "GB": 1,
+          "DE": 1,
+          "US": 3,
+          "BR": 1,
+          "IL": 1,
+          "FR": 1
+        },
+        "subjectUnknown": 1,
         "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
+        "sources": {
+          "DE": 1,
+          "AE": 1
+        },
+        "exposed": {
+          "GB": 1,
+          "DE": 1,
+          "US": 3,
+          "BR": 1,
+          "IL": 1,
+          "FR": 1,
+          "AE": 1
+        },
+        "concentrated": [
+          "US"
+        ],
+        "topSources": [
+          [
+            "aries.global",
+            1
+          ],
+          [
+            "egf.gov.ae",
+            1
+          ],
+          [
+            "linqapp.com",
+            1
+          ],
+          [
+            "nextview.vc",
+            1
+          ],
+          [
+            "plurai.ai",
+            1
+          ]
+        ]
       }
     }
   },
