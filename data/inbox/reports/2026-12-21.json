@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 12,
+      "admitted": 13,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 12,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 17,
       "nextDayDrafts": 8,
       "reserveGap": 2,
@@ -173,8 +173,8 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -182,8 +182,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 42,
-  "totalAdmitted": 30,
+  "uniqueAdmitted": 43,
+  "totalAdmitted": 31,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -201,7 +201,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 12,
+      "admitted": 13,
       "waiting": 0,
       "reference": 10
     },
@@ -376,7 +376,7 @@
     },
     "intel": {
       "today": {
-        "total": 12,
+        "total": 13,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -409,21 +409,21 @@
             1
           ],
           [
+            "cqnews.net",
+            1
+          ],
+          [
             "finance.sina.cn",
             1
           ],
           [
             "gov.br",
             1
-          ],
-          [
-            "iac.es",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 98,
+        "total": 99,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -786,6 +786,7 @@
     "intel-korea-ai4all-active-use-20261218",
     "intel-langley-twtr1-wind-tunnel-20261218",
     "intel-nz-waikato-cambridge-extension-20261218",
+    "intel-yunyang-jianglong-bridges-20261220",
     "startup-active-surfaces-roll-solar-20261201",
     "startup-aisp-wasabi-scout-20261127",
     "startup-centercheck-store-sales-20261215",
@@ -843,6 +844,7 @@
     "classic-canaveral-return-20151221",
     "classic-meath-roofbox-19671221",
     "classic-springfield-rim-18911221",
+    "intel-yunyang-jianglong-bridges-20261220",
     "startup-centercheck-store-sales-20261215"
   ],
   "waitingIds": [
