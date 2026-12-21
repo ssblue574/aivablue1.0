@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-22",
   "summary": {
-    "total": 773,
-    "uniqueIds": 753,
-    "withGaps": 337,
+    "total": 774,
+    "uniqueIds": 754,
+    "withGaps": 338,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 29,
+      "video": 30,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -98,6 +98,17 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 53,
+      "withGaps": 35,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 30,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 183,
       "withGaps": 51,
@@ -127,17 +138,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "flash": {
-      "total": 52,
-      "withGaps": 34,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 29,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -4654,6 +4654,14 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-wdmtg-codex-loop-comparison-20261221",
+      "channel": "flash",
+      "title": "两份记录用量相同，哪份在循环？开发者公开演示如何排查 Codex 重复输出",
+      "missing": [
+        "video"
       ]
     },
     {
