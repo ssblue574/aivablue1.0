@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 12,
-      "pendingRelease": 4,
+      "pendingRelease": 5,
       "openTopics": 18,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -132,7 +132,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": "2026-12-21T08:52:29.200Z",
+    "checkedAt": "2026-12-21T11:27:07.518Z",
     "eligibleIds": [
       "classic-ames-lastsignal-20030123",
       "classic-anderton-caisson-18750726",
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 19,
+    "pending": 20,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 57,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 58,
+  "totalAdmitted": 40,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -204,7 +204,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 0,
       "reference": 10
     },
@@ -379,11 +379,12 @@
     },
     "intel": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "AU": 1,
           "KR": 2,
           "IN": 1,
           "CN": 2,
@@ -393,6 +394,7 @@
           "NZ": 1
         },
         "exposed": {
+          "AU": 1,
           "KR": 2,
           "IN": 1,
           "CN": 2,
@@ -426,11 +428,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 102,
+        "total": 103,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "AU": 5,
           "KR": 3,
           "IN": 3,
           "CN": 8,
@@ -441,7 +444,6 @@
           "GB": 3,
           "CA": 3,
           "ZA": 1,
-          "AU": 4,
           "TW": 1,
           "CH": 1,
           "NL": 3,
@@ -449,6 +451,7 @@
           "MY": 1
         },
         "exposed": {
+          "AU": 5,
           "KR": 3,
           "IN": 3,
           "CN": 8,
@@ -459,7 +462,6 @@
           "GB": 3,
           "CA": 3,
           "ZA": 1,
-          "AU": 4,
           "TW": 1,
           "CH": 1,
           "NL": 3,
@@ -806,6 +808,7 @@
     "intel-google-vids-regional-voices-20261218",
     "intel-hongkong-hsk-west-transit-20261218",
     "intel-india-semicon-design-access-20261218",
+    "intel-kidston-mine-hydro-financing-20261221",
     "intel-korea-ai4all-active-use-20261218",
     "intel-korea-chipshare-20261221",
     "intel-langley-twtr1-wind-tunnel-20261218",
@@ -881,6 +884,7 @@
     "classic-turpan-gravity-20240903",
     "classic-waterloo-pony-1949",
     "intel-china-lm8a-constellation32-20261221",
+    "intel-kidston-mine-hydro-financing-20261221",
     "intel-korea-chipshare-20261221",
     "intel-mixxx-257-cue-routing-20261219",
     "intel-yunyang-jianglong-bridges-20261220",
