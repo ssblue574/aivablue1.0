@@ -2,18 +2,18 @@
   "schema": 1,
   "day": "2026-12-21",
   "counts": {
-    "raw": 159,
-    "groups": 139,
-    "merged": 20,
-    "firstSeen": 12,
-    "reportToday": 3,
+    "raw": 162,
+    "groups": 140,
+    "merged": 22,
+    "firstSeen": 13,
+    "reportToday": 4,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
     "namedSpecPages": 9,
     "withNamedFields": 5,
     "verify": 10,
-    "other": 7,
+    "other": 8,
     "undated": 2,
     "index": 52,
     "older": 37,
@@ -335,18 +335,18 @@
     {
       "day": "2026-12-21",
       "counts": {
-        "raw": 159,
-        "groups": 139,
-        "merged": 20,
-        "firstSeen": 12,
-        "reportToday": 3,
+        "raw": 162,
+        "groups": 140,
+        "merged": 22,
+        "firstSeen": 13,
+        "reportToday": 4,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
         "namedSpecPages": 9,
         "withNamedFields": 5,
         "verify": 10,
-        "other": 7,
+        "other": 8,
         "undated": 2,
         "index": 52,
         "older": 37,
@@ -677,6 +677,33 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "19f75f5dfbb4580c0429",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "Smart robot alliance rallies 300 Taiwan firms for key modules, global partnerships",
+          "url": "https://www.digitimes.com/news/a20261221PD230/taiwan-robot-alliance-development-technology.html",
+          "source": "DigiTimes",
+          "index": false,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-21",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-21",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -2552,6 +2579,15 @@
           "event": "announcement"
         },
         {
+          "title": "来酷行者ONE外骨骼机器人发布：整机不到2公斤，15秒自行穿脱 - QQ News",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LdG9ncnZLQUQtTUc0Y2IyRW5waU5tNjlMS0xDdzVhUTQzeFZjUHMtaE0yeUlvOHE2eXFjZlp1TFpaMUZkSElhaGk0XzlaNGFBTzlHR0ZB?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-11",
+          "event": "announcement"
+        },
+        {
           "title": "不到2公斤，15秒穿上 来酷发布行者ONE外骨骼机器人 - 中华网",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBLYTJqTHNBOFJ4U3QwQ2oyNFJLekdzbFRCOWJFN1dGQkJvU2xTOV9ON19pYVAtSGJlSlBmdm9jYXo0SUlDa0ljQzNETU1sU2RGM2pWY1gtOWs0UWo4TXowRzVnekx0UDVTaXZBZjhR?oc=5",
           "source": "中国大陆运动训练与辅助",
@@ -2611,6 +2647,15 @@
           "source": "中国大陆运动训练与辅助",
           "index": true,
           "firstSeen": "2026-12-15",
+          "reportDate": "2026-11-23",
+          "event": "announcement"
+        },
+        {
+          "title": "联想推出来酷外骨骼机器人行者 ONE 穿戴式助行设备，6999 元 - 17173",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBTbGQ4Q1VRaEtWM3llbExIWWxoWEp3bGJMUExBN1Z3TnFvMWRhT255YTdwd3g1ZFlzYWdxUkQ1ck5EX0VEMy16clB1ZlZxOUE4bmV1aWc1OVBleGdMN2FUSHBBTmU?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-21",
           "reportDate": "2026-11-23",
           "event": "announcement"
         }
@@ -6347,6 +6392,16 @@
     },
     {
       "hour": 3,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 4,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -6356,23 +6411,13 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 4,
+      "hour": 5,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-AI-Kit.htm",
       "listedCNY": 5262.1,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 5,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -6423,22 +6468,22 @@
     },
     {
       "hour": 11,
-      "family": "移动机器人",
-      "title": "UGV Rover M2 PI5 AI Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
-      "listedCNY": 3532.98,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/new.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 12,
       "family": "智能感知",
       "title": "OAK-D-Lite",
       "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
       "listedCNY": 2290,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 12,
+      "family": "移动机器人",
+      "title": "UGV Rover M2 PI5 AI Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
+      "listedCNY": 3532.98,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/new.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {

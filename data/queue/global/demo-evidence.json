@@ -1,11 +1,11 @@
 {
   "day": "2026-12-21",
-  "searched": 120,
-  "examined": 21,
-  "apiCalls": 11,
-  "readme": 21,
+  "searched": 0,
+  "examined": 0,
+  "apiCalls": 2,
+  "readme": 0,
   "refused": 0,
-  "status": "ok",
+  "status": "unavailable",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -2451,19 +2451,17 @@
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"演示视频\" in:readme",
-      "returned": 60,
-      "eligible": 55
+      "date": "pushed",
+      "term": "\"recorded demo\" in:readme",
+      "unavailable": true
     },
     {
       "date": "created",
-      "term": "\"离线\" \"样例\" in:readme",
-      "returned": 60,
-      "eligible": 57
+      "term": "\"demo data\" \"releases\" in:readme",
+      "unavailable": true
     }
   ],
-  "releases": 4,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
