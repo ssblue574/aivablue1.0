@@ -1,0 +1,38 @@
+{
+  "id": "startup-meissa-aerial-labels-20261208",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2017 年 11 月",
+  "location": "韩国首尔市",
+  "customerType": "建筑企业及工程现场管理团队，浦项建设已采用其平台",
+  "stage": "已获上市前融资，建筑平台已有商业应用，新方法进入定制模型开发",
+  "occurredAt": "2026-12-08",
+  "title": "航拍图只标一成目标，韩国 Meissa 用第二个模型给识别框挑错",
+  "lead": "航拍照片里，相邻车辆挤在一起，识别框偏一点就可能圈到旁边的车。Meissa 团队把方向和位置单独拿出来核对，减少错误标注进入训练集的机会。",
+  "content": "把无人机拍到的工地车辆逐辆圈出来，标注人员既要看清车在哪里，还得沿着车身方向画框。下一处工地换了机型和拍摄角度，原有模型未必认得准。韩国空间智能公司 Meissa 正在研究，能否只让人标出一部分目标，再让两个分工不同的模型补齐训练资料。\n\n12 月 8 日，Meissa 研究人员与高校合作者在 arXiv 提交了论文初稿。公司于 12 月 16 日宣布，论文已获人工智能会议 AAAI 2027 主技术赛道接收。团队把航拍图和卫星图中的目标识别作为试验对象，重点检查机器自动生成的标注能否用于下一轮训练。\n\n常见做法是让负责识别的模型先画框，再挑出它自己最有把握的结果。问题在于，模型很确定画面里有一辆车，仍然可能把车身的方向画错。研究团队为此引入视觉语言模型，把候选框和方向箭头画到局部图像上，让它分别判断目标类别、朝向和位置。筛选工作在训练期间完成，实际识别新图时无需再运行这个检查模型。\n\n据团队公布的测试结果，在只给一成目标做人工标注的条件下，与此前表现最好的对照方法相比，检测指标 mAP50 的增幅最高为 6.5 个百分点。这个数字来自公开数据集上特定条件的对比，无法直接换算成工地节省的人工时数。\n\nMeissa 成立于 2017 年，建筑平台已有浦项建设等企业采用。公司称正把新方法用于客户现场的定制模型开发，尚未披露哪家客户已完成这项新功能的现场验收。",
+  "insight": "国内工程软件团队可以拿同一批新工地影像做对照，记录从收到照片到模型通过验收需要多少标注工时，同时检查不同拍摄角度下的漏检率。",
+  "gap": "缺少客户现场独立测试、标注工时和定制交付周期数据。",
+  "source": "Meissa 研究团队",
+  "sourceUrl": "https://zga-arxiv.unionpdf.com/abs/2612.12868",
+  "referenceUrls": [
+    "https://www.newswire.co.kr/newsRead.php?no=1049570",
+    "https://digitalchosun.dizzo.com/site/data/html_dir/2026/12/16/2026121680013.html",
+    "https://thevc.kr/meissa",
+    "https://www.meissa.ai/kr",
+    "https://www.meissa.ai/kr/construction/event/2023-meissa-smartconstruction-forum"
+  ],
+  "verifiedSources": [
+    "https://zga-arxiv.unionpdf.com/abs/2612.12868",
+    "https://www.newswire.co.kr/newsRead.php?no=1049570",
+    "https://digitalchosun.dizzo.com/site/data/html_dir/2026/12/16/2026121680013.html",
+    "https://thevc.kr/meissa",
+    "https://www.meissa.ai/kr",
+    "https://www.meissa.ai/kr/construction/event/2023-meissa-smartconstruction-forum"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/12/237132003_20261215162950_4059935589.jpg",
+  "imageCredit": "Meissa 提供，韩国 Newswire 分发，图为 Meissa 办公室实景。",
+  "imageLicenseUrl": "https://www.newswire.co.kr/?od=302"
+}

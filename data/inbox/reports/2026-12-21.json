@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 12,
+      "admitted": 13,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 11,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 38,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -177,8 +177,8 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -186,7 +186,7 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 43,
+  "uniqueAdmitted": 44,
   "totalAdmitted": 31,
   "lines": {
     "科技": {
@@ -535,10 +535,10 @@
     },
     "startup": {
       "today": {
-        "total": 12,
+        "total": 13,
         "subjects": {
+          "KR": 3,
           "US": 3,
-          "KR": 2,
           "IT": 1,
           "IN": 1,
           "SA": 1,
@@ -552,8 +552,8 @@
           "KR": 2
         },
         "exposed": {
+          "KR": 3,
           "US": 3,
-          "KR": 2,
           "IT": 1,
           "IN": 1,
           "SA": 1,
@@ -562,6 +562,7 @@
           "IL": 1
         },
         "concentrated": [
+          "KR",
           "US"
         ],
         "topSources": [
@@ -588,10 +589,10 @@
         ]
       },
       "lastSevenDays": {
-        "total": 85,
+        "total": 86,
         "subjects": {
+          "KR": 10,
           "US": 18,
-          "KR": 9,
           "IT": 1,
           "IN": 2,
           "SA": 1,
@@ -621,8 +622,8 @@
           "JP": 22
         },
         "exposed": {
+          "KR": 10,
           "US": 18,
-          "KR": 9,
           "IT": 1,
           "IN": 2,
           "SA": 1,
@@ -735,7 +736,7 @@
   },
   "startup": {
     "since": "2026-12-21",
-    "admitted": 12,
+    "admitted": 13,
     "target": 10
   },
   "candidateIdsToday": 95,
@@ -796,6 +797,7 @@
     "startup-centercheck-store-sales-20261215",
     "startup-gracex-private-memory-20261215",
     "startup-humyn-robot-data-20261118",
+    "startup-meissa-aerial-labels-20261208",
     "startup-mnzil-workforce-housing-20261216",
     "startup-nanos-pet-oral-film-20261203",
     "startup-plan4better-eit-goat-20261202",
@@ -849,7 +851,8 @@
     "classic-meath-roofbox-19671221",
     "classic-springfield-rim-18911221",
     "intel-yunyang-jianglong-bridges-20261220",
-    "startup-centercheck-store-sales-20261215"
+    "startup-centercheck-store-sales-20261215",
+    "startup-meissa-aerial-labels-20261208"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
