@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 15,
+      "admitted": 16,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 15,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 12,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -171,8 +171,8 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 1,
-    "needed": 9,
+    "pending": 2,
+    "needed": 8,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -180,8 +180,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 39,
-  "totalAdmitted": 27,
+  "uniqueAdmitted": 40,
+  "totalAdmitted": 28,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -204,7 +204,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 15,
+      "admitted": 16,
       "waiting": 1,
       "reference": 10
     }
@@ -760,6 +760,7 @@
     "classic-iss-walkoff-20010422",
     "classic-khodad-mesh-20011004",
     "classic-marina-pumps-20081031",
+    "classic-meath-roofbox-19671221",
     "classic-mriya-tail-19881221",
     "classic-otonabee-ram-19040709",
     "classic-pkx-open-columns-20190925",
@@ -833,6 +834,7 @@
     "startup-ziina-merchant-checkout-20261130"
   ],
   "awaitingReleaseIds": [
+    "classic-meath-roofbox-19671221",
     "startup-centercheck-store-sales-20261215"
   ],
   "waitingIds": [
