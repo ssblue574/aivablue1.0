@@ -1,0 +1,28 @@
+{
+  "id": "flash-wdmtg-codex-loop-comparison-20261221",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "lukiiiz22 公开演示 Where Did My Tokens Go 软件的双样本对比",
+  "occurredAt": "2026-12-21",
+  "source": "lukiiiz22 · Where Did My Tokens Go?",
+  "sourceUrl": "https://github.com/lukiiiz22/where-did-my-tokens-go/releases/tag/v0.2.0",
+  "eventSourceUrl": "https://github.com/lukiiiz22/where-did-my-tokens-go/releases/tag/v0.2.0",
+  "verifiedSources": [
+    "https://github.com/lukiiiz22/where-did-my-tokens-go/releases/tag/v0.2.0",
+    "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/05ec5f53d4db43aa9d319d6836e83679843b071d/README.md",
+    "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/05ec5f53d4db43aa9d319d6836e83679843b071d/pages/index.html",
+    "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/05ec5f53d4db43aa9d319d6836e83679843b071d/pages/example.md",
+    "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/05ec5f53d4db43aa9d319d6836e83679843b071d/docs/method.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/05ec5f53d4db43aa9d319d6836e83679843b071d/docs/preview.png",
+  "imageCredit": "© 2026 lukiiiz22，Where Did My Tokens Go? v0.2.0 合成会话循环检测界面，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/05ec5f53d4db43aa9d319d6836e83679843b071d/LICENSE",
+  "title": "两份记录用量相同，哪份在循环？开发者公开演示如何排查 Codex 重复输出",
+  "lead": "北京时间 12 月 21 日，开发者 lukiiiz22 发布开源软件 Where Did My Tokens Go? v0.2.0，用两份模拟的 Codex 会话记录，演示怎样从重复图案追查到原始日志。",
+  "content": "两份记录各有 48 条工具返回结果，记录到的词元总数都是 1,718,616，长文本行的重复率也都是 59.9%。开发者只调整了最后 36 条结果的排列顺序，让读者判断哪一份每隔四步就会出现相似内容。\n\n选中样本 B，先看第 13 条和第 17 条，再往后看第 14 条和第 18 条。这样的配对一直延续到第 48 条。打开样本文件，找到第 40 行和第 52 行，就能核对第一对结果。两条结果合起来有 41 种不同的长文本行，其中 31 种两边都有。样本 A 没有同样的四步规律。\n\n读者也可以从发布页下载单文件查看器，用桌面浏览器离线打开，切换循环和对照示例，点击矩阵亮格比较两次输出。查看器可切换简体中文。导入自己的日志时，解压前后均不能超过 128 MiB，较大的文件可改用命令行工具。",
+  "insight": "定时查询进度和失败后反复重试，都可能留下相似的斜线。定位到原始行后，还要看进度数字有没有变化，才能判断是否值得中断任务。重复率本身无法说明能省下多少费用。"
+}
