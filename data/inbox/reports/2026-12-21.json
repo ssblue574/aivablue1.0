@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 11,
+      "admitted": 12,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 11,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 38,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -171,8 +171,8 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 1,
+    "needed": 9,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -180,7 +180,7 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 38,
+  "uniqueAdmitted": 39,
   "totalAdmitted": 27,
   "lines": {
     "科技": {
@@ -529,9 +529,9 @@
     },
     "startup": {
       "today": {
-        "total": 11,
+        "total": 12,
         "subjects": {
-          "US": 2,
+          "US": 3,
           "KR": 2,
           "IT": 1,
           "IN": 1,
@@ -546,7 +546,7 @@
           "KR": 2
         },
         "exposed": {
-          "US": 2,
+          "US": 3,
           "KR": 2,
           "IT": 1,
           "IN": 1,
@@ -555,11 +555,13 @@
           "SE": 1,
           "IL": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "US"
+        ],
         "topSources": [
           [
             "prnewswire.com",
-            2
+            3
           ],
           [
             "dealroom.co",
@@ -580,9 +582,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 84,
+        "total": 85,
         "subjects": {
-          "US": 17,
+          "US": 18,
           "KR": 9,
           "IT": 1,
           "IN": 2,
@@ -613,7 +615,7 @@
           "JP": 22
         },
         "exposed": {
-          "US": 17,
+          "US": 18,
           "KR": 9,
           "IT": 1,
           "IN": 2,
@@ -649,11 +651,11 @@
             5
           ],
           [
-            "mynewsdesk.com",
-            2
+            "prnewswire.com",
+            3
           ],
           [
-            "prnewswire.com",
+            "mynewsdesk.com",
             2
           ],
           [
@@ -725,7 +727,7 @@
   },
   "startup": {
     "since": "2026-12-21",
-    "admitted": 11,
+    "admitted": 12,
     "target": 10
   },
   "candidateIdsToday": 95,
@@ -779,6 +781,7 @@
     "intel-nz-waikato-cambridge-extension-20261218",
     "startup-active-surfaces-roll-solar-20261201",
     "startup-aisp-wasabi-scout-20261127",
+    "startup-centercheck-store-sales-20261215",
     "startup-gracex-private-memory-20261215",
     "startup-humyn-robot-data-20261118",
     "startup-mnzil-workforce-housing-20261216",
@@ -829,7 +832,9 @@
     "startup-vero-agent-controls-20261118",
     "startup-ziina-merchant-checkout-20261130"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "startup-centercheck-store-sales-20261215"
+  ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
