@@ -2,17 +2,17 @@
   "schema": 1,
   "day": "2026-12-21",
   "counts": {
-    "raw": 156,
-    "groups": 136,
+    "raw": 157,
+    "groups": 137,
     "merged": 20,
-    "firstSeen": 9,
-    "reportToday": 1,
+    "firstSeen": 10,
+    "reportToday": 2,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
     "namedSpecPages": 9,
     "withNamedFields": 5,
-    "verify": 9,
+    "verify": 10,
     "other": 6,
     "undated": 2,
     "index": 51,
@@ -20,20 +20,20 @@
     "hold": 29,
     "covered": 2,
     "priceConflicts": 1,
-    "targets": 49,
-    "issued": 5,
-    "pending": 4,
+    "targets": 50,
+    "issued": 3,
+    "pending": 2,
     "restricted": 2,
-    "pages": 45,
-    "readable": 40,
+    "pages": 48,
+    "readable": 42,
     "nativePrice": 8,
     "nativeCNY": 1,
-    "nativeImages": 31,
+    "nativeImages": 33,
     "imageChecked": 11,
     "imageHeaders": 11,
     "salesReview": 0,
-    "nativeFeatures": 24,
-    "nativeSpecs": 20,
+    "nativeFeatures": 25,
+    "nativeSpecs": 21,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 35
@@ -335,17 +335,17 @@
     {
       "day": "2026-12-21",
       "counts": {
-        "raw": 156,
-        "groups": 136,
+        "raw": 157,
+        "groups": 137,
         "merged": 20,
-        "firstSeen": 9,
-        "reportToday": 1,
+        "firstSeen": 10,
+        "reportToday": 2,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
         "namedSpecPages": 9,
         "withNamedFields": 5,
-        "verify": 9,
+        "verify": 10,
         "other": 6,
         "undated": 2,
         "index": 51,
@@ -353,20 +353,20 @@
         "hold": 29,
         "covered": 2,
         "priceConflicts": 1,
-        "targets": 49,
-        "issued": 5,
-        "pending": 4,
+        "targets": 50,
+        "issued": 3,
+        "pending": 2,
         "restricted": 2,
-        "pages": 45,
-        "readable": 40,
+        "pages": 48,
+        "readable": 42,
         "nativePrice": 8,
         "nativeCNY": 1,
-        "nativeImages": 31,
+        "nativeImages": 33,
         "imageChecked": 11,
         "imageHeaders": 11,
         "salesReview": 0,
-        "nativeFeatures": 24,
-        "nativeSpecs": 20,
+        "nativeFeatures": 25,
+        "nativeSpecs": 21,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 35
@@ -393,6 +393,35 @@
     }
   ],
   "groups": [
+    {
+      "id": "608fd43a68ce0b7f36fd",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "センサーデータの取得から活用・可視化まで。株式会社N-style、IoTモニタリングプラットフォーム「N-monitoring」を発表",
+          "url": "https://prtimes.jp/main/html/rd/p/000000022.000163087.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-21",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000022.000163087.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-21",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "67f1997a8fa0a5a1c1f2",
       "model": null,
@@ -3233,7 +3262,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -3301,7 +3331,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -4600,6 +4631,12 @@
   ],
   "pages": [
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000022.000163087.html",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
       "url": "https://www.ithome.com/1/044/701.htm",
       "day": "2026-12-21",
       "attempts": 1,
@@ -5597,6 +5634,24 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "70kg",
+          "25cm",
+          "-30°C",
+          "55°C"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
       "day": "2026-12-21",
       "attempts": 1,
@@ -5687,6 +5742,24 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 36214
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/042/144.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "1.73英寸",
+          "10毫米"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto"
       }
     },
     {
