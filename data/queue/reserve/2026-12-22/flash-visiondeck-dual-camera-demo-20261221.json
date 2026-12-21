@@ -1,0 +1,28 @@
+{
+  "id": "flash-visiondeck-dual-camera-demo-20261221",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "skweo 发布 VisionDeck v0.1.0 双机位摄像头软件并公开演示双路画面调节",
+  "occurredAt": "2026-12-21",
+  "source": "skweo · VisionDeck",
+  "sourceUrl": "https://github.com/skweo/VisionDeck/releases/tag/v0.1.0",
+  "eventSourceUrl": "https://github.com/skweo/VisionDeck/releases/tag/v0.1.0",
+  "verifiedSources": [
+    "https://github.com/skweo/VisionDeck/releases/tag/v0.1.0",
+    "https://raw.githubusercontent.com/skweo/VisionDeck/d17cbbd241025e97e213ec8412a5b742aa23eb8a/README.md",
+    "https://raw.githubusercontent.com/skweo/VisionDeck/d17cbbd241025e97e213ec8412a5b742aa23eb8a/demo.py",
+    "https://raw.githubusercontent.com/skweo/VisionDeck/d17cbbd241025e97e213ec8412a5b742aa23eb8a/THIRD_PARTY.md",
+    "https://raw.githubusercontent.com/skweo/VisionDeck/d17cbbd241025e97e213ec8412a5b742aa23eb8a/LICENSE"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/skweo/VisionDeck/d17cbbd241025e97e213ec8412a5b742aa23eb8a/docs/demo.png",
+  "imageCredit": "© 2026 skweo，VisionDeck v0.1.0 双路模拟图案演示截图，MIT 许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/skweo/VisionDeck/d17cbbd241025e97e213ec8412a5b742aa23eb8a/LICENSE",
+  "title": "VisionDeck 公开演示双机位软件，不接摄像头也能试调两路画面",
+  "lead": "北京时间 2026-12-21，开发者 skweo 发布 Windows x64 便携软件 VisionDeck v0.1.0，随包提供两路模拟画面，让用户在接入摄像头前试用变焦、亮度调节和水平翻转。",
+  "content": "把便携包完整解压到可写入的文件夹，双击 Demo.bat，屏幕上会出现标有 ORBIT 和 DETAIL 的两路动态图案。拖动变焦滑块可以放大圆环和中心十字，点击水平翻转则能观察文字和图形如何左右对调。图案由程序在本机绘制，整个过程不调用摄像头。\n\n实际拍摄时要改用 VisionDeck.exe。软件最多同时打开两路摄像头，可以用一个机位看工作台全景，另一个看电路板细节。数字变焦范围为 1 至 4 倍，曝光补偿和白平衡由软件处理。两路截图分别保存为 JPG，录像输出无声 MP4，固定每秒 20 帧。采集速度不足时，录像可能出现重复帧。\n\n便携版没有数字签名。若要在本机识别物体，还需单独下载约 34.2 MiB 的 YOLOX 模型。识别框可能滞后，模拟图案也无法验证真实摄像头的对焦和采集速度。",
+  "insight": "用带文字的动态图案检查翻转方向很直观。要判断这套工具能否记录焊接等细小动作，还得接上实际使用的两台摄像头，逐帧看录像里有没有漏掉关键动作。"
+}

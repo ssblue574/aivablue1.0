@@ -1,0 +1,36 @@
+{
+  "id": "startup-stepsecurity-elephant-20261118",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "founded": "2021 年",
+  "location": "美国西雅图地区",
+  "customerType": "企业软件研发与安全团队，客户包括 Circle、Kong 和 Mercari",
+  "stage": "A 轮，已向企业客户提供服务",
+  "occurredAt": "2026-11-18",
+  "title": "StepSecurity 获 2000 万美元 A 轮融资，把防护前移到软件构建环节",
+  "lead": "从开源项目免费使用的构建监控工具起步，StepSecurity 已进入多家企业的开发流程。新资金还将支持公司为 AI 智能体的运行环境开发防护功能。",
+  "content": "一款应用还没交到用户手里，替开发者把源代码打包成软件的机器，就可能先出问题。美国西雅图地区的创业公司 StepSecurity 从这台机器切入。11 月 18 日，公司宣布完成 2000 万美元 A 轮融资，由 Elephant 领投，原有投资方 Runtime Ventures、Inner Loop Capital 和 SaaS Ventures 跟投。加上 2024 年 5 月的 300 万美元种子轮，公司披露的累计融资达到 2300 万美元。\n\n两位联合创始人 Varun Sharma 和 Ashish Kurmi 在 2021 年创办公司。团队先把工具交给开源项目维护者使用。每次自动构建软件时，Harden-Runner 会记录运行了哪些进程、向外连接了哪些地址以及哪些文件发生了变化。维护者可以据此排查异常行为，也可以限制构建任务对外联网的范围。\n\n这条获客路径带来了两组含义不同的数字。公司称，已有超过两万个开源项目使用社区版。企业客户名单则包括支付技术公司 Circle、医疗设备厂商 Dexcom、软件公司 Kong 和电商平台 Mercari。同一家机构可以维护多个开源项目，社区项目数无法直接折算成付费企业数。\n\n本轮融资后，团队计划加强对开发者电脑、软件包下载和持续集成与交付流程的保护，并为智能体执行任务的隔离环境开发防护功能。对引入编程助手的国内研发团队来说，采购时可以拿一次日常构建做验收，让安全人员和开发人员分别根据记录解释一项异常连接来自哪个任务，再评估限制连接后正常交付是否受影响。",
+  "insight": "开源工具帮企业看清构建时发生的事情。企业愿意为哪些功能付费，可以从跨项目统一管理权限、追查异常所需时间和误拦截成本三个方面衡量。",
+  "gap": "公司未公布各产品线的收入占比和社区用户转为企业客户的比例。",
+  "source": "StepSecurity",
+  "sourceUrl": "https://www.stepsecurity.io/blog/stepsecurity-20-million-series-a",
+  "referenceUrls": [
+    "https://www.securityweek.com/stepsecurity-secures-20-million-to-expand-supply-chain-protection/",
+    "https://www.geekwire.com/2026/stepsecurity-founded-by-two-microsoft-vets-raises-20m-to-defend-developers-tools-from-hackers/",
+    "https://www.stepsecurity.io/media-kit",
+    "https://www.prnewswire.com/news-releases/stepsecurity-raises-20-million-in-series-a-funding-to-prevent-supply-chain-attacks-302941225.html"
+  ],
+  "verifiedSources": [
+    "https://www.stepsecurity.io/blog/stepsecurity-20-million-series-a",
+    "https://www.securityweek.com/stepsecurity-secures-20-million-to-expand-supply-chain-protection/",
+    "https://www.geekwire.com/2026/stepsecurity-founded-by-two-microsoft-vets-raises-20m-to-defend-developers-tools-from-hackers/",
+    "https://www.stepsecurity.io/media-kit",
+    "https://www.prnewswire.com/news-releases/stepsecurity-raises-20-million-in-series-a-funding-to-prevent-supply-chain-attacks-302941225.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://stepsecurity-public-media.s3.us-west-2.amazonaws.com/media/media-kit/stepsecurity-founders-16x9.jpg",
+  "imageCredit": "StepSecurity 提供，联合创始人 Varun Sharma 与 Ashish Kurmi 合影",
+  "imageLicenseUrl": "https://www.stepsecurity.io/media-kit"
+}
