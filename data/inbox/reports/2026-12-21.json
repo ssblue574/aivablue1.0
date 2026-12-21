@@ -26,8 +26,8 @@
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
-      "visible": 0,
-      "pendingRelease": 12,
+      "visible": 12,
+      "pendingRelease": 0,
       "openTopics": 17,
       "nextDayDrafts": 7,
       "reserveGap": 3,
@@ -43,11 +43,11 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 11,
+      "visible": 11,
+      "pendingRelease": 0,
       "openTopics": 38,
-      "nextDayDrafts": 9,
-      "reserveGap": 1,
+      "nextDayDrafts": 10,
+      "reserveGap": 0,
       "writeNow": 0,
       "met": true,
       "rehearsed": 9,
@@ -77,8 +77,8 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 15,
+      "visible": 15,
+      "pendingRelease": 0,
       "openTopics": 12,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -126,7 +126,8 @@
       "failed": [],
       "untested": [
         "intel-c919-macao-inflight-wifi-20261219",
-        "intel-dubai-mustaqbal-underpasses-20261220"
+        "intel-dubai-mustaqbal-underpasses-20261220",
+        "startup-cloudbackend-seed-20261118"
       ]
     },
     "checkedAt": "2026-12-21T00:56:22.175Z",
@@ -149,6 +150,7 @@
       "intel-vietnam-bac-kan-cao-bang-20261220",
       "intel-yokohama-kamiseya-overpass-20261219",
       "startup-aries-global-cvf-20261201",
+      "startup-cloudbackend-seed-20261118",
       "startup-jamie-kombucha-speakers-20261124",
       "startup-linq-doordash-messaging-20261118",
       "startup-mottu-uber-fleet-20261208",
@@ -167,14 +169,14 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-21T09:00:00+08:00",
+    "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 38,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
-      "used": 0,
+      "used": 1,
       "limit": 2,
-      "left": 2
+      "left": 1
     },
     "targetDay": "2026-12-21"
   },
@@ -787,8 +789,7 @@
     "startup-vero-agent-controls-20261118",
     "startup-ziina-merchant-checkout-20261130"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "classic-apollo8-sivb-restart-19681221",
     "classic-beijing-etfe-20080128",
     "classic-bernina-rotor-1910",
@@ -828,6 +829,7 @@
     "startup-vero-agent-controls-20261118",
     "startup-ziina-merchant-checkout-20261130"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
