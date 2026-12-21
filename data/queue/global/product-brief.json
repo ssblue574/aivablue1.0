@@ -2,17 +2,17 @@
   "schema": 1,
   "day": "2026-12-21",
   "counts": {
-    "raw": 163,
-    "groups": 141,
+    "raw": 164,
+    "groups": 142,
     "merged": 22,
-    "firstSeen": 14,
-    "reportToday": 5,
+    "firstSeen": 15,
+    "reportToday": 6,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
     "namedSpecPages": 9,
     "withNamedFields": 5,
-    "verify": 10,
+    "verify": 11,
     "other": 9,
     "undated": 2,
     "index": 52,
@@ -20,12 +20,12 @@
     "hold": 29,
     "covered": 2,
     "priceConflicts": 2,
-    "targets": 50,
-    "issued": 0,
+    "targets": 51,
+    "issued": 1,
     "pending": 0,
     "restricted": 2,
-    "pages": 50,
-    "readable": 44,
+    "pages": 51,
+    "readable": 45,
     "nativePrice": 8,
     "nativeCNY": 1,
     "nativeImages": 35,
@@ -36,7 +36,7 @@
     "nativeSpecs": 22,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 34
+    "researchLeads": 35
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -335,17 +335,17 @@
     {
       "day": "2026-12-21",
       "counts": {
-        "raw": 163,
-        "groups": 141,
+        "raw": 164,
+        "groups": 142,
         "merged": 22,
-        "firstSeen": 14,
-        "reportToday": 5,
+        "firstSeen": 15,
+        "reportToday": 6,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
         "namedSpecPages": 9,
         "withNamedFields": 5,
-        "verify": 10,
+        "verify": 11,
         "other": 9,
         "undated": 2,
         "index": 52,
@@ -353,12 +353,12 @@
         "hold": 29,
         "covered": 2,
         "priceConflicts": 2,
-        "targets": 50,
-        "issued": 0,
+        "targets": 51,
+        "issued": 1,
         "pending": 0,
         "restricted": 2,
-        "pages": 50,
-        "readable": 44,
+        "pages": 51,
+        "readable": 45,
         "nativePrice": 8,
         "nativeCNY": 1,
         "nativeImages": 35,
@@ -369,7 +369,7 @@
         "nativeSpecs": 22,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 34
+        "researchLeads": 35
       },
       "usage": {
         "firecrawl": 0,
@@ -467,6 +467,36 @@
       "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-20",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f1dbdcb23dff142f2c23",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
+          "url": "https://www.ithome.com/1/045/391.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-21",
+          "event": "announcement",
+          "originalReportDate": "2026-12-21"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/045/391.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-21",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -4812,6 +4842,19 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "day": "2026-12-21",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "OpenAI 推出 Voyager 项目:首款模型 GPT-Ada 定向开放,覆盖芯片设计、机器人等方向 - IT之家",
+        "articleDate": "2026-12-21",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://www.ithome.com/1/044/701.htm",
       "day": "2026-12-21",
       "attempts": 1,
@@ -6399,22 +6442,22 @@
     },
     {
       "hour": 1,
+      "family": "智能收音",
+      "title": "DJI Mic 3（两发一收，含充电盒）",
+      "url": "https://store.dji.com/cn/product/dji-mic-3?set_region=CN",
+      "listedCNY": 2299,
+      "stock": true,
+      "checkedAt": "2026-12-21T14:06:15.907Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 2,
       "family": "骑行与户外装备",
       "title": "Edge Explore 3 Plus",
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
       "checkedAt": "2026-12-21T12:53:22.853Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 2,
-      "family": "智能收音",
-      "title": "DJI Mic 3（两发一收，含充电盒）",
-      "url": "https://store.dji.com/cn/product/dji-mic-3?set_region=CN",
-      "listedCNY": 2299,
-      "stock": true,
-      "checkedAt": "2026-12-21T06:06:08.445Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -6703,6 +6746,14 @@
     },
     {
       "hour": 9,
+      "family": "机器人",
+      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "reportDate": "2026-12-21",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 10,
       "family": "机器人",
       "title": "PUDU D9 升级款",
       "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
