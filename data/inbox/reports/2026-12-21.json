@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 11,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 38,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -177,8 +177,8 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -186,7 +186,7 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 44,
+  "uniqueAdmitted": 45,
   "totalAdmitted": 31,
   "lines": {
     "科技": {
@@ -535,8 +535,9 @@
     },
     "startup": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {
+          "SG": 1,
           "KR": 3,
           "US": 3,
           "IT": 1,
@@ -552,6 +553,7 @@
           "KR": 2
         },
         "exposed": {
+          "SG": 1,
           "KR": 3,
           "US": 3,
           "IT": 1,
@@ -583,14 +585,15 @@
             1
           ],
           [
-            "gracex.ai",
+            "globenewswire.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 86,
+        "total": 87,
         "subjects": {
+          "SG": 2,
           "KR": 10,
           "US": 18,
           "IT": 1,
@@ -605,7 +608,6 @@
           "FI": 1,
           "EG": 2,
           "CN": 1,
-          "SG": 1,
           "JP": 23,
           "NZ": 1,
           "AE": 1,
@@ -622,6 +624,7 @@
           "JP": 22
         },
         "exposed": {
+          "SG": 2,
           "KR": 10,
           "US": 18,
           "IT": 1,
@@ -636,7 +639,6 @@
           "FI": 1,
           "EG": 2,
           "CN": 1,
-          "SG": 1,
           "JP": 23,
           "NZ": 1,
           "AE": 1,
@@ -662,12 +664,12 @@
             3
           ],
           [
-            "mynewsdesk.com",
+            "globenewswire.com",
             2
           ],
           [
-            "amogy.co",
-            1
+            "mynewsdesk.com",
+            2
           ]
         ]
       },
@@ -736,7 +738,7 @@
   },
   "startup": {
     "since": "2026-12-21",
-    "admitted": 13,
+    "admitted": 14,
     "target": 10
   },
   "candidateIdsToday": 95,
@@ -795,6 +797,7 @@
     "startup-active-surfaces-roll-solar-20261201",
     "startup-aisp-wasabi-scout-20261127",
     "startup-centercheck-store-sales-20261215",
+    "startup-facadevision-solar-wash-20261217",
     "startup-gracex-private-memory-20261215",
     "startup-humyn-robot-data-20261118",
     "startup-meissa-aerial-labels-20261208",
@@ -852,6 +855,7 @@
     "classic-springfield-rim-18911221",
     "intel-yunyang-jianglong-bridges-20261220",
     "startup-centercheck-store-sales-20261215",
+    "startup-facadevision-solar-wash-20261217",
     "startup-meissa-aerial-labels-20261208"
   ],
   "waitingIds": [
