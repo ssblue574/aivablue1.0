@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 11,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 38,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -177,8 +177,8 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 7,
-    "needed": 3,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -186,7 +186,7 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 45,
+  "uniqueAdmitted": 46,
   "totalAdmitted": 31,
   "lines": {
     "科技": {
@@ -535,11 +535,11 @@
     },
     "startup": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {
+          "US": 4,
           "SG": 1,
           "KR": 3,
-          "US": 3,
           "IT": 1,
           "IN": 1,
           "SA": 1,
@@ -553,9 +553,9 @@
           "KR": 2
         },
         "exposed": {
+          "US": 4,
           "SG": 1,
           "KR": 3,
-          "US": 3,
           "IT": 1,
           "IN": 1,
           "SA": 1,
@@ -564,13 +564,12 @@
           "IL": 1
         },
         "concentrated": [
-          "KR",
           "US"
         ],
         "topSources": [
           [
             "prnewswire.com",
-            3
+            4
           ],
           [
             "dealroom.co",
@@ -591,11 +590,11 @@
         ]
       },
       "lastSevenDays": {
-        "total": 87,
+        "total": 88,
         "subjects": {
+          "US": 19,
           "SG": 2,
           "KR": 10,
-          "US": 18,
           "IT": 1,
           "IN": 2,
           "SA": 1,
@@ -624,9 +623,9 @@
           "JP": 22
         },
         "exposed": {
+          "US": 19,
           "SG": 2,
           "KR": 10,
-          "US": 18,
           "IT": 1,
           "IN": 2,
           "SA": 1,
@@ -661,7 +660,7 @@
           ],
           [
             "prnewswire.com",
-            3
+            4
           ],
           [
             "globenewswire.com",
@@ -738,7 +737,7 @@
   },
   "startup": {
     "since": "2026-12-21",
-    "admitted": 14,
+    "admitted": 15,
     "target": 10
   },
   "candidateIdsToday": 95,
@@ -797,6 +796,7 @@
     "startup-active-surfaces-roll-solar-20261201",
     "startup-aisp-wasabi-scout-20261127",
     "startup-centercheck-store-sales-20261215",
+    "startup-coframe-website-series-a-20261109",
     "startup-facadevision-solar-wash-20261217",
     "startup-gracex-private-memory-20261215",
     "startup-humyn-robot-data-20261118",
@@ -855,6 +855,7 @@
     "classic-springfield-rim-18911221",
     "intel-yunyang-jianglong-bridges-20261220",
     "startup-centercheck-store-sales-20261215",
+    "startup-coframe-website-series-a-20261109",
     "startup-facadevision-solar-wash-20261217",
     "startup-meissa-aerial-labels-20261208"
   ],
