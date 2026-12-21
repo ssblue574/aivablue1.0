@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 18,
+      "admitted": 19,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 12,
-      "pendingRelease": 6,
+      "pendingRelease": 7,
       "openTopics": 18,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 21,
+    "pending": 22,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 59,
-  "totalAdmitted": 41,
+  "uniqueAdmitted": 60,
+  "totalAdmitted": 42,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -204,7 +204,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 18,
+      "admitted": 19,
       "waiting": 0,
       "reference": 10
     },
@@ -379,27 +379,27 @@
     },
     "intel": {
       "today": {
-        "total": 18,
+        "total": 19,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 3,
           "PL": 1,
           "AU": 1,
           "KR": 2,
           "IN": 1,
-          "CN": 2,
           "BR": 1,
           "ES": 1,
           "HK": 1,
           "NZ": 1
         },
         "exposed": {
+          "CN": 3,
           "PL": 1,
           "AU": 1,
           "KR": 2,
           "IN": 1,
-          "CN": 2,
           "BR": 1,
           "ES": 1,
           "HK": 1,
@@ -430,16 +430,16 @@
         ]
       },
       "lastSevenDays": {
-        "total": 104,
+        "total": 105,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 9,
           "PL": 1,
           "AU": 5,
           "KR": 3,
           "IN": 3,
-          "CN": 8,
           "BR": 3,
           "ES": 1,
           "HK": 2,
@@ -454,11 +454,11 @@
           "MY": 1
         },
         "exposed": {
+          "CN": 9,
           "PL": 1,
           "AU": 5,
           "KR": 3,
           "IN": 3,
-          "CN": 8,
           "BR": 3,
           "ES": 1,
           "HK": 2,
@@ -805,6 +805,7 @@
     "intel-ariane-va272-wind-hold-20261219",
     "intel-brazil-br230-cabedelo-20261218",
     "intel-changjiu-rail-dynamic-tests-20261218",
+    "intel-china-charging-electricity-20261219",
     "intel-china-lm8a-constellation32-20261221",
     "intel-china-yaogan-50-05-20261219",
     "intel-desi-1917-heavy-elements-20261218",
@@ -888,6 +889,7 @@
     "classic-toyoda-axle-1936",
     "classic-turpan-gravity-20240903",
     "classic-waterloo-pony-1949",
+    "intel-china-charging-electricity-20261219",
     "intel-china-lm8a-constellation32-20261221",
     "intel-kidston-mine-hydro-financing-20261221",
     "intel-korea-chipshare-20261221",
