@@ -1,9 +1,9 @@
 {
   "day": "2026-12-21",
-  "searched": 35,
-  "examined": 5,
+  "searched": 120,
+  "examined": 1,
   "apiCalls": 3,
-  "readme": 5,
+  "readme": 1,
   "refused": 0,
   "status": "http-403",
   "candidates": [],
@@ -1974,12 +1974,6 @@
       "day": "2026-12-21"
     },
     {
-      "name": "RitOnchain/opentick",
-      "updated": "2026-12-20T10:27:21Z",
-      "day": "2026-12-21",
-      "retryAt": 1797811407974
-    },
-    {
       "name": "itsthisjustin/threefold",
       "updated": "2026-12-20T20:14:20Z",
       "day": "2026-12-21"
@@ -2119,20 +2113,26 @@
       "updated": "2026-12-20T12:59:26Z",
       "day": "2026-12-21",
       "retryAt": 1797825947449
+    },
+    {
+      "name": "RitOnchain/opentick",
+      "updated": "2026-12-20T10:27:21Z",
+      "day": "2026-12-21",
+      "retryAt": 1797836047901
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"デモ動画\" in:readme",
-      "returned": 22,
-      "eligible": 14
+      "date": "created",
+      "term": "demo in:readme stars:>=5",
+      "returned": 60,
+      "eligible": 54
     },
     {
       "date": "created",
-      "term": "\"デモ\" \"ダウンロード\" in:readme",
-      "returned": 13,
-      "eligible": 12
+      "term": "\"offline demo\" in:readme",
+      "returned": 60,
+      "eligible": 56
     }
   ],
   "releases": 0,
