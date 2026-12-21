@@ -28,7 +28,7 @@
       "stalled": 2,
       "visible": 12,
       "pendingRelease": 4,
-      "openTopics": 17,
+      "openTopics": 18,
       "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 20,
+      "admitted": 21,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 15,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 12,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 16,
+    "pending": 17,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 54,
-  "totalAdmitted": 36,
+  "uniqueAdmitted": 55,
+  "totalAdmitted": 37,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +209,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 20,
+      "admitted": 21,
       "waiting": 1,
       "reference": 10
     }
@@ -741,13 +741,23 @@
     "admitted": 18,
     "target": 10
   },
-  "candidateIdsToday": 95,
-  "selectedIds": 68,
-  "assignedDistinct": 68,
+  "candidateIdsToday": 108,
+  "selectedIds": 69,
+  "assignedDistinct": 74,
   "batches": [
     {
-      "version": "current",
+      "version": "c81cd960323e115f7204e8f1aaece2b142563ca79f9d99de2fd7bfc9797e41d0",
       "planned": 68,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 69,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -780,6 +790,7 @@
     "classic-pudong-gap-20021231",
     "classic-springfield-rim-18911221",
     "classic-tsugaru-pumps-19880313",
+    "classic-turpan-gravity-20240903",
     "classic-victoria-incline-18880530",
     "classic-waterloo-pony-1949",
     "classic-westminster-penny-18590531",
@@ -863,6 +874,7 @@
     "classic-meath-roofbox-19671221",
     "classic-oval-ice-20210122",
     "classic-springfield-rim-18911221",
+    "classic-turpan-gravity-20240903",
     "classic-waterloo-pony-1949",
     "intel-china-lm8a-constellation32-20261221",
     "intel-korea-chipshare-20261221",
