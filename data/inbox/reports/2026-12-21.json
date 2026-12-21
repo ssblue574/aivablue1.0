@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 12,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 18,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 20,
+    "pending": 21,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 58,
-  "totalAdmitted": 40,
+  "uniqueAdmitted": 59,
+  "totalAdmitted": 41,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -204,7 +204,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 17,
+      "admitted": 18,
       "waiting": 0,
       "reference": 10
     },
@@ -379,11 +379,12 @@
     },
     "intel": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "PL": 1,
           "AU": 1,
           "KR": 2,
           "IN": 1,
@@ -394,6 +395,7 @@
           "NZ": 1
         },
         "exposed": {
+          "PL": 1,
           "AU": 1,
           "KR": 2,
           "IN": 1,
@@ -428,11 +430,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 103,
+        "total": 104,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "PL": 1,
           "AU": 5,
           "KR": 3,
           "IN": 3,
@@ -451,6 +454,7 @@
           "MY": 1
         },
         "exposed": {
+          "PL": 1,
           "AU": 5,
           "KR": 3,
           "IN": 3,
@@ -814,6 +818,7 @@
     "intel-langley-twtr1-wind-tunnel-20261218",
     "intel-mixxx-257-cue-routing-20261219",
     "intel-nz-waikato-cambridge-extension-20261218",
+    "intel-poland-dk44-rail-underpass-20261221",
     "intel-yunyang-jianglong-bridges-20261220",
     "startup-active-surfaces-roll-solar-20261201",
     "startup-aisp-wasabi-scout-20261127",
@@ -887,6 +892,7 @@
     "intel-kidston-mine-hydro-financing-20261221",
     "intel-korea-chipshare-20261221",
     "intel-mixxx-257-cue-routing-20261219",
+    "intel-poland-dk44-rail-underpass-20261221",
     "intel-yunyang-jianglong-bridges-20261220",
     "startup-centercheck-store-sales-20261215",
     "startup-coframe-website-series-a-20261109",
