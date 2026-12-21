@@ -1,50 +1,8 @@
 {
-  "at": "2026-12-22T00:15:42.192+08:00",
-  "accepted": 36,
-  "cards": 0,
-  "articles": 23,
+  "at": "2026-12-22T00:50:57.298+08:00",
+  "accepted": 0,
   "rejected": 1,
   "skipped": 0,
-  "acceptedIds": [
-    "classic-ames-lastsignal-20030123",
-    "classic-anderton-caisson-18750726",
-    "classic-coonoor-rack-18990615",
-    "classic-dryden-heat-19641222",
-    "classic-duge-truss-20161229",
-    "classic-frisco-net-1936",
-    "classic-jena-starlight-19231021",
-    "classic-jericho-crystal-18850115",
-    "classic-minjiang-silt-2000",
-    "classic-nanpu-coil-19911201",
-    "classic-neeltje-gates-19861004",
-    "classic-sanyo-nose-19970322",
-    "classic-xinyi-pendulum-20041231",
-    "intel-alxa-haoning-grid-20261219",
-    "intel-brazil-corvo-branco-pavement-20261220",
-    "intel-c919-macao-inflight-wifi-20261219",
-    "intel-chennai-peacock-shield-20261219",
-    "intel-dubai-mustaqbal-underpasses-20261220",
-    "intel-fjnu-daqian-research-datasets-20261219",
-    "intel-sdl-352-wayland-preview-20261219",
-    "intel-tianjin-wuzhuang-substation-20261220",
-    "intel-vietnam-bac-kan-cao-bang-20261220",
-    "intel-yokohama-kamiseya-overpass-20261219",
-    "startup-aries-global-cvf-20261201",
-    "startup-byohm-wastewater-energy-20261215",
-    "startup-cloudbackend-seed-20261118",
-    "startup-jamie-kombucha-speakers-20261124",
-    "startup-linq-doordash-messaging-20261118",
-    "startup-mottu-uber-fleet-20261208",
-    "startup-plurai-team8-simulation-20261111",
-    "startup-quobly-alloy-extension-20261208",
-    "startup-reonic-installer-workflow-20261201",
-    "startup-rightroute-separator-yarn-20261221",
-    "startup-stepsecurity-elephant-20261118",
-    "startup-tristar-film-inspection-20261112",
-    "startup-xebo-egf-feedback-20261126"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -65,20 +23,15 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1797871317624,
+      "retryAt": 1797873633772,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1797871318093,
+      "retryAt": 1797873634237,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
     }
-  ],
-  "totals": {
-    "cards": 398,
-    "articles": 375,
-    "classics": 210
-  }
+  ]
 }

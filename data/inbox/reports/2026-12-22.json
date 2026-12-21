@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -99,10 +99,14 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-mit-lithium-ammonia-20261221"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-mit-lithium-ammonia-20261221"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-wii-pointer-20061202",
