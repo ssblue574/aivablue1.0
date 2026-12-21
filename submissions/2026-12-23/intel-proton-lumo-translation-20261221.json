@@ -1,0 +1,23 @@
+{
+  "id": "intel-proton-lumo-translation-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "瑞士 Proton 官方博客",
+  "sourceUrl": "https://proton.me/blog/proton-translate",
+  "verifiedSources": [
+    "https://proton.me/blog/proton-translate",
+    "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+    "https://www.tokenpost.com/news/technology/79874"
+  ],
+  "title": "Proton 上线75种语言翻译服务，文档在浏览器里还原排版",
+  "lead": "瑞士公司 Proton 于12月21日开放网页版翻译服务和开发接口。用户无需注册即可单次翻译最多2000个字符，文档排版由浏览器完成，翻译本身仍需联网。",
+  "content": "一份海外供应商发来的报价单，产品名称、最小订货量和单价往往排在同一行。如果把文字逐段复制出来翻译，译文里的数字很容易与原来的列错开。瑞士公司Proton在12月21日开放的网页翻译工具提供了另一种读法。上传文件后，用户可以把原件和保留原有版式的译文并排查看，按行核对商品和报价。\n\n这项名为Proton Translate的服务由该公司的Lumo人工智能系统提供支持，首批覆盖75种语言。除了直接输入文字，用户还能提交照片、PDF、Word文档和PowerPoint演示文稿。按官方介绍，工具会识别长文档中重复出现的术语，尽量保持译法一致。用户也可以开启更审慎的翻译模式，给系统更多时间分析上下文。\n\n翻译往来邮件时，用户可以选择更贴近原文的表达，也可以要求译文读起来自然一些。对于同一封催交货邮件，第一次询问交期和第三次追问延误原因，需要的措辞可能很不一样。用户可以补充双方的关系和发信目的，再调整语气的正式程度。\n\n这套工具把翻译和排版分给了不同的计算设备。浏览器先加密提交的内容，再发给位于瑞士和欧洲其他地区的服务设施。服务器处理原文并将译文加密传回，浏览器负责解密和重新排版。Proton称，浏览器在处理期间将文档内容暂存在内存中，服务端不保留请求日志，也不用提交的材料训练模型。企业若要求原文全程留在内部设备上，仍要注意这里存在向外部服务器发送内容的步骤。\n\n网页端的限制按每次提交计算。未登录用户最多可提交2000个字符，注册用户的上限为5000个，使用任一付费套餐的用户可到1万个，另有请求频率限制。开发者还可以通过接口接入翻译功能，按每百万字符五个服务积分计费。网页端的免费额度不能直接用来估算批量翻译成本。",
+  "insight": "对跨境采购团队，值得先拿脱敏的多页报价单试用，逐项检查跨页表头、型号后缀、小数点和币种。原译文并排能降低人工定位错行的成本，但现有公告没有给出复杂表格的错位率，也没有证明自动保持术语一致就能消除型号误译。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/2021_-_Centre_Stage_PO1_9875_%2851654099466%29.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:2021_-_Centre_Stage_PO1_9875_%2851654099466%29.jpg",
+  "imageCredit": "Piaras Ó Mídheach／Web Summit via Sportsfile，Wikimedia Commons，2021年11月4日Proton创始人Andy Yen在里斯本的资料照。裁切转码，CC BY 2.0，https://creativecommons.org/licenses/by/2.0/ 。"
+}
