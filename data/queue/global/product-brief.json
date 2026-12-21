@@ -2,26 +2,26 @@
   "schema": 1,
   "day": "2026-12-21",
   "counts": {
-    "raw": 157,
-    "groups": 137,
+    "raw": 159,
+    "groups": 139,
     "merged": 20,
-    "firstSeen": 10,
-    "reportToday": 2,
+    "firstSeen": 12,
+    "reportToday": 3,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
     "namedSpecPages": 9,
     "withNamedFields": 5,
     "verify": 10,
-    "other": 6,
+    "other": 7,
     "undated": 2,
-    "index": 51,
+    "index": 52,
     "older": 37,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 2,
     "targets": 50,
-    "issued": 2,
+    "issued": 0,
     "pending": 0,
     "restricted": 2,
     "pages": 50,
@@ -335,26 +335,26 @@
     {
       "day": "2026-12-21",
       "counts": {
-        "raw": 157,
-        "groups": 137,
+        "raw": 159,
+        "groups": 139,
         "merged": 20,
-        "firstSeen": 10,
-        "reportToday": 2,
+        "firstSeen": 12,
+        "reportToday": 3,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
         "namedSpecPages": 9,
         "withNamedFields": 5,
         "verify": 10,
-        "other": 6,
+        "other": 7,
         "undated": 2,
-        "index": 51,
+        "index": 52,
         "older": 37,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 2,
         "targets": 50,
-        "issued": 2,
+        "issued": 0,
         "pending": 0,
         "restricted": 2,
         "pages": 50,
@@ -677,6 +677,33 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "6bf1e8ab189abbc896fa",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "Gausium Mira Cleaning Robots Roll Out Across 1,300 Tesco Express Stores",
+          "url": "https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-roll-out-across-1-300-tesco-express-stores-302972595.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-21",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-21",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1101,6 +1128,33 @@
           "index": true,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-19",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "2bf2ae01925904cc4d06",
+      "model": null,
+      "firstSeen": "2026-12-21",
+      "links": [
+        {
+          "title": "起亜、「CES 2027」で新物流ロボットとPBV試作車4種を公開へ…モビリティとロボティクス融合 - 亜州日報",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBVa3l0c2g2UEJiSk03b0FaWXBFU21TLUk3dDdYMXhYVVl6a0I0LU9jVVc2MWNCSVZyZnZ2MzhqdkdKdHMwSGp2cUtYZ0lmanNuaHlaeDRZWC02UjBL?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-21",
+          "reportDate": "2026-12-21",
           "event": "announcement"
         }
       ],
@@ -6293,16 +6347,6 @@
     },
     {
       "hour": 3,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 4,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -6312,13 +6356,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 5,
+      "hour": 4,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-AI-Kit.htm",
       "listedCNY": 5262.1,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 5,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -6369,22 +6423,22 @@
     },
     {
       "hour": 11,
-      "family": "智能感知",
-      "title": "OAK-D-Lite",
-      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
-      "listedCNY": 2290,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 12,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 12,
+      "family": "智能感知",
+      "title": "OAK-D-Lite",
+      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+      "listedCNY": 2290,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
