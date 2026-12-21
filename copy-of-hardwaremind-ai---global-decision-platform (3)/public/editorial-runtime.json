@@ -23124,6 +23124,55 @@
   ],
   "articles": [
     {
+      "id": "startup-whitematter-agent-controls-20261110",
+      "channel": "startup",
+      "occurredAt": "2026-11-10",
+      "displayDate": "2026-11-10",
+      "line": "资讯",
+      "source": "WhiteMatter 经 PR Newswire 发布、Blumberg Capital、PitchBook",
+      "sourceUrl": "https://www.prnewswire.com/news-releases/whitematter-raises-20m-series-a-to-close-the-growing-gap-between-ai-autonomy-and-enterprise-governance-302934477.html",
+      "locales": {
+        "zh": {
+          "title": "WhiteMatter 获 2000 万美元 A 轮融资，客户把权限检查加到智能体每次调用工具时",
+          "lead": "基金服务商 Alter Domus 把智能体上线前的审查和上线后的工具调用检查分开执行。为它提供这套系统的 QuilrAI 在披露本轮融资时启用了新名称 WhiteMatter。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "11月10日，总部位于旧金山的 WhiteMatter 宣布完成2000万美元A轮融资，Blumberg Capital 领投，原有投资方 Crew Capital 和 Sprout & Oak 跟投。领投方在投资组合中确认了公司的原名 QuilrAI，并列出 Sentara Health、Alter Domus 和 Concentrix 等客户。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "员工获准使用一款办公助手之后，这个助手可能还要读取文档、查询业务系统，再把结果交给另一个程序处理。最初给员工开通账号时，很难提前列出每一步将接触哪些数据。WhiteMatter 把检查放在两个时间点。企业先审核每个智能体的配置，确认它可以带着哪些权限进入生产环境。实际运行时，平台再按企业规则核对具体动作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两家客户给出了不同的使用方式。Alter Domus 首席技术官在融资公告中介绍，团队在智能体上线之前开展审核，随后让每次工具调用经过统一网关检查。技术人员还会查看运行记录，判断哪些业务环节真正从自动化中获益。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "医疗服务和健康计划提供方 Sentara Health 则把重点放在员工使用工具的当下。据其首席信息安全官介绍，团队通过平台了解员工如何使用人工智能，在涉及敏感信息时提供保护，并实时提示员工选择适合当前工作的工具。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司称，披露融资时平台在客户环境中管理的智能体已超过225万个。这个口径统计的是受管理的程序，无法据此推算购买服务的企业数量。对国内正在采购类似软件的团队，更有用的验收办法是挑一条日常业务流程，逐步检查授权记录能否对应到具体工具、访问对象和处理结果。"
+            }
+          ],
+          "insight": "企业可以把一笔跨系统任务作为验收样本，核对每次调用由谁授权、何时执行，以及出现误拦截后需要多久才能恢复。"
+        }
+      },
+      "image": "/images/cards/startup-whitematter-agent-controls-20261110.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2031005/IMG_0823.jpg?id=OA3067696&p=publish",
+      "imageCredit": "WhiteMatter 经 PR Newswire 提供，公司管理团队合影。",
+      "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/",
+      "founded": "2024 年",
+      "location": "美国旧金山市",
+      "customerType": "部署 AI 智能体的医疗服务机构、基金行政管理机构及大型企业",
+      "stage": "A 轮，已在企业生产环境部署",
+      "gap": "公司未披露付费企业总数、活跃智能体占比或客户侧的误拦截率。",
+      "admittedOn": "2026-12-21"
+    },
+    {
       "id": "startup-coprod-modular-robotics-20261123",
       "channel": "startup",
       "occurredAt": "2026-11-23",

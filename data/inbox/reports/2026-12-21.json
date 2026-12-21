@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 11,
-      "pendingRelease": 6,
+      "pendingRelease": 7,
       "openTopics": 38,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-21T21:00:00+08:00",
     "threshold": 10,
-    "pending": 15,
+    "pending": 16,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,7 +185,7 @@
     },
     "targetDay": "2026-12-21"
   },
-  "uniqueAdmitted": 53,
+  "uniqueAdmitted": 54,
   "totalAdmitted": 36,
   "lines": {
     "科技": {
@@ -534,10 +534,10 @@
     },
     "startup": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {
+          "US": 6,
           "CH": 1,
-          "US": 5,
           "SG": 1,
           "KR": 3,
           "IT": 1,
@@ -553,8 +553,8 @@
           "KR": 2
         },
         "exposed": {
+          "US": 6,
           "CH": 1,
-          "US": 5,
           "SG": 1,
           "KR": 3,
           "IT": 1,
@@ -570,7 +570,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            6
+            7
           ],
           [
             "dealroom.co",
@@ -591,10 +591,10 @@
         ]
       },
       "lastSevenDays": {
-        "total": 90,
+        "total": 91,
         "subjects": {
+          "US": 21,
           "CH": 2,
-          "US": 20,
           "SG": 2,
           "KR": 10,
           "IT": 1,
@@ -624,8 +624,8 @@
           "JP": 22
         },
         "exposed": {
+          "US": 21,
           "CH": 2,
-          "US": 20,
           "SG": 2,
           "KR": 10,
           "IT": 1,
@@ -657,7 +657,7 @@
           ],
           [
             "prnewswire.com",
-            6
+            7
           ],
           [
             "newswire.co.kr",
@@ -738,7 +738,7 @@
   },
   "startup": {
     "since": "2026-12-21",
-    "admitted": 17,
+    "admitted": 18,
     "target": 10
   },
   "candidateIdsToday": 95,
@@ -815,6 +815,7 @@
     "startup-ridero-vehicle-residual-20261109",
     "startup-stackship-tregion-cloud-20261130",
     "startup-vero-agent-controls-20261118",
+    "startup-whitematter-agent-controls-20261110",
     "startup-ziina-merchant-checkout-20261130"
   ],
   "liveIds": [
@@ -872,7 +873,8 @@
     "startup-coprod-modular-robotics-20261123",
     "startup-facadevision-solar-wash-20261217",
     "startup-meissa-aerial-labels-20261208",
-    "startup-ridero-vehicle-residual-20261109"
+    "startup-ridero-vehicle-residual-20261109",
+    "startup-whitematter-agent-controls-20261110"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
