@@ -13,12 +13,21 @@
 
 @media (max-width: 1023px) {
     .aiva-home-card[data-home-card="hero"] [data-home-card-media]:not([data-no-image]) {
-        min-height: clamp(176px, 50vw, 360px);
+        flex: none;
+        height: clamp(176px, 50vw, 360px);
     }
+}
+
+/* A lead editorial photograph fills its frame instead of leaving a blank band.
+   Product renders and document-style compact thumbnails retain their full image. */
+[data-home-section="intel"] [data-home-card="hero"] [data-media="image"],
+[data-home-section="startup"] [data-home-card="hero"] [data-media="image"] {
+    object-fit: cover;
 }
 
 /* Let a partial line fill the row without empty columns or artificial cards. */
 .aiva-fill-row { display: flex; flex-wrap: wrap; gap: var(--fill-gap, .75rem); }
+.aiva-fill-row-home { align-content: start; }
 .aiva-fill-row > * { flex: 1 0 calc((100% - (var(--fill-columns, 2) - 1) * var(--fill-gap, .75rem)) / var(--fill-columns, 2)); min-width: 0; }
 [data-home-rail-single] [data-home-card-media] { height: clamp(112px, 24vw, 175px); aspect-ratio: auto; }
 @media (min-width: 640px) {

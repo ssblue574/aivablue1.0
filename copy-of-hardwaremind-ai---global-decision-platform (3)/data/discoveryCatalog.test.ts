@@ -1,3 +1,4 @@
+import { cardPriceLabel, legacyPriceText, priceAmount } from './editorialRuntime';
 import { describe, it, expect } from 'vitest';
 import type { Product } from './types';
 import { canSpotlightDiscovery, compareDiscoveryDates, discoveryEventDate } from './discoveryCatalog';
@@ -37,5 +38,27 @@ describe('Discovery launch order and spotlight', () => {
             { ...known, sourceUrl: undefined }, { ...known, state: '停产' },
         ]) expect(canSpotlightDiscovery(product('not-eligible', { editorialFacts }))).toBe(false);
         expect(canSpotlightDiscovery(product('bad-copy', { editorialFacts: known, description: '待核实' }))).toBe(false);
+    });
+});
+
+describe('market currency display', () => {
+    it.each([
+        ['CNY', 42155, '42,155 元'],
+        ['CNY', 98.98, '98.98 元'],
+        ['JPY', 38280, '38,280 日元'],
+        ['USD', 5499, 'USD 5,499'],
+        ['EUR', 419.55, 'EUR 419.55'],
+        ['SEK', 899, 'SEK 899'],
+    ])('renders %s without converting the amount or guessing by brand', (currency, value, amount) => {
+        expect(cardPriceLabel({ currency, value, type: null })?.amount).toBe(amount);
+    });
+
+    it('does not assign a currency to an unlabeled amount or invalid code', () => {
+        expect(legacyPriceText('¥67')).toBe('67（币种未注明）');
+        expect(legacyPriceText('CN¥67')).toBe('CNY 67');
+        expect(legacyPriceText('JP¥67')).toBe('JPY 67');
+        expect(priceAmount({ currency: null, value: 67 })).toBeUndefined();
+        expect(priceAmount({ currency: 'XXX', value: 67 })).toBeUndefined();
+        expect(priceAmount({ currency: 'USD', value: Number.NaN })).toBeUndefined();
     });
 });

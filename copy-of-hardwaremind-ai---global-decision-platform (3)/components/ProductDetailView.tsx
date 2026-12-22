@@ -7,6 +7,7 @@ import { Language, Product, ProductDetail, PurchaseChannel, AppView, CommunityPo
 import { useTheme } from '../ThemeContext';
 import { logEvent } from '../services/supabaseService';
 import { ScrollytellingGallery } from './ScrollytellingGallery';
+import { legacyPriceText, priceAmount } from '../data/editorialRuntime';
 
 interface ProductDetailViewProps {
     product: Product | null;
@@ -232,10 +233,10 @@ const ChannelRow: React.FC<{ channel: PurchaseChannel; lang: Language; isDark: b
             </div>
         </div>
         <div className="flex items-center justify-between sm:justify-end gap-4 min-w-[160px]">
-            <span className={clsx(
-                "text-2xl font-bold",
+            <span translate="no" className={clsx(
+                "notranslate text-2xl font-bold",
                 isDark ? "text-white" : "text-gray-900"
-            )}>{channel.price}</span>
+            )}>{legacyPriceText(channel.price, lang === 'zh')}</span>
             <button
                 type="button"
                 onClick={() => !disabled && onRequestCheckout(channel)}
@@ -477,7 +478,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                             {lang === 'zh' ? (isFavorite ? '已收藏' : '收藏') : (isFavorite ? 'Saved' : 'Favorite')}
                         </button>
                         <div className={clsx("text-right", isDark ? "text-white" : "text-black")}>
-                            <div className="text-xl font-bold font-mono">{product.priceEstimate}</div>
+                            <div translate="no" className="notranslate text-xl font-bold font-mono">{product.editorialFacts
+                                ? priceAmount(product.editorialFacts.price ?? null, lang === 'zh') ?? '—'
+                                : legacyPriceText(product.priceEstimate, lang === 'zh')}</div>
                         </div>
                     </div>
                 </div>
@@ -1120,7 +1123,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                                                                 "text-base font-light tabular-nums",
                                                                 isDark ? "text-white/80" : "text-black/80"
                                                             )}>
-                                                                {channel.price}
+                                                                {legacyPriceText(channel.price, lang === 'zh')}
                                                             </span>
                                                         )}
                                                         {channel.isOfficial && (
@@ -1211,8 +1214,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         </h3>
                         <p className="text-sm opacity-70">
                             {lang === 'zh'
-                                ? `当前渠道：${pendingChannel.name} · 预计到手 ${pendingChannel.price}`
-                                : `Channel: ${pendingChannel.name} · Est. price ${pendingChannel.price}`}
+                                ? `当前渠道：${pendingChannel.name} · 预计到手 ${legacyPriceText(pendingChannel.price, true)}`
+                                : `Channel: ${pendingChannel.name} · Est. price ${legacyPriceText(pendingChannel.price, false)}`}
                         </p>
                     </div>
 

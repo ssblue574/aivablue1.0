@@ -1,6 +1,6 @@
 import { brandRegion, originLabel } from '../data/editorialMix.mjs';
 import { useDisclosureActivation } from '../hooks/useDisclosureActivation';
-import { displayPrice, marketDateLabel, newestFirst, sourceLink, verifiedMarketLabel, type RuntimeCard } from '../data/editorialRuntime';
+import { displayPrice, legacyPriceText, marketDateLabel, newestFirst, priceAmount, sourceLink, verifiedMarketLabel, type RuntimeCard } from '../data/editorialRuntime';
 import { canSpotlightDiscovery, compareDiscoveryDates, discoveryEventDate } from '../data/discoveryCatalog';
 import { buyingOptions, isWebLink, mainlandPriceLabel, validPrice } from '../data/editorialSupplements';
 import './DetailLayout.css';
@@ -965,12 +965,13 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                 </p>
                                 <div className="flex flex-wrap items-center gap-4 text-sm text-white/55">
                                     <span>{spotlightProduct.brand}</span>
-                                    {spotlightProduct.priceEstimate && (
-                                        <>
+                                    {spotlightProduct.editorialFacts && (() => {
+                                        const amount = priceAmount(spotlightProduct.editorialFacts.price ?? null, isZh);
+                                        return amount && <>
                                             <span className="text-white/25">/</span>
-                                            <span className="text-white/80 font-medium">{spotlightProduct.priceEstimate}</span>
-                                        </>
-                                    )}
+                                            <span translate="no" className="notranslate text-white/80 font-medium">{amount}</span>
+                                        </>;
+                                    })()}
                                     <span className="text-white/25">/</span>
                                     <span className="inline-flex items-center gap-1 text-white group-hover:gap-2 transition-all">
                                         {isZh ? '查看详情' : 'View details'}
@@ -995,7 +996,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                     <div
                                         ref={chipScrollRef}
                                         onScroll={updateScrollProgress}
-                                        className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1"
+                                        data-product-type-rail=""
+                                        className="flex min-w-0 items-center gap-2 overflow-x-auto hide-scrollbar pb-1"
                                     >
                                         {PRODUCT_TYPES.map((type) => {
                                             const active = selectedTypeId === type.id;
@@ -1006,7 +1008,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                                     onClick={() => setSelectedTypeId(type.id)}
                                                     aria-pressed={active}
                                                     className={clsx(
-                                                        "px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all border inline-flex items-center gap-1.5",
+                                                        "shrink-0 px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors border inline-flex items-center gap-1.5 [&>svg]:shrink-0",
                                                         active
                                                             ? "text-white border-transparent"
                                                             : (isDark
@@ -1466,12 +1468,13 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
     const storyChannels = (card.channels ?? []).filter(channel => Boolean(productFact(channel.name)));
     const offers = buyingOptions(card);
     const chinaPrice = !isClassic && validPrice(card.chinaPrice) ? card.chinaPrice : undefined;
-    const heroFacts: [string, string][] = [];
+    const heroFacts: [string, string, boolean?][] = [];
     const model = productFact(card.model);
     if (!isClassic && model) heroFacts.push(['型号', model]);
-    if (chinaPrice) heroFacts.push([mainlandPriceLabel(chinaPrice), '¥' + chinaPrice.value.toLocaleString('zh-CN')]);
-    if (!isClassic && card.price && (!chinaPrice || card.price.currency !== 'CNY')) {
-        heroFacts.push([chinaPrice ? '原市场价格' : '价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null })]);
+    const mainlandAmount = chinaPrice && priceAmount(chinaPrice);
+    if (chinaPrice && mainlandAmount) heroFacts.push([mainlandPriceLabel(chinaPrice), mainlandAmount, true]);
+    if (!isClassic && card.price && (!chinaPrice || card.price.currency !== 'CNY') && priceAmount(card.price)) {
+        heroFacts.push([chinaPrice ? '原市场价格' : '价格', displayPrice({ ...card.price, type: productFact(card.price.type) ?? null }), true]);
     }
     const stateFact = productFact(card.state);
     if (!isClassic && stateFact) heroFacts.push(['状态', stateFact]);
@@ -1510,7 +1513,8 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                         <h1>{card.name}</h1>
                         <p className="story-opening">{story?.opening ?? card.gist}</p>
                         {heroFacts.length > 0 && <dl className="story-hero-facts">
-                            {heroFacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                            {heroFacts.map(([label, value, isPrice]) => <div key={label}><dt>{label}</dt><dd translate={isPrice ? 'no' : undefined}
+                                className={isPrice ? 'notranslate' : undefined}>{value}</dd></div>)}
                         </dl>}
                         {card.occurredAt && <p className="story-stamp">记录日期 {card.occurredAt}</p>}
                         {!isClassic && card.price && isWebLink(card.priceSourceUrl) && <a className="detail-source text-sm"
@@ -1561,7 +1565,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                             {channel.name}
                             {(channel.kind || channel.region) && <em>{[channel.kind, channel.region].filter(Boolean).join(' · ')}</em>}
                         </span>
-                        <span className="story-channel-price">{productFact(channel.price) ?? '未披露'}</span>
+                        <span translate="no" className="notranslate story-channel-price">{legacyPriceText(productFact(channel.price)) || '未披露'}</span>
                         <span className="story-channel-pros">{productFact(channel.pros) ?? '—'}</span>
                         <span className="story-channel-cons">{productFact(channel.cons) ?? '—'}</span>
                     </div>)}
