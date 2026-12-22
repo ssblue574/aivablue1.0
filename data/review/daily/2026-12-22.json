@@ -124,15 +124,50 @@
         "classics": 189
       },
       "liveFp": "cd2fc44166a54c39"
+    },
+    {
+      "at": "2026-12-22T16:01:23.297+08:00",
+      "slot": "BJ-21",
+      "runId": "51005937972",
+      "attempt": "1",
+      "rescheduledFrom": "2026-12-22T21:00:00+08:00",
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 69 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 2,
+        "articles": 41,
+        "classics": 26
+      },
+      "products": {
+        "checked": [
+          "luxonis-oak-4-d-af-us",
+          "waveshare-esp32-s3-rlcd-42-33298-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 377,
+        "articles": 338,
+        "classics": 189
+      },
+      "liveFp": "cd2fc44166a54c39"
     }
   ],
   "main": {
     "counts": {
-      "cards": 400,
+      "cards": 405,
       "articles": 379,
-      "classics": 212
+      "classics": 215
     },
-    "fp": "c96c9a031c5d5356"
+    "fp": "31a162b0ab9ec802"
   },
-  "mainSha": "8208ce13813100214ff98a1d0acb5015a8e9f4d0"
+  "mainSha": "a18656bd28bbf0ecaa9e0567bc7bf139c5abc439"
 }
