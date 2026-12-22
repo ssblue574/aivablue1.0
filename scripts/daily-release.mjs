@@ -22,9 +22,6 @@ const SLOTS = {
 };
 export function inWindow(ctx, now = Date.now()) {
   const bj = beijingNow(now);
-  if (ctx.advanced) return !ctx.verifyOnly && ctx.slot === 'BJ-21' &&
-    ctx.date === '2026-12-22' && bj.slice(0,10) === ctx.date &&
-    bj.slice(11,16) >= '15:48' && bj.slice(11,16) < '18:00';
   return !ctx.verifyOnly && ctx.date === bj.slice(0, 10) &&
     ['BJ-09', 'BJ-21'].includes(ctx.slot) && ctx.slot === 'BJ-' + bj.slice(11, 13);
 }
@@ -64,18 +61,12 @@ export function runContext(env = process.env, now = Date.now(), payload) {
   const schedule = (env.RELEASE_SCHEDULE || '').trim().replace(/\s+/g, ' ');
   const valid = Object.hasOwn(SLOTS, schedule) && env.GITHUB_EVENT_NAME === 'schedule';
   const signal = inboxSignal(env, date, now, payload);
-  // 一次性调整时刻，与原晚间任务共用 BJ-21 预留和全部复核。不接受手动重跑。
-  const advanced = date === '2026-12-22' && env.GITHUB_EVENT_NAME === 'pull_request' &&
-    env.GITHUB_ACTOR === 'ssblue574' && env.GITHUB_REPOSITORY === 'ssblue574/aivablue1.0' &&
-    env.GITHUB_REF === 'refs/heads/main' && env.GITHUB_BASE_REF === 'main' &&
-    env.GITHUB_HEAD_REF === 'codex/advance-20261222-bj21' && !schedule;
   return {
-    date, slot: advanced ? 'BJ-21' : signal?.slot ?? (valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual')),
-    ...(advanced && { advanced: true }),
+    date, slot: signal?.slot ?? (valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual')),
     ...(signal && { upstreamId: signal.upstreamId }),
     runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
     mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
-    verifyOnly: (!valid && !signal && !advanced) || env.GITHUB_RUN_ATTEMPT !== '1' ||
+    verifyOnly: (!valid && !signal) || env.GITHUB_RUN_ATTEMPT !== '1' ||
       !env.GITHUB_RUN_ID || env.RELEASE_VERIFY_ONLY === 'true' || env.RELEASE_FORCE_PUBLISH === 'true',
   };
 }
@@ -179,7 +170,6 @@ async function emit(kv) {
 }
 function stamp(ctx, at = Date.now()) {
   return { at: beijingNow(at), slot: ctx.slot, runId: ctx.runId, attempt: ctx.attempt,
-    ...(ctx.advanced && { rescheduledFrom: '2026-12-22T21:00:00+08:00' }),
     ...(ctx.upstreamId && { upstreamId: ctx.upstreamId }) };
 }
 
@@ -219,7 +209,14 @@ export async function slotState({ ctx = runContext(), now = Date.now, getReceipt
   if (event === 'workflow_run' && (ctx.verifyOnly || !ctx.upstreamId)) {
     throw new Error('无效的主库收稿完成信号');
   }
-  if (!inWindow(ctx, now())) return { skip: false };
+  if (!inWindow(ctx, now())) {
+    // 已提前执行的时段，即使定时任务延迟到该小时之后，也不再检查。手动核对照常。
+    if (ctx.verifyOnly || !['BJ-09', 'BJ-21'].includes(ctx.slot)) return { skip: false };
+    const booked = await getReceipt(ctx.date);
+    const original = ctx.date + 'T' + ctx.slot.slice(3) + ':00:00+08:00';
+    return { skip: Boolean(booked?.runs.some(r => isReserved(r) &&
+      r.slot === ctx.slot && r.rescheduledFrom === original)) };
+  }
   const receipt = await getReceipt(ctx.date);
   return { skip: Boolean(receipt && occupied(receipt, ctx)) };
 }

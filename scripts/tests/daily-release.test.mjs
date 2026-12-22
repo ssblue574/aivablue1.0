@@ -384,3 +384,19 @@ test('常规入箱只合并不直发，连拒收回执也不触发 Netlify', asy
   assert.match(commits[0], /\[skip netlify\]/);
   assert.match(inbox, /github.ref == 'refs\/heads\/main'/);
 });
+
+test('提前执行共用原时段预留，正常及迟到的原时段任务不再检查，手动和其他时段无影响', async () => {
+  const entry = { ...previous, action: 'trigger', at: day+'T16:00:00+08:00',
+    rescheduledFrom: day+'T21:00:00+08:00' };
+  const check = async (hour, overrides = {}, record = entry) => (await slotState({
+    ctx: { date: day, slot: 'BJ-21', verifyOnly: false, ...overrides },
+    event: 'schedule', now: () => Date.parse(day+'T'+hour+':30:00+08:00'),
+    getReceipt: async () => ({ date: day, runs: [record] }),
+  })).skip;
+  assert.equal(await check('21'), true);
+  assert.equal(await check('22'), true);
+  assert.equal(await check('22', { verifyOnly: true }), false);
+  assert.equal(await check('22', { slot: 'BJ-09' }), false);
+  assert.equal(await check('22', {}, { ...entry, action: 'hold-window' }), false);
+  assert.equal(await check('22', {}, { ...entry, rescheduledFrom: undefined }), false);
+});
