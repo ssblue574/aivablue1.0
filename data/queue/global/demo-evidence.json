@@ -1,11 +1,11 @@
 {
   "day": "2026-12-23",
-  "searched": 119,
-  "examined": 21,
-  "apiCalls": 14,
-  "readme": 21,
+  "searched": 90,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1978,23 +1978,29 @@
       "name": "TakshPatel5821/redproof",
       "updated": "2026-12-22T16:19:53Z",
       "day": "2026-12-23"
+    },
+    {
+      "name": "KhairallahA/openchart",
+      "updated": "2026-12-21T18:26:05Z",
+      "day": "2026-12-23",
+      "retryAt": 1797984297033
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"try the demo\" in:readme",
+      "date": "created",
+      "term": "\"live demo\" in:readme",
       "returned": 60,
-      "eligible": 58
+      "eligible": 55
     },
     {
       "date": "created",
-      "term": "\"离线演示\" in:readme",
-      "returned": 59,
-      "eligible": 57
+      "term": "\"interactive example\" in:readme",
+      "returned": 30,
+      "eligible": 26
     }
   ],
-  "releases": 5,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
