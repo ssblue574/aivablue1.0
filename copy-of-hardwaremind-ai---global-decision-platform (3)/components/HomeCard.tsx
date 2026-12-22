@@ -135,7 +135,7 @@ export function HomeCard(props: HomeCardProps) {
         const symbol: Record<string, string> = { CNY: '¥', USD: '$', EUR: '€', JPY: 'JP¥', SEK: 'kr ', GBP: '£' };
         const priceLine = railPrice && (
             <p data-product-price="" className="flex min-w-0 items-baseline gap-1.5">
-                <span className="truncate text-[13px] font-bold leading-tight tabular-nums text-violet-700 dark:text-violet-300">
+                <span className="shrink-0 whitespace-nowrap text-[13px] font-bold leading-tight tabular-nums text-violet-700 dark:text-violet-300">
                     {symbol[railPrice.currency ?? ''] ?? (railPrice.currency ? railPrice.currency + ' ' : '')}{railPrice.value.toLocaleString('zh-CN')}
                 </span>
                 <span className="truncate text-[10px] font-normal text-zinc-500 dark:text-zinc-400">{railPrice.type ?? '参考价'}</span>
