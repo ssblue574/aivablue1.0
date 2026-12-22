@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 13,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 39,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -188,8 +188,8 @@
   "publication": {
     "nextCheck": "2026-12-23T09:00:00+08:00",
     "threshold": 10,
-    "pending": 3,
-    "needed": 7,
+    "pending": 4,
+    "needed": 6,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -197,7 +197,7 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 50,
+  "uniqueAdmitted": 51,
   "totalAdmitted": 34,
   "lines": {
     "科技": {
@@ -560,8 +560,9 @@
     },
     "startup": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {
+          "SG": 1,
           "GB": 2,
           "SE": 1,
           "DE": 2,
@@ -579,6 +580,7 @@
           "AE": 1
         },
         "exposed": {
+          "SG": 1,
           "GB": 2,
           "SE": 1,
           "DE": 2,
@@ -616,8 +618,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 88,
+        "total": 89,
         "subjects": {
+          "SG": 3,
           "GB": 5,
           "SE": 3,
           "DE": 9,
@@ -627,7 +630,6 @@
           "FR": 1,
           "KR": 11,
           "CH": 2,
-          "SG": 2,
           "IT": 1,
           "IN": 2,
           "SA": 1,
@@ -650,6 +652,7 @@
           "JP": 15
         },
         "exposed": {
+          "SG": 3,
           "GB": 5,
           "SE": 3,
           "DE": 9,
@@ -660,7 +663,6 @@
           "KR": 11,
           "AE": 2,
           "CH": 2,
-          "SG": 2,
           "IT": 1,
           "IN": 2,
           "SA": 1,
@@ -759,7 +761,7 @@
   },
   "startup": {
     "since": "2026-12-22",
-    "admitted": 13,
+    "admitted": 14,
     "target": 10
   },
   "candidateIdsToday": 105,
@@ -824,6 +826,7 @@
     "startup-cloudbackend-seed-20261118",
     "startup-jamie-kombucha-speakers-20261124",
     "startup-linq-doordash-messaging-20261118",
+    "startup-lionsbot-freudenberg-cleaning-20261218",
     "startup-mottu-uber-fleet-20261208",
     "startup-plurai-team8-simulation-20261111",
     "startup-quobly-alloy-extension-20261208",
@@ -887,6 +890,7 @@
   "awaitingReleaseIds": [
     "flash-flyle-ai-call-handoff-20261221",
     "flash-summaria-multiaxis-demo-20261221",
+    "startup-lionsbot-freudenberg-cleaning-20261218",
     "waveshare-esp32-s3-touch-amoled-216-33969-cn"
   ],
   "waitingIds": [
