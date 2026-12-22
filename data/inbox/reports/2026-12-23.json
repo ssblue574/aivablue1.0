@@ -39,15 +39,15 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 13,
+      "pendingRelease": 14,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -102,14 +102,16 @@
       "untested": [
         "intel-india-htt40-trainer-20261222",
         "intel-nordex-iowa-orders-20261222",
-        "intel-poland-s11-bobolice-20261222"
+        "intel-poland-s11-bobolice-20261222",
+        "startup-amit-yali-factory-20261204"
       ]
     },
     "checkedAt": null,
     "eligibleIds": [
       "intel-india-htt40-trainer-20261222",
       "intel-nordex-iowa-orders-20261222",
-      "intel-poland-s11-bobolice-20261222"
+      "intel-poland-s11-bobolice-20261222",
+      "startup-amit-yali-factory-20261204"
     ],
     "skipped": [],
     "stalledIds": [
@@ -122,7 +124,7 @@
   "publication": {
     "nextCheck": "2026-12-23T09:00:00+08:00",
     "threshold": 10,
-    "pending": 53,
+    "pending": 54,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -131,7 +133,7 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 46,
+  "uniqueAdmitted": 47,
   "totalAdmitted": 32,
   "lines": {
     "科技": {
@@ -431,8 +433,9 @@
     },
     "startup": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {
+          "DE": 1,
           "KR": 1,
           "US": 7,
           "CA": 1,
@@ -448,6 +451,7 @@
           "GB": 2
         },
         "exposed": {
+          "DE": 1,
           "KR": 1,
           "US": 7,
           "ES": 2,
@@ -470,22 +474,23 @@
             2
           ],
           [
+            "agile-robots.com",
+            1
+          ],
+          [
             "arag.es",
             1
           ],
           [
             "globenewswire.com",
             1
-          ],
-          [
-            "harbingermotors.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 84,
+        "total": 85,
         "subjects": {
+          "DE": 9,
           "KR": 12,
           "US": 27,
           "CA": 1,
@@ -495,7 +500,6 @@
           "SG": 4,
           "GB": 3,
           "SE": 3,
-          "DE": 8,
           "BR": 1,
           "IL": 2,
           "CH": 2,
@@ -519,6 +523,7 @@
           "JP": 5
         },
         "exposed": {
+          "DE": 9,
           "KR": 12,
           "US": 27,
           "ES": 3,
@@ -528,7 +533,6 @@
           "GB": 5,
           "SG": 4,
           "SE": 3,
-          "DE": 8,
           "BR": 1,
           "IL": 2,
           "AE": 1,
@@ -589,7 +593,7 @@
   },
   "startup": {
     "since": "2026-12-23",
-    "admitted": 13,
+    "admitted": 14,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -636,6 +640,7 @@
     "intel-proton-lumo-translation-20261221",
     "intel-wa-video-scarborough-20261221",
     "intel-watchos-tvos-certificate-20261221",
+    "startup-agile-robots-series-f-20261112",
     "startup-artly-barista-training-20261217",
     "startup-createme-bonded-cotton-line-20261216",
     "startup-dalpha-social-model-20261221",
@@ -685,6 +690,7 @@
     "intel-proton-lumo-translation-20261221",
     "intel-wa-video-scarborough-20261221",
     "intel-watchos-tvos-certificate-20261221",
+    "startup-agile-robots-series-f-20261112",
     "startup-artly-barista-training-20261217",
     "startup-createme-bonded-cotton-line-20261216",
     "startup-dalpha-social-model-20261221",
