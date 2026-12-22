@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-22",
   "summary": {
-    "total": 788,
-    "uniqueIds": 768,
-    "withGaps": 340,
+    "total": 789,
+    "uniqueIds": 769,
+    "withGaps": 341,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 32,
+      "video": 33,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -98,6 +98,17 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 56,
+      "withGaps": 38,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 33,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "startup": {
       "total": 141,
       "withGaps": 13,
@@ -113,17 +124,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "flash": {
-      "total": 55,
-      "withGaps": 37,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 32,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "intel": {
@@ -4640,6 +4640,14 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-kbd01-seismic-breaker-demo-20261222",
+      "channel": "flash",
+      "title": "日本厂商公开演示 KBD-01 感震断路器，手推滑块就能看到模拟照明熄灭",
+      "missing": [
+        "video"
       ]
     },
     {

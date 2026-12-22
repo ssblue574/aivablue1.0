@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
+      "admitted": 4,
+      "gap": 6,
       "waiting": 0,
       "stalled": 0,
       "visible": 1,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 3,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 7,
+      "writeNow": 6,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -190,8 +190,8 @@
   "publication": {
     "nextCheck": "2026-12-23T09:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -199,7 +199,7 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 51,
+  "uniqueAdmitted": 52,
   "totalAdmitted": 34,
   "lines": {
     "科技": {
@@ -314,7 +314,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 340,
+    "withGaps": 341,
     "core": 295,
     "applied": 30,
     "review": 163,
@@ -754,7 +754,7 @@
     }
   },
   "flash": {
-    "admitted": 3,
+    "admitted": 4,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -807,6 +807,7 @@
     "classic-suizhou-pitch-1978",
     "classic-xinyi-pendulum-20041231",
     "flash-flyle-ai-call-handoff-20261221",
+    "flash-kbd01-seismic-breaker-demo-20261222",
     "flash-summaria-multiaxis-demo-20261221",
     "flash-wdmtg-codex-loop-comparison-20261221",
     "intel-alxa-haoning-grid-20261219",
@@ -891,6 +892,7 @@
   ],
   "awaitingReleaseIds": [
     "flash-flyle-ai-call-handoff-20261221",
+    "flash-kbd01-seismic-breaker-demo-20261222",
     "flash-summaria-multiaxis-demo-20261221",
     "startup-lionsbot-freudenberg-cleaning-20261218",
     "waveshare-esp32-s3-touch-amoled-216-33969-cn"
