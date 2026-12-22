@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-22",
   "counts": {
-    "raw": 186,
-    "groups": 165,
+    "raw": 187,
+    "groups": 166,
     "merged": 21,
-    "firstSeen": 25,
+    "firstSeen": 26,
     "reportToday": 14,
     "catalogueToday": 0,
     "samePage": 6,
@@ -15,7 +15,7 @@
     "verify": 12,
     "other": 15,
     "undated": 2,
-    "index": 61,
+    "index": 62,
     "older": 45,
     "hold": 28,
     "covered": 2,
@@ -394,10 +394,10 @@
     {
       "day": "2026-12-22",
       "counts": {
-        "raw": 186,
-        "groups": 165,
+        "raw": 187,
+        "groups": 166,
         "merged": 21,
-        "firstSeen": 25,
+        "firstSeen": 26,
         "reportToday": 14,
         "catalogueToday": 0,
         "samePage": 6,
@@ -407,7 +407,7 @@
         "verify": 12,
         "other": 15,
         "undated": 2,
-        "index": 61,
+        "index": 62,
         "older": 45,
         "hold": 28,
         "covered": 2,
@@ -1712,6 +1712,33 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e7192f15bcf50c27736a",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Meta开售299美元AI硬件Muse Charm，个人智能体硬件战升温 - Dosya Haber",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9GRlowdDBITGgzSjFrQ2duYWtsRTZMOW02RDMwdDdZMjNUcktfbzVaWnJSaFFMbno0SXRoM01BWUp6RUx3SFNqODRDclJUV1FCUThQUEdIR2NpRlhsTmVuT1UtRlkzdTNxTlA0ZzVGa0hVdVdtSGZadzR5VQ?oc=5",
+          "source": "海外品牌国行产品",
+          "index": true,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-02",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -7164,7 +7191,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
-      "checkedAt": "2026-12-22T06:22:24.451Z",
+      "checkedAt": "2026-12-22T08:30:15.095Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -7174,11 +7201,21 @@
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
-      "checkedAt": "2026-12-22T06:22:31.955Z",
+      "checkedAt": "2026-12-22T08:30:14.703Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
       "hour": 4,
+      "family": "智能感知",
+      "title": "OAK-D-POE",
+      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
+      "listedCNY": 4030,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 5,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -7188,23 +7225,13 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 5,
+      "hour": 6,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 6,
-      "family": "智能感知",
-      "title": "OAK-D-POE",
-      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
-      "listedCNY": 4030,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -7255,22 +7282,22 @@
     },
     {
       "hour": 12,
-      "family": "移动机器人",
-      "title": "UGV Rover PT Jetson Orin ROS2 Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
-      "listedCNY": 7020.51,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 13,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
       "listedCNY": 1799,
       "stock": false,
       "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 13,
+      "family": "移动机器人",
+      "title": "UGV Rover PT Jetson Orin ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
+      "listedCNY": 7020.51,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -7491,7 +7518,7 @@
       {
         "url": "https://github.com/luxonis/depthai-core/releases.atom",
         "status": "read",
-        "matches": 4
+        "matches": 0
       },
       {
         "url": "https://github.com/kid941005/xiaozhi-esp32-s3-rlcd-4.2/releases.atom",
@@ -7524,18 +7551,6 @@
         "matches": 0
       }
     ],
-    "leads": [
-      {
-        "family": "机器人双目推理",
-        "model": "OAK-D-Lite",
-        "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
-        "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-        "listedCNY": 2290,
-        "eventUrl": "https://github.com/luxonis/depthai-core/releases/tag/v3.13.0",
-        "issuer": "原厂",
-        "updated": "2026-12-04",
-        "match": "平台待核"
-      }
-    ]
+    "leads": []
   }
 }
