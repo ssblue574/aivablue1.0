@@ -33,7 +33,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 13,
+      "rehearsed": 14,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -46,26 +46,26 @@
       "visible": 13,
       "pendingRelease": 1,
       "openTopics": 39,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
+      "admitted": 5,
+      "gap": 5,
       "waiting": 0,
       "stalled": 0,
       "visible": 1,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 4,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     }
   },
@@ -99,10 +99,12 @@
     "rehearsal": {
       "passed": [
         "classic-altoona-grade-18540215",
+        "classic-bowser-pod-19670724",
         "classic-ghoom-reverse-1881",
         "classic-gunma-shell-1958",
         "classic-jewel-oculus-20190417",
         "classic-linxian-gradient-19650405",
+        "classic-mancheng-sleeve-1968",
         "classic-severn-casting-1779",
         "classic-shiba-mast-19581223",
         "classic-toledo-bow-19440304",
@@ -118,6 +120,7 @@
         "intel-iss-loop-b-load-transfer-20261221",
         "intel-kioxia-orbit-ssd-20261221",
         "intel-meta-muse-network-20261221",
+        "intel-nsw-wifi-xpt-20261221",
         "intel-nz-sh2-gorge-20261221",
         "intel-proton-lumo-translation-20261221",
         "intel-wa-video-scarborough-20261221",
@@ -127,6 +130,7 @@
         "startup-harbinger-truck-debt-20261124",
         "startup-infinitewatch-arag-rental-quote-20261217",
         "startup-kepler-orbital-relay-20261130",
+        "startup-korben-fleet-seed-20261126",
         "startup-robotera-hangzhou-m7-induction-20261125",
         "startup-stark-future-varg-expansion-20261116",
         "startup-tacit-silent-speech-beta-20261201",
@@ -136,18 +140,14 @@
       ],
       "failed": [
         "classic-kew-glass-1848",
-        "intel-mit-lithium-ammonia-20261221",
-        "startup-korben-fleet-seed-20261126"
+        "intel-mit-lithium-ammonia-20261221"
       ],
       "untested": [
-        "classic-bowser-pod-19670724",
-        "classic-mancheng-sleeve-1968",
         "intel-haumea-hubble-orbits-20261221",
-        "intel-nbn-brisbane-rain-20261222",
-        "intel-nsw-wifi-xpt-20261221"
+        "intel-nbn-brisbane-rain-20261222"
       ]
     },
-    "checkedAt": "2026-12-22T11:22:18.775Z",
+    "checkedAt": "2026-12-22T12:53:36.243Z",
     "eligibleIds": [
       "classic-altoona-grade-18540215",
       "classic-bowser-pod-19670724",
@@ -183,6 +183,7 @@
       "startup-harbinger-truck-debt-20261124",
       "startup-infinitewatch-arag-rental-quote-20261217",
       "startup-kepler-orbital-relay-20261130",
+      "startup-korben-fleet-seed-20261126",
       "startup-robotera-hangzhou-m7-induction-20261125",
       "startup-stark-future-varg-expansion-20261116",
       "startup-tacit-silent-speech-beta-20261201",
@@ -201,8 +202,8 @@
   "publication": {
     "nextCheck": "2026-12-23T09:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -210,7 +211,7 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 52,
+  "uniqueAdmitted": 53,
   "totalAdmitted": 34,
   "lines": {
     "科技": {
@@ -325,7 +326,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 341,
+    "withGaps": 342,
     "core": 295,
     "applied": 30,
     "review": 163,
@@ -530,7 +531,7 @@
         ]
       },
       "next": {
-        "total": 13,
+        "total": 14,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -716,10 +717,11 @@
         ]
       },
       "next": {
-        "total": 11,
+        "total": 12,
         "subjects": {
           "US": 7,
           "CA": 1,
+          "FR": 1,
           "CN": 1,
           "ES": 1,
           "SG": 1
@@ -734,6 +736,7 @@
           "US": 7,
           "ES": 2,
           "CA": 1,
+          "FR": 1,
           "CN": 1,
           "GB": 2,
           "SG": 1
@@ -767,7 +770,7 @@
     }
   },
   "flash": {
-    "admitted": 4,
+    "admitted": 5,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -830,6 +833,7 @@
     "classic-suizhou-pitch-1978",
     "classic-xinyi-pendulum-20041231",
     "flash-flyle-ai-call-handoff-20261221",
+    "flash-honor-abu-dhabi-arri-imaging-20261221",
     "flash-kbd01-seismic-breaker-demo-20261222",
     "flash-summaria-multiaxis-demo-20261221",
     "flash-wdmtg-codex-loop-comparison-20261221",
@@ -915,6 +919,7 @@
   ],
   "awaitingReleaseIds": [
     "flash-flyle-ai-call-handoff-20261221",
+    "flash-honor-abu-dhabi-arri-imaging-20261221",
     "flash-kbd01-seismic-breaker-demo-20261222",
     "flash-summaria-multiaxis-demo-20261221",
     "startup-lionsbot-freudenberg-cleaning-20261218",
