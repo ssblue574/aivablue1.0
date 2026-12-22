@@ -62,7 +62,7 @@
       "stalled": 0,
       "visible": 1,
       "pendingRelease": 3,
-      "openTopics": 3,
+      "openTopics": 4,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 6,
@@ -80,7 +80,7 @@
       "visible": 18,
       "pendingRelease": 0,
       "openTopics": 13,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -136,6 +136,7 @@
         "startup-korben-fleet-seed-20261126"
       ],
       "untested": [
+        "classic-kew-glass-1848",
         "intel-iss-loop-b-load-transfer-20261221",
         "intel-wa-video-scarborough-20261221",
         "startup-artly-barista-training-20261217"
@@ -147,6 +148,7 @@
       "classic-ghoom-reverse-1881",
       "classic-gunma-shell-1958",
       "classic-jewel-oculus-20190417",
+      "classic-kew-glass-1848",
       "classic-linxian-gradient-19650405",
       "classic-severn-casting-1779",
       "classic-shiba-mast-19581223",
@@ -766,13 +768,23 @@
     "admitted": 14,
     "target": 10
   },
-  "candidateIdsToday": 105,
-  "selectedIds": 72,
-  "assignedDistinct": 72,
+  "candidateIdsToday": 125,
+  "selectedIds": 73,
+  "assignedDistinct": 77,
   "batches": [
     {
-      "version": "current",
+      "version": "75bb86b2c353810481cb5118b99c80b107f1fdb025a0545e6db1674d8e977cf3",
       "planned": 72,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 73,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
