@@ -68,17 +68,15 @@ function realMetadata(value: string | null | undefined) {
     return text && !placeholder.test(text) ? text : undefined;
 }
 
-function cardFooter(item: HomeItem) {
-    const detail = realMetadata(item.topic ?? item.card?.category);
-
+function cardAction(item: HomeItem) {
     if (item.article) {
         const body = item.article.locales.zh.body;
         const hasFigure = body.some(block => block.kind === 'figure' && block.svg.trim());
         const shortRead = body.length > 0 && body.length <= 2 && body.every(block => block.kind === 'paragraph');
-        return { detail, action: hasFigure ? '看图文' : shortRead ? '读速览' : '读全文' };
+        return hasFigure ? '看图文' : shortRead ? '读速览' : '读全文';
     }
 
-    return { detail, action: item.section === 'classic' ? '看档案' : '看产品信息' };
+    return item.section === 'classic' ? '看档案' : '看产品信息';
 }
 
 type HomeCardProps = { item: HomeItem; variant: 'hero' | 'compact'; rail?: boolean; railDuplicate?: boolean; loadImage?: boolean }
@@ -194,10 +192,10 @@ export function HomeCard(props: HomeCardProps) {
         );
     }
 
-    const footer = cardFooter(item);
+    const topic = realMetadata(item.topic ?? item.card?.category);
     // 已经补上正文或规格的经典回顾：点「看档案」进详情页，不再原地展开旧信息
     const detailReady = item.section === 'classic' && classicHasDetail(item.card);
-    const action = detailReady ? footer.action : opened ? '收起' : footer.action;
+    const action = opened && !detailReady ? '收起' : cardAction(item);
 
     return (
         <article data-home-card={variant} data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="aiva-home-card group flex h-full w-full max-w-none flex-col overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
@@ -205,26 +203,24 @@ export function HomeCard(props: HomeCardProps) {
                 {!noMedia && <div data-home-card-media=""
                     className={clsx('relative w-full shrink-0 overflow-hidden', hero ? 'flex-1 min-h-0' : 'aspect-[4/3]')}>
                     {media}
+                    {illustration && <IllustrationNote overlay />}
                 </div>}
-                <div className={clsx('flex flex-col', hero ? 'shrink-0 p-4' : 'flex-1 p-2.5 sm:p-3')}>
-                    {(date || market) && <div className="mb-1.5 flex min-w-0 items-center gap-1.5 text-[10px]">
-                        {date && <span className="shrink-0 rounded bg-[#8B5CF6] px-2 py-0.5 font-bold text-white">{date}</span>}
-                        {market && market !== footer.detail && <span className="truncate rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">{market}</span>}
+                <div className={hero ? 'shrink-0 p-4' : 'p-2.5 sm:p-3'}>
+                    <span className="float-right ml-1.5 mt-0.5 text-violet-700 dark:text-violet-300">
+                        {item.article || detailReady ? <ArrowUpRight size={15} aria-hidden="true" />
+                            : opened ? <ChevronUp data-chevron="up" size={15} aria-hidden="true" />
+                            : <ChevronDown data-chevron="down" size={15} aria-hidden="true" />}
+                    </span>
+                    {(date || market || topic) && <div className="mb-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px]">
+                        {date && <span className="rounded bg-[#8B5CF6] px-1.5 py-0.5 font-bold text-white sm:px-2">{date}</span>}
+                        {market && market !== topic && <span className="truncate rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">{market}</span>}
+                        {topic && <span className="truncate text-zinc-600 dark:text-zinc-300" title={topic}>{topic}</span>}
                     </div>}
-                    {credit && credit !== market && credit !== footer.detail && <p className="truncate text-[11px] font-bold tracking-wide text-violet-700 dark:text-violet-300">{credit}</p>}
+                    {credit && credit !== market && credit !== topic && <p className="truncate text-[11px] font-bold tracking-wide text-violet-700 dark:text-violet-300">{credit}</p>}
                     <h3 className={clsx('mt-1 line-clamp-2 break-words font-bold leading-snug text-zinc-950 dark:text-white', hero ? 'text-lg sm:text-xl' : 'text-xs sm:text-sm')}>
                         {item.title}
                     </h3>
-                    <p className={clsx('mb-3 mt-1 line-clamp-2 text-zinc-600 dark:text-zinc-300', hero ? 'text-sm' : 'text-[11px]')}>{item.desc}</p>
-                    <div data-card-footer="" className="mt-auto flex items-center gap-2 border-t border-dashed border-zinc-200 pt-2 text-[10px] text-zinc-600 dark:border-white/10 dark:text-zinc-300">
-                        {footer.detail && <span data-card-footer-detail="" className="min-w-0 truncate" title={footer.detail}>{footer.detail}</span>}
-                        <span className="ml-auto flex shrink-0 items-center gap-1.5 text-violet-700 dark:text-violet-300">
-                            {illustration && <IllustrationNote />}
-                            {item.article || detailReady ? <ArrowUpRight size={12} aria-hidden="true" />
-                                : opened ? <ChevronUp data-chevron="up" size={14} aria-hidden="true" />
-                                : <ChevronDown data-chevron="down" size={14} aria-hidden="true" />}
-                        </span>
-                    </div>
+                    <p className={clsx('mt-1 line-clamp-2 text-zinc-600 dark:text-zinc-300', hero ? 'text-sm' : 'text-[11px]')}>{item.desc}</p>
                 </div>
                 {item.article ? <Link to={`/news/${encodeURIComponent(item.id)}`}
                     aria-label={`${action}：${item.title}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-offset-[-3px]" /> :
@@ -241,8 +237,10 @@ export function HomeCard(props: HomeCardProps) {
     );
 }
 
-function IllustrationNote() {
-    return <span data-illustration-note="" className="ml-auto shrink-0" style={{ fontSize: 10, color: '#6b7280' }}>示意图</span>;
+function IllustrationNote({ overlay = false }: { overlay?: boolean }) {
+    return <span data-illustration-note="" className={clsx('text-[10px]', overlay
+        ? 'absolute bottom-2 right-2 rounded bg-white/90 px-1.5 py-0.5 text-zinc-600 dark:bg-zinc-900/90 dark:text-zinc-300'
+        : 'ml-auto shrink-0 text-gray-500')}>示意图</span>;
 }
 
 export function RuntimeCardFacts({ card }: { card: RuntimeCard }) {
