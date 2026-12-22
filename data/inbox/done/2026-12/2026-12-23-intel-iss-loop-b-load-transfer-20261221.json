@@ -1,0 +1,23 @@
+{
+  "id": "intel-iss-loop-b-load-transfer-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "NASA",
+  "sourceUrl": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
+  "verifiedSources": [
+    "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
+    "https://www.foxbusiness.com/fox-news-air-space/nasa-working-fix-faulty-cooling-pump-international-space-station",
+    "https://www.space.com/21059-space-station-cooling-system-explained-infographic.html"
+  ],
+  "title": "国际空间站一条冷却回路停机，乘组转移散热负荷保住关键设备",
+  "lead": "国际空间站两条外部冷却回路中有一条意外停机。地面团队关闭了三个舱段的部分设备，乘组调整跨接电缆。美国航天局通报时，另一条回路运行正常，乘组安全。",
+  "content": "国际空间站的散热能力突然减少，地面团队首先要决定哪些设备还能继续开着。美国航天局通报，美国中部标准时间12月21日上午8时30分左右，也就是北京时间当天22时30分左右，空间站外部冷却回路B意外停机。到这份通报发出时，回路A仍正常工作，空间站已在调整后的配置下稳定运行。\n\n地面团队按照既定程序关闭了一部分非必要设备，操作主要集中在“和谐”号节点舱、“哥伦布”号实验舱和“希望”号实验舱。关掉这些设备可以减少需要运走的热量。与此同时，乘组重新配置了跨接电缆，将更多冷却负荷转给仍在工作的回路。两个动作配合起来，才能让剩下的散热能力优先服务于关键设备。\n\n为什么故障发生在舱外，却要调整舱内用电？空间站的电子设备工作时不断发热。按美国航天局的空间站技术指南，舱内循环水从设备和空气中吸收热量，热量再经换热器传给舱外回路。舱外管路中的液氨把热送到散热器，最终以辐射方式排向太空。即使电力供应充足，设备继续工作产生的热也得有地方去。\n\n这次优先保留的负荷中，除了生命保障和关键电气系统，还有保存研究样本的冷冻设备。实验仪器关机后，有些观测可以另择时间再做。但如果样本在储存途中升温，事后重新降温也未必能恢复它原有的状态。这解释了为什么一部分科研设备会与维持空间站运行的设施一起得到优先照顾。\n\n恢复双回路运行还有一道难关。飞控人员尝试重启回路B的泵，没有成功。工程团队正在检查运行数据，评估位于空间站左侧桁架上的泵模块。站内已有备用泵，出舱更换是美方正在评估的方案之一。截至这份通报，团队尚未公布出舱时间，也未确认泵模块内部究竟哪个环节出了问题。",
+  "insight": "这次处置为设计数据中心液冷系统的团队提供了一个具体的验收场景。停掉一路冷却后，可以实测另一路能接下多少负荷、切换要多久，再看最怕温度波动的设备能否撑过这段时间。空间站已经做了负荷转移，仍需关停部分设备，说明仅凭回路数量无法判断故障时能保留多少业务。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/ISS-with-S0-S1-P1.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:ISS-with-S0-S1-P1.jpg",
+  "imageCredit": "NASA／Wikimedia Commons，美国公共领域。2002年12月2日国际空间站安装 S0、S1 和 P1 桁架后的实拍资料图，非本次故障现场。"
+}

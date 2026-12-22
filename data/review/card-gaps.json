@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "summary": {
-    "total": 791,
-    "uniqueIds": 771,
-    "withGaps": 343,
+    "total": 836,
+    "uniqueIds": 816,
+    "withGaps": 344,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 35,
+      "video": 36,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -41,7 +41,7 @@
   },
   "byChannel": {
     "classic": {
-      "total": 215,
+      "total": 231,
       "withGaps": 65,
       "withCoreGaps": 65,
       "missing": {
@@ -99,18 +99,32 @@
       }
     },
     "flash": {
-      "total": 58,
-      "withGaps": 40,
+      "total": 59,
+      "withGaps": 41,
       "withCoreGaps": 5,
       "missing": {
-        "video": 35,
+        "video": 36,
         "imageSourceUrl": 5,
         "imageCredit": 5,
         "imageLicenseUrl": 5
       }
     },
+    "intel": {
+      "total": 202,
+      "withGaps": 51,
+      "withCoreGaps": 51,
+      "missing": {
+        "imageLicenseUrl": 51,
+        "content": 18,
+        "imageSourceUrl": 33,
+        "imageCredit": 33,
+        "sourceUrl": 1,
+        "occurredAt": 13,
+        "image": 5
+      }
+    },
     "startup": {
-      "total": 141,
+      "total": 153,
       "withGaps": 13,
       "withCoreGaps": 13,
       "missing": {
@@ -124,20 +138,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "intel": {
-      "total": 186,
-      "withGaps": 51,
-      "withCoreGaps": 51,
-      "missing": {
-        "imageLicenseUrl": 51,
-        "content": 18,
-        "imageSourceUrl": 33,
-        "imageCredit": 33,
-        "sourceUrl": 1,
-        "occurredAt": 13,
-        "image": 5
       }
     }
   },
@@ -4640,6 +4640,14 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-yuber-ai-sugoroku-print-20261222",
+      "channel": "flash",
+      "title": "Yuber 发布 AI 棋盘创作工具，演示把《龟兔赛跑》印成两页纸上游戏",
+      "missing": [
+        "video"
       ]
     },
     {

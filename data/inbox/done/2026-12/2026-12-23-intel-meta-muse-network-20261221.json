@@ -1,0 +1,24 @@
+{
+  "id": "intel-meta-muse-network-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "Meta",
+  "sourceUrl": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+  "verifiedSources": [
+    "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+    "https://muse.ai/blog/how-we-built-muse-network",
+    "https://www.digitaltrends.com/cool-tech/meta-muse-network-ai-agents-shared-spaces/",
+    "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+  ],
+  "title": "Meta 让两个人的 Muse 直接商量日程，工具权限按会话分开",
+  "lead": "Muse Network 允许好友的个人助手协商安排。Meta 公布了权限如何分配，也说明了为什么助手断开连接和先前发出的信息是两回事。",
+  "content": "12月21日，美国 Meta 发布 Muse Network，把个人助手 Muse 的协作范围扩展到其他用户的助手。以约晚餐为例，发起人的助手可以向朋友的助手询问下周哪些晚上有空，再对照自己的日历给出候选日期。对方需要知道的是可选时段，双方没有必要互换整张日历。\n\n建立连接有条件。邀请人须为 Facebook 好友，或与对方在 Instagram 上互相关注。用户可以在 Muse 应用侧栏找到网络入口，也可以让助手发出邀请。双方核对账户并确认后，助手才能开始协作。Meta 将开放范围限定在已有 Muse 服务的市场，欧洲联盟此前已向年满18岁的用户开放 Muse。这份公告没有给出中国大陆的开放时间。\n\n技术团队披露，负责跨账户沟通的助手和日常接受本人指令的主助手分开运行。每段跨账户对话都有单独的会话和运行容器，传回主助手的报告会被标为不可信内容。这样设计要解决一个具体问题：朋友发来的行程建议里，即使夹带一句要求调用其他工具的话，也不应被当作账户主人亲自下达的命令。\n\n以旅行预订为例，即便用户已经允许主助手操作登录过的旅行网站，这项授权也不会自动传给新的会话。如果任务由对方提出，跨账户助手要使用已接入的工具，仍需申请许可。用户可以只放行一次调用，也可以允许它在这段会话中使用。由本人主动发起的任务有不同的授权路径，不能据此假定每一步都会弹窗确认。\n\n双方可以实时查看助手之间的完整对话，也可以结束连接。按工程团队披露的机制，连接凭证有效期为五分钟，活跃连接约每两分半钟续期一次。终止连接会停止续期，续期失败时连接最迟在当前凭证失效时关闭。这个机制约束后续通信，无法保证对方忘掉已经收到的内容。公开资料也未给出多人协作时误发信息的频率，或相较人工协调能减少多少轮沟通。",
+  "insight": "评估个人助手能否用于跨团队协作，可以让同一名用户分别授权家人和同事查询空闲时间，再检查两边实际收到的字段。能否只传递空闲时段、保留会议名称和地点，比单次成功约到会议更能说明权限控制是否有效。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Meta_Headquarters_Sign.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Meta_Headquarters_Sign.jpg",
+  "imageCredit": "Nokia621／Wikimedia Commons，2022 年 5 月 12 日 Meta 总部标牌资料照，裁切转码按 CC BY-SA 4.0 同许可共享，https://creativecommons.org/licenses/by-sa/4.0/"
+}

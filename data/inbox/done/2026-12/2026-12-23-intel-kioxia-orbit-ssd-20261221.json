@@ -1,0 +1,23 @@
+{
+  "id": "intel-kioxia-orbit-ssd-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "铠侠、日本宇宙航空研究开发机构宇宙战略基金",
+  "sourceUrl": "https://www.kioxia.com/ja-jp/about/news/2026/20261221-1.html",
+  "verifiedSources": [
+    "https://www.kioxia.com/ja-jp/about/news/2026/20261221-1.html",
+    "https://fund.jaxa.jp/selectedcompany/theme76/",
+    "https://news.mynavi.jp/techplus/article/20261221-5579025/"
+  ],
+  "title": "铠侠启动低轨固态硬盘研发，尝试用升温恢复闪存性能",
+  "lead": "日本铠侠12月21日宣布获得宇宙战略基金补助并启动研发。团队计划在现成商用固态硬盘上改写固件，处理辐射引发的数据错误和周期性温差，并验证热能否延缓写入磨损。",
+  "content": "地面服务器里的固态硬盘一旦磨损严重，维护人员可以换盘。低轨卫星上的存储器很难享受这种待遇。日本铠侠打算利用设备工作中的高温时段，让反复写入后出现退化的闪存恢复部分性能。日本宇宙航空研究开发机构管理的宇宙战略基金在项目说明中披露，团队曾在摄氏85度及以上观察到老化特性恢复的现象。\n\n这个项目今年3月就已入选基金研究课题。12月21日，铠侠公布了资助决定，并确认研发已经启动。公司选择市面上现成的固态硬盘作为基础，把主要工作放在直接控制硬盘运行的固件上。对需要在轨保存观测数据的卫星制造商来说，采用商用器件的吸引力在于可以利用新一代半导体的容量和速度，也有机会降低采购成本。\n\n让一块商用盘适应低轨环境，首先要分清两种故障。宇宙射线可能使半导体中记录的数据发生暂时性变化，即所谓软错误。反复写入引起的闪存退化则随使用逐步累积。铠侠把应对软错误和利用热恢复闪存特性列为两项独立任务。即使热处理能够缓解磨损，也不能据此推断已经出错的数据会跟着复原。\n\n另一个问题是温差。基金资料提到，团队过去曾在零下200摄氏度到零上200摄氏度之间评估闪存特性。那是研究人员考察存储芯片的温度范围，整块硬盘还有控制器等部件。要判断能否省去额外的加热或冷却装置，还得看整盘在多次冷热循环中能否正常读写和保存数据。\n\n目前公开的摄氏85度这一观察条件，也没有给出实际卫星上的处理时长、可恢复比例或能够多用几年。铠侠没有指定投入轨道使用的量产型号。配图展示的是铠侠商用BG6固态硬盘，供读者辨认这类器件的形态。",
+  "insight": "最有说服力的下一步是让两组磨损程度相近的硬盘承担相同写入任务，比较有无热恢复时的错误率、数据保持时间和可用写入总量。若恢复过程需要长时间暂停写入，还得计算卫星为此要多配多少缓存，才能判断整机是否真正受益。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/KIOXIA_BG6_512GB_NVME_SSD.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:KIOXIA_BG6_512GB_NVME_SSD.jpg",
+  "imageCredit": "User5515／Wikimedia Commons，KIOXIA BG6 512GB NVMe SSD 商用盘资料照，未被指认为本项目试验盘。CC0 1.0，https://creativecommons.org/publicdomain/zero/1.0/ 。"
+}
