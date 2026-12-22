@@ -22,19 +22,19 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 10,
+      "pendingRelease": 11,
       "openTopics": 16,
       "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 6,
-      "verifiedReserveGap": 4
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
@@ -46,12 +46,12 @@
       "visible": 0,
       "pendingRelease": 13,
       "openTopics": 39,
-      "nextDayDrafts": 10,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 7,
-      "verifiedReserveGap": 3
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 15,
       "openTopics": 13,
-      "nextDayDrafts": 10,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -100,21 +100,31 @@
       "passed": [
         "classic-altoona-grade-18540215",
         "classic-ghoom-reverse-1881",
+        "classic-gunma-shell-1958",
         "classic-jewel-oculus-20190417",
         "classic-linxian-gradient-19650405",
         "classic-severn-casting-1779",
         "classic-shiba-mast-19581223",
+        "classic-toledo-bow-19440304",
         "classic-wanan-raft-1059",
         "classic-yingxian-frame-1056",
         "classic-yuanyang-notch-20130622",
         "intel-amazon-instinct-shopping-20261221",
+        "intel-baltica2-offshore-substations-20261221",
         "intel-canada-zero-emission-bus-fund-20261221",
+        "intel-changchun-line1-xingqilu-20261221",
+        "intel-claude-3d-builds-20261221",
         "intel-dragon-harmony-relocation-20261221",
         "intel-kioxia-orbit-ssd-20261221",
+        "intel-meta-muse-network-20261221",
         "intel-nz-sh2-gorge-20261221",
         "intel-proton-lumo-translation-20261221",
+        "startup-createme-bonded-cotton-line-20261216",
         "startup-harbinger-truck-debt-20261124",
+        "startup-infinitewatch-arag-rental-quote-20261217",
         "startup-kepler-orbital-relay-20261130",
+        "startup-korben-fleet-seed-20261126",
+        "startup-robotera-hangzhou-m7-induction-20261125",
         "startup-stark-future-varg-expansion-20261116",
         "startup-tacit-silent-speech-beta-20261201",
         "startup-tapstitch-apparel-orders-20261209",
@@ -122,22 +132,11 @@
         "startup-visionx-aegis-tracex-20261117"
       ],
       "failed": [
-        "classic-toledo-bow-19440304",
-        "intel-mit-lithium-ammonia-20261221",
-        "startup-korben-fleet-seed-20261126"
+        "intel-mit-lithium-ammonia-20261221"
       ],
-      "untested": [
-        "classic-gunma-shell-1958",
-        "intel-baltica2-offshore-substations-20261221",
-        "intel-changchun-line1-xingqilu-20261221",
-        "intel-claude-3d-builds-20261221",
-        "intel-meta-muse-network-20261221",
-        "startup-createme-bonded-cotton-line-20261216",
-        "startup-infinitewatch-arag-rental-quote-20261217",
-        "startup-robotera-hangzhou-m7-induction-20261125"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-22T00:37:46.446Z",
+    "checkedAt": "2026-12-22T03:24:57.406Z",
     "eligibleIds": [
       "classic-altoona-grade-18540215",
       "classic-ghoom-reverse-1881",
@@ -146,6 +145,7 @@
       "classic-linxian-gradient-19650405",
       "classic-severn-casting-1779",
       "classic-shiba-mast-19581223",
+      "classic-toledo-bow-19440304",
       "classic-wanan-raft-1059",
       "classic-yingxian-frame-1056",
       "classic-yuanyang-notch-20130622",
@@ -163,6 +163,7 @@
       "startup-harbinger-truck-debt-20261124",
       "startup-infinitewatch-arag-rental-quote-20261217",
       "startup-kepler-orbital-relay-20261130",
+      "startup-korben-fleet-seed-20261126",
       "startup-robotera-hangzhou-m7-induction-20261125",
       "startup-stark-future-varg-expansion-20261116",
       "startup-tacit-silent-speech-beta-20261201",
@@ -181,7 +182,7 @@
   "publication": {
     "nextCheck": "2026-12-22T21:00:00+08:00",
     "threshold": 10,
-    "pending": 61,
+    "pending": 62,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -190,8 +191,8 @@
     },
     "targetDay": "2026-12-22"
   },
-  "uniqueAdmitted": 39,
-  "totalAdmitted": 25,
+  "uniqueAdmitted": 40,
+  "totalAdmitted": 26,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +210,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 10,
+      "admitted": 11,
       "waiting": 0,
       "reference": 10
     },
@@ -383,16 +384,18 @@
     },
     "intel": {
       "today": {
-        "total": 10,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "GB": 1,
           "CN": 1,
           "VN": 1,
           "JP": 1
         },
         "exposed": {
+          "GB": 1,
           "CN": 1,
           "VN": 1,
           "JP": 1
@@ -412,21 +415,22 @@
             1
           ],
           [
-            "extra.sc",
+            "durham.ac.uk",
             1
           ],
           [
-            "gulfnews.com",
+            "extra.sc",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 94,
+        "total": 95,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "GB": 4,
           "CN": 7,
           "VN": 1,
           "JP": 15,
@@ -438,7 +442,6 @@
           "ES": 1,
           "HK": 1,
           "NZ": 1,
-          "GB": 3,
           "CA": 2,
           "ZA": 1,
           "TW": 1,
@@ -446,6 +449,7 @@
           "NL": 2
         },
         "exposed": {
+          "GB": 4,
           "CN": 7,
           "VN": 1,
           "JP": 15,
@@ -457,7 +461,6 @@
           "ES": 1,
           "HK": 1,
           "NZ": 1,
-          "GB": 3,
           "CA": 2,
           "ZA": 1,
           "TW": 1,
@@ -489,20 +492,28 @@
         ]
       },
       "next": {
-        "total": 6,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "PL": 1,
           "CA": 1,
+          "CN": 1,
           "NZ": 1
         },
         "exposed": {
+          "PL": 1,
           "CA": 1,
+          "CN": 1,
           "NZ": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "about.fb.com",
+            1
+          ],
           [
             "aboutamazon.com",
             1
@@ -512,15 +523,11 @@
             1
           ],
           [
+            "claude.com",
+            1
+          ],
+          [
             "journeys.nzta.govt.nz",
-            1
-          ],
-          [
-            "kioxia.com",
-            1
-          ],
-          [
-            "nasa.gov",
             1
           ]
         ]
@@ -667,37 +674,45 @@
         ]
       },
       "next": {
-        "total": 7,
+        "total": 11,
         "subjects": {
-          "US": 4,
+          "US": 6,
           "CA": 1,
+          "FR": 1,
+          "CN": 1,
           "ES": 1,
           "SG": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
+          "ES": 1,
           "GB": 2
         },
         "exposed": {
-          "US": 4,
+          "US": 6,
+          "ES": 2,
           "CA": 1,
-          "ES": 1,
+          "FR": 1,
+          "CN": 1,
           "GB": 2,
           "SG": 1
         },
         "concentrated": [
-          "GB",
           "US"
         ],
         "topSources": [
           [
             "prnewswire.com",
-            3
+            5
           ],
           [
             "prnewswire.co.uk",
             2
+          ],
+          [
+            "arag.es",
+            1
           ],
           [
             "globenewswire.com",
@@ -767,6 +782,7 @@
     "intel-c919-macao-inflight-wifi-20261219",
     "intel-chennai-peacock-shield-20261219",
     "intel-dubai-mustaqbal-underpasses-20261220",
+    "intel-durham-lofar-hr-dr1-20261221",
     "intel-fjnu-daqian-research-datasets-20261219",
     "intel-sdl-352-wayland-preview-20261219",
     "intel-tianjin-wuzhuang-substation-20261220",
@@ -809,6 +825,7 @@
     "intel-c919-macao-inflight-wifi-20261219",
     "intel-chennai-peacock-shield-20261219",
     "intel-dubai-mustaqbal-underpasses-20261220",
+    "intel-durham-lofar-hr-dr1-20261221",
     "intel-fjnu-daqian-research-datasets-20261219",
     "intel-sdl-352-wayland-preview-20261219",
     "intel-tianjin-wuzhuang-substation-20261220",
