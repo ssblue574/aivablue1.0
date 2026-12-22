@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 11,
+      "admitted": 12,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 11,
+      "pendingRelease": 12,
       "openTopics": 16,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -182,7 +182,7 @@
   "publication": {
     "nextCheck": "2026-12-22T21:00:00+08:00",
     "threshold": 10,
-    "pending": 62,
+    "pending": 63,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -191,8 +191,8 @@
     },
     "targetDay": "2026-12-22"
   },
-  "uniqueAdmitted": 40,
-  "totalAdmitted": 26,
+  "uniqueAdmitted": 41,
+  "totalAdmitted": 27,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -210,7 +210,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 11,
+      "admitted": 12,
       "waiting": 0,
       "reference": 10
     },
@@ -384,7 +384,7 @@
     },
     "intel": {
       "today": {
-        "total": 11,
+        "total": 12,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -407,6 +407,10 @@
             2
           ],
           [
+            "app.xinhuanet.com",
+            1
+          ],
+          [
             "baochinhphu.vn",
             1
           ],
@@ -417,15 +421,11 @@
           [
             "durham.ac.uk",
             1
-          ],
-          [
-            "extra.sc",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 95,
+        "total": 96,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -784,6 +784,7 @@
     "intel-dubai-mustaqbal-underpasses-20261220",
     "intel-durham-lofar-hr-dr1-20261221",
     "intel-fjnu-daqian-research-datasets-20261219",
+    "intel-jiuquan-weili-07-pair-20261222",
     "intel-sdl-352-wayland-preview-20261219",
     "intel-tianjin-wuzhuang-substation-20261220",
     "intel-vietnam-bac-kan-cao-bang-20261220",
@@ -827,6 +828,7 @@
     "intel-dubai-mustaqbal-underpasses-20261220",
     "intel-durham-lofar-hr-dr1-20261221",
     "intel-fjnu-daqian-research-datasets-20261219",
+    "intel-jiuquan-weili-07-pair-20261222",
     "intel-sdl-352-wayland-preview-20261219",
     "intel-tianjin-wuzhuang-substation-20261220",
     "intel-vietnam-bac-kan-cao-bang-20261220",
