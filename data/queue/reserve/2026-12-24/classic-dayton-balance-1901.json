@@ -1,0 +1,93 @@
+{
+  "id": "classic-dayton-balance-1901",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "莱特兄弟测机翼升力，怎么读出一个角度？",
+  "gist": "一台木箱风洞，两架天平。把机翼和参照物放进同一股风里，莱特兄弟得以在地面上比较两百多种翼面。",
+  "source": "美国国家航空航天局、美国国家公园管理局",
+  "sourceUrl": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/whirling-arms-the-first-wind-tunnels/",
+  "verifiedSources": [
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/whirling-arms-the-first-wind-tunnels/",
+    "https://irma.nps.gov/DataStore/FileSource/Get/2197848?filename=East_1961-NPS_Historical_Handbook34__Wright_Brothers.pdf#page=75",
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-balance-operation/"
+  ],
+  "occurredAt": "1901",
+  "category": "航空试验",
+  "risk": "读数是比较结果，不能把指针角度直接当作升力。",
+  "gap": "封面为慕尼黑德意志博物馆的风洞复制品实拍。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Wright_Brothers_Wind_Tunnel_Replica.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Wright_Brothers_Wind_Tunnel_Replica.jpg",
+  "imageCredit": "MLWatts，Wright Brothers Wind Tunnel Replica，德意志博物馆复制品实拍，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用原许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Wright_Brothers_Wind_Tunnel_Replica.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "美国代顿 · 莱特兄弟风洞",
+    "opening": "照着公开的数据表做出机翼，到了海边，滑翔机却托不起预想的重量。要查清问题，难道每换一种翼形都得再造一架飞机？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "自行车添了第三个轮子",
+        "body": "1901年在基蒂霍克试飞受挫后，莱特兄弟回到俄亥俄州代顿。他们把一个轮子水平装在自行车前方，再把两种试件安在轮子上。骑车迎风时，观察轮子往哪边转，就能比较两边的作用。这个办法能看出差别，数据还太粗。",
+        "facts": [
+          {
+            "label": "地点",
+            "value": "美国代顿"
+          },
+          {
+            "label": "初试装置",
+            "value": "水平安装的第三个车轮"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "让风来找机翼",
+        "body": "奥维尔先拿装淀粉的木箱做了个简易风洞，只试了几天。第二台木箱长六英尺，内部横截面是边长十六英寸的正方形。风扇把空气推过箱子，入口处的蜂窝状整流器把气流理顺，让换上去的模型尽量面对相同的来风。",
+        "facts": [
+          {
+            "label": "箱长",
+            "value": "六英尺"
+          },
+          {
+            "label": "整流部件",
+            "value": "蜂窝状整流器"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "天平的另一头也在吹风",
+        "body": "看升力天平，上横梁装待测的翼面，下横梁装作参照的阻力板。风同时吹到两边，作用力使机构转动，直到力矩相互平衡。指针停在箱底的量角器上，读出角度，再结合翼面和参照板的面积，才能算出升力系数。",
+        "facts": [
+          {
+            "label": "上横梁",
+            "value": "安装翼面模型"
+          },
+          {
+            "label": "下横梁",
+            "value": "安装参照阻力板"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "先淘汰模型，再做真机",
+        "body": "兄弟俩另做了一架天平来比较阻力。1901年末，他们检验了两百多种翼面，连单翼、双翼和三翼的组合也拿来比较。次年的滑翔机用上了这批数据。今天再看风洞试验，仍要先问来流是否一致，测量时又选了什么作参照。",
+        "facts": [
+          {
+            "label": "试验规模",
+            "value": "两百多种翼面"
+          },
+          {
+            "label": "设计应用",
+            "value": "1902年滑翔机"
+          }
+        ]
+      }
+    ]
+  }
+}
