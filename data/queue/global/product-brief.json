@@ -2,29 +2,29 @@
   "schema": 1,
   "day": "2026-12-22",
   "counts": {
-    "raw": 198,
-    "groups": 177,
+    "raw": 201,
+    "groups": 180,
     "merged": 21,
-    "firstSeen": 37,
-    "reportToday": 18,
+    "firstSeen": 40,
+    "reportToday": 21,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
-    "verify": 14,
-    "other": 17,
+    "verify": 15,
+    "other": 19,
     "undated": 2,
     "index": 69,
     "older": 45,
     "hold": 28,
     "covered": 2,
     "priceConflicts": 2,
-    "targets": 53,
-    "issued": 0,
+    "targets": 54,
+    "issued": 1,
     "pending": 0,
     "restricted": 2,
-    "pages": 53,
+    "pages": 54,
     "readable": 46,
     "nativePrice": 9,
     "nativeCNY": 1,
@@ -36,7 +36,7 @@
     "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 37
+    "researchLeads": 38
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -394,29 +394,29 @@
     {
       "day": "2026-12-22",
       "counts": {
-        "raw": 198,
-        "groups": 177,
+        "raw": 201,
+        "groups": 180,
         "merged": 21,
-        "firstSeen": 37,
-        "reportToday": 18,
+        "firstSeen": 40,
+        "reportToday": 21,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
-        "verify": 14,
-        "other": 17,
+        "verify": 15,
+        "other": 19,
         "undated": 2,
         "index": 69,
         "older": 45,
         "hold": 28,
         "covered": 2,
         "priceConflicts": 2,
-        "targets": 53,
-        "issued": 0,
+        "targets": 54,
+        "issued": 1,
         "pending": 0,
         "restricted": 2,
-        "pages": 53,
+        "pages": 54,
         "readable": 46,
         "nativePrice": 9,
         "nativeCNY": 1,
@@ -428,7 +428,7 @@
         "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 37
+        "researchLeads": 38
       },
       "usage": {
         "firecrawl": 0,
@@ -639,6 +639,33 @@
       "targets": [
         "https://prtimes.jp/main/html/rd/p/000002236.000005089.html"
       ],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e8513c4d63d09043bbc3",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
+          "url": "https://www.qbitai.com/2026/12/518852.html",
+          "source": "量子位",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-22",
       "headlineCNY": [],
@@ -938,6 +965,35 @@
       "unverifiedPrices": []
     },
     {
+      "id": "1ba1a06e002fb2a8ced7",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "フチモトムネジの人気シリーズ！ 驚くほどカッコいいロボット『切らずに1枚で折る オリガミロボット オリロボ レジェンズ＆ニューヒーローズ』発売",
+          "url": "https://prtimes.jp/main/html/rd/p/000007947.000005875.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "sale"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000007947.000005875.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "1f8d1324ab6f83aa4995",
       "model": null,
       "firstSeen": "2026-12-22",
@@ -1108,6 +1164,33 @@
           "title": "Gausium Mira Cleaning Robots werden in 1.300 Tesco Express Filialen eingeführt",
           "url": "https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-werden-in-1-300-tesco-express-filialen-eingefuhrt-302972927.html",
           "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "84e740baa5a86e06f630",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Forget giant LCDs — LG Display’s ‘world’s largest’ 97-inch OLED TV panel for CES 2027 is 140% brighter and uses AI to cut costs",
+          "url": "https://www.tomsguide.com/tvs/oled-tvs/forget-giant-lcds-lg-displays-worlds-largest-97-inch-oled-tv-panel-for-ces-2027-is-140-percent-brighter-and-uses-ai-to-cut-costs",
+          "source": "Tom's Guide",
           "index": false,
           "firstSeen": "2026-12-22",
           "reportDate": "2026-12-22",
@@ -5973,6 +6056,12 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000007947.000005875.html",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
       "day": "2026-12-22",
       "attempts": 1,
@@ -7532,11 +7621,21 @@
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
-      "checkedAt": "2026-12-22T08:30:14.703Z",
+      "checkedAt": "2026-12-22T15:03:11.772Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
       "hour": 4,
+      "family": "智能感知",
+      "title": "OAK-D-POE",
+      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
+      "listedCNY": 4030,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 5,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -7546,23 +7645,13 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 5,
+      "hour": 6,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 6,
-      "family": "智能感知",
-      "title": "OAK-D-POE",
-      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
-      "listedCNY": 4030,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -7598,9 +7687,9 @@
     {
       "hour": 10,
       "family": "机器人",
-      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
-      "url": "https://www.ithome.com/1/045/391.htm",
-      "reportDate": "2026-12-21",
+      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7613,22 +7702,22 @@
     },
     {
       "hour": 12,
-      "family": "移动机器人",
-      "title": "UGV Rover PT Jetson Orin ROS2 Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
-      "listedCNY": 7020.51,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 13,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
       "listedCNY": 1799,
       "stock": false,
       "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 13,
+      "family": "移动机器人",
+      "title": "UGV Rover PT Jetson Orin ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
+      "listedCNY": 7020.51,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -7664,9 +7753,9 @@
     {
       "hour": 17,
       "family": "机器人",
-      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
-      "url": "https://www.ithome.com/1/045/802.htm",
-      "reportDate": "2026-12-22",
+      "title": "HEBI Robotics launches modular actuators for underwater robots",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7712,9 +7801,9 @@
     {
       "hour": 22,
       "family": "机器人",
-      "title": "PUDU D9 升级款",
-      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
-      "reportDate": "2026-12-11",
+      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
+      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7760,9 +7849,9 @@
     {
       "hour": 3,
       "family": "机器人",
-      "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
-      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-19",
+      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
+      "url": "https://www.ifanr.com/1703310",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7778,9 +7867,9 @@
     {
       "hour": 5,
       "family": "机器人",
-      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
-      "reportDate": "2026-12-19",
+      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "reportDate": "2026-12-16",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7796,9 +7885,9 @@
     {
       "hour": 7,
       "family": "机器人",
-      "title": "HEBI Robotics launches modular actuators for underwater robots",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
-      "reportDate": "2026-12-19",
+      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7814,41 +7903,49 @@
     {
       "hour": 9,
       "family": "机器人",
-      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
-      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
+      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
+      "url": "https://www.ithome.com/1/044/790.htm",
       "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
       "hour": 10,
       "family": "机器人",
-      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
-      "url": "https://www.ifanr.com/1703310",
-      "reportDate": "2026-12-22",
+      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "reportDate": "2026-12-21",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
       "hour": 11,
       "family": "机器人",
-      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
-      "url": "https://www.ithome.com/1/043/078.htm",
-      "reportDate": "2026-12-16",
+      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
       "hour": 12,
       "family": "机器人",
-      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
-      "url": "https://www.ithome.com/1/044/638.htm",
-      "reportDate": "2026-12-20",
+      "title": "PUDU D9 升级款",
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "reportDate": "2026-12-11",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
       "hour": 13,
       "family": "机器人",
-      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
-      "url": "https://www.ithome.com/1/044/790.htm",
-      "reportDate": "2026-12-20",
+      "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
+      "url": "https://www.qbitai.com/2026/12/518852.html",
+      "reportDate": "2026-12-22",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 14,
+      "family": "机器人",
+      "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     }
   ],
