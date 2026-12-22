@@ -1,0 +1,25 @@
+{
+  "id": "intel-watchos-tvos-certificate-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "Apple",
+  "sourceUrl": "https://support.apple.com/en-ca/150290",
+  "verifiedSources": [
+    "https://support.apple.com/en-ca/150290",
+    "https://www.iclarified.com/104676/apple-releases-watchos-2731-tvos-2731-visionos-2731-and-updates-for-homepod-and-homeview",
+    "https://support.apple.com/en-ca/150289",
+    "https://support.apple.com/zh-cn/108926",
+    "https://support.apple.com/en-us/100100"
+  ],
+  "title": "苹果为手表和电视盒修复同一处证书验证问题",
+  "lead": "12月21日，苹果发布 watchOS 和 tvOS 27.3.1。两份安全公告指向同一项网络通信风险，家里有多台设备的用户需要分别核对更新状态。",
+  "content": "一块戴在腕上的手表和一台接在电视上的播放器，为什么会在同一天收到相同的安全修复？苹果在12月21日公布的两份技术说明里给出了线索。两套系统都在名为 BoringSSL 的软件组件下列出同一个问题，编号为 CVE-2026-114015。本次更新改进了这个组件验证证书的方式。\n\n设备与服务器建立加密连接时，需要判断对方提供的身份证明是否可信。证书验证承担的正是这项工作。按照苹果给出的风险说明，处于特定网络位置的攻击者有可能截获通信流量。这里有一个重要前提，即对方所处的位置能让其干预这段通信。两份公告都没有给出实际受影响的人数，也没有列出已有哪类用户数据遭到截获。\n\n具体到硬件，苹果在手表公告中列出 Apple Watch Series 9 及后续机型，在电视盒公告中列出第二代 Apple TV 4K 及后续机型。两者的系统版本号都是 27.3.1。据科技媒体 iClarified 报道，手表对应的构建号为 24S320，电视盒则为 24K330。对管理多台设备的人来说，登记版本时还要记下系统和机型，单看一个数字很容易混淆。\n\n以手表为例，用户可以在配对的 iPhone 上打开 Watch 应用，进入“我的手表”，在“通用”中选择“软件更新”。手表也可以连上无线局域网后，从自身设置中进入同名菜单。苹果中文支持页提醒，手表电量应至少达到一半，安装期间要一直放在充电器上。需要整晚记录睡眠的用户，可以把这一步安排在白天充电时完成。\n\n电视盒有自己的更新入口，在设置中进入“系统”，再打开“软件更新”即可检查。对于家中还有旧款手表的用户，苹果说明，不兼容最新系统的机型会显示该设备能够使用的最新版本。因此，一块旧表提示系统已是最新，只能说明当前没有更高版本可供安装。要确认它是否也收到了这项修复，还要查对应版本的安全说明。",
+  "insight": "判断家中设备是否都完成修复，最可靠的线索是各自安全公告里的问题编号和适用机型。两款设备共用组件，却有不同的安装包和更新入口。只查配对手机的版本，就会漏掉手表本身的安装状态。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Apple_Watch_Series_9_%28cropped%29.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_9_%28cropped%29.jpg",
+  "imageCredit": "F ASTILY／Wikimedia Commons，Apple Watch Series 9 实物资料图，原图为裁切版，封面转码及裁切沿用 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/"
+}
