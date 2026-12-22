@@ -1,0 +1,23 @@
+{
+  "id": "intel-nbn-brisbane-rain-20261222",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-22",
+  "source": "澳大利亚环境与水务部长、通信与体育部长联合公告",
+  "sourceUrl": "https://minister.dcceew.gov.au/watt/media-releases/joint-media-release-signal-delivers-rain-mapping-boost",
+  "verifiedSources": [
+    "https://minister.dcceew.gov.au/watt/media-releases/joint-media-release-signal-delivers-rain-mapping-boost",
+    "https://www.itnews.com.au/news/bom-looks-to-nbn-wireless-network-for-rainfall-observation-631235",
+    "https://aapnews.aap.com.au/news/the-surprising-new-use-for-tech-that-powers-your-phone"
+  ],
+  "title": "澳大利亚用宽带通信塔之间的微波信号估算雨量",
+  "lead": "12月22日，澳大利亚政府公布布里斯班周边一项测雨试验的结果。研究人员跟踪15条微波链路，在两轮降雨中观察到接收信号强度与实际雨强密切相关，给雨量站稀少的地区提供了一种补充观测办法。",
+  "content": "一场雨落在两座通信塔之间，附近的雨量站可能恰好没有淋到，但从一座塔发往另一座塔的微波信号会经过雨区。澳大利亚国家宽带网络运营商 NBN Co 与澳大利亚气象局利用这一现象，在布里斯班周边完成了一项概念验证。两位主管部长12月22日联合公布结果，确认固定无线宽带网络记录的信号强度变化可以用来估算降雨。\n\n对通信工程师来说，降雨导致的信号衰减是设计无线网络时就要考虑的问题。气象人员关心的是反过来能读出多少信息。已知发射端和接收端的位置，就知道信号穿过哪一段空间。研究人员把接收信号的变化和同期实际雨强做对照，检查雨势变化能否在通信记录里留下可辨认的痕迹。\n\n据澳大利亚科技媒体 iTnews 报道，团队观察了15条微波链路，最短约1.7公里，最长约20公里。研究期间先后遇到两次持续降雨，一次历时5天，另一次历时7天。运营商报告了较强的相关性，但公开的联合公告没有给出每小时雨量估计的平均误差，也没有说明在最强的降雨时段会低估或高估多少。\n\n这项试验最有吸引力的地方在于已有设施的位置。按澳方公布的数据，运营商约有1900条固定无线微波链路，其中过半位于现有气象局雨量计覆盖范围外的地区。气象局估计，引入这类测量有望让实时降雨观测网络的覆盖范围增加超过35%。这个数字描述的是潜在覆盖增量，不能用来表示天气预报准确率的提升幅度。\n\n从一条链路测出降雨到判断哪块农田需要灌溉，中间还有距离。如果只有一小段路径遭遇暴雨，另一段完全没下雨，单凭两端测到的总衰减很难确定雨落在何处。澳大利亚气象局和运营商仍在商谈持续共享数据的安排，并评估向全国扩展的可行性。",
+  "insight": "对云南山区的小流域，值得先验证的是微波链路能否补上相邻雨量站之间的观测空白。可以留出一组山谷雨量站，不用它们校准模型，专门比较加入链路数据前后短时强降雨的漏报次数。这样才能看出新增观测对预警到底有多大帮助。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Storm_over_the_Brisbane_city_centre.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Storm_over_the_Brisbane_city_centre.jpg",
+  "imageCredit": "Alan Shaw／Wikimedia Commons，布里斯班市中心雷暴实景资料图，非本次试验记录。封面裁切、转码按 CC BY-SA 2.0 同许可共享，https://creativecommons.org/licenses/by-sa/2.0/"
+}
