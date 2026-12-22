@@ -189,12 +189,7 @@ export const KeynoteView: React.FC<KeynoteViewProps> = ({ t, keynotes, articles 
         ? <LaunchReports articles={articles} standaloneVideos={standaloneVideos} isZh={t('home_date_format') === 'zh-CN'} />
         : null;
 
-    if (!activeKeynote && reports) {
-        return <div className={clsx('min-h-screen px-4 pt-8', isDark ? 'bg-black text-white' : 'bg-gray-50 text-black')}>
-            <h1 className="max-w-7xl mx-auto text-3xl font-bold">{t('section_keynote_title')}</h1>
-            {reports}
-        </div>;
-    }
+    if (!activeKeynote && reports) return reports;
 
     if (!activeKeynote) {
         return (

@@ -1,0 +1,119 @@
+.launch-player {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    --player-line: #dedee2;
+    --player-secondary: #626268;
+    --player-active: #1d1d1f;
+    --player-on-active: white;
+    --player-hover: #f2f2f4;
+    --player-link: #0066cc;
+}
+.dark .launch-player {
+    --player-line: #424246;
+    --player-secondary: #b5b5ba;
+    --player-active: #f5f5f7;
+    --player-on-active: #121215;
+    --player-hover: #26262c;
+    --player-link: #64b5ff;
+}
+.launch-player video, .launch-player iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    border: none;
+    background: #080809;
+    border-radius: 14px;
+    object-fit: contain;
+}
+.launch-screen .launch-player video { max-height: 57dvh; }
+.launch-chapters {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    margin-top: 16px;
+}
+.launch-chapters .launch-chapter {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 11px 15px;
+    min-height: 48px;
+    gap: 10px;
+    text-align: start;
+    border: 1px solid var(--player-line);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: inherit;
+    background: transparent;
+    transition: background .18s, color .18s;
+}
+.launch-chapter-no { display: grid; place-items: center; min-width: 16px; font-size: 12px; color: var(--player-secondary); }
+.launch-time { margin-left: auto; padding-left: 4px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--player-secondary); }
+.launch-chapters .launch-chapter:hover { background: var(--player-hover); }
+.launch-chapters .launch-chapter[aria-pressed="true"] {
+    border-color: var(--player-active);
+    background: var(--player-active);
+    color: var(--player-on-active);
+    font-weight: 550;
+}
+.launch-chapter[aria-pressed="true"] :is(.launch-time,.launch-chapter-no) { color: inherit; }
+.launch-byline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-block: 8px;
+    gap: 0 12px;
+    min-height: 52px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--player-secondary);
+}
+.launch-player .launch-save {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    font-size: inherit;
+    font-weight: 500;
+    color: var(--player-link);
+    text-decoration: none;
+}
+.launch-save:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The site ships two sets of translate utilities. Apply the search offset just once here. */
+body:has(.launch-library, .aiva-detail .launch-player) nav form[role="search"] button {
+    top: 50%;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    translate: none;
+    transform: translateY(-50%);
+}
+body:has(.launch-library, .aiva-detail .launch-player) nav input[type="search"] { text-overflow: ellipsis; }
+body:has(.launch-library, .aiva-detail .launch-player) nav form[role="search"] button[type="button"] { right: 0; }
+.aiva-detail .launch-player { scroll-margin-top: 86px; }
+.aiva-detail .launch-player button { text-decoration: none; }
+@media (max-width: 767px) {
+    body:has(.launch-library, .aiva-detail .launch-player) nav button + button { margin-inline-start: 0; }
+    body:has(.launch-library, .aiva-detail .launch-player) nav div:has(>button[title]) { gap: clamp(2px, 1.6vw, 12px); }
+    body:has(.launch-library, .aiva-detail .launch-player) nav div:has(>button[title]) > button {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding-inline: 8px;
+        display: grid;
+        place-items: center;
+    }
+    body:has(.launch-library, .aiva-detail .launch-player) button:has(>svg.lucide-history).fixed { bottom: 16px; right: 12px; }
+    .aiva-detail .launch-player { scroll-margin-top: 185px; }
+}
+@media(max-width: 600px) {
+    .launch-chapters { grid-template-columns: minmax(0,1fr); margin-top: 12px; gap: 6px; }
+    .launch-chapters .launch-chapter { min-height: 44px; padding: 10px 12px; }
+    .launch-byline { font-size: 13px; }
+    .launch-byline > span { padding-block: 6px; }
+    .launch-player video, .launch-player iframe { border-radius: 10px; }
+}
