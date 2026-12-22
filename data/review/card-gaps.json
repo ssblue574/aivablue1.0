@@ -10,11 +10,11 @@
       "imageLicenseUrl": 287,
       "story": 206,
       "imageSourceUrl": 273,
-      "sourceUrl": 89,
+      "sourceUrl": 87,
       "image": 188,
       "imageCredit": 265,
       "chinaPrice": 151,
-      "purchaseLinks": 155,
+      "purchaseLinks": 152,
       "brandCountry": 161,
       "features": 161,
       "priceSourceUrl": 145,
@@ -33,7 +33,7 @@
       "stage": 11
     },
     "repairStatus": {
-      "applied": 10,
+      "applied": 15,
       "review": 162,
       "blocked": 0,
       "deferred": 0
@@ -48,7 +48,7 @@
         "imageLicenseUrl": 57,
         "story": 62,
         "imageSourceUrl": 61,
-        "sourceUrl": 48,
+        "sourceUrl": 46,
         "image": 53,
         "imageCredit": 53
       }
@@ -92,7 +92,7 @@
         "price": 106,
         "priceSourceUrl": 127,
         "chinaPrice": 109,
-        "purchaseLinks": 125,
+        "purchaseLinks": 122,
         "image": 96,
         "source": 40,
         "sourceUrl": 40
@@ -345,34 +345,12 @@
       "needsNewEvidence": false
     },
     {
-      "id": "milestone_1996_23",
-      "title": "Nintendo 64",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.nintendo.co.jp/corporate/history/index.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
       "id": "milestone_1998_25",
       "title": "iMac G3",
       "field": "sourceUrl",
       "route": "经典史料原文、年份和名称",
       "links": [
         "https://www.computerhistory.org/timeline/1998/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_2003_33",
-      "title": "iTunes Store",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/"
       ],
       "lastGap": false,
       "needsNewEvidence": false
@@ -560,39 +538,6 @@
       "route": "同规格、市场与在售报价",
       "links": [
         "https://www.sony.com/electronics/support/wired-headphones-headband/mdr-3r/specifications"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "400d8b3a6f05ec4d",
-      "title": "DJI Osmo Pocket 4P 国行经典黑标准套装",
-      "field": "purchaseLinks",
-      "route": "直营店选中货号、标价与库存",
-      "links": [
-        "https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "11dc32edc5d56fd4",
-      "title": "美的 MF-KZE6086PRO 浅杏色空气炸锅（中国大陆）",
-      "field": "purchaseLinks",
-      "route": "直营店选中货号、标价与库存",
-      "links": [
-        "https://www.midea.cn/113/10000000004007021585355.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "fd5ff5c328cd9a0b",
-      "title": "美的赤炎钛 3L IH 电饭煲 MB-CFB3066T",
-      "field": "purchaseLinks",
-      "route": "直营店选中货号、标价与库存",
-      "links": [
-        "https://www.midea.cn/44/1000000000400702912127.html"
       ],
       "lastGap": false,
       "needsNewEvidence": false
@@ -996,7 +941,6 @@
       "channel": "classic",
       "title": "Nintendo 64",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -1125,7 +1069,6 @@
       "channel": "classic",
       "title": "iTunes Store",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -2118,8 +2061,7 @@
         "brandCountry",
         "features",
         "price",
-        "priceSourceUrl",
-        "purchaseLinks"
+        "priceSourceUrl"
       ]
     },
     {
@@ -3549,8 +3491,7 @@
         "brandCountry",
         "features",
         "price",
-        "priceSourceUrl",
-        "purchaseLinks"
+        "priceSourceUrl"
       ]
     },
     {
@@ -4077,8 +4018,7 @@
         "brandCountry",
         "features",
         "price",
-        "priceSourceUrl",
-        "purchaseLinks"
+        "priceSourceUrl"
       ]
     },
     {
@@ -5945,6 +5885,27 @@
       }
     },
     {
+      "id": "11dc32edc5d56fd4",
+      "file": "repairs/11dc32edc5d56fd4/verified-purchaselinks-20261222.json",
+      "blob": "7deda44eac64e1877161fef4df8d6808e54c454b",
+      "ref": "c351e8d608305ecbd546ecb19e9aa847c5e83df6",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://www.midea.cn/113/10000000004007021585355.html",
+        "quote": "空气炸锅 无 MF-KZE6086PRO KZE6086PRO 1500 GB"
+      },
+      "targetHash": "3a94a8e432eac245338ff7b86fca4b65db06bcd3545e0d542dd0aab75d2558a8",
+      "value": [
+        {
+          "name": "美的（杭州）电子商务有限公司",
+          "url": "https://www.midea.cn/113/10000000004007021585355.html",
+          "market": "中国大陆"
+        }
+      ]
+    },
+    {
       "id": "331edc8effc0c0ba",
       "file": "repairs/331edc8effc0c0ba/shelly-single-usd.json",
       "blob": "0b24068a5ebcc90447100b19844c14b08db04792",
@@ -5999,6 +5960,27 @@
         "sourceUrl": "https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN",
         "checkedOn": "2026-12-22"
       }
+    },
+    {
+      "id": "400d8b3a6f05ec4d",
+      "file": "repairs/400d8b3a6f05ec4d/verified-purchaselinks-20261222.json",
+      "blob": "c338f18d70296862ce4fafc3a0a50ab22d705bbd",
+      "ref": "c351e8d608305ecbd546ecb19e9aa847c5e83df6",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN",
+        "quote": "Osmo Pocket 4P 标准套装 ¥4099"
+      },
+      "targetHash": "6be04239a593391537ab5467c8ddcb9d495a13d2089df12d2004b2c32db377dd",
+      "value": [
+        {
+          "name": "大疆商城",
+          "url": "https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN",
+          "market": "中国大陆"
+        }
+      ]
     },
     {
       "id": "4ab12214c343f197",
@@ -7345,6 +7327,27 @@
       }
     },
     {
+      "id": "fd5ff5c328cd9a0b",
+      "file": "repairs/fd5ff5c328cd9a0b/verified-purchaselinks-20261222.json",
+      "blob": "a27d06c352824fc94adf29aa3707dde57408f4bd",
+      "ref": "c351e8d608305ecbd546ecb19e9aa847c5e83df6",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "purchaseLinks",
+      "evidence": {
+        "url": "https://www.midea.cn/44/1000000000400702912127.html",
+        "quote": "【赤炎钛系列】美的 IH智能电饭煲3L 立体双热源 MB-CFB3066T"
+      },
+      "targetHash": "b3b34d435fd3816ee84c3a23d6b70c43a31f665e275c1e5489173601ec3b42b5",
+      "value": [
+        {
+          "name": "美的（杭州）电子商务有限公司",
+          "url": "https://www.midea.cn/44/1000000000400702912127.html",
+          "market": "中国大陆"
+        }
+      ]
+    },
+    {
       "id": "flash-jinbay-gendrawer-steel-demos-20261214",
       "file": "repairs/flash-jinbay-gendrawer-steel-demos-20261214/demo-player-20261215.json",
       "blob": "992ffc1ab4a55d567d1a03f737cd39967a95dd71",
@@ -7870,6 +7873,21 @@
       }
     },
     {
+      "id": "milestone_1996_23",
+      "file": "repairs/milestone_1996_23/verified-sourceurl-20261222.json",
+      "blob": "151c9511978ff5265fed3199792981f362a50dc8",
+      "ref": "c351e8d608305ecbd546ecb19e9aa847c5e83df6",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.nintendo.co.jp/corporate/history/index.html",
+        "quote": "家庭用テレビゲーム機「NINTENDO64」を発売。"
+      },
+      "targetHash": "879322a7c816cfc8d30c51cee72a245602853ea30e395174c44fb34e4005df2f",
+      "value": "https://www.nintendo.co.jp/corporate/history/index.html"
+    },
+    {
       "id": "milestone_1997_24",
       "file": "repairs/milestone_1997_24/toshiba-dvd-announcement.json",
       "blob": "3e7e39e58f6d144fc6dce2903a268a7d308ab112",
@@ -8027,6 +8045,21 @@
         "url": "https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/",
         "quote": "Apple® today launched the iTunes® Music Store"
       }
+    },
+    {
+      "id": "milestone_2003_33",
+      "file": "repairs/milestone_2003_33/verified-sourceurl-20261222.json",
+      "blob": "bcda54daba65304175be2049c37cf35847033db0",
+      "ref": "c351e8d608305ecbd546ecb19e9aa847c5e83df6",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/",
+        "quote": "Apple® today launched the iTunes® Music Store"
+      },
+      "targetHash": "bc6f2e359d3339fda3072900004e7465c37862b94e8cff0f9e8f80e011ee9bff",
+      "value": "https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/"
     },
     {
       "id": "milestone_2004_34",
