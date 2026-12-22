@@ -1,0 +1,24 @@
+{
+  "id": "flash-iwstation-audio-turntable-20261222",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Intelligence Works 公开 IW-Station 与 IWMultiTracker 联动控制软件操作演示",
+  "occurredAt": "2026-12-22",
+  "source": "株式会社インテリジェンス・ワークス经 PR TIMES 发布的联动演示说明",
+  "sourceUrl": "https://prtimes.com/main/html/rd/p/000000008.000194870.html",
+  "eventSourceUrl": "https://prtimes.com/main/html/rd/p/000000008.000194870.html",
+  "verifiedSources": [
+    "https://prtimes.com/main/html/rd/p/000000008.000194870.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/194870/8/194870-8-ca9844d856b90c7adbf322d3f1f4c14a-1880x1078.png",
+  "imageLicenseUrl": "https://prtimes.com/main/html/kiyaku",
+  "imageCredit": "株式会社インテリジェンス・ワークス提供，IWMultiTracker 0.9.5 试验版混音界面，图中打开的是 8 秒音轨，触发信号发送已关闭。经 PR TIMES 发布，依据报道规约第 3 条用于本次新闻报道。",
+  "title": "IW-Station 公开演示用音轨控制展台，模型转到侧面后灯光再亮六秒",
+  "lead": "12 月 22 日，日本 Intelligence Works 发布了一个 30 秒的飞行汽车模型展示样例，演示了怎样用音频软件 IWMultiTracker 配合 IW-Station，分别控制照明和转台。",
+  "content": "操作者先在两款软件中设置相同的触发编号 9501，再在混音界面的时间条上选中第 3 秒，点击触发按钮，填入代表开灯的数值 1。依次添加另外三个信号后，保存曲目并勾选播放时发送信号的选项。\n\n从 IW-Station 启动播放后，音轨走到第 3 秒时灯亮，第 10 秒转台开始转动，第 22 秒转台停止，模型侧面朝向观众。灯光独立保持到第 28 秒才关闭。设备通过 IW 继电器盒接收指令，触发依据是播放位置，无须识别解说词。\n\n厂商给出的是可复现的操作样例，展台效果图由 AI 生成。示例使用面向 64 位 Windows 的 IWMultiTracker 0.9.5 试验版。导出 WAV 或 MP3 时不会发送控制信号，现场还需预留独立停机手段。",
+  "insight": "如果新录的解说晚了两秒，把转台的启动和停止标记一起后移两秒，就能保留原来的 12 秒旋转时间。排练时仍需实测电机从收到信号到开始转动的延迟。"
+}
