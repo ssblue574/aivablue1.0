@@ -1,0 +1,170 @@
+{
+  "id": "waveshare-esp32-s3-touch-amoled-216-33969-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-AMOLED-2.16 语音交互开发板（带电池版）",
+  "title": "做一块会听话的桌面小屏，麦克风什么时候交给语音助手？",
+  "gist": "微雪为 2.16 英寸方屏开发板更新了出厂固件。打开小智后可以直接说「Hi ESP」发起对话，退出应用后，音乐和其他音频程序可以接手音频通道。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-AMOLED-2.16",
+  "category": "创作工具 · 语音交互原型",
+  "price": {
+    "value": 179.78,
+    "currency": "CNY",
+    "type": "微雪中国商城带电池款在售价"
+  },
+  "source": "微雪电子 Waveshare 中国商城、原厂文档与固件发布记录",
+  "occurredAt": "2026-12-18",
+  "occurredAtBasis": "北京时间 12 月 18 日，微雪在该型号的官方工程合入 20261218 出厂镜像，为已有的小智应用新增 Hi ESP 语音唤醒与动态表情，并记录了在开发板上的唤醒和语音播放验证。该日期对应固件功能交付，硬件此前已在售。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-2.16.htm",
+  "smartFeature": "双麦克风采集声音，小智应用识别 Hi ESP 唤醒词后启动联网对话，把回复转成语音播放，并在方屏上显示动态表情。",
+  "smartSourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-2.16.htm",
+  "chinaPrice": {
+    "value": 179.78,
+    "currency": "CNY",
+    "checkedOn": "2026-12-22",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-2.16.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-amoled-2.16.htm?sku=33969"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-2.16.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-2.16/",
+    "https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.16/pull/11",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.16/dd4f388ac2744fe4abb0f7df08d87c35c09f3bf2/firmware/README_ZH.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.16/dd4f388ac2744fe4abb0f7df08d87c35c09f3bf2/examples/factory/README_ZH.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.16/dd4f388ac2744fe4abb0f7df08d87c35c09f3bf2/README_ZH.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-amoled-2.16.htm?sku=33969"
+  ],
+  "risk": "语音对话要联网并激活小智。刷写完整出厂镜像会覆盖已保存的设置，操作前须备份。",
+  "gap": "厂商未在这次更新说明中给出不同距离和背景噪声下的唤醒率，厨房或车间环境仍需实测。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.16/dd4f388ac2744fe4abb0f7df08d87c35c09f3bf2/docs/images/esp32-s3-touch-amoled-2.16.jpg",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-AMOLED-2.16 原厂开源文档配图，Apache License 2.0，缩放用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.16/dd4f388ac2744fe4abb0f7df08d87c35c09f3bf2/LICENSE",
+  "features": [
+    "在 AIChats 内识别 Hi ESP 唤醒词，保留触屏启动语音对话的入口",
+    "方屏可切换像素猫和光球形象，显示动态表情",
+    "退出应用释放音频通道，回到播放器可继续播放原曲",
+    "独立开发示例可检测人声活动或显示麦克风输入的 64 段频谱"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "33969"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3R8"
+    },
+    {
+      "label": "触摸屏",
+      "value": "2.16 英寸 AMOLED，480 × 480 像素"
+    },
+    {
+      "label": "触控芯片",
+      "value": "CST9220"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash，8 MB PSRAM"
+    },
+    {
+      "label": "音频",
+      "value": "双麦克风，ES7210 与 ES8311"
+    },
+    {
+      "label": "无线连接",
+      "value": "2.4 GHz Wi-Fi、蓝牙 LE 5"
+    },
+    {
+      "label": "运动传感器",
+      "value": "QMI8658 六轴"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 桌面语音原型",
+    "opening": "手里正拿着烙铁，桌上的小屏亮着。想问一句元件参数，能不能直接开口？在这块微雪方屏上，答案取决于屏幕正停在哪个应用里。",
+    "chapters": [
+      {
+        "kicker": "01｜唤醒",
+        "title": "打开小智，双手就能离开屏幕",
+        "body": "微雪在十二月十八日更新了这块 2.16 英寸方屏的出厂固件。打开 AIChats，既可以点屏幕上的角色，也可以说「Hi ESP」唤醒小智。厂商记录了在实物上验证唤醒和语音播放的结果，还为助手加了动态表情。界面提供像素猫和光球两种形象，想换一个可以点对应的按钮。准备把它装进桌面外壳的开发者，可以先让屏幕停在聊天页，再试试放到惯用位置时，坐着说话能否稳定唤醒。",
+        "facts": [
+          {
+            "label": "出厂固件",
+            "value": "20261218"
+          },
+          {
+            "label": "语音入口",
+            "value": "AIChats 内说 Hi ESP"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜切换",
+        "title": "聊完一句，音乐怎样接着放",
+        "body": "做桌面助手时，常见的麻烦是几个程序都想用喇叭。微雪在这版桌面里安排了音频通道交接。先打开 Music，播放板上自带的音乐，再回到桌面，打开小智问一个问题。听完回答后退出聊天页，应用会释放音频通道。回到播放器点播放，就能继续原曲。这个过程可以先用内置音乐试，不必准备存储卡。想换成自己的曲库，再把支持的音乐文件放进卡上的 music 目录。",
+        "facts": [
+          {
+            "label": "桌面应用",
+            "value": "12 个"
+          },
+          {
+            "label": "内置音乐",
+            "value": "无需插卡即可播放"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜调试",
+        "title": "听不到回答，先分清声音和网络",
+        "body": "第一次用小智，要先在设置或配网页面接入 2.4 GHz 无线网络，再按提示去小智控制台激活。想把它用在工作台上，可以先分开检查收音和联网两件事。微雪另给了两套开发示例，一套能把麦克风接收到的声音画成频谱，另一套能检测人声活动。频谱有变化只能说明采到了声音。要确认唤醒词是否生效，还要回到聊天应用测试。机壳开孔、说话距离和风扇噪声都值得单独试一遍。",
+        "facts": [
+          {
+            "label": "频谱示例",
+            "value": "64 段"
+          },
+          {
+            "label": "语音服务",
+            "value": "需联网并激活小智"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "看货号，也看手里那块板的固件",
+        "body": "微雪中国商城目录里，带锂电池版的在售价是 179.78 元，详情页对应货号 33969。国际商城同一货号标价 31.99 美元。型号末尾带 EN 的另一款货号是 33970，不附锂电池。选购时还要分清主控，同样大小的屏幕也有搭配其他芯片的版本。已经买了这块板的人，可以先对照原厂说明看聊天页有哪些入口。需要更新时要核对完整型号，提前保存设置，刷入完整镜像后预留重新配置的时间。",
+        "facts": [
+          {
+            "label": "中国大陆在售价",
+            "value": "179.78 元"
+          },
+          {
+            "label": "带电池款",
+            "value": "货号 33969"
+          }
+        ]
+      }
+    ]
+  }
+}
