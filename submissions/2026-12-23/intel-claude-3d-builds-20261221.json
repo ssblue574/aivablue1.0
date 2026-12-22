@@ -1,0 +1,24 @@
+{
+  "id": "intel-claude-3d-builds-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "Anthropic",
+  "sourceUrl": "https://claude.com/resources/articles/claude-3d-builds",
+  "verifiedSources": [
+    "https://claude.com/resources/articles/claude-3d-builds",
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+    "https://www.neowin.net/news/anthropic-launches-claude-opus-56-and-sonnet-56-raises-holiday-usage-limits/"
+  ],
+  "title": "Claude 开放 3D Builds 测试，模型能改尺寸、试运动，再交给打印软件",
+  "lead": "Anthropic 把对话建模、运动模拟和文件导出放进同一个设计工具。首批用户可以在打印前排查结构问题，承重件仍需实物测试。",
+  "content": "12月21日，美国 Anthropic 推出 Claude 3D Builds 测试版，向 Pro、Max 和 Ultra 订阅用户开放。公司同日发布了 Opus 5.6 和 Sonnet 5.6。两项更新的适用范围有区别，能通过接口调用新模型的开发者，不能据此推定自己的应用里也会出现这套交互式设计工具。\n\n做一个放进抽屉的工具托盘，最容易返工的地方往往是边角和间隙。按照官方公布的流程，使用者可以上传照片、草图或已有的计算机辅助设计文件，给出关键尺寸和制作方式。得到第一版后，可以在模型上直接标出要改的位置，也能调整规格、用对话提出修改或退回早期版本。这样一来，试改某个槽位时可以保留前一版作为对照。\n\n对于有活动部件的物品，用户还可以在模拟环境里推动带轮子的玩具，观察运动能否传递到其他部件。官方展示了一匹靠齿轮带动腿和翅膀的独角兽，图注注明制作时用的是 Fable 5.2。这个例子展示了工具能表达的机械关系，单看演示无法判断两款新模型各自生成同样机构的成功率。\n\n公司另行公布了带工具的 BenchCAD 2.1 视觉推理测试结果。Opus 5.6 得分为91.4%，上一版 Opus 5.5 为65.3%，Sonnet 5.6 为82.0%。这组数据来自厂商评测，衡量特定任务上的表现。把它换算成每打印一百个零件能有多少个一次装配成功，会漏掉材料收缩、打印方向和设备精度等变量。\n\n设计完成后，工具会列出部件和装配方法，用户可以下载文件，转到打印软件或其他设计软件继续处理。对国内做小批量打样的团队，更有参考价值的试验是固定一台打印机和一种耗材，用同一组尺寸分别制作几版配合件，逐一记录孔径偏差、试装次数和修改耗时。官方也将应力测试限定为初步估算，涉及承重或安全的零件仍要用实物验证。",
+  "insight": "比较这类工具时，值得把一次局部修改后仍能正确配合的零件比例列为指标。若调整外壳宽度后还得逐个重画卡扣，首版生成再快，也很难缩短从图纸到试装的总时间。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Dario_Amodei_at_TechCrunch_Disrupt_2023_07.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_07.jpg",
+  "imageCredit": "TechCrunch／Kimberly White，Wikimedia Commons，2023 年 TechCrunch Disrupt 上的 Dario Amodei 资料照，裁切转码，CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+}
