@@ -1,8 +1,8 @@
 # 智能硬件核查清单 · 2026-12-22
 
-按北京时间统计。180 条原始线索合并为 159 组，减少 21 条重复。今天首次看到 19 组，报道日期为今天且通过初筛的直链 11 组，目录日期为今天的 0 组。
-本日详情页已检查 **51 / 51**，还有 0 页未检查。本轮实际请求 3 页，包含复查。原站拒绝或限流 2 页，未转交第三方。
-含同日缓存，原站可读 45 / 51 页，其中 1 页列出人民币价且未发现冲突、25 页有功能线索、22 页有至少四项数值线索、34 页有图片链接。分项可重叠。
+按北京时间统计。186 条原始线索合并为 165 组，减少 21 条重复。今天首次看到 25 组，报道日期为今天且通过初筛的直链 14 组，目录日期为今天的 0 组。
+本日详情页已检查 **52 / 52**，还有 0 页未检查。本轮实际请求 1 页，包含复查。原站拒绝或限流 2 页，未转交第三方。
+含同日缓存，原站可读 45 / 52 页，其中 1 页列出人民币价且未发现冲突、25 页有功能线索、22 页有至少四项数值线索、34 页有图片链接。分项可重叠。
 在 6 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 6 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
 原厂规格表中，有 10 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 6 组。
 图片响应头抽查通过 11 / 11。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
@@ -54,7 +54,7 @@
 - Firecrawl 已配置，今日尚未请求。
 - Apify 已达当日上限，今日请求 2 次，当前有记录 2 页，API 返回 200 和 JSON 1 页，同址目标返回 200 1 页，新增待核字段 0 页。
 
-当日收稿报告快照显示入库 0，可见 0，距产品合计目标差 10。按品牌还缺国货 4、海外 6。 [当日日报](../../inbox/reports/2026-12-22.json)
+当日收稿报告快照显示入库 2，可见 0，距产品合计目标差 8。按品牌还缺国货 3、海外 5。 [当日日报](../../inbox/reports/2026-12-22.json)
 
 ## 优先核实
 
@@ -63,6 +63,7 @@
 | 优先查发布原文 | [终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活](<https://www.ifanr.com/1703310>) | 2026-12-22 | 2026-12-22 | 发布措辞 |
 | 优先查发布原文 | [Just One DRAM Chip Is Enough! Longsys Launches Its First LPDIMM™, Bringing Low-P](<https://www.prnewswire.com/news-releases/just-one-dram-chip-is-enough-longsys-launches-its-first-lpdimm-bringing-low-power-high-bandwidth-memory-to-edge-ai-devices-302972848.html>) | 2026-12-22 | 2026-12-21 | 发布措辞 |
 | 优先查发布原文 | [ PR  Longsys Launches Its First LPDIMM, Bringing Low-Power, High-Bandwidth Memor](<https://www.techpowerup.com/356011/longsys-launches-its-first-lpdimm-bringing-low-power-high-bandwidth-memory-to-edge-ai-devices>) | 2026-12-22 | 2026-12-22 | 发布措辞 |
+| 优先查发布原文 | [プレス発表 AI駆動型サイバーセキュリティ人材拠点（WISH: White-hat Innovation & Security Hub）を立ち上げ](<https://prtimes.jp/main/html/rd/p/000000058.000178657.html>) | 2026-12-22 | 2026-12-22 | 发布措辞 |
 | 优先查发布原文 | [デジタル作品の発表から親子で楽しむロボット体験まで ヒューマンアカデミーが協力する全国7会場の最終開催地 「探究フェス2026沖縄」12月26日（土）・27日（](<https://prtimes.jp/main/html/rd/p/000002236.000005089.html>) | 2026-12-22 | 2026-12-22 | 发布措辞 |
 | 优先查发布原文 | [センサーデータの取得から活用・可視化まで。株式会社N-style、IoTモニタリングプラットフォーム「N-monitoring」を発表](<https://prtimes.jp/main/html/rd/p/000000022.000163087.html>) | 2026-12-21 | 2026-12-21 | 发布措辞 |
 | 优先查发布原文 | [Fanuc introduces high-accuracy robots for machining large metal components](<https://roboticsandautomationnews.com/2026/12/20/fanuc-introduces-high-accuracy-robots-for-machining-large-metal-components/109101/>) | 2026-12-21 | 2026-12-20 | 发布措辞 |
@@ -76,16 +77,15 @@
 | 近期报道 | [Robots humanoides Z01 de Zoomlion y RobotOps en el RoboCup Asia-Pacific Changsha](<https://www.prnewswire.com/news-releases/robots-humanoides-z01-de-zoomlion-y-robotops-en-el-robocup-asia-pacific-changsha-invitational-2026-302972947.html>) | 2026-12-22 | 2026-12-22 | 资料 |
 | 近期报道 | [Galileo C1--W Robot Dog Brings Reliable Verification Inside Europe's Luxury Buil](<https://www.prnewswire.com/news-releases/galileo-c1w-robot-dog-brings-reliable-verification-inside-europes-luxury-building-sites-302973239.html>) | 2026-12-22 | 2026-12-22 | 资料 |
 | 近期报道 | [Lumotive and onsemi develop long-range 3D sensing kit for autonomous robots](<https://roboticsandautomationnews.com/2026/12/21/lumotive-and-onsemi-develop-long-range-3d-sensing-kit-for-autonomous-robots/109184/>) | 2026-12-22 | 2026-12-22 | 资料 |
+| 近期报道 | [Déploiement des robots laveurs Mira de Gausium dans 1 300 magasins Tesco Express](<https://www.prnewswire.com/news-releases/deploiement-des-robots-laveurs-mira-de-gausium-dans-1-300-magasins-tesco-express-302973424.html>) | 2026-12-22 | 2026-12-22 | 资料 |
 | 近期报道 | [Gausium Mira Cleaning Robots werden in 1.300 Tesco Express Filialen eingeführt](<https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-werden-in-1-300-tesco-express-filialen-eingefuhrt-302972927.html>) | 2026-12-22 | 2026-12-22 | 资料 |
 | 近期报道 | [This open-source smart ring is inspired by the Oura Ring 4](<https://www.gsmarena.com/this_opensource_smart_ring_is_inspired_by_the_oura_ring_4-news-76011.php>) | 2026-12-22 | 2026-12-22 | 资料 |
 | 近期报道 | [Les 12 équipes invitées au tournoi Robocup Asie-Pacifique de Changsha 2026 s'aff](<https://www.prnewswire.com/news-releases/les-12-equipes-invitees-au-tournoi-robocup-asie-pacifique-de-changsha-2026-saffrontent-en-utilisant-les-robots-humanoides-z01-et-la-plateforme-robotops-de-zoomlion-302972942.html>) | 2026-12-22 | 2026-12-22 | 资料 |
+| 近期报道 | [El perro robot Galileo C1--W aporta una verificación fiable a las obras de const](<https://www.prnewswire.com/news-releases/el-perro-robot-galileo-c1w-aporta-una-verificacion-fiable-a-las-obras-de-construccion-de-lujo-en-europa-302973457.html>) | 2026-12-22 | 2026-12-22 | 资料 |
 | 近期报道 | [Smart robot alliance rallies 300 Taiwan firms for key modules, global partnershi](<https://www.digitimes.com/news/a20261221PD230/taiwan-robot-alliance-development-technology.html>) | 2026-12-21 | 2026-12-21 | 资料 |
 | 近期报道 | [Gausium Mira Cleaning Robots Roll Out Across 1,300 Tesco Express Stores](<https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-roll-out-across-1-300-tesco-express-stores-302972595.html>) | 2026-12-21 | 2026-12-21 | 资料 |
-| 近期报道 | [Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi](<https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/>) | 2026-12-21 | 2026-12-21 | 资料 |
-| 近期报道 | [All 12 Teams Use Zoomlion's Z01 Humanoid Robots and RobotOps at RoboCup Asia-Pac](<https://www.prnewswire.com/news-releases/all-12-teams-use-zoomlions-z01-humanoid-robots-and-robotops-at-robocup-asia-pacific-changsha-invitational-2026-302972724.html>) | 2026-12-21 | 2026-12-21 | 资料 |
-| 近期报道 | [GXO installs 38 Locus Robotics robots to support Reebok’s European operations](<https://roboticsandautomationnews.com/2026/12/19/gxo-installs-38-locus-robotics-robots-to-support-reeboks-european-operations/109083/>) | 2026-12-20 | 2026-12-20 | 资料 |
 
-另有 58 组由索引发现（已补读原文或商城 3 组）、45 组旧报道或已有资料、28 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 61 组由索引发现（已补读原文或商城 3 组）、45 组旧报道或已有资料、28 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 ## 商城交叉核对
 
@@ -133,6 +133,7 @@
 
 | 页面与货号 | 结果 | 原站价或目录线索 | 功能与规格摘录 | 图片 | 补查状态 |
 |---|---|---|---|---|---|
+| [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000058.000178657.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000002236.000005089.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000022.000163087.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [OpenAI 推出 Voyager 项目:向少数企业开放前沿 AI 能力,首款模型 GPT-Ad](<https://www.ithome.com/1/045/391.htm>) | 可读 | 待查 | 待查 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/d91f9699-a294-423a-9f16-df47e0c40108.png>) | — |
@@ -195,7 +196,7 @@
 | 2026-12-19 | 138 | 119 | 43 | 9 | 23 | 10 | 0 / 1 | 0 / 2 | 0 / 0 |
 | 2026-12-20 | 148 | 128 | 44 | 9 | 22 | 10 | 0 / 0 | 0 / 2 | 1 / 1 |
 | 2026-12-21 | 164 | 142 | 45 | 8 | 22 | 9 | 0 / 0 | 0 / 1 | 0 / 0 |
-| 2026-12-22 | 180 | 159 | 45 | 9 | 22 | 10 | 0 / 0 | 0 / 2 | 0 / 0 |
+| 2026-12-22 | 186 | 165 | 45 | 9 | 22 | 10 | 0 / 0 | 0 / 2 | 2 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
 
@@ -203,25 +204,25 @@
 
 按商品地址去重，展示本日最后一次核价记录。前轮价格仅供选题，写稿前重新打开详情页核实同款、现货及实价。当天复查失败即撤下旧价，跨日清空。
 
-- 大疆中国商城智能清洁及收音设备 已查 11 款，最后一次核出报价 7 款。
+- 大疆中国商城智能清洁及收音设备 已查 11 款，最后一次核出报价 8 款。
   - 10:06 前轮，需复查 [dji-mic](https://store.dji.com/cn/product/dji-mic?set_region=CN) 未核出报价
   - 13:00 前轮，需复查 [dji-mic-2](https://store.dji.com/cn/product/dji-mic-2?set_region=CN) 未核出报价
   - 13:00 前轮，需复查 [DJI Mic 3（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 当时 ¥2299
   - 13:00 前轮，需复查 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
-  - 14:22 本轮 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
-  - 14:22 本轮 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
-  - 14:22 本轮 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥5499
-  - 08:38 前轮，需复查 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
-  - 08:38 前轮，需复查 [dji-romo-p-2-water-tank-version](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 未核出报价
-  - 10:06 前轮，需复查 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
+  - 14:22 前轮，需复查 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
+  - 14:22 前轮，需复查 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
+  - 14:22 前轮，需复查 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥5499
+  - 16:01 本轮 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
+  - 16:01 本轮 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥5999
+  - 16:01 本轮 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
   - 10:06 前轮，需复查 [DJI ROMO S 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-s-water-tank-version?set_region=CN) 当时 ¥4299
 - 佳明中国官方在售运动设备 已查 9 款，最后一次核出报价 2 款。
-  - 14:22 本轮 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
-  - 14:22 本轮 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
-  - 14:22 本轮 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
-  - 10:06 前轮，需复查 [marq-adventurer-gen3](https://www.garmin.com.cn/products/wearables/marq-adventurer-gen3/) 未核出报价
-  - 10:06 前轮，需复查 [marq-athlete-gen3](https://www.garmin.com.cn/products/wearables/marq-athlete-gen3/) 未核出报价
-  - 10:06 前轮，需复查 [marq-aviator-gen3](https://www.garmin.com.cn/products/wearables/marq-aviator-gen3/) 未核出报价
+  - 14:22 前轮，需复查 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
+  - 14:22 前轮，需复查 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
+  - 14:22 前轮，需复查 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
+  - 16:01 本轮 [marq-adventurer-gen3](https://www.garmin.com.cn/products/wearables/marq-adventurer-gen3/) 未核出报价
+  - 16:01 本轮 [marq-athlete-gen3](https://www.garmin.com.cn/products/wearables/marq-athlete-gen3/) 未核出报价
+  - 16:01 本轮 [marq-aviator-gen3](https://www.garmin.com.cn/products/wearables/marq-aviator-gen3/) 未核出报价
   - 13:00 前轮，需复查 [marq-commander-gen3](https://www.garmin.com.cn/products/wearables/marq-commander-gen3/) 未核出报价
   - 13:00 前轮，需复查 [marq-diver-gen3](https://www.garmin.com.cn/products/wearables/marq-diver-gen3/) 未核出报价
   - 13:00 前轮，需复查 [marq-golfer-gen3](https://www.garmin.com.cn/products/wearables/marq-golfer-gen3/) 未核出报价

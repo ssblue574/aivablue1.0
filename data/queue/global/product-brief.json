@@ -2,29 +2,29 @@
   "schema": 1,
   "day": "2026-12-22",
   "counts": {
-    "raw": 180,
-    "groups": 159,
+    "raw": 186,
+    "groups": 165,
     "merged": 21,
-    "firstSeen": 19,
-    "reportToday": 11,
+    "firstSeen": 25,
+    "reportToday": 14,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
-    "verify": 11,
-    "other": 13,
+    "verify": 12,
+    "other": 15,
     "undated": 2,
-    "index": 58,
+    "index": 61,
     "older": 45,
     "hold": 28,
     "covered": 2,
     "priceConflicts": 2,
-    "targets": 51,
-    "issued": 3,
+    "targets": 52,
+    "issued": 1,
     "pending": 0,
     "restricted": 2,
-    "pages": 51,
+    "pages": 52,
     "readable": 45,
     "nativePrice": 9,
     "nativeCNY": 1,
@@ -394,29 +394,29 @@
     {
       "day": "2026-12-22",
       "counts": {
-        "raw": 180,
-        "groups": 159,
+        "raw": 186,
+        "groups": 165,
         "merged": 21,
-        "firstSeen": 19,
-        "reportToday": 11,
+        "firstSeen": 25,
+        "reportToday": 14,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
-        "verify": 11,
-        "other": 13,
+        "verify": 12,
+        "other": 15,
         "undated": 2,
-        "index": 58,
+        "index": 61,
         "older": 45,
         "hold": 28,
         "covered": 2,
         "priceConflicts": 2,
-        "targets": 51,
-        "issued": 3,
+        "targets": 52,
+        "issued": 1,
         "pending": 0,
         "restricted": 2,
-        "pages": 51,
+        "pages": 52,
         "readable": 45,
         "nativePrice": 9,
         "nativeCNY": 1,
@@ -442,13 +442,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 0,
+        "admitted": 2,
         "visible": 0,
         "waiting": 0,
-        "gap": 10,
+        "gap": 8,
         "balanceGap": {
-          "china": 4,
-          "overseas": 6
+          "china": 3,
+          "overseas": 5
         }
       }
     }
@@ -524,6 +524,35 @@
         }
       ],
       "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "75223a6c8710b89465e1",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "プレス発表 AI駆動型サイバーセキュリティ人材拠点（WISH: White-hat Innovation & Security Hub）を立ち上げ",
+          "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000058.000178657.html"
+      ],
       "indexOnly": false,
       "latestReport": "2026-12-22",
       "headlineCNY": [],
@@ -933,6 +962,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "762430187d024fe06084",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Déploiement des robots laveurs Mira de Gausium dans 1 300 magasins Tesco Express",
+          "url": "https://www.prnewswire.com/news-releases/deploiement-des-robots-laveurs-mira-de-gausium-dans-1-300-magasins-tesco-express-302973424.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "7960de1025a54e0324fb",
       "model": null,
       "firstSeen": "2026-12-22",
@@ -994,6 +1050,33 @@
         {
           "title": "Les 12 équipes invitées au tournoi Robocup Asie-Pacifique de Changsha 2026 s'affrontent en utilisant les robots humanoïdes Z01 et la plateforme RobotOps de Zoomlion",
           "url": "https://www.prnewswire.com/news-releases/les-12-equipes-invitees-au-tournoi-robocup-asie-pacifique-de-changsha-2026-saffrontent-en-utilisant-les-robots-humanoides-z01-et-la-plateforme-robotops-de-zoomlion-302972942.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "ff56046c477756bc11ff",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "El perro robot Galileo C1--W aporta una verificación fiable a las obras de construcción de lujo en Europa",
+          "url": "https://www.prnewswire.com/news-releases/el-perro-robot-galileo-c1w-aporta-una-verificacion-fiable-a-las-obras-de-construccion-de-lujo-en-europa-302973457.html",
           "source": "PR Newswire",
           "index": false,
           "firstSeen": "2026-12-22",
@@ -1393,6 +1476,60 @@
       "unverifiedPrices": []
     },
     {
+      "id": "1a353629660f0c0b4338",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Animated OLED robot eyes with Arduino, ESP32 & Python - Adafruit",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaTFaVVFWRF9ra1VBazQ1LU9xUXRSUVlLLW16R3YtbXZ1bWhJMlRGWGdySFdLWnN4dVBrSkdrcTBRZFM2ck15aGt3UkFaa3I2RzRCY0J0Wk1JVHJCd0plckxuY1FadEhYZC1wUFMzYldFY3ZEcUVyblc0MGNQb3oyb25zMktSd280Q3R6anhqdl9JUQ?oc=5",
+          "source": "Adafruit新品",
+          "index": true,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-19",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "5a2fc52508c584b671c2",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Creating cutting-edge IoT devices with the ESP32-C3 Super Mini board - Adafruit",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaDVXcjZ2aDNuZlhCMDV0Y1U3d1J6N2xyYW9WWWw4SlJsWThVT2pwMS1BeVZZdU56YVJxQ2xGU2p1LXB6MU1mbTBKZE15WHRSa3RFZjBhUFFobFpzdEhzYVZDWXNZVjQ1OW5vdDlPQ3l0Y2JQVXhSM01WQm54OHBCRUxlaVJXdmhXeTlPN2U1bHRoNjJQaHpEVWY0NlNxNllOSG14QkJsRnVfZw?oc=5",
+          "source": "Adafruit新品",
+          "index": true,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-19",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "65ff55c2f844cf04ef67",
       "model": null,
       "firstSeen": "2026-12-22",
@@ -1494,6 +1631,33 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "be0e5c1c54027350de1a",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "粤产机器人硬实力背后：运动控制与ROS2集成开发要点解析 - CSDN",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9aSmdTcnlOVmdNWWNkTEFaNDlrc25QeTFxajB3S19OTEtOQ0hMTno3YXRSMTl4ZkhNbnQ2aFJNLWUzZDFUeGhnSi1rb2dkT3JYVnBQMEQxbWJBeVExcGgw?oc=5",
+          "source": "中国技术现场演示",
+          "index": true,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-20",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -5336,6 +5500,12 @@
     }
   ],
   "pages": [
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
       "day": "2026-12-22",
