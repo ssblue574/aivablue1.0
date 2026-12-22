@@ -21,7 +21,7 @@
     "covered": 2,
     "priceConflicts": 2,
     "targets": 52,
-    "issued": 1,
+    "issued": 0,
     "pending": 0,
     "restricted": 2,
     "pages": 52,
@@ -413,7 +413,7 @@
         "covered": 2,
         "priceConflicts": 2,
         "targets": 52,
-        "issued": 1,
+        "issued": 0,
         "pending": 0,
         "restricted": 2,
         "pages": 52,
@@ -443,7 +443,7 @@
       "paused": [],
       "editorial": {
         "admitted": 2,
-        "visible": 0,
+        "visible": 2,
         "waiting": 0,
         "gap": 8,
         "balanceGap": {
@@ -7485,5 +7485,57 @@
       "reportDate": "2026-12-21",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     }
-  ]
+  ],
+  "hardware": {
+    "sources": [
+      {
+        "url": "https://github.com/luxonis/depthai-core/releases.atom",
+        "status": "read",
+        "matches": 4
+      },
+      {
+        "url": "https://github.com/kid941005/xiaozhi-esp32-s3-rlcd-4.2/releases.atom",
+        "status": "no-open-model",
+        "matches": 0
+      },
+      {
+        "url": "https://github.com/78/xiaozhi-esp32/releases.atom",
+        "status": "read",
+        "matches": 0
+      },
+      {
+        "url": "https://github.com/esphome/esphome/releases.atom",
+        "status": "read",
+        "matches": 0
+      },
+      {
+        "url": "https://github.com/huggingface/lerobot/releases.atom",
+        "status": "read",
+        "matches": 0
+      },
+      {
+        "url": "https://github.com/hailo-ai/hailo-rpi5-examples/releases.atom",
+        "status": "read",
+        "matches": 0
+      },
+      {
+        "url": "https://github.com/dusty-nv/jetson-inference/releases.atom",
+        "status": "read",
+        "matches": 0
+      }
+    ],
+    "leads": [
+      {
+        "family": "机器人双目推理",
+        "model": "OAK-D-Lite",
+        "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+        "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+        "listedCNY": 2290,
+        "eventUrl": "https://github.com/luxonis/depthai-core/releases/tag/v3.13.0",
+        "issuer": "原厂",
+        "updated": "2026-12-04",
+        "match": "平台待核"
+      }
+    ]
+  }
 }
