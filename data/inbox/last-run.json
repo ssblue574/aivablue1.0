@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T19:20:51.717+08:00",
+  "at": "2026-12-22T20:48:48.685+08:00",
   "accepted": 0,
   "rejected": 1,
   "skipped": 0,
@@ -15,7 +15,7 @@
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "原图读取超时，保留原稿，2026-12-22T11:27:00.498Z 后重试"
+      "reason": "原图读取超时，保留原稿，2026-12-22T16:48:43.504Z 后重试"
     }
   ],
   "pendingSourceDetail": [
@@ -23,14 +23,14 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1797940077427,
+      "retryAt": 1797945472461,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1797940077985,
+      "retryAt": 1797945473120,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
     }
   ]

@@ -29,11 +29,11 @@
       "visible": 13,
       "pendingRelease": 0,
       "openTopics": 16,
-      "nextDayDrafts": 13,
+      "nextDayDrafts": 14,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -50,7 +50,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 11,
       "verifiedReserveGap": 0
     },
     "flash": {
@@ -80,7 +80,7 @@
       "visible": 18,
       "pendingRelease": 0,
       "openTopics": 13,
-      "nextDayDrafts": 14,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -115,11 +115,14 @@
         "intel-changchun-line1-xingqilu-20261221",
         "intel-claude-3d-builds-20261221",
         "intel-dragon-harmony-relocation-20261221",
+        "intel-iss-loop-b-load-transfer-20261221",
         "intel-kioxia-orbit-ssd-20261221",
         "intel-meta-muse-network-20261221",
         "intel-nz-sh2-gorge-20261221",
         "intel-proton-lumo-translation-20261221",
+        "intel-wa-video-scarborough-20261221",
         "intel-watchos-tvos-certificate-20261221",
+        "startup-artly-barista-training-20261217",
         "startup-createme-bonded-cotton-line-20261216",
         "startup-harbinger-truck-debt-20261124",
         "startup-infinitewatch-arag-rental-quote-20261217",
@@ -132,26 +135,23 @@
         "startup-visionx-aegis-tracex-20261117"
       ],
       "failed": [
+        "classic-kew-glass-1848",
         "intel-mit-lithium-ammonia-20261221",
         "startup-korben-fleet-seed-20261126"
       ],
       "untested": [
         "classic-bowser-pod-19670724",
-        "classic-kew-glass-1848",
         "classic-mancheng-sleeve-1968",
-        "intel-iss-loop-b-load-transfer-20261221",
-        "intel-wa-video-scarborough-20261221",
-        "startup-artly-barista-training-20261217"
+        "intel-nsw-wifi-xpt-20261221"
       ]
     },
-    "checkedAt": "2026-12-22T08:52:59.629Z",
+    "checkedAt": "2026-12-22T11:22:18.775Z",
     "eligibleIds": [
       "classic-altoona-grade-18540215",
       "classic-bowser-pod-19670724",
       "classic-ghoom-reverse-1881",
       "classic-gunma-shell-1958",
       "classic-jewel-oculus-20190417",
-      "classic-kew-glass-1848",
       "classic-linxian-gradient-19650405",
       "classic-mancheng-sleeve-1968",
       "classic-severn-casting-1779",
@@ -169,6 +169,7 @@
       "intel-iss-loop-b-load-transfer-20261221",
       "intel-kioxia-orbit-ssd-20261221",
       "intel-meta-muse-network-20261221",
+      "intel-nsw-wifi-xpt-20261221",
       "intel-nz-sh2-gorge-20261221",
       "intel-proton-lumo-translation-20261221",
       "intel-wa-video-scarborough-20261221",
@@ -525,7 +526,7 @@
         ]
       },
       "next": {
-        "total": 11,
+        "total": 13,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -533,16 +534,22 @@
           "PL": 1,
           "CA": 1,
           "CN": 1,
-          "NZ": 1
+          "NZ": 1,
+          "AU": 1
         },
         "exposed": {
           "PL": 1,
           "CA": 1,
           "CN": 1,
-          "NZ": 1
+          "NZ": 1,
+          "AU": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "nasa.gov",
+            2
+          ],
           [
             "about.fb.com",
             1
@@ -557,10 +564,6 @@
           ],
           [
             "claude.com",
-            1
-          ],
-          [
-            "journeys.nzta.govt.nz",
             1
           ]
         ]
@@ -709,9 +712,9 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 11,
         "subjects": {
-          "US": 6,
+          "US": 7,
           "CA": 1,
           "CN": 1,
           "ES": 1,
@@ -724,7 +727,7 @@
           "GB": 2
         },
         "exposed": {
-          "US": 6,
+          "US": 7,
           "ES": 2,
           "CA": 1,
           "CN": 1,
@@ -737,7 +740,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            5
+            6
           ],
           [
             "prnewswire.co.uk",
