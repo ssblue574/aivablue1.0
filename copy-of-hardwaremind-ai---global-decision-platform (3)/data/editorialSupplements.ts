@@ -119,10 +119,21 @@ export function withSupplements(runtime: EditorialRuntime, input: unknown): Edit
         const value = Object.hasOwn(items, id) ? items[id] : undefined;
         return object(value) ? value : {};
     };
+    const restoreSource = (card: RuntimeCard): RuntimeCard => {
+        if (card.kind !== 'classic' || card.sourceUrl != null) return card;
+        const item = fields(card.id).classicSource;
+        if (!object(item) || item.name !== card.name || item.source !== card.source ||
+            item.year !== card.occurredAt || !isWebLink(item.url)) return card;
+        const link = new URL(item.url);
+        if (link.port || link.search || link.hash || !['www.computerhistory.org', 'www.apple.com', 'www.nintendo.co.jp',
+            'news.microsoft.com', 'home.cern', 'www.sony.com'].includes(link.hostname)) return card;
+        return { ...card, sourceUrl: item.url };
+    };
     return {
         ...runtime,
+        classics: runtime.classics.map(restoreSource),
         cards: runtime.cards.map(card => {
-            if (card.kind === 'classic') return card;
+            if (card.kind === 'classic') return restoreSource(card);
             const info = fields(card.id);
             const chinaPrice = [info.chinaPrice, card.chinaPrice].filter(validPrice)
                 .sort((a, b) => b.checkedOn.localeCompare(a.checkedOn))[0];

@@ -9,6 +9,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { requestPublic } from './fetch-cover.mjs';
 import { beijing, publicJson, releaseUrl, tagCommit } from './open-demo.mjs';
 import { djiOffer } from './merchant-prices.mjs';
+import { merchantIdentity, merchantQuote, merchantPage } from './repair-merchants.mjs';
 import { heldIds } from './product-release.mjs';
 import { publishedDemo } from './editorial-policy.mjs';
 
@@ -16,7 +17,7 @@ const home = fileURLToPath(new URL('../',import.meta.url));
 const app = 'copy-of-hardwaremind-ai---global-decision-platform (3)/public';
 const inbox = 'refs/remotes/origin/codex/aiva-drafts';
 const idPattern = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
-const fields = new Set(['chinaPrice','purchaseLinks','video','launch','request']);
+const fields = new Set(['chinaPrice','purchaseLinks','video','launch','request','sourceUrl']);
 const commerce = new Set(['chinaPrice','purchaseLinks']);
 const today = () => new Date(Date.now()+28800000).toISOString().slice(0,10);
 const date = s => typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) &&
@@ -86,7 +87,7 @@ export function safeLink(s){
        /\.(?:test|local|localhost|internal|invalid|example|onion|home|lan|arpa)$/.test(u.hostname)||
        /\/\/|(?:^|\/)(?:redirect|out|go|login|account|checkout|cart|search|affiliate)(?:\/|$)/i.test(u.pathname))return false;
     if(/[\p{C}\\]/u.test(decodeURIComponent(s)))return false;
-    if(tankStore.test(s))return true;
+    if(tankStore.test(s)||s==='https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN')return true;
     const params=[...u.searchParams];
     return params.length<=1 && params.every(([k,v])=>/^(?:id|code|sku|variant|v|p|product_id)$/.test(k)&&/^[\w-]{1,90}$/.test(v));
   }catch{return false}
@@ -120,7 +121,7 @@ const validLink = x => text(x?.name) && existingUrl(x?.url);
 const hasCny = x => mainland(x.chinaPrice) || (x.market==='中国大陆' && mainland(x.price));
 const hasBuy = x => [...list(x.channels),...list(x.purchaseLinks)].some(validLink);
 const recorded = (x,f) => f==='chinaPrice' ? hasCny(x) : f==='purchaseLinks' ? hasBuy(x) :
-  f==='video' ? !!x.video||!!x.videoUrl : typeof x.launch==='boolean';
+  f==='sourceUrl' ? x.sourceUrl!=null : f==='video' ? !!x.video||!!x.videoUrl : typeof x.launch==='boolean';
 function inventory(runtime){
   for(const group of ['cards','articles','classics'])check(Array.isArray(runtime[group]),'运行库格式不完整 '+group);
   const rows=[],seen=new Set(),byId=new Map();
@@ -152,7 +153,7 @@ async function inspect(dir,{x,channel},extra,held){
   const isCard=product(channel)||channel==='classic';
   const zh=x.locales?.zh;
   need('source',text(x.source));
-  need('sourceUrl',existingUrl(x.sourceUrl));
+  need('sourceUrl',existingUrl(x.sourceUrl)||channel==='classic'&&!missingHistory(x,extra));
   need('occurredAt',date(x.occurredAt)||(channel==='classic'&&/^[1-9]\d{3}$/.test(x.occurredAt)));
   need('image',await localImage(dir,x));
   need('imageSourceUrl',existingUrl(x.imageSourceUrl));
@@ -494,23 +495,89 @@ async function checkWatch(d,x,day,request){
   await read('demo-zh.mp4',player+'demo-zh.mp4',/^video\/mp4\b/i,true);
 }
 
+// This list binds a vetted institution and one specific archival page to
+// the historical subject. The applicant cannot select a host, year or alias.
+const historyIndex = [
+  ["Altair 8800","MITS","1975","https://www.computerhistory.org/timeline/1975/","Altair 8800"],
+  ["Apple I","Apple","1976","https://www.computerhistory.org/timeline/1976/","Apple-1"],
+  ["Commodore 64","Commodore","1982","https://www.computerhistory.org/timeline/1982/","Commodore 64"],
+  ["CDP-101","Sony","1982","https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/2-07.html","CDP-101"],
+  ["Windows 1.0","Microsoft","1985","https://news.microsoft.com/de-de/30jahrewindows/","Windows 1.0"],
+  ["NeXT Computer","NeXT","1988","https://www.computerhistory.org/timeline/1988/","NeXT Cube"],
+  ["World Wide Web","CERN","1990","https://home.cern/science/computing/the-birth-of-the-web/short-history-web/","first Web server and browser"],
+  ["Mosaic","NCSA","1993","https://www.computerhistory.org/timeline/1993/","Mosaic"],
+  ["Palm Pilot","Palm","1996","https://www.computerhistory.org/timeline/1996/","Palm Pilot"],
+  ["Nintendo 64","Nintendo","1996","https://www.nintendo.co.jp/corporate/history/index.html","NINTENDO64"],
+  ["iMac G3","Apple","1998","https://www.computerhistory.org/timeline/1998/","Bondi Blue iMac"],
+  ["iPod","Apple","2001","https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/","iPod"],
+  ["iTunes Store","Apple","2003","https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/","iTunes® Music Store"],
+  ["Nintendo DS","Nintendo","2004","https://www.nintendo.co.jp/corporate/history/index.html","ニンテンドーDS"],
+  ["Wii","Nintendo","2006","https://www.nintendo.co.jp/corporate/history/index.html","Wii"],
+  ["App Store","Apple","2008","https://www.apple.com/newsroom/2018/07/app-store-turns-10/","App Store"],
+  ["MacBook Air","Apple","2008","https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/","MacBook® Air"],
+  ["Siri","Apple","2011","https://www.apple.com/sg/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/","Siri"],
+  ["Apple Watch","Apple","2015","https://www.apple.com/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/","Apple Watch"],
+  ["Vision Pro","Apple","2024","https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/","Apple Vision Pro"],
+];
+function historyRecord(x){
+  if(x.kind!=='classic'||x.sourceUrl!=null)return;
+  return historyIndex.find(([name,source,year])=>name===x.name&&source===x.source&&year===x.occurredAt);
+}
+function missingHistory(x,extra){
+  const binding=historyRecord(x),v=extra.classicSource;
+  return !binding||!v||v.name!==x.name||v.year!==x.occurredAt||v.source!==x.source||
+    v.url!==binding[3]||!safeLink(v.url);
+}
+function historyText(s){
+  return clean(s.replace(/&reg;|&#174;|&#x0*ae;/gi,'®').replace(/&trade;|&#8482;|&#x2122;/gi,'™'))
+    .normalize('NFKC').replace(/\s+/gu,' ').trim();
+}
+async function verifyHistory(d,x,fetchPage){
+  const row=historyRecord(x);
+  const {url,quote}=d.evidence;
+  check(row&&url===row[3]&&d.value===url&&safeLink(url),'经典卡名称、年份、署名或档案页不匹配');
+  const page=await fetchPage(url),body=historyText(page.body);
+  const q=historyText(quote);
+  check(q.includes(historyText(row[4]))&&body.includes(q),'引文需包含确切历史对象且见于原文');
+  const year=row[2];
+  if(url.startsWith('https://www.computerhistory.org/timeline/')){
+    check(url.endsWith('/'+year+'/')&&historyText(page.title).includes(year+' | Timeline of Computer History'),'博物馆年表标题或年份不符');
+  }else if(x.source==='Nintendo'){
+    const start=body.indexOf(q);
+    const years=[...body.slice(0,start).matchAll(/(\d{4})年/g)];
+    check(years.at(-1)?.[1]===year&&start-years.at(-1).index<140,'年表条目与原卡年份不一致');
+  }else{
+    const pos=body.indexOf(q);
+    check(new RegExp('(?:^|[^0-9])'+year+'(?![0-9])').test(body.slice(Math.max(0,pos-650),pos+q.length+350)),
+      '史料引文附近未见对应年份');
+  }
+}
+
 async function verify(d,x,day,fetchPage,request){
+  if(d.field==='sourceUrl')return verifyHistory(d,x,fetchPage);
   const {field:f,value:v,evidence:{url,quote}}=d;
   const u=new URL(url);
   if(commerce.has(f)){
+    const shop=merchantIdentity(x,url);
     const tank=tankStore.test(url);
     const tankName=tank&&mainlandTank(x,url);
-    check(tank?tankName:vendor(x).includes(u.hostname),'非已核准的该品牌官方商店');
+    check(shop||(tank?tankName:vendor(x).includes(u.hostname)),'非已核准的该品牌官方商店');
     const market=f==='chinaPrice'?'中国大陆':v[0].market;
-    check(Object.hasOwn(currency,market)&&(market==='中国大陆'?cnSite(u):market===x.market&&!cnSite(u)),'不能确认销售地区');
+    check((!shop||shop.market===market)&&Object.hasOwn(currency,market)&&(market==='中国大陆'?cnSite(u):market===x.market&&!cnSite(u)),'不能确认销售地区');
     if(f==='chinaPrice'){
       check(exact(v,'value','currency','sourceUrl','checkedOn')&&mainland(v)&&v.sourceUrl===url&&date(v.checkedOn)&&
         v.checkedOn<=day&&Date.parse(day)-Date.parse(v.checkedOn)<=2*86400000,'人民币报价须在三日内核实');
     }else{
       check(exact(v[0],'name','url','market')&&v[0].url===url&&
-        [x.brand,x.source,'品牌官网','官方商店',x.brand&&x.brand+' 官方商店'].filter(text).includes(v[0].name),'仅接收署名匹配的单个官方购买页');
+        (shop?shop.name===v[0].name:[x.brand,x.source,'品牌官网','官方商店',x.brand&&x.brand+' 官方商店'].filter(text).includes(v[0].name)),'仅接收署名匹配的单个官方购买页');
     }
     const page=await fetchPage(url);
+    if(shop){
+      const item=page.merchant(x);
+      check(item&&item.name===shop.name&&item.quote===quote&&
+        (f!=='chinaPrice'||item.price===v.value),'商城型号、库存、明价或选中版本不符');
+      return;
+    }
     if(tank){
       const offer=page.tank();
       check(market==='中国大陆'&&offer&&offer.model===tankName&&
@@ -603,14 +670,14 @@ function pageReader(request){
     if(!cache.has(url))cache.set(url,(async()=>{
       let r;
       // Merchant snapshots can be gzip encoded. Reuse the bounded catalogue reader.
-      try {r=await request(url,tankStore.test(url)?'feed':'page')}catch{throw Error('联网不可用，请重新核验来源')}
+      try {r=await request(url,tankStore.test(url)||merchantPage(url)?'feed':'page')}catch{throw Error('联网不可用，请重新核验来源')}
       check(r.status===200&&r.url===url&&/^text\/html\b|^application\/xhtml\+xml\b/i.test(r.headers['content-type']??''),'官方页不可读或重定向');
       check(r.bytes?.length>0&&r.bytes.length<=2097152,'官方页过大或无正文');
       const charset=(r.headers['content-type'].match(/charset\s*=\s*["']?([\w-]+)/i)??
         r.bytes.toString('latin1',0,8192).match(/<meta\b[^>]*charset\s*=\s*["']?([\w-]+)/i))?.[1]??'utf-8';
       check(/^(?:utf-?8|shift[_-]jis|windows-31j|euc-jp|gbk|gb2312|gb18030|big5|euc-kr)$/i.test(charset),'官方页编码无法核实');
       const html=new TextDecoder(charset,{fatal:true}).decode(r.bytes);
-      return {...readPage(html),tank:()=>djiOffer(url.split('?')[0],html),accessory:(x,quote,amount)=>accessoryPrice(html,x,url,quote,amount),verifyDemo:()=>demoPlayer(url,html,request)};
+      return {...readPage(html),merchant:x=>merchantQuote(x,url,html),tank:()=>djiOffer(url.split('?')[0],html),accessory:(x,quote,amount)=>accessoryPrice(html,x,url,quote,amount),verifyDemo:()=>demoPlayer(url,html,request)};
     })());
     return cache.get(url);
   };
@@ -625,7 +692,7 @@ export async function checkSupplementEvidence(d,x,day,request=requestPublic){
 // requests and ambiguous IDs. A missing field is not proof a shop sells it.
 function repairWorklist(items,byId,repairs){
   const attempts=new Set(repairs.filter(r=>r.status==='review'||r.status==='blocked')
-    .map(r=>r.id+'/'+(r.request?.field||r.field)));
+    .filter(r=>r.request?.field!=='sourceUrl').map(r=>r.id+'/'+(r.request?.field||r.field)));
   const jobs=[];
   for(const it of items){
     const matches=byId.get(it.id);
@@ -634,7 +701,9 @@ function repairWorklist(items,byId,repairs){
     for(const field of it.missing){
       if(recorded(x,field))continue;
       let route,links;
-      if(field==='video'&&x.launch===true&&safeLink(x.sourceUrl)&&date(x.occurredAt)){
+      if(field==='sourceUrl'&&it.channel==='classic'&&historyRecord(x)){
+        route='经典史料原文、年份和名称';links=[historyRecord(x)[3]];
+      }else if(field==='video'&&x.launch===true&&safeLink(x.sourceUrl)&&date(x.occurredAt)){
         const watch=watchIdentity(x);
         if(watch){route='发布原文与同版中文字幕';links=[x.sourceUrl,watch.url]}
         else if(officialSource(x,new URL(x.sourceUrl))){
@@ -642,6 +711,8 @@ function repairWorklist(items,byId,repairs){
           if(new URL(x.sourceUrl).hostname==='prtimes.jp'&&!clips.length)continue;
           route='同场演示与官方播放器';links=[x.sourceUrl,...clips];
         }
+      }else if(commerce.has(field)&&merchantPage(null,x)){
+        route='直营店选中货号、标价与库存';links=[merchantPage(null,x)];
       }else if(commerce.has(field)){
         const hosts=vendor(x);
         if(!hosts.length||!text(x.name))continue;
@@ -661,7 +732,8 @@ export async function repairCards({root=home,day=today(),write=false,request=req
   const dir=await directory(root,app),review=await directory(root,'data/review',write);
   await directory(root,'data/review/holds');
   const spec=path.join(dir,'editorial-supplements.json');
-  const {rows,byId}=inventory(await read(path.join(dir,'editorial-runtime.json')));
+  const runtime=await read(path.join(dir,'editorial-runtime.json'));
+  const {rows,byId}=inventory(runtime);
   const archive=await read(path.join(dir,'editorial-archive.json'),true);
   if(archive?.version===1)for(const r of rows){
     const {id}=r.x,p=archive.proofs?.[id],a=archive.items?.[id];
@@ -711,6 +783,12 @@ export async function repairCards({root=home,day=today(),write=false,request=req
       }else{
         check(known(f)&&(f==='purchaseLinks'||!Object.hasOwn(current,f)&&!matches.some(r=>recorded(r.x,f))),'已有值，不可覆盖');
         if(matches.length>1)check(matches.every(r=>r.x.sourceUrl===target.x.sourceUrl),'同 ID 对应多处不同来源，需人工核对');
+        if(f==='sourceUrl'){
+          check(matches.length===1&&target.channel==='classic'&&!Object.hasOwn(current,'classicSource')&&
+            [...runtime.cards,...runtime.classics].filter(c=>c.id===id).every(c=>historyRecord(c)&&
+              c.name===target.x.name&&c.occurredAt===target.x.occurredAt&&c.source===target.x.source),
+            '只能补录唯一且一致的经典档案');
+        }
         if(f==='video'||f==='purchaseLinks'){
           const url=f==='video'?v.url:v[0].url;
           const used=o=>f==='video'?(o.video?.url===url||o.videoUrl===url||
@@ -722,7 +800,9 @@ export async function repairCards({root=home,day=today(),write=false,request=req
         row.status='review';row.evidence=d.evidence;
         row.targetHash=hash(JSON.stringify(target.x));
         await verify(d,target.x,day,fetchPage,request);
-        overlay.items[id]={...current,[f]:f==='purchaseLinks'?[...list(current.purchaseLinks),...v]:v};
+        overlay.items[id]=f==='sourceUrl'?{...current,classicSource:{
+          url:v,name:target.x.name,year:target.x.occurredAt,source:target.x.source
+        }}:{...current,[f]:f==='purchaseLinks'?[...list(current.purchaseLinks),...v]:v};
         row.status='applied';row.value=v;
       }
     }catch(err){

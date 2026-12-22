@@ -401,3 +401,46 @@ test('优先表排除已补项，区分待原审和未查项，保留原始缺�
   assert.deepEqual(r.worklist.map(x=>[x.field,x.needsNewEvidence]),[['purchaseLinks',false],['chinaPrice',true]]);
   assert.equal(r.summary.missing.chinaPrice,1);
 });
+
+test('史料直补核对名称、年份和原文，经典卡两处同名时只算一次，旧请求仍待审',async t=>{
+  const card={kind:'classic',name:'iPod',id:'sample-2001',source:'Apple',sourceUrl:null,occurredAt:'2001'};
+  const url='https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/';
+  const quote='Apple® today introduced iPod™';
+  const draft={version:1,id:card.id,field:'sourceUrl',value:url,evidence:{url,quote}};
+  const request=async u=>response(u,'<p>October 23, 2001 Apple&reg; today introduced iPod&trade;</p>');
+  const f=await fixture(t,{runtime:{cards:[card],classics:[card],articles:[]}});
+  const pending={...draft,field:'request',value:{field:'sourceUrl',note:'找到原文，待复核'}};
+  await f.submit({pending});
+  const initial=await f.run({request});
+  assert.equal(initial.repairs[0].status,'review');
+  assert.ok(initial.worklist.some(r=>r.id===card.id&&r.field==='sourceUrl'&&!r.needsNewEvidence));
+  await f.submit({proof:draft});
+  const r=await f.run({request});
+  assert.equal(r.summary.repairStatus.applied,1);
+  assert.equal(r.summary.repairStatus.review,1);
+  assert.equal(r.summary.missing.sourceUrl,undefined);
+  assert.equal((await f.read(supplements)).items[card.id].classicSource.url,url);
+  assert.equal((await f.read(runtime)).classics[0].sourceUrl,null);
+  assert.deepEqual(await f.run({request:()=>assert.fail()}),r);
+  for(const change of [{name:'iPod mini'},{occurredAt:'2002'},{source:'Someone'},{sourceUrl:url},{kind:'product'}])
+    await assert.rejects(checkSupplementEvidence(draft,{...card,...change},day,request));
+  for(const body of ['October 23, 2002 '+quote,'2001 <script>'+quote+'</script>','2001 a different product'])
+    await assert.rejects(checkSupplementEvidence(draft,card,day,async u=>response(u,body)));
+  await assert.rejects(checkSupplementEvidence({...draft,value:url+'wrong'},card,day,request));
+  const g=await fixture(t,{runtime:{cards:[{...card,name:'iPod Pro'}],classics:[card],articles:[]}});
+  await g.submit({proof:draft});
+  assert.equal((await g.run({request})).summary.repairStatus.applied,0);
+});
+test('博物馆年表与官方沿革不能借用其他年份或相邻产品的型号',async()=>{
+  const verify=(name,source,year,url,quote,body)=>{
+    const d={id:'event',field:'sourceUrl',value:url,evidence:{url,quote}};
+    return checkSupplementEvidence(d,{kind:'classic',id:d.id,name,source,occurredAt:year},day,async u=>response(u,body));
+  };
+  const text='家庭用テレビゲーム機「Wii」を発売。';
+  const args=['Wii','Nintendo','2006','https://www.nintendo.co.jp/corporate/history/index.html',text];
+  await verify(...args,'2006年 '+text);
+  await assert.rejects(verify(...args,'2006年 装置 2008年 '+text));
+  const a=['Altair 8800','MITS','1975','https://www.computerhistory.org/timeline/1975/','MITS Altair 8800 kit'];
+  await verify(...a,'<title>1975 | Timeline of Computer History</title> MITS Altair 8800 kit');
+  await assert.rejects(verify(...a,'<title>1974 | Timeline of Computer History</title> MITS Altair 8800 kit'));
+});

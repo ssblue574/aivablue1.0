@@ -278,3 +278,48 @@ test('Arduino 4GB 同时验证出厂料号、微雪所选行、含税欧元价�
   await assert.rejects(run({},eur,cn,option,item+item));
   await assert.rejects(run({},eur,cn,option,item,plain.replace('34607','34608')));
 });
+
+test('RVC4 默认 AF 与其他机型、固定对焦或广角版本不可混用',async()=>{
+  const day='2026-12-20', shop='https://shop.luxonis.com/products/oak-4-d';
+  const maker='https://docs.luxonis.com/hardware/products/oak-4-d';
+  const root='https://www.waveshare.net',path='/shop/OAK-4-D.htm';
+  const sale=root+path, shelf=root+'/left_column/AI-Board-Kit.htm';
+  const row={channel:'product',name:'双目感知套件',model:'OAK 4 D',brand:'Luxonis',brandCountry:'US',
+    brandOriginUrl:'https://www.luxonis.com/terms-of-service',category:'机器人视觉',occurredAt:day,
+    sourceUrl:maker,smartSourceUrl:maker,smartFeature:'通过双目摄像头判断物体到设备的距离',
+    price:{currency:'USD',value:1049},priceSourceUrl:shop,specs:[{label:'微雪货号',value:'32731'},{label:'原厂料号',value:'OAK-4-D-AF'}],
+    chinaPrice:{currency:'CNY',value:8690,sourceUrl:shelf,checkedOn:day},
+    purchaseLinks:[{url:sale,market:'中国大陆',name:'微雪电子'},{url:shop,market:'美国',name:'Luxonis'}],verifiedSources:[maker,shop,sale,shelf]};
+  const offer={'@type':'Offer',url:shop+'?variant=46428694446303',seller:{name:'Luxonis'},sku:'OAK-4-D-AF',price:'1049.00',
+    availability:'https://schema.org/InStock',priceCurrency:'USD',itemCondition:'https://schema.org/NewCondition'};
+  const raw='<link rel="canonical" href="'+shop+'"><script type="application/ld+json">'+JSON.stringify({
+    '@type':'Product','@context':'https://schema.org',url:shop,brand:{name:'Luxonis'},name:'OAK 4 D',
+    offers:[offer,{...offer,sku:'A00585',url:shop+'?variant=48794637861087'}]})+'</script>'+
+    '<button data-option-name="RGB Camera" data-option-value="Auto Focus" data-selected="true">Auto Focus</button>'+
+    '<button class="w-full disabled:bg-gray" data-testid="add-to-cart" type="submit">Add to Cart</button>';
+  const visible='sku: OAK-4-D-AF OAK 4 D US $1049 Total: $1049 1 Add to Cart';
+  const plain='型号 OAK 4 D SKU 32731 价格参考 数量 加入购物车 立即购买 IP67 RVC 4 48TOPS 备注：默认出货为 AF 自动对焦版本，其他型号有需求可以联系销售咨询。';
+  const html='<input type="hidden" id="goods_id" value="3292">'+
+    '<a class="new-add-cart-btn" @click="add_cart">加入购物车</a><a class="new-buy-now" @click="buy_now">立即购买</a>'+
+    '<textarea id="sku-attr-data">{"attr_ids":[],"skus":[],"current":{},"current_path":""}</textarea>';
+  const line='<li><a href="'+path+'">详情</a><em>OAK 4 D</em><span class="price">¥8690</span></li>';
+  const desc='OAK 4 D RVC4 Ethernet 2.5Gbps OV9282 IMX586 Focus Auto AI';
+  const run=(patch={},a=raw,b=visible,c=plain,d=html,e=line,f=desc)=>verifyEditorial({...row,...patch},day,async u=>({
+    result:'pass',finalUrl:u,signals:u===shop?signalsFor(a,b,u):u===sale?signalsFor(d,c,u):u===shelf?signalsFor(e,'目录',u):{text:f}
+  }),{editorialPolicy:{activeFrom:day}});
+  await run();
+  for(const patch of [{brandCountry:'CN'},{model:'OAK-D-S2'},{price:{currency:'USD',value:420}},
+    {specs:row.specs.slice(0,1)},{purchaseLinks:row.purchaseLinks.slice(0,1)},
+    {brandOriginUrl:'https://www.waveshare.net/about'},{chinaPrice:{...row.chinaPrice,value:1599}}])
+    await assert.rejects(run(patch));
+  for(const bad of [raw.replace('InStock','OutOfStock'),raw.replace('1049.00','299.00'),raw.replace('USD','CNY'),
+    raw.replace('OAK-4-D-AF','A00585'),raw.replace('data-selected="true"','data-selected="false"'),
+    raw.replace('type="submit"','type="submit" disabled'),raw+raw])await assert.rejects(run({},bad));
+  for(const bad of [visible.replace('Total: $1049','Total: $349'),visible.replace('OAK-4-D-AF','A00585')])
+    await assert.rejects(run({},raw,bad));
+  for(const bad of [plain.replace('AF','FF'),plain.replace('默认出货','历史版本'),plain.replace('32731','27828'),
+    plain.replace('IP67','IP68'),plain+' 缺货'])await assert.rejects(run({},raw,visible,bad));
+  await assert.rejects(run({},raw,visible,plain,html.replace('3292','2511')));
+  await assert.rejects(run({},raw,visible,plain,html,line+line));
+  await assert.rejects(run({},raw,visible,plain,html,line,desc.replace('RVC4','RVC2')));
+});

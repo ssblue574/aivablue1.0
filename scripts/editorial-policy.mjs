@@ -88,7 +88,7 @@ export function sellerVerified(x,official,listing){
 }
 export function productHtml(url,html) {
   // The shop's first <article> is a help panel, not the main product.
-  if(String(url)===oakShop)return html.replace(/<\/?article\b[^>]*>/ig,' ');
+  if(oakStores.has(String(url)))return html.replace(/<\/?article\b[^>]*>/ig,' ');
   const panels=productPanels(url,html);
   if(panels)return '<main>'+panels.replace(/<\/?article\b[^>]*>/ig,' ')+'</main>';
   if(!pageProduct(url,html)) return html;
@@ -326,18 +326,26 @@ function boardMatch(x,manufacturer,quote,sale,link){
 const oakShop='https://shop.luxonis.com/products/oak-d-s2-poe';
 const oakDocs='https://docs.luxonis.com/hardware/products/oak-d-s2-poe';
 const oakSale=waveStore+'/shop/OAK-D-S2-POE.htm';
-function oakOffer(html,plain){
+const oak4Shop='https://shop.luxonis.com/products/oak-4-d';
+const oak4Docs='https://docs.luxonis.com/hardware/products/oak-4-d';
+const oak4Sale=waveStore+'/shop/OAK-4-D.htm';
+const oakStores=new Map([
+  [oakShop,{label:'OAK-D S2 PoE',sku:'A00576',variant:'43146876551391',focus:'Auto-Focus',model:'OAK-D-S2-POE',docs:oakDocs}],
+  [oak4Shop,{label:'OAK 4 D',sku:'OAK-4-D-AF',variant:'46428694446303',focus:'Auto Focus',model:'OAK 4 D',docs:oak4Docs}],
+]);
+function oakOffer(html,plain,store){
+  const item=oakStores.get(store);
   const raw=html.replace(/<!--[\s\S]*?-->|<(template|noscript|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
   const scripts=[...raw.matchAll(/<script\b[^>]{0,500}\stype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if(scripts.length!==1||scripts[0][1].length>65536)return;
   let p;
   try{p=JSON.parse(scripts[0][1])}catch{return}
-  if(p?.['@context']!=='https://schema.org'||p['@type']!=='Product'||p.name!=='OAK-D S2 PoE'||
-    p.brand?.name!=='Luxonis'||p.url!==oakShop||!Array.isArray(p.offers))return;
-  const chosen=p.offers.filter(o=>o?.sku==='A00576');
+  if(p?.['@context']!=='https://schema.org'||p['@type']!=='Product'||p.name!==item.label||
+    p.brand?.name!=='Luxonis'||p.url!==store||!Array.isArray(p.offers))return;
+  const chosen=p.offers.filter(o=>o?.sku===item.sku);
   if(chosen.length!==1)return;
   const o=chosen[0];
-  if(o['@type']!=='Offer'||o.url!==oakShop+'?variant=43146876551391'||o.seller?.name!=='Luxonis'||
+  if(o['@type']!=='Offer'||o.url!==store+'?variant='+item.variant||o.seller?.name!=='Luxonis'||
     o.priceCurrency!=='USD'||!/^[1-9]\d{0,5}\.00$/.test(o.price)||o.availability!=='https://schema.org/InStock'||
     o.itemCondition!=='https://schema.org/NewCondition'||o.priceValidUntil!=null)return;
   const visible=raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ');
@@ -345,30 +353,33 @@ function oakOffer(html,plain){
   const active=[...visible.matchAll(/<button\b([^>]{1,1250})>\s*([^<]{0,48})\s*<\/button>/gi)]
     .filter(([,a])=>!/(?:\s(?:disabled|hidden)(?=\s|=|$)|\saria-(?:hidden|disabled)\s*=\s*["']?true|\sstyle\s*=|\bclass=["'][^"']*\s(?:hidden|invisible)(?=\s|["']))/i.test(a));
   const selected=active.filter(([,a])=>a.includes('data-option-name="RGB Camera"')&&a.includes('data-selected="true"'));
-  if(canonical.length!==1||!canonical[0][0].includes(' href="'+oakShop+'"')||selected.length!==1||
-    !selected[0][1].includes('data-option-value="Auto-Focus"')||selected[0][2]!=='Auto-Focus'||
+  if(canonical.length!==1||!canonical[0][0].includes(' href="'+store+'"')||selected.length!==1||
+    !selected[0][1].includes('data-option-value="'+item.focus+'"')||selected[0][2]!==item.focus||
     !active.some(([,a,t])=>a.includes('data-testid="add-to-cart"')&&a.includes('type="submit"')&&t==='Add to Cart'))return;
   const amount=Number(o.price);
-  if((plain.match(/\bsku:/gi)||[]).length!==1||!plain.includes('sku: A00576 OAK-D S2 PoE US $'+amount+' ')||
+  if((plain.match(/\bsku:/gi)||[]).length!==1||!plain.includes('sku: '+item.sku+' '+item.label+' US $'+amount+' ')||
     !plain.includes('Total: $'+amount+' 1 Add to Cart')||/sold out|pre-order|out of stock|notify me/i.test(plain.split('You may also like')[0]))return;
   return {model:p.name,sku:o.sku,value:amount};
 }
 const makers=[
-  {name:'Luxonis',country:'US',site:'luxonis.com',product:/^OAK-D-S2-POE$/},
+  {name:'Luxonis',country:'US',site:'luxonis.com',product:/^(?:OAK-D-S2-POE|OAK 4 D)$/},
   {name:'NVIDIA',country:'US',site:'nvidia.com',product:/^Jetson [A-Z0-9 ]{2,52} Developer Kit$/i},
   {name:'Raspberry Pi',country:'GB',site:'raspberrypi.com',product:/^Raspberry Pi AI HAT\+ (?:2|\((?:13|26)T\))$/i}
 ];
 function resaleData(url,html,text){
   // This legacy reseller template omits a brand field. Only the unique
   // single-SKU path with an explicit current AF shipping note qualifies.
-  const oak=url===oakSale;
+  const oak4=url===oak4Sale,oak=url===oakSale;
+  if(oak4&&(!/默认出货为 AF 自动对焦版本，其他型号有需求可以联系销售咨询/.test(text)||
+    (text.match(/默认出货/g)||[]).length!==1||!text.includes('RVC 4')||!text.includes('IP67')||
+    !text.includes('48TOPS')||/品牌|售罄|缺货|暂停销售/.test(text)))return {};
   if(oak&&(!/AF[:：]\s*8cm\s*~\s*∞\s*[（(]当前发货版本[)）]\s*FF[:：]\s*50cm/.test(text)||
     !/IMX378\s+OV9282/.test(text)||!/\bIP65/.test(text)||!text.includes('802.3af')||
     (text.match(/当前发货版本/g)||[]).length!==1||/品牌|已售罄|缺货|暂停销售/.test(text)))return {};
-  const rows=oak?[...text.matchAll(/型号\s*(OAK-D-S2-POE)\s*SKU\s*(27827)(?=\s*价格参考)/g)]:
+  const rows=oak4?[...text.matchAll(/型号\s*(OAK 4 D)\s*SKU\s*(32731)(?=\s*价格参考)/g)]:oak?[...text.matchAll(/型号\s*(OAK-D-S2-POE)\s*SKU\s*(27827)(?=\s*价格参考)/g)]:
     [...text.matchAll(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌\s*(NVIDIA|Raspberry Pi)(?=\s|$)/ig)];
   if(rows.length!==1)return {};
-  const [,model,sku,brand=oak?'Luxonis':'']=rows[0];
+  const [,model,sku,brand=oak||oak4?'Luxonis':'']=rows[0];
   if(!makers.some(m=>m.name===brand&&m.product.test(model)))return {};
   const visible=html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
   const state=[...visible.matchAll(/<textarea\b[^>]*\bid=["']sku-attr-data["'][^>]*>([^<]{1,65536})<\/textarea>/gi)];
@@ -382,7 +393,7 @@ function resaleData(url,html,text){
   try{
     const d=JSON.parse(state[0][1]),path=new URL(url).pathname;
     if(!Array.isArray(d.attr_ids)||!Array.isArray(d.skus)||!d.current||Array.isArray(d.current)||typeof d.current!=='object')return {};
-    if(oak&&(d.attr_ids.length||goods[0][1]!=='2489'||(text.match(/型号\s*[a-z0-9 ._()+-]{2,96}?\s*SKU/ig)||[]).length!==1))return {};
+    if((oak||oak4)&&(d.attr_ids.length||goods[0][1]!==(oak?'2489':'3292')||(text.match(/型号\s*[a-z0-9 ._()+-]{2,96}?\s*SKU/ig)||[]).length!==1))return {};
     if(d.attr_ids.length){
       const current=d.skus.filter(r=>r.path_url===path);
       if(d.current_path!==path||current.length!==1||current[0].sku_status_key!=='normal'||
@@ -402,11 +413,12 @@ function resaleData(url,html,text){
 // The Pi board instead has one dedicated product page and a prose offer.
 // Bind the latter to the exact board, processor, memory and sole dollar amount before related products.
 function officialDollarOffer(x,original){
-  if(normalize(x.brand)==='luxonis')return x.priceSourceUrl===oakShop&&x.sourceUrl===oakDocs&&
+  const item=oakStores.get(x.priceSourceUrl);
+  if(normalize(x.brand)==='luxonis')return !!item&&x.sourceUrl===item.docs&&
     x.brandOriginUrl==='https://www.luxonis.com/terms-of-service'&&x.chinaPrice.sourceUrl===aiShelf&&
-    original.oak?.value===x.price.value&&original.oak.sku==='A00576'&&x.model==='OAK-D-S2-POE'&&
-    x.purchaseLinks.some(l=>l.url===oakShop&&l.market==='美国')&&
-    x.specs?.filter(s=>s.label==='原厂料号').length===1&&x.specs.some(s=>s.label==='原厂料号'&&s.value==='A00576');
+    original.oak?.value===x.price.value&&original.oak.sku===item.sku&&x.model===item.model&&
+    x.purchaseLinks.some(l=>l.url===x.priceSourceUrl&&l.market==='美国')&&
+    x.specs?.filter(s=>s.label==='原厂料号').length===1&&x.specs.some(s=>s.label==='原厂料号'&&s.value===item.sku);
   if(normalize(x.brand)==='raspberry pi'&&normalize(x.model)==='raspberry pi ai hat+ 2'){
     const text=normalize(original.text).split(/\brelated products\b/,1)[0];
     if(x.sourceUrl!=='https://www.raspberrypi.com/products/ai-hat-plus-2/'||x.priceSourceUrl!==x.sourceUrl||
@@ -425,6 +437,10 @@ function listedResale(x,link,sale,listing,manufacturer){
   const maker=makers.find(m=>m.name===row.brand&&normalize(m.name)===normalize(x.brand)&&m.country===x.brandCountry);
   if(row.brand==='Luxonis'){
     const doc=manufacturer.text;
+    if(row.url===oak4Sale)return !!maker&&x.sourceUrl===oak4Docs&&x.priceSourceUrl===oak4Shop&&
+      doc.includes('OAK 4 D')&&doc.includes('RVC4')&&doc.includes('Ethernet 2.5Gbps')&&
+      doc.includes('OV9282')&&doc.includes('IMX586')&&doc.includes('Focus Auto')&&
+      matchesListing(x,link,listing,row);
     return !!maker&&x.sourceUrl===oakDocs&&x.priceSourceUrl===oakShop&&link.url===oakSale&&
       doc.includes('OAK-D S2 PoE')&&doc.includes('RVC2')&&doc.includes('Ethernet 1Gbps')&&
       doc.includes('OV9282')&&doc.includes('IMX378')&&doc.includes('Focus Auto')&&
@@ -461,7 +477,7 @@ function catalogueData(url,html,text) {
     return {catalogue,catalogueUrl:url};
   }
   if(!waveShop.test(url))return {};
-  if(url===oakSale)return resaleData(url,html,text);
+  if(url===oakSale||url===oak4Sale)return resaleData(url,html,text);
   if(/品牌\s*(?:NVIDIA|Raspberry Pi)(?=\s|$)/i.test(text))return resaleData(url,html,text);
   const fields=url===unoWave?text.match(/型号\s*(Arduino UNO Q 04032)\s*SKU\s*(34607)\s*品牌\s*Arduino\b/):
     text.match(/型号\s*([a-z0-9 ._()+-]{2,96}?)\s*SKU\s*(\d{3,9})\s*品牌\s*Waveshare\b/i);
@@ -553,7 +569,7 @@ export function signalsFor(html, plain, url) {
   const storeAlias=manufacturerButton(url,html);
   const demoTitle=/<title\b[^>]*>[^<]{0,150}(?:公開デモ|操作デモ|体験デモ)[^<]{0,100}<\/title>/i.test(html);
   const board=boardOffer(String(url),html,plain);
-  return { text:plain, ...(board?{board}:{}), ...(String(url)===oakShop?{oak:oakOffer(html,plain)}:{}), player:publicPlayer(html,url)??player, links, ...(clips.length?{clips}:{}), ...(storeAlias?{storeAlias}:{}),
+  return { text:plain, ...(board?{board}:{}), ...(oakStores.has(String(url))?{oak:oakOffer(html,plain,String(url))}:{}), player:publicPlayer(html,url)??player, links, ...(clips.length?{clips}:{}), ...(storeAlias?{storeAlias}:{}),
     ...(demoTitle?{demoTitle:true}:{}),
     ...(dfListing(url)?{dfOffer:dfAvailability(html)}:{}),
     ...catalogueData(String(url),html,plain) };
