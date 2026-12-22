@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-23",
   "summary": {
-    "total": 838,
-    "uniqueIds": 818,
-    "withGaps": 344,
+    "total": 839,
+    "uniqueIds": 819,
+    "withGaps": 345,
     "withCoreGaps": 295,
     "missing": {
       "imageLicenseUrl": 287,
@@ -24,7 +24,7 @@
       "price": 115,
       "category": 43,
       "source": 40,
-      "video": 36,
+      "video": 37,
       "content": 28,
       "occurredAt": 24,
       "founded": 11,
@@ -98,6 +98,17 @@
         "sourceUrl": 40
       }
     },
+    "flash": {
+      "total": 60,
+      "withGaps": 42,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 37,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "startup": {
       "total": 155,
       "withGaps": 13,
@@ -113,17 +124,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "flash": {
-      "total": 59,
-      "withGaps": 41,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 36,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "intel": {
@@ -4640,6 +4640,14 @@
         "priceSourceUrl",
         "chinaPrice",
         "purchaseLinks"
+      ]
+    },
+    {
+      "id": "flash-kronika-shared-timeline-20261222",
+      "channel": "flash",
+      "title": "Kronika 公开演示离线排查数据库卡顿，切换视图时保留同一时间点",
+      "missing": [
+        "video"
       ]
     },
     {
