@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 0,
       "stalled": 0,
       "visible": 2,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 24,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 1,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 3,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -188,8 +188,8 @@
   "publication": {
     "nextCheck": "2026-12-23T09:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 2,
+    "needed": 8,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -197,8 +197,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 47,
-  "totalAdmitted": 33,
+  "uniqueAdmitted": 49,
+  "totalAdmitted": 34,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -211,7 +211,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 12
     },
@@ -230,18 +230,18 @@
     "since": "2026-12-16",
     "through": "2026-12-22",
     "today": {
-      "china": 1,
+      "china": 2,
       "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.5
+      "shareKnown": 0.6666666666666666
     },
     "lastSevenDays": {
-      "china": 2,
+      "china": 3,
       "overseas": 6,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.25
+      "shareKnown": 0.3333333333333333
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": false,
@@ -259,7 +259,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 3,
+        "china": 2,
         "overseas": 5
       },
       "met": false
@@ -312,7 +312,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 338,
+    "withGaps": 339,
     "core": 295,
     "applied": 19,
     "review": 163,
@@ -322,67 +322,68 @@
   "regions": {
     "product": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {
-          "US": 1,
-          "CN": 1
+          "CN": 2,
+          "US": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "US": 1,
-          "CN": 1
+          "CN": 2,
+          "US": 1
         },
         "sources": {},
         "exposed": {
-          "US": 1,
-          "CN": 1
+          "CN": 2,
+          "US": 1
         },
         "concentrated": [],
         "topSources": [
           [
-            "docs.luxonis.com",
-            1
+            "waveshare.net",
+            2
           ],
           [
-            "waveshare.net",
+            "docs.luxonis.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 8,
+        "total": 9,
         "subjects": {
+          "CN": 3,
           "US": 5,
-          "CN": 2,
           "IT": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "US": 4,
-          "CN": 3
+          "CN": 4,
+          "US": 4
         },
         "sources": {
           "CN": 1
         },
         "exposed": {
+          "CN": 4,
           "US": 5,
-          "CN": 3,
           "IT": 1
         },
         "concentrated": [
+          "CN",
           "US"
         ],
         "topSources": [
+          [
+            "waveshare.net",
+            3
+          ],
           [
             "docs.luxonis.com",
             2
           ],
           [
             "nvidia.com",
-            2
-          ],
-          [
-            "waveshare.net",
             2
           ],
           [
@@ -749,7 +750,7 @@
     }
   },
   "flash": {
-    "admitted": 1,
+    "admitted": 2,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -801,6 +802,7 @@
     "classic-sanyo-nose-19970322",
     "classic-suizhou-pitch-1978",
     "classic-xinyi-pendulum-20041231",
+    "flash-flyle-ai-call-handoff-20261221",
     "flash-wdmtg-codex-loop-comparison-20261221",
     "intel-alxa-haoning-grid-20261219",
     "intel-brazil-corvo-branco-pavement-20261220",
@@ -829,7 +831,8 @@
     "startup-stepsecurity-elephant-20261118",
     "startup-tristar-film-inspection-20261112",
     "startup-xebo-egf-feedback-20261126",
-    "waveshare-esp32-s3-rlcd-42-33298-cn"
+    "waveshare-esp32-s3-rlcd-42-33298-cn",
+    "waveshare-esp32-s3-touch-amoled-216-33969-cn"
   ],
   "liveIds": [
     "classic-ames-lastsignal-20030123",
@@ -880,7 +883,10 @@
     "startup-xebo-egf-feedback-20261126",
     "waveshare-esp32-s3-rlcd-42-33298-cn"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "flash-flyle-ai-call-handoff-20261221",
+    "waveshare-esp32-s3-touch-amoled-216-33969-cn"
+  ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
