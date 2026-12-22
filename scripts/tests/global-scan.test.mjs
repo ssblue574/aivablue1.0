@@ -22,14 +22,16 @@ test('跨栏排除与收稿冲突的主来源，不剔除仅共享参考资料�
   await put('data/inbox/reports/ignored.json',make(7));
   await put('data/queue/reserve/2026-12-01/broken.json',{id:'other',sourceUrl:'not a URL'});
   const linked='https://www.waveshare.net/shop/Sample.htm',directory='https://www.waveshare.net/left_column/AI-Board-Kit.htm';
+  const release='https://github.com/luxonis/depthai-core/releases/tag/v3.13.0';
   await put('data/inbox/done/2026-12-01/old-product.json',{...make(1),kind:'product',
-    purchaseLinks:[{url:linked},{url:directory}],verifiedSources:[base+7],chinaPrice:{sourceUrl:directory}});
+    purchaseLinks:[{url:linked},{url:directory}],verifiedSources:[base+7,release+'#new','https://github.com/luxonis/depthai-core'],chinaPrice:{sourceUrl:directory}});
   const supplemental='https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN';
   await put('copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-supplements.json',
     {version:1,items:{'entry-1':{purchaseLinks:[{url:supplemental}]}}});
   const shops=new Set();
   const primary=await claimedSources(root,shops);
-  assert.deepEqual([...shops].sort(),[base+1,linked,supplemental].sort());
+  assert.deepEqual([...shops].sort(),[base+1,linked,supplemental,release].sort());
+  assert.deepEqual(unclaimedRows([{url:release}],primary),[{url:release}]);
   assert.deepEqual(unclaimedRows([{url:linked}],primary),[{url:linked}]);
   assert.equal(primary.size,6);
   const rows=Array.from({length:8},(_,i)=>({lanes:['intel','flash'],url:base+(i+1)+'/?utm_source=rss'}));

@@ -383,6 +383,14 @@ export async function claimedSources(base=root,productLinks=new Set()){
     // Never treat a shared catalogue or supporting reference as a primary.
     if(x?.kind==='product'||x?.channel==='product'||x?.kind==='catalog'){
       if(typeof x.sourceUrl==='string'&&x.sourceUrl.startsWith('https://'))productLinks.add(x.sourceUrl);
+      // A release already cited by a product should not generate another
+      // hardware assignment for the same SDK on a second board. Leave
+      // general references and every other tag available for research.
+      if(Array.isArray(x.verifiedSources))for(const ref of x.verifiedSources){
+        if(typeof ref!=='string')continue;
+        const event=ref.match(/^(https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/tag\/v?\d[\w.-]{0,64})\/?(?:[?#].*)?$/);
+        if(event)productLinks.add(event[1]);
+      }
       for(const key of ['purchaseLinks','channels'])if(Array.isArray(x[key]))for(const link of x[key]){
         const u=link?.url;
         if(typeof u==='string'&&/^https:\/\/[^/]+\/[^?#\s]+/.test(u)&&u.length<=2048&&!waveCatalogue(u))productLinks.add(u);
