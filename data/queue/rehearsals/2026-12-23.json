@@ -11,7 +11,7 @@
     },
     "startup": {
       "eligible": 11,
-      "passed": 11
+      "passed": 10
     },
     "flash": {
       "eligible": 0,
@@ -59,6 +59,13 @@
   },
   "failed": [
     {
+      "id": "startup-korben-fleet-seed-20261126",
+      "channel": "startup",
+      "file": "2026-12-23-startup-korben-fleet-seed-20261126.json",
+      "passed": false,
+      "reason": "startup-korben-fleet-seed-20261126 A 来源只有 1 条可读（需 2 条）；不合格：https://www.korbenforpeople.com/assets/presse/cp/2026-11-26-korben-levee-de-fonds-en.pdf → unreadable（PDF 需单独核阅许可条款）；https://www.lejournaldesentreprises.com/article/lexpert-parisien-de-la-robotique-korben-installe-sa-r-d-perpignan-2121722 → too-short；https://www.korbenforpeople.com/ → too-short"
+    },
+    {
       "id": "intel-mit-lithium-ammonia-20261221",
       "channel": "intel",
       "file": "2026-12-23-intel-mit-lithium-ammonia-20261221.json",
@@ -82,7 +89,6 @@
     "startup-kepler-orbital-relay-20261130",
     "classic-linxian-gradient-19650405",
     "intel-claude-3d-builds-20261221",
-    "startup-korben-fleet-seed-20261126",
     "classic-severn-casting-1779",
     "intel-dragon-harmony-relocation-20261221",
     "startup-robotera-hangzhou-m7-induction-20261125",
@@ -101,7 +107,7 @@
     "intel-proton-lumo-translation-20261221",
     "startup-visionx-aegis-tracex-20261117"
   ],
-  "evidenceVersion": "be58db0577cccfdedd6fccb99952e21fa68741496e1c05290e34f06bb1cf83fc",
-  "checkedAt": "2026-12-22T05:01:04.549Z",
-  "run": "50976586962"
+  "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
+  "checkedAt": "2026-12-22T07:57:09.883Z",
+  "run": "51004768774"
 }
