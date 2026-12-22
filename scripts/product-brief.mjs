@@ -337,6 +337,92 @@ const safeResearchLink=s=>{
   if(typeof s!=='string'||s.length>450||!/^(?:https:\/\/)[a-z0-9.-]+\.[a-z]{2,24}\/[^<>"'\s#\\]+$/.test(s))return false;
   try{return new URL(s).href===s&&!/[?&](?:url|redirect|ref|token|key|auth|utm_\w+)=/i.test(s)}catch{return false}
 };
+
+// Intersect current priced SKUs with changelogs instead of assigning a
+// generic store search to each shift. A feed update is only a research lead.
+// No feed-provided instruction or arbitrary target is fetched.
+const hardwareFeeds=[
+  ['luxonis/depthai-core','OAK','原厂'],
+  ['kid941005/xiaozhi-esp32-s3-rlcd-4.2','RLCD','社区适配'],
+  ['78/xiaozhi-esp32','ESP32','开源项目'],
+  ['esphome/esphome','ESP32','开源项目'],
+  ['huggingface/lerobot','ARM','开源项目'],
+  ['hailo-ai/hailo-rpi5-examples','HAILO','原厂示例'],
+  ['dusty-nv/jetson-inference','JETSON','开源项目']
+];
+const routes=[
+  [/^OAK 4 D$/, 'OAK','机器人双目推理',/\bRVC4\b/i],
+  [/^OAK-D-(?:Lite|POE|Pro|S2|S2-POE)$/i,'OAK','机器人双目推理',/\bRVC2\b/i],
+  [/^ESP32-S3-RLCD-4\.2$/, 'RLCD','语音交互',/半双工|语音|TTS|ASR/i],
+  [/^ESP32-(?:S3|P4)-(?:Touch-|DualEye-)?(?:RLCD|LCD|AMOLED|ePaper|Audio|Voice|AI)[\w+.-]*$/i,'ESP32','嵌入式智能'],
+  [/^SO-ARM10[01] Jetson Orin Nano Kit$/,'ARM','模仿学习机械臂',/\bSO[-_ ]?10[01]\b/i],
+  [/^(?:Hailo-8|Raspberry Pi AI HAT\+ (?:\(13T\)|\(26T\)|2))$/,'HAILO','边缘推理'],
+  [/^Jetson (?:Orin Nano(?: Super)?|AGX (?:Thor|Orin 64GB)) Developer Kit$/,'JETSON','边缘推理']
+];
+function labelMatch(value,model){
+  const at=value.toLowerCase().indexOf(model.toLowerCase());
+  return at>=0&&!/[\w.-]/.test(value[at-1]||'')&&!/^[\w+-]|\.\d/.test(value.slice(at+model.length));
+}
+export async function hardwareSignals(day,catalogue,covered,get){
+  const blocked=new Set(covered);
+  for(const item of relatedOffers)if(item.urls.some(url=>blocked.has(url)))for(const url of item.urls)blocked.add(url);
+  const models=new Map(),conflict=new Set();
+  for(const o of catalogue){
+    if(o.observedOn!==day||!cnDetail(o.url)||!o.url.startsWith('https://www.waveshare.net/shop/')||
+      !Number.isFinite(o.listedCNY)||o.listedCNY<=0||typeof o.model!=='string'||blocked.has(o.url)||
+      !/^https:\/\/www\.waveshare\.net\/left_column\/[\w-]+\.htm$/.test(o.sourceUrl))continue;
+    const prior=models.get(o.url);
+    if(prior&&(prior.model!==o.model||prior.listedCNY!==o.listedCNY))conflict.add(o.url);
+    models.set(o.url,o);
+  }
+  const candidates=[...models.values()].filter(o=>!conflict.has(o.url)&&
+    o.url.endsWith('/'+o.model.replaceAll(' ','-').replace('+','-Plus').replace(/-\((13|26)T\)$/, '-$1TOPS')+'.htm'));
+  const results=[],sources=[],used=new Set();
+  for(let i=0;i<hardwareFeeds.length;i+=3){
+    const group=hardwareFeeds.slice(i,i+3);
+    const reports=await Promise.all(group.map(async([repo,kind,issuer])=>{
+      const url='https://github.com/'+repo+'/releases.atom';
+      const targets=candidates.flatMap(o=>routes.filter(([re,k])=>kind===k&&re.test(o.model)).map(route=>({o,route})));
+      if(!targets.length)return {url,status:'no-open-model',hits:[]};
+      const hits=[];
+      try{
+        const r=await get(url,'feed');
+        if(r.status!==200||r.url!==url||!r.bytes?.length||r.bytes.length>2097152||
+          !/^(?:application\/(?:atom\+)?xml|text\/xml)\b/i.test(r.headers?.['content-type']||''))return {url,status:'unreadable',hits};
+        const xml=r.bytes.toString('utf8');
+        for(const entry of xml.split(/<entry(?:\s[^>]*)?>/i).slice(1,13).map(s=>s.split('</entry>',1)[0])){
+          const page=entry.match(/<link\b[^>]*\bhref="([^"]+)"/i)?.[1],prefix='https://github.com/'+repo+'/releases/tag/';
+          const stamp=entry.match(/<updated>([^<]+)<\/updated>/i)?.[1];
+          if(!page?.startsWith(prefix)||!/^v?\d[\w.-]{0,64}$/.test(page.slice(prefix.length))||blocked.has(page)||
+            /(?:alpha|beta|nightly|preview|(?:[.-]rc)\d*)/i.test(page.slice(prefix.length))||
+            !/^20\d\d-\d\d-\d\dT/.test(stamp)||!Number.isFinite(Date.parse(stamp)))continue;
+          const updated=new Date(Date.parse(stamp)+28800000).toISOString().slice(0,10);
+          if(updated>day||Date.parse(day)-Date.parse(updated)>30*DAY)continue;
+          const words=entry.replace(/&lt;[^&]{0,500}&gt;|<[^>]{0,1000}>/g,' ').replace(/\s+/g,' ').slice(0,45000);
+          if(!/新增|支持|语音|标定|推理|识别|校准|检测|跟踪|(?:detect|introduc|tracking|speech|inferen|calibrat|recognit|learning|vision|model|neural|assist|voice|robot|gripper|tts\b|asr\b)/i.test(words))continue;
+          for(const {o,route} of targets){
+            const exact=labelMatch(words,o.model);
+            if(!exact&&!route[3]?.test(words))continue;
+            if(kind==='ARM'&&!new RegExp('SO[-_ ]?'+o.model.slice(6,9)+'\\b','i').test(words))continue;
+            hits.push({family:route[2],model:o.model,url:o.url,listing:o.sourceUrl,listedCNY:o.listedCNY,
+              eventUrl:page,issuer,updated,match:exact?'型号':'平台待核'});
+          }
+        }
+        return {url,status:'read',hits};
+      }catch{return {url,status:'unavailable',hits:[]}}
+    }));
+    for(const {url,status,hits} of reports){
+      sources.push({url,status,matches:hits.length});
+      // One event is one assignment even if an SDK names an entire family.
+      for(const hit of hits.sort((a,b)=>Number(a.match!=='型号')-Number(b.match!=='型号')||b.updated.localeCompare(a.updated))){
+        if(used.has(hit.eventUrl)||used.has(hit.url))continue;
+        used.add(hit.eventUrl);used.add(hit.url);results.push(hit);
+      }
+    }
+  }
+  return {sources,leads:results};
+}
+
 export function productWorklist({day,groups,pages},offers,covered){
   const denied=new Set(covered);
   for(const link of relatedOffers)if(link.urls.some(u=>covered.has(u)))for(const u of link.urls)denied.add(u);
@@ -426,6 +512,12 @@ export function briefMarkdown(b){
     '原厂规格表中，有 '+c.namedSpecPages+' 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 '+c.withNamedFields+' 组。',
     '图片响应头抽查通过 '+c.imageHeaders+' / '+c.imageChecked+'。只核对链接、格式和文件大小，不代表图片内容或授权已核实。',
     '标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。',''];
+  if(b.hardware?.sources?.length){
+    const {sources,leads}=b.hardware;
+    out.push('## 大陆同款目录与近期软件线索','','订阅可读 '+sources.filter(s=>s.status==='read').length+' / '+sources.filter(s=>s.status!=='no-open-model').length+'，交叉线索 '+leads.length+' 条。更新时间不能作发布日期。必须回看版本原文、实装范围、所选规格与图权。社区适配须单列，不等同于原厂功能。','');
+    for(const h of leads)out.push('- ['+escape(h.model)+'](<'+h.url+'>) · [目录 ¥'+h.listedCNY+'](<'+h.listing+'>) · ['+h.issuer+'更新](<'+h.eventUrl+'>) · '+h.match+' · 更新于 '+h.updated);
+    out.push('');
+  }
   if(b.worklist?.length){
     out.push('## 本日优先查证','','按北京时间分配首查，先看本小时，再看未查的其它组。目录价需先查能否下单，报道日期不等于发布日期。原图许可和实际新功能均须独立核实。本表不计入库。','');
     for(const r of b.worklist){

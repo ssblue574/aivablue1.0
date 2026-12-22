@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {productBrief,productWorklist,observedOffers,groupProducts,productEvent,briefMarkdown} from '../product-brief.mjs';
+import {hardwareSignals,productBrief,productWorklist,observedOffers,groupProducts,productEvent,briefMarkdown} from '../product-brief.mjs';
 import {nativeFields,productTarget,supplement,providerKeys} from '../product-pages.mjs';
 
 const day='2026-12-16';
@@ -805,4 +805,35 @@ test('跨轮次核过的官方报价可回查，跨日、失效、跨区及已�
   assert.deepEqual(jobs.map(x=>x.family),['智能收音','骑行与户外装备']);
   assert.ok(jobs.every(x=>x.checkedAt===a.at&&x.stock&&!x.reportDate));
   assert.deepEqual(productWorklist(brief,offers,new Set([url,edge])),[]);
+});
+
+test('大陆当天型号交叉技术发布，普通屏幕、错版本、陈旧报价、旧稿和非发布链接不进入线索',async()=>{
+  const offer=model=>({model,observedOn:day,listedCNY:200,
+    sourceUrl:'https://www.waveshare.net/left_column/AI-Board-Kit.htm',
+    url:'https://www.waveshare.net/shop/'+model.replaceAll(' ','-')+'.htm'});
+  const oak=offer('OAK 4 D'),board=offer('ESP32-S3-RLCD-4.2');
+  const uri='https://github.com/luxonis/depthai-core/releases/tag/v3.13.0';
+  const probe=async (offers=[oak],message='New RVC4 dynamic calibration',tag=uri,skip=[],stamp='2026-12-15T17:00:00Z')=>
+    hardwareSignals(day,offers,new Set(skip),async url=>({
+      headers:{'content-type':'application/atom+xml'},url,status:200,
+      bytes:Buffer.from('<feed><entry><link href="'+tag+'"/><updated>'+stamp+'</updated><title>'+message+'</title></entry></feed>')
+    }));
+  const s=await probe();
+  assert.equal(s.leads.length,1);
+  assert.equal(s.leads[0].updated,day);
+  assert.equal(s.leads[0].match,'平台待核');
+  assert.equal(s.leads[0].stock,undefined);
+  const esp=await probe([board],'新增半双工，ESP32-S3-RLCD-4.2','https://github.com/kid941005/xiaozhi-esp32-s3-rlcd-4.2/releases/tag/v2.7.7');
+  assert.equal(esp.leads[0].match,'型号');
+  assert.equal(esp.leads[0].issuer,'社区适配');
+  for(const pending of [
+    probe([offer('LCD-1.54')]),probe([oak,{...oak,listedCNY:199}]),probe([{...oak,observedOn:'2026-12-15'}]),
+    probe([oak],'RVC2 dynamic calibration'),probe([oak],'RVC4 changelog'),probe([oak],undefined,uri+'-beta'),
+    probe([oak],undefined,uri.replace('github.com','github.com.evil.invalid')),probe([oak],undefined,uri,[oak.url]),
+    probe([oak],undefined,uri,[uri]),probe([oak],undefined,uri,[],'2026-12-16T17:00:00Z'),
+    probe([oak],undefined,uri,[],'2026-10-16T17:00:00Z'),probe([board],'语音 ESP32-S3-RLCD-4.2B','https://github.com/78/xiaozhi-esp32/releases/tag/v1')])
+    assert.equal((await pending).leads.length,0);
+  const failed=await hardwareSignals(day,[oak],new Set(),async()=>{throw Error('refused')});
+  assert.equal(failed.sources[0].status,'unavailable');
+  assert.deepEqual(failed.leads,[]);
 });

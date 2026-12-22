@@ -8,7 +8,7 @@ import {indexFiles} from './receive-drafts.mjs';
 import {key as sourceKey} from './stage-reserve.mjs';
 import {scanDemos,coveredSources} from './demo-scan.mjs';
 import {evidenceVersion} from './editorial-cadence.mjs';
-import {productBrief,productWorklist,observedOffers,briefMarkdown,showPreview} from './product-brief.mjs';
+import {hardwareSignals,productBrief,productWorklist,observedOffers,briefMarkdown,showPreview} from './product-brief.mjs';
 import {puduContent,providerKeys} from './product-pages.mjs';
 import {brandFeed,catalogueEntries,catalogueLanes} from './brand-catalogue.mjs';
 import {merchantLinks,collectPrices,localStock,storeObservations} from './merchant-prices.mjs';
@@ -609,6 +609,12 @@ async function scan(){
       brief.worklist=productWorklist(brief,[...localStock(brief.pages,day),...offers,...catalogue,
         ...observedOffers(day,summary.storeChecks)],productLinks);
       brief.counts.researchLeads=brief.worklist.length;
+      // Supplemental discovery cannot suppress the normal shop and news queues.
+      const failures=brief.pages.filter(p=>p.status!=='ok'||p.native?.conflict||p.apify?.status==='conflict'||
+        p.native?.availability==='out-of-stock'||p.native?.price?.currency==='CNY'&&
+        catalogue.some(c=>c.url===p.url&&c.listedCNY!==p.native.price.value)).map(p=>p.url);
+      brief.hardware=await hardwareSignals(day,catalogue,new Set([...productLinks,...failures]),requestPublic)
+        .catch(()=>({sources:[],leads:[],status:'unavailable'}));
       const markdown=[briefMarkdown(brief),...storeNotes(summary.storeChecks)].join('\n');
       await write('product-brief',brief);
       await fs.writeFile(path.join(dir,'product-brief.md'),markdown);
