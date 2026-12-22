@@ -10,10 +10,10 @@
       "imageLicenseUrl": 287,
       "story": 206,
       "imageSourceUrl": 273,
-      "sourceUrl": 91,
+      "sourceUrl": 89,
       "image": 188,
       "imageCredit": 265,
-      "chinaPrice": 154,
+      "chinaPrice": 151,
       "purchaseLinks": 155,
       "brandCountry": 161,
       "features": 161,
@@ -33,7 +33,7 @@
       "stage": 11
     },
     "repairStatus": {
-      "applied": 5,
+      "applied": 10,
       "review": 162,
       "blocked": 0,
       "deferred": 0
@@ -48,7 +48,7 @@
         "imageLicenseUrl": 57,
         "story": 62,
         "imageSourceUrl": 61,
-        "sourceUrl": 50,
+        "sourceUrl": 48,
         "image": 53,
         "imageCredit": 53
       }
@@ -91,7 +91,7 @@
         "features": 127,
         "price": 106,
         "priceSourceUrl": 127,
-        "chinaPrice": 112,
+        "chinaPrice": 109,
         "purchaseLinks": 125,
         "image": 96,
         "source": 40,
@@ -367,17 +367,6 @@
       "needsNewEvidence": false
     },
     {
-      "id": "milestone_2001_30",
-      "title": "iPod",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
       "id": "milestone_2003_33",
       "title": "iTunes Store",
       "field": "sourceUrl",
@@ -406,17 +395,6 @@
       "route": "经典史料原文、年份和名称",
       "links": [
         "https://www.nintendo.co.jp/corporate/history/index.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_2008_41",
-      "title": "App Store",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.apple.com/newsroom/2018/07/app-store-turns-10/"
       ],
       "lastGap": false,
       "needsNewEvidence": false
@@ -589,17 +567,6 @@
     {
       "id": "400d8b3a6f05ec4d",
       "title": "DJI Osmo Pocket 4P 国行经典黑标准套装",
-      "field": "chinaPrice",
-      "route": "直营店选中货号、标价与库存",
-      "links": [
-        "https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "400d8b3a6f05ec4d",
-      "title": "DJI Osmo Pocket 4P 国行经典黑标准套装",
       "field": "purchaseLinks",
       "route": "直营店选中货号、标价与库存",
       "links": [
@@ -611,32 +578,10 @@
     {
       "id": "11dc32edc5d56fd4",
       "title": "美的 MF-KZE6086PRO 浅杏色空气炸锅（中国大陆）",
-      "field": "chinaPrice",
-      "route": "直营店选中货号、标价与库存",
-      "links": [
-        "https://www.midea.cn/113/10000000004007021585355.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "11dc32edc5d56fd4",
-      "title": "美的 MF-KZE6086PRO 浅杏色空气炸锅（中国大陆）",
       "field": "purchaseLinks",
       "route": "直营店选中货号、标价与库存",
       "links": [
         "https://www.midea.cn/113/10000000004007021585355.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "fd5ff5c328cd9a0b",
-      "title": "美的赤炎钛 3L IH 电饭煲 MB-CFB3066T",
-      "field": "chinaPrice",
-      "route": "直营店选中货号、标价与库存",
-      "links": [
-        "https://www.midea.cn/44/1000000000400702912127.html"
       ],
       "lastGap": false,
       "needsNewEvidence": false
@@ -1142,7 +1087,6 @@
       "channel": "classic",
       "title": "iPod",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -1285,7 +1229,6 @@
       "channel": "classic",
       "title": "App Store",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -2176,7 +2119,6 @@
         "features",
         "price",
         "priceSourceUrl",
-        "chinaPrice",
         "purchaseLinks"
       ]
     },
@@ -3608,7 +3550,6 @@
         "features",
         "price",
         "priceSourceUrl",
-        "chinaPrice",
         "purchaseLinks"
       ]
     },
@@ -4137,7 +4078,6 @@
         "features",
         "price",
         "priceSourceUrl",
-        "chinaPrice",
         "purchaseLinks"
       ]
     },
@@ -5985,6 +5925,26 @@
       }
     },
     {
+      "id": "11dc32edc5d56fd4",
+      "file": "repairs/11dc32edc5d56fd4/verified-chinaprice-20261222.json",
+      "blob": "196cdb72d9b3787d688155199243e56654471a48",
+      "ref": "0a927260a70cad38e84c60d7b629c0054ce017a2",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "chinaPrice",
+      "evidence": {
+        "url": "https://www.midea.cn/113/10000000004007021585355.html",
+        "quote": "空气炸锅 无 MF-KZE6086PRO KZE6086PRO 1500 GB"
+      },
+      "targetHash": "3a94a8e432eac245338ff7b86fca4b65db06bcd3545e0d542dd0aab75d2558a8",
+      "value": {
+        "value": 229,
+        "currency": "CNY",
+        "sourceUrl": "https://www.midea.cn/113/10000000004007021585355.html",
+        "checkedOn": "2026-12-22"
+      }
+    },
+    {
       "id": "331edc8effc0c0ba",
       "file": "repairs/331edc8effc0c0ba/shelly-single-usd.json",
       "blob": "0b24068a5ebcc90447100b19844c14b08db04792",
@@ -6018,6 +5978,26 @@
       "evidence": {
         "url": "https://us.shelly.com/products/shelly-presence-gen4-list",
         "quote": "Add to cart - $84.99"
+      }
+    },
+    {
+      "id": "400d8b3a6f05ec4d",
+      "file": "repairs/400d8b3a6f05ec4d/verified-chinaprice-20261222.json",
+      "blob": "d9a1b7af3eb3ee10756e691eecb92d8e374de71b",
+      "ref": "0a927260a70cad38e84c60d7b629c0054ce017a2",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "chinaPrice",
+      "evidence": {
+        "url": "https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN",
+        "quote": "Osmo Pocket 4P 标准套装 ¥4099"
+      },
+      "targetHash": "6be04239a593391537ab5467c8ddcb9d495a13d2089df12d2004b2c32db377dd",
+      "value": {
+        "value": 4099,
+        "currency": "CNY",
+        "sourceUrl": "https://store.dji.com/cn/product/osmo-pocket-4p?set_region=CN",
+        "checkedOn": "2026-12-22"
       }
     },
     {
@@ -7345,6 +7325,26 @@
       }
     },
     {
+      "id": "fd5ff5c328cd9a0b",
+      "file": "repairs/fd5ff5c328cd9a0b/verified-chinaprice-20261222.json",
+      "blob": "8321f1f8db98b8be8bcf35afda855004d8a89b92",
+      "ref": "0a927260a70cad38e84c60d7b629c0054ce017a2",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "chinaPrice",
+      "evidence": {
+        "url": "https://www.midea.cn/44/1000000000400702912127.html",
+        "quote": "【赤炎钛系列】美的 IH智能电饭煲3L 立体双热源 MB-CFB3066T"
+      },
+      "targetHash": "b3b34d435fd3816ee84c3a23d6b70c43a31f665e275c1e5489173601ec3b42b5",
+      "value": {
+        "value": 1099,
+        "currency": "CNY",
+        "sourceUrl": "https://www.midea.cn/44/1000000000400702912127.html",
+        "checkedOn": "2026-12-22"
+      }
+    },
+    {
       "id": "flash-jinbay-gendrawer-steel-demos-20261214",
       "file": "repairs/flash-jinbay-gendrawer-steel-demos-20261214/demo-player-20261215.json",
       "blob": "992ffc1ab4a55d567d1a03f737cd39967a95dd71",
@@ -7960,6 +7960,21 @@
       }
     },
     {
+      "id": "milestone_2001_30",
+      "file": "repairs/milestone_2001_30/verified-sourceurl-20261222.json",
+      "blob": "38703d320b2f3d3787486d85b6e6d8a60d346494",
+      "ref": "0a927260a70cad38e84c60d7b629c0054ce017a2",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+        "quote": "Apple® today introduced iPod™"
+      },
+      "targetHash": "f9c81b3812c041d17dbeb45bd253bb8b02c8dabd6a171045e0ce21a673d58063",
+      "value": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
+    },
+    {
       "id": "milestone_2001_31",
       "file": "repairs/milestone_2001_31/xbox-debut.json",
       "blob": "5e701117fb0cb4158efabfbed6a69c144ced8c9f",
@@ -8138,6 +8153,21 @@
         "url": "https://www.apple.com/newsroom/2018/07/app-store-turns-10/",
         "quote": "When Apple introduced the App Store on July 10, 2008 with 500 apps"
       }
+    },
+    {
+      "id": "milestone_2008_41",
+      "file": "repairs/milestone_2008_41/verified-sourceurl-20261222.json",
+      "blob": "82194061fc1d6acda7d12425dae93a8b112713ce",
+      "ref": "0a927260a70cad38e84c60d7b629c0054ce017a2",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2018/07/app-store-turns-10/",
+        "quote": "When Apple introduced the App Store on July 10, 2008 with 500 apps"
+      },
+      "targetHash": "a54b377bc028126829ef1ec117441a7c1b9f919221f489f9eaf31abdd9142e14",
+      "value": "https://www.apple.com/newsroom/2018/07/app-store-turns-10/"
     },
     {
       "id": "milestone_2008_42",
