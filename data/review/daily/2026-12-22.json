@@ -62,15 +62,46 @@
         "classics": 189
       },
       "liveFp": "cd2fc44166a54c39"
+    },
+    {
+      "at": "2026-12-22T15:06:54.426+08:00",
+      "slot": "BJ-09",
+      "runId": "50996725222",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 0,
+        "articles": 41,
+        "classics": 23
+      },
+      "products": {
+        "checked": [],
+        "blocked": []
+      },
+      "live": {
+        "cards": 377,
+        "articles": 338,
+        "classics": 189
+      },
+      "liveFp": "cd2fc44166a54c39"
     }
   ],
   "main": {
     "counts": {
-      "cards": 398,
-      "articles": 375,
-      "classics": 210
+      "cards": 400,
+      "articles": 379,
+      "classics": 212
     },
-    "fp": "0263805510ef94ce"
+    "fp": "c96c9a031c5d5356"
   },
-  "mainSha": "9270eec98be00f9565635d4ff9aa5db1f93cd3da"
+  "mainSha": "7bf8f787fa11ced732a74064f2ffe6daf96ce53f"
 }
