@@ -12,7 +12,7 @@
       "imageSourceUrl": 273,
       "image": 188,
       "imageCredit": 265,
-      "sourceUrl": 83,
+      "sourceUrl": 75,
       "chinaPrice": 151,
       "purchaseLinks": 152,
       "brandCountry": 161,
@@ -33,10 +33,10 @@
       "stage": 11
     },
     "repairStatus": {
-      "applied": 19,
+      "applied": 27,
       "review": 163,
       "blocked": 0,
-      "deferred": 0
+      "deferred": 2
     }
   },
   "byChannel": {
@@ -50,7 +50,7 @@
         "imageSourceUrl": 61,
         "image": 53,
         "imageCredit": 53,
-        "sourceUrl": 42
+        "sourceUrl": 34
       }
     },
     "product": {
@@ -243,94 +243,6 @@
         "https://jinbay.co.jp/gendrawer/usecase/redline-to-cad"
       ],
       "lastGap": true,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1976_2",
-      "title": "Apple I",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.computerhistory.org/timeline/1976/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1982_8",
-      "title": "Commodore 64",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.computerhistory.org/timeline/1982/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1988_16",
-      "title": "NeXT Computer",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.computerhistory.org/timeline/1988/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1990_17",
-      "title": "World Wide Web",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1993_19",
-      "title": "Mosaic",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.computerhistory.org/timeline/1993/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1996_22",
-      "title": "Palm Pilot",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.computerhistory.org/timeline/1996/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1998_25",
-      "title": "iMac G3",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.computerhistory.org/timeline/1998/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_2006_38",
-      "title": "Wii",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.nintendo.co.jp/corporate/history/index.html"
-      ],
-      "lastGap": false,
       "needsNewEvidence": false
     },
     {
@@ -638,7 +550,6 @@
       "channel": "classic",
       "title": "Apple I",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -710,7 +621,6 @@
       "channel": "classic",
       "title": "Commodore 64",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -804,7 +714,6 @@
       "channel": "classic",
       "title": "NeXT Computer",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -817,7 +726,6 @@
       "channel": "classic",
       "title": "World Wide Web",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -843,7 +751,6 @@
       "channel": "classic",
       "title": "Mosaic",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -882,7 +789,6 @@
       "channel": "classic",
       "title": "Palm Pilot",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -920,7 +826,6 @@
       "channel": "classic",
       "title": "iMac G3",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -1086,7 +991,6 @@
       "channel": "classic",
       "title": "Wii",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -7586,6 +7490,21 @@
       }
     },
     {
+      "id": "milestone_1976_2",
+      "file": "repairs/milestone_1976_2/verified-archive-source.json",
+      "blob": "70fbc5765022957e147a40f122c156482746faaf",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1976/",
+        "quote": "the Apple-1 is a single-board computer for hobbyists"
+      },
+      "targetHash": "23db2211368e7b2ee20c5f723438168c9c3e396c86b71019eb85225bcc78381b",
+      "value": "https://www.computerhistory.org/timeline/1976/"
+    },
+    {
       "id": "milestone_1978_5",
       "file": "repairs/milestone_1978_5/taito-arcade-origin.json",
       "blob": "a1d8070144f53a489b29b36a60139ff1b3db1612",
@@ -7638,6 +7557,21 @@
         "url": "https://www.computerhistory.org/timeline/1982/",
         "quote": "it had sold more than 22 million units"
       }
+    },
+    {
+      "id": "milestone_1982_8",
+      "file": "repairs/milestone_1982_8/verified-archive-source.json",
+      "blob": "32c157df873236fe4ee59dc802437c6fbde3c62d",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1982/",
+        "quote": "Commodore introduces the Commodore 64"
+      },
+      "targetHash": "c4f665dd2f849292b521b4425991024daa92da4db1650f2da834cd6596f53e2b",
+      "value": "https://www.computerhistory.org/timeline/1982/"
     },
     {
       "id": "milestone_1982_9",
@@ -7760,6 +7694,21 @@
       }
     },
     {
+      "id": "milestone_1988_16",
+      "file": "repairs/milestone_1988_16/verified-archive-source.json",
+      "blob": "134183ca4093010430224b66d5a8c61cb775af0c",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1988/",
+        "quote": "Steve Jobs unveils the NeXT Cube"
+      },
+      "targetHash": "db04000a49e2252d52f58eb9ead519e18b1749a3e28f039d0e2c8b5172a3819c",
+      "value": "https://www.computerhistory.org/timeline/1988/"
+    },
+    {
       "id": "milestone_1990_17",
       "file": "repairs/milestone_1990_17/cern-web-server.json",
       "blob": "9d7cf2e4f51b714889d2e85b0c657b426f86f21a",
@@ -7776,6 +7725,21 @@
         "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
         "quote": "By the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN"
       }
+    },
+    {
+      "id": "milestone_1990_17",
+      "file": "repairs/milestone_1990_17/verified-archive-source.json",
+      "blob": "09f4fb1e12595a6b620c210f1fdf3629b3e11f48",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+        "quote": "By the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN"
+      },
+      "targetHash": "7e6f6e7676575d9654da599a9f4d4c7de03514dd5420e6e9e246b302067f3abc",
+      "value": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
     },
     {
       "id": "milestone_1991_18",
@@ -7812,6 +7776,21 @@
         "url": "https://www.computerhistory.org/timeline/1993/",
         "quote": "Mosaic popularizes the Web"
       }
+    },
+    {
+      "id": "milestone_1993_19",
+      "file": "repairs/milestone_1993_19/verified-archive-source.json",
+      "blob": "e84c840f9a96abc89dd917130bce8e13d2aa19d3",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1993/",
+        "quote": "Mosaic popularizes the Web"
+      },
+      "targetHash": "b751ae2de3fd607ffbf6bf5c4367646c1396cd341b4363fff16c58668a2ab917",
+      "value": "https://www.computerhistory.org/timeline/1993/"
     },
     {
       "id": "milestone_1994_20",
@@ -7866,6 +7845,21 @@
         "url": "https://www.computerhistory.org/timeline/1996/",
         "quote": "Palm Pilot is introduced"
       }
+    },
+    {
+      "id": "milestone_1996_22",
+      "file": "repairs/milestone_1996_22/verified-archive-source.json",
+      "blob": "5860e243480b028b3cd215395a9b820c917f4b61",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1996/",
+        "quote": "Palm Pilot is introduced"
+      },
+      "targetHash": "f5f6eb55018795397ffe550adbb62d5078278057242217bb0346cabee02ee0be",
+      "value": "https://www.computerhistory.org/timeline/1996/"
     },
     {
       "id": "milestone_1996_23",
@@ -7935,6 +7929,21 @@
         "url": "https://www.computerhistory.org/timeline/1998/",
         "quote": "Apple makes a splash with its Bondi Blue iMac"
       }
+    },
+    {
+      "id": "milestone_1998_25",
+      "file": "repairs/milestone_1998_25/verified-archive-source.json",
+      "blob": "5a421d459dc6278e8c8438b701fc484e96df96a0",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1998/",
+        "quote": "Apple makes a splash with its Bondi Blue iMac"
+      },
+      "targetHash": "68c1509cfe320d9a48742aaf6bac4d2a07babe7a63634acff274e678a25f0522",
+      "value": "https://www.computerhistory.org/timeline/1998/"
     },
     {
       "id": "milestone_1998_26",
@@ -8163,6 +8172,21 @@
     },
     {
       "id": "milestone_2006_38",
+      "file": "repairs/milestone_2006_38/verified-archive-source.json",
+      "blob": "7dabe1a322b8b62dc6bbf483fa1b60514bdf77ff",
+      "ref": "e6e367327ce7b27f108ec8e582f60b2cf64755bf",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.nintendo.co.jp/corporate/history/index.html",
+        "quote": "家庭用テレビゲーム機「Wii」を発売。"
+      },
+      "targetHash": "96a4c5734c1f07d5e6b6512f1b5e9a4a747579b8fc1163e740614a7d10184026",
+      "value": "https://www.nintendo.co.jp/corporate/history/index.html"
+    },
+    {
+      "id": "milestone_2006_38",
       "file": "repairs/milestone_2006_38/wii-launch.json",
       "blob": "066c4e4644abfa6c087df36314b454dac4f8882a",
       "ref": "4caf7f44edcb60f02f6d1402dfaf7609a528327c",
@@ -8300,6 +8324,11 @@
       }
     },
     {
+      "file": "repairs/milestone_2011_47/verified-archive-source.json",
+      "status": "deferred",
+      "reason": "留待下次逐件核验"
+    },
+    {
       "id": "milestone_2012_48",
       "file": "repairs/milestone_2012_48/tesla-first-deliveries.json",
       "blob": "c722887c5ef7116bd5532d6fbbb92da47dbb026e",
@@ -8334,6 +8363,11 @@
         "url": "https://www.playstation.com/en-us/playstation-history/2013-ps4-ps-vr/",
         "quote": "In 2013, PS4 had it all."
       }
+    },
+    {
+      "file": "repairs/milestone_2015_52/verified-archive-source.json",
+      "status": "deferred",
+      "reason": "留待下次逐件核验"
     },
     {
       "id": "milestone_2015_52",
