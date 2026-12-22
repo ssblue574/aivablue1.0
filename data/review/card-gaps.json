@@ -10,9 +10,9 @@
       "imageLicenseUrl": 287,
       "story": 206,
       "imageSourceUrl": 273,
-      "sourceUrl": 87,
       "image": 188,
       "imageCredit": 265,
+      "sourceUrl": 83,
       "chinaPrice": 151,
       "purchaseLinks": 152,
       "brandCountry": 161,
@@ -33,8 +33,8 @@
       "stage": 11
     },
     "repairStatus": {
-      "applied": 15,
-      "review": 162,
+      "applied": 19,
+      "review": 163,
       "blocked": 0,
       "deferred": 0
     }
@@ -48,9 +48,9 @@
         "imageLicenseUrl": 57,
         "story": 62,
         "imageSourceUrl": 61,
-        "sourceUrl": 46,
         "image": 53,
-        "imageCredit": 53
+        "imageCredit": 53,
+        "sourceUrl": 42
       }
     },
     "product": {
@@ -246,17 +246,6 @@
       "needsNewEvidence": false
     },
     {
-      "id": "milestone_1975_1",
-      "title": "Altair 8800",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.computerhistory.org/timeline/1975/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
       "id": "milestone_1976_2",
       "title": "Apple I",
       "field": "sourceUrl",
@@ -274,28 +263,6 @@
       "route": "经典史料原文、年份和名称",
       "links": [
         "https://www.computerhistory.org/timeline/1982/"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1982_9",
-      "title": "CDP-101",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/2-07.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_1985_13",
-      "title": "Windows 1.0",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://news.microsoft.com/de-de/30jahrewindows/"
       ],
       "lastGap": false,
       "needsNewEvidence": false
@@ -356,34 +323,12 @@
       "needsNewEvidence": false
     },
     {
-      "id": "milestone_2004_35",
-      "title": "Nintendo DS",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.nintendo.co.jp/corporate/history/index.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
       "id": "milestone_2006_38",
       "title": "Wii",
       "field": "sourceUrl",
       "route": "经典史料原文、年份和名称",
       "links": [
         "https://www.nintendo.co.jp/corporate/history/index.html"
-      ],
-      "lastGap": false,
-      "needsNewEvidence": false
-    },
-    {
-      "id": "milestone_2008_42",
-      "title": "MacBook Air",
-      "field": "sourceUrl",
-      "route": "经典史料原文、年份和名称",
-      "links": [
-        "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/"
       ],
       "lastGap": false,
       "needsNewEvidence": false
@@ -543,6 +488,17 @@
       "needsNewEvidence": false
     },
     {
+      "id": "milestone_1982_9",
+      "title": "CDP-101",
+      "field": "sourceUrl",
+      "route": "经典史料原文、年份和名称",
+      "links": [
+        "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/2-07.html"
+      ],
+      "lastGap": false,
+      "needsNewEvidence": true
+    },
+    {
       "id": "sanwa-supply-sw-kvm22hccdk-jp",
       "title": "山业 SW-KVM22HCCDK 双屏电脑切换器",
       "field": "purchaseLinks",
@@ -670,7 +626,6 @@
       "channel": "classic",
       "title": "Altair 8800",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -819,7 +774,6 @@
       "channel": "classic",
       "title": "Windows 1.0",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -1094,7 +1048,6 @@
       "channel": "classic",
       "title": "Nintendo DS",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -1184,7 +1137,6 @@
       "channel": "classic",
       "title": "MacBook Air",
       "missing": [
-        "sourceUrl",
         "image",
         "imageSourceUrl",
         "imageCredit",
@@ -7585,6 +7537,21 @@
       }
     },
     {
+      "id": "milestone_1975_1",
+      "file": "repairs/milestone_1975_1/verified-sourceurl-20261222.json",
+      "blob": "5acd1841d69d06d8ba2f40ca06d6c740ee431464",
+      "ref": "55505fa7d7bd842598639f23bb6750862f2013de",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.computerhistory.org/timeline/1975/",
+        "quote": "MITS Altair 8800 kit appears in Popular Electronics"
+      },
+      "targetHash": "da9998535f1f3af7fc7ddfaedeb5fa16e32371944669deb3b2a9fd5c4594b57e",
+      "value": "https://www.computerhistory.org/timeline/1975/"
+    },
+    {
       "id": "milestone_1976_2",
       "file": "repairs/milestone_1976_2/apple-one.json",
       "blob": "9ddcc15a761671bf4d2027625a53b1017272eae5",
@@ -7675,6 +7642,21 @@
       }
     },
     {
+      "id": "milestone_1982_9",
+      "file": "repairs/milestone_1982_9/verified-sourceurl-20261222.json",
+      "blob": "17a2bc58af0b83e1b054932f0538dc62d7c38ac6",
+      "ref": "55505fa7d7bd842598639f23bb6750862f2013de",
+      "day": "2026-12-22",
+      "status": "review",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/2-07.html",
+        "quote": "the very first CDP-101 on the 1st of October 1982"
+      },
+      "targetHash": "b77dfceaaad4fd3a07c22738257944d13a470bb24164d6bc8c7d95b17d8c04e5",
+      "reason": "官方页不可读或重定向"
+    },
+    {
       "id": "milestone_1983_10",
       "file": "repairs/milestone_1983_10/motorola-fcc-history.json",
       "blob": "66e12701c8b939636a5e8038b3b524c6ffe54cfe",
@@ -7727,6 +7709,21 @@
         "url": "https://news.microsoft.com/de-de/30jahrewindows/",
         "quote": "Mit diesen schlichten Worten kündigt Microsoft am 20. November 1985 das Erscheinen von Windows 1.0 an."
       }
+    },
+    {
+      "id": "milestone_1985_13",
+      "file": "repairs/milestone_1985_13/verified-sourceurl-20261222.json",
+      "blob": "d85cba33ee6360ece4df714ec779e32b0096f4e7",
+      "ref": "55505fa7d7bd842598639f23bb6750862f2013de",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://news.microsoft.com/de-de/30jahrewindows/",
+        "quote": "Mit diesen schlichten Worten kündigt Microsoft am 20. November 1985 das Erscheinen von Windows 1.0 an."
+      },
+      "targetHash": "4891a39d65a112a2b65144700383adc91db7dd37798e34b359ce850bef595d19",
+      "value": "https://news.microsoft.com/de-de/30jahrewindows/"
     },
     {
       "id": "milestone_1988_16",
@@ -8098,6 +8095,21 @@
       }
     },
     {
+      "id": "milestone_2004_35",
+      "file": "repairs/milestone_2004_35/verified-sourceurl-20261222.json",
+      "blob": "03f98197f015632a35ee34a3461f2cc050984aa1",
+      "ref": "55505fa7d7bd842598639f23bb6750862f2013de",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.nintendo.co.jp/corporate/history/index.html",
+        "quote": "携帯型ゲーム機「ニンテンドーDS」を発売。"
+      },
+      "targetHash": "b2908140ac3d675910babc7b29e3d33bf5033e4f8b0cfb8837e927c37653cc74",
+      "value": "https://www.nintendo.co.jp/corporate/history/index.html"
+    },
+    {
       "id": "milestone_2005_36",
       "file": "repairs/milestone_2005_36/youtube-first-upload.json",
       "blob": "eac9b608cdb6916155eb9fe31fc8cb4c18f1921e",
@@ -8219,6 +8231,21 @@
         "url": "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/",
         "quote": "Apple® today unveiled MacBook® Air"
       }
+    },
+    {
+      "id": "milestone_2008_42",
+      "file": "repairs/milestone_2008_42/verified-sourceurl-20261222.json",
+      "blob": "39902051f80807ac2f3fe4f799997b5c92a410e1",
+      "ref": "55505fa7d7bd842598639f23bb6750862f2013de",
+      "day": "2026-12-22",
+      "status": "applied",
+      "field": "sourceUrl",
+      "evidence": {
+        "url": "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/",
+        "quote": "Apple® today unveiled MacBook® Air"
+      },
+      "targetHash": "6457f023a6d2e5f1043604dcadcb64ff9fa039e4c489b95b71c0d9d09c7454b2",
+      "value": "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/"
     },
     {
       "id": "milestone_2008_43",

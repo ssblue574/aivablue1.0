@@ -9,8 +9,8 @@
       "gap": 8,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 2,
+      "visible": 2,
+      "pendingRelease": 0,
       "openTopics": 24,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -26,8 +26,8 @@
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
-      "visible": 0,
-      "pendingRelease": 13,
+      "visible": 13,
+      "pendingRelease": 0,
       "openTopics": 16,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -43,8 +43,8 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 13,
+      "visible": 13,
+      "pendingRelease": 0,
       "openTopics": 39,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -60,8 +60,8 @@
       "gap": 9,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 1,
+      "visible": 1,
+      "pendingRelease": 0,
       "openTopics": 3,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -77,8 +77,8 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 18,
+      "visible": 18,
+      "pendingRelease": 0,
       "openTopics": 13,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -179,16 +179,16 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-22T21:00:00+08:00",
+    "nextCheck": "2026-12-23T09:00:00+08:00",
     "threshold": 10,
-    "pending": 69,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
-      "used": 0,
+      "used": 1,
       "limit": 2,
-      "left": 2
+      "left": 1
     },
-    "targetDay": "2026-12-22"
+    "targetDay": "2026-12-23"
   },
   "uniqueAdmitted": 47,
   "totalAdmitted": 33,
@@ -307,8 +307,8 @@
   "repairSummary": {
     "withGaps": 338,
     "core": 295,
-    "applied": 15,
-    "review": 162,
+    "applied": 19,
+    "review": 163,
     "blocked": 0,
     "deferred": 0
   },
@@ -824,8 +824,7 @@
     "startup-xebo-egf-feedback-20261126",
     "waveshare-esp32-s3-rlcd-42-33298-cn"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "classic-ames-lastsignal-20030123",
     "classic-anderton-caisson-18750726",
     "classic-beijing-armilla-1673",
@@ -874,6 +873,7 @@
     "startup-xebo-egf-feedback-20261126",
     "waveshare-esp32-s3-rlcd-42-33298-cn"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
