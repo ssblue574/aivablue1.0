@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-22",
   "counts": {
-    "raw": 171,
-    "groups": 150,
+    "raw": 172,
+    "groups": 151,
     "merged": 21,
-    "firstSeen": 10,
+    "firstSeen": 11,
     "reportToday": 7,
     "catalogueToday": 0,
-    "samePage": 5,
-    "withFields": 5,
-    "namedSpecPages": 9,
-    "withNamedFields": 5,
+    "samePage": 6,
+    "withFields": 6,
+    "namedSpecPages": 10,
+    "withNamedFields": 6,
     "verify": 9,
     "other": 11,
     "undated": 2,
-    "index": 53,
+    "index": 54,
     "older": 45,
     "hold": 28,
     "covered": 2,
     "priceConflicts": 1,
     "targets": 50,
     "issued": 8,
-    "pending": 18,
+    "pending": 10,
     "restricted": 2,
-    "pages": 32,
-    "readable": 28,
-    "nativePrice": 8,
+    "pages": 40,
+    "readable": 36,
+    "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 18,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 26,
+    "imageChecked": 10,
+    "imageHeaders": 10,
     "salesReview": 0,
-    "nativeFeatures": 14,
-    "nativeSpecs": 13,
+    "nativeFeatures": 20,
+    "nativeSpecs": 19,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 36
@@ -394,38 +394,38 @@
     {
       "day": "2026-12-22",
       "counts": {
-        "raw": 171,
-        "groups": 150,
+        "raw": 172,
+        "groups": 151,
         "merged": 21,
-        "firstSeen": 10,
+        "firstSeen": 11,
         "reportToday": 7,
         "catalogueToday": 0,
-        "samePage": 5,
-        "withFields": 5,
-        "namedSpecPages": 9,
-        "withNamedFields": 5,
+        "samePage": 6,
+        "withFields": 6,
+        "namedSpecPages": 10,
+        "withNamedFields": 6,
         "verify": 9,
         "other": 11,
         "undated": 2,
-        "index": 53,
+        "index": 54,
         "older": 45,
         "hold": 28,
         "covered": 2,
         "priceConflicts": 1,
         "targets": 50,
         "issued": 8,
-        "pending": 18,
+        "pending": 10,
         "restricted": 2,
-        "pages": 32,
-        "readable": 28,
-        "nativePrice": 8,
+        "pages": 40,
+        "readable": 36,
+        "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 18,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 26,
+        "imageChecked": 10,
+        "imageHeaders": 10,
         "salesReview": 0,
-        "nativeFeatures": 14,
-        "nativeSpecs": 13,
+        "nativeFeatures": 20,
+        "nativeSpecs": 19,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 36
@@ -1252,6 +1252,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "65ff55c2f844cf04ef67",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "韓国起亜、ＣＥＳで新物流ロボット公開…人型ロボット「アトラス」も製造業から物流へ : 経済 - ハンギョレ新聞",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96eEtCZERfLXh3YmE5aW9lMnVaUlVsQ1ZZZm1uaHlwNWs1M0d0UHZQMktTaExia0RRVHpjZU9ScmNxWHQxY1NyeEJiMkhpTDJJQWZBNmt5d2VVTk81?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -3079,7 +3106,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -3363,7 +3391,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -3835,7 +3864,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -3850,7 +3880,28 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -3896,7 +3947,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-02",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-02"
         }
       ],
       "targets": [
@@ -3949,7 +4001,34 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.switch-science.com/products/10975",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "左手"
+            }
+          ]
+        },
+        {
+          "url": "https://www.switch-science.com/products/10976",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "右手"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -5638,6 +5717,23 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/525.htm",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "1.73米",
+          "75kg",
+          "14000W"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2026-12-22",
       "attempts": 1,
@@ -5721,6 +5817,19 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 40520
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/337.htm",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto"
       }
     },
     {
@@ -6030,6 +6139,11 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 36214
       }
     },
     {
@@ -6061,6 +6175,269 @@
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
       }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "currency": "USD",
+        "value": 59,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
+        "observedOn": "2026-12-22"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
+        "availability": "in-stock",
+        "price": {
+          "value": 59,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-22"
+        },
+        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "400MHz",
+          "40MHz",
+          "16MB",
+          "32MB",
+          "1W",
+          "5V",
+          "0.4V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "51.7g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "32MB"
+          },
+          {
+            "label": "Display",
+            "value": "2.64\" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface"
+          },
+          {
+            "label": "Ethernet",
+            "value": "10/100 Mbps Ethernet, IP101GRI"
+          },
+          {
+            "label": "IMU",
+            "value": "LSM6DS3TR-C 6-axis motion sensor"
+          },
+          {
+            "label": "Speaker",
+            "value": "AW8737A amplifier, 1W @ 8Ω speaker"
+          },
+          {
+            "label": "Microphone",
+            "value": "ES7210 audio ADC, dual MEMS microphones, AEC support"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "4.5Hz",
+          "400MHz",
+          "32MB",
+          "2.4GHz",
+          "1.25mm",
+          "28.8V",
+          "4g",
+          "8g",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
+      }
+    },
+    {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "TNY-360 V2 – An ESP32-S3 quadruped robot with 200Hz closed-loop control and modified MG996R servos - CNX Software",
+        "articleDate": "2026-12-02",
+        "specs": [
+          "360V",
+          "200Hz",
+          "240MHz",
+          "8MB",
+          "16MB",
+          "10cm",
+          "3MP",
+          "3W",
+          "6.7V",
+          "5V",
+          "3.3V",
+          "11.1V"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10975",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
+        "model": "Amazing Hand - オープンソースロボットハンド(左手)",
+        "sku": "10975",
+        "supplierSku": "SEEED-100062181",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "左手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10976",
+      "day": "2026-12-22",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
+        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
+        "sku": "10976",
+        "supplierSku": "SEEED-100063642",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "右手"
+          }
+        ]
+      }
     }
   ],
   "worklist": [
@@ -6077,22 +6454,22 @@
     },
     {
       "hour": 2,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-22T00:38:07.198Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 3,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
       "checkedAt": "2026-12-21T22:06:52.658Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 3,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-21T18:06:28.485Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {

@@ -1,11 +1,11 @@
 {
   "day": "2026-12-22",
-  "searched": 0,
-  "examined": 0,
-  "apiCalls": 2,
-  "readme": 0,
+  "searched": 120,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "unavailable",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1921,12 +1921,6 @@
       "retryAt": 1797891381501
     },
     {
-      "name": "RitOnchain/opentick",
-      "updated": "2026-12-20T10:27:21Z",
-      "day": "2026-12-22",
-      "retryAt": 1797897870367
-    },
-    {
       "name": "halsulaiman/tibyan",
       "updated": "2026-12-20T08:47:55Z",
       "day": "2026-12-22"
@@ -2145,18 +2139,26 @@
       "name": "AmashiNiw/brainterm",
       "updated": "2026-12-21T14:13:34Z",
       "day": "2026-12-22"
+    },
+    {
+      "name": "RitOnchain/opentick",
+      "updated": "2026-12-20T10:27:21Z",
+      "day": "2026-12-22",
+      "retryAt": 1797921366607
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"デモ動画\" in:readme",
-      "unavailable": true
+      "date": "created",
+      "term": "demo in:readme stars:>=5",
+      "returned": 60,
+      "eligible": 56
     },
     {
       "date": "created",
-      "term": "\"デモ\" \"ダウンロード\" in:readme",
-      "unavailable": true
+      "term": "\"offline demo\" in:readme",
+      "returned": 60,
+      "eligible": 56
     }
   ],
   "releases": 0,
