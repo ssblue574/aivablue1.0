@@ -33,8 +33,8 @@
       "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 6,
+      "verifiedReserveGap": 4
     },
     "startup": {
       "label": "初创雷达",
@@ -46,12 +46,12 @@
       "visible": 0,
       "pendingRelease": 13,
       "openTopics": 0,
-      "nextDayDrafts": 8,
-      "reserveGap": 2,
+      "nextDayDrafts": 7,
+      "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "flash": {
       "label": "发布快讯",
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 13,
       "openTopics": 0,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     }
   },
   "priority": [
@@ -97,16 +97,13 @@
   "inventory": {
     "day": "2026-12-23",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-altoona-grade-18540215",
         "classic-ghoom-reverse-1881",
         "classic-jewel-oculus-20190417",
         "classic-linxian-gradient-19650405",
         "classic-severn-casting-1779",
         "classic-shiba-mast-19581223",
-        "classic-toledo-bow-19440304",
         "classic-wanan-raft-1059",
         "classic-yingxian-frame-1056",
         "classic-yuanyang-notch-20130622",
@@ -114,20 +111,26 @@
         "intel-canada-zero-emission-bus-fund-20261221",
         "intel-dragon-harmony-relocation-20261221",
         "intel-kioxia-orbit-ssd-20261221",
-        "intel-mit-lithium-ammonia-20261221",
         "intel-nz-sh2-gorge-20261221",
         "intel-proton-lumo-translation-20261221",
         "startup-harbinger-truck-debt-20261124",
         "startup-kepler-orbital-relay-20261130",
-        "startup-korben-fleet-seed-20261126",
         "startup-stark-future-varg-expansion-20261116",
         "startup-tacit-silent-speech-beta-20261201",
         "startup-tapstitch-apparel-orders-20261209",
         "startup-tractian-qia-machine-health-20261221",
         "startup-visionx-aegis-tracex-20261117"
+      ],
+      "failed": [
+        "classic-toledo-bow-19440304",
+        "intel-mit-lithium-ammonia-20261221",
+        "startup-korben-fleet-seed-20261126"
+      ],
+      "untested": [
+        "intel-claude-3d-builds-20261221"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-22T00:37:46.446Z",
     "eligibleIds": [
       "classic-altoona-grade-18540215",
       "classic-ghoom-reverse-1881",
@@ -135,20 +138,18 @@
       "classic-linxian-gradient-19650405",
       "classic-severn-casting-1779",
       "classic-shiba-mast-19581223",
-      "classic-toledo-bow-19440304",
       "classic-wanan-raft-1059",
       "classic-yingxian-frame-1056",
       "classic-yuanyang-notch-20130622",
       "intel-amazon-instinct-shopping-20261221",
       "intel-canada-zero-emission-bus-fund-20261221",
+      "intel-claude-3d-builds-20261221",
       "intel-dragon-harmony-relocation-20261221",
       "intel-kioxia-orbit-ssd-20261221",
-      "intel-mit-lithium-ammonia-20261221",
       "intel-nz-sh2-gorge-20261221",
       "intel-proton-lumo-translation-20261221",
       "startup-harbinger-truck-debt-20261124",
       "startup-kepler-orbital-relay-20261130",
-      "startup-korben-fleet-seed-20261126",
       "startup-stark-future-varg-expansion-20261116",
       "startup-tacit-silent-speech-beta-20261201",
       "startup-tapstitch-apparel-orders-20261209",
@@ -474,14 +475,41 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 6,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "CA": 1,
+          "NZ": 1
+        },
+        "exposed": {
+          "CA": 1,
+          "NZ": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "aboutamazon.com",
+            1
+          ],
+          [
+            "canada.ca",
+            1
+          ],
+          [
+            "journeys.nzta.govt.nz",
+            1
+          ],
+          [
+            "kioxia.com",
+            1
+          ],
+          [
+            "nasa.gov",
+            1
+          ]
+        ]
       }
     },
     "startup": {
@@ -625,14 +653,47 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 7,
+        "subjects": {
+          "US": 4,
+          "CA": 1,
+          "ES": 1,
+          "SG": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
+        "sources": {
+          "GB": 2
+        },
+        "exposed": {
+          "US": 4,
+          "CA": 1,
+          "ES": 1,
+          "GB": 2,
+          "SG": 1
+        },
+        "concentrated": [
+          "GB",
+          "US"
+        ],
+        "topSources": [
+          [
+            "prnewswire.com",
+            3
+          ],
+          [
+            "prnewswire.co.uk",
+            2
+          ],
+          [
+            "globenewswire.com",
+            1
+          ],
+          [
+            "harbingermotors.com",
+            1
+          ]
+        ]
       }
     }
   },
