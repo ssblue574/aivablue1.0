@@ -1,0 +1,164 @@
+{
+  "id": "waveshare-esp32-s3-rlcd-42-33298-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-RLCD-4.2 反射屏开发板（带电池版）",
+  "title": "把倒计时放在桌面上，语音助手怎样避开自己的回声？",
+  "gist": "微雪这块 4.2 英寸反射屏开发板可以做语音计时器。新版社区固件在播报时暂停上传语音，保留唤醒词打断。适合愿意自行刷写固件和配置服务的人。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-RLCD-4.2",
+  "category": "智能家居 · 语音交互开发板",
+  "price": {
+    "value": 149.48,
+    "currency": "CNY",
+    "type": "微雪中国商城带电池版在售价"
+  },
+  "source": "微雪电子 Waveshare、kid941005 社区固件发布记录",
+  "occurredAt": "2026-11-28",
+  "occurredAtBasis": "北京时间 11 月 28 日，独立开发者 kid941005 在适配这款微雪开发板的 v2.7.7 正式版中新增语音播报时暂停上行、保留唤醒词打断的半双工模式，发布横屏固件并记录实机验证结果。日期对应社区项目的功能交付，硬件此前已上市。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-RLCD-4.2.htm",
+  "smartFeature": "双麦克风采集语音，配合社区固件识别唤醒词，在合成语音播报期间暂停常规语音上行，减少回声误触发。",
+  "smartSourceUrl": "https://docs.waveshare.net/ESP32-S3-RLCD-4.2/",
+  "chinaPrice": {
+    "value": 149.48,
+    "currency": "CNY",
+    "checkedOn": "2026-12-22",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪电子中国商城 · 带电池款 33298",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-RLCD-4.2.htm"
+    },
+    {
+      "name": "Waveshare 国际商城 · 电池随附款 33298",
+      "market": "国际",
+      "url": "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm?sku=33298"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-RLCD-4.2.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-RLCD-4.2/",
+    "https://github.com/kid941005/xiaozhi-esp32-s3-rlcd-4.2/releases/tag/v2.7.7",
+    "https://raw.githubusercontent.com/kid941005/xiaozhi-esp32-s3-rlcd-4.2/v2.7.7/README.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-RLCD-4.2/f7ba4c49773d4a285491916a797783b82cb8ef6f/README_ZH.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm?sku=33298"
+  ],
+  "risk": "需要自行刷写第三方固件和配置语音服务。部署前核对服务端如何处理语音与待办数据，避免在共享空间展示私人信息。",
+  "gap": "作者在自己的设备上做过测试，尚无独立的远场识别率和不同室内噪声下的误触发数据。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-RLCD-4.2/f7ba4c49773d4a285491916a797783b82cb8ef6f/docs/images/esp32-s3-rlcd-4.2.webp",
+  "imageCredit": "Waveshare 微雪电子，原厂开发板文档配图，Apache 2.0 许可，缩放为站点封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-RLCD-4.2/f7ba4c49773d4a285491916a797783b82cb8ef6f/LICENSE",
+  "features": [
+    "双麦克风支持语音采集，配合社区固件可语音设置多个倒计时",
+    "社区固件在合成语音播放时暂停常规语音上行，仍可用唤醒词打断",
+    "反射屏可显示倒计时、天气及室内温湿度，板载传感器采集环境数据"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "33298"
+    },
+    {
+      "label": "显示",
+      "value": "4.2 英寸反射式 LCD，300 × 400，非触摸"
+    },
+    {
+      "label": "主控模组",
+      "value": "ESP32-S3-WROOM-1-N16R8"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash、8 MB PSRAM"
+    },
+    {
+      "label": "拾音",
+      "value": "ES7210 双麦克风阵列"
+    },
+    {
+      "label": "温湿度传感器",
+      "value": "SHTC3"
+    },
+    {
+      "label": "供电",
+      "value": "USB Type-C 或 18650 锂电池"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 桌面语音助手",
+    "opening": "一边做手冲咖啡，一边等烤箱里的面包上色。两个倒计时挤在一起时，抬眼能看见、开口能暂停，才是这块小屏值得折腾的地方。",
+    "chapters": [
+      {
+        "kicker": "01｜计时",
+        "title": "两个计时器，放在一块屏幕上",
+        "body": "拿微雪这块反射屏开发板做个桌面计时器，可以先看一眼独立开发者 kid941005 的小智固件。装好固件、接通语音服务后，说一句「倒计时五分钟」，屏幕就会切换到黑底白字的倒计时页面。看见面包还没有上色，可以用语音暂停，再让计时继续。这个项目支持同时保留四个倒计时，到点会弹出提示并响铃。计时界面优先于天气和音乐页面，想抬头看一眼剩余时间，不用先在菜单里找入口。",
+        "facts": [
+          {
+            "label": "并行计时",
+            "value": "最多 4 个"
+          },
+          {
+            "label": "横屏显示",
+            "value": "400 × 300 像素"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜回声",
+        "title": "助手开口时，麦克风该听什么",
+        "body": "把麦克风和喇叭装在同一块小板附近，助手就可能把自己刚念出的句子又当成一条新指令。十一月二十八日发布的社区固件把一轮问答里的听和说分开了。开始播放合成语音时，固件让普通语音暂停向服务端传输，同时保留唤醒词打断。要中途改口，先用唤醒词引起它的注意。开发者在自己的板子上烧录横屏版本后，记录了回声引起的自问自答消失的结果。换到有抽油烟机声或背景音乐的房间，还得重新试。",
+        "facts": [
+          {
+            "label": "社区版本",
+            "value": "v2.7.7"
+          },
+          {
+            "label": "语音交互",
+            "value": "播报期间半双工"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜摆放",
+        "title": "坐在桌前，先找一处有光的位置",
+        "body": "这块屏幕靠环境光反射来显示内容，白天靠窗或桌灯下适合读数字。夜里关灯后也想看时间，要先考虑照明。主板上的温湿度传感器可以给主页提供桌边读数，室外预报则要接入联网的天气服务。两种数字放在一起，能帮你分清房间里此刻有多热和窗外接下来会不会降温。要让读数更有参考价值，可以把支架放到离烤箱和热水壶稍远的桌边，避开刚冒出的热气。",
+        "facts": [
+          {
+            "label": "屏幕类型",
+            "value": "无背光反射式 LCD"
+          },
+          {
+            "label": "室内数据",
+            "value": "SHTC3 采集温湿度"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "149.48 元买到的是哪种配置",
+        "body": "微雪中国商城给货号 33298 标价 149.48 元，带一节 18650 电池，屏幕没有保护盖板，也不支持触摸。国际商城同一货号要选含电池的选项。对照型号时留意末尾的字母，带 B 的款式另有盖板，带 EN 后缀的基础款则不随附电池。下单前还要把软件工作算进去。这里介绍的语音功能来自社区项目，现成的下载包按横屏制作。想竖着摆，需要自己重新构建固件。只想拆盒就用的人，可以先评估自己是否愿意花时间配置这些服务。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "33298"
+          },
+          {
+            "label": "大陆在售价",
+            "value": "149.48 元"
+          }
+        ]
+      }
+    ]
+  }
+}

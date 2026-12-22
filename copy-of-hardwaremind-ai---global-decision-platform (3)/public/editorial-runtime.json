@@ -1,6 +1,343 @@
 {
   "cards": [
     {
+      "id": "luxonis-oak-4-d-af-us",
+      "name": "Luxonis OAK 4 D 机器人双目视觉系统（自动对焦版）",
+      "gist": "装在移动机器人上的双目设备，经过颠簸后还能自己复核左右镜头的相对位置。新版本把这项计算移到了设备里。",
+      "source": "Luxonis",
+      "sourceUrl": "https://docs.luxonis.com/hardware/products/oak-4-d",
+      "occurredAt": "2026-12-04",
+      "priceSourceUrl": "https://shop.luxonis.com/products/oak-4-d",
+      "brand": "Luxonis",
+      "brandCountry": "US",
+      "brandOriginUrl": "https://www.luxonis.com/terms-of-service",
+      "model": "OAK 4 D",
+      "features": [
+        "两颗全局快门黑白传感器用于双目测距，彩色通道支持自动对焦。",
+        "在本地运行视觉推理应用，可把目标识别结果和深度信息配合使用。",
+        "DepthAI 3.13.0 支持在设备上运行动态标定和自动标定节点。",
+        "通过标记物的已知尺寸或距离，为标定提供实际尺度参考。"
+      ],
+      "image": "/images/cards/luxonis-oak-4-d-af-us.webp",
+      "market": "美国",
+      "price": {
+        "currency": "USD",
+        "value": 1049,
+        "type": "美国原厂商城自动对焦版在售价，含临时附加费"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "机器人视觉",
+      "state": "在售",
+      "risk": "这套设备需要开发和集成。端侧标定要使用兼容的软件并启用相应节点，标定结果还要在实际工位复核。本款没有红外补光和点阵投射器。",
+      "gap": "下单前请确认微雪 32731 发货为自动对焦版，核对供电、线材、供货时间及保修范围。中国大陆网络环境下的软件安装流程未经实测。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/luxonis/docs-content/9dfa14936c35da9189e9a1b09b875169754fdfef/assets/static/images/hardware/oak4/oak4-d.webp",
+      "imageCredit": "Luxonis 官方产品文档图，Copyright (c) 2026 Luxonis LLC，MIT License，许可与版权声明见原厂许可全文",
+      "imageLicenseUrl": "https://github.com/luxonis/docs-content/blob/9dfa14936c35da9189e9a1b09b875169754fdfef/LICENSE",
+      "story": {
+        "brandLine": "Luxonis · 机器人视觉",
+        "opening": "搬运车走过几次不平的接缝，再把它停回原位。面前的货架明明没挪，测出来的距离为什么和昨天不同？",
+        "chapters": [
+          {
+            "kicker": "01｜现场",
+            "title": "两颗镜头之间的关系会影响读数",
+            "body": "在货架前摆一个纸箱，左右镜头看见的箱角位置略有差别。程序利用这点偏移来估算距离，计算时还得知道两颗镜头各自的位置和朝向。搬运车长期颠簸、设备受到撞击，或工位温度明显变化，都可能让原来的标定参数偏离实际。彩色画面看着清楚，深度图却可能在箱角出现空洞。OAK 4 D 用两颗全局快门黑白传感器构成立体视觉通道，另有一颗彩色传感器供识别应用使用。排查时可把两种画面分开看，先分清是认错了箱子，还是距离算偏了。",
+            "facts": [
+              {
+                "label": "双目传感器",
+                "value": "两颗 OV9282"
+              },
+              {
+                "label": "彩色传感器",
+                "value": "IMX586 自动对焦版"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜更新",
+            "title": "把检查和校正留在设备里",
+            "body": "北京时间十二月四日发布的 DepthAI 3.13.0 改变了标定程序运行的位置。开发者此前已经可以使用动态标定，更新后，在 OAK 4 D 采用的 RVC4 平台上，动态标定和自动标定两个节点都能直接在设备里运行。对需要把车开到各个工位的团队，这意味着可以在自己的本地应用中安排检查和重新计算参数，减少对外接主机的依赖。已有设备仍需要适配新版本并配置程序。单把硬件安装到车头，不会自动替用户完成这套流程。",
+            "facts": [
+              {
+                "label": "软件版本",
+                "value": "DepthAI 3.13.0"
+              },
+              {
+                "label": "端侧节点",
+                "value": "DynamicCalibration 和 AutoCalibration"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜验证",
+            "title": "用已知尺寸检查实际尺度",
+            "body": "如果仓库里有固定的验收工位，可以把两块标记物装在已测量的位置。新版提供 WorldConstraints，开发者可以把 ArUco 或 Luxonis 标记的尺寸、间距写进标定流程，为计算增加真实世界的尺度参考。日常诊断也能利用自然场景。建议保留一组未参与标定的独立测量点，分别记录近处和远处的距离偏差，确认校正有没有改善读数。标准款没有红外补光和点阵投射器，面对缺少纹理的整面白墙或照度不足的库区，还要单独检查左右画面能否找到相同细节。",
+            "facts": [
+              {
+                "label": "可选参考",
+                "value": "已知尺寸或间距的标记物"
+              },
+              {
+                "label": "标准版",
+                "value": "无红外补光和点阵投射器"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜购买",
+            "title": "三个渠道都要核对自动对焦版本",
+            "body": "大陆微雪商城把 OAK 4 D 列在货号 32731 下，十二月二十二日目录单价为 8,690 元，详情注明默认发自动对焦版。美国原厂商店对应料号 OAK-4-D-AF，单件总价 1,049 美元，其中基础价格 849 美元，另有 200 美元临时附加费。微雪国际站的同货号标价 1,349 美元。采购前还要看车上用的交换机和电源。原厂说明通过网线供电达到标称性能需要 PoE+，普通 PoE 只能在较低性能下运行。建议把对焦版本、线材和供电方案都写进询价单，再向渠道确认交货期和保修。",
+            "facts": [
+              {
+                "label": "大陆渠道",
+                "value": "微雪 32731，8,690 元"
+              },
+              {
+                "label": "原厂在售价",
+                "value": "1,049 美元，已含临时附加费"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "原厂料号",
+          "value": "OAK-4-D-AF"
+        },
+        {
+          "label": "微雪货号",
+          "value": "32731"
+        },
+        {
+          "label": "视觉平台",
+          "value": "RVC4"
+        },
+        {
+          "label": "彩色通道",
+          "value": "IMX586，4800 万像素，自动对焦"
+        },
+        {
+          "label": "双目通道",
+          "value": "2 × OV9282，全局快门"
+        },
+        {
+          "label": "内存与存储",
+          "value": "8 GB 内存，128 GB 存储"
+        },
+        {
+          "label": "有线连接",
+          "value": "2.5 Gbps 以太网，USB-C"
+        },
+        {
+          "label": "防护等级",
+          "value": "IP67"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "用同步双目画面感知深度，配合本地 AI 推理定位物体。启用新版标定节点后，设备能自动分析双目几何偏差并计算校正参数。",
+      "smartSourceUrl": "https://shop.luxonis.com/products/oak-4-d",
+      "chinaPrice": {
+        "value": 8690,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+        "checkedOn": "2026-12-22"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪电子（货号 32731）",
+          "market": "中国大陆",
+          "url": "https://www.waveshare.net/shop/OAK-4-D.htm"
+        },
+        {
+          "name": "Luxonis 官方商店（OAK-4-D-AF）",
+          "market": "美国",
+          "url": "https://shop.luxonis.com/products/oak-4-d"
+        },
+        {
+          "name": "Waveshare 国际站（货号 32731）",
+          "market": "国际站",
+          "url": "https://www.waveshare.com/oak-4-d.htm"
+        }
+      ],
+      "verifiedSources": [
+        "https://docs.luxonis.com/hardware/products/oak-4-d",
+        "https://shop.luxonis.com/products/oak-4-d",
+        "https://www.luxonis.com/terms-of-service",
+        "https://github.com/luxonis/depthai-core/releases/tag/v3.13.0",
+        "https://raw.githubusercontent.com/luxonis/docs-content/9dfa14936c35da9189e9a1b09b875169754fdfef/docs/software-v3/depthai/depthai-components/host_nodes/dynamic_calibration/_index.mdoc",
+        "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+        "https://www.waveshare.net/shop/OAK-4-D.htm",
+        "https://www.waveshare.com/oak-4-d.htm"
+      ],
+      "admittedOn": "2026-12-22"
+    },
+    {
+      "id": "waveshare-esp32-s3-rlcd-42-33298-cn",
+      "name": "微雪 ESP32-S3-RLCD-4.2 反射屏开发板（带电池版）",
+      "gist": "微雪这块 4.2 英寸反射屏开发板可以做语音计时器。新版社区固件在播报时暂停上传语音，保留唤醒词打断。适合愿意自行刷写固件和配置服务的人。",
+      "source": "微雪电子 Waveshare、kid941005 社区固件发布记录",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-RLCD-4.2.htm",
+      "occurredAt": "2026-11-28",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.com/about_us",
+      "model": "ESP32-S3-RLCD-4.2",
+      "features": [
+        "双麦克风支持语音采集，配合社区固件可语音设置多个倒计时",
+        "社区固件在合成语音播放时暂停常规语音上行，仍可用唤醒词打断",
+        "反射屏可显示倒计时、天气及室内温湿度，板载传感器采集环境数据"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-rlcd-42-33298-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 149.48,
+        "currency": "CNY",
+        "type": "微雪中国商城带电池版在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能家居 · 语音交互开发板",
+      "state": "在售",
+      "risk": "需要自行刷写第三方固件和配置语音服务。部署前核对服务端如何处理语音与待办数据，避免在共享空间展示私人信息。",
+      "gap": "作者在自己的设备上做过测试，尚无独立的远场识别率和不同室内噪声下的误触发数据。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-RLCD-4.2/f7ba4c49773d4a285491916a797783b82cb8ef6f/docs/images/esp32-s3-rlcd-4.2.webp",
+      "imageCredit": "Waveshare 微雪电子，原厂开发板文档配图，Apache 2.0 许可，缩放为站点封面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-RLCD-4.2/f7ba4c49773d4a285491916a797783b82cb8ef6f/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 桌面语音助手",
+        "opening": "一边做手冲咖啡，一边等烤箱里的面包上色。两个倒计时挤在一起时，抬眼能看见、开口能暂停，才是这块小屏值得折腾的地方。",
+        "chapters": [
+          {
+            "kicker": "01｜计时",
+            "title": "两个计时器，放在一块屏幕上",
+            "body": "拿微雪这块反射屏开发板做个桌面计时器，可以先看一眼独立开发者 kid941005 的小智固件。装好固件、接通语音服务后，说一句「倒计时五分钟」，屏幕就会切换到黑底白字的倒计时页面。看见面包还没有上色，可以用语音暂停，再让计时继续。这个项目支持同时保留四个倒计时，到点会弹出提示并响铃。计时界面优先于天气和音乐页面，想抬头看一眼剩余时间，不用先在菜单里找入口。",
+            "facts": [
+              {
+                "label": "并行计时",
+                "value": "最多 4 个"
+              },
+              {
+                "label": "横屏显示",
+                "value": "400 × 300 像素"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜回声",
+            "title": "助手开口时，麦克风该听什么",
+            "body": "把麦克风和喇叭装在同一块小板附近，助手就可能把自己刚念出的句子又当成一条新指令。十一月二十八日发布的社区固件把一轮问答里的听和说分开了。开始播放合成语音时，固件让普通语音暂停向服务端传输，同时保留唤醒词打断。要中途改口，先用唤醒词引起它的注意。开发者在自己的板子上烧录横屏版本后，记录了回声引起的自问自答消失的结果。换到有抽油烟机声或背景音乐的房间，还得重新试。",
+            "facts": [
+              {
+                "label": "社区版本",
+                "value": "v2.7.7"
+              },
+              {
+                "label": "语音交互",
+                "value": "播报期间半双工"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜摆放",
+            "title": "坐在桌前，先找一处有光的位置",
+            "body": "这块屏幕靠环境光反射来显示内容，白天靠窗或桌灯下适合读数字。夜里关灯后也想看时间，要先考虑照明。主板上的温湿度传感器可以给主页提供桌边读数，室外预报则要接入联网的天气服务。两种数字放在一起，能帮你分清房间里此刻有多热和窗外接下来会不会降温。要让读数更有参考价值，可以把支架放到离烤箱和热水壶稍远的桌边，避开刚冒出的热气。",
+            "facts": [
+              {
+                "label": "屏幕类型",
+                "value": "无背光反射式 LCD"
+              },
+              {
+                "label": "室内数据",
+                "value": "SHTC3 采集温湿度"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购",
+            "title": "149.48 元买到的是哪种配置",
+            "body": "微雪中国商城给货号 33298 标价 149.48 元，带一节 18650 电池，屏幕没有保护盖板，也不支持触摸。国际商城同一货号要选含电池的选项。对照型号时留意末尾的字母，带 B 的款式另有盖板，带 EN 后缀的基础款则不随附电池。下单前还要把软件工作算进去。这里介绍的语音功能来自社区项目，现成的下载包按横屏制作。想竖着摆，需要自己重新构建固件。只想拆盒就用的人，可以先评估自己是否愿意花时间配置这些服务。",
+            "facts": [
+              {
+                "label": "大陆货号",
+                "value": "33298"
+              },
+              {
+                "label": "大陆在售价",
+                "value": "149.48 元"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "33298"
+        },
+        {
+          "label": "显示",
+          "value": "4.2 英寸反射式 LCD，300 × 400，非触摸"
+        },
+        {
+          "label": "主控模组",
+          "value": "ESP32-S3-WROOM-1-N16R8"
+        },
+        {
+          "label": "存储",
+          "value": "16 MB Flash、8 MB PSRAM"
+        },
+        {
+          "label": "拾音",
+          "value": "ES7210 双麦克风阵列"
+        },
+        {
+          "label": "温湿度传感器",
+          "value": "SHTC3"
+        },
+        {
+          "label": "供电",
+          "value": "USB Type-C 或 18650 锂电池"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "双麦克风采集语音，配合社区固件识别唤醒词，在合成语音播报期间暂停常规语音上行，减少回声误触发。",
+      "smartSourceUrl": "https://docs.waveshare.net/ESP32-S3-RLCD-4.2/",
+      "chinaPrice": {
+        "value": 149.48,
+        "currency": "CNY",
+        "checkedOn": "2026-12-22",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪电子中国商城 · 带电池款 33298",
+          "market": "中国大陆",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-RLCD-4.2.htm"
+        },
+        {
+          "name": "Waveshare 国际商城 · 电池随附款 33298",
+          "market": "国际",
+          "url": "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm?sku=33298"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-RLCD-4.2.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-RLCD-4.2/",
+        "https://github.com/kid941005/xiaozhi-esp32-s3-rlcd-4.2/releases/tag/v2.7.7",
+        "https://raw.githubusercontent.com/kid941005/xiaozhi-esp32-s3-rlcd-4.2/v2.7.7/README.md",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-RLCD-4.2/f7ba4c49773d4a285491916a797783b82cb8ef6f/README_ZH.md",
+        "https://www.waveshare.com/about_us",
+        "https://www.waveshare.com/esp32-s3-rlcd-4.2.htm?sku=33298"
+      ],
+      "admittedOn": "2026-12-22"
+    },
+    {
       "id": "classic-mountpleasant-parcels-19271219",
       "name": "伦敦的圣诞包裹，怎么坐上了无人驾驶的小火车？",
       "gist": "1927年，伦敦邮局把运包裹的车开进地下。车上没有司机，控制列车的人留在了车站。",
