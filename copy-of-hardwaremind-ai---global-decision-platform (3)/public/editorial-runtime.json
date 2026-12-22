@@ -24726,6 +24726,51 @@
   ],
   "articles": [
     {
+      "id": "intel-google-home-ask-automation-20261221",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-21",
+      "displayDate": "2026-12-21",
+      "line": "资讯",
+      "source": "Google Home 更新日志",
+      "sourceUrl": "https://support.google.com/googlehome/answer/15962877",
+      "locales": {
+        "zh": {
+          "title": "Google Home 支持用对话反复修改自动化规则，通用问答首批限美国英语用户",
+          "lead": "谷歌把 Android 和 iOS 上的家庭自动化编辑器接入 Ask Home。用户可以接着上一轮描述改条件，使用这项编辑功能需要订阅 Google Home Premium。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "想让门厅灯在傍晚有人经过时亮起，第一版规则生成后，又想把生效时间缩到工作日晚上。按谷歌12月21日公布的 Google Home 更新说明，用户可以在自动化编辑器里点击“Help me create”，进入 Ask Home，接着上一轮对话修改要求。用在这个例子里，第一步是说清要控制哪盏灯，第二步再限定日期和时间，最后核对应用生成的规则。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项变化同时涉及 Android 和 iOS。谷歌称对话编辑支持的智能家居设备和控制能力有所增加，但没有逐一列出新增的设备型号。用户需要订阅 Google Home Premium 才能使用这项功能。家中已有兼容音箱，仍要核对传感器能否在应用里提供相应的触发条件，灯具能否执行指定动作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "同一份更新说明还把手机端的通用问答和日程管理列为另一项改动。Ask Home 可以回答天气、体育赛事、本地信息和新闻等问题，附上相关网站链接，也能查看谷歌日历、设置提醒、更新笔记和清单。谷歌说明，这部分能力将在接下来几周先面向美国英语用户逐步开放，还要求用户已在音箱或显示屏上升级到 Gemini for Home 语音助手。此次公告没有给出中国大陆或中文的开放日期。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "音箱端也调整了处理请求的方式。过去用户可能需要分两次开口，先要求关灯，再询问下一场球赛的时间。谷歌称现在可以在同一句话里处理设备操作和信息查询。对于只指定音乐类别的请求，助手也会减少追问，直接开始播放。厂商没有公布不同噪声环境下两项任务同时完成的比例。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对正在搭建智能家居的用户，最值得试的是修改一条已经能稳定运行的规则。先把触发时段改短，再检查目标房间、亮灯时长和原有的关闭条件有没有被一起改掉。若家中有多个同名设备，还需要实际触发一次，确认最终响应的是选中的那盏灯。"
+            }
+          ],
+          "insight": "对话编辑能否减轻维护负担，取决于系统能否保留用户没要求改动的条件。如果改一个时段后仍要重新检查所有设备和动作，省下的输入时间就会花在排错上。记录每次修改意外改变了几个字段，比单看能否生成第一条规则更有用。"
+        }
+      },
+      "image": "/images/cards/intel-google-home-ask-automation-20261221.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Google_Nest_Mini_-_202001_-_02.jpg",
+      "imageCredit": "Sikander Iqbal／Wikimedia Commons，2020 年 1 月 9 日 Google Nest Mini 音箱资料照，裁切转码按 CC BY-SA 4.0 同许可共享，https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Google_Nest_Mini_-_202001_-_02.jpg",
+      "admittedOn": "2026-12-22"
+    },
+    {
       "id": "intel-jiuquan-weili-07-pair-20261222",
       "channel": "intel",
       "kind": "headline",
