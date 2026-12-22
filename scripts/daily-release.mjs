@@ -22,6 +22,9 @@ const SLOTS = {
 };
 export function inWindow(ctx, now = Date.now()) {
   const bj = beijingNow(now);
+  if (ctx.advanced) return !ctx.verifyOnly && ctx.slot === 'BJ-21' &&
+    ctx.date === '2026-12-22' && bj.slice(0,10) === ctx.date &&
+    bj.slice(11,16) >= '15:48' && bj.slice(11,16) < '18:00';
   return !ctx.verifyOnly && ctx.date === bj.slice(0, 10) &&
     ['BJ-09', 'BJ-21'].includes(ctx.slot) && ctx.slot === 'BJ-' + bj.slice(11, 13);
 }
@@ -61,12 +64,18 @@ export function runContext(env = process.env, now = Date.now(), payload) {
   const schedule = (env.RELEASE_SCHEDULE || '').trim().replace(/\s+/g, ' ');
   const valid = Object.hasOwn(SLOTS, schedule) && env.GITHUB_EVENT_NAME === 'schedule';
   const signal = inboxSignal(env, date, now, payload);
+  // 一次性调整时刻，与原晚间任务共用 BJ-21 预留和全部复核。不接受手动重跑。
+  const advanced = date === '2026-12-22' && env.GITHUB_EVENT_NAME === 'pull_request' &&
+    env.GITHUB_ACTOR === 'ssblue574' && env.GITHUB_REPOSITORY === 'ssblue574/aivablue1.0' &&
+    env.GITHUB_REF === 'refs/heads/main' && env.GITHUB_BASE_REF === 'main' &&
+    env.GITHUB_HEAD_REF === 'codex/advance-20261222-bj21' && !schedule;
   return {
-    date, slot: signal?.slot ?? (valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual')),
+    date, slot: advanced ? 'BJ-21' : signal?.slot ?? (valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual')),
+    ...(advanced && { advanced: true }),
     ...(signal && { upstreamId: signal.upstreamId }),
     runId: env.GITHUB_RUN_ID || '', attempt: env.GITHUB_RUN_ATTEMPT || '',
     mainSha: env.RELEASE_MAIN_SHA || env.GITHUB_SHA || '',
-    verifyOnly: (!valid && !signal) || env.GITHUB_RUN_ATTEMPT !== '1' ||
+    verifyOnly: (!valid && !signal && !advanced) || env.GITHUB_RUN_ATTEMPT !== '1' ||
       !env.GITHUB_RUN_ID || env.RELEASE_VERIFY_ONLY === 'true' || env.RELEASE_FORCE_PUBLISH === 'true',
   };
 }
@@ -170,6 +179,7 @@ async function emit(kv) {
 }
 function stamp(ctx, at = Date.now()) {
   return { at: beijingNow(at), slot: ctx.slot, runId: ctx.runId, attempt: ctx.attempt,
+    ...(ctx.advanced && { rescheduledFrom: '2026-12-22T21:00:00+08:00' }),
     ...(ctx.upstreamId && { upstreamId: ctx.upstreamId }) };
 }
 

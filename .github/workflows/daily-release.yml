@@ -3,6 +3,10 @@ name: daily-release
 # 北京时间 08:53/20:53 提前排队，到 09:00/21:00 才开始发布检查。
 # 整点 cron 和同小时收稿成功是备用入口，所有入口共用同一发布槽位。
 on:
+  # 仅本仓指定 PR 首次合并时，把 12 月 22 日晚间窗口提前。仍只读主库。
+  pull_request:
+    branches: [main]
+    types: [closed]
   schedule:
     - cron: '53 0 * * *'
     - cron: '53 12 * * *'
@@ -26,6 +30,13 @@ jobs:
   release:
     if: >-
       github.ref == 'refs/heads/main' &&
+      (github.event_name != 'pull_request' ||
+        (github.run_attempt == 1 && github.actor == 'ssblue574' &&
+         github.repository == 'ssblue574/aivablue1.0' &&
+         github.event.pull_request.merged == true &&
+         github.event.pull_request.head.repo.full_name == github.repository &&
+         github.event.pull_request.head.ref == 'codex/advance-20261222-bj21' &&
+         startsWith(github.event.pull_request.merged_at, '2026-12-22T'))) &&
       (github.event_name != 'workflow_run' ||
         (github.run_attempt == 1 && github.event.workflow_run.run_attempt == 1 &&
          github.event.workflow_run.conclusion == 'success' &&
@@ -40,7 +51,7 @@ jobs:
       contents: write
     env:
       RELEASE_SCHEDULE: ${{ (github.event.schedule == '53 0 * * *' && '0 1 * * *') || (github.event.schedule == '53 12 * * *' && '0 13 * * *') || github.event.schedule }}
-      RELEASE_VERIFY_ONLY: ${{ (github.event_name != 'schedule' && github.event_name != 'workflow_run') || github.run_attempt != 1 }}
+      RELEASE_VERIFY_ONLY: ${{ (github.event_name != 'schedule' && github.event_name != 'workflow_run' && github.event_name != 'pull_request') || github.run_attempt != 1 }}
     outputs:
       date: ${{ steps.pin.outputs.date }}
       main_counts: ${{ steps.plan.outputs.mainCounts }}
@@ -150,6 +161,7 @@ jobs:
         id: fire
         if: >-
           ((github.event_name == 'schedule' && github.run_attempt == 1) ||
+           (github.event_name == 'pull_request' && github.run_attempt == 1 && steps.slot.outputs.skip == 'false') ||
            (github.event_name == 'workflow_run' && github.run_attempt == 1 && steps.slot.outputs.skip == 'false')) &&
           steps.plan.outputs.action == 'trigger'
         env:
