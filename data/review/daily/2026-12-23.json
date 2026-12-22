@@ -33,6 +33,39 @@
         "classics": 215
       },
       "liveFp": "31a162b0ab9ec802"
+    },
+    {
+      "at": "2026-12-23T03:50:26.037+08:00",
+      "slot": "BJ-21",
+      "runId": "51153768408",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 1,
+        "articles": 39,
+        "classics": 16
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-s3-touch-amoled-216-33969-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 405,
+        "articles": 379,
+        "classics": 215
+      },
+      "liveFp": "31a162b0ab9ec802"
     }
   ],
   "main": {
@@ -43,5 +76,5 @@
     },
     "fp": "ca6ae24488540c6b"
   },
-  "mainSha": "f2fca43884e3e1fcee8663fe5b974f672c2c7c64"
+  "mainSha": "775841736bedd1e87c20a887d7b625e689f94014"
 }
