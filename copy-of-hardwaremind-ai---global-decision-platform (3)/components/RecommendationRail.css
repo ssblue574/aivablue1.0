@@ -1,7 +1,6 @@
 .aiva-rail {
     --aiva-rail-edge: #fff;
-    --aiva-rail-card-height: 230px;
-    height: 244px;
+    padding-bottom: 12px;
     overflow: hidden;
 }
 .dark .aiva-rail { --aiva-rail-edge: #09090b; }
@@ -29,10 +28,10 @@
     padding: 0 16px 0 0;
     list-style: none;
 }
-.aiva-rail-slot { flex: 0 0 220px; width: 220px; height: var(--aiva-rail-card-height); }
+.aiva-rail-slot { flex: 0 0 220px; width: 220px; }
 .aiva-rail-slot [data-rail-card] { height: 100%; }
 .aiva-rail-slot [data-home-card-media]:not([data-no-image]) { height: 128px; }
-.aiva-rail-fade { position: absolute; inset-block: 0; width: 48px; pointer-events: none; }
+.aiva-rail-fade { position: absolute; inset-block: 0; width: .75rem; pointer-events: none; }
 .aiva-rail-fade-left { left: 0; background: linear-gradient(to right, var(--aiva-rail-edge), transparent); }
 .aiva-rail-fade-right { right: 0; background: linear-gradient(to left, var(--aiva-rail-edge), transparent); }
 @keyframes aiva-rail-slide {
@@ -43,7 +42,6 @@
     .aiva-rail:hover .aiva-rail-track { animation-play-state: paused; }
 }
 @media (max-width: 639px) {
-    .aiva-rail { --aiva-rail-card-height: 208px; height: auto; padding-bottom: 12px; }
     .aiva-rail-slot [data-home-card-media]:not([data-no-image]) { height: 106px; }
 }
 @media (any-pointer: coarse), (prefers-reduced-motion: reduce) {
