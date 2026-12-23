@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 21,
+      "admitted": 22,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 16,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 15,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -50,8 +50,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 8,
-      "verifiedReserveGap": 2
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
@@ -119,22 +119,21 @@
         "intel-uk-v2g-interop-20261221",
         "intel-vestas-greece-20261222",
         "intel-xpeng-yoyo-guangzhou-20261222",
+        "startup-amca-factory-records-20261209",
         "startup-amit-yali-factory-20261204",
         "startup-aniai-di-grill-20261218",
         "startup-apkudo-device-passport-20261221",
         "startup-autoflight-v5000-cabin-20261207",
+        "startup-fly-media-studio-20261203",
         "startup-galbot-ittf-chengdu-20261202",
         "startup-neolix-tiongnam-johor-20261208",
         "startup-orboh-floor-sorting-20261217",
         "startup-qti-quedge-seed-20261201"
       ],
       "failed": [],
-      "untested": [
-        "startup-amca-factory-records-20261209",
-        "startup-fly-media-studio-20261203"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-23T09:01:02.984Z",
+    "checkedAt": "2026-12-23T11:27:21.324Z",
     "eligibleIds": [
       "classic-beluga-nose-1994",
       "classic-dayton-balance-1901",
@@ -179,7 +178,7 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 17,
+    "pending": 18,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -188,8 +187,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 67,
-  "totalAdmitted": 48,
+  "uniqueAdmitted": 68,
+  "totalAdmitted": 49,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -207,7 +206,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 21,
+      "admitted": 22,
       "waiting": 0,
       "reference": 10
     },
@@ -379,7 +378,7 @@
     },
     "intel": {
       "today": {
-        "total": 21,
+        "total": 22,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -426,7 +425,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 94,
+        "total": 95,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -673,11 +672,12 @@
         ]
       },
       "next": {
-        "total": 8,
+        "total": 10,
         "subjects": {
+          "US": 3,
           "IN": 1,
-          "US": 2,
           "CN": 3,
+          "BR": 1,
           "JP": 1,
           "CA": 1
         },
@@ -689,11 +689,12 @@
           "CA": 1
         },
         "exposed": {
+          "US": 3,
           "IN": 1,
-          "US": 2,
           "KR": 1,
           "GB": 1,
           "CN": 3,
+          "BR": 1,
           "JP": 1,
           "CA": 1
         },
@@ -711,15 +712,15 @@
             1
           ],
           [
+            "amca.com",
+            1
+          ],
+          [
             "autoflight.com",
             1
           ],
           [
-            "orboh.com",
-            1
-          ],
-          [
-            "prnewswire.co.uk",
+            "news.crunchbase.com",
             1
           ]
         ]
@@ -816,6 +817,7 @@
     "intel-nz-sh2-gorge-20261221",
     "intel-proton-lumo-translation-20261221",
     "intel-roman-contrast-20261222",
+    "intel-va272-ground-support-20261222",
     "intel-wa-video-scarborough-20261221",
     "intel-watchos-tvos-certificate-20261221",
     "startup-agibot-macao-science-20261218",
@@ -904,6 +906,7 @@
     "intel-hk-icms-district-20261221",
     "intel-linux-73-lts-20261222",
     "intel-roman-contrast-20261222",
+    "intel-va272-ground-support-20261222",
     "startup-agibot-macao-science-20261218",
     "startup-galileo-c1w-marbella-20261217",
     "waveshare-esp32-s3-touch-amoled-143c-34383-cn",
