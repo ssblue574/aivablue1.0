@@ -1,0 +1,168 @@
+{
+  "id": "waveshare-esp32-s3-touch-amoled-143c-34383-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-AMOLED-1.43C 音乐可视化开发板（带锂电版）",
+  "title": "让圆屏跟着鼓点跳，PharmacyRave 怎样听出一拍？",
+  "gist": "社区作者 khromov 用微雪 1.43C 上的麦克风采集房间里的音乐，在板上识别节拍，让图案随着低音脉冲放大、旋转。现场能看到画面跟拍，噪声却会影响速度读数。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-AMOLED-1.43C",
+  "category": "创作工具 · 音乐可视化",
+  "price": {
+    "value": 179.78,
+    "currency": "CNY",
+    "type": "微雪中国商城带锂电池版单件在售价"
+  },
+  "source": "微雪电子 Waveshare 中国商城、原厂手册及 khromov 的 PharmacyRave 源码与实测记录",
+  "occurredAt": "2026-12-15",
+  "occurredAtBasis": "北京时间 12 月 15 日，社区作者 khromov 在 PopkaStudio 分支交付适用于微雪既有 ESP32-S3-Touch-AMOLED-1.43C 的 PharmacyRave 源码、构建脚本和单板实测记录。该应用首次将该板的麦克风采样、节拍检测和场景动画结合。12 月 22 日拆出独立工程，未将迁移日作为首次交付日。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.43C.htm",
+  "smartFeature": "板载麦克风采集声音，固件分析低频能量随时间的变化，用自适应阈值识别鼓点，再控制图案缩放、旋转和场景切换，让使用者直接看到音乐节奏。",
+  "smartSourceUrl": "https://github.com/khromov/PopkaStudio/commit/5b0421998911040902f70d0302b39c48166dc800",
+  "chinaPrice": {
+    "value": 179.78,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-23"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.43C.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-amoled-1.43c.htm?sku=34383"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.43C.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.43C/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.43C/8cea11ddae6167dd591d1f5465fd7b615080360f/README.md",
+    "https://github.com/khromov/PopkaStudio/commit/5b0421998911040902f70d0302b39c48166dc800",
+    "https://raw.githubusercontent.com/khromov/esp32-pharmacy-rave-visualizer/c99c8c42101f3c565edb2af5959fae28c5676c02/README.md",
+    "https://raw.githubusercontent.com/khromov/esp32-pharmacy-rave-visualizer/c99c8c42101f3c565edb2af5959fae28c5676c02/SCENES.md",
+    "https://raw.githubusercontent.com/khromov/esp32-pharmacy-rave-visualizer/c99c8c42101f3c565edb2af5959fae28c5676c02/PharmacyRave/rave_audio.h",
+    "https://github.com/khromov/esp32-pharmacy-rave-visualizer/commit/1a2c2adc78d920726cf80c6ca254b1d43a25c3d9",
+    "https://github.com/khromov/esp32-pharmacy-rave-visualizer/commit/6a8909a0da5857a874b97531b00003fb3d777314",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-amoled-1.43c.htm?sku=34383"
+  ],
+  "risk": "环境声音也会进入麦克风。作者在房间里难以稳定核对速度读数，不能用画面跟拍效果判断节拍测量精度。",
+  "gap": "实机反馈来自一块 1.43C，尚无不同音箱距离、背景噪声和曲风下的统一误差数据。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.43C/8cea11ddae6167dd591d1f5465fd7b615080360f/docs/images/esp32-s3-touch-amoled-1.43c.jpg",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-AMOLED-1.43C 原厂文档配图，Apache License 2.0，缩放用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.43C/8cea11ddae6167dd591d1f5465fd7b615080360f/LICENSE",
+  "features": [
+    "从麦克风采样中提取三十二个频段，按低频变化检测节拍",
+    "利用近期节拍间隔估算每分钟拍数，驱动画面脉冲",
+    "可按节拍自动切换场景，也可轻触屏幕手动换景"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "34383"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.43 英寸 AMOLED，466 × 466 像素"
+    },
+    {
+      "label": "显示驱动",
+      "value": "CO5300"
+    },
+    {
+      "label": "电容触控",
+      "value": "CST820"
+    },
+    {
+      "label": "音频输入",
+      "value": "双麦克风阵列，ES7210"
+    },
+    {
+      "label": "存储",
+      "value": "8 MB Flash，8 MB PSRAM"
+    },
+    {
+      "label": "出货版本",
+      "value": "带锂电池"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · PharmacyRave 社区应用",
+    "opening": "在音箱旁边放一块小圆屏，鼓一响，屏上的光圈就向外推开。要让它看起来踩准节奏，先得把持续的低音和突然落下的鼓点分开。",
+    "chapters": [
+      {
+        "kicker": "01｜收音",
+        "title": "从房间里正在播放的音乐开始",
+        "body": "十二月十五日，社区作者 khromov 在 PopkaStudio 的开发分支里交付了 PharmacyRave。作者选用微雪 1.43C 触控开发板，利用板上已有的麦克风采集音乐，用圆屏显示跟随节拍变化的图案。音箱和小屏之间不用接音频线，也不用先把歌曲导入开发板。作者在一块实物上试过，房间里放音乐时，能看到动画跟着拍子动起来。后来项目拆成了独立工程，准备自己动手的人可以直接从单独的项目说明开始。",
+        "facts": [
+          {
+            "label": "首次交付",
+            "value": "2026 年 12 月 15 日"
+          },
+          {
+            "label": "实测设备",
+            "value": "微雪 1.43C 触控板"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜节拍",
+        "title": "低音一直很响，怎样找到下一拍",
+        "body": "固件每秒采集两万两千零五十个音频样本，每增加二百五十六个样本就重新分析一次。它通过频谱计算，把六十赫兹到一万赫兹之间的声音分成三十二个频段。判断鼓点时，程序关注最低几个频段相对之前增加了多少，并根据最近的变化调整判断门槛。这样，持续的低音和刚刚敲下的底鼓会给出不同的信号。检测到一拍后，画面可以立即放大，再逐渐收回。换一段鼓点更分明的音乐，比较两次脉冲之间的距离，就能观察到节奏变化。",
+        "facts": [
+          {
+            "label": "分析窗口",
+            "value": "1024 个采样点"
+          },
+          {
+            "label": "频段数量",
+            "value": "32 个"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜画面",
+        "title": "能跟拍，不一定能测准速度",
+        "body": "在独立工程里，作者把圆屏画成六十六行、六十六列的发光点阵。场景通常每十六拍切换一次，至少停留八秒，长时间找不到拍点则在三十秒后换景。想马上换一个图案，点一下屏幕即可。速度读数要更谨慎地看。作者用每分钟一百二十拍的测试音频离线核对，得到一百二十到一百二十一拍的结果，但在房间里，背景噪声让同样的核对变得困难。拿它给桌面演出做视觉反馈很直观，练习乐器时仍要另备可靠的节拍器。",
+        "facts": [
+          {
+            "label": "换景间隔",
+            "value": "通常 16 拍"
+          },
+          {
+            "label": "离线测试",
+            "value": "120 至 121 拍每分钟"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜安装",
+        "title": "认准末尾的 C，再看电池选项",
+        "body": "微雪中国商城货号 34383 对应带锂电池的 1.43C，单件在售价 179.78 元，可加入购物车。国际商城相同货号标价 31.99 美元。下单前要核对型号末尾的字母和电池选项。到手后还要自行安装社区程序，作者列出的工具包括 Arduino 命令行工具和 3.3.11 版 ESP32 开发核心。下载源码时需要一并取得项目依赖的子模块，构建时用到其中的屏幕和麦克风驱动。板卡与订单问题可向微雪咨询，动画和节拍算法的调整则要查社区工程。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "34383"
+          },
+          {
+            "label": "ESP32 开发核心",
+            "value": "3.3.11"
+          }
+        ]
+      }
+    ]
+  }
+}
