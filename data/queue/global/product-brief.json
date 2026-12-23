@@ -2,33 +2,33 @@
   "schema": 1,
   "day": "2026-12-23",
   "counts": {
-    "raw": 217,
-    "groups": 189,
+    "raw": 219,
+    "groups": 191,
     "merged": 28,
-    "firstSeen": 9,
-    "reportToday": 6,
+    "firstSeen": 11,
+    "reportToday": 7,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
     "verify": 12,
-    "other": 23,
+    "other": 24,
     "undated": 2,
-    "index": 71,
+    "index": 72,
     "older": 51,
     "hold": 28,
     "covered": 2,
     "priceConflicts": 1,
     "targets": 58,
-    "issued": 4,
-    "pending": 6,
+    "issued": 2,
+    "pending": 4,
     "restricted": 2,
-    "pages": 52,
-    "readable": 42,
+    "pages": 54,
+    "readable": 44,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 33,
+    "nativeImages": 35,
     "imageChecked": 11,
     "imageHeaders": 11,
     "salesReview": 0,
@@ -403,33 +403,33 @@
     {
       "day": "2026-12-23",
       "counts": {
-        "raw": 217,
-        "groups": 189,
+        "raw": 219,
+        "groups": 191,
         "merged": 28,
-        "firstSeen": 9,
-        "reportToday": 6,
+        "firstSeen": 11,
+        "reportToday": 7,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
         "verify": 12,
-        "other": 23,
+        "other": 24,
         "undated": 2,
-        "index": 71,
+        "index": 72,
         "older": 51,
         "hold": 28,
         "covered": 2,
         "priceConflicts": 1,
         "targets": 58,
-        "issued": 4,
-        "pending": 6,
+        "issued": 2,
+        "pending": 4,
         "restricted": 2,
-        "pages": 52,
-        "readable": 42,
+        "pages": 54,
+        "readable": 44,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 33,
+        "nativeImages": 35,
         "imageChecked": 11,
         "imageHeaders": 11,
         "salesReview": 0,
@@ -800,6 +800,33 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "0d3b0cc443f61922ce6d",
+      "model": null,
+      "firstSeen": "2026-12-23",
+      "links": [
+        {
+          "title": "LG Display upgrades world's largest OLED panel with 140% brightness boost, AI-driven cost reductions",
+          "url": "https://www.digitimes.com/news/a20261223PD217/lg-display-panel-oled-tv-cost-manufacturing.html",
+          "source": "DigiTimes",
+          "index": false,
+          "firstSeen": "2026-12-23",
+          "reportDate": "2026-12-23",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-23",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1695,6 +1722,33 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "65cdf8ef682071c3c36d",
+      "model": null,
+      "firstSeen": "2026-12-23",
+      "links": [
+        {
+          "title": "九部门出手！人形机器人迎来史上最全国家标准，量产时代加速到来 - www.wenxuan.news",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1YT0xYcjhVRVpZUkY2VFpxa3RCemVVZ3Y4aWlfR0h2TFNOeHVsb2hTOG9tdThNUURUTVlBMnlBS0VUanRXZVB4M1oxU1M1ZzJqWUE?oc=5",
+          "source": "大陆品牌技术演示视频",
+          "index": true,
+          "firstSeen": "2026-12-23",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -4554,7 +4608,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -4676,7 +4731,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -7091,6 +7147,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/322.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
       "day": "2026-12-23",
       "attempts": 1,
@@ -7114,6 +7183,19 @@
         ],
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/220.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "印度公布军用人形机器人 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
       }
     },
     {
@@ -7811,7 +7893,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
-      "checkedAt": "2026-12-23T00:54:23.887Z",
+      "checkedAt": "2026-12-23T06:06:02.633Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -7839,7 +7921,7 @@
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
-      "listedCNY": 176.75,
+      "listedCNY": 146.45,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
