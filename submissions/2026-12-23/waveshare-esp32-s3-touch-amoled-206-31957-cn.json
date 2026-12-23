@@ -1,0 +1,162 @@
+{
+  "id": "waveshare-esp32-s3-touch-amoled-206-31957-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-AMOLED-2.06 腕上交互开发板（带电池版）",
+  "title": "AI 写代码等你点头，MCPWatch 把权限请求送到腕上",
+  "gist": "社区作者 suleymangunel 为微雪 2.06 英寸开发板发布了 MCPWatch 固件。Codex 要执行需授权的操作时，手腕上会有振动提示，你可以允许、拒绝，也可以回到终端再看。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-AMOLED-2.06",
+  "category": "创作工具 · 腕上交互原型",
+  "price": {
+    "value": 179.78,
+    "currency": "CNY",
+    "type": "微雪中国商城带锂电池版在售价"
+  },
+  "source": "微雪电子 Waveshare 中国商城、原厂文档及 suleymangunel 的 MCPWatch 发行记录",
+  "occurredAt": "2026-12-14",
+  "occurredAtBasis": "北京时间 12 月 14 日，社区作者 suleymangunel 公开发布 MCPWatch v1.2.2，发行页时间为 UTC 12 月 13 日 21 时 53 分。同版进度记录明确标为首次公开发行，提供在微雪既有 2.06 英寸开发板上接收、回答 AI 编程工具权限请求的固件及电脑端配套程序，记录了 Mac 实机验证。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-2.06.htm",
+  "smartFeature": "板上 MCP 服务接收 AI 编程助手的提问，固件控制振动和触屏提示，读取用户选择并回传，供电脑端决定继续执行或停止。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/suleymangunel/MCPWatch/v1.2.2/README.md",
+  "chinaPrice": {
+    "value": 179.78,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-23"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-2.06.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm?sku=31957"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-2.06.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-2.06/",
+    "https://github.com/suleymangunel/MCPWatch/releases/tag/v1.2.2",
+    "https://raw.githubusercontent.com/suleymangunel/MCPWatch/v1.2.2/PROGRESS.md",
+    "https://raw.githubusercontent.com/suleymangunel/MCPWatch/v1.2.2/README.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.06/3de8684cc3b27a8b6aa920157ecf399287528181/README.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm?sku=31957"
+  ],
+  "risk": "第三方固件需要自行刷写和配对。授权可能让程序写入文件，看不清命令和目标路径时应回电脑核对。",
+  "gap": "作者记录了 Mac 上的文件写入测试，尚不能据此判断不同电脑、网络和休眠设置下的响应时间。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.06/3de8684cc3b27a8b6aa920157ecf399287528181/docs/images/esp32-s3-touch-amoled-2.06.jpg",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-AMOLED-2.06 原厂文档配图，Apache License 2.0，缩放用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.06/3de8684cc3b27a8b6aa920157ecf399287528181/LICENSE",
+  "features": [
+    "通过振动和屏幕提示需要人回答的编程请求",
+    "对 Codex 权限请求选择允许、拒绝或转回终端",
+    "用触屏按键或屏幕键盘回答 Claude 发来的简短问题",
+    "电脑端队列暂存待处理请求，供开发板唤醒后读取"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "31957"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3R8"
+    },
+    {
+      "label": "屏幕",
+      "value": "2.06 英寸 AMOLED，410 × 502 像素"
+    },
+    {
+      "label": "触控芯片",
+      "value": "FT3168"
+    },
+    {
+      "label": "存储",
+      "value": "8 MB PSRAM，32 MB Flash"
+    },
+    {
+      "label": "出货版本",
+      "value": "带锂电池"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 社区固件 MCPWatch",
+    "opening": "让编程助手改一批文件，起身去看打印机，回来才发现它一直在等一次确认。把这条请求送到手腕上，能省下几次来回走动？",
+    "chapters": [
+      {
+        "kicker": "01｜提醒",
+        "title": "电脑等在哪一步，抬腕就能看",
+        "body": "北京时间十二月十四日，社区作者 suleymangunel 首次公开发布 MCPWatch，版本号是 v1.2.2。用的是微雪已经在售的 2.06 英寸触控开发板。原板有显示屏和触摸输入，刷入这套固件、接好电脑端程序后，板上就能运行模型上下文协议服务，接收编程助手送来的问题。以 Claude Code 为例，需要你选一个方案时，腕上的设备会振动，屏幕显示问题。点一下按钮就能作答，遇到需要补上几个字的情况，还能调出屏幕键盘。",
+        "facts": [
+          {
+            "label": "社区项目",
+            "value": "MCPWatch"
+          },
+          {
+            "label": "首次公开版",
+            "value": "v1.2.2"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜选择",
+        "title": "看不清操作范围，可以留到终端处理",
+        "body": "接入 Codex 后，哪些操作需要征求同意，取决于电脑上的权限设置。遇到需要授权的请求，配套程序会把它送到腕上。屏幕上有三个选择，允许、拒绝，或是回终端再问。比如正让助手整理照片目录，却看到一条意料之外的写入请求，可以先拒绝。要是路径太长，分不清它打算改原件还是副本，就留到电脑上看完整上下文。开发板负责显示和回传选择，代码仍在电脑上运行，是否放行也由使用者判断。",
+        "facts": [
+          {
+            "label": "权限入口",
+            "value": "Codex 权限请求"
+          },
+          {
+            "label": "可选回应",
+            "value": "允许、拒绝、回终端处理"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜等待",
+        "title": "一次文件写入，等了三十秒才送到腕上",
+        "body": "作者在同版进度记录里写下了一次 Mac 测试。早上六点十六分二十五秒，一条往桌面写测试文件的请求进入队列。开发板在五十五秒取到请求，使用者在六点十七分零一秒点了允许，文件随后写入桌面。这次从排队到取件隔了三十秒。理解这个间隔很有用，开发板可以在两次检查之间休眠，由电脑暂存请求。想离开座位等提醒，要让电脑保持唤醒，并让两端留在同一网络。换到另一处网络，不能照搬这次测试的等待时间。",
+        "facts": [
+          {
+            "label": "实测平台",
+            "value": "Mac"
+          },
+          {
+            "label": "该次排队至取件",
+            "value": "30 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "先分清开发板、供电和软件",
+        "body": "微雪中国商城中，货号 31957 对应带锂电池的版本，单件标价 179.78 元，可加入购物车。国际商城同一货号标价 31.99 美元。页面同时列有不带电池的选项，下单前要看选中的是哪一款，避免只按屏幕尺寸选购。首次尝试可先在桌上用 USB-C 数据线连接开发板，按项目说明刷写固件，再按所用的 macOS 或 Windows 环境配置配套程序。板卡规格与订单问题可找微雪，固件兼容和配对问题则要查社区项目记录。购买开发板并不包含 AI 编程服务。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "31957"
+          },
+          {
+            "label": "供电选项",
+            "value": "本款包含锂电池"
+          }
+        ]
+      }
+    ]
+  }
+}
