@@ -24348,6 +24348,51 @@
   ],
   "articles": [
     {
+      "id": "intel-linux-73-lts-20261222",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-22",
+      "displayDate": "2026-12-22",
+      "line": "资讯",
+      "source": "Linux 内核官网维护清单（kernel.org）",
+      "sourceUrl": "https://www.kernel.org/releases.html",
+      "locales": {
+        "zh": {
+          "title": "Linux 7.3 入选长期支持内核，为什么两条旧分支的维护期反而更长？",
+          "lead": "12月22日，Linux 内核官网把7.3列入长期维护清单，预计维护到2028年10月。对正在给机器人和工业网关选系统的团队，清单上还有一个容易忽略的细节：6.12和6.18目前都排到了同年12月。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "如果一款工业网关打算在2027年初量产，工程师在年底看到 Linux 7.3 获得长期支持，可能会先给采购部门报一个两年维护期。把官网上的日期放在一起看，这笔账得重新算。7.3 的正式发布日期是2026年10月18日，长期支持身份在12月22日确认，当前列出的预计维护终点是2028年10月。设备出厂时，这段时间已经用掉了几个月。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次进入长期维护名单的是7.3。虽然更新的7.4已经发布，维护团队仍然选择了前一个版本。内核官网将 Greg Kroah-Hartman 和 Sasha Levin 列为7.3的维护者。早在11月，维护者就曾公开讨论这一选择，直到12月的维护表更新，设备团队才有了可供排期的正式记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "长期维护具体能给设备带来什么？按照内核官网的说明，开发者先在主线修复问题，再把适用的修复移回较早的代码分支。长期维护分支主要接收重要修复。对于已经跑通相机、雷达和运动控制接口的机器人，这让团队有机会在保留原有内核系列的同时更新部分代码。至于某款相机的新功能会不会随之出现，还得看相应驱动和设备厂商的支持情况。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "同一张表上，2024年11月发布的6.12和2025年11月发布的6.18，预计都维护到2028年12月，比7.3当前的终点晚两个月。旧分支在后续维护中可能获得延期，新分支刚入选时公布的是初始计划。把版本号按大小排列，得到的顺序和剩余维护时间的长短并不一致。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "设备实际运行的内核还可能由发行版或板卡供应商单独维护。以一台采用定制系统的边缘计算设备为例，即便上游已经提供了修复，仍要有人把改动合入对应的板卡代码，重新构建镜像并完成外设回归测试。官网本次更新没有承诺这些下游环节的交付日期。"
+            }
+          ],
+          "insight": "正在使用6.12或6.18的团队，单为延长维护期而切换7.3，目前看不到时间收益。更有价值的验证是让供应商拿出最近一次上游修复进入量产镜像的记录，核对耗时和测试覆盖的外设，再决定新硬件支持是否值得一次迁移。"
+        }
+      },
+      "image": "/images/cards/intel-linux-73-lts-20261222.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/LinuxCon_Europe_Greg_Kroah-Hartman_03.jpg",
+      "imageCredit": "Krd / Wikimedia Commons，Greg Kroah-Hartman 在德国杜塞尔多夫 LinuxCon Europe 2014 演讲资料照，2014年10月15日，裁切转码按 CC BY-SA 4.0 同许可共享，https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Greg_Kroah-Hartman_03.jpg",
+      "admittedOn": "2026-12-23"
+    },
+    {
       "id": "intel-br-evt-dispatch-20261221",
       "channel": "intel",
       "kind": "headline",
