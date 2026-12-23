@@ -1,0 +1,23 @@
+{
+  "id": "intel-mesa-2633-v3dv-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "Mesa 3D 项目发布说明",
+  "sourceUrl": "https://docs.mesa3d.org/relnotes/26.3.3.html",
+  "verifiedSources": [
+    "https://docs.mesa3d.org/relnotes/26.3.3.html",
+    "https://linuxiac.com/mesa-26-3-3-released-with-amd-anti-lag-intel-vulkan-gaming-fixes/",
+    "https://www.phoronix.com/news/Mesa-26.3.3-Released"
+  ],
+  "title": "Mesa 26.3.3 修复树莓派5性能查询泄漏，也纠正了部分AMD平台的视频编码错误",
+  "lead": "在树莓派5上反复采集图形性能数据，测量动作本身也可能消耗系统资源。Mesa 12月21日发布的维护版本修复了这条路径上的文件描述符泄漏，涉及用Vulkan做性能查询的程序。",
+  "content": "一块树莓派5连续跑一夜图形测试，画面始终正常，能否说明程序稳定？如果测试工具每一轮都向图形驱动查询性能，还值得记下进程打开的文件描述符数量。开源图形软件栈Mesa在26.3.3版修复的一个问题，恰好就出现在结束性能查询的步骤。\n\n按照项目发布说明，树莓派5使用的V3DV驱动在执行Vulkan命令vkCmdEndQuery结束性能查询时，会泄漏用于同步的文件描述符。应用程序借助这类资源跟踪任务是否完成。一个进程能同时持有的描述符有上限，反复走到有问题的代码路径，留给其他操作的余量就可能越来越少。没有进行这类查询的普通显示程序，不能仅凭运行时间长就认定受到影响。\n\n对用树莓派搭建自动化测试台的团队，可以固定同一场景、查询频率和测试轮数，在升级前后分别记录预热结束时以及每轮结束后的描述符数量。再做一组关闭性能查询的对照，观察差距是否随轮数扩大。这样即便平均帧率几乎不动，也能看出更新有没有改善资源回收。\n\n这次维护还涉及另一类容易被平均帧率掩盖的问题。AMD的Phoenix平台使用第四代视频编解码单元时，通过RADV驱动调用Vulkan Video编码H.264视频，部分预测帧左上角第一个宏块的上半部分会错误地以黑色为预测基础。项目列出的复现场景包括FFmpeg的h264_vulkan编码器。验证时可以用左上角带运动细节的素材，逐帧比较解码结果。\n\nMesa把26.3.3列为针对26.3.2之后问题的修复版本。国内团队部署时还要核对发行版实际提供的软件包，以及程序选中的图形驱动。即使安装了同一个版本，各驱动向应用报告的Vulkan接口版本也可能不同。只有确认测试调用了对应的驱动和功能，升级前后的对比才有意义。",
+  "insight": "对长期运行的图形设备，验收指标可以加上每千轮查询后仍占用的描述符数量。帧率衡量的是渲染速度，资源占用随轮次变化的趋势更能暴露这次修复针对的故障。短时间跑分很可能漏掉它。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Raspberry_Pi_5_Board.jpg/1280px-Raspberry_Pi_5_Board.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_Board.jpg",
+  "imageCredit": "SimonWaldherr（Simon Waldherr）/ Wikimedia Commons，2024年树莓派5实板资料照。裁切转码沿用 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/"
+}
