@@ -1,0 +1,164 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-169-27350-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-LCD-1.69 触控开发板",
+  "title": "DeskCat 让桌上的猫眨眨眼，提醒你编程助手有了进展",
+  "gist": "社区项目 DeskCat 首次公开发布固件和 Mac 应用。微雪触控板上的猫能跟着手指转动眼睛，也能用表情提示编程任务进展，或把电脑播放的声音画成七个频段。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-1.69",
+  "category": "创作工具 · 桌面交互原型",
+  "price": {
+    "value": 119.18,
+    "currency": "CNY",
+    "type": "微雪中国商城触控版单件在售价"
+  },
+  "source": "微雪电子 Waveshare 中国商城及原厂文档、rapidrabbit76 的 DeskCat 发行记录",
+  "occurredAt": "2026-12-20",
+  "occurredAtBasis": "北京时间 12 月 20 日，社区作者 rapidrabbit76 首次公开发布 DeskCat v0.8.0，交付适用于微雪既有 ESP32-S3-Touch-LCD-1.69 触控板的固件、Apple 芯片 Mac 应用和外壳文件。该版本将编程助手事件和音频频段映射到屏幕表情，发行说明标明保留原厂分区表的应用镜像经过实机测试。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.69.htm",
+  "smartFeature": "开发板识别触摸和摇动，控制屏幕上的眼睛。配对后，Mac 分析七个音频频段，或将 AI 编程助手的任务事件传给开发板，用图形变化提示播放和工作状态。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/rapidrabbit76/deskcat/v0.8.0/README.md",
+  "chinaPrice": {
+    "value": 119.18,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-23"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.69.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-1.69.htm?sku=27350"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.69.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.69/",
+    "https://github.com/rapidrabbit76/deskcat/releases/tag/v0.8.0",
+    "https://raw.githubusercontent.com/rapidrabbit76/deskcat/v0.8.0/README.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.69/f24f10d53d4cff5c2e2ac47a2e23da39a82454a6/README.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-lcd-1.69.htm?sku=27350"
+  ],
+  "risk": "电脑端应用只面向 Apple 芯片 Mac，发行包未经苹果公证。音乐响应会处理电脑播放的通知和通话声，使用前需评估录音权限。",
+  "gap": "作者在保留原厂分区表的板上测试了应用镜像，完整镜像尚无实机验证。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.69/f24f10d53d4cff5c2e2ac47a2e23da39a82454a6/docs/images/esp32-s3-touch-lcd-1.69.jpg",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-1.69 原厂文档配图，Apache License 2.0，缩放用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.69/f24f10d53d4cff5c2e2ac47a2e23da39a82454a6/LICENSE",
+  "features": [
+    "触屏拖动控制视线，短按和长按触发表情变化",
+    "用抬眼、眨眼和微笑提示编程助手的不同任务阶段",
+    "将 Mac 播放声音的七个频段画进眼睛，可调节灵敏度和柱条高度"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "27350"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3R8"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.69 英寸电容触摸 LCD，240 × 280 像素"
+    },
+    {
+      "label": "触控芯片",
+      "value": "CST816T"
+    },
+    {
+      "label": "存储",
+      "value": "8 MB PSRAM，16 MB Flash"
+    },
+    {
+      "label": "无线连接",
+      "value": "2.4 GHz Wi-Fi、蓝牙 LE 5"
+    },
+    {
+      "label": "运动传感器",
+      "value": "六轴 IMU"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 社区项目 DeskCat",
+    "opening": "一边画图，一边让编程助手修改脚本，来回切换窗口容易打断思路。屏幕旁放一双会动的猫眼，能告诉你什么时候值得切回去看一眼。",
+    "chapters": [
+      {
+        "kicker": "01｜表情",
+        "title": "眨眼和微笑，分别说明什么",
+        "body": "十二月二十日，社区作者 rapidrabbit76 首次公开发布 DeskCat。把微雪 1.69 英寸触控开发板刷上这套固件，再通过蓝牙连到配套的 Mac 应用，就能把编程助手的工作进度摆到桌面上。接好事件通知后，Claude Code、OpenCode 2 或 Codex 开始处理任务，猫会抬眼。工具调用成功时，它会眨一下眼，十二秒内最多一次，免得连续调用时闪个不停。等助手写完回复，猫会微笑。它只接收事件名称，没读测试结果，看到笑脸还得自己确认代码能不能用。",
+        "facts": [
+          {
+            "label": "首次公开版",
+            "value": "v0.8.0"
+          },
+          {
+            "label": "成功眨眼间隔",
+            "value": "至少 12 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜声音",
+        "title": "两只眼睛也能画出音乐的起伏",
+        "body": "放音乐时，电脑端应用可以分析正在播放的声音，将七个频段的数值大约每八十毫秒发给开发板一次。选均衡器模式，两只眼睛里就会出现跟随声音变化的柱条。灵敏度决定信号放大多少，强度影响柱条画多高。静下来半秒，猫就恢复原来的表情。这里的输入来自 Mac 的系统音频，来电和消息提示也会让它动起来。若想在听歌时仍优先看到编程进度，可以关闭音乐优先选项，免得柱条盖住任务提示。",
+        "facts": [
+          {
+            "label": "频段",
+            "value": "7 个"
+          },
+          {
+            "label": "静音后恢复",
+            "value": "约 0.5 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜触摸",
+        "title": "拔掉电脑连接，还能玩什么",
+        "body": "单独用 USB 供电，刷好固件的开发板就能眨眼、四处张望。用手指在屏上拖动，猫眼会跟着走。短点一下，它会脸红微笑，按住约一秒再松手，它又会露出吃惊的表情。板上还有六轴运动传感器，清醒时摇两三下，眼睛会转上两秒。想用手边的设备试做，先确认板子带电容触控。配套应用要求使用 Apple 芯片的 Mac，音乐响应还要求 macOS 14.2 或更高版本及系统音频录制权限，默认关闭。",
+        "facts": [
+          {
+            "label": "独立运行",
+            "value": "USB 供电即可触摸互动"
+          },
+          {
+            "label": "音乐响应",
+            "value": "macOS 14.2 或更高版本"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "买到的是开发板，外壳需要另做",
+        "body": "微雪中国商城的触控版货号是 27350，单件在售价 119.18 元，可以加入购物车。国际商城相同货号单件标价 21.99 美元。社区另附可供三维打印的外壳和底座文件，想先试用可直接接 USB-C 数据线，不必先买电池。作者保留了原厂引导程序和分区表，只刷应用镜像完成实机测试。发行包里还有会替换分区表的完整镜像，作者注明未做硬件测试。电脑端应用也未经苹果公证。板卡和订单可向微雪咨询，固件与应用兼容问题则要查社区项目记录。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "27350"
+          },
+          {
+            "label": "外壳文件",
+            "value": "3MF 格式"
+          }
+        ]
+      }
+    ]
+  }
+}
