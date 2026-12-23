@@ -1,0 +1,170 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-185b-34554-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-LCD-1.85B 圆屏开发板（带锂电版）",
+  "title": "玄关刚才有人走过吗？Homi 把家里的动态放上微雪圆屏",
+  "gist": "社区作者 anbossistems 用微雪 1.85B 做了一块 Home Assistant 面板。它能提示哪些房间检测到了活动，显示上次变化距今多久，也能用手指划动圆环调灯。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-1.85B",
+  "category": "智能家居 · 房间控制面板",
+  "price": {
+    "value": 208.06,
+    "currency": "CNY",
+    "type": "微雪中国商城带锂电版单件在售价"
+  },
+  "source": "微雪电子 Waveshare 中国商城、原厂手册及 anbossistems 的 Homi 工程和测试记录",
+  "occurredAt": "2026-12-07",
+  "occurredAtBasis": "12 月 7 日，社区作者 anbossistems 公开提交适配微雪既有 ESP32-S3-Touch-LCD-1.85B 的 Homi 工作原型，同日交付 v0.7 对应源码。新增的家庭面板应用按房间呈现运动传感器状态并控制灯光，项目记录了实机唤醒和灯控测试。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.85B.htm",
+  "smartFeature": "板上 BQ27220 检测电池电压，社区固件据此估算电量，并按时段和闲置时间控制背光。面板通过 Home Assistant 获取运动检测状态，提示有活动的房间并提供触屏灯控。",
+  "smartSourceUrl": "https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.85B/",
+  "chinaPrice": {
+    "value": 208.06,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-23"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.85B.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-1.85b.htm?sku=34554"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.85B.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.85B/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/5a98b8da1948340c07032a408ac0d93c47ca558f/README.md",
+    "https://github.com/anbossistems/homi/commit/38f88a88756050ebaebfd3bf0ee4ef5a27deaa60",
+    "https://github.com/anbossistems/homi/commit/b1df0b87c6f243df5cdd40d86b25a86a63a834fd",
+    "https://github.com/anbossistems/homi/tree/v0.7",
+    "https://raw.githubusercontent.com/anbossistems/homi/v0.7/README.md",
+    "https://raw.githubusercontent.com/anbossistems/homi/v0.7/source/homi-fw/NOTES.md",
+    "https://raw.githubusercontent.com/anbossistems/homi/v0.7/source/homi-fw/main/home.cpp",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-lcd-1.85b.htm?sku=34554",
+    "https://raw.githubusercontent.com/anbossistems/homi/v0.7/source/homi-fw/main/power.cpp"
+  ],
+  "risk": "运行原型需要配置自己的 Home Assistant、传感器和灯具。运动记录只能反映探测器状态，不能确认房间是否一直有人。",
+  "gap": "项目按作者家中的设备编排房间，其他家庭需要修改配置并重新编译，尚无统一的跨品牌兼容清单。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/5a98b8da1948340c07032a408ac0d93c47ca558f/docs/images/esp32-s3-touch-lcd-1.85b.jpg",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-1.85B 原厂文档配图，Apache License 2.0，缩放用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.85B/5a98b8da1948340c07032a408ac0d93c47ca558f/LICENSE",
+  "features": [
+    "按房间显示运动检测状态和上次变化距今的时间",
+    "在房间列表开关灯光，通过圆环调整兼容灯具的亮度和颜色",
+    "根据昼夜与闲置时长自动调暗或关闭屏幕，双击唤醒",
+    "连接中断时在已保存的无线网络中选择信号最强的一项"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "34554"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3R8"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.85 英寸圆形 LCD，360 × 360 像素"
+    },
+    {
+      "label": "触控芯片",
+      "value": "CST816S"
+    },
+    {
+      "label": "存储",
+      "value": "8 MB PSRAM，16 MB Flash"
+    },
+    {
+      "label": "电量检测",
+      "value": "BQ27220"
+    },
+    {
+      "label": "随附电池",
+      "value": "3.7 V，500 mAh"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · Homi 社区家居面板",
+    "opening": "睡前发现走廊的灯还亮着，先看看玄关有没有动静，再决定要不要关灯。对已经装了运动传感器的家庭，这两件事可以在同一块圆屏上完成。",
+    "chapters": [
+      {
+        "kicker": "01｜动静",
+        "title": "屏幕上的时间从哪里来",
+        "body": "十二月七日，社区作者 anbossistems 公开了 Homi 家居面板原型。它运行在微雪 1.85B 圆屏开发板上，从 Home Assistant 订阅家里已有的传感器状态。作者把玄关和卫生间的运动探测器接入后，屏保就能列出当前有动静的位置。点进房间列表，还能看到状态上次改变距今多少分钟。这个数字是根据系统记录的变化时间算出来的。有人坐着读书时，探测器可能很久没有新信号，关灯前还得考虑屋里的人是不是只是没动。",
+        "facts": [
+          {
+            "label": "状态来源",
+            "value": "Home Assistant"
+          },
+          {
+            "label": "作者接入的房间",
+            "value": "玄关、卫生间"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜灯光",
+        "title": "开关在列表里，调光用圆环",
+        "body": "想关一盏灯，在对应房间的列表里就可以操作。想把亮度调低，则可以打开灯具的控制页，沿着屏幕外圈滑动。作者以厨房吊灯为例，给亮度、色调和颜色安排了环形控件。空调控制页也借用了圆屏的形状，把温度调节放在圆环上。面板将操作交给 Home Assistant 执行，作者在测试记录里确认灯光指令已经生效。自己搭建时要先看灯具开放了哪些控制项，只有开关的设备接上面板也不会多出调色能力。",
+        "facts": [
+          {
+            "label": "灯具输入",
+            "value": "触屏开关与滑动调节"
+          },
+          {
+            "label": "实测记录",
+            "value": "灯光指令执行成功"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜夜间",
+        "title": "半夜摸到屏幕，先唤醒再操作",
+        "body": "这块板带有 BQ27220 电量检测芯片。作者发现电量百分比尚未校准，在原型里改用电压曲线估算剩余电量。为了缩短亮屏时间，白天空闲两分钟后，面板会把亮度降到百分之十，五分钟后熄屏。自动模式下，晚上十一点到次日早上七点执行夜间设置，亮度降到百分之八，三十秒后熄屏。屏幕暗下来后，普通触摸不会直接传给下面的控件。双击屏幕或按 BOOT 键唤醒，再选要操作的灯。",
+        "facts": [
+          {
+            "label": "白天熄屏",
+            "value": "闲置 5 分钟"
+          },
+          {
+            "label": "夜间熄屏",
+            "value": "闲置 30 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜安装",
+        "title": "先核对型号末尾的 B",
+        "body": "微雪中国商城带锂电版货号 34554，单件在售价 208.06 元，可加入购物车。国际商城相同货号标价 37.99 美元。项目针对 1.85B 布线，不能直接套用到 1.85 或 1.85C。作者使用 ESP-IDF 5.5.4，使用者需要按自家情况修改房间和设备清单，编译固件并配置家庭服务地址。当前工程最多处理三十二个实体，设备多的家庭可以先挑常用灯具和传感器。微雪负责板卡和订单咨询，家居联动属于社区项目，需要自行适配。",
+        "facts": [
+          {
+            "label": "开发环境",
+            "value": "ESP-IDF 5.5.4"
+          },
+          {
+            "label": "实体上限",
+            "value": "32 个"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 0,
       "stalled": 0,
       "visible": 1,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 24,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -161,8 +161,8 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 3,
+    "needed": 7,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -170,8 +170,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 52,
-  "totalAdmitted": 34,
+  "uniqueAdmitted": 53,
+  "totalAdmitted": 35,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -184,7 +184,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 2,
+      "admitted": 3,
       "waiting": 0,
       "reference": 12
     },
@@ -203,18 +203,18 @@
     "since": "2026-12-17",
     "through": "2026-12-23",
     "today": {
-      "china": 2,
+      "china": 3,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
       "shareKnown": 1
     },
     "lastSevenDays": {
-      "china": 4,
+      "china": 5,
       "overseas": 2,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.6666666666666666
+      "shareKnown": 0.7142857142857143
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -232,7 +232,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 2,
+        "china": 1,
         "overseas": 6
       },
       "met": false
@@ -295,40 +295,40 @@
   "regions": {
     "product": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {
-          "CN": 2
+          "CN": 3
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 2
+          "CN": 3
         },
         "sources": {},
         "exposed": {
-          "CN": 2
+          "CN": 3
         },
         "concentrated": [],
         "topSources": [
           [
             "waveshare.net",
-            2
+            3
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 6,
+        "total": 7,
         "subjects": {
-          "CN": 4,
+          "CN": 5,
           "US": 2
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 4,
+          "CN": 5,
           "US": 2
         },
         "sources": {},
         "exposed": {
-          "CN": 4,
+          "CN": 5,
           "US": 2
         },
         "concentrated": [
@@ -338,7 +338,7 @@
         "topSources": [
           [
             "waveshare.net",
-            4
+            5
           ],
           [
             "docs.luxonis.com",
@@ -782,7 +782,8 @@
     "startup-tractian-qia-machine-health-20261221",
     "startup-visionx-aegis-tracex-20261117",
     "waveshare-esp32-s3-touch-amoled-206-31957-cn",
-    "waveshare-esp32-s3-touch-lcd-169-27350-cn"
+    "waveshare-esp32-s3-touch-lcd-169-27350-cn",
+    "waveshare-esp32-s3-touch-lcd-185b-34554-cn"
   ],
   "liveIds": [
     "classic-altoona-grade-18540215",
@@ -838,7 +839,8 @@
   ],
   "awaitingReleaseIds": [
     "startup-agibot-macao-science-20261218",
-    "waveshare-esp32-s3-touch-lcd-169-27350-cn"
+    "waveshare-esp32-s3-touch-lcd-169-27350-cn",
+    "waveshare-esp32-s3-touch-lcd-185b-34554-cn"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
