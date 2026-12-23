@@ -33,7 +33,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 11,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -50,8 +50,8 @@
       "reserveGap": 2,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 6,
-      "verifiedReserveGap": 4
+      "rehearsed": 8,
+      "verifiedReserveGap": 2
     },
     "flash": {
       "label": "发布快讯",
@@ -113,6 +113,7 @@
         "intel-kimi-flash-access-20261222",
         "intel-njt-ml3-hoboken-20261221",
         "intel-nordex-iowa-orders-20261222",
+        "intel-openai-control-room-20261222",
         "intel-poland-s11-bobolice-20261222",
         "intel-romania-a0-dn7-20261221",
         "intel-uk-v2g-interop-20261221",
@@ -121,18 +122,16 @@
         "startup-amit-yali-factory-20261204",
         "startup-aniai-di-grill-20261218",
         "startup-apkudo-device-passport-20261221",
+        "startup-autoflight-v5000-cabin-20261207",
         "startup-galbot-ittf-chengdu-20261202",
         "startup-neolix-tiongnam-johor-20261208",
-        "startup-orboh-floor-sorting-20261217"
+        "startup-orboh-floor-sorting-20261217",
+        "startup-qti-quedge-seed-20261201"
       ],
       "failed": [],
-      "untested": [
-        "intel-openai-control-room-20261222",
-        "startup-autoflight-v5000-cabin-20261207",
-        "startup-qti-quedge-seed-20261201"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-23T05:00:59.971Z",
+    "checkedAt": "2026-12-23T07:29:21.316Z",
     "eligibleIds": [
       "classic-beluga-nose-1994",
       "classic-dayton-balance-1901",
@@ -485,7 +484,7 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -665,26 +664,29 @@
         ]
       },
       "next": {
-        "total": 6,
+        "total": 8,
         "subjects": {
           "IN": 1,
           "US": 2,
-          "CN": 2,
-          "JP": 1
+          "CN": 3,
+          "JP": 1,
+          "CA": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
           "KR": 1,
-          "GB": 1
+          "GB": 1,
+          "CA": 1
         },
         "exposed": {
           "IN": 1,
           "US": 2,
           "KR": 1,
           "GB": 1,
-          "CN": 2,
-          "JP": 1
+          "CN": 3,
+          "JP": 1,
+          "CA": 1
         },
         "concentrated": [
           "CN",
@@ -696,15 +698,19 @@
             3
           ],
           [
+            "acceleratefund.ca",
+            1
+          ],
+          [
+            "autoflight.com",
+            1
+          ],
+          [
             "orboh.com",
             1
           ],
           [
             "prnewswire.co.uk",
-            1
-          ],
-          [
-            "stock.mk.co.kr",
             1
           ]
         ]
