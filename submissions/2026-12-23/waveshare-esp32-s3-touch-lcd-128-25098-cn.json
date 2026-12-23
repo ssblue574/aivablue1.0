@@ -1,0 +1,163 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-128-25098-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-LCD-1.28 圆屏触控开发板",
+  "title": "打印机暂停了，Klippyface 让微雪小圆屏继续亮着",
+  "gist": "Klippyface 0.9.0 为微雪 1.28 英寸触控板提供专用固件。它读取 Klipper 打印机的状态，判断什么时候该保持亮屏，机器休息后再调暗，轻触就能看当前进度。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-1.28",
+  "category": "创作工具 · 三维打印状态监测",
+  "price": {
+    "value": 119.18,
+    "currency": "CNY",
+    "type": "微雪中国商城触控版单件在售价"
+  },
+  "source": "微雪电子 Waveshare 中国商城、原厂手册及 luke-kearney 的 Klippyface 发行说明",
+  "occurredAt": "2026-12-08",
+  "occurredAtBasis": "12 月 8 日，社区项目 Klippyface 发布 v0.9.0，给微雪已有的 ESP32-S3-Touch-LCD-1.28 提供专用固件和板级预设。该版加入基于打印状态的调暗休眠和触摸唤醒，发行记录明确标注触控版通过实机验证。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.28.htm",
+  "smartFeature": "固件监测打印机状态，区分暂停与空闲，控制背光亮度。屏幕休眠后检测 CST816S 的触摸中断，恢复亮度并显示当前任务状态。",
+  "smartSourceUrl": "https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.28/",
+  "chinaPrice": {
+    "value": 119.18,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-23"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.28.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-1.28.htm?sku=25098"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.28.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.28/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.28/aa5edc3f73ee4c92e4477ab19b713d61474fd2f2/README.md",
+    "https://github.com/luke-kearney/klippyface/releases/tag/v0.9.0",
+    "https://raw.githubusercontent.com/luke-kearney/klippyface/v0.9.0/README.md",
+    "https://raw.githubusercontent.com/luke-kearney/klippyface/v0.9.0/docs/getting-started.md",
+    "https://raw.githubusercontent.com/luke-kearney/klippyface/v0.9.0/docs/architecture/firmware.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-lcd-1.28.htm?sku=25098"
+  ],
+  "risk": "需要已配置 Klipper 和 Moonraker 的打印机及可用的局域网服务。屏幕显示依赖连接状态，不能替代打印机自身的故障保护。",
+  "gap": "作者只确认了触控款的实机效果。外观相近的无触控版使用不同的背光和复位引脚，不能据此判断其使用表现。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.28/aa5edc3f73ee4c92e4477ab19b713d61474fd2f2/docs/images/esp32-s3-touch-lcd-1.28.jpg",
+  "imageCredit": "Copyright 2026 Waveshare，ESP32-S3-Touch-LCD-1.28 原厂文档配图，Apache License 2.0，缩放用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.28/aa5edc3f73ee4c92e4477ab19b713d61474fd2f2/LICENSE",
+  "features": [
+    "通过 Moonraker 获取打印进度、喷嘴和热床温度",
+    "根据加热、打印、暂停和出错等状态决定是否保持亮屏",
+    "休息时按设置调暗或关闭屏幕，触摸唤醒后恢复当前状态画面",
+    "每三十秒读取一次显示板自身的芯片温度"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "25098"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.28 英寸电容触摸 LCD，240 × 240 像素"
+    },
+    {
+      "label": "触摸芯片",
+      "value": "CST816S"
+    },
+    {
+      "label": "存储",
+      "value": "2 MB PSRAM，16 MB Flash"
+    },
+    {
+      "label": "无线连接",
+      "value": "Wi-Fi、蓝牙 LE 5"
+    },
+    {
+      "label": "引出接口",
+      "value": "SH1.0 12PIN"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · Klippyface 社区固件",
+    "opening": "打印头停了好几分钟，究竟是模型已经打完，还是任务停在半路等人处理？一块圆屏可以把两种情况分开显示，连什么时候熄屏也跟着任务走。",
+    "chapters": [
+      {
+        "kicker": "01｜暂停",
+        "title": "暂停的机器也有消息要留在屏幕上",
+        "body": "十二月八日，社区开发者 luke-kearney 发布 Klippyface 0.9.0，为微雪 1.28 英寸触控板提供专用固件。它让圆屏跟着打印任务决定何时休息。当服务器和 Moonraker 都能连通，打印、加热、暂停、忙碌和出错都会让屏幕保持清醒。机器回到休息状态，计时才开始。举个例子，打印暂停时你去拿一卷新耗材，即使回来得晚一点，仍能直接看到暂停画面。连接断开后，这套判断就缺少了实时信息，得回到打印机上确认。",
+        "facts": [
+          {
+            "label": "社区版本",
+            "value": "0.9.0"
+          },
+          {
+            "label": "保持亮屏的状态",
+            "value": "包括暂停和出错"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜背光",
+        "title": "摸一下屏幕，先恢复当前画面",
+        "body": "默认等待时间是三百秒。空闲期间没有收到新的触发事件或指令，圆屏会按设置进入休眠。你可以让面板和背光一起关闭，也可以留下较暗的画面，例如用一张打瞌睡的脸表示打印机正在休息。轻触圆屏后，固件检测到触控芯片发出的中断信号，就会恢复原来的亮度，并按打印机此刻的状态重画表情。这里用到的是触摸信号，无需读出手指坐标。机器重新开始工作也能唤醒屏幕，放在架子上不方便伸手的位置也能用。",
+        "facts": [
+          {
+            "label": "默认等待",
+            "value": "300 秒"
+          },
+          {
+            "label": "休眠方式",
+            "value": "调暗或关闭"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜读数",
+        "title": "先分清屏幕上是哪一处温度",
+        "body": "这套应用适合已经用上 Klipper 的三维打印机。电脑或小型服务器上的 Klippyface 服务连接 Moonraker，取得喷嘴温度、热床温度和任务进度。你可以在网页上编辑画面，把最关心的数字放到表情旁边。新版另有一项容易混淆的读数，显示板每三十秒读取一次自身芯片的温度，能在设备页面看到，也可以放到表盘上。若想观察打印前的预热过程，应选喷嘴和热床这两项，给它们各自标好名称。",
+        "facts": [
+          {
+            "label": "打印数据",
+            "value": "由 Moonraker 提供"
+          },
+          {
+            "label": "板上芯片测温",
+            "value": "每 30 秒一次"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选板",
+        "title": "同样是圆屏，固件要认准 Touch",
+        "body": "微雪中国商城货号 25098 单件在售价 119.18 元，可以加入购物车，包装中有开发板和一根十二针连接线。国际商城同货号标价 21.99 美元。作者实测的是名称带 Touch 的型号，无触控款的复位和背光引脚不同，用错固件可能黑屏。安装要准备 USB 数据线，选触控款镜像，配好无线网络，再到服务器的设备页面接纳这块屏。微雪商城列出三个月保修，范围限于产品本身，社区程序的安装和打印机连接需要自行处理。",
+        "facts": [
+          {
+            "label": "原厂货号",
+            "value": "25098"
+          },
+          {
+            "label": "专用固件标识",
+            "value": "ws-touch-lcd128"
+          }
+        ]
+      }
+    ]
+  }
+}
