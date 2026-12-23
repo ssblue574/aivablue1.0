@@ -1,0 +1,170 @@
+{
+  "id": "waveshare-esp32-s3-touch-amoled-175-b-31262-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-AMOLED-1.75-B 圆屏开发板（带外壳版）",
+  "title": "轻敲一下就瞪眼，DeskBot 怎样让微雪圆屏感知动作？",
+  "gist": "社区作者 Anh-Huy DINH 把微雪 1.75 英寸圆屏开发板变成了桌面宠物。板上的惯性传感器感知敲击和翻转，固件在本地选择眼神和动画，断网也能互动。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-AMOLED-1.75-B",
+  "category": "智能硬件 · 桌面交互",
+  "price": {
+    "value": 199.98,
+    "currency": "CNY",
+    "type": "微雪中国商城带外壳版单件含普票在售价"
+  },
+  "source": "微雪电子中国商城、原厂硬件文档与 Anh-Huy DINH 的 DeskBot 工程及安装页",
+  "occurredAt": "2026-12-10",
+  "occurredAtBasis": "北京时间 2026 年 12 月 10 日，社区作者 Anh-Huy DINH 首次提交 DeskBot 源码，将微雪 ESP32-S3-Touch-AMOLED-1.75 的姿态、敲击和触摸输入用于桌面宠物互动。北京时间 12 月 11 日又交付固件、清单和网页安装器。事件为第三方应用交付，微雪装箱单将 31262 列为该板加外壳的版本。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.75-B.htm",
+  "smartFeature": "固件读取六轴惯性传感器和触摸屏信号，区分摇晃、倒置及抚摸等动作，再结合闲置时间控制眼睛动画和亮度，用户离线也能得到动作反馈。",
+  "smartSourceUrl": "https://github.com/anhhuy-dinh/DeskBot/commit/cab60605c1433aa0cf7449351d6beb402263272d",
+  "chinaPrice": {
+    "value": 199.98,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-24"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.75-B.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm?sku=31262"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.75-B.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.75/",
+    "https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75/blob/main/README_ZH.md",
+    "https://github.com/anhhuy-dinh/DeskBot/commit/cab60605c1433aa0cf7449351d6beb402263272d",
+    "https://github.com/anhhuy-dinh/DeskBot/commit/3013422b6cbc43d7b00ce191c6f126ae8a60ba21",
+    "https://github.com/anhhuy-dinh/DeskBot/tree/3013422b6cbc43d7b00ce191c6f126ae8a60ba21",
+    "https://anhhuy-dinh.github.io/DeskBot/install.html",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm?sku=31262"
+  ],
+  "risk": "首次安装会清除原有固件及配对资料。联网对话涉及账号凭据，转交设备前需清除配置并撤销密钥。",
+  "gap": "作者列明基础板，未见带外壳版单独测试记录，联网服务在中国大陆的可用性也未确认。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75/54816190c194c3a9cf612f85063899c89b18a776/assets/ESP32-S3-Touch-AMOLED-1.75-details-1.jpg",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-AMOLED-1.75-B 原厂文档带壳产品图，Apache License 2.0，缩放用作封面。屏幕为原厂展示画面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.75/54816190c194c3a9cf612f85063899c89b18a776/LICENSE",
+  "features": [
+    "根据摇晃和倒置动作切换眼睛表情",
+    "根据手指轻点和连续抚摸给出不同动画反馈",
+    "根据闲置时间调暗屏幕，触摸唤醒桌面宠物"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "31262"
+    },
+    {
+      "label": "处理器",
+      "value": "ESP32-S3R8，双核 LX7，最高 240 MHz"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.75 英寸圆形 AMOLED，466 × 466 像素"
+    },
+    {
+      "label": "显示与触控",
+      "value": "CO5300 显示驱动，CST9217 电容触控"
+    },
+    {
+      "label": "惯性传感器",
+      "value": "QMI8658 六轴"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash，8 MB PSRAM"
+    },
+    {
+      "label": "无线连接",
+      "value": "2.4 GHz Wi-Fi，蓝牙低功耗 5.0"
+    },
+    {
+      "label": "包装",
+      "value": "带外壳开发板及 8 Ω 2 W 扬声器各一件"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · DeskBot 社区应用",
+    "opening": "把桌上的小圆屏倒过来，一双眼睛就露出惊恐的神情。只要屏幕还倒着，这个表情就会一直保持。把它扶正，才会看到下一次变化。",
+    "chapters": [
+      {
+        "kicker": "01｜动作",
+        "title": "敲一下和摇一摇，眼睛怎么分辨",
+        "body": "北京时间十二月十日，社区开发者 Anh-Huy DINH 公开了 DeskBot 的第一批源码。微雪这块圆屏板上有一颗六轴惯性传感器，可以测量加速度和角速度。程序用它来区分短促的敲击、连续摇晃和拿起放下等动作。轻敲外壳，屏幕上的眼睛会显出惊讶或怀疑的神态，摇一摇则会转成两团漩涡。想看姿态输入和瞬间冲击有什么不同，可以握稳设备慢慢翻转，再停在倒置的位置，观察表情维持多久。",
+        "facts": [
+          {
+            "label": "动作输入",
+            "value": "QMI8658 六轴惯性传感器"
+          },
+          {
+            "label": "画面输出",
+            "value": "15 种眼睛表情"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜触摸",
+        "title": "不用联网也能陪你坐一会儿",
+        "body": "放在桌上不方便拿起来时，可以直接用手指和它交流。电容屏把触点位置传给程序，轻点一下、沿着屏幕抚摸、按住不放，分别对应不同的互动。即使手指离开，画面也会继续变化。程序会计算距离上一次互动过去了多久，逐渐表现出无聊和困倦，随后调暗屏幕打盹。到了夜间睡眠时段，轻触屏幕可以唤醒它。想把它放在书桌上做专注计时，还可以打开番茄钟。这些表情由板上的规则控制，不能据此判断使用者的情绪。",
+        "facts": [
+          {
+            "label": "夜间时段",
+            "value": "22 时至次日 7 时"
+          },
+          {
+            "label": "基础互动",
+            "value": "可离线运行"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜安装",
+        "title": "第一次写入前，先备份原来的程序",
+        "body": "十二月十一日，作者把编译好的固件、安装清单和网页安装器放进了项目。已有对应开发板的读者可以用支持数据传输的 USB-C 线连接电脑，在 Chrome 或 Edge 里打开安装页，选择设备串口。首次安装会擦除原来的程序、无线网络密钥和配对信息，动手前要先准备好恢复所需的固件和配置。只玩动作互动可以跳过联网设置。若另外启用对话服务，还要配对并配置凭据。作者提示凭据在闪存中未加密，转送设备前应清除配置并撤销密钥。",
+        "facts": [
+          {
+            "label": "安装方式",
+            "value": "浏览器通过 USB 串口写入"
+          },
+          {
+            "label": "交付方",
+            "value": "DeskBot 社区作者"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选板",
+        "title": "买带壳版时，先看清板号",
+        "body": "微雪中国商城货号 31262 对应 ESP32-S3-Touch-AMOLED-1.75-B，单件含普票售价 199.98 元，可加入购物车下单。国际商城同一货号标价 33.99 美元。微雪装箱单写明，B 款是基础板加外壳，随附一只扬声器。作者指定的是基础板，明确排除了名称末尾带 C 的型号，未见带壳版的单独测试记录。到手后请先核对板号，再决定是否刷写。商城出售的是开发板，封面显示原厂示例画面。硬件和订单问题可咨询微雪，桌宠程序的安装和更新要看社区项目。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "31262"
+          },
+          {
+            "label": "带壳版",
+            "value": "型号以 -B 结尾"
+          }
+        ]
+      }
+    ]
+  }
+}

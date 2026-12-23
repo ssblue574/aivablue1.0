@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -89,8 +89,8 @@
     }
   },
   "priority": [
-    "product",
-    "flash"
+    "flash",
+    "product"
   ],
   "coreMet": false,
   "allMet": false,
@@ -139,7 +139,7 @@
   "publication": {
     "nextCheck": "2026-12-24T09:00:00+08:00",
     "threshold": 10,
-    "pending": 57,
+    "pending": 58,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -148,8 +148,8 @@
     },
     "targetDay": "2026-12-24"
   },
-  "uniqueAdmitted": 38,
-  "totalAdmitted": 25,
+  "uniqueAdmitted": 39,
+  "totalAdmitted": 26,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -162,7 +162,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 12
     },
@@ -181,18 +181,18 @@
     "since": "2026-12-18",
     "through": "2026-12-24",
     "today": {
-      "china": 0,
+      "china": 1,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
-      "shareKnown": null
+      "shareKnown": 1
     },
     "lastSevenDays": {
-      "china": 6,
+      "china": 7,
       "overseas": 2,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.75
+      "shareKnown": 0.7777777777777778
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -210,7 +210,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 4,
+        "china": 3,
         "overseas": 6
       },
       "met": false
@@ -273,29 +273,40 @@
   "regions": {
     "product": {
       "today": {
-        "total": 0,
-        "subjects": {},
+        "total": 1,
+        "subjects": {
+          "CN": 1
+        },
         "subjectUnknown": 0,
-        "markets": {},
+        "markets": {
+          "CN": 1
+        },
         "sources": {},
-        "exposed": {},
+        "exposed": {
+          "CN": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "waveshare.net",
+            1
+          ]
+        ]
       },
       "lastSevenDays": {
-        "total": 8,
+        "total": 9,
         "subjects": {
-          "CN": 6,
+          "CN": 7,
           "US": 2
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 6,
+          "CN": 7,
           "US": 2
         },
         "sources": {},
         "exposed": {
-          "CN": 6,
+          "CN": 7,
           "US": 2
         },
         "concentrated": [
@@ -305,7 +316,7 @@
         "topSources": [
           [
             "waveshare.net",
-            6
+            7
           ],
           [
             "docs.luxonis.com",
@@ -649,7 +660,8 @@
     "startup-orboh-floor-sorting-20261217",
     "startup-qti-quedge-seed-20261201",
     "startup-satelyx-shared-orbit-20261201",
-    "startup-thunderphone-zeus-call-tests-20261109"
+    "startup-thunderphone-zeus-call-tests-20261109",
+    "waveshare-esp32-s3-touch-amoled-175-b-31262-cn"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -690,7 +702,8 @@
     "startup-orboh-floor-sorting-20261217",
     "startup-qti-quedge-seed-20261201",
     "startup-satelyx-shared-orbit-20261201",
-    "startup-thunderphone-zeus-call-tests-20261109"
+    "startup-thunderphone-zeus-call-tests-20261109",
+    "waveshare-esp32-s3-touch-amoled-175-b-31262-cn"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
