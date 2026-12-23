@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 16,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 15,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -171,8 +171,8 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -180,8 +180,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 56,
-  "totalAdmitted": 38,
+  "uniqueAdmitted": 57,
+  "totalAdmitted": 39,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -199,7 +199,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 17,
+      "admitted": 18,
       "waiting": 0,
       "reference": 10
     },
@@ -371,19 +371,19 @@
     },
     "intel": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "PL": 1,
+          "PL": 2,
           "CA": 1,
           "CN": 1,
           "AU": 2,
           "NZ": 1
         },
         "exposed": {
-          "PL": 1,
+          "PL": 2,
           "CA": 1,
           "CN": 1,
           "AU": 2,
@@ -414,12 +414,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 90,
+        "total": 91,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "PL": 2,
+          "PL": 3,
           "CA": 2,
           "CN": 7,
           "AU": 6,
@@ -438,7 +438,7 @@
           "NL": 1
         },
         "exposed": {
-          "PL": 2,
+          "PL": 3,
           "CA": 2,
           "CN": 7,
           "AU": 6,
@@ -765,6 +765,7 @@
     "intel-canada-zero-emission-bus-fund-20261221",
     "intel-changchun-line1-xingqilu-20261221",
     "intel-claude-3d-builds-20261221",
+    "intel-dk7-libertow-20261222",
     "intel-dragon-harmony-relocation-20261221",
     "intel-haumea-hubble-orbits-20261221",
     "intel-iss-loop-b-load-transfer-20261221",
@@ -851,6 +852,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-murray-gold-19471223",
+    "intel-dk7-libertow-20261222",
     "intel-roman-contrast-20261222",
     "startup-agibot-macao-science-20261218",
     "waveshare-esp32-s3-touch-amoled-143c-34383-cn",
