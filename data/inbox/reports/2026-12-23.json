@@ -11,7 +11,7 @@
       "stalled": 0,
       "visible": 1,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 24,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 9,
@@ -28,7 +28,7 @@
       "stalled": 2,
       "visible": 16,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 15,
       "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
@@ -39,13 +39,13 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 14,
-      "pendingRelease": 0,
-      "openTopics": 0,
+      "pendingRelease": 1,
+      "openTopics": 39,
       "nextDayDrafts": 4,
       "reserveGap": 6,
       "writeNow": 0,
@@ -62,7 +62,7 @@
       "stalled": 0,
       "visible": 3,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 4,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 7,
@@ -79,7 +79,7 @@
       "stalled": 1,
       "visible": 16,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 11,
       "nextDayDrafts": 6,
       "reserveGap": 4,
       "writeNow": 0,
@@ -157,8 +157,8 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 1,
+    "needed": 9,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -166,7 +166,7 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 50,
+  "uniqueAdmitted": 51,
   "totalAdmitted": 33,
   "lines": {
     "科技": {
@@ -506,14 +506,14 @@
     },
     "startup": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {
+          "CN": 2,
           "DE": 1,
           "KR": 1,
           "US": 7,
           "CA": 1,
           "FR": 1,
-          "CN": 1,
           "ES": 1,
           "SG": 1
         },
@@ -524,13 +524,13 @@
           "GB": 2
         },
         "exposed": {
+          "CN": 2,
           "DE": 1,
           "KR": 1,
           "US": 7,
           "ES": 2,
           "CA": 1,
           "FR": 1,
-          "CN": 1,
           "GB": 2,
           "SG": 1
         },
@@ -547,28 +547,28 @@
             2
           ],
           [
+            "agibot.com",
+            1
+          ],
+          [
             "agile-robots.com",
             1
           ],
           [
             "arag.es",
             1
-          ],
-          [
-            "globenewswire.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 85,
+        "total": 86,
         "subjects": {
+          "CN": 3,
           "DE": 9,
           "KR": 12,
           "US": 27,
           "CA": 1,
           "FR": 2,
-          "CN": 2,
           "ES": 2,
           "SG": 4,
           "GB": 3,
@@ -596,13 +596,13 @@
           "JP": 5
         },
         "exposed": {
+          "CN": 3,
           "DE": 9,
           "KR": 12,
           "US": 27,
           "ES": 3,
           "CA": 1,
           "FR": 2,
-          "CN": 2,
           "GB": 5,
           "SG": 4,
           "SE": 3,
@@ -702,19 +702,30 @@
   },
   "startup": {
     "since": "2026-12-23",
-    "admitted": 14,
+    "admitted": 15,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 97,
+  "selectedIds": 70,
+  "assignedDistinct": 70,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 70,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 23,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "classic-altoona-grade-18540215",
     "classic-bowser-pod-19670724",
@@ -751,6 +762,7 @@
     "intel-proton-lumo-translation-20261221",
     "intel-wa-video-scarborough-20261221",
     "intel-watchos-tvos-certificate-20261221",
+    "startup-agibot-macao-science-20261218",
     "startup-agile-robots-series-f-20261112",
     "startup-artly-barista-training-20261217",
     "startup-createme-bonded-cotton-line-20261216",
@@ -819,7 +831,9 @@
     "startup-visionx-aegis-tracex-20261117",
     "waveshare-esp32-s3-touch-amoled-206-31957-cn"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "startup-agibot-macao-science-20261218"
+  ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
