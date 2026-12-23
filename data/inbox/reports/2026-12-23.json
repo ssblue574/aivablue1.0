@@ -73,13 +73,13 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 20,
+      "admitted": 21,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 16,
-      "pendingRelease": 4,
-      "openTopics": 11,
+      "pendingRelease": 5,
+      "openTopics": 10,
       "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
@@ -179,7 +179,7 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 14,
+    "pending": 15,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -188,8 +188,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 64,
-  "totalAdmitted": 45,
+  "uniqueAdmitted": 65,
+  "totalAdmitted": 46,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -212,7 +212,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 20,
+      "admitted": 21,
       "waiting": 0,
       "reference": 10
     }
@@ -739,13 +739,23 @@
     "admitted": 16,
     "target": 10
   },
-  "candidateIdsToday": 97,
-  "selectedIds": 70,
-  "assignedDistinct": 70,
+  "candidateIdsToday": 112,
+  "selectedIds": 69,
+  "assignedDistinct": 74,
   "batches": [
     {
-      "version": "current",
+      "version": "b22add40ba40cf519c888ba5ec33859da80f4049192053a3f931e1d981a22b13",
       "planned": 70,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 69,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -779,6 +789,7 @@
     "classic-supertree-air-2012",
     "classic-toledo-bow-19440304",
     "classic-wanan-raft-1059",
+    "classic-wupper-strut-19010301",
     "classic-yingxian-frame-1056",
     "classic-yuanyang-notch-20130622",
     "flash-iwstation-audio-turntable-20261222",
@@ -883,6 +894,7 @@
     "classic-lunar-magazine-19681224",
     "classic-murray-gold-19471223",
     "classic-screen-louvre-1866",
+    "classic-wupper-strut-19010301",
     "intel-br-evt-dispatch-20261221",
     "intel-dk7-libertow-20261222",
     "intel-hk-icms-district-20261221",
