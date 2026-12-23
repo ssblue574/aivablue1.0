@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 19,
+      "admitted": 20,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 16,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 15,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -174,7 +174,7 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 12,
+    "pending": 13,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -183,8 +183,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 62,
-  "totalAdmitted": 43,
+  "uniqueAdmitted": 63,
+  "totalAdmitted": 44,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -202,7 +202,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 19,
+      "admitted": 20,
       "waiting": 0,
       "reference": 10
     },
@@ -374,11 +374,12 @@
     },
     "intel": {
       "today": {
-        "total": 19,
+        "total": 20,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "BR": 1,
           "HK": 1,
           "PL": 2,
           "CA": 1,
@@ -387,6 +388,7 @@
           "NZ": 1
         },
         "exposed": {
+          "BR": 1,
           "HK": 1,
           "PL": 2,
           "CA": 1,
@@ -419,11 +421,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 92,
+        "total": 93,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "BR": 4,
           "HK": 2,
           "PL": 3,
           "CA": 2,
@@ -435,7 +438,6 @@
           "JP": 7,
           "KR": 2,
           "IN": 1,
-          "BR": 3,
           "ES": 1,
           "ZA": 1,
           "TW": 1,
@@ -443,6 +445,7 @@
           "NL": 1
         },
         "exposed": {
+          "BR": 4,
           "HK": 2,
           "PL": 3,
           "CA": 2,
@@ -454,7 +457,6 @@
           "JP": 7,
           "KR": 2,
           "IN": 1,
-          "BR": 3,
           "ES": 1,
           "ZA": 1,
           "TW": 1,
@@ -473,7 +475,7 @@
           ],
           [
             "gov.br",
-            3
+            4
           ],
           [
             "science.nasa.gov",
@@ -779,6 +781,7 @@
     "flash-yuber-ai-sugoroku-print-20261222",
     "intel-amazon-instinct-shopping-20261221",
     "intel-baltica2-offshore-substations-20261221",
+    "intel-br-evt-dispatch-20261221",
     "intel-canada-zero-emission-bus-fund-20261221",
     "intel-changchun-line1-xingqilu-20261221",
     "intel-claude-3d-builds-20261221",
@@ -874,6 +877,7 @@
     "classic-lunar-magazine-19681224",
     "classic-murray-gold-19471223",
     "classic-screen-louvre-1866",
+    "intel-br-evt-dispatch-20261221",
     "intel-dk7-libertow-20261222",
     "intel-hk-icms-district-20261221",
     "intel-roman-contrast-20261222",
