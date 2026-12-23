@@ -1,0 +1,36 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-thunderphone-zeus-call-tests-20261109",
+  "founded": "2025 年",
+  "location": "美国加利福尼亚州旧金山市",
+  "customerType": "有前台接听、非工作时间值守、预约和客服需求的企业",
+  "stage": "创始人自筹资金，已承接企业通话业务，第三版平台已上线",
+  "occurredAt": "2026-11-09",
+  "title": "接听客户电话前先试错，ThunderPhone 把语音客服调试交给 Zeus",
+  "lead": "一通电话里，客户报出的字母是 P 还是 D，可能决定客服能否查到正确订单。旧金山初创公司 ThunderPhone 把原来由工程师逐家调试的工作做成了工具，企业可以拿过去的通话来检验新版本。",
+  "content": "11月9日，ThunderPhone 上线第三版语音平台和配套工具 Zeus。这家由亚历克斯·科尔钦斯基和亚历克·贝尔在2025年创办的公司，已经为企业处理真实来电。公司称此前给自助用户准备了三套方案，分别侧重成本、速度和推理能力。碰到需求更复杂的企业客户，工程师还得手工挑选模型、调整组合。\n\n改版之后，企业可以提供客服脚本或通话录音，让 Zeus 先搭出一套接听流程。业务人员可以在浏览器里扮演来电者，也可以让系统拨打自己的电话。发现某一类问题总是答错，团队可以拿旧通话重新测试，观察改动是否又影响了原本答对的问题。按官方更新记录，改变真实来电者体验的操作需要先征得用户确认，团队还能把来电分给两个版本做比较。\n\n通信服务商 Telnyx 在12月1日公布的合作案例中，记录了团队碰到的另一个问题。两位创始人互相打电话时声音清楚，接入第一家企业的业务后，传给语音程序的音频却差了不少。团队后来改用支持16千赫兹采样的高清通话线路。按这家供应商的描述，与常规8千赫兹线路相比，转写程序更容易分清发音相近的短音节。\n\n即使换了线路，来电也未必能一次听清。第三版在同一通电话上并行使用多个转写模型，必要时还把原始声音交给语言模型。企业可通过平台取得号码，也能接入已有的网络电话账户。公司称一直靠自有资金经营，尚未披露具体营收和企业客户名单。",
+  "insight": "国内客服团队做试验时，可以把人名、订单尾号和日期单列出来，让同一批录音分别经过不同线路和模型。除了统计答错几次，还要看多问一句确认能少转多少次人工。",
+  "gap": "企业客户名称、分行业接通量及改版前后的人工转接率未披露。",
+  "source": "ThunderPhone",
+  "sourceUrl": "https://thunderphone.com/blog/introducing-zeus",
+  "referenceUrls": [
+    "https://telnyx.com/customer-stories/thunderphone",
+    "https://thunderphone.com/changelog",
+    "https://www.prnewswire.com/news-releases/voice-ai-startup-thunderphone-launches-v3-architecture-and-zeus-an-agentic-harness-for-phone-agents-302934190.html",
+    "https://hokai.io/hub/companies/thunderphone"
+  ],
+  "verifiedSources": [
+    "https://thunderphone.com/blog/introducing-zeus",
+    "https://telnyx.com/customer-stories/thunderphone",
+    "https://thunderphone.com/changelog",
+    "https://www.prnewswire.com/news-releases/voice-ai-startup-thunderphone-launches-v3-architecture-and-zeus-an-agentic-harness-for-phone-agents-302934190.html",
+    "https://hokai.io/hub/companies/thunderphone"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2031340/Alec-Bell-and-Alex-Kolchinski-ThunderPhone-cofounders.jpg?id=OA3068519&p=original",
+  "imageCredit": "ThunderPhone 供图，联合创始人 Alec Bell 与 Alex Kolchinski 合影，随美通社发布，仅供新闻报道使用。",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}

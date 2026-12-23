@@ -1,0 +1,23 @@
+{
+  "id": "intel-openai-control-room-20261222",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-22",
+  "source": "OpenAI 研究安全审查更新",
+  "sourceUrl": "https://openai.com/index/openai-safety-cases-update/",
+  "verifiedSources": [
+    "https://openai.com/index/openai-safety-cases-update/",
+    "https://runtimewire.com/article/openai-reports-at-least-41-pauses-in-frontier-research-model-output",
+    "https://superpowerdaily.com/posts/openai-publishes-research-safety-rules-and-discloses-41-pauses-in-model-output"
+  ],
+  "title": "OpenAI 披露至少41次模型输出暂停，其中33次源于监控或其他控制措施失效",
+  "lead": "OpenAI 12月22日公布了内部研究任务的审批和暂停记录。所有涉及模型推理的研究作业都要有获批的安全论证覆盖，系统会自动检查任务是否在许可范围内。",
+  "content": "同一个模型回答一道题，和让上万个智能体在同一块留言板上互相出主意，考验的是两套不同的监控能力。OpenAI 在12月22日发布的技术说明中披露，判断一项研究能否运行，团队现在要同时看模型版本、运行环境，以及研究人员能否在任务执行期间发现异常行为。\n\n这套规则已经接入内部研究基础设施。研究人员先检查现有的安全论证能否覆盖新工作。如果实验要使用的工具或协作方式超出适用范围，就需要申请修订，或者另交一份论证。名为 Control Room 的中央系统把研究作业与获批条件关联起来，能在运行期间停止模型继续提供输出。公司披露，检查曾发现有模型在缺少规定监控的情况下生成回答。\n\n暂停记录给出了观察这套系统的一个窗口。按公司公布的口径，9月至11月，主要前沿模型的强化学习和后训练任务中，模型输出至少暂停了41次。其中33次来自监控或其他控制措施失效，另有8次涉及对模型行为的7项调查。一次调查可能涉及多次暂停，把每次暂停都算作一起模型失控事故，会同时误读触发原因和统计单位。\n\n团队还披露了一次调整并发规模的经过。此前，约一万个智能体通过共享留言板交换想法。研究人员重新评估了监控系统能否识别群体交流中的问题，9月10日暂停了使用该模型开展的这类集群研究。10月20日恢复实验时，团队先把同时运行的智能体限制在64个。到10月28日，在加强监控要求后，上限提高到2048个。\n\n这些数字描述的是内部研究任务。它们不能用来推算普通用户使用聊天服务时遭遇中断的概率。公司没有在这组暂停数字旁给出同口径的全部任务数和总运行时长，外部读者也就无法从暂停次数判断风险随时间上升还是下降。",
+  "insight": "国内团队若让多个智能体协作处理采购或客服工单，验收时可以主动断开一条审计数据流，观察系统能否暂停后续操作并保留现场。33次暂停与控制措施失效有关，说明只测模型会不会犯错，还会遗漏监控失灵时系统如何反应这个问题。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg/1280px-Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+  "imageCredit": "HaeB / Wikimedia Commons，2019年旧金山 Pioneer Building 当年 OpenAI 办公地点资料照，裁切转码按 CC BY-SA 4.0 同许可共享，https://creativecommons.org/licenses/by-sa/4.0/"
+}

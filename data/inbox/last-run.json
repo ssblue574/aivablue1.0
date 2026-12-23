@@ -1,8 +1,52 @@
 {
-  "at": "2026-12-23T23:48:26.330+08:00",
-  "accepted": 0,
+  "at": "2026-12-24T00:59:30.727+08:00",
+  "accepted": 38,
+  "cards": 0,
+  "articles": 25,
   "rejected": 1,
   "skipped": 0,
+  "acceptedIds": [
+    "classic-beluga-nose-1994",
+    "classic-dayton-balance-1901",
+    "classic-dewar-neck-1892",
+    "classic-east-river-wire-1883",
+    "classic-jaipur-screen-1799",
+    "classic-k6-pane-1935",
+    "classic-lanzhou-paddle-1556",
+    "classic-mawangdui-case-1972",
+    "classic-moka-valve-1933",
+    "classic-nederwaard-1738",
+    "classic-qianqing-eaves-1798",
+    "classic-tatung-steam-1960",
+    "classic-thames-pod-20000309",
+    "intel-fosse-green-grid-consent-20261222",
+    "intel-google-ag-mobile-20261221",
+    "intel-huairou-heps-operation-20261223",
+    "intel-india-htt40-trainer-20261222",
+    "intel-kimi-flash-access-20261222",
+    "intel-njt-ml3-hoboken-20261221",
+    "intel-nordex-iowa-orders-20261222",
+    "intel-openai-control-room-20261222",
+    "intel-romania-a0-dn7-20261221",
+    "intel-uk-v2g-interop-20261221",
+    "intel-vestas-greece-20261222",
+    "intel-xpeng-yoyo-guangzhou-20261222",
+    "startup-amca-factory-records-20261209",
+    "startup-amit-yali-factory-20261204",
+    "startup-aniai-di-grill-20261218",
+    "startup-apkudo-device-passport-20261221",
+    "startup-autoflight-v5000-cabin-20261207",
+    "startup-fly-media-studio-20261203",
+    "startup-galbot-ittf-chengdu-20261202",
+    "startup-neolix-tiongnam-johor-20261208",
+    "startup-nolvis-tokyo-culvert-20261207",
+    "startup-orboh-floor-sorting-20261217",
+    "startup-qti-quedge-seed-20261201",
+    "startup-satelyx-shared-orbit-20261201",
+    "startup-thunderphone-zeus-call-tests-20261109"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -23,15 +67,27 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1798040947635,
+      "retryAt": 1798046715718,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1798040948132,
+      "retryAt": 1798046716088,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
+    },
+    {
+      "file": "2026-12-24-intel-poland-s11-bobolice-20261222.json",
+      "id": "intel-poland-s11-bobolice-20261222",
+      "candidateSha256": "6153e8c0d7d498c9d3975627319d31f135ba578b9026f6af8361c1128366e84a",
+      "retryAt": 1798046796790,
+      "reason": "intel-poland-s11-bobolice-20261222 A 来源只有 1 条可读（需 2 条）；不合格：https://www.gov.pl/web/gddkia-szczecin/s11-bobolice---szczecinek-oddana-do-ruchu → timeout（The operation was aborted）；https://www.gov.pl/web/gddkia/s11-bobolice---szczecinek → timeout（The operation was aborted）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 255,
+    "articles": 452,
+    "classics": 201
+  }
 }
