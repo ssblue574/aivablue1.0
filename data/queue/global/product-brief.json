@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-23",
   "counts": {
-    "raw": 214,
-    "groups": 186,
+    "raw": 215,
+    "groups": 187,
     "merged": 28,
-    "firstSeen": 6,
+    "firstSeen": 7,
     "reportToday": 4,
     "catalogueToday": 0,
-    "samePage": 3,
-    "withFields": 3,
-    "namedSpecPages": 7,
-    "withNamedFields": 3,
+    "samePage": 5,
+    "withFields": 5,
+    "namedSpecPages": 9,
+    "withNamedFields": 5,
     "verify": 11,
     "other": 22,
     "undated": 2,
-    "index": 70,
+    "index": 71,
     "older": 51,
     "hold": 28,
     "covered": 2,
     "priceConflicts": 1,
     "targets": 56,
     "issued": 8,
-    "pending": 24,
+    "pending": 16,
     "restricted": 2,
-    "pages": 32,
-    "readable": 24,
-    "nativePrice": 6,
+    "pages": 40,
+    "readable": 32,
+    "nativePrice": 8,
     "nativeCNY": 1,
-    "nativeImages": 16,
-    "imageChecked": 7,
-    "imageHeaders": 7,
+    "nativeImages": 24,
+    "imageChecked": 8,
+    "imageHeaders": 8,
     "salesReview": 0,
-    "nativeFeatures": 14,
-    "nativeSpecs": 13,
+    "nativeFeatures": 20,
+    "nativeSpecs": 19,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 40
@@ -403,38 +403,38 @@
     {
       "day": "2026-12-23",
       "counts": {
-        "raw": 214,
-        "groups": 186,
+        "raw": 215,
+        "groups": 187,
         "merged": 28,
-        "firstSeen": 6,
+        "firstSeen": 7,
         "reportToday": 4,
         "catalogueToday": 0,
-        "samePage": 3,
-        "withFields": 3,
-        "namedSpecPages": 7,
-        "withNamedFields": 3,
+        "samePage": 5,
+        "withFields": 5,
+        "namedSpecPages": 9,
+        "withNamedFields": 5,
         "verify": 11,
         "other": 22,
         "undated": 2,
-        "index": 70,
+        "index": 71,
         "older": 51,
         "hold": 28,
         "covered": 2,
         "priceConflicts": 1,
         "targets": 56,
         "issued": 8,
-        "pending": 24,
+        "pending": 16,
         "restricted": 2,
-        "pages": 32,
-        "readable": 24,
-        "nativePrice": 6,
+        "pages": 40,
+        "readable": 32,
+        "nativePrice": 8,
         "nativeCNY": 1,
-        "nativeImages": 16,
-        "imageChecked": 7,
-        "imageHeaders": 7,
+        "nativeImages": 24,
+        "imageChecked": 8,
+        "imageHeaders": 8,
         "salesReview": 0,
-        "nativeFeatures": 14,
-        "nativeSpecs": 13,
+        "nativeFeatures": 20,
+        "nativeSpecs": 19,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 40
@@ -1627,6 +1627,33 @@
           "index": true,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "a395692bde2d3b4fc5aa",
+      "model": null,
+      "firstSeen": "2026-12-23",
+      "links": [
+        {
+          "title": "ミネベアミツミ、次世代「多指ロボットハンド」を世界初公開へ、フィジカルＡＩの実用化を加速 - https://kabu-ir.com/",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9GTVZFdEJQUU95ZHNLRUlVWXBpTkotbFVNTXlTRlRRaXVGTE9WODVKcHRXTEtOS1NtOUdiQWtObDJaSDlrX2sxbkdmSG5QWnZHNE41WA?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-23",
+          "reportDate": "2026-12-23",
           "event": "announcement"
         }
       ],
@@ -3865,7 +3892,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -3894,7 +3922,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -4743,7 +4772,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4801,7 +4840,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "articleDate": "2026-12-14",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-11"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4845,7 +4894,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -4885,7 +4935,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -4900,7 +4951,28 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4999,7 +5071,21 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.switch-science.com/products/10975",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "左手"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -6699,6 +6785,35 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/790.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "优必选发布 Thinker-RSI 人形机器人自进化框架,抓放成功率从 6% 升至 44% - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [
+          "36.33厘米",
+          "3.41厘米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/44023536-b90e-4918-9b98-5c9e15433bdb.png"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "对 21 世纪一无所知,复古 AI 聊天机器人 ChatY2K 亮相 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/eb893f6f-b708-44ef-9472-2c92a0c57c05.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2026-12-23",
       "attempts": 1,
@@ -6913,6 +7028,327 @@
         "mime": "image/webp",
         "bytes": 13164
       }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2026-12-23"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-23"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 38736
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "currency": "USD",
+        "value": 44,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
+        "observedOn": "2026-12-23"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-11"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 44,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-23"
+        },
+        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
+        "features": [
+          "人脸识别",
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "16MB",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "200mAh",
+          "54.0x54.0x16.5mm",
+          "54.0g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "LCD Screen",
+            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
+          },
+          {
+            "label": "6-Axis IMU",
+            "value": "BMI270"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "16-bit I2S amplifier chip AW88298@1W"
+          },
+          {
+            "label": "Product Size",
+            "value": "54.0 x 54.0 x 16.5mm"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
+        "articleDate": "2026-12-05",
+        "specs": [
+          "16MB",
+          "32MB",
+          "2.4GHz",
+          "1W",
+          "400MHz",
+          "40MHz",
+          "5V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "4GB",
+          "8MB"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "4.5Hz",
+          "400MHz",
+          "32MB",
+          "2.4GHz",
+          "1.25mm",
+          "28.8V",
+          "4g",
+          "8g",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
+      }
+    },
+    {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10975",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
+        "model": "Amazing Hand - オープンソースロボットハンド(左手)",
+        "sku": "10975",
+        "supplierSku": "SEEED-100062181",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "左手"
+          }
+        ]
+      }
     }
   ],
   "worklist": [
@@ -6934,7 +7370,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
-      "checkedAt": "2026-12-22T16:31:12.826Z",
+      "checkedAt": "2026-12-23T00:54:23.887Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
