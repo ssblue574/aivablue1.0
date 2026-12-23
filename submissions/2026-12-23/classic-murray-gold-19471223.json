@@ -1,0 +1,94 @@
+{
+  "id": "classic-murray-gold-19471223",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "对着话筒轻声说话，两片金箔怎样让喇叭响起来？",
+  "gist": "1947年12月23日，贝尔实验室把点接触晶体管接到话筒和扬声器之间，让同事用耳朵检验信号放大。",
+  "source": "计算机历史博物馆、诺基亚贝尔实验室",
+  "sourceUrl": "https://www.computerhistory.org/tdih/december/23/",
+  "verifiedSources": [
+    "https://www.computerhistory.org/tdih/december/23/",
+    "https://www.nokia.com/blog/the-transistor-75-years-since-the-famed-nokia-bell-labs-invention-changed-the-world/",
+    "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+    "https://www.computerhistory.org/siliconengine/conception-of-the-junction-transistor/"
+  ],
+  "occurredAt": "1947-12-23",
+  "category": "半导体器件",
+  "risk": "金属触点的位置和压力难以在批量制造时保持一致。",
+  "gap": "日期取实验室演示日。封面为朗讯1997年制作的纪念复制品。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Replica-of-first-transistor.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg",
+  "imageCredit": "美国总统行政办公室联邦雇员拍摄，Replica-of-first-transistor，朗讯复制品实拍，Wikimedia Commons，美国联邦政府作品，公有领域。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "贝尔实验室 · 点接触晶体管",
+    "opening": "话筒另一头的人能听清你压低了嗓子说的话吗？在新泽西州默里山的一间实验室里，研究人员把这个问题变成了一场谁都能听懂的演示。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "两次实验，相隔七天",
+        "body": "1947年12月16日，约翰·巴丁和沃尔特·布拉顿在贝尔实验室做出了能放大信号的半导体器件。过了一周，12月23日，两人请实验室主管来看。输入端接话筒，输出端连扬声器，来人轮流低声问好，喇叭里传出了响亮的回应。",
+        "facts": [
+          {
+            "label": "实验成功",
+            "value": "1947年12月16日"
+          },
+          {
+            "label": "向主管演示",
+            "value": "1947年12月23日"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "一只弹簧按住两个点",
+        "body": "把目光从喇叭移到桌上的装置。两条金箔贴在三角形塑料楔块上，尖端相隔很近。一只弹簧把楔块往下压，让这两个金属触点同时抵住一小片高纯度的锗。后来人们把这种构造叫作点接触。",
+        "facts": [
+          {
+            "label": "半导体材料",
+            "value": "高纯锗"
+          },
+          {
+            "label": "触点材料",
+            "value": "金箔"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "声音没有穿过金箔",
+        "body": "话筒先把声音变成变化的电信号。一个触点上的电压稍有起伏，流过另一个触点的电流就跟着改变。这样，微弱的输入便能控制输出回路里更大的电流。演示者听见的声音，是扬声器把放大后的信号重新变成了空气的振动。",
+        "facts": [
+          {
+            "label": "输入变化",
+            "value": "触点电压"
+          },
+          {
+            "label": "受控量",
+            "value": "另一触点的电流"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "能演示，还得能复制",
+        "body": "把金箔压好一次，和让成千上万个触点都一样可靠，难度相差很大。肖克利看到了这种机械结构的量产难题，1948年1月提出了结型晶体管的构想。今天芯片里的器件早已变了模样，放大信号和充当开关仍是晶体管的两项基本工作。",
+        "facts": [
+          {
+            "label": "后续构想",
+            "value": "结型晶体管"
+          },
+          {
+            "label": "提出时间",
+            "value": "1948年1月"
+          }
+        ]
+      }
+    ]
+  }
+}
