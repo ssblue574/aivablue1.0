@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 12,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -99,10 +99,16 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-pjm-capacity-auction-20261222",
+        "intel-smrt-wheel-wear-20261222"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-pjm-capacity-auction-20261222",
+      "intel-smrt-wheel-wear-20261222"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-wii-pointer-20061202",
