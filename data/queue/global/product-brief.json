@@ -2,41 +2,41 @@
   "schema": 1,
   "day": "2026-12-23",
   "counts": {
-    "raw": 215,
-    "groups": 187,
+    "raw": 217,
+    "groups": 189,
     "merged": 28,
-    "firstSeen": 7,
-    "reportToday": 4,
+    "firstSeen": 9,
+    "reportToday": 6,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
-    "verify": 11,
-    "other": 22,
+    "verify": 12,
+    "other": 23,
     "undated": 2,
     "index": 71,
     "older": 51,
     "hold": 28,
     "covered": 2,
     "priceConflicts": 1,
-    "targets": 56,
-    "issued": 8,
-    "pending": 8,
+    "targets": 58,
+    "issued": 4,
+    "pending": 6,
     "restricted": 2,
-    "pages": 48,
-    "readable": 39,
+    "pages": 52,
+    "readable": 42,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 30,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 33,
+    "imageChecked": 11,
+    "imageHeaders": 11,
     "salesReview": 0,
-    "nativeFeatures": 24,
+    "nativeFeatures": 25,
     "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 40
+    "researchLeads": 41
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -403,41 +403,41 @@
     {
       "day": "2026-12-23",
       "counts": {
-        "raw": 215,
-        "groups": 187,
+        "raw": 217,
+        "groups": 189,
         "merged": 28,
-        "firstSeen": 7,
-        "reportToday": 4,
+        "firstSeen": 9,
+        "reportToday": 6,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
-        "verify": 11,
-        "other": 22,
+        "verify": 12,
+        "other": 23,
         "undated": 2,
         "index": 71,
         "older": 51,
         "hold": 28,
         "covered": 2,
         "priceConflicts": 1,
-        "targets": 56,
-        "issued": 8,
-        "pending": 8,
+        "targets": 58,
+        "issued": 4,
+        "pending": 6,
         "restricted": 2,
-        "pages": 48,
-        "readable": 39,
+        "pages": 52,
+        "readable": 42,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 30,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 33,
+        "imageChecked": 11,
+        "imageHeaders": 11,
         "salesReview": 0,
-        "nativeFeatures": 24,
+        "nativeFeatures": 25,
         "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 40
+        "researchLeads": 41
       },
       "usage": {
         "firecrawl": 0,
@@ -449,12 +449,12 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 1,
+        "admitted": 4,
         "visible": 1,
         "waiting": 0,
-        "gap": 9,
+        "gap": 6,
         "balanceGap": {
-          "china": 3,
+          "china": 0,
           "overseas": 6
         }
       }
@@ -482,6 +482,36 @@
       ],
       "indexOnly": false,
       "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "dc4b2236b16ed457edb7",
+      "model": null,
+      "firstSeen": "2026-12-23",
+      "links": [
+        {
+          "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
+          "url": "https://www.ithome.com/1/046/094.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-23",
+          "reportDate": "2026-12-23",
+          "event": "announcement",
+          "originalReportDate": "2026-12-23"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/046/094.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-23",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -863,6 +893,35 @@
         }
       ],
       "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-23",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e3cdaa36637c95a02ac7",
+      "model": null,
+      "firstSeen": "2026-12-23",
+      "links": [
+        {
+          "title": "Roborock、フラッグシップロボット掃除機「Saros 20 Sonic」が家電専門誌「家電批評」12月号で「立ち回り BEST BUY」およびA評価を獲得",
+          "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-23",
+          "reportDate": "2026-12-23",
+          "event": "reference"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000132.000085581.html"
+      ],
       "indexOnly": false,
       "latestReport": "2026-12-23",
       "headlineCNY": [],
@@ -4465,7 +4524,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -5274,7 +5334,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-11"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -5297,7 +5358,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "articleDate": "2026-12-11",
+          "event": {
+            "type": "厂商展示升级款",
+            "on": "2026-12-10"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -6156,6 +6227,27 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/046/094.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "加速进化 BOOSTER 1 人形机器人亮相:身高 95cm,全身 23 个自由度 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "95cm",
+          "15kg"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/0f5b603d-97c2-4f81-bb9c-be29364ee38e.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 317455
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
       "day": "2026-12-23",
       "attempts": 1,
@@ -6216,6 +6308,12 @@
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
       "day": "2026-12-23",
       "attempts": 1,
       "status": "unexpected-page"
@@ -6980,6 +7078,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/337.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
       "day": "2026-12-23",
       "attempts": 1,
@@ -7406,6 +7517,11 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 130098
       }
     },
     {
@@ -7654,6 +7770,26 @@
           }
         ]
       }
+    },
+    {
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+        "articleDate": "2026-12-11",
+        "features": [
+          "地形感知",
+          "仿生操作"
+        ],
+        "specs": [],
+        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
+        "eventHint": {
+          "type": "厂商展示升级款",
+          "on": "2026-12-10"
+        }
+      }
     }
   ],
   "worklist": [
@@ -7670,22 +7806,22 @@
     },
     {
       "hour": 3,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-23T02:05:29.630Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 4,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
       "checkedAt": "2026-12-23T00:54:23.887Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 4,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-23T02:05:29.630Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -7751,9 +7887,9 @@
     {
       "hour": 11,
       "family": "机器人",
-      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
-      "url": "https://www.ithome.com/1/045/802.htm",
-      "reportDate": "2026-12-22",
+      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "reportDate": "2026-12-16",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7825,9 +7961,9 @@
     {
       "hour": 19,
       "family": "机器人",
-      "title": "PUDU D9 升级款",
-      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
-      "reportDate": "2026-12-11",
+      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7873,9 +8009,9 @@
     {
       "hour": 0,
       "family": "机器人",
-      "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
-      "url": "https://www.qbitai.com/2026/12/518852.html",
-      "reportDate": "2026-12-22",
+      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
+      "url": "https://www.ithome.com/1/044/790.htm",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7921,9 +8057,9 @@
     {
       "hour": 5,
       "family": "机器人",
-      "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
-      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-19",
+      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "reportDate": "2026-12-21",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7939,9 +8075,9 @@
     {
       "hour": 7,
       "family": "机器人",
-      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
-      "reportDate": "2026-12-19",
+      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7957,9 +8093,9 @@
     {
       "hour": 9,
       "family": "机器人",
-      "title": "HEBI Robotics launches modular actuators for underwater robots",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
-      "reportDate": "2026-12-19",
+      "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
+      "url": "https://www.ithome.com/1/046/094.htm",
+      "reportDate": "2026-12-23",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -7975,13 +8111,53 @@
     {
       "hour": 11,
       "family": "机器人",
+      "title": "PUDU D9 升级款",
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "reportDate": "2026-12-11",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 12,
+      "family": "机器人",
+      "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
+      "url": "https://www.qbitai.com/2026/12/518852.html",
+      "reportDate": "2026-12-22",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 13,
+      "family": "机器人",
+      "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 14,
+      "family": "机器人",
+      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 15,
+      "family": "机器人",
+      "title": "HEBI Robotics launches modular actuators for underwater robots",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 16,
+      "family": "机器人",
       "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
       "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
       "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 12,
+      "hour": 17,
       "family": "机器人",
       "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
       "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
@@ -7989,43 +8165,11 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 13,
+      "hour": 18,
       "family": "机器人",
       "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
       "url": "https://www.ifanr.com/1703310",
       "reportDate": "2026-12-22",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 14,
-      "family": "机器人",
-      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
-      "url": "https://www.ithome.com/1/043/078.htm",
-      "reportDate": "2026-12-16",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 15,
-      "family": "机器人",
-      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
-      "url": "https://www.ithome.com/1/044/638.htm",
-      "reportDate": "2026-12-20",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 16,
-      "family": "机器人",
-      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
-      "url": "https://www.ithome.com/1/044/790.htm",
-      "reportDate": "2026-12-20",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 17,
-      "family": "机器人",
-      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
-      "url": "https://www.ithome.com/1/045/391.htm",
-      "reportDate": "2026-12-21",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     }
   ],
