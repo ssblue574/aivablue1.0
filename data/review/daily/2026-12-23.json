@@ -172,6 +172,41 @@
         "classics": 231
       },
       "liveFp": "b31b85e0e7685741"
+    },
+    {
+      "at": "2026-12-23T14:57:26.259+08:00",
+      "slot": "BJ-09",
+      "runId": "51270869207",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 1,
+        "limit": 2,
+        "left": 1
+      },
+      "pending": {
+        "cards": 3,
+        "articles": 4,
+        "classics": 1
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-s3-touch-amoled-143c-34383-cn",
+          "waveshare-esp32-s3-touch-lcd-185b-34554-cn",
+          "waveshare-esp32-s3-touch-lcd-169-27350-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 423,
+        "articles": 418,
+        "classics": 231
+      },
+      "liveFp": "b31b85e0e7685741"
     }
   ],
   "main": {
@@ -182,7 +217,7 @@
     },
     "fp": "e408139915236e6a"
   },
-  "mainSha": "d9550dee1e64815c5856eacd3fa7f34995ae380c",
+  "mainSha": "efb458f591e384de70fc5b77ddf532022bb27144",
   "lastRelease": {
     "at": "2026-12-23T09:08:12.611+08:00",
     "fp": "b31b85e0e7685741",
