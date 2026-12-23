@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 18,
+      "admitted": 19,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 16,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 15,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -174,7 +174,7 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 11,
+    "pending": 12,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -183,8 +183,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 61,
-  "totalAdmitted": 42,
+  "uniqueAdmitted": 62,
+  "totalAdmitted": 43,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -202,7 +202,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 18,
+      "admitted": 19,
       "waiting": 0,
       "reference": 10
     },
@@ -374,11 +374,12 @@
     },
     "intel": {
       "today": {
-        "total": 18,
+        "total": 19,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "HK": 1,
           "PL": 2,
           "CA": 1,
           "CN": 1,
@@ -386,6 +387,7 @@
           "NZ": 1
         },
         "exposed": {
+          "HK": 1,
           "PL": 2,
           "CA": 1,
           "CN": 1,
@@ -417,11 +419,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 91,
+        "total": 92,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "HK": 2,
           "PL": 3,
           "CA": 2,
           "CN": 7,
@@ -434,13 +437,13 @@
           "IN": 1,
           "BR": 3,
           "ES": 1,
-          "HK": 1,
           "ZA": 1,
           "TW": 1,
           "CH": 1,
           "NL": 1
         },
         "exposed": {
+          "HK": 2,
           "PL": 3,
           "CA": 2,
           "CN": 7,
@@ -453,7 +456,6 @@
           "IN": 1,
           "BR": 3,
           "ES": 1,
-          "HK": 1,
           "ZA": 1,
           "TW": 1,
           "CH": 1,
@@ -783,6 +785,7 @@
     "intel-dk7-libertow-20261222",
     "intel-dragon-harmony-relocation-20261221",
     "intel-haumea-hubble-orbits-20261221",
+    "intel-hk-icms-district-20261221",
     "intel-iss-loop-b-load-transfer-20261221",
     "intel-kioxia-orbit-ssd-20261221",
     "intel-meta-muse-network-20261221",
@@ -872,6 +875,7 @@
     "classic-murray-gold-19471223",
     "classic-screen-louvre-1866",
     "intel-dk7-libertow-20261222",
+    "intel-hk-icms-district-20261221",
     "intel-roman-contrast-20261222",
     "startup-agibot-macao-science-20261218",
     "startup-galileo-c1w-marbella-20261217",
