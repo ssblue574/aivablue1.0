@@ -29,12 +29,12 @@
       "visible": 16,
       "pendingRelease": 0,
       "openTopics": 15,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 8,
-      "verifiedReserveGap": 2
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 4,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 4,
-      "verifiedReserveGap": 6
+      "rehearsed": 6,
+      "verifiedReserveGap": 4
     },
     "flash": {
       "label": "发布快讯",
@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 16,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 11,
       "nextDayDrafts": 6,
       "reserveGap": 4,
@@ -105,27 +105,27 @@
         "classic-mawangdui-case-1972",
         "classic-nederwaard-1738",
         "intel-google-ag-mobile-20261221",
-        "intel-india-htt40-trainer-20261222",
+        "intel-kimi-flash-access-20261222",
         "intel-njt-ml3-hoboken-20261221",
         "intel-nordex-iowa-orders-20261222",
         "intel-poland-s11-bobolice-20261222",
         "intel-romania-a0-dn7-20261221",
         "intel-uk-v2g-interop-20261221",
+        "intel-vestas-greece-20261222",
         "intel-xpeng-yoyo-guangzhou-20261222",
         "startup-amit-yali-factory-20261204",
         "startup-aniai-di-grill-20261218",
         "startup-apkudo-device-passport-20261221",
+        "startup-galbot-ittf-chengdu-20261202",
+        "startup-neolix-tiongnam-johor-20261208",
         "startup-orboh-floor-sorting-20261217"
       ],
-      "failed": [],
-      "untested": [
-        "intel-kimi-flash-access-20261222",
-        "intel-vestas-greece-20261222",
-        "startup-galbot-ittf-chengdu-20261202",
-        "startup-neolix-tiongnam-johor-20261208"
-      ]
+      "failed": [
+        "intel-india-htt40-trainer-20261222"
+      ],
+      "untested": []
     },
-    "checkedAt": "2026-12-23T00:55:10.425Z",
+    "checkedAt": "2026-12-23T03:17:18.844Z",
     "eligibleIds": [
       "classic-beluga-nose-1994",
       "classic-dayton-balance-1901",
@@ -134,7 +134,6 @@
       "classic-mawangdui-case-1972",
       "classic-nederwaard-1738",
       "intel-google-ag-mobile-20261221",
-      "intel-india-htt40-trainer-20261222",
       "intel-kimi-flash-access-20261222",
       "intel-njt-ml3-hoboken-20261221",
       "intel-nordex-iowa-orders-20261222",
@@ -161,8 +160,8 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -170,8 +169,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 54,
-  "totalAdmitted": 36,
+  "uniqueAdmitted": 55,
+  "totalAdmitted": 37,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -194,7 +193,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 0,
       "reference": 10
     }
@@ -471,17 +470,15 @@
         ]
       },
       "next": {
-        "total": 8,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "IN": 1,
           "PL": 1,
           "GB": 1
         },
         "exposed": {
-          "IN": 1,
           "PL": 1,
           "GB": 1
         },
@@ -500,11 +497,11 @@
             1
           ],
           [
-            "njtransit.com",
+            "kimi.com",
             1
           ],
           [
-            "nordex-online.com",
+            "njtransit.com",
             1
           ]
         ]
@@ -651,10 +648,11 @@
         ]
       },
       "next": {
-        "total": 4,
+        "total": 6,
         "subjects": {
           "IN": 1,
           "US": 2,
+          "CN": 2,
           "JP": 1
         },
         "subjectUnknown": 0,
@@ -668,26 +666,24 @@
           "US": 2,
           "KR": 1,
           "GB": 1,
+          "CN": 2,
           "JP": 1
         },
         "concentrated": [
-          "GB",
-          "IN",
-          "JP",
-          "KR",
+          "CN",
           "US"
         ],
         "topSources": [
+          [
+            "prnewswire.com",
+            3
+          ],
           [
             "orboh.com",
             1
           ],
           [
             "prnewswire.co.uk",
-            1
-          ],
-          [
-            "prnewswire.com",
             1
           ],
           [
@@ -741,6 +737,7 @@
     "classic-linxian-gradient-19650405",
     "classic-locher-rack-1889",
     "classic-mancheng-sleeve-1968",
+    "classic-murray-gold-19471223",
     "classic-qin-team-1980",
     "classic-severn-casting-1779",
     "classic-shiba-mast-19581223",
@@ -841,6 +838,7 @@
     "waveshare-esp32-s3-touch-amoled-206-31957-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-murray-gold-19471223",
     "startup-agibot-macao-science-20261218",
     "waveshare-esp32-s3-touch-amoled-143c-34383-cn",
     "waveshare-esp32-s3-touch-lcd-169-27350-cn",
