@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 16,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 15,
       "nextDayDrafts": 9,
       "reserveGap": 1,
@@ -169,8 +169,8 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -178,8 +178,8 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 55,
-  "totalAdmitted": 37,
+  "uniqueAdmitted": 56,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -197,7 +197,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 0,
       "reference": 10
     },
@@ -369,7 +369,7 @@
     },
     "intel": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -412,7 +412,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 89,
+        "total": 90,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -469,11 +469,11 @@
             3
           ],
           [
-            "aboutamazon.com",
-            2
+            "science.nasa.gov",
+            3
           ],
           [
-            "blog.google",
+            "aboutamazon.com",
             2
           ]
         ]
@@ -772,6 +772,7 @@
     "intel-nsw-wifi-xpt-20261221",
     "intel-nz-sh2-gorge-20261221",
     "intel-proton-lumo-translation-20261221",
+    "intel-roman-contrast-20261222",
     "intel-wa-video-scarborough-20261221",
     "intel-watchos-tvos-certificate-20261221",
     "startup-agibot-macao-science-20261218",
@@ -848,6 +849,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-murray-gold-19471223",
+    "intel-roman-contrast-20261222",
     "startup-agibot-macao-science-20261218",
     "waveshare-esp32-s3-touch-amoled-143c-34383-cn",
     "waveshare-esp32-s3-touch-lcd-169-27350-cn",
