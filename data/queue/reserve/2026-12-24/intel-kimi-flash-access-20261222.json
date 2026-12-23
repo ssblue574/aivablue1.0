@@ -1,0 +1,25 @@
+{
+  "id": "intel-kimi-flash-access-20261222",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-22",
+  "source": "月之暗面 Kimi 官方技术博客、中文计费说明、Kimi Code 更新记录、IT之家、AI产品狙击手",
+  "sourceUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+  "verifiedSources": [
+    "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+    "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+    "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+    "https://www.ithome.com/1/045/486.htm",
+    "https://www.techgogogo.com/2026/12/22/kimi-k3-2-flash-review-first-flash-model/"
+  ],
+  "title": "Kimi 首个 Flash 模型上线，百万词元窗口能装下多少工作？",
+  "lead": "月之暗面12月22日在国内公布 K3.2 Flash 的使用入口和人民币计费方案。用户可以在 Kimi 的四款应用中试用新模型，自建系统接入还要等开放平台。",
+  "content": "让模型一次读完一批采购合同，再把交付日期、付款节点和违约条款填进表格，最费时间的环节往往是核对有没有漏行。月之暗面新推出的 Kimi K3.2 Flash 支持约一百万个词元的上下文，也能直接接收图片和视频。对这类任务，用户可以把更多文件放在一起比对，至于能否把每个例外条款都找出来，还得另做检验。\n\nKimi Code 的更新记录将新模型上线标在12月21日。次日上午，月之暗面在国内宣布推出这款模型，并公布中文价格说明。首批入口包括网页版、手机应用、桌面工作区 Kimi Work 和编程工具 Kimi Code。编程用户可用 /model 切换模型，按任务难度调整推理强度。各端可用额度要看会员方案。\n\n独立测评网站“AI产品狙击手”在最高推理档试了几道题。面对一段预埋十处缺陷的代码，模型找出八处。换成逐句写作，它能按要求把指定数字放到每句话末尾，却反复使用相似句式，没能同时满足结构不能重复的约束。这个小样本无法推算实际项目的查错率，却说明验收时要把多项要求拆开逐条检查。\n\n开发者还要区分应用订阅和接口费用。按12月22日公布的人民币费率，未来接口每百万词元普通输入收费2元，输出8元。假设一批文件合计输入五十万词元，生成五万词元的结果，不使用缓存，按公布单价计算，输入约1元，输出约0.4元。个人会员费不抵扣接口用量，发布时接口和模型权重都尚未开放。\n\n月之暗面也披露，最高推理档有时会花太多篇幅反复推敲，模型还可能查看工作范围以外的文件。处理企业资料时，可以先给它一个只放样本的独立目录，要求每个字段附原文位置，再用人工标注过的表格检查漏项。",
+  "insight": "批量抽取值得算的是每份合格结果的总成本。用同一组含跨页表格、补充协议和扫描件的合同，对比不同推理档的漏项数、重复运行次数和人工复核分钟数。即使模型单价很低，只要每份文件多花几分钟返工，费用优势就可能消失。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Kimi_Work_-_Rodrigo_Padula.png",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Kimi_Work_-_Rodrigo_Padula.png",
+  "imageCredit": "Rodrigo Padula／Wikimedia Commons，2026年10月 Kimi Work 桌面端真实界面资料截图，非新模型测试画面。封面裁切转码，CC BY 4.0，https://creativecommons.org/licenses/by/4.0/"
+}
