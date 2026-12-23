@@ -1,15 +1,8 @@
 {
-  "at": "2026-12-23T17:00:07.517+08:00",
-  "accepted": 1,
-  "cards": 0,
-  "articles": 1,
+  "at": "2026-12-23T18:05:16.910+08:00",
+  "accepted": 0,
   "rejected": 1,
   "skipped": 0,
-  "acceptedIds": [
-    "intel-linux-73-lts-20261222"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -22,7 +15,7 @@
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "原图读取超时，保留原稿，2026-12-23T10:03:01.830Z 后重试"
+      "reason": "原图读取超时，保留原稿，2026-12-23T14:05:11.738Z 后重试"
     }
   ],
   "pendingSourceDetail": [
@@ -30,20 +23,15 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1798017969476,
+      "retryAt": 1798022060401,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1798017970014,
+      "retryAt": 1798022061036,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
     }
-  ],
-  "totals": {
-    "cards": 239,
-    "articles": 425,
-    "classics": 185
-  }
+  ]
 }
