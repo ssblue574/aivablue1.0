@@ -29,22 +29,22 @@
       "visible": 16,
       "pendingRelease": 2,
       "openTopics": 15,
-      "nextDayDrafts": 10,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 15,
+      "admitted": 16,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 14,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 39,
       "nextDayDrafts": 6,
       "reserveGap": 4,
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 6,
-      "verifiedReserveGap": 4
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -100,11 +100,16 @@
       "passed": [
         "classic-beluga-nose-1994",
         "classic-dayton-balance-1901",
+        "classic-east-river-wire-1883",
+        "classic-jaipur-screen-1799",
         "classic-k6-pane-1935",
         "classic-lanzhou-paddle-1556",
         "classic-mawangdui-case-1972",
         "classic-nederwaard-1738",
+        "classic-qianqing-eaves-1798",
+        "classic-thames-pod-20000309",
         "intel-google-ag-mobile-20261221",
+        "intel-india-htt40-trainer-20261222",
         "intel-kimi-flash-access-20261222",
         "intel-njt-ml3-hoboken-20261221",
         "intel-nordex-iowa-orders-20261222",
@@ -120,18 +125,12 @@
         "startup-neolix-tiongnam-johor-20261208",
         "startup-orboh-floor-sorting-20261217"
       ],
-      "failed": [
-        "intel-india-htt40-trainer-20261222"
-      ],
+      "failed": [],
       "untested": [
-        "classic-east-river-wire-1883",
-        "classic-jaipur-screen-1799",
-        "classic-qianqing-eaves-1798",
-        "classic-thames-pod-20000309",
         "intel-openai-control-room-20261222"
       ]
     },
-    "checkedAt": "2026-12-23T03:17:18.844Z",
+    "checkedAt": "2026-12-23T05:00:59.971Z",
     "eligibleIds": [
       "classic-beluga-nose-1994",
       "classic-dayton-balance-1901",
@@ -144,6 +143,7 @@
       "classic-qianqing-eaves-1798",
       "classic-thames-pod-20000309",
       "intel-google-ag-mobile-20261221",
+      "intel-india-htt40-trainer-20261222",
       "intel-kimi-flash-access-20261222",
       "intel-njt-ml3-hoboken-20261221",
       "intel-nordex-iowa-orders-20261222",
@@ -171,8 +171,8 @@
   "publication": {
     "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 7,
-    "needed": 3,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -180,7 +180,7 @@
     },
     "targetDay": "2026-12-23"
   },
-  "uniqueAdmitted": 57,
+  "uniqueAdmitted": 58,
   "totalAdmitted": 39,
   "lines": {
     "科技": {
@@ -481,15 +481,17 @@
         ]
       },
       "next": {
-        "total": 9,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 1,
           "PL": 1,
           "GB": 1
         },
         "exposed": {
+          "IN": 1,
           "PL": 1,
           "GB": 1
         },
@@ -520,9 +522,9 @@
     },
     "startup": {
       "today": {
-        "total": 15,
+        "total": 16,
         "subjects": {
-          "CN": 2,
+          "CN": 3,
           "DE": 1,
           "KR": 1,
           "US": 7,
@@ -538,7 +540,7 @@
           "GB": 2
         },
         "exposed": {
-          "CN": 2,
+          "CN": 3,
           "DE": 1,
           "KR": 1,
           "US": 7,
@@ -575,9 +577,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 86,
+        "total": 87,
         "subjects": {
-          "CN": 3,
+          "CN": 4,
           "DE": 9,
           "KR": 12,
           "US": 27,
@@ -610,7 +612,7 @@
           "JP": 5
         },
         "exposed": {
-          "CN": 3,
+          "CN": 4,
           "DE": 9,
           "KR": 12,
           "US": 27,
@@ -715,7 +717,7 @@
   },
   "startup": {
     "since": "2026-12-23",
-    "admitted": 15,
+    "admitted": 16,
     "target": 10
   },
   "candidateIdsToday": 97,
@@ -783,6 +785,7 @@
     "startup-artly-barista-training-20261217",
     "startup-createme-bonded-cotton-line-20261216",
     "startup-dalpha-social-model-20261221",
+    "startup-galileo-c1w-marbella-20261217",
     "startup-harbinger-truck-debt-20261124",
     "startup-infinitewatch-arag-rental-quote-20261217",
     "startup-kepler-orbital-relay-20261130",
@@ -855,6 +858,7 @@
     "intel-dk7-libertow-20261222",
     "intel-roman-contrast-20261222",
     "startup-agibot-macao-science-20261218",
+    "startup-galileo-c1w-marbella-20261217",
     "waveshare-esp32-s3-touch-amoled-143c-34383-cn",
     "waveshare-esp32-s3-touch-lcd-169-27350-cn",
     "waveshare-esp32-s3-touch-lcd-185b-34554-cn"
