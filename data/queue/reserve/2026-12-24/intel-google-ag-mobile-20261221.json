@@ -1,0 +1,24 @@
+{
+  "id": "intel-google-ag-mobile-20261221",
+  "channel": "intel",
+  "kind": "headline",
+  "line": "资讯",
+  "occurredAt": "2026-12-21",
+  "source": "Google Antigravity 工程团队、产品文档与 9to5Google",
+  "sourceUrl": "https://antigravity.google/blog/antigravity-mobile/",
+  "verifiedSources": [
+    "https://antigravity.google/blog/antigravity-mobile/",
+    "https://antigravity.google/docs/mobile/getting-started/",
+    "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/",
+    "https://antigravity.google/docs/faq/"
+  ],
+  "title": "Google 把 Antigravity 带到手机上，电脑合盖后哪些编程任务还能跑？",
+  "lead": "Google 于12月21日推出 Android 和 iOS 原生客户端。开发者可以用手机看应用预览、检查代码改动，也可以把任务留在自己的工作站执行。两种方式对电脑是否在线的要求不同。",
+  "content": "用手机给编程助手发完任务，关掉笔记本还能不能继续？Google 新发布的 Antigravity 移动客户端把两条路径放在了同一个设备选择菜单里。选中云端环境，程序在 Google 管理的隔离空间运行。选中配对的电脑，手机发出的指令就交给那台机器处理。选错环境，手边能用的文件和工具也会跟着变。\n\n以修改一个网页为例。按 Google 的上手文档，个人账号可以授权连接 GitHub，选定仓库和分支，也可以从空项目开始。把任务发到云端后，开发者可以切换到其他应用，等系统通知任务完成或需要确认，再点回原来的会话。手机能打开交互式预览，也能逐行检查代码差异。即使笔记本已经合盖，云端仍可继续执行。\n\n如果项目依赖办公室电脑上的本地文件或编译环境，开发者需要先在电脑上开启远程控制，用同一账号登录，再通过手机扫描配对码。此时要选择一台在线电脑。手机能查看这台主机上运行的本地网页，也能确认执行命令。工作站一旦休眠，用户就不能指望手机自动接手编译。\n\n账号类型还会影响能做哪些事。Google 支持个人账号及符合条件的部分 Workspace 工作账号，首发说明排除了 Gemini Enterprise 账号。即使工作账号能登录，按当前移动端文档，它也不能直接使用云端任务里的 GitHub 连接功能。\n\n中国开发者还要先看地区名单。Google 公布的支持范围列有中国香港、澳门和台湾，未列中国大陆。移动版另排除了欧洲经济区、英国和瑞士。在这些地方能用桌面端，也不能据此判断手机应用已经开放。实际安排协作前，团队需要分别核对登录账号、代码存放位置和任务执行设备。",
+  "insight": "这次更新最可能缩短的是任务等人确认的时间。团队可以分别记录编程助手的执行时长、等待回复的时长和返工次数。如果审批提速却让小屏漏看代码的次数增加，就应把跨文件审查留在桌面，只把预览和范围明确的确认交给手机。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Google_Campus%2C_Mountain_View%2C_CA.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Google_Campus%2C_Mountain_View%2C_CA.jpg",
+  "imageCredit": "Austin McKinley／Wikimedia Commons，2013年美国加州山景城 Google 园区航拍资料照。封面裁切转码，CC BY 3.0，https://creativecommons.org/licenses/by/3.0/"
+}
