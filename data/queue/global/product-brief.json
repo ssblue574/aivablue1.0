@@ -8,10 +8,10 @@
     "firstSeen": 7,
     "reportToday": 4,
     "catalogueToday": 0,
-    "samePage": 5,
-    "withFields": 5,
-    "namedSpecPages": 9,
-    "withNamedFields": 5,
+    "samePage": 6,
+    "withFields": 6,
+    "namedSpecPages": 10,
+    "withNamedFields": 6,
     "verify": 11,
     "other": 22,
     "undated": 2,
@@ -22,18 +22,18 @@
     "priceConflicts": 1,
     "targets": 56,
     "issued": 8,
-    "pending": 16,
+    "pending": 8,
     "restricted": 2,
-    "pages": 40,
-    "readable": 32,
-    "nativePrice": 8,
+    "pages": 48,
+    "readable": 39,
+    "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 24,
-    "imageChecked": 8,
-    "imageHeaders": 8,
+    "nativeImages": 30,
+    "imageChecked": 9,
+    "imageHeaders": 9,
     "salesReview": 0,
-    "nativeFeatures": 20,
-    "nativeSpecs": 19,
+    "nativeFeatures": 24,
+    "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 40
@@ -409,10 +409,10 @@
         "firstSeen": 7,
         "reportToday": 4,
         "catalogueToday": 0,
-        "samePage": 5,
-        "withFields": 5,
-        "namedSpecPages": 9,
-        "withNamedFields": 5,
+        "samePage": 6,
+        "withFields": 6,
+        "namedSpecPages": 10,
+        "withNamedFields": 6,
         "verify": 11,
         "other": 22,
         "undated": 2,
@@ -423,18 +423,18 @@
         "priceConflicts": 1,
         "targets": 56,
         "issued": 8,
-        "pending": 16,
+        "pending": 8,
         "restricted": 2,
-        "pages": 40,
-        "readable": 32,
-        "nativePrice": 8,
+        "pages": 48,
+        "readable": 39,
+        "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 24,
-        "imageChecked": 8,
-        "imageHeaders": 8,
+        "nativeImages": 30,
+        "imageChecked": 9,
+        "imageHeaders": 9,
         "salesReview": 0,
-        "nativeFeatures": 20,
-        "nativeSpecs": 19,
+        "nativeFeatures": 24,
+        "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 40
@@ -449,12 +449,12 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 0,
-        "visible": 0,
+        "admitted": 1,
+        "visible": 1,
         "waiting": 0,
-        "gap": 10,
+        "gap": 9,
         "balanceGap": {
-          "china": 4,
+          "china": 3,
           "overseas": 6
         }
       }
@@ -4006,7 +4006,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -4161,7 +4162,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -5018,7 +5020,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-02",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-02"
         }
       ],
       "targets": [
@@ -5082,6 +5085,19 @@
               "currency": "JPY",
               "basis": "日本店标价（缺货）",
               "variant": "左手"
+            }
+          ]
+        },
+        {
+          "url": "https://www.switch-science.com/products/10976",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "右手"
             }
           ]
         }
@@ -5157,7 +5173,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         },
         {
           "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
@@ -5183,7 +5200,23 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-15"
+          },
+          "prices": [
+            {
+              "value": 179,
+              "currency": "CNY",
+              "basis": "定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -5198,7 +5231,8 @@
           "index": false,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-14",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -5212,7 +5246,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 699,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -6814,6 +6861,39 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/595.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "北京人形发布最新款轮式人形机器人天轶 3.0,平均无故障工作时间达千小时级 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "11kg",
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/525.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "1.73米",
+          "75kg",
+          "14000W"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2026-12-23",
       "attempts": 1,
@@ -7206,6 +7286,11 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 36214
       }
     },
     {
@@ -7236,6 +7321,91 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "currency": "USD",
+        "value": 59,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
+        "observedOn": "2026-12-23"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
+        "availability": "in-stock",
+        "price": {
+          "value": 59,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-23"
+        },
+        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "400MHz",
+          "40MHz",
+          "16MB",
+          "32MB",
+          "1W",
+          "5V",
+          "0.4V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "51.7g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "32MB"
+          },
+          {
+            "label": "Display",
+            "value": "2.64\" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface"
+          },
+          {
+            "label": "Ethernet",
+            "value": "10/100 Mbps Ethernet, IP101GRI"
+          },
+          {
+            "label": "IMU",
+            "value": "LSM6DS3TR-C 6-axis motion sensor"
+          },
+          {
+            "label": "Speaker",
+            "value": "AW8737A amplifier, 1W @ 8Ω speaker"
+          },
+          {
+            "label": "Microphone",
+            "value": "ES7210 audio ADC, dual MEMS microphones, AEC support"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
       }
     },
     {
@@ -7314,6 +7484,35 @@
       }
     },
     {
+      "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "TNY-360 V2 – An ESP32-S3 quadruped robot with 200Hz closed-loop control and modified MG996R servos - CNX Software",
+        "articleDate": "2026-12-02",
+        "specs": [
+          "360V",
+          "200Hz",
+          "240MHz",
+          "8MB",
+          "16MB",
+          "10cm",
+          "3MP",
+          "3W",
+          "6.7V",
+          "5V",
+          "3.3V",
+          "11.1V"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
+      }
+    },
+    {
       "url": "https://www.switch-science.com/products/10975",
       "day": "2026-12-23",
       "attempts": 1,
@@ -7349,6 +7548,112 @@
           }
         ]
       }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10976",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
+        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
+        "sku": "10976",
+        "supplierSku": "SEEED-100063642",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "右手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "7.9mm",
+          "24GHz",
+          "10分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 179,
+            "currency": "CNY",
+            "basis": "定价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-15"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+      "day": "2026-12-23",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "200W",
+          "245W",
+          "120.8x76.5x66mm",
+          "80cm",
+          "120cm",
+          "140W",
+          "65W",
+          "22.5W",
+          "195W",
+          "90W",
+          "72hours",
+          "12°C"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
+        "reportedPrices": [
+          {
+            "value": 699,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
     }
   ],
   "worklist": [
@@ -7365,22 +7670,22 @@
     },
     {
       "hour": 3,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-23T02:05:29.630Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 4,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
       "checkedAt": "2026-12-23T00:54:23.887Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 4,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-22T20:55:06.469Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
