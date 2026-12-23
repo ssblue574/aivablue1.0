@@ -9,8 +9,8 @@
       "gap": 9,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 1,
+      "visible": 1,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -26,8 +26,8 @@
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
-      "visible": 0,
-      "pendingRelease": 16,
+      "visible": 16,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -43,8 +43,8 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 14,
+      "visible": 14,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 4,
       "reserveGap": 6,
@@ -60,8 +60,8 @@
       "gap": 7,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 3,
+      "visible": 3,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -77,8 +77,8 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 16,
+      "visible": 16,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 6,
       "reserveGap": 4,
@@ -155,14 +155,14 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-23T09:00:00+08:00",
+    "nextCheck": "2026-12-23T21:00:00+08:00",
     "threshold": 10,
-    "pending": 57,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
-      "used": 0,
+      "used": 1,
       "limit": 2,
-      "left": 2
+      "left": 1
     },
     "targetDay": "2026-12-23"
   },
@@ -767,8 +767,7 @@
     "startup-visionx-aegis-tracex-20261117",
     "waveshare-esp32-s3-touch-amoled-206-31957-cn"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "classic-altoona-grade-18540215",
     "classic-bowser-pod-19670724",
     "classic-ghoom-reverse-1881",
@@ -820,6 +819,7 @@
     "startup-visionx-aegis-tracex-20261117",
     "waveshare-esp32-s3-touch-amoled-206-31957-cn"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
