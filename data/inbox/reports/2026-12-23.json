@@ -29,7 +29,7 @@
       "visible": 16,
       "pendingRelease": 7,
       "openTopics": 15,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -50,7 +50,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     },
     "flash": {
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 11,
       "verifiedReserveGap": 0
     }
   },
@@ -105,11 +105,12 @@
         "classic-k6-pane-1935",
         "classic-lanzhou-paddle-1556",
         "classic-mawangdui-case-1972",
+        "classic-moka-valve-1933",
         "classic-nederwaard-1738",
         "classic-qianqing-eaves-1798",
         "classic-thames-pod-20000309",
+        "intel-fosse-green-grid-consent-20261222",
         "intel-google-ag-mobile-20261221",
-        "intel-india-htt40-trainer-20261222",
         "intel-kimi-flash-access-20261222",
         "intel-njt-ml3-hoboken-20261221",
         "intel-nordex-iowa-orders-20261222",
@@ -127,21 +128,21 @@
         "startup-fly-media-studio-20261203",
         "startup-galbot-ittf-chengdu-20261202",
         "startup-neolix-tiongnam-johor-20261208",
-        "startup-orboh-floor-sorting-20261217",
-        "startup-qti-quedge-seed-20261201"
-      ],
-      "failed": [],
-      "untested": [
-        "classic-dewar-neck-1892",
-        "classic-moka-valve-1933",
-        "classic-tatung-steam-1960",
-        "intel-fosse-green-grid-consent-20261222",
         "startup-nolvis-tokyo-culvert-20261207",
+        "startup-orboh-floor-sorting-20261217",
+        "startup-qti-quedge-seed-20261201",
         "startup-satelyx-shared-orbit-20261201",
         "startup-thunderphone-zeus-call-tests-20261109"
+      ],
+      "failed": [
+        "intel-india-htt40-trainer-20261222"
+      ],
+      "untested": [
+        "classic-dewar-neck-1892",
+        "classic-tatung-steam-1960"
       ]
     },
-    "checkedAt": "2026-12-23T13:04:20.730Z",
+    "checkedAt": "2026-12-23T15:23:59.551Z",
     "eligibleIds": [
       "classic-beluga-nose-1994",
       "classic-dayton-balance-1901",
@@ -158,7 +159,6 @@
       "classic-thames-pod-20000309",
       "intel-fosse-green-grid-consent-20261222",
       "intel-google-ag-mobile-20261221",
-      "intel-india-htt40-trainer-20261222",
       "intel-kimi-flash-access-20261222",
       "intel-njt-ml3-hoboken-20261221",
       "intel-nordex-iowa-orders-20261222",
@@ -512,27 +512,25 @@
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "IN": 1,
-          "PL": 1,
-          "GB": 1
+          "GB": 2,
+          "PL": 1
         },
         "exposed": {
-          "IN": 1,
-          "PL": 1,
-          "GB": 1
+          "GB": 2,
+          "PL": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "gov.uk",
+            2
+          ],
           [
             "antigravity.google",
             1
           ],
           [
             "gov.pl",
-            1
-          ],
-          [
-            "gov.uk",
             1
           ],
           [
@@ -687,14 +685,15 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 13,
         "subjects": {
-          "US": 3,
+          "US": 4,
           "IN": 1,
           "CN": 3,
           "BR": 1,
-          "JP": 1,
-          "CA": 1
+          "JP": 2,
+          "CA": 1,
+          "GB": 1
         },
         "subjectUnknown": 0,
         "markets": {},
@@ -704,13 +703,13 @@
           "CA": 1
         },
         "exposed": {
-          "US": 3,
+          "US": 4,
           "IN": 1,
           "KR": 1,
-          "GB": 1,
+          "GB": 2,
           "CN": 3,
           "BR": 1,
-          "JP": 1,
+          "JP": 2,
           "CA": 1
         },
         "concentrated": [
