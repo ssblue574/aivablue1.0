@@ -2,41 +2,41 @@
   "schema": 1,
   "day": "2026-12-24",
   "counts": {
-    "raw": 233,
-    "groups": 207,
-    "merged": 26,
-    "firstSeen": 8,
-    "reportToday": 3,
-    "catalogueToday": 0,
+    "raw": 237,
+    "groups": 210,
+    "merged": 27,
+    "firstSeen": 11,
+    "reportToday": 5,
+    "catalogueToday": 1,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
-    "verify": 12,
-    "other": 26,
+    "verify": 14,
+    "other": 27,
     "undated": 2,
     "index": 77,
     "older": 58,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 61,
-    "issued": 2,
-    "pending": 4,
+    "targets": 64,
+    "issued": 4,
+    "pending": 3,
     "restricted": 1,
-    "pages": 57,
-    "readable": 47,
-    "nativePrice": 9,
+    "pages": 61,
+    "readable": 51,
+    "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 35,
-    "imageChecked": 11,
-    "imageHeaders": 11,
+    "nativeImages": 38,
+    "imageChecked": 13,
+    "imageHeaders": 13,
     "salesReview": 0,
     "nativeFeatures": 24,
-    "nativeSpecs": 21,
+    "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 44
+    "researchLeads": 46
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -404,41 +404,41 @@
     {
       "day": "2026-12-24",
       "counts": {
-        "raw": 233,
-        "groups": 207,
-        "merged": 26,
-        "firstSeen": 8,
-        "reportToday": 3,
-        "catalogueToday": 0,
+        "raw": 237,
+        "groups": 210,
+        "merged": 27,
+        "firstSeen": 11,
+        "reportToday": 5,
+        "catalogueToday": 1,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
-        "verify": 12,
-        "other": 26,
+        "verify": 14,
+        "other": 27,
         "undated": 2,
         "index": 77,
         "older": 58,
         "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 61,
-        "issued": 2,
-        "pending": 4,
+        "targets": 64,
+        "issued": 4,
+        "pending": 3,
         "restricted": 1,
-        "pages": 57,
-        "readable": 47,
-        "nativePrice": 9,
+        "pages": 61,
+        "readable": 51,
+        "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 35,
-        "imageChecked": 11,
-        "imageHeaders": 11,
+        "nativeImages": 38,
+        "imageChecked": 13,
+        "imageHeaders": 13,
         "salesReview": 0,
         "nativeFeatures": 24,
-        "nativeSpecs": 21,
+        "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 44
+        "researchLeads": 46
       },
       "usage": {
         "firecrawl": 0,
@@ -480,6 +480,66 @@
       ],
       "targets": [
         "https://news.mydrivers.com/1/1175/1175678.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-24",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "98499b3085c71813ec48",
+      "model": null,
+      "firstSeen": "2026-12-24",
+      "links": [
+        {
+          "title": "韩国“超级人形机器人”亮相：身高 2.9 米、重达 2 吨，双臂可举起 600 公斤重物",
+          "url": "https://www.ithome.com/1/046/913.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-24",
+          "reportDate": "2026-12-24",
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/046/913.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-24",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "f76f82f1c0695629c0f9",
+      "model": null,
+      "firstSeen": "2026-12-24",
+      "links": [
+        {
+          "title": "韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物",
+          "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-24",
+          "reportDate": "2026-12-24",
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1175/1175801.htm"
       ],
       "indexOnly": false,
       "latestReport": "2026-12-24",
@@ -883,6 +943,35 @@
       "headlineCNY": [],
       "eventHints": [
         "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "93274f392bff255c33b3",
+      "model": null,
+      "firstSeen": "2026-12-24",
+      "links": [
+        {
+          "title": "PONO PN32-60m 3D LiDAR",
+          "url": "https://www.switch-science.com/products/11544",
+          "source": "Switch Science 上市记录",
+          "index": false,
+          "firstSeen": "2026-12-24",
+          "reportDate": "2026-12-24",
+          "event": "catalogue"
+        }
+      ],
+      "targets": [
+        "https://www.switch-science.com/products/11544"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-24",
+      "headlineCNY": [],
+      "eventHints": [
+        "catalogue"
       ],
       "releaseDate": null,
       "queue": "other",
@@ -5266,7 +5355,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -6245,6 +6335,15 @@
       "firstSeen": "2026-12-15",
       "links": [
         {
+          "title": "2799元 雷蛇飓兽V3专业版Signature Edition手柄上市：镁合金外骨骼 - 搜狐网",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBmYWNScEg2M0RpZ05ZdmU3TGRNQkNlSnljR25xT0FIYXdzRjZVdTh5SGVzZ1ZObUduTXVqalZfdGZBWkEtbUkydUZtQklRbTZDcUVF?oc=5",
+          "source": "中国大陆运动训练与辅助",
+          "index": true,
+          "firstSeen": "2026-12-24",
+          "reportDate": "2026-12-11",
+          "event": "context"
+        },
+        {
           "title": "2799元 雷蛇飓兽V3专业版Signature Edition手柄上市：镁合金外骨骼 - 驱动之家",
           "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9oc3pmaUpNM0xObmphSTR4MjZEcmtqWkYtZmVYMWZxdTFDWGg3SU5tdllwelJrXzFPOE1FTllGMkdmMDQ2UHZ2eWxqWWFKTjEzSFZ6dFpHUXE?oc=5",
           "source": "中国大陆运动训练与辅助",
@@ -6676,6 +6775,41 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/046/913.htm",
+      "day": "2026-12-24",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国“超级人形机器人”亮相:身高 2.9 米、重达 2 吨,双臂可举起 600 公斤重物 - IT之家",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "2.9米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/025807ff-d881-46b0-b2b5-5d0b12fce0fd.jpg?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 602815
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+      "day": "2026-12-24",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国超级人形机器人亮相!2.9米高、2吨重 双臂可举起600公斤重物--快科技--科技改变未来",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "2.9米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
       "day": "2026-12-24",
       "attempts": 1,
@@ -6790,6 +6924,45 @@
         "status": "headers-ok",
         "mime": "image/png",
         "bytes": 1269020
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/11544",
+      "day": "2026-12-24",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "PONO PN32-60m 3D LiDAR — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "80°C",
+          "10Hz",
+          "20mm",
+          "30mm",
+          "30V",
+          "4.5W",
+          "63mm",
+          "60mm",
+          "55°C",
+          "4g",
+          "1KHz"
+        ],
+        "features": [],
+        "image": "https://www.switch-science.com/cdn/shop/files/802b8707-83a3-4949-b00d-96665c8eb3a1_1024x1024.png?v=1796622319",
+        "model": "PONO PN32-60m 3D LiDAR",
+        "sku": "11544",
+        "supplierSku": "PONO-PN32",
+        "availability": "in-stock",
+        "price": {
+          "value": 113960,
+          "currency": "JPY",
+          "basis": "日本店标价"
+        }
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 18674
       }
     },
     {
@@ -7818,6 +7991,24 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "day": "2026-12-24",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "70kg",
+          "25cm",
+          "-30°C",
+          "55°C"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
       "day": "2026-12-24",
       "attempts": 1,
@@ -8312,22 +8503,22 @@
     },
     {
       "hour": 4,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-24T08:38:40.604Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 5,
       "family": "智能收音",
       "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
       "checkedAt": "2026-12-24T06:13:34.794Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 5,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-24T02:09:57.178Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -8393,9 +8584,9 @@
     {
       "hour": 12,
       "family": "机器人",
-      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
-      "url": "https://www.ifanr.com/1703310",
-      "reportDate": "2026-12-22",
+      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -8475,9 +8666,9 @@
     {
       "hour": 21,
       "family": "机器人",
-      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
-      "url": "https://www.ithome.com/1/043/078.htm",
-      "reportDate": "2026-12-16",
+      "title": "HEBI Robotics launches modular actuators for underwater robots",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -8531,8 +8722,8 @@
     {
       "hour": 3,
       "family": "机器人",
-      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
-      "url": "https://www.ithome.com/1/044/638.htm",
+      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
+      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
       "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
@@ -8579,9 +8770,9 @@
     {
       "hour": 8,
       "family": "机器人",
-      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
-      "url": "https://www.ithome.com/1/044/790.htm",
-      "reportDate": "2026-12-20",
+      "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -8597,9 +8788,9 @@
     {
       "hour": 10,
       "family": "机器人",
-      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
-      "url": "https://www.ithome.com/1/045/391.htm",
-      "reportDate": "2026-12-21",
+      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
+      "url": "https://www.ifanr.com/1703310",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -8615,9 +8806,9 @@
     {
       "hour": 12,
       "family": "机器人",
-      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
-      "url": "https://www.ithome.com/1/045/802.htm",
-      "reportDate": "2026-12-22",
+      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "reportDate": "2026-12-16",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -8633,13 +8824,53 @@
     {
       "hour": 14,
       "family": "机器人",
+      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "reportDate": "2026-12-20",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 15,
+      "family": "机器人",
+      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
+      "url": "https://www.ithome.com/1/044/790.htm",
+      "reportDate": "2026-12-20",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 16,
+      "family": "机器人",
+      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "reportDate": "2026-12-21",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 17,
+      "family": "机器人",
+      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "reportDate": "2026-12-22",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 18,
+      "family": "机器人",
       "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
       "url": "https://www.ithome.com/1/046/094.htm",
       "reportDate": "2026-12-23",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 15,
+      "hour": 19,
+      "family": "机器人",
+      "title": "韩国“超级人形机器人”亮相：身高 2.9 米、重达 2 吨，双臂可举起 600 公斤重物",
+      "url": "https://www.ithome.com/1/046/913.htm",
+      "reportDate": "2026-12-24",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 20,
       "family": "机器人",
       "title": "PUDU D9 升级款",
       "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
@@ -8647,7 +8878,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 16,
+      "hour": 21,
       "family": "机器人",
       "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
       "url": "https://www.qbitai.com/2026/12/518852.html",
@@ -8655,7 +8886,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 17,
+      "hour": 22,
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
@@ -8663,7 +8894,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 18,
+      "hour": 23,
       "family": "机器人",
       "title": "400台人形机器人同步迭代！Figure发布全球最大强化学习设施",
       "url": "https://news.mydrivers.com/1/1175/1175678.htm",
@@ -8671,35 +8902,11 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 19,
+      "hour": 0,
       "family": "机器人",
-      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
-      "reportDate": "2026-12-19",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 20,
-      "family": "机器人",
-      "title": "HEBI Robotics launches modular actuators for underwater robots",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
-      "reportDate": "2026-12-19",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 21,
-      "family": "机器人",
-      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
-      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
-      "reportDate": "2026-12-20",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 22,
-      "family": "机器人",
-      "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
-      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
-      "reportDate": "2026-12-22",
+      "title": "韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物",
+      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+      "reportDate": "2026-12-24",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     }
   ],
