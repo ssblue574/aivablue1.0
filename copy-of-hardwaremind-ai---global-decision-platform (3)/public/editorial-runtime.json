@@ -26475,6 +26475,51 @@
   ],
   "articles": [
     {
+      "id": "intel-seoul-banpo-rescue-drone-20261224",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-24",
+      "displayDate": "2026-12-24",
+      "line": "资讯",
+      "source": "韩联社",
+      "sourceUrl": "https://www.yna.co.kr/view/AKR20261224128200017",
+      "locales": {
+        "zh": {
+          "title": "首尔汉江演示无人机救援，假人落水约两分钟后无人机抵达",
+          "lead": "12月24日下午，首尔盘浦大桥附近的一次演示把落水声识别、热成像搜索和救援艇打捞连在了一起。现场使用了贴有暖包的假人，从落水到打捞上船用时不到五分钟。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在汉江水面上，一具假人溅起的水花很快散去。赶来的无人机在热成像画面里找到一个红点，调整姿态，向目标投下救生圈。随后，水上救援队驾驶快艇接近假人，把它捞出水面。按韩联社记者在首尔盘浦大桥附近观察到的时间，从假人入水到无人机抵达约两分钟，整场救援演示用时不到五分钟。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这两段时间对应着不同的任务。首尔市公布的方案由韩国声音分析企业크랜베리牵头，联合无人机和多模态人工智能企业实施。桥上的设备先从环境声里辨认疑似落水的撞击声，系统再结合监控画面分析现场。消防部门、监控中心和无人机可以通过网络接收信息，让空中搜索和水上救援同时展开。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "现场工作人员能在三块屏幕上分别看到桥上监控、无人机回传画面和视觉语言模型的判断。当救援艇接近假人时，模型在屏幕上描述了船只和目标的相对位置，同时列出判断依据和置信度。遇到远处目标在画面中太小、难以区分人和物的情况，系统会提示值班人员调看附近其他摄像头。现场使用了韩国企业Rebellions的加速芯片处理视频分析任务。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次搜索有一个重要条件。演示人员给假人贴了暖包，用来模拟人体与水面的温差。真实落水者的姿态、露出水面的面积以及周围水温都可能变化。桥面车流、行人和喷泉还会干扰声音识别。项目人员表示，仍需补充不同体型、不同姿态入水时的声音样本，并缩短无人机抵达现场的时间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按演示当天公布的安排，盘浦大桥计划在2027年2月投入实际运行，现有两架无人机还将增配一架。此次演示没有给出连续值守期间的漏报率，也没有验证落水者能否自行抓住投下的救生圈。"
+            }
+          ],
+          "insight": "国内沿江城市评估这类系统时，值得把计时终点放在救生圈进入落水者可触及范围的那一刻。无人机抵达上空之后还要定位和投放，水流会继续带走目标。把这个时间与同一河段救援艇的到达时间对照，才能估算无人机究竟争取了多少救援时间。"
+        }
+      },
+      "image": "/images/cards/intel-seoul-banpo-rescue-drone-20261224.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Han_River%2C_Banpo_Bridge_%2836%29.jpg/1280px-Han_River%2C_Banpo_Bridge_%2836%29.jpg",
+      "imageCredit": "Bryan Dorrough / Wikimedia Commons，CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ ，首尔盘浦大桥资料照，非本次演示现场，封面裁切转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Han_River,_Banpo_Bridge_(36).jpg",
+      "admittedOn": "2026-12-24"
+    },
+    {
       "id": "startup-doubleword-uk-inference-contract-20261202",
       "channel": "startup",
       "occurredAt": "2026-12-02",
