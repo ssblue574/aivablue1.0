@@ -43,13 +43,29 @@ jobs:
           echo "DAY=$DAY" >> "$GITHUB_ENV"
           node scripts/fetch-candidates.mjs --date "$DAY" || echo "::warning::情报候选采集失败，保留已有候选"
           node scripts/fetch-products.mjs --limit 30 --date "$DAY" || echo "::warning::产品候选采集失败，保留已有候选"
+          # Same existing plan run; mailbox is JSON only, never check out or execute its code.
+          # The bridge writes a separate dated candidate file and receipts, never overwrites the collector.
+          RSS_IMPORTED=false
+          if RSS_SHA=$(git rev-parse --verify "refs/remotes/origin/codex/aiva-drafts^{commit}" 2>/dev/null); then
+            if node --test scripts/tests/rss-handoff.test.mjs && node scripts/import-rss-handoff.mjs --date "$DAY" --ref "$RSS_SHA"; then
+              RSS_IMPORTED=true
+            else
+              echo "::warning::RSS 交接验证失败；原计划继续，不计 RSS 交付"
+            fi
+          else
+            echo "::warning::RSS 投稿邮箱未读到；原计划继续，下轮补查"
+          fi
           node scripts/plan-queue.mjs --date "$DAY"
+          if [ "$RSS_IMPORTED" = true ]; then
+            node scripts/import-rss-handoff.mjs --date "$DAY" --reconcile
+          fi
       - name: 提交
         run: |
           set -euo pipefail
           git config user.name "aiva-bot"
           git config user.email "bot@aiva.local"
           git add -- "data/queue/candidates" "data/queue/plan"
+          if [ -d data/queue/rss-receipts ]; then git add -- data/queue/rss-receipts; fi
           if git diff --cached --quiet; then echo "无变化，不提交"; exit 0; fi
           git commit -m "queue: ${DAY} 候选与计划 [skip netlify]"
           for attempt in 1 2 3; do
