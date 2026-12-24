@@ -6,8 +6,8 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 9,
-      "passed": 7
+      "eligible": 12,
+      "passed": 10
     },
     "startup": {
       "eligible": 10,
@@ -19,7 +19,7 @@
     },
     "classic": {
       "eligible": 10,
-      "passed": 10
+      "passed": 8
     }
   },
   "hashes": {
@@ -36,70 +36,88 @@
     "intel-eta-loxsat-orbit-20261223": "05dd3901515586817e0eaa890be9c93b9976e8f6c2184de8c7c31b5bb74452d5",
     "startup-derive-metro-payables-20261201": "9f9d1759329cc48ec558ee3aa7f37432e00361e9662b747613a0bb65cb7f5eee",
     "classic-hongkeng-wall-1912": "74d9b67cff2c704ec231410b54e3ec2275874a2a4abbfe748a4ad1ec5144a9c2",
-    "intel-nvidia-dory-loop-20261222": "f636c5dc56a00f8007c9d950dace2cf18a30aa7e835982c03d122a1b709ba33a",
+    "intel-gangjin-fog-guidance-20261223": "668a8879d49c468ddfc0d513bad7fc0a26f2772e0619548f9d1125464b8687a2",
     "startup-genesis-eno-series-a-20261117": "4aab3fff687df09e283014ab7e70dddf31de02c379cf1dd34aa17d3f2a52bc00",
     "classic-hunt-coil-1849": "64bec62ca75f036c82f12a76188a29a8c05afe52c3064a8046e739790359a9d1",
-    "intel-pjm-capacity-auction-20261222": "15ec6a3042331a4a4f17b857236885336301ea844d6f07831c9cee5547e13fdc",
+    "intel-langjiang-variable-speed-20261222": "aacddfdb41a28852732d2325f7648997a13e8543c1d70e0362922a5612c0c38a",
     "startup-heylist-community-20261117": "8eb9d0163cdee0d837770eb06a26c968f1484d3035cb02513a44287e2c6dba84",
     "classic-olfa-score-1959": "d6c9c0edbd5dcbadcd24fed4eec917634dca4cdb45020c102c47b778f7b7b046",
-    "intel-smrt-wheel-wear-20261222": "444a81a2680c5d210118c64d335cd0aadcb12c7d08188d3ba5604f53d7c6e5c3",
+    "intel-nvidia-dory-loop-20261222": "f636c5dc56a00f8007c9d950dace2cf18a30aa7e835982c03d122a1b709ba33a",
     "startup-medipulse-practice-reconciliation-20261117": "57182ebd45dc25e0ae854711b30d897d8bcefcddc2b4c5d08dbc297be4e304e5",
     "classic-patan-shaft-1063": "2e7c373fbd80aac2f753923789565a967f94ef188074ba018ed62884ac7b5773",
-    "intel-werks-radio-selection-20261222": "246ee8fca274ba91031e91b5513773255de13ee209574422aeab56c65208df7b",
+    "intel-pjm-capacity-auction-20261222": "15ec6a3042331a4a4f17b857236885336301ea844d6f07831c9cee5547e13fdc",
     "startup-neurestx-faip-jdla-20261112": "df9224db3286c64c6ccf39bdb979f250bf5059ffc6ce25d3db474d0ec8ddf838",
     "classic-shoulder-groove-1858": "85e0eb614b052db32ff5a9c22127278bd6ae442cfaf3bd84dc1a75df3bddb59a",
-    "intel-xiamen-kinmen-deck-20261222": "c1fe2bf8dcf7fb8b35104829d51434456ab52ffc26b6830bb67a7a2f4537b872",
+    "intel-rome-metro-b-door-trial-20261223": "6b2d7e8ea789ca4989c6782c0bb8dafcd74147d39568e88654fff3224125b0ef",
     "startup-ti5-robot-joint-lines-20261208": "5cbfc9c663bf73a72c6efecdc49381e96b8a7f67a501f9b0e2b2ec5a41b90ad0",
     "classic-sundback-scoop-1917": "e7767aa4e24f570ab4add5d6b658d621286ce3d3729bac31939495d080475836",
-    "startup-westwell-sohar-fleet-20261208": "8505e9943cc579425db87f010241044f599bb7cf9bdfdce7ec1bb31cba69e7d9"
+    "intel-smrt-wheel-wear-20261222": "444a81a2680c5d210118c64d335cd0aadcb12c7d08188d3ba5604f53d7c6e5c3",
+    "startup-westwell-sohar-fleet-20261208": "8505e9943cc579425db87f010241044f599bb7cf9bdfdce7ec1bb31cba69e7d9",
+    "intel-werks-radio-selection-20261222": "246ee8fca274ba91031e91b5513773255de13ee209574422aeab56c65208df7b",
+    "intel-xiamen-kinmen-deck-20261222": "c1fe2bf8dcf7fb8b35104829d51434456ab52ffc26b6830bb67a7a2f4537b872"
   },
   "failed": [
     {
-      "id": "intel-curiosity-sol5112-20261223",
+      "id": "intel-brazil-es262-mountain-20261222",
       "channel": "intel",
-      "file": "2026-12-25-intel-curiosity-sol5112-20261223.json",
+      "file": "2026-12-25-intel-brazil-es262-mountain-20261222.json",
       "passed": false,
-      "reason": "intel-curiosity-sol5112-20261223 A 来源只有 1 条可读（需 2 条）；不合格：https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/ → blocked（来源访问受限）；https://www.jpl.nasa.gov/news/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/ → blocked（来源访问受限）"
+      "reason": "intel-brazil-es262-mountain-20261222 A 来源只有 0 条可读（需 2 条）；不合格：https://www.gov.br/dnit/pt-br/assuntos/noticias/dnit-lanca-edital-para-duplicacao-do-primeiro-trecho-da-br-262-es → timeout（The operation was aborted）；https://www.folhavitoria.com.br/economia/dnit-lanca-edital-de-r-14-bilhao-para-duplicar-parte-da-br-262-na-regiao-de-montanhas-do-es/ → blocked（来源访问受限）；https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/22/governo-lanca-edital-para-duplicacao-da-br-262es-com-investimentos-de-r-14-bi.htm → blocked（来源访问受限）；https://www.gov.br/transportes/pt-br/assuntos/noticias/2026/12/com-investimento-de-r-1-4-bilhao-ministerio-dos-transportes-lanca-edital-para-duplicacao-da-br-262-es → timeout（The operation was aborted）"
     },
     {
-      "id": "intel-eta-loxsat-orbit-20261223",
-      "channel": "intel",
-      "file": "2026-12-25-intel-eta-loxsat-orbit-20261223.json",
+      "id": "classic-dee-trough-1805",
+      "channel": "classic",
+      "file": "2026-12-25-classic-dee-trough-1805.json",
       "passed": false,
-      "reason": "intel-eta-loxsat-orbit-20261223 A 来源只有 0 条可读（需 2 条）；不合格：https://www.nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch/ → blocked（来源访问受限）；https://rocketlabcorp.com/updates/mission-success-rocket-lab-delivers-loxsat-launch-and-spacecraft-mission-for-eta-space-and-nasa/ → blocked（来源访问受限）；https://www.nasa.gov/space-travel-technology/liquid-oxygen-flight-demonstration/ → blocked（来源访问受限）"
+      "reason": "classic-dee-trough-1805 A 来源只有 0 条可读（需 1 条）；不合格：https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/pontcysyllte-aqueduct → blocked（来源访问受限）；https://www.pontcysyllte-aqueduct.co.uk/attraction/pontcysyllte-aqueduct-4/ → too-short"
+    },
+    {
+      "id": "intel-pjm-capacity-auction-20261222",
+      "channel": "intel",
+      "file": "2026-12-25-intel-pjm-capacity-auction-20261222.json",
+      "passed": false,
+      "reason": "intel-pjm-capacity-auction-20261222 A 来源只有 1 条可读（需 2 条）；不合格：https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/ → http-error（未返回 HTTP 200）；https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf → unreadable（PDF 需单独核阅许可条款）"
+    },
+    {
+      "id": "classic-shoulder-groove-1858",
+      "channel": "classic",
+      "file": "2026-12-25-classic-shoulder-groove-1858.json",
+      "passed": false,
+      "reason": "classic-shoulder-groove-1858 A 来源只有 0 条可读（需 1 条）；不合格：https://glasscollection.cmog.org/objects/24403/jar → blocked（来源访问受限）；https://secure-sha.org/bottle/pdffiles/masonsjarpatent.pdf → unreadable（PDF 需单独核阅许可条款）；https://www.smithsonianmag.com/smart-news/how-mason-jars-went-thrifty-hip-180956770/ → blocked（来源访问受限）"
     }
   ],
   "skipped": [],
   "passed": [
     "classic-burr-hook-1955",
-    "intel-brazil-es262-mountain-20261222",
     "startup-arlog-autostore-bin-picking-20261206",
-    "classic-dee-trough-1805",
+    "intel-curiosity-sol5112-20261223",
     "startup-bold-electra-el9-20261209",
     "classic-fisher-ink-1968",
     "intel-eskom-ndb-storage-20261223",
     "startup-conduct-erp-maintenance-20261210",
     "classic-harima-columns-1609",
+    "intel-eta-loxsat-orbit-20261223",
     "startup-derive-metro-payables-20261201",
     "classic-hongkeng-wall-1912",
-    "intel-nvidia-dory-loop-20261222",
+    "intel-gangjin-fog-guidance-20261223",
     "startup-genesis-eno-series-a-20261117",
     "classic-hunt-coil-1849",
-    "intel-pjm-capacity-auction-20261222",
+    "intel-langjiang-variable-speed-20261222",
     "startup-heylist-community-20261117",
     "classic-olfa-score-1959",
-    "intel-smrt-wheel-wear-20261222",
+    "intel-nvidia-dory-loop-20261222",
     "startup-medipulse-practice-reconciliation-20261117",
     "classic-patan-shaft-1063",
-    "intel-werks-radio-selection-20261222",
     "startup-neurestx-faip-jdla-20261112",
-    "classic-shoulder-groove-1858",
-    "intel-xiamen-kinmen-deck-20261222",
+    "intel-rome-metro-b-door-trial-20261223",
     "startup-ti5-robot-joint-lines-20261208",
     "classic-sundback-scoop-1917",
-    "startup-westwell-sohar-fleet-20261208"
+    "intel-smrt-wheel-wear-20261222",
+    "startup-westwell-sohar-fleet-20261208",
+    "intel-werks-radio-selection-20261222",
+    "intel-xiamen-kinmen-deck-20261222"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-24T04:57:32.136Z",
-  "run": "51513102226"
+  "checkedAt": "2026-12-24T07:25:55.413Z",
+  "run": "51535100441"
 }
