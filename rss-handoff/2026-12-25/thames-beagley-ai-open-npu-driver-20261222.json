@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "eventKey": "thames-beagley-ai-open-npu-driver-20261222",
+  "candidate": {
+    "id": "intel-thames-beagley-ai-open-npu-driver-20261222",
+    "channel": "intel",
+    "line": "资讯",
+    "title": "Thames 开源驱动瞄准 BeagleY-AI 的 TI AM67A 加速器，尚待上游合并",
+    "occurredAt": "2026-12-22",
+    "occurredAtBasis": "开发者 Tomeu Vizoso 原始博客于2026年12月22日15:26 CET发表；12月24日CNX Software独立报道。没有把报道日当成技术发布日。",
+    "sourceUrl": "https://blog.tomeuvizoso.net/2026/12/thames-open-drivers-for-beagley-ai.html",
+    "sources": [
+      "https://blog.tomeuvizoso.net/2026/12/thames-open-drivers-for-beagley-ai.html",
+      "https://www.cnx-software.com/2026/12/24/beagley-ai-ti-am67a-sbc-gains-thames-open-source-npu-driver/",
+      "https://docs.beagleboard.org/boards/beagley/ai/index.html"
+    ],
+    "imageSourceUrl": "https://docs.beagleboard.org/_images/beagley-ai-in-hand.jpg",
+    "imageLicenseUrl": "https://docs.beagleboard.org/boards/beagley/ai/index.html",
+    "imageCredit": "BeagleBoard.org Foundation（2024，BeagleY-AI 文档板卡照片，CC BY-SA 4.0；如转码沿用同一许可，https://creativecommons.org/licenses/by-sa/4.0/）",
+    "excerpt": "开发者公开了针对 BeagleY-AI 所用 TI AM67A 的 Thames 加速器驱动研发进展，涉及 Linux 内核、Mesa 用户态和开放固件。官方板卡文档说明 AM67A 的硬件平台，CNX Software 12/24 独立报道进展；目前尚未上游合并，不能宣传为默认驱动已随系统交付。图片为官方文档中的准确 BeagleY-AI 板卡实物照片，报道用于指明驱动的硬件对象，并非软件运行视频或本次发布现场。"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "url": "https://blog.tomeuvizoso.net/2026/12/thames-open-drivers-for-beagley-ai.html",
+        "role": "official",
+        "httpStatus": 200,
+        "readable": true,
+        "checkedAt": "2026-12-24T22:16:31Z"
+      },
+      {
+        "url": "https://www.cnx-software.com/2026/12/24/beagley-ai-ti-am67a-sbc-gains-thames-open-source-npu-driver/",
+        "role": "independent",
+        "httpStatus": 200,
+        "readable": true,
+        "checkedAt": "2026-12-24T22:16:31Z"
+      },
+      {
+        "url": "https://docs.beagleboard.org/boards/beagley/ai/index.html",
+        "role": "supporting",
+        "httpStatus": 200,
+        "readable": true,
+        "checkedAt": "2026-12-24T22:16:31Z"
+      }
+    ],
+    "image": {
+      "url": "https://docs.beagleboard.org/_images/beagley-ai-in-hand.jpg",
+      "licenseUrl": "https://docs.beagleboard.org/boards/beagley/ai/index.html",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-24T22:16:31Z",
+      "licenseReviewed": true,
+      "licenseHttpStatus": 200,
+      "licenseCheckedAt": "2026-12-24T22:16:31Z",
+      "permissionSummary": "BeagleY-AI 官方文档同一页直接嵌入 beagley-ai-in-hand.jpg，页末 License Terms 明确以 CC BY-SA 4.0 授权该作品，页末 copyright 2024 BeagleBoard.org Foundation。准确照片对应报道所涉板卡，允许转载并保留署名、许可链接及修改说明，若进行转码/改作继续采用同一许可；仅作为前沿情报硬件对象图片。",
+      "exactMatch": true,
+      "rightsScope": "editorial"
+    }
+  }
+}
