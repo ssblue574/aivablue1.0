@@ -1,0 +1,34 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-conduct-erp-maintenance-20261210",
+  "founded": "2024年",
+  "location": "英国伦敦，另在美国纽约设有办公室",
+  "customerType": "力拓、大陆集团、DHL 等企业的业务及信息技术团队",
+  "stage": "B轮融资完成，已签约数十家付费企业客户",
+  "occurredAt": "2026-12-10",
+  "title": "英国 Conduct 获1亿美元融资，用 AI 查清老系统里的业务规则",
+  "lead": "力拓矿山的维修排程系统用红绿灯提示状态，使用者却长期不信任这些信号。Conduct 披露，现场团队用它的软件花了20分钟，梳理出指示灯背后的运行逻辑。",
+  "content": "给工厂改一条排产规则，工程师往往要先查清楚，原来是谁在什么条件下改了系统，这条规则又被哪些部门沿用。英国初创公司 Conduct 把这一步做成了软件。12月10日，公司宣布完成1亿美元B轮融资，投后估值13.5亿美元。ICONIQ 领投，老股东 Index Ventures 和 Creandum 继续出资。\n\n三位创始人过去都在 Palantir 工作，2024年在伦敦创立 Conduct。他们接触的大企业普遍在现成软件上加了自己的业务规则。从给客户订单定价到给供应商付款，实际执行的步骤可能散落在多套系统中。遇到企业资源计划系统升级，项目组必须决定哪些改动要带到新系统里。\n\n据 TechCrunch 对联合创始人 Jan-Philipp Haas 的采访，Conduct 可以连接 SAP、Oracle 和 Salesforce 等系统，结合程序代码、配置和文档分析业务流程。业务人员提出新的计价要求时，技术团队可以先用它追踪现有逻辑，找出需要跟着调整的环节，再着手修改程序和设计测试。\n\n在轮胎制造商大陆集团，核心企业资源计划系统还连接着另外190多套系统。按 Conduct 公布的案例，团队过去需要三到五天才能弄懂一项已有的定制流程，现在这一步耗时两到四小时。这个数字衡量的是梳理流程所需的时间。新方案的测试、审批和正式切换仍要单独安排，尤其要避开影响生产和仓库发货的时段。",
+  "insight": "国内工厂试用这类工具，可以挑一条发生过错单的老规则，用当时的订单和处理记录核验分析结果。能解释出错原因、列全受影响的接口，才有依据缩小升级时的测试范围。",
+  "gap": "客户案例未公布完整迁移周期、对照样本量或项目总成本变化。",
+  "source": "Conduct",
+  "sourceUrl": "https://conduct.ai/blog/conduct-raises-100-million",
+  "referenceUrls": [
+    "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/",
+    "https://www.milbank.com/en/news/milbank-advises-conduct-on-dollar100m-series-b-financing-at-dollar135b-valuation.html",
+    "https://conduct.ai/blog/sap-partnership"
+  ],
+  "verifiedSources": [
+    "https://conduct.ai/blog/conduct-raises-100-million",
+    "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/",
+    "https://www.milbank.com/en/news/milbank-advises-conduct-on-dollar100m-series-b-financing-at-dollar135b-valuation.html",
+    "https://conduct.ai/blog/sap-partnership"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://framerusercontent.com/assets/QM35AaalkpLcajLjcixn8IA63w4.jpg",
+  "imageCredit": "Conduct 官方新闻资料包供图，三位联合创始人合影，用于 Conduct 新闻报道。",
+  "imageLicenseUrl": "https://conduct.ai/press"
+}
