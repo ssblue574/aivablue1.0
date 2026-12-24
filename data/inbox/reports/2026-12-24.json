@@ -39,15 +39,15 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 13,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 40,
-      "nextDayDrafts": 6,
-      "reserveGap": 4,
+      "nextDayDrafts": 7,
+      "reserveGap": 3,
       "writeNow": 0,
       "met": true,
       "rehearsed": 5,
@@ -125,6 +125,7 @@
       "untested": [
         "intel-brazil-es262-mountain-20261222",
         "intel-nvidia-dory-loop-20261222",
+        "startup-medipulse-practice-reconciliation-20261117",
         "startup-neurestx-faip-jdla-20261112"
       ]
     },
@@ -152,6 +153,7 @@
       "startup-bold-electra-el9-20261209",
       "startup-genesis-eno-series-a-20261117",
       "startup-heylist-community-20261117",
+      "startup-medipulse-practice-reconciliation-20261117",
       "startup-neurestx-faip-jdla-20261112",
       "startup-ti5-robot-joint-lines-20261208",
       "startup-westwell-sohar-fleet-20261208"
@@ -168,8 +170,8 @@
   "publication": {
     "nextCheck": "2026-12-24T21:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 1,
+    "needed": 9,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -177,7 +179,7 @@
     },
     "targetDay": "2026-12-24"
   },
-  "uniqueAdmitted": 39,
+  "uniqueAdmitted": 40,
   "totalAdmitted": 26,
   "lines": {
     "科技": {
@@ -511,8 +513,9 @@
     },
     "startup": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {
+          "DE": 1,
           "US": 4,
           "IN": 1,
           "CN": 3,
@@ -529,6 +532,7 @@
           "CA": 1
         },
         "exposed": {
+          "DE": 1,
           "US": 4,
           "IN": 1,
           "KR": 1,
@@ -566,8 +570,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 80,
+        "total": 81,
         "subjects": {
+          "DE": 7,
           "US": 25,
           "IN": 2,
           "CN": 6,
@@ -575,7 +580,6 @@
           "JP": 2,
           "CA": 2,
           "GB": 4,
-          "DE": 6,
           "KR": 12,
           "FR": 2,
           "ES": 2,
@@ -599,6 +603,7 @@
           "CH": 1
         },
         "exposed": {
+          "DE": 7,
           "US": 25,
           "IN": 2,
           "KR": 13,
@@ -607,7 +612,6 @@
           "BR": 2,
           "JP": 2,
           "CA": 2,
-          "DE": 6,
           "ES": 3,
           "FR": 2,
           "SG": 3,
@@ -702,7 +706,7 @@
   },
   "startup": {
     "since": "2026-12-24",
-    "admitted": 13,
+    "admitted": 14,
     "target": 10
   },
   "candidateIdsToday": 84,
@@ -764,6 +768,7 @@
     "startup-orboh-floor-sorting-20261217",
     "startup-qti-quedge-seed-20261201",
     "startup-satelyx-shared-orbit-20261201",
+    "startup-solistiq-qfoundry-inventory-20261124",
     "startup-thunderphone-zeus-call-tests-20261109",
     "waveshare-esp32-s3-touch-amoled-175-b-31262-cn"
   ],
@@ -808,7 +813,9 @@
     "startup-thunderphone-zeus-call-tests-20261109",
     "waveshare-esp32-s3-touch-amoled-175-b-31262-cn"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "startup-solistiq-qfoundry-inventory-20261124"
+  ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
