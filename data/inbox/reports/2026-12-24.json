@@ -22,19 +22,19 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 12,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 15,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 8,
+      "reserveGap": 2,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "startup": {
       "label": "初创雷达",
@@ -109,9 +109,7 @@
         "classic-shoulder-groove-1858",
         "classic-sundback-scoop-1917",
         "intel-brazil-es262-mountain-20261222",
-        "intel-curiosity-sol5112-20261223",
         "intel-eskom-ndb-storage-20261223",
-        "intel-eta-loxsat-orbit-20261223",
         "intel-nvidia-dory-loop-20261222",
         "intel-pjm-capacity-auction-20261222",
         "intel-smrt-wheel-wear-20261222",
@@ -128,12 +126,15 @@
         "startup-ti5-robot-joint-lines-20261208",
         "startup-westwell-sohar-fleet-20261208"
       ],
-      "failed": [],
+      "failed": [
+        "intel-curiosity-sol5112-20261223",
+        "intel-eta-loxsat-orbit-20261223"
+      ],
       "untested": [
         "intel-gangjin-fog-guidance-20261223"
       ]
     },
-    "checkedAt": "2026-12-24T03:28:22.224Z",
+    "checkedAt": "2026-12-24T04:57:32.136Z",
     "eligibleIds": [
       "classic-burr-hook-1955",
       "classic-dee-trough-1805",
@@ -146,9 +147,7 @@
       "classic-shoulder-groove-1858",
       "classic-sundback-scoop-1917",
       "intel-brazil-es262-mountain-20261222",
-      "intel-curiosity-sol5112-20261223",
       "intel-eskom-ndb-storage-20261223",
-      "intel-eta-loxsat-orbit-20261223",
       "intel-gangjin-fog-guidance-20261223",
       "intel-nvidia-dory-loop-20261222",
       "intel-pjm-capacity-auction-20261222",
@@ -178,8 +177,8 @@
   "publication": {
     "nextCheck": "2026-12-24T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -187,8 +186,8 @@
     },
     "targetDay": "2026-12-24"
   },
-  "uniqueAdmitted": 45,
-  "totalAdmitted": 31,
+  "uniqueAdmitted": 46,
+  "totalAdmitted": 32,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -206,7 +205,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 14,
+      "admitted": 15,
       "waiting": 1,
       "reference": 10
     },
@@ -376,20 +375,20 @@
     },
     "intel": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 2,
           "VN": 1,
           "GB": 2,
-          "CN": 1,
           "IN": 1
         },
         "exposed": {
+          "CN": 2,
           "VN": 1,
           "GB": 2,
-          "CN": 1,
           "IN": 1
         },
         "concentrated": [],
@@ -403,28 +402,28 @@
             1
           ],
           [
+            "cpnn.com.cn",
+            1
+          ],
+          [
             "english.cas.cn",
             1
           ],
           [
             "kimi.com",
             1
-          ],
-          [
-            "news.mydrivers.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 93,
+        "total": 94,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 9,
           "VN": 2,
           "GB": 5,
-          "CN": 8,
           "IN": 2,
           "BR": 4,
           "HK": 2,
@@ -440,9 +439,9 @@
           "CH": 1
         },
         "exposed": {
+          "CN": 9,
           "VN": 2,
           "GB": 5,
-          "CN": 8,
           "IN": 2,
           "BR": 4,
           "HK": 2,
@@ -482,7 +481,7 @@
         ]
       },
       "next": {
-        "total": 9,
+        "total": 7,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -501,10 +500,6 @@
         "concentrated": [],
         "topSources": [
           [
-            "nasa.gov",
-            2
-          ],
-          [
             "gov.br",
             1
           ],
@@ -518,6 +513,10 @@
           ],
           [
             "research.nvidia.com",
+            1
+          ],
+          [
+            "tohoku.ac.jp",
             1
           ]
         ]
@@ -770,6 +769,7 @@
     "classic-thames-pod-20000309",
     "classic-zhuhai-hull-20171224",
     "intel-fosse-green-grid-consent-20261222",
+    "intel-golmud-haixi-peak-regulation-20261222",
     "intel-google-ag-mobile-20261221",
     "intel-huairou-heps-operation-20261223",
     "intel-india-htt40-trainer-20261222",
@@ -844,6 +844,7 @@
     "classic-corona-shadow-20241224",
     "classic-shahdara-token-20021224",
     "classic-zhuhai-hull-20171224",
+    "intel-golmud-haixi-peak-regulation-20261222",
     "intel-tencent-qclaw-backup-20261224",
     "intel-vietjet-a330neo-service-20261221",
     "startup-solistiq-qfoundry-inventory-20261124"
