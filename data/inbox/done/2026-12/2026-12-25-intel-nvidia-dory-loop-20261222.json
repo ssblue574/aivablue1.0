@@ -1,0 +1,24 @@
+{
+  "id": "intel-nvidia-dory-loop-20261222",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-22",
+  "source": "英伟达 Nemotron 研究团队",
+  "sourceUrl": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+  "verifiedSources": [
+    "https://research.nvidia.com/labs/nemotron/dory2.0/",
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "https://www.corewire.ai/blog/nemotron-dory2-4b",
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+  ],
+  "title": "英伟达开放Dory2.0 4B，同一套权重能为不同请求分配一到四轮计算",
+  "lead": "一道数学题和一次简单补全可以调用同一套模型，区别在于中间24层运行几遍。英伟达的测试显示，增加循环能提高部分任务得分，也会推高注意力缓存的内存开销。",
+  "content": "12月22日，英伟达公布约40亿参数的推理模型Dory2.0 4B，开放了BF16权重和面向本地推理工具的GGUF文件。开发者可以在一次请求开始前决定，让模型的共享部分运行一遍、两遍、三遍还是四遍。调整这一项不需要重新训练，也不用在显存里常驻四个不同的模型。\n\n以生成一个词元为例，输入先经过14层网络，再进入一组由24层组成的共享模块，最后经过14层输出网络。选择四轮时，模型会把中间这组参数重复使用四次。每轮计算都能取得输入部分的结果，也会收到当前进度和总循环预算的信息。用户看到的仍是一条回复，无需把上一次答案重新发回模型。\n\n循环次数怎样影响结果，取决于任务。英伟达公布的美国数学邀请赛2025年试题测试中，一轮得分为74.8，两轮升到91.4，四轮达到94.6。大部分增益来自第二轮。在考查终端操作的Terminal-Bench 2.1上，三轮得分30.8，四轮反而回落到30.1。两组数据均来自厂商评测，公开结果没有证明这点差距能在重复测试中稳定出现。\n\n四轮模式在各项基准上平均比一轮少生成44%的词元，但每个词元都要多做计算。默认设置还会为不同轮次分别保存注意力计算用到的键和值，四轮时这部分缓存约为一轮的2.5倍。这个倍率只描述注意力缓存，不能直接套到整机内存或总显存上。\n\n对准备在本地试用的开发者，软件版本是第一道门槛。Corewire在发布当天核对发现，当时运行示例需要打过补丁的llama.cpp或特定的vLLM分支。官方模型卡列出包括H100在内的硬件，主要用途为英语和代码推理。中文工单分类、长文档检索能从循环中获益多少，还需要在自己的数据和并发条件下测量。",
+  "insight": "本地部署可以先把两轮设为对照组，再测试哪些请求值得追加计算。把正确完成的任务数除以实际占用的显卡小时数，同时记录高峰期等待时间，才能判断输出变短是否抵消了重复计算和缓存扩张的成本。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_001.png/1280px-NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_001.png",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_001.png",
+  "imageCredit": "极客湾Geekerwan / Wikimedia Commons，官方模型卡所列H100硬件实拍视频截图，裁切转码，CC BY 3.0，https://creativecommons.org/licenses/by/3.0/"
+}
