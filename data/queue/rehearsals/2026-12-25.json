@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 9,
-      "passed": 9
+      "passed": 7
     },
     "startup": {
       "eligible": 10,
@@ -53,20 +53,33 @@
     "classic-sundback-scoop-1917": "e7767aa4e24f570ab4add5d6b658d621286ce3d3729bac31939495d080475836",
     "startup-westwell-sohar-fleet-20261208": "8505e9943cc579425db87f010241044f599bb7cf9bdfdce7ec1bb31cba69e7d9"
   },
-  "failed": [],
+  "failed": [
+    {
+      "id": "intel-curiosity-sol5112-20261223",
+      "channel": "intel",
+      "file": "2026-12-25-intel-curiosity-sol5112-20261223.json",
+      "passed": false,
+      "reason": "intel-curiosity-sol5112-20261223 A 来源只有 1 条可读（需 2 条）；不合格：https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/ → blocked（来源访问受限）；https://www.jpl.nasa.gov/news/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/ → blocked（来源访问受限）"
+    },
+    {
+      "id": "intel-eta-loxsat-orbit-20261223",
+      "channel": "intel",
+      "file": "2026-12-25-intel-eta-loxsat-orbit-20261223.json",
+      "passed": false,
+      "reason": "intel-eta-loxsat-orbit-20261223 A 来源只有 0 条可读（需 2 条）；不合格：https://www.nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch/ → blocked（来源访问受限）；https://rocketlabcorp.com/updates/mission-success-rocket-lab-delivers-loxsat-launch-and-spacecraft-mission-for-eta-space-and-nasa/ → blocked（来源访问受限）；https://www.nasa.gov/space-travel-technology/liquid-oxygen-flight-demonstration/ → blocked（来源访问受限）"
+    }
+  ],
   "skipped": [],
   "passed": [
     "classic-burr-hook-1955",
     "intel-brazil-es262-mountain-20261222",
     "startup-arlog-autostore-bin-picking-20261206",
     "classic-dee-trough-1805",
-    "intel-curiosity-sol5112-20261223",
     "startup-bold-electra-el9-20261209",
     "classic-fisher-ink-1968",
     "intel-eskom-ndb-storage-20261223",
     "startup-conduct-erp-maintenance-20261210",
     "classic-harima-columns-1609",
-    "intel-eta-loxsat-orbit-20261223",
     "startup-derive-metro-payables-20261201",
     "classic-hongkeng-wall-1912",
     "intel-nvidia-dory-loop-20261222",
@@ -87,6 +100,6 @@
     "startup-westwell-sohar-fleet-20261208"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-24T03:28:22.224Z",
-  "run": "51500288560"
+  "checkedAt": "2026-12-24T04:57:32.136Z",
+  "run": "51513102226"
 }
