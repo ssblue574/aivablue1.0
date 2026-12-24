@@ -6,8 +6,8 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 12,
-      "passed": 12
+      "eligible": 13,
+      "passed": 13
     },
     "startup": {
       "eligible": 10,
@@ -19,7 +19,7 @@
     },
     "classic": {
       "eligible": 10,
-      "passed": 10
+      "passed": 9
     }
   },
   "hashes": {
@@ -39,30 +39,38 @@
     "intel-gangjin-fog-guidance-20261223": "668a8879d49c468ddfc0d513bad7fc0a26f2772e0619548f9d1125464b8687a2",
     "startup-genesis-eno-series-a-20261117": "4aab3fff687df09e283014ab7e70dddf31de02c379cf1dd34aa17d3f2a52bc00",
     "classic-hunt-coil-1849": "64bec62ca75f036c82f12a76188a29a8c05afe52c3064a8046e739790359a9d1",
-    "intel-langjiang-variable-speed-20261222": "aacddfdb41a28852732d2325f7648997a13e8543c1d70e0362922a5612c0c38a",
+    "intel-kunming-water-kuncheng-20261223": "8d340721a09b48078c70416ffecb4808baafe89061ca5ce94b61bf04325caf2c",
     "startup-heylist-community-20261117": "8eb9d0163cdee0d837770eb06a26c968f1484d3035cb02513a44287e2c6dba84",
     "classic-olfa-score-1959": "d6c9c0edbd5dcbadcd24fed4eec917634dca4cdb45020c102c47b778f7b7b046",
-    "intel-nvidia-dory-loop-20261222": "f636c5dc56a00f8007c9d950dace2cf18a30aa7e835982c03d122a1b709ba33a",
+    "intel-langjiang-variable-speed-20261222": "aacddfdb41a28852732d2325f7648997a13e8543c1d70e0362922a5612c0c38a",
     "startup-medipulse-practice-reconciliation-20261117": "57182ebd45dc25e0ae854711b30d897d8bcefcddc2b4c5d08dbc297be4e304e5",
     "classic-patan-shaft-1063": "2e7c373fbd80aac2f753923789565a967f94ef188074ba018ed62884ac7b5773",
-    "intel-pjm-capacity-auction-20261222": "15ec6a3042331a4a4f17b857236885336301ea844d6f07831c9cee5547e13fdc",
+    "intel-nvidia-dory-loop-20261222": "f636c5dc56a00f8007c9d950dace2cf18a30aa7e835982c03d122a1b709ba33a",
     "startup-neurestx-faip-jdla-20261112": "df9224db3286c64c6ccf39bdb979f250bf5059ffc6ce25d3db474d0ec8ddf838",
     "classic-shoulder-groove-1858": "85e0eb614b052db32ff5a9c22127278bd6ae442cfaf3bd84dc1a75df3bddb59a",
-    "intel-rome-metro-b-door-trial-20261223": "6b2d7e8ea789ca4989c6782c0bb8dafcd74147d39568e88654fff3224125b0ef",
+    "intel-pjm-capacity-auction-20261222": "15ec6a3042331a4a4f17b857236885336301ea844d6f07831c9cee5547e13fdc",
     "startup-ti5-robot-joint-lines-20261208": "5cbfc9c663bf73a72c6efecdc49381e96b8a7f67a501f9b0e2b2ec5a41b90ad0",
     "classic-sundback-scoop-1917": "e7767aa4e24f570ab4add5d6b658d621286ce3d3729bac31939495d080475836",
-    "intel-smrt-wheel-wear-20261222": "444a81a2680c5d210118c64d335cd0aadcb12c7d08188d3ba5604f53d7c6e5c3",
+    "intel-rome-metro-b-door-trial-20261223": "6b2d7e8ea789ca4989c6782c0bb8dafcd74147d39568e88654fff3224125b0ef",
     "startup-westwell-sohar-fleet-20261208": "8505e9943cc579425db87f010241044f599bb7cf9bdfdce7ec1bb31cba69e7d9",
+    "intel-smrt-wheel-wear-20261222": "444a81a2680c5d210118c64d335cd0aadcb12c7d08188d3ba5604f53d7c6e5c3",
     "intel-werks-radio-selection-20261222": "246ee8fca274ba91031e91b5513773255de13ee209574422aeab56c65208df7b",
     "intel-xiamen-kinmen-deck-20261222": "c1fe2bf8dcf7fb8b35104829d51434456ab52ffc26b6830bb67a7a2f4537b872"
   },
-  "failed": [],
+  "failed": [
+    {
+      "id": "classic-dee-trough-1805",
+      "channel": "classic",
+      "file": "2026-12-25-classic-dee-trough-1805.json",
+      "passed": false,
+      "reason": "classic-dee-trough-1805 A 来源只有 0 条可读（需 1 条）；不合格：https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/pontcysyllte-aqueduct → blocked（来源访问受限）；https://www.pontcysyllte-aqueduct.co.uk/attraction/pontcysyllte-aqueduct-4/ → too-short"
+    }
+  ],
   "skipped": [],
   "passed": [
     "classic-burr-hook-1955",
     "intel-brazil-es262-mountain-20261222",
     "startup-arlog-autostore-bin-picking-20261206",
-    "classic-dee-trough-1805",
     "intel-curiosity-sol5112-20261223",
     "startup-bold-electra-el9-20261209",
     "classic-fisher-ink-1968",
@@ -75,24 +83,25 @@
     "intel-gangjin-fog-guidance-20261223",
     "startup-genesis-eno-series-a-20261117",
     "classic-hunt-coil-1849",
-    "intel-langjiang-variable-speed-20261222",
+    "intel-kunming-water-kuncheng-20261223",
     "startup-heylist-community-20261117",
     "classic-olfa-score-1959",
-    "intel-nvidia-dory-loop-20261222",
+    "intel-langjiang-variable-speed-20261222",
     "startup-medipulse-practice-reconciliation-20261117",
     "classic-patan-shaft-1063",
-    "intel-pjm-capacity-auction-20261222",
+    "intel-nvidia-dory-loop-20261222",
     "startup-neurestx-faip-jdla-20261112",
     "classic-shoulder-groove-1858",
-    "intel-rome-metro-b-door-trial-20261223",
+    "intel-pjm-capacity-auction-20261222",
     "startup-ti5-robot-joint-lines-20261208",
     "classic-sundback-scoop-1917",
-    "intel-smrt-wheel-wear-20261222",
+    "intel-rome-metro-b-door-trial-20261223",
     "startup-westwell-sohar-fleet-20261208",
+    "intel-smrt-wheel-wear-20261222",
     "intel-werks-radio-selection-20261222",
     "intel-xiamen-kinmen-deck-20261222"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-24T08:56:27.771Z",
-  "run": "51549834867"
+  "checkedAt": "2026-12-24T15:52:00.242Z",
+  "run": "51618356444"
 }
