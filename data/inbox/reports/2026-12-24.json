@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 12,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 15,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -178,8 +178,8 @@
   "publication": {
     "nextCheck": "2026-12-24T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -187,8 +187,8 @@
     },
     "targetDay": "2026-12-24"
   },
-  "uniqueAdmitted": 44,
-  "totalAdmitted": 30,
+  "uniqueAdmitted": 45,
+  "totalAdmitted": 31,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -206,7 +206,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 13,
+      "admitted": 14,
       "waiting": 1,
       "reference": 10
     },
@@ -376,7 +376,7 @@
     },
     "intel": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -411,13 +411,13 @@
             1
           ],
           [
-            "njtransit.com",
+            "news.mydrivers.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 92,
+        "total": 93,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -778,6 +778,7 @@
     "intel-nordex-iowa-orders-20261222",
     "intel-openai-control-room-20261222",
     "intel-romania-a0-dn7-20261221",
+    "intel-tencent-qclaw-backup-20261224",
     "intel-uk-v2g-interop-20261221",
     "intel-vestas-greece-20261222",
     "intel-vietjet-a330neo-service-20261221",
@@ -843,6 +844,7 @@
     "classic-corona-shadow-20241224",
     "classic-shahdara-token-20021224",
     "classic-zhuhai-hull-20171224",
+    "intel-tencent-qclaw-backup-20261224",
     "intel-vietjet-a330neo-service-20261221",
     "startup-solistiq-qfoundry-inventory-20261124"
   ],
