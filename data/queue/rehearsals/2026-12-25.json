@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 12,
-      "passed": 10
+      "passed": 12
     },
     "startup": {
       "eligible": 10,
@@ -19,7 +19,7 @@
     },
     "classic": {
       "eligible": 10,
-      "passed": 8
+      "passed": 10
     }
   },
   "hashes": {
@@ -56,40 +56,13 @@
     "intel-werks-radio-selection-20261222": "246ee8fca274ba91031e91b5513773255de13ee209574422aeab56c65208df7b",
     "intel-xiamen-kinmen-deck-20261222": "c1fe2bf8dcf7fb8b35104829d51434456ab52ffc26b6830bb67a7a2f4537b872"
   },
-  "failed": [
-    {
-      "id": "intel-brazil-es262-mountain-20261222",
-      "channel": "intel",
-      "file": "2026-12-25-intel-brazil-es262-mountain-20261222.json",
-      "passed": false,
-      "reason": "intel-brazil-es262-mountain-20261222 A 来源只有 0 条可读（需 2 条）；不合格：https://www.gov.br/dnit/pt-br/assuntos/noticias/dnit-lanca-edital-para-duplicacao-do-primeiro-trecho-da-br-262-es → timeout（The operation was aborted）；https://www.folhavitoria.com.br/economia/dnit-lanca-edital-de-r-14-bilhao-para-duplicar-parte-da-br-262-na-regiao-de-montanhas-do-es/ → blocked（来源访问受限）；https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/22/governo-lanca-edital-para-duplicacao-da-br-262es-com-investimentos-de-r-14-bi.htm → blocked（来源访问受限）；https://www.gov.br/transportes/pt-br/assuntos/noticias/2026/12/com-investimento-de-r-1-4-bilhao-ministerio-dos-transportes-lanca-edital-para-duplicacao-da-br-262-es → timeout（The operation was aborted）"
-    },
-    {
-      "id": "classic-dee-trough-1805",
-      "channel": "classic",
-      "file": "2026-12-25-classic-dee-trough-1805.json",
-      "passed": false,
-      "reason": "classic-dee-trough-1805 A 来源只有 0 条可读（需 1 条）；不合格：https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/pontcysyllte-aqueduct → blocked（来源访问受限）；https://www.pontcysyllte-aqueduct.co.uk/attraction/pontcysyllte-aqueduct-4/ → too-short"
-    },
-    {
-      "id": "intel-pjm-capacity-auction-20261222",
-      "channel": "intel",
-      "file": "2026-12-25-intel-pjm-capacity-auction-20261222.json",
-      "passed": false,
-      "reason": "intel-pjm-capacity-auction-20261222 A 来源只有 1 条可读（需 2 条）；不合格：https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/ → http-error（未返回 HTTP 200）；https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf → unreadable（PDF 需单独核阅许可条款）"
-    },
-    {
-      "id": "classic-shoulder-groove-1858",
-      "channel": "classic",
-      "file": "2026-12-25-classic-shoulder-groove-1858.json",
-      "passed": false,
-      "reason": "classic-shoulder-groove-1858 A 来源只有 0 条可读（需 1 条）；不合格：https://glasscollection.cmog.org/objects/24403/jar → blocked（来源访问受限）；https://secure-sha.org/bottle/pdffiles/masonsjarpatent.pdf → unreadable（PDF 需单独核阅许可条款）；https://www.smithsonianmag.com/smart-news/how-mason-jars-went-thrifty-hip-180956770/ → blocked（来源访问受限）"
-    }
-  ],
+  "failed": [],
   "skipped": [],
   "passed": [
     "classic-burr-hook-1955",
+    "intel-brazil-es262-mountain-20261222",
     "startup-arlog-autostore-bin-picking-20261206",
+    "classic-dee-trough-1805",
     "intel-curiosity-sol5112-20261223",
     "startup-bold-electra-el9-20261209",
     "classic-fisher-ink-1968",
@@ -108,7 +81,9 @@
     "intel-nvidia-dory-loop-20261222",
     "startup-medipulse-practice-reconciliation-20261117",
     "classic-patan-shaft-1063",
+    "intel-pjm-capacity-auction-20261222",
     "startup-neurestx-faip-jdla-20261112",
+    "classic-shoulder-groove-1858",
     "intel-rome-metro-b-door-trial-20261223",
     "startup-ti5-robot-joint-lines-20261208",
     "classic-sundback-scoop-1917",
@@ -118,6 +93,6 @@
     "intel-xiamen-kinmen-deck-20261222"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-24T07:25:55.413Z",
-  "run": "51535100441"
+  "checkedAt": "2026-12-24T08:56:27.771Z",
+  "run": "51549834867"
 }
