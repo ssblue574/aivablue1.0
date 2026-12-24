@@ -1,0 +1,34 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-arlog-autostore-bin-picking-20261206",
+  "founded": "2023年",
+  "location": "丹麦欧登塞",
+  "customerType": "使用自动存取系统的零售商及仓储运营商，已服务丹麦零售企业",
+  "stage": "已进入客户仓库日常作业，获丹麦创新基金项目支持",
+  "occurredAt": "2026-12-06",
+  "title": "丹麦 ARLOG 把机械臂装到自动仓出库口，接手逐件拣货",
+  "lead": "自动仓可以把整箱货送到面前，可订单只要其中一件。欧登塞初创公司 ARLOG 把相机和机械臂装在工作站，让机器人从周转箱里找出商品，放进对应的订单箱。",
+  "content": "12月6日，丹麦仓储机器人公司 ARLOG 披露，其拣货机器人已经在当地仓库的 AutoStore 工作站参与日常作业，使用方包括一家丹麦零售商。公司没有公布零售商名称、安装台数和合同金额，也没有给出各个仓库首次启用机器人的日期。\n\n仓库已经装了自动存取系统，为什么还需要人守在出库口？在这类仓库里，设备可以按要求把装有库存的料箱送到工作站，但同一只箱子里可能放着多件商品。要把顾客订购的那一件取出来，再放到正确的订单箱里，仍然要有人或设备完成最后这次搬动。\n\nARLOG 在工作站上方用相机扫描料箱，识别商品在三维空间中的位置。视觉系统选择抓取点，规划机械臂的移动路线。遇到需要不同抓具的货物，机械臂能自动换工具。抓起商品之后，系统还会再量一次物品的实际尺寸，判断它在夹具里的朝向，据此调整放置动作。机器处理不了的商品，员工可以留在同一工作站接手。\n\n这家2023年成立的公司把每天只开一个班次的仓库也列为目标客户。联合创始人 Rune Nielsen 解释，大型仓库可以让设备连续工作多个班次，单班仓库却很难拿出同样的投资预算。为此，团队提供灵活的报价方式。公司列出了多种可适配的仓储系统，目前公开案例具体提到的是丹麦仓库的 AutoStore 工位。",
+  "insight": "单班仓库可以先用一周的真实订单试拣，把换工具、等待料箱和人工接手的时间都计入工时。再按每小时完成的整单数比较改造前后的成本，能看出瓶颈是否仍在出库口。",
+  "gap": "客户未公开披露每小时完成的订单量、人工接手比例和设备回收期。",
+  "source": "ARLOG",
+  "sourceUrl": "https://arlog.dk/nyheder",
+  "referenceUrls": [
+    "https://roboticsandautomationnews.com/2026/12/06/danish-startup-arlog-develops-ai-picking-robots-for-autostore-warehouses/108176/",
+    "https://dagenslogistik.se/dansk-startup-vill-utmana-inom-robotplock/",
+    "https://arlog.dk/en/solutions"
+  ],
+  "verifiedSources": [
+    "https://arlog.dk/nyheder",
+    "https://roboticsandautomationnews.com/2026/12/06/danish-startup-arlog-develops-ai-picking-robots-for-autostore-warehouses/108176/",
+    "https://dagenslogistik.se/dansk-startup-vill-utmana-inom-robotplock/",
+    "https://arlog.dk/en/solutions"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://arlog.dk/press/ARLOG_picking_robot_landscape_2.jpg",
+  "imageCredit": "ARLOG 供图，机械臂在 AutoStore 料箱中使用吸盘拣货，供相关报道使用。",
+  "imageLicenseUrl": "https://arlog.dk/en/news"
+}
