@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 14,
+      "admitted": 16,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 13,
-      "pendingRelease": 1,
+      "pendingRelease": 3,
       "openTopics": 3,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -176,8 +176,8 @@
   "publication": {
     "nextCheck": "2026-12-24T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 4,
+    "needed": 6,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-24"
   },
-  "uniqueAdmitted": 41,
-  "totalAdmitted": 27,
+  "uniqueAdmitted": 43,
+  "totalAdmitted": 29,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +209,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 14,
+      "admitted": 16,
       "waiting": 0,
       "reference": 10
     }
@@ -738,6 +738,7 @@
   "plannedExplicitA": 0,
   "admittedIds": [
     "classic-beluga-nose-1994",
+    "classic-corona-shadow-20241224",
     "classic-dayton-balance-1901",
     "classic-dewar-neck-1892",
     "classic-east-river-wire-1883",
@@ -748,6 +749,7 @@
     "classic-moka-valve-1933",
     "classic-nederwaard-1738",
     "classic-qianqing-eaves-1798",
+    "classic-shahdara-token-20021224",
     "classic-tatung-steam-1960",
     "classic-thames-pod-20000309",
     "classic-zhuhai-hull-20171224",
@@ -821,6 +823,8 @@
     "waveshare-esp32-s3-touch-amoled-175-b-31262-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-corona-shadow-20241224",
+    "classic-shahdara-token-20021224",
     "classic-zhuhai-hull-20171224",
     "startup-solistiq-qfoundry-inventory-20261124"
   ],

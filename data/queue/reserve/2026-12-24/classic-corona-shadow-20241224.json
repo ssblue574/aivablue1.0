@@ -1,0 +1,94 @@
+{
+  "id": "classic-corona-shadow-20241224",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "帕克探测器离太阳最近时，怎么知道自己还在阴影里？",
+  "gist": "2024年12月24日，帕克太阳探测器从距太阳表面约610万公里处掠过。一块隔热盾挡住阳光，盾后的传感器负责盯紧影子的边界。",
+  "source": "美国国家航空航天局、约翰斯·霍普金斯大学应用物理实验室",
+  "sourceUrl": "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/",
+  "verifiedSources": [
+    "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/",
+    "https://secwww.jhuapl.edu/2024-Annual-Report/exploring-the-extremes/",
+    "https://www.nasa.gov/centers-and-facilities/goddard/cutting-edge-heat-shield-installed-on-nasas-parker-solar-probe/",
+    "https://www.nasa.gov/solar-system/traveling-to-the-sun-why-wont-parker-solar-probe-melt/"
+  ],
+  "occurredAt": "2024-12-24",
+  "category": "空间探测",
+  "risk": "隔热盾只能遮住特定方向的阳光，部分探测仪器还必须伸到阴影之外。",
+  "gap": "日期为首次抵达这一近太阳距离的日期。封面是2018年7月16日装入整流罩前的探测器实拍。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/KSC-20180716-PH_LCH01_0075_%2843835440612%29.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:KSC-20180716-PH_LCH01_0075_%2843835440612%29.jpg",
+  "imageCredit": "NASA / Leif Heimbold，KSC-20180716-PH LCH01 0075，Wikimedia Commons，PD-USGov-NASA，美国公有领域。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:KSC-20180716-PH_LCH01_0075_%2843835440612%29.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "帕克太阳探测器 · 热防护系统",
+    "opening": "烈日下，伞斜一点，肩膀就会晒到。给飞往太阳的探测器撑伞，麻烦也在这里。地面人员还没来得及看见偏差，阳光可能已经照到仪器上了。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "太阳有多近",
+        "body": "2024年12月24日，帕克太阳探测器以约每小时43万英里的速度掠过日冕，距太阳表面约610万公里。日冕里的粒子温度极高，分布却很稀疏，能碰到探测器的粒子有限。要保住背后的电子设备，还得想办法挡住迎面照来的强光。",
+        "facts": [
+          {
+            "label": "距太阳表面",
+            "value": "约610万公里"
+          },
+          {
+            "label": "飞行速度",
+            "value": "约每小时43万英里"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "白色外皮下藏着泡沫",
+        "body": "迎着太阳的那一面喷了白色涂层，先把一部分辐射反射出去。再往里，两片碳碳复合材料夹住厚约11.4厘米的碳泡沫。泡沫里有大量空隙，整块盾在地球上称起来只有约73公斤，探测器不用背着一块同样厚的实心板飞行。",
+        "facts": [
+          {
+            "label": "泡沫芯厚度",
+            "value": "4.5英寸"
+          },
+          {
+            "label": "整盾质量",
+            "value": "约73公斤"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "让光自己报信",
+        "body": "工程师把几枚传感器安在盾投下的阴影边缘。只要其中一枚见光，就向中央计算机报告，探测器可以自行调整姿态。发电用的太阳能板却不能完全躲起来，靠近太阳时，板子向内收拢，只露出一小段接收阳光。",
+        "facts": [
+          {
+            "label": "传感器位置",
+            "value": "阴影边缘"
+          },
+          {
+            "label": "靠近太阳时",
+            "value": "收起大部分太阳能板"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "有件仪器偏要探出头",
+        "body": "测量太阳风的法拉第杯要接触迎面而来的带电粒子，就得伸到盾外。让一部分仪器藏好、另一部分直接接触日冕，才有机会沿途寻找太阳风加速的线索。直到12月26日晚，地面团队才收到确认这次穿越平安的信标信号。",
+        "facts": [
+          {
+            "label": "盾外仪器",
+            "value": "太阳探测杯"
+          },
+          {
+            "label": "平安信标",
+            "value": "美国当地时间12月26日晚"
+          }
+        ]
+      }
+    ]
+  }
+}
