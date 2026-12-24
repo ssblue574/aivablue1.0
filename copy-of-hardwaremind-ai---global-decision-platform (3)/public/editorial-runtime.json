@@ -26208,6 +26208,55 @@
   ],
   "articles": [
     {
+      "id": "startup-doubleword-uk-inference-contract-20261202",
+      "channel": "startup",
+      "occurredAt": "2026-12-02",
+      "displayDate": "2026-12-02",
+      "line": "资讯",
+      "source": "英国政府",
+      "sourceUrl": "https://www.gov.uk/government/news/british-ai-to-strengthen-defence-and-cut-government-costs",
+      "locales": {
+        "zh": {
+          "title": "伦敦初创公司 Doubleword 获英国政府200万英镑合同，目标是把模型推理单价减半",
+          "lead": "英国政府将用真实业务任务比较开放权重模型和闭源模型。Doubleword 有18个月时间，在英国本土算力上降低生成每个词元的成本，同时交出运行速度、能耗和任务表现的对比结果。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "英国政府12月2日公布首批人工智能研发采购结果，伦敦公司 Doubleword 获得一份金额为200万英镑、期限为18个月的合同。政府希望各部门能在本国计算设施上调用开放权重模型。采购计划的总预算为1.8亿英镑，首批另有一家企业中选，分属不同项目。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "模型训练完成后，每次接收请求、生成答案都要继续消耗算力，这个过程叫推理。Doubleword 要解决的问题是，同一批设备能以多低的成本生成一个词元。词元是模型处理文本的基本单位，一个词可能被拆成多个词元。英国政府提出将单位输出成本降低50%，这一数字是本次项目的目标，尚待实际业务验证。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家公司的前身是 TitanML。2021年，Meryem Arik、Jamie Dborin 和 Fergus Finn 在伦敦创办公司，帮助企业在自己管理的设备上运行模型。2025年5月，公司宣布完成由 Dawn Capital 领投的1200万美元 A 轮融资。此次英国政府以采购方身份参与，购买的是技术研发服务。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "据英国政府披露，团队此前曾在超级计算机 Isambard-AI 上把推理效率提高到原来的三倍。新合同要求团队把既有优化方法用于政府计算设施，还要开发新软件。此前在超级计算机上取得的效率提升，能否转化为各部门日常开支的下降，要看实际任务的运行结果。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "采购机构 Sovereign AI 列出的另一项工作，是拿政府真实业务同时测试开放权重模型和闭源方案，逐项比较任务表现、成本、速度和能耗。这样一来，采购方可以在同一项业务里核对两种方案的输出质量，再决定哪些任务值得放在本地运行。"
+            }
+          ],
+          "insight": "企业采购推理服务时，可以把账单上的词元单价换算成每件合格任务的费用。把失败重试、输出长度和人工复核时间都记下来，才看得出更便宜的模型能否节省整笔业务开支。"
+        }
+      },
+      "image": "/images/cards/startup-doubleword-uk-inference-contract-20261202.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://assets.publishing.service.gov.uk/media/6b0eebf138738ae113e040f6/s960_KO2_0492.JPG",
+      "imageCredit": "© Crown copyright 2026，英国政府供图。中为 Doubleword 联合创始人 Meryem Arik。依 Open Government Licence v3.0 使用。",
+      "imageLicenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "founded": "2021年",
+      "location": "英国伦敦",
+      "customerType": "需要在自有算力上运行模型的企业和公共机构，本次采购方为英国政府",
+      "stage": "已完成 A 轮融资，获政府研发采购合同",
+      "gap": "采购方尚未公布各项业务的成本基线、模型名单及最终验收结果。",
+      "admittedOn": "2026-12-24"
+    },
+    {
       "id": "intel-golmud-haixi-peak-regulation-20261222",
       "channel": "intel",
       "kind": "headline",

@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 13,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 40,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -181,8 +181,8 @@
   "publication": {
     "nextCheck": "2026-12-24T21:00:00+08:00",
     "threshold": 10,
-    "pending": 7,
-    "needed": 3,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -190,7 +190,7 @@
     },
     "targetDay": "2026-12-24"
   },
-  "uniqueAdmitted": 46,
+  "uniqueAdmitted": 47,
   "totalAdmitted": 32,
   "lines": {
     "科技": {
@@ -528,37 +528,36 @@
     },
     "startup": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {
+          "GB": 2,
           "DE": 1,
           "US": 4,
           "IN": 1,
           "CN": 3,
           "BR": 1,
           "JP": 2,
-          "CA": 1,
-          "GB": 1
+          "CA": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
+          "GB": 2,
           "KR": 1,
-          "GB": 1,
           "CA": 1
         },
         "exposed": {
+          "GB": 3,
           "DE": 1,
           "US": 4,
           "IN": 1,
           "KR": 1,
-          "GB": 2,
           "CN": 3,
           "BR": 1,
           "JP": 2,
           "CA": 1
         },
         "concentrated": [
-          "CN",
           "US"
         ],
         "topSources": [
@@ -579,14 +578,15 @@
             1
           ],
           [
-            "news.crunchbase.com",
+            "gov.uk",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 81,
+        "total": 82,
         "subjects": {
+          "GB": 5,
           "DE": 7,
           "US": 25,
           "IN": 2,
@@ -594,7 +594,6 @@
           "BR": 2,
           "JP": 2,
           "CA": 2,
-          "GB": 4,
           "KR": 12,
           "FR": 2,
           "ES": 2,
@@ -609,8 +608,8 @@
         "subjectUnknown": 2,
         "markets": {},
         "sources": {
+          "GB": 4,
           "KR": 11,
-          "GB": 3,
           "CA": 1,
           "ES": 1,
           "DE": 1,
@@ -618,11 +617,11 @@
           "CH": 1
         },
         "exposed": {
+          "GB": 8,
           "DE": 7,
           "US": 25,
           "IN": 2,
           "KR": 13,
-          "GB": 7,
           "CN": 6,
           "BR": 2,
           "JP": 2,
@@ -731,7 +730,7 @@
   },
   "startup": {
     "since": "2026-12-24",
-    "admitted": 14,
+    "admitted": 15,
     "target": 10
   },
   "candidateIdsToday": 84,
@@ -792,6 +791,7 @@
     "startup-aniai-di-grill-20261218",
     "startup-apkudo-device-passport-20261221",
     "startup-autoflight-v5000-cabin-20261207",
+    "startup-doubleword-uk-inference-contract-20261202",
     "startup-fly-media-studio-20261203",
     "startup-galbot-ittf-chengdu-20261202",
     "startup-neolix-tiongnam-johor-20261208",
@@ -851,6 +851,7 @@
     "intel-golmud-haixi-peak-regulation-20261222",
     "intel-tencent-qclaw-backup-20261224",
     "intel-vietjet-a330neo-service-20261221",
+    "startup-doubleword-uk-inference-contract-20261202",
     "startup-solistiq-qfoundry-inventory-20261124"
   ],
   "waitingIds": [
