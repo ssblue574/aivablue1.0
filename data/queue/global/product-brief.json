@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-24",
   "counts": {
-    "raw": 232,
-    "groups": 206,
+    "raw": 233,
+    "groups": 207,
     "merged": 26,
-    "firstSeen": 7,
+    "firstSeen": 8,
     "reportToday": 3,
     "catalogueToday": 0,
     "samePage": 6,
@@ -17,18 +17,18 @@
     "undated": 2,
     "index": 77,
     "older": 58,
-    "hold": 29,
+    "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 61,
-    "issued": 7,
-    "pending": 6,
+    "issued": 2,
+    "pending": 4,
     "restricted": 1,
-    "pages": 55,
-    "readable": 45,
+    "pages": 57,
+    "readable": 47,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 33,
+    "nativeImages": 35,
     "imageChecked": 11,
     "imageHeaders": 11,
     "salesReview": 0,
@@ -404,10 +404,10 @@
     {
       "day": "2026-12-24",
       "counts": {
-        "raw": 232,
-        "groups": 206,
+        "raw": 233,
+        "groups": 207,
         "merged": 26,
-        "firstSeen": 7,
+        "firstSeen": 8,
         "reportToday": 3,
         "catalogueToday": 0,
         "samePage": 6,
@@ -419,18 +419,18 @@
         "undated": 2,
         "index": 77,
         "older": 58,
-        "hold": 29,
+        "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 61,
-        "issued": 7,
-        "pending": 6,
+        "issued": 2,
+        "pending": 4,
         "restricted": 1,
-        "pages": 55,
-        "readable": 45,
+        "pages": 57,
+        "readable": 47,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 33,
+        "nativeImages": 35,
         "imageChecked": 11,
         "imageHeaders": 11,
         "salesReview": 0,
@@ -4959,7 +4959,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -5081,7 +5082,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -5827,6 +5829,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "7d6d142686998508351b",
+      "model": null,
+      "firstSeen": "2026-12-24",
+      "links": [
+        {
+          "title": "12888元起！元点智能发布小瓦力，联手迪斯尼让家庭机器人普及？ - 雷科技",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE55NUk2REdmLTloT0otRTdvdUNyekhQR0VzZXZibFIxYzIxZ0ZkdGZpbGdha0pkR1c3RnJhZXJuWnlPX3JENUpsNGRfcXFtZw?oc=5",
+          "source": "大陆在售学习与无障碍产品",
+          "index": true,
+          "firstSeen": "2026-12-24",
+          "reportDate": "2026-12-22",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -7542,6 +7571,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/322.htm",
+      "day": "2026-12-24",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
       "day": "2026-12-24",
       "attempts": 1,
@@ -7565,6 +7607,19 @@
         ],
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/220.htm",
+      "day": "2026-12-24",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "印度公布军用人形机器人 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
       }
     },
     {
@@ -8262,7 +8317,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2026-12-23T22:06:27.302Z",
+      "checkedAt": "2026-12-24T06:13:34.794Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
