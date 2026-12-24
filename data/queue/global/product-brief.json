@@ -1,106 +1,48 @@
 {
   "schema": 1,
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "counts": {
-    "raw": 237,
-    "groups": 210,
-    "merged": 27,
-    "firstSeen": 11,
-    "reportToday": 5,
-    "catalogueToday": 1,
-    "samePage": 6,
-    "withFields": 6,
-    "namedSpecPages": 10,
-    "withNamedFields": 6,
-    "verify": 14,
-    "other": 27,
-    "undated": 2,
-    "index": 77,
-    "older": 58,
+    "raw": 244,
+    "groups": 213,
+    "merged": 31,
+    "firstSeen": 6,
+    "reportToday": 0,
+    "catalogueToday": 0,
+    "samePage": 0,
+    "withFields": 0,
+    "namedSpecPages": 1,
+    "withNamedFields": 0,
+    "verify": 7,
+    "other": 14,
+    "undated": 5,
+    "index": 79,
+    "older": 76,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 64,
-    "issued": 4,
-    "pending": 3,
-    "restricted": 1,
-    "pages": 61,
-    "readable": 51,
-    "nativePrice": 10,
-    "nativeCNY": 1,
-    "nativeImages": 38,
-    "imageChecked": 13,
-    "imageHeaders": 13,
+    "issued": 8,
+    "pending": 56,
+    "restricted": 0,
+    "pages": 8,
+    "readable": 6,
+    "nativePrice": 1,
+    "nativeCNY": 0,
+    "nativeImages": 4,
+    "imageChecked": 3,
+    "imageHeaders": 3,
     "salesReview": 0,
-    "nativeFeatures": 24,
-    "nativeSpecs": 23,
+    "nativeFeatures": 1,
+    "nativeSpecs": 2,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 46
+    "researchLeads": 43
   },
   "providers": {
     "firecrawl": "按需启用",
     "apify": "按需启用"
   },
   "days": [
-    {
-      "day": "2026-12-18",
-      "counts": {
-        "raw": 126,
-        "groups": 108,
-        "merged": 18,
-        "firstSeen": 14,
-        "reportToday": 3,
-        "catalogueToday": 1,
-        "samePage": 0,
-        "withFields": 0,
-        "namedSpecPages": 2,
-        "withNamedFields": 0,
-        "verify": 8,
-        "other": 10,
-        "undated": 5,
-        "index": 38,
-        "older": 18,
-        "hold": 28,
-        "covered": 1,
-        "priceConflicts": 1,
-        "targets": 46,
-        "issued": 8,
-        "pending": 38,
-        "restricted": 0,
-        "pages": 8,
-        "readable": 6,
-        "nativePrice": 1,
-        "nativeCNY": 0,
-        "nativeImages": 4,
-        "imageChecked": 3,
-        "imageHeaders": 3,
-        "salesReview": 0,
-        "nativeFeatures": 2,
-        "nativeSpecs": 2,
-        "priceHints": 0,
-        "specHints": 0
-      },
-      "usage": {
-        "firecrawl": 0,
-        "apify": 0
-      },
-      "checked": {
-        "firecrawl": [],
-        "apify": []
-      },
-      "paused": [],
-      "editorial": {
-        "admitted": 0,
-        "visible": 0,
-        "waiting": 0,
-        "gap": 10,
-        "balanceGap": {
-          "china": 4,
-          "overseas": 6
-        }
-      }
-    },
     {
       "day": "2026-12-19",
       "counts": {
@@ -459,9 +401,95 @@
           "overseas": 6
         }
       }
+    },
+    {
+      "day": "2026-12-25",
+      "counts": {
+        "raw": 244,
+        "groups": 213,
+        "merged": 31,
+        "firstSeen": 6,
+        "reportToday": 0,
+        "catalogueToday": 0,
+        "samePage": 0,
+        "withFields": 0,
+        "namedSpecPages": 1,
+        "withNamedFields": 0,
+        "verify": 7,
+        "other": 14,
+        "undated": 5,
+        "index": 79,
+        "older": 76,
+        "hold": 30,
+        "covered": 2,
+        "priceConflicts": 0,
+        "targets": 64,
+        "issued": 8,
+        "pending": 56,
+        "restricted": 0,
+        "pages": 8,
+        "readable": 6,
+        "nativePrice": 1,
+        "nativeCNY": 0,
+        "nativeImages": 4,
+        "imageChecked": 3,
+        "imageHeaders": 3,
+        "salesReview": 0,
+        "nativeFeatures": 1,
+        "nativeSpecs": 2,
+        "priceHints": 0,
+        "specHints": 0,
+        "researchLeads": 43
+      },
+      "usage": {
+        "firecrawl": 0,
+        "apify": 0
+      },
+      "checked": {
+        "firecrawl": [],
+        "apify": []
+      },
+      "paused": [],
+      "editorial": {
+        "admitted": 0,
+        "visible": 0,
+        "waiting": 0,
+        "gap": 10,
+        "balanceGap": {
+          "china": 4,
+          "overseas": 6
+        }
+      }
     }
   ],
   "groups": [
+    {
+      "id": "426a5e0e4fcf8b26f7e6",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "Light Origins Unveils LightManip-0, a General-Purpose Foundation Model for Zero-Shot Manipulation Across Robots, Environments and Tasks",
+          "url": "https://www.prnewswire.com/news-releases/light-origins-unveils-lightmanip-0-a-general-purpose-foundation-model-for-zero-shot-manipulation-across-robots-environments-and-tasks-302974753.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-24",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-24",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "8620d5968743917648d4",
       "model": null,
@@ -580,36 +608,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "9ec493d2d1c5e336cd3a",
-      "model": null,
-      "firstSeen": "2026-12-23",
-      "links": [
-        {
-          "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
-          "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
-          "source": "Gizmochina",
-          "index": false,
-          "firstSeen": "2026-12-23",
-          "reportDate": "2026-12-22",
-          "event": "announcement",
-          "originalReportDate": "2026-12-22"
-        }
-      ],
-      "targets": [
-        "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "dc4b2236b16ed457edb7",
       "model": null,
       "firstSeen": "2026-12-23",
@@ -667,198 +665,29 @@
       "unverifiedPrices": []
     },
     {
-      "id": "3c48737f5f8dfd451f50",
+      "id": "b570fd0d1dc967e6930c",
       "model": null,
-      "firstSeen": "2026-12-22",
+      "firstSeen": "2026-12-25",
       "links": [
         {
-          "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
-          "url": "https://www.ifanr.com/1703310",
-          "source": "爱范儿",
+          "title": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
+          "url": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
+          "source": "The Verge",
           "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "announcement"
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-24",
+          "event": "reference"
         }
       ],
       "targets": [],
       "indexOnly": false,
-      "latestReport": "2026-12-22",
+      "latestReport": "2026-12-24",
       "headlineCNY": [],
       "eventHints": [
-        "announcement"
+        "reference"
       ],
       "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "50302ddeed00b852d252",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "(PR) Longsys Launches Its First LPDIMM, Bringing Low-Power, High-Bandwidth Memory to Edge AI Devices",
-          "url": "https://www.techpowerup.com/356011/longsys-launches-its-first-lpdimm-bringing-low-power-high-bandwidth-memory-to-edge-ai-devices",
-          "source": "TechPowerUp",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "75223a6c8710b89465e1",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "プレス発表 AI駆動型サイバーセキュリティ人材拠点（WISH: White-hat Innovation & Security Hub）を立ち上げ",
-          "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
-          "source": "PR TIMES 原厂发布稿",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "announcement"
-        }
-      ],
-      "targets": [
-        "https://prtimes.jp/main/html/rd/p/000000058.000178657.html"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "8e6a9ab5f8da9ab0a959",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
-          "url": "https://www.ithome.com/1/045/802.htm",
-          "source": "IT之家",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "announcement",
-          "originalReportDate": "2026-12-22"
-        }
-      ],
-      "targets": [
-        "https://www.ithome.com/1/045/802.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "a26a13c3e19204005850",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "HCLTech launches AMD AI Factory Hub",
-          "url": "https://www.prnewswire.com/news-releases/hcltech-launches-amd-ai-factory-hub-302973586.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "e427099b17ae7f500b0c",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "デジタル作品の発表から親子で楽しむロボット体験まで ヒューマンアカデミーが協力する全国7会場の最終開催地 「探究フェス2026沖縄」12月26日（土）・27日（日）宜野湾で開催",
-          "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
-          "source": "PR TIMES 原厂发布稿",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "announcement"
-        }
-      ],
-      "targets": [
-        "https://prtimes.jp/main/html/rd/p/000002236.000005089.html"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "e8513c4d63d09043bbc3",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
-          "url": "https://www.qbitai.com/2026/12/518852.html",
-          "source": "量子位",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "verify",
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -874,15 +703,14 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "reference",
-          "originalReportDate": "2026-12-23"
+          "event": "reference"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1175/1175581.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-23",
+      "latestReport": "2026-12-24",
       "headlineCNY": [],
       "eventHints": [
         "reference"
@@ -904,8 +732,7 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "reference",
-          "originalReportDate": "2026-12-24"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -1109,8 +936,7 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "reference",
-          "originalReportDate": "2026-12-23"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -1258,404 +1084,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "034372fdac70f335b76b",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Apple @ Work Podcast: What 23 years of Mac consulting teaches you about vendors, device management, and AI support",
-          "url": "https://9to5mac.com/2026/12/22/apple-work-podcast-what-23-years-of-mac-consulting-teaches-you-about-vendors-device-management-and-ai-support/",
-          "source": "9to5Mac",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "09da29b5108a8abe5144",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Los robots de limpieza Gausium Mira llegan a 1.300 tiendas Tesco Express",
-          "url": "https://www.prnewswire.com/news-releases/los-robots-de-limpieza-gausium-mira-llegan-a-1-300-tiendas-tesco-express-302972921.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "1ba1a06e002fb2a8ced7",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "フチモトムネジの人気シリーズ！ 驚くほどカッコいいロボット『切らずに1枚で折る オリガミロボット オリロボ レジェンズ＆ニューヒーローズ』発売",
-          "url": "https://prtimes.jp/main/html/rd/p/000007947.000005875.html",
-          "source": "PR TIMES 原厂发布稿",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "sale"
-        }
-      ],
-      "targets": [
-        "https://prtimes.jp/main/html/rd/p/000007947.000005875.html"
-      ],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "sale"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "1f8d1324ab6f83aa4995",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "InventHelp Inventor Develops Wearable AI System to Prevent Mistakes (SGM-762)",
-          "url": "https://www.prnewswire.com/news-releases/inventhelp-inventor-develops-wearable-ai-system-to-prevent-mistakes-sgm-762-302972146.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "1fbed3bd8d61b43ee53d",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Robots humanoides Z01 de Zoomlion y RobotOps en el RoboCup Asia-Pacific Changsha Invitational 2026",
-          "url": "https://www.prnewswire.com/news-releases/robots-humanoides-z01-de-zoomlion-y-robotops-en-el-robocup-asia-pacific-changsha-invitational-2026-302972947.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "2da441f96df694a0665d",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "New open-source tool revives searching the shuttered Anna's Archive — Swarmholler packs 11.86 million records into 1.71 GiB, draws AI-coding scrutiny",
-          "url": "https://www.tomshardware.com/software/applications/new-open-source-tool-revives-searching-the-shuttered-annas-archive-swarmholler-packs-11-86-million-records-into-1-71-gib-draws-ai-coding-scrutiny",
-          "source": "Tom's Hardware",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "537cf7fffd4b8bbc4fac",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Galileo C1--W Robot Dog Brings Reliable Verification Inside Europe's Luxury Building Sites",
-          "url": "https://www.prnewswire.com/news-releases/galileo-c1w-robot-dog-brings-reliable-verification-inside-europes-luxury-building-sites-302973239.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "5eaee20e4a4e97d8a674",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Lumotive and onsemi develop long-range 3D sensing kit for autonomous robots",
-          "url": "https://roboticsandautomationnews.com/2026/12/21/lumotive-and-onsemi-develop-long-range-3d-sensing-kit-for-autonomous-robots/109184/",
-          "source": "Robotics & Automation News",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        },
-        {
-          "title": "Lumotive and onsemi develop long-range 3D sensing kit for autonomous robots - Robotics & Automation News",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSksyX3ZfVC1FVkpfU0EtcWRGYTRHR19EMFpud21RLUphbERfZFJYTWlMckpYNi16Wk9hNzVSbmFCRENGNzRaMXpaR1RLc0JXbnBCOU55czVDTGhhYkFLTE5Td1Vwbk9XWndDZ2JFcXRoOTRfNE5KZmd2TDRIYkxQZXZRX1BVYkthTjM0QzItc0N5NGtXUXlxeG4wOEdWWkxwcE8wekoyeHhPdDJrRkx6QjRsRDk4TFhiVFVMSnhuMDdMelNfckh3TFNlZVI?oc=5",
-          "source": "Robotics & Automation News",
-          "index": true,
-          "firstSeen": "2026-12-23",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "762430187d024fe06084",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Déploiement des robots laveurs Mira de Gausium dans 1 300 magasins Tesco Express",
-          "url": "https://www.prnewswire.com/news-releases/deploiement-des-robots-laveurs-mira-de-gausium-dans-1-300-magasins-tesco-express-302973424.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "7960de1025a54e0324fb",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Gausium Mira Cleaning Robots werden in 1.300 Tesco Express Filialen eingeführt",
-          "url": "https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-werden-in-1-300-tesco-express-filialen-eingefuhrt-302972927.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "84e740baa5a86e06f630",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Forget giant LCDs — LG Display’s ‘world’s largest’ 97-inch OLED TV panel for CES 2027 is 140% brighter and uses AI to cut costs",
-          "url": "https://www.tomsguide.com/tvs/oled-tvs/forget-giant-lcds-lg-displays-worlds-largest-97-inch-oled-tv-panel-for-ces-2027-is-140-percent-brighter-and-uses-ai-to-cut-costs",
-          "source": "Tom's Guide",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        },
-        {
-          "title": "Forget giant LCDs — LG Display’s ‘world’s largest’ 97-inch OLED TV panel for CES 2027 is 140% brighter and uses AI to cut costs - Tom's Guide",
-          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQenE5dUYtbUlFUjlUTzk0SDJObTh4SFRSQWQ4bkNUNU1UYzNzVUlUMDE5R1dJYkV0OVp0QmRyckc5Z2RZTldDcmdlWUh6QW84dUxjblFNN0s3aEtzRTdtVF9BVlQ5Z3liYXdwRENMUWJwMUVON2JueGQwUG5QSVdkUFVTT0ZPT2NPM2p2YzVjclhJc0JfTlJRQ1NCSDJTcVRUZUltNTBCX0YzYzFQN1BuRHZuYlhhVHcyc1Nma0s4b0RlejlaX3poMEFTWXdNVXJjdjYxNE1rY3ljUm5KS0Q2UXREcXFYRTlUWVRzNUpxREJZOWJNVlAyQWpPNA?oc=5",
-          "source": "Tom's Guide",
-          "index": true,
-          "firstSeen": "2026-12-24",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "92ead2f739a2171be9c3",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "This open-source smart ring is inspired by the Oura Ring 4",
-          "url": "https://www.gsmarena.com/this_opensource_smart_ring_is_inspired_by_the_oura_ring_4-news-76011.php",
-          "source": "GSMArena",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "a36404e3539f135f2409",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "Les 12 équipes invitées au tournoi Robocup Asie-Pacifique de Changsha 2026 s'affrontent en utilisant les robots humanoïdes Z01 et la plateforme RobotOps de Zoomlion",
-          "url": "https://www.prnewswire.com/news-releases/les-12-equipes-invitees-au-tournoi-robocup-asie-pacifique-de-changsha-2026-saffrontent-en-utilisant-les-robots-humanoides-z01-et-la-plateforme-robotops-de-zoomlion-302972942.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "ff56046c477756bc11ff",
-      "model": null,
-      "firstSeen": "2026-12-22",
-      "links": [
-        {
-          "title": "El perro robot Galileo C1--W aporta una verificación fiable a las obras de construcción de lujo en Europa",
-          "url": "https://www.prnewswire.com/news-releases/el-perro-robot-galileo-c1w-aporta-una-verificacion-fiable-a-las-obras-de-construccion-de-lujo-en-europa-302973457.html",
-          "source": "PR Newswire",
-          "index": false,
-          "firstSeen": "2026-12-22",
-          "reportDate": "2026-12-22",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-12-22",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
-      ],
-      "releaseDate": null,
-      "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "fd236b948ac34d4ed369",
       "model": null,
       "firstSeen": "2026-12-15",
@@ -1724,14 +1152,7 @@
           ]
         }
       ],
-      "unverifiedPrices": [],
-      "crossCheck": {
-        "sku": "DFR1283",
-        "match": true,
-        "local": "https://www.dfrobot.com.cn/goods-4361.html",
-        "foreign": "https://www.dfrobot.com/product-3152.html",
-        "documentDate": null
-      }
+      "unverifiedPrices": []
     },
     {
       "id": "626819c786d6b9a3b2c2",
@@ -1761,16 +1182,7 @@
       "releaseDate": null,
       "queue": "undated",
       "evidence": [],
-      "unverifiedPrices": [
-        "https://www.dfrobot.com.cn/goods-4356.html"
-      ],
-      "crossCheck": {
-        "sku": "DFR1303",
-        "match": false,
-        "local": "https://www.dfrobot.com.cn/goods-4356.html",
-        "foreign": "https://www.dfrobot.com/product-3154.html",
-        "documentDate": null
-      }
+      "unverifiedPrices": []
     },
     {
       "id": "e870634a8190fcfd189e",
@@ -1798,16 +1210,9 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "older",
+      "queue": "undated",
       "evidence": [],
-      "unverifiedPrices": [],
-      "crossCheck": {
-        "sku": "SEN0670",
-        "match": true,
-        "local": "https://www.dfrobot.com.cn/goods-4346.html",
-        "foreign": "https://www.dfrobot.com/product-3135.html",
-        "documentDate": "2026-08-20"
-      }
+      "unverifiedPrices": []
     },
     {
       "id": "77393cd83cc8f739ccf2",
@@ -1821,21 +1226,20 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement",
-          "originalReportDate": "2026-10-28"
+          "event": "announcement"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display"
       ],
       "indexOnly": false,
-      "latestReport": "2026-10-28",
+      "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older",
+      "queue": "undated",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1851,21 +1255,128 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement",
-          "originalReportDate": "2026-11-10"
+          "event": "announcement"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot"
       ],
       "indexOnly": false,
-      "latestReport": "2026-11-10",
+      "latestReport": null,
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "older",
+      "queue": "undated",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "4bee969efcd6471ed10f",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "＜イベントレポート＞JAM Project、『スーパーロボット大戦』35周年記念ベスト発表会でギネス世界記録に認定――世界に広がるアニソン文化への思いも語る - Billboard JAPAN",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2MDkzTkVDeG9wdlFYdWgtaVQ4ak8zM1Z5NllZdExJbF9UWThKbjNubjBzQmwxU3QtM0dLWExJTXRiZmtwMnQ3ZlBMR1lfWGVGenNla0tidWVTb3oxTUJmRzFn?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-24",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "703d205295a8e9976065",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "茂捷半导体亮相北京国际传感器展，以国产 ASIC 系统级方案赋能工业感知 - 凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBxekx1dEtwSU5lX2VNT1ZRXy1LWTN5TFlBcHZTdGk5Vkw1MnB3cV9KR3BPcF9faEhGdmg5aDBWMFd2MkdfNXpIYmxRUmQ?oc=5",
+          "source": "中国大陆传感与工业控制",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-23",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "bfcf965cd3e8ad007cc1",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "优艾智合入选2026 VENTURE50 · 机器人50 - 搜狐网",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTkJDTFlpbHdCOG1LV2FsRWMzM3RlWmN5TmVEd3FGdmk2S24wZndLRXY3TjdVQWdfcmdKdUIwb0hCR0ZIWWdmVW1mYkpOX1lEZHd1bnhHOVhPVGNKY1BpMHVKZUhseUwtWmpXN0dGWVl2UW9GVVlDNDlxSUZFOGpWWFZKNkYzTkpS?oc=5",
+          "source": "大陆品牌技术演示视频",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-24",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e2f75452b751163f6df0",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "具身智能转向交付竞赛：第五届中国机器人产业大会揭示规模化落地路径与产投耦合新范式 - zgeo.net",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5qRnNfM255dVFKeXNDcndNVVRiX0ZjVVlMZFU4cFJOaENac0pYLVVBTGFvbHFIWERqUDFwMDdNU2dzUVFNdTBpZ2dOWUJHNW9taEJ0UkFuNEcyQ3h6al9BWXlzQ2lCZDI0OU1yNzBRZlRUMWM3MjNtdg?oc=5",
+          "source": "中国大陆传感与工业控制",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-24",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1955,6 +1466,15 @@
       "model": null,
       "firstSeen": "2026-12-23",
       "links": [
+        {
+          "title": "九部门出手！人形机器人迎来史上最全国家标准， 量产时代加速到来 - 雷达财经",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5XX3R0bjRjQl9uVEEwMEtveVQ4YmJQTzcwZ29EUGtoWnZPUGxwODBTTkVPYmwzVlFZS0JDTzE1MERrWUppR2xFWXJGX3dQNHM?oc=5",
+          "source": "大陆品牌技术演示视频",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-24",
+          "event": "reference"
+        },
         {
           "title": "九部门出手！人形机器人迎来史上最全国家标准，量产时代加速到来 - www.wenxuan.news",
           "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1YT0xYcjhVRVpZUkY2VFpxa3RCemVVZ3Y4aWlfR0h2TFNOeHVsb2hTOG9tdThNUURUTVlBMnlBS0VUanRXZVB4M1oxU1M1ZzJqWUE?oc=5",
@@ -2449,6 +1969,15 @@
       "model": null,
       "firstSeen": "2026-12-22",
       "links": [
+        {
+          "title": "童年玩伴照进现实！元点机器人正式发布会成长的收藏级陪伴机器人WALL·E 瓦力，迪士尼官方IP 独家授权 - 雷峰网",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9HRURHZmdZT2pGUXJYdW50ZDZKZjU0aUl4SmZJSjFMQnNlSUVEMjdodFNSTkRxdTB0a1lXcmM2dS0xVURLWnY1dVpjcGtxYjV2YzhaVXdtQXJKVEFpcUV1Y1k5WExKekgwNE53NVJaOVBlYU5kcFBB?oc=5",
+          "source": "雷峰网",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-24",
+          "event": "announcement"
+        },
         {
           "title": "童年玩伴照进现实！元点机器人正式发布会成长的收藏级陪伴机器人 WALL·E 瓦力，迪士尼官方 IP 独家授权 - 搜狐网",
           "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQano2VnphMDZkdE92ajc5MWRWTzFXQ01XejhGNVVzU0c2bkNCR2lDZGtTZS0xaWVnby1vMnotOEtmNE5MY3BRSmtobnZ5NWQ2dUZzR3M3MEJPV1JDd1V6dEpUdjNQYzVOczNNc0pwcXJtVFZwUnZyRE15ajRGdWFoOUhNZW42THNHemw2Qg?oc=5",
@@ -3417,33 +2946,6 @@
       "unverifiedPrices": []
     },
     {
-      "id": "ac23ae4ec47dbc462494",
-      "model": null,
-      "firstSeen": "2026-12-16",
-      "links": [
-        {
-          "title": "优龙机器人如影系列新品发布会暨全球招商会成功举办_行业动态 - 投资界",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Ba0g2X0l0eGdwZDJSMC1XQllNa05XRm5JdjF6VUpuVWFPZFcxSzZxb05aQWpWcUNLNXZUT3o4VjlIcHZ0clp5eVBRa1UwT0FXb0RKbUdMdG4?oc=5",
-          "source": "中国大陆运动训练与辅助",
-          "index": true,
-          "firstSeen": "2026-12-16",
-          "reportDate": "2026-11-24",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
       "id": "ad07c7de7fb6f79837fa",
       "model": null,
       "firstSeen": "2026-12-16",
@@ -3606,35 +3108,7 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [
-        {
-          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
-          "articleDate": "2026-12-10",
-          "event": null,
-          "prices": [
-            {
-              "value": 599,
-              "currency": "CNY",
-              "basis": "媒体报道大陆标价"
-            }
-          ]
-        },
-        {
-          "url": "https://www.ithome.com/1/040/128.htm",
-          "articleDate": "2026-12-10",
-          "event": {
-            "type": "媒体报道开售",
-            "on": "2026-12-10"
-          },
-          "prices": [
-            {
-              "value": 599,
-              "currency": "CNY",
-              "basis": "到手价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -3649,33 +3123,6 @@
           "index": true,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "announcement"
-        }
-      ],
-      "targets": [],
-      "indexOnly": true,
-      "latestReport": null,
-      "headlineCNY": [],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "index",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "e1d4a695ecfd1a63f8d7",
-      "model": null,
-      "firstSeen": "2026-12-15",
-      "links": [
-        {
-          "title": "联想来酷推出穿戴式助行外骨骼 - 动点科技",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAteEJiWVAyMWlGbURLb3pXbWxndmg1eHVSeWQyWFZhYlJ4LU5EN19ZRHdBTEw1WHZkNlVleGpjT0NYRzMtdllZaTNxY3RBYkM5OHZCOHU1SzBaOTI1N29TTGJQTlJTdnBwME1jZ2xKRHRzWi15Wkw3TGlR?oc=5",
-          "source": "中国大陆运动训练与辅助",
-          "index": true,
-          "firstSeen": "2026-12-15",
-          "reportDate": "2026-11-24",
           "event": "announcement"
         }
       ],
@@ -3772,32 +3219,7 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [
-        {
-          "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
-          "articleDate": null,
-          "event": null,
-          "prices": [
-            {
-              "currency": "CNY",
-              "value": 2799,
-              "basis": "商城目录标价，规格库存待核"
-            }
-          ]
-        },
-        {
-          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
-          "articleDate": "2026-12-10",
-          "event": null,
-          "prices": [
-            {
-              "value": 2799,
-              "currency": "CNY",
-              "basis": "媒体报道大陆标价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -4123,6 +3545,226 @@
       "unverifiedPrices": []
     },
     {
+      "id": "9ec493d2d1c5e336cd3a",
+      "model": null,
+      "firstSeen": "2026-12-23",
+      "links": [
+        {
+          "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
+          "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+          "source": "Gizmochina",
+          "index": false,
+          "firstSeen": "2026-12-23",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "034372fdac70f335b76b",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Apple @ Work Podcast: What 23 years of Mac consulting teaches you about vendors, device management, and AI support",
+          "url": "https://9to5mac.com/2026/12/22/apple-work-podcast-what-23-years-of-mac-consulting-teaches-you-about-vendors-device-management-and-ai-support/",
+          "source": "9to5Mac",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "09da29b5108a8abe5144",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Los robots de limpieza Gausium Mira llegan a 1.300 tiendas Tesco Express",
+          "url": "https://www.prnewswire.com/news-releases/los-robots-de-limpieza-gausium-mira-llegan-a-1-300-tiendas-tesco-express-302972921.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "1ba1a06e002fb2a8ced7",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "フチモトムネジの人気シリーズ！ 驚くほどカッコいいロボット『切らずに1枚で折る オリガミロボット オリロボ レジェンズ＆ニューヒーローズ』発売",
+          "url": "https://prtimes.jp/main/html/rd/p/000007947.000005875.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "sale"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000007947.000005875.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "1f8d1324ab6f83aa4995",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "InventHelp Inventor Develops Wearable AI System to Prevent Mistakes (SGM-762)",
+          "url": "https://www.prnewswire.com/news-releases/inventhelp-inventor-develops-wearable-ai-system-to-prevent-mistakes-sgm-762-302972146.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "1fbed3bd8d61b43ee53d",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Robots humanoides Z01 de Zoomlion y RobotOps en el RoboCup Asia-Pacific Changsha Invitational 2026",
+          "url": "https://www.prnewswire.com/news-releases/robots-humanoides-z01-de-zoomlion-y-robotops-en-el-robocup-asia-pacific-changsha-invitational-2026-302972947.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "2da441f96df694a0665d",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "New open-source tool revives searching the shuttered Anna's Archive — Swarmholler packs 11.86 million records into 1.71 GiB, draws AI-coding scrutiny",
+          "url": "https://www.tomshardware.com/software/applications/new-open-source-tool-revives-searching-the-shuttered-annas-archive-swarmholler-packs-11-86-million-records-into-1-71-gib-draws-ai-coding-scrutiny",
+          "source": "Tom's Hardware",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "3c48737f5f8dfd451f50",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
+          "url": "https://www.ifanr.com/1703310",
+          "source": "爱范儿",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "45d4df10b531bc9cc055",
       "model": null,
       "firstSeen": "2026-12-22",
@@ -4143,6 +3785,417 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "50302ddeed00b852d252",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "(PR) Longsys Launches Its First LPDIMM, Bringing Low-Power, High-Bandwidth Memory to Edge AI Devices",
+          "url": "https://www.techpowerup.com/356011/longsys-launches-its-first-lpdimm-bringing-low-power-high-bandwidth-memory-to-edge-ai-devices",
+          "source": "TechPowerUp",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "537cf7fffd4b8bbc4fac",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Galileo C1--W Robot Dog Brings Reliable Verification Inside Europe's Luxury Building Sites",
+          "url": "https://www.prnewswire.com/news-releases/galileo-c1w-robot-dog-brings-reliable-verification-inside-europes-luxury-building-sites-302973239.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "5eaee20e4a4e97d8a674",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Lumotive and onsemi develop long-range 3D sensing kit for autonomous robots",
+          "url": "https://roboticsandautomationnews.com/2026/12/21/lumotive-and-onsemi-develop-long-range-3d-sensing-kit-for-autonomous-robots/109184/",
+          "source": "Robotics & Automation News",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        },
+        {
+          "title": "Lumotive and onsemi develop long-range 3D sensing kit for autonomous robots - Robotics & Automation News",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSksyX3ZfVC1FVkpfU0EtcWRGYTRHR19EMFpud21RLUphbERfZFJYTWlMckpYNi16Wk9hNzVSbmFCRENGNzRaMXpaR1RLc0JXbnBCOU55czVDTGhhYkFLTE5Td1Vwbk9XWndDZ2JFcXRoOTRfNE5KZmd2TDRIYkxQZXZRX1BVYkthTjM0QzItc0N5NGtXUXlxeG4wOEdWWkxwcE8wekoyeHhPdDJrRkx6QjRsRDk4TFhiVFVMSnhuMDdMelNfckh3TFNlZVI?oc=5",
+          "source": "Robotics & Automation News",
+          "index": true,
+          "firstSeen": "2026-12-23",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "75223a6c8710b89465e1",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "プレス発表 AI駆動型サイバーセキュリティ人材拠点（WISH: White-hat Innovation & Security Hub）を立ち上げ",
+          "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000058.000178657.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "762430187d024fe06084",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Déploiement des robots laveurs Mira de Gausium dans 1 300 magasins Tesco Express",
+          "url": "https://www.prnewswire.com/news-releases/deploiement-des-robots-laveurs-mira-de-gausium-dans-1-300-magasins-tesco-express-302973424.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "7960de1025a54e0324fb",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Gausium Mira Cleaning Robots werden in 1.300 Tesco Express Filialen eingeführt",
+          "url": "https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-werden-in-1-300-tesco-express-filialen-eingefuhrt-302972927.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "84e740baa5a86e06f630",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Forget giant LCDs — LG Display’s ‘world’s largest’ 97-inch OLED TV panel for CES 2027 is 140% brighter and uses AI to cut costs",
+          "url": "https://www.tomsguide.com/tvs/oled-tvs/forget-giant-lcds-lg-displays-worlds-largest-97-inch-oled-tv-panel-for-ces-2027-is-140-percent-brighter-and-uses-ai-to-cut-costs",
+          "source": "Tom's Guide",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        },
+        {
+          "title": "Forget giant LCDs — LG Display’s ‘world’s largest’ 97-inch OLED TV panel for CES 2027 is 140% brighter and uses AI to cut costs - Tom's Guide",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQenE5dUYtbUlFUjlUTzk0SDJObTh4SFRSQWQ4bkNUNU1UYzNzVUlUMDE5R1dJYkV0OVp0QmRyckc5Z2RZTldDcmdlWUh6QW84dUxjblFNN0s3aEtzRTdtVF9BVlQ5Z3liYXdwRENMUWJwMUVON2JueGQwUG5QSVdkUFVTT0ZPT2NPM2p2YzVjclhJc0JfTlJRQ1NCSDJTcVRUZUltNTBCX0YzYzFQN1BuRHZuYlhhVHcyc1Nma0s4b0RlejlaX3poMEFTWXdNVXJjdjYxNE1rY3ljUm5KS0Q2UXREcXFYRTlUWVRzNUpxREJZOWJNVlAyQWpPNA?oc=5",
+          "source": "Tom's Guide",
+          "index": true,
+          "firstSeen": "2026-12-24",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "8e6a9ab5f8da9ab0a959",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
+          "url": "https://www.ithome.com/1/045/802.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/045/802.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "92ead2f739a2171be9c3",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "This open-source smart ring is inspired by the Oura Ring 4",
+          "url": "https://www.gsmarena.com/this_opensource_smart_ring_is_inspired_by_the_oura_ring_4-news-76011.php",
+          "source": "GSMArena",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "a26a13c3e19204005850",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "HCLTech launches AMD AI Factory Hub",
+          "url": "https://www.prnewswire.com/news-releases/hcltech-launches-amd-ai-factory-hub-302973586.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "a36404e3539f135f2409",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "Les 12 équipes invitées au tournoi Robocup Asie-Pacifique de Changsha 2026 s'affrontent en utilisant les robots humanoïdes Z01 et la plateforme RobotOps de Zoomlion",
+          "url": "https://www.prnewswire.com/news-releases/les-12-equipes-invitees-au-tournoi-robocup-asie-pacifique-de-changsha-2026-saffrontent-en-utilisant-les-robots-humanoides-z01-et-la-plateforme-robotops-de-zoomlion-302972942.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e427099b17ae7f500b0c",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "デジタル作品の発表から親子で楽しむロボット体験まで ヒューマンアカデミーが協力する全国7会場の最終開催地 「探究フェス2026沖縄」12月26日（土）・27日（日）宜野湾で開催",
+          "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        },
+        {
+          "title": "デジタル作品の発表から親子で楽しむロボット体験まで ヒューマンアカデミーが協力する全国7会場の最終開催地 「探究フェス2026沖縄」12月26日（土）・27日（日）宜野湾で開催 | ヒューマンホールディングス株式会社のプレスリリース - PR TIMES",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9xenVTUENxTkRHWm4yVTlnUUl3b2QzQ1VWWWc5ODgxVEQ1QVdBcXpURmo2d2hRYW13d3hXWmhCWUJ0MlBUV3FkeXRNZW1pWFVkZVZGQXpjSjdWeklaYV96Wk80WHQxTER1dVhJ?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000002236.000005089.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e8513c4d63d09043bbc3",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
+          "url": "https://www.qbitai.com/2026/12/518852.html",
+          "source": "量子位",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "ff56046c477756bc11ff",
+      "model": null,
+      "firstSeen": "2026-12-22",
+      "links": [
+        {
+          "title": "El perro robot Galileo C1--W aporta una verificación fiable a las obras de construcción de lujo en Europa",
+          "url": "https://www.prnewswire.com/news-releases/el-perro-robot-galileo-c1w-aporta-una-verificacion-fiable-a-las-obras-de-construccion-de-lujo-en-europa-302973457.html",
+          "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2026-12-22",
+          "reportDate": "2026-12-22",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-22",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
       ],
       "releaseDate": null,
       "queue": "older",
@@ -4271,8 +4324,7 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "reference",
-          "originalReportDate": "2026-12-21"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -4355,8 +4407,7 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "announcement",
-          "originalReportDate": "2026-12-21"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -4385,8 +4436,7 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement",
-          "originalReportDate": "2026-12-20"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -4415,15 +4465,14 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement",
-          "originalReportDate": "2026-12-19"
+          "event": "announcement"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1174/1174653.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-19",
+      "latestReport": "2026-12-20",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -4445,8 +4494,7 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement",
-          "originalReportDate": "2026-12-20"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -4475,8 +4523,7 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement",
-          "originalReportDate": "2026-12-20"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -4559,8 +4606,7 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "announcement",
-          "originalReportDate": "2026-12-19"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -4588,6 +4634,15 @@
           "source": "雷峰网",
           "index": false,
           "firstSeen": "2026-12-19",
+          "reportDate": "2026-12-18",
+          "event": "announcement"
+        },
+        {
+          "title": "从好莱坞工作室到车企与机器人团队，Seedance 客户生态亮相 FORCE 大会 - 雷峰网",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5EaEZuRnNVeG1pNDA0TFhVWW9SeUJUbnc5ajBBYnM4dlBVQy13SEptZXFIUWZTM0pEQ1VQalA5UTE0RkRCbTAyQU5fMDhYSWNyeWNLQ3BNUkhhS0hERUtfdHFrMWcxdXNPZURnRENxOXJWdlQ0X3RF?oc=5",
+          "source": "雷峰网",
+          "index": true,
+          "firstSeen": "2026-12-25",
           "reportDate": "2026-12-18",
           "event": "announcement"
         }
@@ -4715,8 +4770,7 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "reference",
-          "originalReportDate": "2026-12-19"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -4876,17 +4930,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
-          "articleDate": "2026-12-18",
-          "event": {
-            "type": "厂商记录该版本发布",
-            "on": "2026-12-18"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -5018,8 +5062,7 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement",
-          "originalReportDate": "2026-12-17"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -5048,8 +5091,7 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement",
-          "originalReportDate": "2026-12-17"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -5078,8 +5120,7 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement",
-          "originalReportDate": "2026-12-17"
+          "event": "announcement"
         },
         {
           "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
@@ -5171,8 +5212,7 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference",
-          "originalReportDate": "2026-12-17"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -5257,8 +5297,7 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "reference",
-          "originalReportDate": "2026-12-16"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -5330,17 +5369,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
-          "articleDate": "2026-12-12",
-          "event": {
-            "type": "厂商记录该版本发布",
-            "on": "2026-12-04"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -5355,8 +5384,7 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "announcement",
-          "originalReportDate": "2026-12-16"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -5399,17 +5427,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
-          "articleDate": "2026-12-14",
-          "event": {
-            "type": "厂商记录该版本发布",
-            "on": "2026-12-11"
-          },
-          "prices": []
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -5453,8 +5471,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference",
-          "originalReportDate": "2026-12-05"
+          "event": "reference"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -5494,8 +5511,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference",
-          "originalReportDate": "2026-12-14"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -5510,28 +5526,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://geoshake.org/geoshake-t1-pro",
-          "articleDate": null,
-          "event": {
-            "type": "厂商预售",
-            "on": null
-          },
-          "prices": [
-            {
-              "value": 299,
-              "currency": "USD",
-              "basis": "海外预售价"
-            },
-            {
-              "value": 499,
-              "currency": "USD",
-              "basis": "海外常规定价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -5577,8 +5572,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-02",
-          "event": "reference",
-          "originalReportDate": "2026-12-02"
+          "event": "reference"
         }
       ],
       "targets": [
@@ -5631,34 +5625,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.switch-science.com/products/10975",
-          "articleDate": "2026-12-14",
-          "event": null,
-          "prices": [
-            {
-              "value": 20302,
-              "currency": "JPY",
-              "basis": "日本店标价（缺货）",
-              "variant": "左手"
-            }
-          ]
-        },
-        {
-          "url": "https://www.switch-science.com/products/10976",
-          "articleDate": "2026-12-14",
-          "event": null,
-          "prices": [
-            {
-              "value": 20302,
-              "currency": "JPY",
-              "basis": "日本店标价（缺货）",
-              "variant": "右手"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -5730,8 +5697,7 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale",
-          "originalReportDate": "2026-12-15"
+          "event": "sale"
         },
         {
           "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
@@ -5757,23 +5723,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-          "articleDate": "2026-12-15",
-          "event": {
-            "type": "媒体报道开售",
-            "on": "2026-12-15"
-          },
-          "prices": [
-            {
-              "value": 179,
-              "currency": "CNY",
-              "basis": "定价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -5788,8 +5738,7 @@
           "index": false,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-14",
-          "event": "announcement",
-          "originalReportDate": "2026-12-14"
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -5803,20 +5752,7 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
-          "articleDate": "2026-12-14",
-          "event": null,
-          "prices": [
-            {
-              "value": 699,
-              "currency": "CNY",
-              "basis": "媒体报道大陆标价"
-            }
-          ]
-        }
-      ],
+      "evidence": [],
       "unverifiedPrices": []
     },
     {
@@ -5831,8 +5767,7 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement",
-          "originalReportDate": "2026-12-11"
+          "event": "announcement"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -5852,43 +5787,6 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "older",
-      "evidence": [
-        {
-          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
-          "articleDate": "2026-12-11",
-          "event": {
-            "type": "厂商展示升级款",
-            "on": "2026-12-10"
-          },
-          "prices": []
-        }
-      ],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "d408f99eaae08f2d70a6",
-      "model": null,
-      "firstSeen": "2026-12-13",
-      "links": [
-        {
-          "title": "VL53LB: our new flagship single-zone time-of-flight sensor has a range and size that are already disrupting bills of materials",
-          "url": "https://blog.st.com/vl53lb/",
-          "source": "意法半导体技术博客",
-          "index": false,
-          "firstSeen": "2026-12-13",
-          "reportDate": "2026-11-24",
-          "event": "reference"
-        }
-      ],
-      "targets": [],
-      "indexOnly": false,
-      "latestReport": "2026-11-24",
-      "headlineCNY": [],
-      "eventHints": [
-        "reference"
       ],
       "releaseDate": null,
       "queue": "older",
@@ -6760,7 +6658,7 @@
   "pages": [
     {
       "url": "https://news.mydrivers.com/1/1175/1175678.htm",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -6776,7 +6674,7 @@
     },
     {
       "url": "https://www.ithome.com/1/046/913.htm",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -6790,13 +6688,13 @@
       },
       "imageCheck": {
         "status": "headers-ok",
-        "mime": "image/jpeg",
-        "bytes": 602815
+        "mime": "image/webp",
+        "bytes": 359250
       }
     },
     {
       "url": "https://news.mydrivers.com/1/1175/1175801.htm",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -6810,36 +6708,8 @@
       }
     },
     {
-      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
-        "articleDate": "2026-12-22",
-        "specs": [
-          "143x136x140mm",
-          "2.4GHz",
-          "200mAh",
-          "48hours",
-          "25W",
-          "750Hz",
-          "680Hz"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/png",
-        "bytes": 1580284
-      }
-    },
-    {
       "url": "https://www.ithome.com/1/046/094.htm",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -6851,84 +6721,11 @@
         ],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/0f5b603d-97c2-4f81-bb9c-be29364ee38e.jpg"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/jpeg",
-        "bytes": 317455
-      }
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "unexpected-page"
-    },
-    {
-      "url": "https://www.ithome.com/1/045/802.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "自变量发布新一代通用服务机器人“椰仔”:搭载旗舰具身模型,覆盖多元场景 - IT之家",
-        "articleDate": "2026-12-22",
-        "specs": [
-          "60厘米",
-          "4厘米",
-          "1.8米",
-          "4小时"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/4f9e1ba1-4c1b-4325-9d60-2abfb9576c90.jpg?x-bce-process=image/format,f_auto"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 57762
-      }
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "unexpected-page"
-    },
-    {
-      "url": "https://news.mydrivers.com/1/1175/1175581.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "索尼曝光手柄按键预判专利!磁传感器搭配内置AI提前触发 未公布量产计划--快科技--科技改变未来",
-        "articleDate": "2026-12-23",
-        "specs": [],
-        "features": [],
-        "image": null
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/046/735.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "可供 400 台机器人一起学做家务!Figure AI 公布“同类规模最大”研究中心 - IT之家",
-        "articleDate": "2026-12-24",
-        "specs": [
-          "5分钟"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/147ba24a-5fa1-41d3-8929-a663a93e92c9.png"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/png",
-        "bytes": 1269020
       }
     },
     {
       "url": "https://www.switch-science.com/products/11544",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -6967,51 +6764,19 @@
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000052.000066814.html",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "unexpected-page"
-    },
-    {
-      "url": "https://www.ithome.com/1/046/462.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "宇树 G1-D 双臂人形机器人在汽配产线落地,承担多个工件上料与下料作业 - IT之家",
-        "articleDate": "2026-12-23",
-        "specs": [
-          "2米"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/b0606611-b92c-4442-b237-7626acc716ca.jpg?x-bce-process=image/format,f_auto"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 121328
-      }
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "unexpected-page"
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "unexpected-page"
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000007947.000005875.html",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "unexpected-page"
     },
     {
       "url": "https://www.dfrobot.com.cn/goods-4361.html",
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "attempts": 1,
       "status": "ok",
       "native": {
@@ -7081,1448 +6846,11 @@
         "mime": "image/jpeg",
         "bytes": 18825
       }
-    },
-    {
-      "url": "https://www.dfrobot.com/product-3152.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "EDGE101 ESP32 Industrial IoT Controller with 4G - DFRobot",
-        "model": "EDGE101 Industrial ESP32 IoT Programmable Controller with 4G CAT1 (RS485, CAN, Ethernet)",
-        "sku": "DFR1283",
-        "articleDate": null,
-        "features": [
-          "无线连接"
-        ],
-        "specs": [],
-        "specPairs": [
-          {
-            "label": "Processor",
-            "value": "ESP32 dual-core 32-bit processor with a clock speed of 240 MHz and computing capability of up to 600 MIPS"
-          },
-          {
-            "label": "Flash",
-            "value": "16 MB"
-          },
-          {
-            "label": "RAM",
-            "value": "520 KB SRAM, 16 KB RTC SRAM"
-          },
-          {
-            "label": "Supply Voltage",
-            "value": "9–26 V, or 5 V 2 A via USB Type-C"
-          },
-          {
-            "label": "Operating temperature range",
-            "value": "–20°C to +75°C"
-          },
-          {
-            "label": "Dimensions",
-            "value": "128 mm × 76 mm × 31 mm"
-          }
-        ],
-        "image": null,
-        "market": "国际站",
-        "price": {
-          "value": 67,
-          "currency": "USD",
-          "basis": "国际站同货号标价"
-        }
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com.cn/goods-4356.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "RDK S100P AI开发套件欧标版本:128 TOPS 算控一体化机器人计算平台 - DFRobot创客商城",
-        "articleDate": null,
-        "specs": [
-          "128TOPS",
-          "24GB",
-          "60FPS",
-          "2.0GHz",
-          "1GHz",
-          "64GB",
-          "20V",
-          "120x121x51mm"
-        ],
-        "features": [
-          "本地推理",
-          "无线连接"
-        ],
-        "image": "https://ws.dfrobot.com.cn/FjMh6VtN5Uw6ZCbQEYdY-KC_hlIA?imageView2/1/w/486/h/486",
-        "conflict": true,
-        "model": "RDK S100P 地瓜机器人AI智能开发套件(128 TOPS AI算力,欧标插头)",
-        "sku": "DFR1303",
-        "availability": "unverified"
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com/product-3154.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "RDK S100P 128 TOPS AI Computing & Robot Control Development Kit EU Version - DFRobot",
-        "model": "RDK S100P Development Kit for Robotics (128 TOPS AI computing performance, EU Plug)",
-        "sku": "DFR1303",
-        "articleDate": null,
-        "features": [],
-        "specs": [
-          "128TOPS",
-          "24GB",
-          "64GB"
-        ],
-        "specPairs": [
-          {
-            "label": "AI Performance",
-            "value": "128 TOPS"
-          },
-          {
-            "label": "CPU",
-            "value": "6x Arm Cortex-A78AE@2.0GHz"
-          },
-          {
-            "label": "MCU",
-            "value": "4x Arm Cortex-R52+@1.2GHz"
-          },
-          {
-            "label": "GPU",
-            "value": "1x Arm Mali-G78AE@100 GFLOPS"
-          },
-          {
-            "label": "Memory",
-            "value": "24GB LPDDR5, 96-bit"
-          },
-          {
-            "label": "Storage",
-            "value": "64GB eMMC；M.2 Key M (PCIe 3.0 x1) * 1"
-          },
-          {
-            "label": "Display",
-            "value": "HDMI 1.4 up to 2K@60FPS"
-          }
-        ],
-        "image": null,
-        "market": "国际站",
-        "price": {
-          "value": 899,
-          "currency": "USD",
-          "basis": "国际站同货号标价"
-        }
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com.cn/goods-4346.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)-AI 人工智能-DFRobot创客商城",
-        "articleDate": null,
-        "specs": [
-          "37×37mm",
-          "3.3V",
-          "5V",
-          "0.5米",
-          "2米",
-          "2.54mm",
-          "5FPS",
-          "10FPS",
-          "3.01mm",
-          "37mm",
-          "30mm",
-          "3.2mm"
-        ],
-        "features": [
-          "动作感知"
-        ],
-        "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
-        "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
-        "sku": "SEN0670",
-        "availability": "in-stock",
-        "price": {
-          "value": 169,
-          "currency": "CNY",
-          "basis": "商品页标价"
-        },
-        "specPairs": [
-          {
-            "label": "手部关键点",
-            "value": "21个关键点"
-          },
-          {
-            "label": "人体骨架关键点",
-            "value": "17个关键点"
-          },
-          {
-            "label": "固定手势识别类型",
-            "value": "13个固定手势"
-          },
-          {
-            "label": "手势有效识别距离",
-            "value": "良好光照条件下 0.1-1m，建议0.5m"
-          },
-          {
-            "label": "姿势有效识别距离",
-            "value": "良好光照条件下 2m-4m，建议2m"
-          },
-          {
-            "label": "手势识别帧率",
-            "value": "约 5 FPS"
-          },
-          {
-            "label": "骨架识别帧率",
-            "value": "约 10 FPS"
-          },
-          {
-            "label": "供电电压",
-            "value": "3.3V-5V"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.dfrobot.com/product-3135.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "AI Pose Gesture Detection Sensor with Custom Learning - DFRobot",
-        "model": "Gravity: AI Pose & Gesture Recognition Sensor with Custom Learning (I2C / UART)",
-        "sku": "SEN0670",
-        "articleDate": null,
-        "features": [
-          "动作感知"
-        ],
-        "specs": [],
-        "specPairs": [
-          {
-            "label": "Hand Keypoints",
-            "value": "21 keypoints"
-          },
-          {
-            "label": "Human Skeleton Keypoints",
-            "value": "17 keypoints"
-          },
-          {
-            "label": "Fixed Gesture Types",
-            "value": "13 fixed gestures"
-          },
-          {
-            "label": "Custom Gesture Capacity",
-            "value": "Up to 8, deletable and re-learnable"
-          },
-          {
-            "label": "Custom Pose Capacity",
-            "value": "Up to 8, deletable and re-learnable"
-          },
-          {
-            "label": "Supply Voltage",
-            "value": "3.3V–5V"
-          },
-          {
-            "label": "Operating Current",
-            "value": "Typical 40mA@3.3V"
-          },
-          {
-            "label": "Communication",
-            "value": "I2C / UART"
-          }
-        ],
-        "image": null,
-        "market": "国际站",
-        "price": {
-          "value": 29.9,
-          "currency": "USD",
-          "basis": "国际站同货号标价"
-        },
-        "documentDate": "2026-08-20"
-      }
-    },
-    {
-      "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Echo Show 16: smart display with Fire TV, night vision camera",
-        "articleDate": "2026-10-28",
-        "specs": [],
-        "features": [
-          "多传感器融合",
-          "无线连接"
-        ],
-        "image": null
-      }
-    },
-    {
-      "url": "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Ring announces Ring Robotics, ushering in a new era of security",
-        "articleDate": "2026-11-10",
-        "specs": [],
-        "features": [],
-        "image": null
-      }
-    },
-    {
-      "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "http-403"
-    },
-    {
-      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
-        "articleDate": "2026-12-10",
-        "specs": [
-          "30W",
-          "20W",
-          "10W",
-          "150W",
-          "800mAh"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
-        "reportedPrices": [
-          {
-            "value": 599,
-            "currency": "CNY",
-            "basis": "媒体报道大陆标价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/040/128.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
-        "articleDate": "2026-12-10",
-        "specs": [
-          "30W"
-        ],
-        "features": [
-          "语音控制",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
-        "reportedPrices": [
-          {
-            "value": 599,
-            "currency": "CNY",
-            "basis": "到手价"
-          }
-        ],
-        "eventHint": {
-          "type": "媒体报道开售",
-          "on": "2026-12-10"
-        }
-      }
-    },
-    {
-      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "小米 AI 眼镜 Pro立即购买-小米商城",
-        "model": "小米 AI 眼镜 Pro",
-        "productId": "25988",
-        "specs": [],
-        "features": [],
-        "image": null,
-        "articleDate": null,
-        "reportedPrices": [
-          {
-            "currency": "CNY",
-            "value": 2799,
-            "basis": "商城目录标价，规格库存待核"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
-        "articleDate": "2026-12-10",
-        "specs": [
-          "120fps",
-          "16hours"
-        ],
-        "features": [
-          "眼动追踪"
-        ],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
-        "reportedPrices": [
-          {
-            "value": 2799,
-            "currency": "CNY",
-            "basis": "媒体报道大陆标价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://item.lenovo.com.cn/product/1059036.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
-        "articleDate": null,
-        "specs": [],
-        "features": [],
-        "image": null,
-        "model": "来酷外骨骼机器人 行者ONE",
-        "sku": "QY21Y06862"
-      },
-      "apify": {
-        "status": "request-failed"
-      }
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000000022.000163087.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "unexpected-page"
-    },
-    {
-      "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding) - CNX Software",
-        "articleDate": "2026-12-21",
-        "specs": [
-          "240MHz",
-          "8MB",
-          "16MB",
-          "2.4GHz",
-          "2.0GHz",
-          "845MHz",
-          "160MHz",
-          "2GB",
-          "4GB",
-          "32GB",
-          "8MP",
-          "200Hz"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/045/391.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "OpenAI 推出 Voyager 项目:向少数企业开放前沿 AI 能力,首款模型 GPT-Ada 覆盖芯片设计、机器人等方向 - IT之家",
-        "articleDate": "2026-12-21",
-        "specs": [],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d91f9699-a294-423a-9f16-df47e0c40108.png"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/044/701.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Meta 在美推出 Hologram 高拟真虚拟分身功能:登陆雷朋智能眼镜,支持 WhatsApp 视频通话 - IT之家",
-        "articleDate": "2026-12-20",
-        "specs": [
-          "5分钟",
-          "500毫秒",
-          "160毫秒",
-          "80毫秒",
-          "240毫秒"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e440ddbd-7c89-4e8a-badd-9dfbf2a3443d.png?x-bce-process=image/format,f_auto"
-      }
-    },
-    {
-      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "机器人真要进厂打工了!北京人形发布天轶3.0:连续工作千小时级--快科技--科技改变未来",
-        "articleDate": "2026-12-19",
-        "specs": [
-          "2米"
-        ],
-        "features": [],
-        "image": null
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/044/790.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "优必选发布 Thinker-RSI 人形机器人自进化框架,抓放成功率从 6% 升至 44% - IT之家",
-        "articleDate": "2026-12-20",
-        "specs": [
-          "36.33厘米",
-          "3.41厘米"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/44023536-b90e-4918-9b98-5c9e15433bdb.png"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/044/638.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "对 21 世纪一无所知,复古 AI 聊天机器人 ChatY2K 亮相 - IT之家",
-        "articleDate": "2026-12-20",
-        "specs": [],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/eb893f6f-b708-44ef-9472-2c92a0c57c05.png?x-bce-process=image/format,f_auto"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/044/595.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "北京人形发布最新款轮式人形机器人天轶 3.0,平均无故障工作时间达千小时级 - IT之家",
-        "articleDate": "2026-12-19",
-        "specs": [
-          "11kg",
-          "2米"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/044/525.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家",
-        "articleDate": "2026-12-19",
-        "specs": [
-          "1.73米",
-          "75kg",
-          "14000W"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg"
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
-        "sku": "K147-CAM-V1B",
-        "currency": "USD",
-        "value": 24,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14.webp?v=1797581177",
-        "observedOn": "2026-12-24"
-      },
-      "status": "ok",
-      "native": {
-        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
-        "sku": "K147-CAM-V1B",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-CAM-V1B",
-        "eventHint": {
-          "type": "厂商记录该版本发布",
-          "on": "2026-12-18"
-        },
-        "availability": "in-stock",
-        "price": {
-          "value": 24,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-24"
-        },
-        "title": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
-        "features": [
-          "无线连接"
-        ],
-        "specs": [
-          "240MHz",
-          "8MB",
-          "2.4GHz",
-          "0.3MP",
-          "1W",
-          "24.0x24.0x13.5mm",
-          "24.0x24.0x14.1mm",
-          "7.3g",
-          "6.5g"
-        ],
-        "specPairs": [
-          {
-            "label": "SoC",
-            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
-          },
-          {
-            "label": "Flash",
-            "value": "8MB"
-          },
-          {
-            "label": "PSRAM",
-            "value": "8MB"
-          },
-          {
-            "label": "Wi-Fi",
-            "value": "2.4 GHz Wi-Fi"
-          },
-          {
-            "label": "Speaker",
-            "value": "2014 cavity speaker: 1W @ 8Ω"
-          },
-          {
-            "label": "Product Size",
-            "value": "AtomS3R-CAM: 24.0 x 24.0 x 13.5mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
-          },
-          {
-            "label": "Product Weight",
-            "value": "AtomS3R-CAM: 7.3g Atomic Voice Base: 6.5g"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14_1200x.webp?v=1797581177"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 40520
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/043/337.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家",
-        "articleDate": "2026-12-17",
-        "specs": [],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/043/322.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
-        "articleDate": "2026-12-17",
-        "specs": [],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
-      }
-    },
-    {
-      "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
-        "articleDate": "2026-12-17",
-        "specs": [
-          "000mAh",
-          "165W",
-          "200W",
-          "25000mAh",
-          "140W",
-          "100W",
-          "65W",
-          "34cm",
-          "14.5cm",
-          "22.5W",
-          "90W",
-          "2.2hours"
-        ],
-        "features": [],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/043/220.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "印度公布军用人形机器人 - IT之家",
-        "articleDate": "2026-12-17",
-        "specs": [],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
-      }
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "unexpected-page"
-    },
-    {
-      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
-        "articleDate": "2026-12-16",
-        "specs": [
-          "10分钟",
-          "500米"
-        ],
-        "features": [],
-        "image": null
-      }
-    },
-    {
-      "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
-        "sourceUrl": "https://us.shelly.com/collections/new-shelly-products.atom",
-        "model": "Shelly BLU Gateway Gen3",
-        "sku": "3800235261934",
-        "currency": "USD",
-        "value": 24.99,
-        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
-        "observedOn": "2026-12-24"
-      },
-      "status": "ok",
-      "native": {
-        "model": "Shelly BLU Gateway Gen3",
-        "sku": "3800235261934",
-        "market": "Shelly 美国商城",
-        "articleDate": null,
-        "availability": "in-stock",
-        "price": {
-          "value": 24.99,
-          "currency": "USD",
-          "basis": "Shelly 美国商城目录与在售货号一致",
-          "observedOn": "2026-12-24"
-        },
-        "title": "Shelly BLU Gateway Gen3 - | Shelly USA",
-        "features": [
-          "蓝牙网关",
-          "无线连接"
-        ],
-        "specs": [
-          "60x27x11mm",
-          "10g",
-          "-20°C",
-          "40°C",
-          "5V",
-          "1W",
-          "5W",
-          "2480MHz",
-          "8MB"
-        ],
-        "specPairs": [
-          {
-            "label": "CPU",
-            "value": "Shelly ESP32 C3"
-          },
-          {
-            "label": "Flash",
-            "value": "8 MB"
-          },
-          {
-            "label": "Power supply",
-            "value": "5 V⎓ (from USB Type-A port)"
-          },
-          {
-            "label": "Power consumption",
-            "value": "< 1 W (up to 5 W peak)"
-          },
-          {
-            "label": "Ambient working temperature",
-            "value": "-20 °C to 40 °C / -5 °F to 105 °F"
-          },
-          {
-            "label": "Size (HxWxD)",
-            "value": "60x27x11 mm / 2.36x1.06x0.43 in"
-          },
-          {
-            "label": "Weight",
-            "value": "10 g / 0.35 oz"
-          }
-        ],
-        "image": "https://us.shelly.com/cdn/shop/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 13164
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
-        "sku": "K147-V1B",
-        "currency": "USD",
-        "value": 21,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
-        "observedOn": "2026-12-24"
-      },
-      "status": "ok",
-      "native": {
-        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
-        "sku": "K147-V1B",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
-        "eventHint": {
-          "type": "厂商记录该版本发布",
-          "on": "2026-12-04"
-        },
-        "availability": "in-stock",
-        "price": {
-          "value": 21,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-24"
-        },
-        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
-        "features": [
-          "语音识别",
-          "唤醒词",
-          "无线连接"
-        ],
-        "specs": [
-          "240MHz",
-          "8MB",
-          "2.4GHz",
-          "1W",
-          "24.0x24.0x12.9mm",
-          "24.0x24.0x14.1mm",
-          "6.6g",
-          "6.4g"
-        ],
-        "specPairs": [
-          {
-            "label": "SoC",
-            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
-          },
-          {
-            "label": "Flash",
-            "value": "8MB"
-          },
-          {
-            "label": "PSRAM",
-            "value": "8MB"
-          },
-          {
-            "label": "Color IPS Resolution",
-            "value": "128 x 128"
-          },
-          {
-            "label": "Wi-Fi",
-            "value": "2.4 GHz Wi-Fi"
-          },
-          {
-            "label": "Speaker",
-            "value": "2014 cavity speaker: 1W @ 8Ω"
-          },
-          {
-            "label": "Product Size",
-            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
-          },
-          {
-            "label": "Product Weight",
-            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 38736
-      }
-    },
-    {
-      "url": "https://www.ithome.com/1/043/078.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
-        "articleDate": "2026-12-16",
-        "specs": [
-          "70kg",
-          "25cm",
-          "-30°C",
-          "55°C"
-        ],
-        "features": [],
-        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
-        "sku": "K128-LITE-V1B",
-        "currency": "USD",
-        "value": 44,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
-        "observedOn": "2026-12-24"
-      },
-      "status": "ok",
-      "native": {
-        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
-        "sku": "K128-LITE-V1B",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
-        "eventHint": {
-          "type": "厂商记录该版本发布",
-          "on": "2026-12-11"
-        },
-        "availability": "in-stock",
-        "price": {
-          "value": 44,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-24"
-        },
-        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
-        "features": [
-          "人脸识别",
-          "触控交互",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "specs": [
-          "240MHz",
-          "16MB",
-          "8MB",
-          "2.4GHz",
-          "0.3MP",
-          "1W",
-          "200mAh",
-          "54.0x54.0x16.5mm",
-          "54.0g"
-        ],
-        "specPairs": [
-          {
-            "label": "SoC",
-            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
-          },
-          {
-            "label": "Flash",
-            "value": "16MB"
-          },
-          {
-            "label": "PSRAM",
-            "value": "8MB"
-          },
-          {
-            "label": "LCD Screen",
-            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
-          },
-          {
-            "label": "6-Axis IMU",
-            "value": "BMI270"
-          },
-          {
-            "label": "Wi-Fi",
-            "value": "2.4 GHz Wi-Fi"
-          },
-          {
-            "label": "Speaker",
-            "value": "16-bit I2S amplifier chip AW88298@1W"
-          },
-          {
-            "label": "Product Size",
-            "value": "54.0 x 54.0 x 16.5mm"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 36214
-      }
-    },
-    {
-      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
-        "articleDate": "2026-12-05",
-        "specs": [
-          "16MB",
-          "32MB",
-          "2.4GHz",
-          "1W",
-          "400MHz",
-          "40MHz",
-          "5V",
-          "3.7V",
-          "4.2V",
-          "54.0x54.0x23.5mm",
-          "8MB",
-          "4GB"
-        ],
-        "features": [
-          "触控交互",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
-      }
-    },
-    {
-      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "listing": {
-        "kind": "brand",
-        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
-        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
-        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
-        "sku": "C157",
-        "currency": "USD",
-        "value": 59,
-        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
-        "observedOn": "2026-12-24"
-      },
-      "status": "ok",
-      "native": {
-        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
-        "sku": "C157",
-        "market": "M5Stack 国际商城",
-        "articleDate": null,
-        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
-        "availability": "in-stock",
-        "price": {
-          "value": 59,
-          "currency": "USD",
-          "basis": "M5Stack 国际商城目录与在售货号一致",
-          "observedOn": "2026-12-24"
-        },
-        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
-        "features": [
-          "触控交互",
-          "智能家居控制",
-          "无线连接"
-        ],
-        "specs": [
-          "400MHz",
-          "40MHz",
-          "16MB",
-          "32MB",
-          "1W",
-          "5V",
-          "0.4V",
-          "3.7V",
-          "4.2V",
-          "54.0x54.0x23.5mm",
-          "51.7g"
-        ],
-        "specPairs": [
-          {
-            "label": "SoC",
-            "value": "ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz"
-          },
-          {
-            "label": "Flash",
-            "value": "16MB"
-          },
-          {
-            "label": "PSRAM",
-            "value": "32MB"
-          },
-          {
-            "label": "Display",
-            "value": "2.64\" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface"
-          },
-          {
-            "label": "Ethernet",
-            "value": "10/100 Mbps Ethernet, IP101GRI"
-          },
-          {
-            "label": "IMU",
-            "value": "LSM6DS3TR-C 6-axis motion sensor"
-          },
-          {
-            "label": "Speaker",
-            "value": "AW8737A amplifier, 1W @ 8Ω speaker"
-          },
-          {
-            "label": "Microphone",
-            "value": "ES7210 audio ADC, dual MEMS microphones, AEC support"
-          }
-        ],
-        "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
-      },
-      "imageCheck": {
-        "status": "headers-ok",
-        "mime": "image/webp",
-        "bytes": 130098
-      }
-    },
-    {
-      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
-        "articleDate": "2026-12-14",
-        "specs": [
-          "4.5Hz",
-          "400MHz",
-          "32MB",
-          "2.4GHz",
-          "1.25mm",
-          "28.8V",
-          "4g",
-          "8g",
-          "16g",
-          "2.5V",
-          "4.93V",
-          "3.3V"
-        ],
-        "features": [
-          "温湿度测量",
-          "无线连接"
-        ],
-        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
-      }
-    },
-    {
-      "url": "https://geoshake.org/geoshake-t1-pro",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
-        "articleDate": null,
-        "specs": [
-          "24V",
-          "2.4GHz",
-          "5V",
-          "11.1V",
-          "4.5Hz",
-          "28.8V",
-          "16g",
-          "2.5V",
-          "4.93V",
-          "3.3V",
-          "1.25mm",
-          "9V"
-        ],
-        "features": [
-          "温湿度测量",
-          "无线连接"
-        ],
-        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
-        "model": "GeoShake T1 Pro",
-        "reportedPrices": [
-          {
-            "value": 299,
-            "currency": "USD",
-            "basis": "海外预售价"
-          },
-          {
-            "value": 499,
-            "currency": "USD",
-            "basis": "海外常规定价"
-          }
-        ],
-        "eventHint": {
-          "type": "厂商预售",
-          "on": null
-        }
-      }
-    },
-    {
-      "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "TNY-360 V2 – An ESP32-S3 quadruped robot with 200Hz closed-loop control and modified MG996R servos - CNX Software",
-        "articleDate": "2026-12-02",
-        "specs": [
-          "360V",
-          "200Hz",
-          "240MHz",
-          "8MB",
-          "16MB",
-          "10cm",
-          "3MP",
-          "3W",
-          "6.7V",
-          "5V",
-          "3.3V",
-          "11.1V"
-        ],
-        "features": [
-          "触控交互",
-          "无线连接"
-        ],
-        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
-      }
-    },
-    {
-      "url": "https://www.switch-science.com/products/10975",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
-        "articleDate": null,
-        "specs": [
-          "400g",
-          "5V",
-          "5.5x2.5mm",
-          "1.89kg",
-          "40°C",
-          "150mm",
-          "2mm",
-          "10mm",
-          "16mm"
-        ],
-        "features": [
-          "差动控制"
-        ],
-        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
-        "model": "Amazing Hand - オープンソースロボットハンド(左手)",
-        "sku": "10975",
-        "supplierSku": "SEEED-100062181",
-        "availability": "out-of-stock",
-        "reportedPrices": [
-          {
-            "value": 20302,
-            "currency": "JPY",
-            "basis": "日本店标价（缺货）",
-            "variant": "左手"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.switch-science.com/products/10976",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
-        "articleDate": null,
-        "specs": [
-          "400g",
-          "5V",
-          "5.5x2.5mm",
-          "1.89kg",
-          "40°C",
-          "150mm",
-          "2mm",
-          "10mm",
-          "16mm"
-        ],
-        "features": [
-          "差动控制"
-        ],
-        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
-        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
-        "sku": "10976",
-        "supplierSku": "SEEED-100063642",
-        "availability": "out-of-stock",
-        "reportedPrices": [
-          {
-            "value": 20302,
-            "currency": "JPY",
-            "basis": "日本店标价（缺货）",
-            "variant": "右手"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "unexpected-page"
-    },
-    {
-      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
-        "articleDate": "2026-12-15",
-        "specs": [
-          "7.9mm",
-          "24GHz",
-          "10分钟"
-        ],
-        "features": [
-          "无线连接"
-        ],
-        "image": null,
-        "reportedPrices": [
-          {
-            "value": 179,
-            "currency": "CNY",
-            "basis": "定价"
-          }
-        ],
-        "eventHint": {
-          "type": "媒体报道开售",
-          "on": "2026-12-15"
-        }
-      }
-    },
-    {
-      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
-        "articleDate": "2026-12-14",
-        "specs": [
-          "200W",
-          "245W",
-          "120.8x76.5x66mm",
-          "80cm",
-          "120cm",
-          "140W",
-          "65W",
-          "22.5W",
-          "195W",
-          "90W",
-          "72hours",
-          "12°C"
-        ],
-        "features": [],
-        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
-        "reportedPrices": [
-          {
-            "value": 699,
-            "currency": "CNY",
-            "basis": "媒体报道大陆标价"
-          }
-        ]
-      }
-    },
-    {
-      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
-      "day": "2026-12-24",
-      "attempts": 1,
-      "status": "ok",
-      "native": {
-        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
-        "articleDate": "2026-12-11",
-        "features": [
-          "地形感知",
-          "仿生操作"
-        ],
-        "specs": [],
-        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
-        "eventHint": {
-          "type": "厂商展示升级款",
-          "on": "2026-12-10"
-        }
-      }
     }
   ],
   "worklist": [
     {
-      "hour": 3,
-      "family": "智能感知",
-      "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
-      "url": "https://www.dfrobot.com.cn/goods-4346.html",
-      "listedCNY": 169,
-      "stock": true,
-      "sku": "SEN0670",
-      "paired": "https://www.dfrobot.com/product-3135.html",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
       "hour": 4,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-24T08:38:40.604Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 5,
-      "family": "智能收音",
-      "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
-      "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
-      "listedCNY": 1199,
-      "stock": true,
-      "checkedAt": "2026-12-24T06:13:34.794Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 6,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -8532,99 +6860,17 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 7,
+      "hour": 5,
       "family": "移动机器人",
-      "title": "WAVE ROVER",
-      "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
-      "listedCNY": 494.9,
+      "title": "UGV Beast PT Jetson Orin ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-ROS2-Kit.htm",
+      "listedCNY": 7192.21,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 8,
-      "family": "智能感知",
-      "title": "OAK-D-S2",
-      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
-      "listedCNY": 2810,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 9,
-      "family": "机器人套件",
-      "title": "WAVEGO",
-      "url": "https://www.waveshare.net/shop/WAVEGO.htm",
-      "listedCNY": 1530.15,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 10,
-      "family": "边缘推理",
-      "title": "RDK S100P",
-      "url": "https://www.waveshare.net/shop/RDK-S100P.htm",
-      "listedCNY": 6299,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 11,
-      "family": "机械臂与抓取",
-      "title": "RDK X5 8GB Roarm-M3 Kit 套餐",
-      "url": "https://www.waveshare.net/shop/RDK-X5-8GB-Roarm-M3-Kit.htm",
-      "listedCNY": 2746.19,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 12,
-      "family": "机器人",
-      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
-      "reportDate": "2026-12-19",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 13,
-      "family": "运动与辅助",
-      "title": "Gabit launches new health and fitness wearable, Gabit Band",
-      "url": "https://yourstory.com/2026/12/gabit-launches-new-health-and-fitness-wearable-gabit-band",
-      "reportDate": "2026-12-23",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 14,
-      "family": "智能感知",
-      "title": "RoboSense Launches Safety Airy, the World's First 3D Safety LiDAR Certified by TÜV Rheinland",
-      "url": "https://www.prnewswire.com/news-releases/robosense-launches-safety-airy-the-worlds-first-3d-safety-lidar-certified-by-tuv-rheinland-302974308.html",
-      "reportDate": "2026-12-23",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 15,
-      "family": "智能家居",
-      "title": "小米智能屏显开关 2 · 双开四键",
-      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
-      "reportDate": "2026-12-15",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 16,
-      "family": "移动机器人",
-      "title": "UGV Beast PT Jetson Orin AI Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-AI-Kit.htm",
-      "listedCNY": 5262.1,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 17,
+      "hour": 6,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
@@ -8634,17 +6880,17 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 18,
+      "hour": 7,
       "family": "机器人套件",
-      "title": "JetBot ROS AI Kit套餐 B",
-      "url": "https://www.waveshare.net/shop/JetBot-ROS-AI-Kit.htm",
-      "listedCNY": 4841,
+      "title": "JetBot AI Kit套餐 B",
+      "url": "https://www.waveshare.net/shop/JetBot-AI-Kit.htm",
+      "listedCNY": 3911,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 19,
+      "hour": 8,
       "family": "边缘推理",
       "title": "Jetson AGX Orin 64GB Developer Kit",
       "url": "https://www.waveshare.net/shop/Jetson-AGX-Orin-64GB-Developer-Kit.htm",
@@ -8654,7 +6900,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 20,
+      "hour": 9,
       "family": "机械臂与抓取",
       "title": "RoArm-M1",
       "url": "https://www.waveshare.net/shop/RoArm-M1.htm",
@@ -8664,7 +6910,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 21,
+      "hour": 10,
       "family": "机器人",
       "title": "HEBI Robotics launches modular actuators for underwater robots",
       "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
@@ -8672,7 +6918,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 22,
+      "hour": 11,
       "family": "运动与辅助",
       "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指，定制沙漠金配色",
       "url": "https://www.ithome.com/1/043/337.htm",
@@ -8680,7 +6926,23 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 23,
+      "hour": 12,
+      "family": "智能感知",
+      "title": "RoboSense Launches Safety Airy, the World's First 3D Safety LiDAR Certified by TÜV Rheinland",
+      "url": "https://www.prnewswire.com/news-releases/robosense-launches-safety-airy-the-worlds-first-3d-safety-lidar-certified-by-tuv-rheinland-302974308.html",
+      "reportDate": "2026-12-23",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 13,
+      "family": "智能家居",
+      "title": "小米智能屏显开关 2 · 双开四键",
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "reportDate": "2026-12-15",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 14,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
@@ -8690,17 +6952,27 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 0,
-      "family": "机器人套件",
-      "title": "JetRacer AI Kit套餐 B",
-      "url": "https://www.waveshare.net/shop/JetRacer-AI-Kit.htm",
-      "listedCNY": 4780,
+      "hour": 15,
+      "family": "智能感知",
+      "title": "OAK-D-Lite",
+      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+      "listedCNY": 2290,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 1,
+      "hour": 16,
+      "family": "机器人套件",
+      "title": "JetRacer Pro AI Kit套餐 B",
+      "url": "https://www.waveshare.net/shop/JetRacer-Pro-AI-Kit.htm",
+      "listedCNY": 5104,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 17,
       "family": "边缘推理",
       "title": "Jetson Orin Nano Developer Kit",
       "url": "https://www.waveshare.net/shop/Jetson-Orin-Nano-Developer-Kit.htm",
@@ -8710,17 +6982,17 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 2,
+      "hour": 18,
       "family": "机械臂与抓取",
-      "title": "RoArm-M2-GA",
-      "url": "https://www.waveshare.net/shop/RoArm-M2-GA.htm",
-      "listedCNY": 1098.88,
+      "title": "RoArm-M2-Pro",
+      "url": "https://www.waveshare.net/shop/RoArm-M2-Pro.htm",
+      "listedCNY": 1696.8,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 3,
+      "hour": 19,
       "family": "机器人",
       "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
       "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
@@ -8728,47 +7000,55 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 4,
+      "hour": 20,
+      "family": "运动与辅助",
+      "title": "Gabit launches new health and fitness wearable, Gabit Band",
+      "url": "https://yourstory.com/2026/12/gabit-launches-new-health-and-fitness-wearable-gabit-band",
+      "reportDate": "2026-12-23",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 21,
       "family": "移动机器人",
-      "title": "UGV Rover PT PI5 ROS2 Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-PI5-ROS2-Kit.htm",
-      "listedCNY": 5323.71,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 5,
-      "family": "机器人套件",
-      "title": "PiRacer Pro PI4B 3GB AI Kit",
-      "url": "https://www.waveshare.net/shop/PiRacer-Pro-PI4B-3GB-AI-Kit.htm",
-      "listedCNY": 1896.78,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 6,
-      "family": "边缘推理",
-      "title": "Raspberry Pi AI HAT+ (26T)",
-      "url": "https://www.waveshare.net/shop/Raspberry-Pi-AI-HAT-Plus-26TOPS.htm",
-      "listedCNY": 1006,
+      "title": "UGV Rover PT Jetson Orin AI Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-AI-Kit.htm",
+      "listedCNY": 5090.4,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 7,
-      "family": "机械臂与抓取",
-      "title": "RoArm-M3-Pro",
-      "url": "https://www.waveshare.net/shop/RoArm-M3-Pro.htm",
-      "listedCNY": 1959.4,
+      "hour": 22,
+      "family": "机器人套件",
+      "title": "PI4B-4GB WAVEGO KIT",
+      "url": "https://www.waveshare.net/shop/PI4B-4GB-WAVEGO-KIT.htm",
+      "listedCNY": 2514.9,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 8,
+      "hour": 23,
+      "family": "边缘推理",
+      "title": "Raspberry Pi AI HAT+ (13T)",
+      "url": "https://www.waveshare.net/shop/Raspberry-Pi-AI-HAT-Plus-13TOPS.htm",
+      "listedCNY": 638,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 0,
+      "family": "机械臂与抓取",
+      "title": "RoArm-M3-S-AI-Kit",
+      "url": "https://www.waveshare.net/shop/RoArm-M3-S-AI-Kit.htm",
+      "listedCNY": 2868.4,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 1,
       "family": "机器人",
       "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
       "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
@@ -8776,7 +7056,37 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 9,
+      "hour": 2,
+      "family": "移动机器人",
+      "title": "WAVE ROVER",
+      "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
+      "listedCNY": 494.9,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 3,
+      "family": "机器人套件",
+      "title": "PiRacer AI Kit套餐",
+      "url": "https://www.waveshare.net/shop/PiRacer-AI-Kit.htm",
+      "listedCNY": 1988.69,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 4,
+      "family": "边缘推理",
+      "title": "RDK S100P",
+      "url": "https://www.waveshare.net/shop/RDK-S100P.htm",
+      "listedCNY": 6299,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 5,
       "family": "机械臂与抓取",
       "title": "Robot Arm for Pi",
       "url": "https://www.waveshare.net/shop/Robot-Arm-for-Pi.htm",
@@ -8786,7 +7096,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 10,
+      "hour": 6,
       "family": "机器人",
       "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
       "url": "https://www.ifanr.com/1703310",
@@ -8794,17 +7104,17 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 11,
+      "hour": 7,
       "family": "机械臂与抓取",
-      "title": "SO-ARM100 No-3DP Jetson Orin Nano Kit",
-      "url": "https://www.waveshare.net/shop/SO-ARM100-No-3DP-Jetson-Orin-Nano-Kit.htm",
-      "listedCNY": 5790.33,
+      "title": "SO-ARM100 Jetson Orin Nano Kit",
+      "url": "https://www.waveshare.net/shop/SO-ARM100-Jetson-Orin-Nano-Kit.htm",
+      "listedCNY": 6321.59,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 12,
+      "hour": 8,
       "family": "机器人",
       "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
       "url": "https://www.ithome.com/1/043/078.htm",
@@ -8812,17 +7122,17 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 13,
+      "hour": 9,
       "family": "机械臂与抓取",
-      "title": "SO-ARM101 No-3DP Jetson Orin Nano Kit (SE)",
-      "url": "https://www.waveshare.net/shop/SO-ARM101-No-3DP-Jetson-Orin-Nano-Kit-SE.htm",
-      "listedCNY": 5574.19,
+      "title": "SO-ARM101 Jetson Orin Nano Kit (SE)",
+      "url": "https://www.waveshare.net/shop/SO-ARM101-Jetson-Orin-Nano-Kit-SE.htm",
+      "listedCNY": 6069.09,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 14,
+      "hour": 10,
       "family": "机器人",
       "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
       "url": "https://www.ithome.com/1/044/638.htm",
@@ -8830,7 +7140,17 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 15,
+      "hour": 11,
+      "family": "机械臂与抓取",
+      "title": "RDK X5 4GB Roarm-M3 Kit 套餐",
+      "url": "https://www.waveshare.net/shop/RDK-X5-4GB-Roarm-M3-Kit.htm",
+      "listedCNY": 2342.19,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 12,
       "family": "机器人",
       "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
       "url": "https://www.ithome.com/1/044/790.htm",
@@ -8838,7 +7158,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 16,
+      "hour": 13,
       "family": "机器人",
       "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
       "url": "https://www.ithome.com/1/045/391.htm",
@@ -8846,7 +7166,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 17,
+      "hour": 14,
       "family": "机器人",
       "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
       "url": "https://www.ithome.com/1/045/802.htm",
@@ -8854,7 +7174,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 18,
+      "hour": 15,
       "family": "机器人",
       "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
       "url": "https://www.ithome.com/1/046/094.htm",
@@ -8862,7 +7182,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 19,
+      "hour": 16,
       "family": "机器人",
       "title": "韩国“超级人形机器人”亮相：身高 2.9 米、重达 2 吨，双臂可举起 600 公斤重物",
       "url": "https://www.ithome.com/1/046/913.htm",
@@ -8870,7 +7190,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 20,
+      "hour": 17,
       "family": "机器人",
       "title": "PUDU D9 升级款",
       "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
@@ -8878,7 +7198,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 21,
+      "hour": 18,
       "family": "机器人",
       "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
       "url": "https://www.qbitai.com/2026/12/518852.html",
@@ -8886,15 +7206,15 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 22,
+      "hour": 19,
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-19",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 23,
+      "hour": 20,
       "family": "机器人",
       "title": "400台人形机器人同步迭代！Figure发布全球最大强化学习设施",
       "url": "https://news.mydrivers.com/1/1175/1175678.htm",
@@ -8902,11 +7222,19 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 0,
+      "hour": 21,
       "family": "机器人",
       "title": "韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物",
       "url": "https://news.mydrivers.com/1/1175/1175801.htm",
       "reportDate": "2026-12-24",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 22,
+      "family": "机器人",
+      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     }
   ],
