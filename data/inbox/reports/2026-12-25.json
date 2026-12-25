@@ -11,7 +11,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 24,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -26,9 +26,9 @@
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
-      "visible": 0,
-      "pendingRelease": 13,
-      "openTopics": 0,
+      "visible": 13,
+      "pendingRelease": 0,
+      "openTopics": 18,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 0,
@@ -43,9 +43,9 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 10,
-      "openTopics": 0,
+      "visible": 10,
+      "pendingRelease": 0,
+      "openTopics": 40,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 0,
@@ -62,7 +62,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 1,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -77,9 +77,9 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 10,
-      "openTopics": 0,
+      "visible": 10,
+      "pendingRelease": 0,
+      "openTopics": 2,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 0,
@@ -101,7 +101,7 @@
       "failed": [],
       "untested": []
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-25T06:41:18.734Z",
     "eligibleIds": [],
     "skipped": [],
     "stalledIds": [
@@ -113,14 +113,14 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-25T09:00:00+08:00",
+    "nextCheck": "2026-12-25T21:00:00+08:00",
     "threshold": 10,
-    "pending": 46,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
-      "used": 0,
+      "used": 1,
       "limit": 2,
-      "left": 2
+      "left": 1
     },
     "targetDay": "2026-12-25"
   },
@@ -583,16 +583,27 @@
     "admitted": 10,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 90,
+  "selectedIds": 61,
+  "assignedDistinct": 61,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 61,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 24,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "classic-burr-hook-1955",
     "classic-dee-trough-1805",
@@ -628,8 +639,7 @@
     "startup-ti5-robot-joint-lines-20261208",
     "startup-westwell-sohar-fleet-20261208"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "classic-burr-hook-1955",
     "classic-dee-trough-1805",
     "classic-fisher-ink-1968",
@@ -664,6 +674,7 @@
     "startup-ti5-robot-joint-lines-20261208",
     "startup-westwell-sohar-fleet-20261208"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
