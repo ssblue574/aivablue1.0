@@ -1,11 +1,11 @@
 {
   "day": "2026-12-26",
-  "searched": 91,
-  "examined": 1,
-  "apiCalls": 3,
-  "readme": 1,
+  "searched": 0,
+  "examined": 0,
+  "apiCalls": 2,
+  "readme": 0,
   "refused": 0,
-  "status": "http-403",
+  "status": "unavailable",
   "candidates": [
     {
       "project": "leofrichudde/DevNest",
@@ -1566,15 +1566,13 @@
   "searches": [
     {
       "date": "created",
-      "term": "\"live demo\" in:readme",
-      "returned": 60,
-      "eligible": 57
+      "term": "\"scripted\" \"tour\" in:readme",
+      "unavailable": true
     },
     {
       "date": "created",
-      "term": "\"interactive example\" in:readme",
-      "returned": 31,
-      "eligible": 31
+      "term": "\"self-contained demo\" in:readme",
+      "unavailable": true
     }
   ],
   "releases": 0,
