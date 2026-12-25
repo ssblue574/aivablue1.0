@@ -2,41 +2,41 @@
   "schema": 1,
   "day": "2026-12-25",
   "counts": {
-    "raw": 249,
-    "groups": 218,
-    "merged": 31,
-    "firstSeen": 11,
-    "reportToday": 2,
+    "raw": 253,
+    "groups": 221,
+    "merged": 32,
+    "firstSeen": 14,
+    "reportToday": 4,
     "catalogueToday": 0,
-    "samePage": 3,
-    "withFields": 3,
-    "namedSpecPages": 7,
-    "withNamedFields": 3,
+    "samePage": 5,
+    "withFields": 5,
+    "namedSpecPages": 9,
+    "withNamedFields": 5,
     "verify": 8,
-    "other": 15,
+    "other": 17,
     "undated": 3,
-    "index": 81,
+    "index": 82,
     "older": 79,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 64,
+    "targets": 66,
     "issued": 8,
-    "pending": 24,
+    "pending": 18,
     "restricted": 0,
-    "pages": 40,
-    "readable": 32,
-    "nativePrice": 7,
+    "pages": 48,
+    "readable": 38,
+    "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 20,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 26,
+    "imageChecked": 11,
+    "imageHeaders": 11,
     "salesReview": 0,
-    "nativeFeatures": 13,
-    "nativeSpecs": 12,
+    "nativeFeatures": 17,
+    "nativeSpecs": 16,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 47
+    "researchLeads": 48
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -405,41 +405,41 @@
     {
       "day": "2026-12-25",
       "counts": {
-        "raw": 249,
-        "groups": 218,
-        "merged": 31,
-        "firstSeen": 11,
-        "reportToday": 2,
+        "raw": 253,
+        "groups": 221,
+        "merged": 32,
+        "firstSeen": 14,
+        "reportToday": 4,
         "catalogueToday": 0,
-        "samePage": 3,
-        "withFields": 3,
-        "namedSpecPages": 7,
-        "withNamedFields": 3,
+        "samePage": 5,
+        "withFields": 5,
+        "namedSpecPages": 9,
+        "withNamedFields": 5,
         "verify": 8,
-        "other": 15,
+        "other": 17,
         "undated": 3,
-        "index": 81,
+        "index": 82,
         "older": 79,
         "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 64,
+        "targets": 66,
         "issued": 8,
-        "pending": 24,
+        "pending": 18,
         "restricted": 0,
-        "pages": 40,
-        "readable": 32,
-        "nativePrice": 7,
+        "pages": 48,
+        "readable": 38,
+        "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 20,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 26,
+        "imageChecked": 11,
+        "imageHeaders": 11,
         "salesReview": 0,
-        "nativeFeatures": 13,
-        "nativeSpecs": 12,
+        "nativeFeatures": 17,
+        "nativeSpecs": 16,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 47
+        "researchLeads": 48
       },
       "usage": {
         "firecrawl": 0,
@@ -692,6 +692,35 @@
       "unverifiedPrices": []
     },
     {
+      "id": "1c60eef90fb097918f83",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "フィジカルAI時代のプログラミング教材ロボット「ビュートローバー3」を発売 ― 大阪工業大学と共同研究",
+          "url": "https://prtimes.jp/main/html/rd/p/000000117.000038478.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-25",
+          "event": "sale"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000117.000038478.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-25",
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "3ed1a835c331a4296888",
       "model": null,
       "firstSeen": "2026-12-25",
@@ -736,6 +765,36 @@
       "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-24",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e9ffc602fe32d3815a20",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "机器狗不用加装机械臂：一条前腿搞定 10 项双臂操作任务，还能直接部署宇树 Go2 真机",
+          "url": "https://www.ithome.com/1/047/428.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-25",
+          "event": "reference",
+          "originalReportDate": "2026-12-25"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/047/428.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-25",
       "headlineCNY": [],
       "eventHints": [
         "reference"
@@ -1420,6 +1479,33 @@
           "index": true,
           "firstSeen": "2026-12-25",
           "reportDate": "2026-12-23",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "b6d2d5675a56366ebb3a",
+      "model": null,
+      "firstSeen": "2026-12-25",
+      "links": [
+        {
+          "title": "走出屏幕的物理AI 好哒AI发布全新智能硬件矩阵 - 驱动之家",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5xYnZKODN2Wnc5OE9EV0FjeU10QWRPVm9XbVRDRW5LSVhCbVV1WTJGSm1NTm0zM2laN2p0Z0RiTnRGUWJmV1ZVS2k1UzN4LW14aG5ZT004VVQ?oc=5",
+          "source": "中国硬件与软件发布会",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-25",
           "event": "announcement"
         }
       ],
@@ -2139,6 +2225,15 @@
           "index": true,
           "firstSeen": "2026-12-25",
           "reportDate": "2026-12-24",
+          "event": "announcement"
+        },
+        {
+          "title": "童年玩伴照进现实！元点机器人正式发布会成长的收藏级陪伴机器人WALL·E 瓦力，迪士尼官方IP 独家授权 - 机器人大讲堂",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4wZTVKRm5VX21tbC1tLXZEbVJUcUxra1AtWjlwRjUwcmtRT2lRTmtGNVZYa0RzMVZ0bmtVdmZqb1hKdmRHbUlyNkY3dlhodw?oc=5",
+          "source": "大陆在售学习与无障碍产品",
+          "index": true,
+          "firstSeen": "2026-12-25",
+          "reportDate": "2026-12-23",
           "event": "announcement"
         },
         {
@@ -4734,7 +4829,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -5592,7 +5688,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -5650,7 +5756,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "articleDate": "2026-12-14",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-11"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -5694,7 +5810,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -5734,7 +5851,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -6952,6 +7070,30 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000117.000038478.html",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/047/428.htm",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器狗不用加装机械臂:一条前腿搞定 10 项双臂操作任务,还能直接部署宇树 Go2 真机 - IT之家",
+        "articleDate": "2026-12-25",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d136acaa-940d-4f14-b08e-846d94140e42.png"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 279598
+      }
+    },
+    {
       "url": "https://news.mydrivers.com/1/1175/1175581.htm",
       "day": "2026-12-25",
       "attempts": 1,
@@ -7709,6 +7851,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "对 21 世纪一无所知,复古 AI 聊天机器人 ChatY2K 亮相 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/eb893f6f-b708-44ef-9472-2c92a0c57c05.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2026-12-25",
       "attempts": 1,
@@ -7821,6 +7976,12 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
       "url": "https://news.mydrivers.com/1/1173/1173752.htm",
       "day": "2026-12-25",
       "attempts": 1,
@@ -7917,6 +8078,244 @@
         "mime": "image/webp",
         "bytes": 13164
       }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2026-12-25"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-25"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 38736
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "currency": "USD",
+        "value": 44,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
+        "observedOn": "2026-12-25"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-11"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 44,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-25"
+        },
+        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
+        "features": [
+          "人脸识别",
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "16MB",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "200mAh",
+          "54.0x54.0x16.5mm",
+          "54.0g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "LCD Screen",
+            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
+          },
+          {
+            "label": "6-Axis IMU",
+            "value": "BMI270"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "16-bit I2S amplifier chip AW88298@1W"
+          },
+          {
+            "label": "Product Size",
+            "value": "54.0 x 54.0 x 16.5mm"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
+        "articleDate": "2026-12-05",
+        "specs": [
+          "16MB",
+          "32MB",
+          "2.4GHz",
+          "1W",
+          "400MHz",
+          "40MHz",
+          "5V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "8MB"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
+      "day": "2026-12-25",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "4.5Hz",
+          "400MHz",
+          "32MB",
+          "2.4GHz",
+          "1.25mm",
+          "28.8V",
+          "4g",
+          "8g",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V"
+        ],
+        "features": [
+          "触控交互",
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
+      }
     }
   ],
   "worklist": [
@@ -7938,7 +8337,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
-      "checkedAt": "2026-12-24T21:38:35.530Z",
+      "checkedAt": "2026-12-25T09:04:34.131Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -7948,37 +8347,37 @@
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
-      "checkedAt": "2026-12-24T22:43:27.204Z",
+      "checkedAt": "2026-12-25T09:04:38.974Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
       "hour": 7,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 8,
       "family": "语音交互",
-      "title": "ESP32-P4-WIFI6-DB",
-      "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
-      "listedCNY": 146.45,
+      "title": "ESP32-P4-WIFI6-DB-POE-ETH",
+      "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
+      "listedCNY": 151.5,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 9,
+      "hour": 8,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-ROS2-Kit.htm",
       "listedCNY": 7192.21,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 9,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -8045,12 +8444,12 @@
     },
     {
       "hour": 17,
-      "family": "智能感知",
-      "title": "OAK-D-Lite",
-      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
-      "listedCNY": 2290,
+      "family": "语音交互",
+      "title": "ESP32-P4-WIFI6-DB",
+      "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
+      "listedCNY": 146.45,
       "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "listing": "https://www.waveshare.net/left_column/new.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -8065,6 +8464,16 @@
     },
     {
       "hour": 19,
+      "family": "智能感知",
+      "title": "OAK-D-Lite",
+      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+      "listedCNY": 2290,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 20,
       "family": "机器人套件",
       "title": "JetRacer Pro AI Kit套餐 B",
       "url": "https://www.waveshare.net/shop/JetRacer-Pro-AI-Kit.htm",
@@ -8074,7 +8483,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 20,
+      "hour": 21,
       "family": "边缘推理",
       "title": "Jetson Orin Nano Developer Kit",
       "url": "https://www.waveshare.net/shop/Jetson-Orin-Nano-Developer-Kit.htm",
@@ -8084,7 +8493,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 21,
+      "hour": 22,
       "family": "机械臂与抓取",
       "title": "RoArm-M2-Pro",
       "url": "https://www.waveshare.net/shop/RoArm-M2-Pro.htm",
@@ -8094,7 +8503,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 22,
+      "hour": 23,
       "family": "机器人",
       "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
       "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
@@ -8102,7 +8511,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 23,
+      "hour": 0,
       "family": "运动与辅助",
       "title": "Gabit launches new health and fitness wearable, Gabit Band",
       "url": "https://yourstory.com/2026/12/gabit-launches-new-health-and-fitness-wearable-gabit-band",
@@ -8110,7 +8519,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 0,
+      "hour": 1,
       "family": "移动机器人",
       "title": "UGV Rover PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-AI-Kit.htm",
@@ -8120,7 +8529,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 1,
+      "hour": 2,
       "family": "机器人套件",
       "title": "PI4B-4GB WAVEGO KIT",
       "url": "https://www.waveshare.net/shop/PI4B-4GB-WAVEGO-KIT.htm",
@@ -8130,7 +8539,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 2,
+      "hour": 3,
       "family": "边缘推理",
       "title": "Raspberry Pi AI HAT+ (13T)",
       "url": "https://www.waveshare.net/shop/Raspberry-Pi-AI-HAT-Plus-13TOPS.htm",
@@ -8140,7 +8549,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 3,
+      "hour": 4,
       "family": "机械臂与抓取",
       "title": "RoArm-M3-S-AI-Kit",
       "url": "https://www.waveshare.net/shop/RoArm-M3-S-AI-Kit.htm",
@@ -8150,7 +8559,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 4,
+      "hour": 5,
       "family": "机器人",
       "title": "AGIBOT and Chimelong Launch Daily Parade With a 101-Robot Finale",
       "url": "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
@@ -8158,7 +8567,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 5,
+      "hour": 6,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
@@ -8168,7 +8577,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 6,
+      "hour": 7,
       "family": "机器人套件",
       "title": "PiRacer AI Kit套餐",
       "url": "https://www.waveshare.net/shop/PiRacer-AI-Kit.htm",
@@ -8178,7 +8587,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 7,
+      "hour": 8,
       "family": "边缘推理",
       "title": "RDK S100P",
       "url": "https://www.waveshare.net/shop/RDK-S100P.htm",
@@ -8188,7 +8597,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 8,
+      "hour": 9,
       "family": "机械臂与抓取",
       "title": "Robot Arm for Pi",
       "url": "https://www.waveshare.net/shop/Robot-Arm-for-Pi.htm",
@@ -8198,7 +8607,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 9,
+      "hour": 10,
       "family": "机器人",
       "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
       "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
@@ -8206,7 +8615,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 10,
+      "hour": 11,
       "family": "机械臂与抓取",
       "title": "SO-ARM100 Jetson Orin Nano Kit",
       "url": "https://www.waveshare.net/shop/SO-ARM100-Jetson-Orin-Nano-Kit.htm",
@@ -8216,7 +8625,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 11,
+      "hour": 12,
       "family": "机器人",
       "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
       "url": "https://www.ifanr.com/1703310",
@@ -8224,7 +8633,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 12,
+      "hour": 13,
       "family": "机械臂与抓取",
       "title": "SO-ARM101 Jetson Orin Nano Kit (SE)",
       "url": "https://www.waveshare.net/shop/SO-ARM101-Jetson-Orin-Nano-Kit-SE.htm",
@@ -8234,7 +8643,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 13,
+      "hour": 14,
       "family": "机器人",
       "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
       "url": "https://www.ithome.com/1/043/078.htm",
@@ -8242,7 +8651,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 14,
+      "hour": 15,
       "family": "机械臂与抓取",
       "title": "RDK X5 4GB Roarm-M3 Kit 套餐",
       "url": "https://www.waveshare.net/shop/RDK-X5-4GB-Roarm-M3-Kit.htm",
@@ -8252,7 +8661,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 15,
+      "hour": 16,
       "family": "机器人",
       "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
       "url": "https://www.ithome.com/1/044/638.htm",
@@ -8260,7 +8669,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 16,
+      "hour": 17,
       "family": "机器人",
       "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
       "url": "https://www.ithome.com/1/044/790.htm",
@@ -8268,7 +8677,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 17,
+      "hour": 18,
       "family": "机器人",
       "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
       "url": "https://www.ithome.com/1/045/391.htm",
@@ -8276,7 +8685,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 18,
+      "hour": 19,
       "family": "机器人",
       "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
       "url": "https://www.ithome.com/1/045/802.htm",
@@ -8284,7 +8693,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 19,
+      "hour": 20,
       "family": "机器人",
       "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
       "url": "https://www.ithome.com/1/046/094.htm",
@@ -8292,7 +8701,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 20,
+      "hour": 21,
       "family": "机器人",
       "title": "韩国“超级人形机器人”亮相：身高 2.9 米、重达 2 吨，双臂可举起 600 公斤重物",
       "url": "https://www.ithome.com/1/046/913.htm",
@@ -8300,7 +8709,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 21,
+      "hour": 22,
       "family": "机器人",
       "title": "PUDU D9 升级款",
       "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
@@ -8308,7 +8717,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 22,
+      "hour": 23,
       "family": "机器人",
       "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
       "url": "https://www.qbitai.com/2026/12/518852.html",
@@ -8316,7 +8725,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 23,
+      "hour": 0,
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
@@ -8324,7 +8733,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 0,
+      "hour": 1,
       "family": "机器人",
       "title": "400台人形机器人同步迭代！Figure发布全球最大强化学习设施",
       "url": "https://news.mydrivers.com/1/1175/1175678.htm",
@@ -8332,7 +8741,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 1,
+      "hour": 2,
       "family": "机器人",
       "title": "韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物",
       "url": "https://news.mydrivers.com/1/1175/1175801.htm",
@@ -8340,7 +8749,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 2,
+      "hour": 3,
       "family": "机器人",
       "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
       "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
