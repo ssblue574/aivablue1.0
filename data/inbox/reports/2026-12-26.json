@@ -73,17 +73,17 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 8,
+      "pendingRelease": 10,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 2,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     }
@@ -92,8 +92,7 @@
     "product",
     "intel",
     "startup",
-    "flash",
-    "classic"
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -118,8 +117,8 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 8,
-    "needed": 2,
+    "pending": 10,
+    "needed": 0,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -127,8 +126,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 8,
-  "totalAdmitted": 8,
+  "uniqueAdmitted": 10,
+  "totalAdmitted": 10,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -151,7 +150,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 8,
+      "admitted": 10,
       "waiting": 0,
       "reference": 10
     }
@@ -518,22 +517,26 @@
   "plannedExplicitA": null,
   "admittedIds": [
     "classic-avon-traveller-18641208",
+    "classic-chicago-fold-1942",
     "classic-filisur-crane-1902",
     "classic-liberty-bars-1986",
     "classic-naniwa-retrofit-1931",
     "classic-ohio-strip-19630702",
     "classic-painter-skirt-1892",
+    "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
     "classic-avon-traveller-18641208",
+    "classic-chicago-fold-1942",
     "classic-filisur-crane-1902",
     "classic-liberty-bars-1986",
     "classic-naniwa-retrofit-1931",
     "classic-ohio-strip-19630702",
     "classic-painter-skirt-1892",
+    "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226"
   ],
