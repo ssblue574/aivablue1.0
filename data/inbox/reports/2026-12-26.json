@@ -80,8 +80,8 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -101,10 +101,14 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "classic-jiande-roof-19600422"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "classic-jiande-roof-19600422"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-wii-pointer-20061202",
