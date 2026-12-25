@@ -73,16 +73,16 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -118,8 +118,8 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 1,
+    "needed": 9,
     "budget": {
       "used": 0,
       "limit": 2,
@@ -127,8 +127,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 0,
-  "totalAdmitted": 0,
+  "uniqueAdmitted": 1,
+  "totalAdmitted": 1,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -151,7 +151,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 10
     }
@@ -516,9 +516,13 @@
   },
   "plannedInLibrary": null,
   "plannedExplicitA": null,
-  "admittedIds": [],
+  "admittedIds": [
+    "classic-avon-traveller-18641208"
+  ],
   "liveIds": [],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "classic-avon-traveller-18641208"
+  ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
