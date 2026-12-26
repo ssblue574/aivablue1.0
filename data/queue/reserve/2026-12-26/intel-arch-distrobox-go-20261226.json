@@ -1,0 +1,24 @@
+{
+  "id": "intel-arch-distrobox-go-20261226",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-26",
+  "source": "Arch Linux 软件包仓库",
+  "sourceUrl": "https://archlinux.org/packages/extra-testing/x86_64/distrobox/",
+  "verifiedSources": [
+    "https://archlinux.org/packages/extra-testing/x86_64/distrobox/",
+    "https://www.phoronix.com/news/Distrobox-2.0-Released",
+    "https://linuxiac.com/distrobox-2-0-is-here-completely-rewritten-in-go/",
+    "https://distrobox.it/"
+  ],
+  "title": "Arch Linux 测试仓库上架 Distrobox 2.0，跨发行版工具改用单个 Go 程序",
+  "lead": "北京时间12月26日凌晨，Arch Linux 完成 Distrobox 2.0.0-1 的打包和签名。新版保留旧容器的使用入口，并调整了 NVIDIA 显卡和 AMD ROCm 的接入方式。",
+  "content": "Arch Linux 的软件包记录显示，面向 x86_64 的 Distrobox 2.0.0-1 于协调世界时12月25日18时23分构建，两分钟后更新了仓库记录，换算成北京时间是26日凌晨2时25分。新版进入的是 Extra-Testing 测试仓库。该页面当时列出的常规 Extra 仓库版本仍为1.8.2.6-1，使用默认软件源的用户未必能同步收到更新。\n\nDistrobox 解决的是一台设备上要用多套 Linux 软件环境的问题。例如，开发者在运行 SteamOS 的掌机上想试用另一种发行版的编译工具，可以让 Podman 或 Docker 根据目标发行版的镜像创建容器，再从终端进入这个环境。工具链装在容器里，项目文件仍能放在原来的用户目录中。这样既能沿用主机上的编辑器，又可以让不同项目各自使用需要的依赖版本。\n\n这次更新改变了工具本身的组织方式。过去的版本由一组遵循 POSIX 规范的命令行脚本组成。2.0 改用 Go 重写，把创建、进入容器和按清单批量配置环境等操作集中到一个可执行文件里。容器的运行仍由底层引擎负责，单个程序并没有把其他发行版的镜像和运行环境一起装进去。\n\n据 Linuxiac 和 Phoronix 报道，新版保留了大部分命令行用法，原有容器可以继续使用。用户还可按容器逐个迁移到新的目录布局。新版改进了对 NVIDIA 显卡和 AMD ROCm 的支持，测试范围也包括虚拟机里的 NVIDIA 显卡。现有资料没有给出不同显卡和驱动组合下的统一性能增幅。\n\n项目文档提醒，容器和主机之间默认共享多项资源，包括用户主目录。对需要在不同软件环境里处理同一份文件的人，这能省去来回复制的步骤。需要严格隔离陌生程序的用户，则不能把这套默认配置当作安全沙箱。",
+  "insight": "升级前值得选一个现有项目做对照，检查旧脚本能否进入容器、读写同一份源码并调用主机显卡。三项都通过，才说明开发流程可以迁移。单看软件包大小或实现语言，无法判断编译和计算任务会快多少。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Steam_Deck_LCD.png/3840px-Steam_Deck_LCD.png",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Steam_Deck_LCD.png",
+  "imageCredit": "ChrisRebb / Wikimedia Commons，Valve Steam Deck LCD 资料照，展示 SteamOS 应用场景，非新版实测。裁切转码，CC BY 4.0，https://creativecommons.org/licenses/by/4.0/"
+}

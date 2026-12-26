@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 3,
       "stalled": 3,
       "visible": 6,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 16,
       "nextDayDrafts": 1,
       "reserveGap": 9,
-      "writeNow": 2,
+      "writeNow": 1,
       "met": false,
       "rehearsed": 1,
       "verifiedReserveGap": 9
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 5,
-      "verifiedReserveGap": 5
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -101,22 +101,21 @@
     "rehearsal": {
       "passed": [
         "classic-boston-shuttle-18510812",
+        "classic-gunma-cocoon-1872",
+        "classic-haloid-powder-1959",
         "classic-jiande-roof-19600422",
         "classic-potomac-terminal-18841206",
+        "classic-schenectady-filament-19130509",
         "classic-tarn-slide-20040528",
+        "classic-tiantan-rings-1889",
+        "classic-whampoa-upper-1912",
         "classic-yichang-caisson-20160918",
         "intel-rust-1101-function-optimization-20261224"
       ],
       "failed": [],
-      "untested": [
-        "classic-gunma-cocoon-1872",
-        "classic-haloid-powder-1959",
-        "classic-schenectady-filament-19130509",
-        "classic-tiantan-rings-1889",
-        "classic-whampoa-upper-1912"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-26T03:25:42.999Z",
+    "checkedAt": "2026-12-26T04:54:06.756Z",
     "eligibleIds": [
       "classic-boston-shuttle-18510812",
       "classic-gunma-cocoon-1872",
@@ -142,8 +141,8 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 7,
-    "needed": 3,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -151,8 +150,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 23,
-  "totalAdmitted": 19,
+  "uniqueAdmitted": 24,
+  "totalAdmitted": 20,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -170,7 +169,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 8,
+      "admitted": 9,
       "waiting": 0,
       "reference": 10
     },
@@ -329,7 +328,7 @@
     },
     "intel": {
       "today": {
-        "total": 8,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -346,6 +345,10 @@
         ],
         "topSources": [
           [
+            "archlinux.org",
+            1
+          ],
+          [
             "beehive.govt.nz",
             1
           ],
@@ -360,15 +363,11 @@
           [
             "esahubble.org",
             1
-          ],
-          [
-            "huggingface.co",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 104,
+        "total": 105,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -629,6 +628,7 @@
     "classic-sumatra-pressure-20041226",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
+    "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-hunyuan-computer-use-20261224",
     "intel-nea-wind-solar-additions-20261224",
@@ -662,6 +662,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-sumatra-pressure-20041226",
+    "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-nea-wind-solar-additions-20261224",
     "startup-marutope-one-ev-20261223",
