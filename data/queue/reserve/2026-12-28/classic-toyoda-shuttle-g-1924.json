@@ -1,0 +1,96 @@
+{
+  "id": "classic-toyoda-shuttle-g-1924",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "纬线用完不停机，断了一根线却要停，丰田织机怎么分工？",
+  "gist": "织机一边要少停，一边要及时停。丰田佐吉把补充纬线和发现断线交给两套机构。",
+  "source": "日本国立科学博物馆、日本机械学会、丰田产业技术纪念馆及日本文化厅",
+  "sourceUrl": "https://www.kahaku.go.jp/exhibitions/vm/past_parmanent/rikou/machines/toyotag.html",
+  "verifiedSources": [
+    "https://www.kahaku.go.jp/exhibitions/vm/past_parmanent/rikou/machines/toyotag.html",
+    "https://www.jsme.or.jp/kikaiisan/heritage_016_en.html",
+    "https://www.tcmit.org/english/learn/textile/weaving/",
+    "https://online.bunka.go.jp/heritages/detail/418082",
+    "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/020/087/yoran.pdf",
+    "https://www.toyota-industries.com/company/history/toyoda_sakichi/"
+  ],
+  "occurredAt": "1924",
+  "category": "纺织机械",
+  "risk": "自动换梭仍需预备装好纬线的梭子，断线后仍需处理。",
+  "gap": "年份取G型研制完成时间。实拍为刈谷历史博物馆内的后继G3型，对应第四章。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/KARIYA-city-Museum-of-History-1.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:KARIYA-city-Museum-of-History-1.jpg",
+  "imageCredit": "Evelyn-rose 摄，刈谷历史博物馆，Wikimedia Commons，CC0 1.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:KARIYA-city-Museum-of-History-1.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "日本 · 丰田佐吉 G 型自动织机",
+    "opening": "织到一半，梭子里的线用完了。隔壁机器上却是绷紧的经线突然断了。两边都缺线，为什么一台适合接着跑，另一台却得赶紧停下？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "一小管线决定一次停顿",
+        "body": "织布时，纵向排好的经线上下分开，梭子带着纬线从中穿过。梭子里装的是一管有限长的线。早期动力织机已经能靠机器反复投梭，可每用完一管纬线，还要停下来补充。机器跑得越快，同样一管线留给挡车工的时间就越短。",
+        "facts": [
+          {
+            "label": "纵向排列",
+            "value": "经线"
+          },
+          {
+            "label": "梭内携带",
+            "value": "纬线"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "连梭子一起换掉",
+        "body": "1924年，丰田佐吉完成了G型自动织机。它把补线这件事分到两个地方做。备用梭子可以事先装好纬线，机器运转中需要补充时，换梭机构直接把备好的梭子换上去。原本必须等机器停稳才能完成的准备工作，就移到了下一只梭子上，高速织造时也不用先减速。",
+        "facts": [
+          {
+            "label": "完成年份",
+            "value": "1924年"
+          },
+          {
+            "label": "补线方式",
+            "value": "不停机换梭"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "线断了就让布停在这里",
+        "body": "经线一断，新梭子带来的纬线再充足，也补不上纵向的缺口。如果机器继续投梭，一处断头会沿着布面不断延伸。G型另有自动停车装置，经线或纬线断裂时便让机器停下。挡车工仍要查找并处理断头，但不必等到检布时才发现已经织出一长段疵布。",
+        "facts": [
+          {
+            "label": "停车条件",
+            "value": "经线或纬线断裂"
+          },
+          {
+            "label": "目的",
+            "value": "限制疵布长度"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "布厚了，还要管住另一头",
+        "body": "刈谷历史博物馆里能看到后来的G3型。它加强了机架结构，还要解决经轴越织越细、放线松紧随之变化的问题。送经装置把经轴上纱卷直径的变化和经线张力一起纳入调节。今天的喷气织机可以用气流把纬线送过去，纵向的经线仍得以合适的张力送到织口。",
+        "facts": [
+          {
+            "label": "馆藏实物",
+            "value": "G3型"
+          },
+          {
+            "label": "送经调节依据",
+            "value": "卷径与经线张力"
+          }
+        ]
+      }
+    ]
+  }
+}
