@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -132,8 +132,8 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 1,
-    "needed": 9,
+    "pending": 2,
+    "needed": 8,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -141,7 +141,7 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 17,
+  "uniqueAdmitted": 18,
   "totalAdmitted": 16,
   "lines": {
     "科技": {
@@ -433,8 +433,9 @@
     },
     "startup": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {
+          "US": 1,
           "JP": 1
         },
         "subjectUnknown": 0,
@@ -443,10 +444,15 @@
           "JP": 1
         },
         "exposed": {
+          "US": 1,
           "JP": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "globenewswire.com",
+            1
+          ],
           [
             "kepple.co.jp",
             1
@@ -454,8 +460,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 85,
+        "total": 86,
         "subjects": {
+          "US": 24,
           "JP": 4,
           "DK": 1,
           "ES": 3,
@@ -465,7 +472,6 @@
           "CA": 3,
           "DE": 7,
           "CN": 8,
-          "US": 23,
           "IN": 2,
           "BR": 2,
           "KR": 9,
@@ -489,6 +495,7 @@
           "AE": 1
         },
         "exposed": {
+          "US": 24,
           "JP": 4,
           "DK": 1,
           "ES": 4,
@@ -498,7 +505,6 @@
           "CA": 3,
           "DE": 7,
           "CN": 8,
-          "US": 23,
           "IN": 2,
           "KR": 10,
           "BR": 2,
@@ -523,12 +529,12 @@
             4
           ],
           [
-            "prnewswire.co.uk",
+            "globenewswire.com",
             3
           ],
           [
-            "globenewswire.com",
-            2
+            "prnewswire.co.uk",
+            3
           ],
           [
             "mynewsdesk.com",
@@ -558,7 +564,7 @@
   },
   "startup": {
     "since": "2026-12-26",
-    "admitted": 1,
+    "admitted": 2,
     "target": 10
   },
   "candidateIdsToday": 74,
@@ -599,7 +605,8 @@
     "intel-rongpu-bridge-cable-support-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224",
-    "startup-marutope-one-ev-20261223"
+    "startup-marutope-one-ev-20261223",
+    "startup-robustai-carter-vitamin-shoppe-20261222"
   ],
   "liveIds": [
     "classic-avon-traveller-18641208",
@@ -620,7 +627,8 @@
     "intel-yaogan51-december-trio-20261224"
   ],
   "awaitingReleaseIds": [
-    "startup-marutope-one-ev-20261223"
+    "startup-marutope-one-ev-20261223",
+    "startup-robustai-carter-vitamin-shoppe-20261222"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
