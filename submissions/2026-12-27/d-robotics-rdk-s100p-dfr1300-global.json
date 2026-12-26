@@ -1,0 +1,168 @@
+{
+  "id": "d-robotics-rdk-s100p-dfr1300-global",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "全球",
+  "state": "在售",
+  "name": "地瓜机器人 RDK S100P 开发套件（DFR1300 美标版）",
+  "title": "从工单里读出一行字，RDK S100P 新增社区文档识别方案",
+  "gist": "社区项目 BLLM 让 RDK S100P 在本地把裁好的文字、表格和公式图片转成可处理的内容。它需要上游程序先划出版面区域。DFRobot 美标套件在大陆标价 5999 元。",
+  "brand": "D-Robotics",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://en.d-robotics.cc/privacy-policy",
+  "model": "RDK S100P",
+  "category": "机器人边缘推理开发套件",
+  "price": {
+    "value": 899,
+    "currency": "USD",
+    "type": "授权经销商 DFRobot 全球站 DFR1300 在售价"
+  },
+  "source": "地瓜机器人、授权经销商 DFRobot 与社区项目 BLLM",
+  "occurredAt": "2026-12-19",
+  "occurredAtBasis": "社区开发者 ruisv 于 12 月 19 日发布 BLLM v0.13.0，首次在该项目中加入 PaddleOCR-VL 文档识别，提供 S100P 专用模型目录、调用示例和板端实测。开发板此前已上市，事件为第三方功能交付。",
+  "priceSourceUrl": "https://www.dfrobot.com/product-3153.html",
+  "sourceUrl": "https://www.dfrobot.com/product-3153.html",
+  "smartFeature": "社区方案将裁好的文档图像输入板载智能计算单元，完成视觉特征提取和文字解码，可把公式识别成可编辑的排版指令。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/ruisv/bllm/v0.13.0/README.md",
+  "chinaPrice": {
+    "value": 5999,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://mall.dfrobot.com.cn/goods-4354.html",
+    "checkedOn": "2026-12-27"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · DFR1300 美标版现货 2 件",
+      "url": "https://mall.dfrobot.com.cn/goods-4354.html",
+      "market": "中国大陆"
+    },
+    {
+      "name": "DFRobot 全球站 · DFR1300 美标版在售",
+      "url": "https://www.dfrobot.com/product-3153.html",
+      "market": "全球"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.dfrobot.com/product-3153.html",
+    "https://mall.dfrobot.com.cn/goods-4354.html",
+    "https://en.d-robotics.cc/rdks100",
+    "https://developer.d-robotics.cc/rdk_s_doc/RDK",
+    "https://github.com/ruisv/bllm/releases/tag/v0.13.0",
+    "https://raw.githubusercontent.com/ruisv/bllm/v0.13.0/README.md",
+    "https://huggingface.co/ruisv/bllm-paddleocr-vl-1.8",
+    "https://en.d-robotics.cc/distributor",
+    "https://en.d-robotics.cc/privacy-policy",
+    "https://prtimes.com/main/html/rd/p/000000235.000064534.html"
+  ],
+  "risk": "第三方程序需另装，模型只识别裁好的单个区域。工作单号、数值和公式应对照原件复核。",
+  "gap": "未在中文手写工单上独立验证准确率。大陆库存为核验时页面显示，插头适配、退换及保修范围须向销售方确认。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/64534/235/64534-235-fd104ba1afe6333d221d0a2097f36411-1000x1000.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+  "imageCredit": "株式会社スイッチサイエンス（Switch Science）供图，RDK S100P Developer Kit，原图经 PR TIMES 发布，仅供新闻报道。",
+  "imageLicenseUrl": "https://prtimes.com/main/html/kiyaku",
+  "features": [
+    "在板端从裁剪后的图片识别文字，输出可检索的文本",
+    "按任务提示把数学公式转换为 LaTeX 排版代码",
+    "用表格结构标记表达单元格关系，供后续程序转换",
+    "通过相机接口接入外部视觉设备，采集待处理画面"
+  ],
+  "specs": [
+    {
+      "label": "套件货号",
+      "value": "DFR1300，美标插头"
+    },
+    {
+      "label": "中央处理器",
+      "value": "六核 Arm Cortex-A78AE"
+    },
+    {
+      "label": "智能计算单元",
+      "value": "Nash BPU，128 TOPS（INT8）"
+    },
+    {
+      "label": "实时控制单元",
+      "value": "四核 Cortex-R52+"
+    },
+    {
+      "label": "内存",
+      "value": "24 GB LPDDR5"
+    },
+    {
+      "label": "板载存储",
+      "value": "64 GB eMMC"
+    },
+    {
+      "label": "扩展",
+      "value": "M.2 Key M、M.2 Key E"
+    }
+  ],
+  "story": {
+    "brandLine": "地瓜机器人 · 边缘视觉",
+    "opening": "工单上往往只有几处信息需要录入系统。把印着零件编号的一小块图片交给开发板，能不能直接拿到一串可供核对的字符？",
+    "chapters": [
+      {
+        "kicker": "01｜取景",
+        "title": "先找对要读的那一格",
+        "body": "假设一台巡检设备需要抄录纸质工单上的物料编号。相机拍下整张纸，画面里还有表格线、签名、说明文字和好几列数字。要用这次社区发布的方案，开发者得先把编号那一格单独取出来。表格格式固定时，可以给采集程序设定裁剪范围。遇到版式经常变化的单据，还得另配版面检测程序。拿到小图以后，才轮到 RDK S100P 识别里面的字符。回传的文字可以送往检索框，与已有物料清单比对。这样能把工作分成两个容易核查的步骤，遇到错号时，先看裁图有没有漏掉开头或末尾，再看模型读错了哪个字。",
+        "facts": [
+          {
+            "label": "输入单位",
+            "value": "每次一个版面区域"
+          },
+          {
+            "label": "整页处理",
+            "value": "需另做版面检测或裁剪"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜推理",
+        "title": "一张图可以有几种读法",
+        "body": "12 月 19 日，社区开发者 ruisv 发布 BLLM 0.13.0，为已有的图文推理工具加入 PaddleOCR-VL 文档识别。板上的智能计算单元先从图片提取视觉特征，再逐步解码生成结果。调用程序要告诉模型希望读到什么。选择文字识别，输出可以拿来检索的字符。切换到公式任务，输出会用 LaTeX 表达上下标、分式等排版关系。处理表格时，模型给出描述单元格结构的 OTSL 标记，开发者仍需编写转换程序才能把它放进电子表格。对于细长的编号栏，程序会保留图像的宽高比，避免把一整行字强行挤成方块。",
+        "facts": [
+          {
+            "label": "社区版本",
+            "value": "BLLM v0.13.0"
+          },
+          {
+            "label": "识别模型",
+            "value": "PaddleOCR-VL-1.8，约 9 亿参数"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜复现",
+        "title": "从一张小图开始测时间",
+        "body": "在开发板的 64 位 Arm 系统中，作者提供了通过 conda 安装的预编译包。安装时要保留系统镜像内与固件配套的底层库，并从模型仓库下载对应 S100P 的 ctx4k 目录。第一次可以用一张已知内容的短文本图片，按同版文档加载目录并选择文字识别任务。作者在这块板上测试了八十段文字、四十个公式和二十五张表格。示例中的单行文字约在零点七三秒后出现首个输出，成段文字约需零点九秒。速度取三轮中最好的一轮，首个字符出现后还要等其余内容生成。估算工位处理量时，还要把拍照、分区和人工核对所用的时间加进去。",
+        "facts": [
+          {
+            "label": "测试样本",
+            "value": "145 个版面区域"
+          },
+          {
+            "label": "模型加载后占用",
+            "value": "作者使用 bpurt 测得约 4.0 GiB BPU 内存"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "核对板卡和电源，再决定是否添置",
+        "body": "已有 RDK S100P 的开发者可以先核对系统环境和剩余内存。此次交付来自社区，地瓜机器人此前就已提供这块板卡，购买套件并不会自动安装上述识别程序。新购时需要留意型号末尾的 P，基础款 S100 与 S100P 的推理算力不同，模型仓库也把它们分开存放。地瓜机器人授权经销商 DFRobot 的全球站将美标套件列为 DFR1300，标价八百九十九美元。十二月二十七日核对大陆商城时，相同货号为五千九百九十九元，显示两件现货。美标指随附电源的插头规格，使用前应核对电源铭牌与现场插座。硬件保修向售方确认，社区模型部署问题则需查阅项目文档。",
+        "facts": [
+          {
+            "label": "大陆在售价",
+            "value": "5999 元，DFR1300"
+          },
+          {
+            "label": "对应版本",
+            "value": "RDK S100P，128 TOPS"
+          }
+        ]
+      }
+    ]
+  }
+}
