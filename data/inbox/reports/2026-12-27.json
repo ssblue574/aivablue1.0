@@ -39,17 +39,17 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 9,
+      "pendingRelease": 10,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -90,8 +90,7 @@
   },
   "priority": [
     "product",
-    "flash",
-    "startup"
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -122,7 +121,7 @@
   "publication": {
     "nextCheck": "2026-12-27T09:00:00+08:00",
     "threshold": 10,
-    "pending": 36,
+    "pending": 37,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -131,7 +130,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 36,
+  "uniqueAdmitted": 37,
   "totalAdmitted": 27,
   "lines": {
     "科技": {
@@ -424,8 +423,9 @@
     },
     "startup": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {
+          "TH": 1,
           "US": 4,
           "SA": 1,
           "NZ": 1,
@@ -437,6 +437,7 @@
         "markets": {},
         "sources": {},
         "exposed": {
+          "TH": 1,
           "US": 4,
           "SA": 1,
           "NZ": 1,
@@ -471,8 +472,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 92,
+        "total": 93,
         "subjects": {
+          "TH": 1,
           "US": 26,
           "SA": 2,
           "NZ": 1,
@@ -510,6 +512,7 @@
           "AE": 1
         },
         "exposed": {
+          "TH": 1,
           "US": 26,
           "SA": 2,
           "NZ": 1,
@@ -582,7 +585,7 @@
   },
   "startup": {
     "since": "2026-12-27",
-    "admitted": 9,
+    "admitted": 10,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -623,6 +626,7 @@
     "intel-sensenova-gguf-20261224",
     "intel-tianjin-g2-charging-20261225",
     "intel-toyota-bev-mix-20261224",
+    "startup-apfs-nextfin-premiums-20261217",
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
@@ -662,6 +666,7 @@
     "intel-sensenova-gguf-20261224",
     "intel-tianjin-g2-charging-20261225",
     "intel-toyota-bev-mix-20261224",
+    "startup-apfs-nextfin-premiums-20261217",
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
