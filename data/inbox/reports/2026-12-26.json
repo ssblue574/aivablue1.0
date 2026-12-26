@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 5,
-      "gap": 5,
+      "admitted": 6,
+      "gap": 4,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 5,
+      "writeNow": 4,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -129,7 +129,7 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 15,
+    "pending": 16,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -138,8 +138,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 15,
-  "totalAdmitted": 15,
+  "uniqueAdmitted": 16,
+  "totalAdmitted": 16,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -157,7 +157,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 5,
+      "admitted": 6,
       "waiting": 0,
       "reference": 10
     },
@@ -316,17 +316,17 @@
     },
     "intel": {
       "today": {
-        "total": 5,
+        "total": 6,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "NZ": 1,
-          "CN": 2
+          "CN": 3,
+          "NZ": 1
         },
         "exposed": {
-          "NZ": 1,
-          "CN": 2
+          "CN": 3,
+          "NZ": 1
         },
         "concentrated": [
           "CN"
@@ -355,13 +355,13 @@
         ]
       },
       "lastSevenDays": {
-        "total": 101,
+        "total": 102,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 12,
           "NZ": 3,
-          "CN": 11,
           "BR": 4,
           "KR": 4,
           "SG": 1,
@@ -377,8 +377,8 @@
           "ZA": 1
         },
         "exposed": {
+          "CN": 12,
           "NZ": 3,
-          "CN": 11,
           "BR": 4,
           "KR": 4,
           "SG": 1,
@@ -570,6 +570,7 @@
     "intel-hunyuan-computer-use-20261224",
     "intel-nz-pakowhai-interchange-20261223",
     "intel-pinggu-cross-border-fares-20261225",
+    "intel-rongpu-bridge-cable-support-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
   ],
@@ -588,6 +589,7 @@
     "intel-hunyuan-computer-use-20261224",
     "intel-nz-pakowhai-interchange-20261223",
     "intel-pinggu-cross-border-fares-20261225",
+    "intel-rongpu-bridge-cable-support-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
   ],
