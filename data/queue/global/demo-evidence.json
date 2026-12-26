@@ -1,858 +1,15 @@
 {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "searched": 120,
   "examined": 21,
-  "apiCalls": 12,
+  "apiCalls": 14,
   "readme": 21,
   "refused": 0,
   "status": "ok",
-  "candidates": [
-    {
-      "project": "leofrichudde/DevNest",
-      "published": "2026-12-24",
-      "url": "https://github.com/leofrichudde/DevNest/releases/tag/v1.1.0",
-      "readme": "https://raw.githubusercontent.com/leofrichudde/DevNest/6f62456f4f6ef0817bbbcfe7e65e34a7b3a063a3/README.md",
-      "license": "https://raw.githubusercontent.com/leofrichudde/DevNest/6f62456f4f6ef0817bbbcfe7e65e34a7b3a063a3/LICENSE",
-      "art": [
-        {
-          "url": "https://raw.githubusercontent.com/leofrichudde/DevNest/6f62456f4f6ef0817bbbcfe7e65e34a7b3a063a3/docs/dashboard.png",
-          "mime": "image/png",
-          "size": 129782
-        },
-        {
-          "url": "https://raw.githubusercontent.com/leofrichudde/DevNest/6f62456f4f6ef0817bbbcfe7e65e34a7b3a063a3/docs/light.png",
-          "mime": "image/png",
-          "size": 130192
-        }
-      ],
-      "type": "interactive",
-      "seenOn": "2026-12-24"
-    }
-  ],
+  "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
   "inspected": [
-    {
-      "name": "werg/chronolog-os",
-      "updated": "2026-12-23T16:59:35Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "ChenGede/minikeil-f103",
-      "updated": "2026-12-23T15:55:56Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "blankvoid/nuclear-option-after-action",
-      "updated": "2026-12-23T16:57:21Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "Hastings37/Harness-Agent",
-      "updated": "2026-12-23T11:40:30Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "steevec/waferscape",
-      "updated": "2026-12-23T16:57:20Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "zzzz-Z/opencode-plugin-marketplace",
-      "updated": "2026-12-22T15:15:42Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "aelxxs/actual-budget-tweaks",
-      "updated": "2026-12-23T16:56:05Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "Xulijun180/jlceda-pcb-workflow",
-      "updated": "2026-12-23T05:49:37Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Ulef1005/brick-work",
-      "updated": "2026-12-23T16:54:48Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "atharv2802/lantern",
-      "updated": "2026-12-23T16:54:10Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "imxichenwang/office-jukebox",
-      "updated": "2026-12-23T09:11:59Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "ichillous/lightsout-harness",
-      "updated": "2026-12-23T16:51:54Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "zhong-zhipeng/adaptive-rag",
-      "updated": "2026-12-23T07:08:56Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "DanPartners/dashboard",
-      "updated": "2026-12-23T16:48:50Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "muyang478/live-order-dashboard",
-      "updated": "2026-12-22T16:39:49Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "mageru/openvetclinic",
-      "updated": "2026-12-23T16:57:55Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "gfhg567/ApplyAgent",
-      "updated": "2026-12-22T13:16:45Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "H0777/feature-atlas",
-      "updated": "2026-12-23T16:47:12Z",
-      "day": "2026-12-24",
-      "retryAt": 1798066800502
-    },
-    {
-      "name": "KhairallahA/openchart",
-      "updated": "2026-12-21T18:26:05Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "qaqwowqaq/glassflux",
-      "updated": "2026-12-22T04:30:05Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "voyager67/freefall-windows",
-      "updated": "2026-12-23T12:10:52Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Deng-Yao/Sleep",
-      "updated": "2026-12-23T00:40:37Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "fiue762/AnyRUA",
-      "updated": "2026-12-22T09:14:48Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "wilmerhenao/merton-regret",
-      "updated": "2026-12-23T05:04:10Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "anthony-rm/shrinkers",
-      "updated": "2026-12-23T08:31:43Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "goolamabbas/understanding-decision-models",
-      "updated": "2026-12-22T12:57:16Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Divyansh0208/Pixel-Art",
-      "updated": "2026-12-22T12:24:55Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "fero-crates/imui",
-      "updated": "2026-12-23T00:18:13Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "ojaswa072/ResBerry",
-      "updated": "2026-12-23T07:02:28Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "AvensioDev/diagrams",
-      "updated": "2026-12-22T05:00:10Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "IbeginMN/userflow",
-      "updated": "2026-12-22T16:36:05Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "KurbanismailovZaur/Unispect",
-      "updated": "2026-12-23T12:34:06Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "monkfromearth/shelf",
-      "updated": "2026-12-22T17:13:28Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "a2rp/ant-design-projects",
-      "updated": "2026-12-23T15:02:48Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "fero-crates/canvas",
-      "updated": "2026-12-23T12:25:37Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "taskveda/cheeto",
-      "updated": "2026-12-23T17:26:33Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "JeremiasJunior/mcdraw-mcp",
-      "updated": "2026-12-23T03:12:37Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "PASTA547/SciPlot",
-      "updated": "2026-12-23T07:43:47Z",
-      "day": "2026-12-24",
-      "retryAt": 1798070642155
-    },
-    {
-      "name": "worldEngineDev/WEDex-Harness",
-      "updated": "2026-12-22T19:14:01Z",
-      "day": "2026-12-24",
-      "retryAt": 1798078252391
-    },
-    {
-      "name": "ai-inventor-papers/ai-invention-ffe51d-tokenizer-choice-and-word-frequency",
-      "updated": "2026-12-23T09:23:54Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "haidarmmm/app-builder-pro-max",
-      "updated": "2026-12-22T08:57:52Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "JJABER100/TracePocket",
-      "updated": "2026-12-22T14:11:38Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "ofeklevy11/hyperframes-site-animation-skill",
-      "updated": "2026-12-23T15:52:38Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Subhanmalik138/python-tftpforge",
-      "updated": "2026-12-22T14:05:29Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "TheFutureEdge/ipulse-finance-tools",
-      "updated": "2026-12-23T17:42:54Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "tunnabri-ops/PL-9",
-      "updated": "2026-12-22T15:19:27Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "SiddeequeMalppuram/WasRef-Demo",
-      "updated": "2026-12-23T13:23:42Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Ahmadkashif/warmpass",
-      "updated": "2026-12-23T15:43:27Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "KyleJBonachita/portfolio-projects-repository",
-      "updated": "2026-12-23T05:43:44Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "brianblakely/Fires-of-Trailer",
-      "updated": "2026-12-23T16:50:55Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "KaviLI-prog/quietinvoice",
-      "updated": "2026-12-23T01:25:22Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "qbitdevz/qbit-CVDD",
-      "updated": "2026-12-23T07:08:12Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "nqf18003/ic9700-usb-controller",
-      "updated": "2026-12-23T14:10:16Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "nqf18003/ic705-controller",
-      "updated": "2026-12-23T13:22:46Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "hakura040/Timing-prove",
-      "updated": "2026-12-23T16:02:19Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "dekunocode/SlimRec",
-      "updated": "2026-12-23T07:52:27Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Masanori-Spec/palette-fork",
-      "updated": "2026-12-23T14:42:29Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "woriguchi/pcint2",
-      "updated": "2026-12-23T14:46:47Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Masanori-Spec/bay-thread",
-      "updated": "2026-12-23T02:34:03Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "rookerylabs-lab/endy-aviutl2",
-      "updated": "2026-12-23T12:56:57Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Masanori-Spec/case-rift",
-      "updated": "2026-12-23T07:06:08Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "nexus-ai-2045/note-publishing-suite",
-      "updated": "2026-12-23T12:49:07Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "buildko89/image2sim-framework",
-      "updated": "2026-12-23T08:13:46Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "yomiplush/mp3-mid-psg-converter",
-      "updated": "2026-12-22T13:54:57Z",
-      "day": "2026-12-24",
-      "retryAt": 1798085062954
-    },
-    {
-      "name": "ishiki-emo/mojicast",
-      "updated": "2026-12-23T05:38:34Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Runescaler/thread-tree-for-claude",
-      "updated": "2026-12-22T14:43:02Z",
-      "day": "2026-12-24",
-      "retryAt": 1798085062954
-    },
-    {
-      "name": "TORIFUKUKaiou/rails8-ch02-codespace",
-      "updated": "2026-12-23T04:46:14Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "leofrichudde/DevNest",
-      "updated": "2026-12-23T20:10:10Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Alameen1433/canary-lite",
-      "updated": "2026-12-23T05:51:35Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "KinGao294/awesome-opus5-6-videos",
-      "updated": "2026-12-23T09:09:23Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "andytyler/speechless",
-      "updated": "2026-12-22T14:06:09Z",
-      "day": "2026-12-24",
-      "retryAt": 1798092434030
-    },
-    {
-      "name": "Mukicheung/SymHost",
-      "updated": "2026-12-22T06:25:16Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "SunJiayuan701/MNCs-Assistant",
-      "updated": "2026-12-23T07:08:14Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "badgujarkunal93-blip/rustpdf",
-      "updated": "2026-12-23T16:03:17Z",
-      "day": "2026-12-24",
-      "retryAt": 1798092434030
-    },
-    {
-      "name": "ishandutta2007/OpenSkydive",
-      "updated": "2026-12-23T08:07:44Z",
-      "day": "2026-12-24",
-      "retryAt": 1798092434030
-    },
-    {
-      "name": "orhun/batatui",
-      "updated": "2026-12-23T16:36:05Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "chengmatt416/colleo",
-      "updated": "2026-12-23T23:32:07Z",
-      "day": "2026-12-24",
-      "retryAt": 1798092434030
-    },
-    {
-      "name": "SuhZhang/AsyncRUA",
-      "updated": "2026-12-22T08:48:36Z",
-      "day": "2026-12-24",
-      "retryAt": 1798092434030
-    },
-    {
-      "name": "dsh-agent-rsi/dsh-agent-rsi.github.io",
-      "updated": "2026-12-23T19:18:12Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "grogon1/BotHub",
-      "updated": "2026-12-23T09:24:15Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "puppyapple/tern-delegate",
-      "updated": "2026-12-23T07:18:50Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "nyosegawa/teikei-sans-jp",
-      "updated": "2026-12-23T08:27:56Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "cf2750714093/RoboBridge",
-      "updated": "2026-12-23T05:32:46Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "sanghuynhxuan/webgl-game-skills",
-      "updated": "2026-12-22T15:07:36Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "41asus/lyric-player",
-      "updated": "2026-12-22T18:09:24Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "BillyNabil/DriftLab",
-      "updated": "2026-12-23T03:04:58Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "gafergus/business-problems-to-agents",
-      "updated": "2026-12-23T22:28:26Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "413026596-tech/ringdot",
-      "updated": "2026-12-23T02:45:06Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "gafergus/llm-training-handbook",
-      "updated": "2026-12-24T00:43:52Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "mreldor2210201-hash/difflens",
-      "updated": "2026-12-23T13:08:53Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "dextune/eye2laser",
-      "updated": "2026-12-23T10:01:42Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "wsmGo/codex-context-viewer",
-      "updated": "2026-12-24T01:53:36Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "msa1105/simulacrum",
-      "updated": "2026-12-23T13:06:41Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "MosslandOpenDevs/kokdu",
-      "updated": "2026-12-23T05:06:29Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "brunausenpai/Kase-Vault",
-      "updated": "2026-12-21T18:30:06Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "DevdeepSinghBhuee/readermind",
-      "updated": "2026-12-23T20:11:32Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "paskantigovardhan123-dot/motion-smart-skills",
-      "updated": "2026-12-23T15:29:53Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "DoS71/narzedzia-dla-firm",
-      "updated": "2026-12-22T17:44:26Z",
-      "day": "2026-12-24",
-      "retryAt": 1798099666144
-    },
-    {
-      "name": "ADVIK31/3D-TOOLKIT",
-      "updated": "2026-12-23T04:17:12Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "mbolding/my_web_clocks",
-      "updated": "2026-12-24T04:54:44Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "hg520777/CUE-TRACK-3D",
-      "updated": "2026-12-23T09:09:46Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "lennytheworm12/webnovel-mtl-interp",
-      "updated": "2026-12-24T04:52:37Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "gavinduan/helm",
-      "updated": "2026-12-23T09:53:49Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Leonxlnx/taste-skill",
-      "updated": "2026-12-24T04:47:12Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "M0Yi/xingguang-4n-simulator",
-      "updated": "2026-12-22T07:08:10Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "daymade/claude-code-skills",
-      "updated": "2026-12-24T04:52:34Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "jhsudev/gaokao-physics-3d",
-      "updated": "2026-12-22T13:23:25Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "VKHS/Power-Spectral-Bispectral-Estimator-Biomedical-Signal",
-      "updated": "2026-12-24T04:45:35Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "seldomappple-ux/Bone-Deck",
-      "updated": "2026-12-22T06:52:44Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "MertBasar0/ClawTrim",
-      "updated": "2026-12-24T04:40:56Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "imkionx/SentBrige",
-      "updated": "2026-12-23T08:47:52Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "Lingfei-Li/Codemon",
-      "updated": "2026-12-24T04:42:41Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "weiyu199173/KouWen",
-      "updated": "2026-12-24T04:47:45Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "shanezchang/unshill",
-      "updated": "2026-12-24T04:37:05Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "lihaha2660/feishu-ops-copilot",
-      "updated": "2026-12-22T09:07:09Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "ContextLab/llm-course",
-      "updated": "2026-12-24T04:45:59Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "joenayer/computer-use-mini",
-      "updated": "2026-12-24T04:36:25Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "ArcherStride/pfpyeq",
-      "updated": "2026-12-22T09:41:25Z",
-      "day": "2026-12-24",
-      "retryAt": 1798109723670
-    },
-    {
-      "name": "vjyavatar/batchproof",
-      "updated": "2026-12-24T04:47:30Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Fierceman26/PhyHarness",
-      "updated": "2026-12-23T04:05:29Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "pixelforgehq/ai-visibility-audit",
-      "updated": "2026-12-24T01:43:27Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "arielcr/wp-agent",
-      "updated": "2026-12-23T18:13:33Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "3xcv/sift",
-      "updated": "2026-12-23T22:47:03Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "tsushima52/codex-presence",
-      "updated": "2026-12-23T10:22:52Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "zsthimself/fatedial-bazi-mcp",
-      "updated": "2026-12-22T16:26:06Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "pptyasar/leet-visual",
-      "updated": "2026-12-24T05:55:42Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "ailabtools/skincheck-report-ui",
-      "updated": "2026-12-23T12:03:26Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "jvisualschool/LemmingsR",
-      "updated": "2026-12-23T02:23:34Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "maherayash/website-audit-tool",
-      "updated": "2026-12-23T09:46:22Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "LECYWZA/spark-novel-lora",
-      "updated": "2026-12-23T22:30:52Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "Kaushik-Ramanathan/VVM-Vision",
-      "updated": "2026-12-23T17:02:07Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "Nicknrss/pywel-codex",
-      "updated": "2026-12-24T04:05:20Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "highfocusAndy/dyna_openshell_agent",
-      "updated": "2026-12-22T23:46:15Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "ele404/actions-audit",
-      "updated": "2026-12-23T12:53:12Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "rblalock/omarchy-steam-controller",
-      "updated": "2026-12-22T05:42:57Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "Denis-Athletix/Designed",
-      "updated": "2026-12-23T06:30:05Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "himanshu5trpth/rubber-stamp",
-      "updated": "2026-12-22T06:29:54Z",
-      "day": "2026-12-24",
-      "retryAt": 1798114289441
-    },
-    {
-      "name": "momoq/open-hardware-bom",
-      "updated": "2026-12-24T07:53:03Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "DEAlden/ai-gengtongxue",
-      "updated": "2026-12-22T16:18:04Z",
-      "day": "2026-12-24",
-      "retryAt": 1798122993720
-    },
-    {
-      "name": "cqkking/gemini-wsl-mcp",
-      "updated": "2026-12-24T03:58:53Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "AkagawaTsurunaki/ningyo-emotion-sae-experiment",
-      "updated": "2026-12-23T16:39:41Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "dodvac/lceda-preflight",
-      "updated": "2026-12-23T15:08:29Z",
-      "day": "2026-12-24",
-      "retryAt": 1798122993720
-    },
-    {
-      "name": "PBS888/zouzhi-paws",
-      "updated": "2026-12-23T13:48:09Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "HB-happy-hh/BIN",
-      "updated": "2026-12-24T03:35:09Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "armyja/task-aware-cli",
-      "updated": "2026-12-23T23:59:10Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "kopl337/MechStudio",
-      "updated": "2026-12-24T02:19:32Z",
-      "day": "2026-12-24"
-    },
-    {
-      "name": "s969194675-dfdd/gb-mechanical-drawing-skill",
-      "updated": "2026-12-23T18:18:43Z",
-      "day": "2026-12-24",
-      "retryAt": 1798122993720
-    },
-    {
-      "name": "zhangzhengcheng94-pixel/QuotaIsland-Offline",
-      "updated": "2026-12-22T00:15:10Z",
-      "day": "2026-12-24",
-      "retryAt": 1798122993720
-    },
-    {
-      "name": "rgzn123kk/wallpaper-engine-maker",
-      "updated": "2026-12-22T13:45:03Z",
-      "day": "2026-12-24",
-      "retryAt": 1798122993720
-    },
-    {
-      "name": "Amadeus-ddc/second-brain",
-      "updated": "2026-12-22T15:09:10Z",
-      "day": "2026-12-24",
-      "retryAt": 1798122993720
-    },
     {
       "name": "vighneshn2008/qnahut",
       "updated": "2026-12-24T16:32:34Z",
@@ -2272,23 +1429,140 @@
       "name": "mikeyobrien/megacook",
       "updated": "2026-12-24T23:24:27Z",
       "day": "2026-12-26"
+    },
+    {
+      "name": "eshu-hq/eshu",
+      "updated": "2026-12-26T16:56:50Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "hyacinth630/tia-v16-agent-workflow",
+      "updated": "2026-12-26T09:27:32Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "MaxGierlachowski/agentbox-ui",
+      "updated": "2026-12-26T16:59:37Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "yaxwell/fuyao-cn",
+      "updated": "2026-12-26T06:54:44Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "prime-radiant-inc/evener",
+      "updated": "2026-12-26T16:55:43Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "Absolute-Red-Umbrella-Solver/DSH_Code",
+      "updated": "2026-12-25T03:59:09Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "a7garden/orbit",
+      "updated": "2026-12-26T16:57:28Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "Beace/CarbonTrack",
+      "updated": "2026-12-25T11:35:28Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "jlopezestrada/8bit-music-generator",
+      "updated": "2026-12-26T16:54:06Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "xtx-junhao/douyin-collector",
+      "updated": "2026-12-26T05:58:39Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "lijma/floop-sdk",
+      "updated": "2026-12-26T16:52:02Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "lei09182778/dsh-snowfield",
+      "updated": "2026-12-26T10:56:31Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "avhn/eventradio",
+      "updated": "2026-12-26T16:55:57Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "LBH-git/TianShu-Code",
+      "updated": "2026-12-26T15:07:24Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "cosmin-sulita/curatorr",
+      "updated": "2026-12-26T16:49:50Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "youzimao123/Superdive",
+      "updated": "2026-12-26T04:41:08Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "RyanDanielWalker/snippr",
+      "updated": "2026-12-26T16:49:40Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "Jedi-ming/wecom-bot",
+      "updated": "2026-12-26T06:52:46Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
+    },
+    {
+      "name": "shoubhitroy-create/coverwhy",
+      "updated": "2026-12-26T16:57:30Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "shunnet/Deploy",
+      "updated": "2026-12-26T15:27:07Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "jakubstanisz/api-load-studio",
+      "updated": "2026-12-26T16:46:35Z",
+      "day": "2026-12-27",
+      "retryAt": 1798325981151
     }
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"demo.gif\" in:readme",
+      "date": "pushed",
+      "term": "\"try the demo\" in:readme",
       "returned": 60,
-      "eligible": 57
+      "eligible": 58
     },
     {
       "date": "created",
-      "term": "\"offline example\" in:readme",
+      "term": "\"离线演示\" in:readme",
       "returned": 60,
-      "eligible": 57
+      "eligible": 59
     }
   ],
-  "releases": 2,
+  "releases": 9,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
