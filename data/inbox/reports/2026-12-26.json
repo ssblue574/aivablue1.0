@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -129,7 +129,7 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 12,
+    "pending": 13,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -138,8 +138,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 12,
-  "totalAdmitted": 12,
+  "uniqueAdmitted": 13,
+  "totalAdmitted": 13,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -157,7 +157,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 2,
+      "admitted": 3,
       "waiting": 0,
       "reference": 10
     },
@@ -316,20 +316,24 @@
     },
     "intel": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 1
+          "CN": 2
         },
         "exposed": {
-          "CN": 1
+          "CN": 2
         },
         "concentrated": [],
         "topSources": [
           [
             "beijing.gov.cn",
+            1
+          ],
+          [
+            "cnsa.gov.cn",
             1
           ],
           [
@@ -339,12 +343,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 98,
+        "total": 99,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 10,
+          "CN": 11,
           "BR": 4,
           "KR": 4,
           "SG": 1,
@@ -361,7 +365,7 @@
           "ZA": 1
         },
         "exposed": {
-          "CN": 10,
+          "CN": 11,
           "BR": 4,
           "KR": 4,
           "SG": 1,
@@ -552,7 +556,8 @@
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
     "intel-pinggu-cross-border-fares-20261225",
-    "intel-ruby-zjit-runtime-20261225"
+    "intel-ruby-zjit-runtime-20261225",
+    "intel-yaogan51-december-trio-20261224"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -567,7 +572,8 @@
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
     "intel-pinggu-cross-border-fares-20261225",
-    "intel-ruby-zjit-runtime-20261225"
+    "intel-ruby-zjit-runtime-20261225",
+    "intel-yaogan51-december-trio-20261224"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
