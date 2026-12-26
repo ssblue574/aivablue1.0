@@ -1,9 +1,9 @@
 {
   "day": "2026-12-26",
-  "searched": 41,
+  "searched": 120,
   "examined": 21,
-  "apiCalls": 10,
-  "readme": 21,
+  "apiCalls": 8,
+  "readme": 10,
   "refused": 0,
   "status": "ok",
   "candidates": [
@@ -1171,12 +1171,6 @@
       "retryAt": 1798173683941
     },
     {
-      "name": "Meenic/firing-order",
-      "updated": "2026-12-24T23:42:20Z",
-      "day": "2026-12-25",
-      "retryAt": 1798185220935
-    },
-    {
       "name": "handsomepidian9527/ariq",
       "updated": "2026-12-25T00:49:42Z",
       "day": "2026-12-25"
@@ -1210,12 +1204,6 @@
       "retryAt": 1798185220935
     },
     {
-      "name": "Wzq123-cc/longstatus-bench",
-      "updated": "2026-12-24T10:43:26Z",
-      "day": "2026-12-25",
-      "retryAt": 1798185220935
-    },
-    {
       "name": "s045pd/awesome-ai-art",
       "updated": "2026-12-24T02:53:48Z",
       "day": "2026-12-25",
@@ -1233,19 +1221,8 @@
       "retryAt": 1798185220935
     },
     {
-      "name": "0xkernveil/BloodTriage",
-      "updated": "2026-12-24T19:37:45Z",
-      "day": "2026-12-25",
-      "retryAt": 1798185220935
-    },
-    {
       "name": "wrong-nebula/export2",
       "updated": "2026-12-24T11:59:33Z",
-      "day": "2026-12-25"
-    },
-    {
-      "name": "skvarda/gbu",
-      "updated": "2026-12-24T16:39:36Z",
       "day": "2026-12-25"
     },
     {
@@ -1630,23 +1607,79 @@
       "updated": "2026-12-25T12:14:05Z",
       "day": "2026-12-26",
       "retryAt": 1798262804553
+    },
+    {
+      "name": "Meenic/firing-order",
+      "updated": "2026-12-25T19:18:33Z",
+      "day": "2026-12-26",
+      "retryAt": 1798268002058
+    },
+    {
+      "name": "biplavdahal34/Threadgravity",
+      "updated": "2026-12-24T16:21:21Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "justianbuilds/OpenPersonGS",
+      "updated": "2026-12-25T05:54:20Z",
+      "day": "2026-12-26",
+      "retryAt": 1798268002058
+    },
+    {
+      "name": "0xkernveil/BloodTriage",
+      "updated": "2026-12-24T19:37:45Z",
+      "day": "2026-12-26",
+      "retryAt": 1798268002058
+    },
+    {
+      "name": "Wzq123-cc/longstatus-bench",
+      "updated": "2026-12-25T03:14:15Z",
+      "day": "2026-12-26",
+      "retryAt": 1798268002058
+    },
+    {
+      "name": "dxu/wobble-fx",
+      "updated": "2026-12-25T23:20:25Z",
+      "day": "2026-12-26",
+      "retryAt": 1798268002058
+    },
+    {
+      "name": "skvarda/gbu",
+      "updated": "2026-12-25T20:31:27Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "Serion89/gamedev",
+      "updated": "2026-12-25T17:42:19Z",
+      "day": "2026-12-26",
+      "retryAt": 1798268002058
+    },
+    {
+      "name": "realrezasafar/ALIS-Duplex-Bridge",
+      "updated": "2026-12-25T15:26:34Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "nima000006/mask-coverage-guard",
+      "updated": "2026-12-24T18:33:18Z",
+      "day": "2026-12-26"
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"デモ動画\" in:readme",
-      "returned": 26,
-      "eligible": 22
+      "date": "created",
+      "term": "demo in:readme stars:>=5",
+      "returned": 60,
+      "eligible": 56
     },
     {
       "date": "created",
-      "term": "\"デモ\" \"ダウンロード\" in:readme",
-      "returned": 15,
-      "eligible": 10
+      "term": "\"offline demo\" in:readme",
+      "returned": 60,
+      "eligible": 54
     }
   ],
-  "releases": 2,
+  "releases": 3,
   "withDemo": 0,
   "alreadySubmitted": 0
 }

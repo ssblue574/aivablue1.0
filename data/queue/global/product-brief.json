@@ -8,10 +8,10 @@
     "firstSeen": 8,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 0,
-    "withFields": 0,
-    "namedSpecPages": 4,
-    "withNamedFields": 0,
+    "samePage": 1,
+    "withFields": 1,
+    "namedSpecPages": 5,
+    "withNamedFields": 1,
     "verify": 5,
     "other": 8,
     "undated": 4,
@@ -22,25 +22,25 @@
     "priceConflicts": 0,
     "targets": 66,
     "issued": 8,
-    "pending": 42,
+    "pending": 34,
     "restricted": 0,
-    "pages": 24,
-    "readable": 19,
-    "nativePrice": 4,
+    "pages": 32,
+    "readable": 25,
+    "nativePrice": 5,
     "nativeCNY": 0,
-    "nativeImages": 9,
-    "imageChecked": 5,
-    "imageHeaders": 5,
+    "nativeImages": 14,
+    "imageChecked": 6,
+    "imageHeaders": 6,
     "salesReview": 0,
-    "nativeFeatures": 7,
-    "nativeSpecs": 3,
+    "nativeFeatures": 10,
+    "nativeSpecs": 7,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 47
   },
   "providers": {
     "firecrawl": "当日暂停",
-    "apify": "按需启用"
+    "apify": "已达当日上限"
   },
   "days": [
     {
@@ -408,10 +408,10 @@
         "firstSeen": 8,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 0,
-        "withFields": 0,
-        "namedSpecPages": 4,
-        "withNamedFields": 0,
+        "samePage": 1,
+        "withFields": 1,
+        "namedSpecPages": 5,
+        "withNamedFields": 1,
         "verify": 5,
         "other": 8,
         "undated": 4,
@@ -422,25 +422,25 @@
         "priceConflicts": 0,
         "targets": 66,
         "issued": 8,
-        "pending": 42,
+        "pending": 34,
         "restricted": 0,
-        "pages": 24,
-        "readable": 19,
-        "nativePrice": 4,
+        "pages": 32,
+        "readable": 25,
+        "nativePrice": 5,
         "nativeCNY": 0,
-        "nativeImages": 9,
-        "imageChecked": 5,
-        "imageHeaders": 5,
+        "nativeImages": 14,
+        "imageChecked": 6,
+        "imageHeaders": 6,
         "salesReview": 0,
-        "nativeFeatures": 7,
-        "nativeSpecs": 3,
+        "nativeFeatures": 10,
+        "nativeSpecs": 7,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 47
       },
       "usage": {
         "firecrawl": 1,
-        "apify": 1
+        "apify": 2
       },
       "checked": {
         "firecrawl": [],
@@ -3841,7 +3841,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         }
       ],
       "targets": [
@@ -3965,7 +3966,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
@@ -4513,7 +4515,8 @@
           "index": false,
           "firstSeen": "2026-12-22",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         }
       ],
       "targets": [
@@ -4834,7 +4837,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -4975,14 +4979,15 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1174/1174653.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-20",
+      "latestReport": "2026-12-19",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -5440,7 +5445,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-18",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-18"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -7705,6 +7720,32 @@
       "firecrawl": {
         "apiStatus": 402,
         "status": "paused-402"
+      },
+      "apify": {
+        "status": "request-failed"
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "143x136x140mm",
+          "2.4GHz",
+          "200mAh",
+          "48hours",
+          "25W",
+          "750Hz",
+          "680Hz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
       }
     },
     {
@@ -7721,17 +7762,193 @@
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/b0606611-b92c-4442-b237-7626acc716ca.jpg?x-bce-process=image/format,f_auto"
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/046/094.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "加速进化 BOOSTER 1 人形机器人亮相:身高 95cm,全身 23 个自由度 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "95cm",
+          "15kg"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/0f5b603d-97c2-4f81-bb9c-be29364ee38e.jpg"
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "自变量发布新一代通用服务机器人“椰仔”:搭载旗舰具身模型,覆盖多元场景 - IT之家",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "60厘米",
+          "4厘米",
+          "1.8米",
+          "4小时"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/4f9e1ba1-4c1b-4325-9d60-2abfb9576c90.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding) - CNX Software",
+        "articleDate": "2026-12-21",
+        "specs": [
+          "240MHz",
+          "8MB",
+          "16MB",
+          "2.4GHz",
+          "2.0GHz",
+          "845MHz",
+          "160MHz",
+          "2GB",
+          "4GB",
+          "32GB",
+          "8MP",
+          "200Hz"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人真要进厂打工了!北京人形发布天轶3.0:连续工作千小时级--快科技--科技改变未来",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "currency": "USD",
+        "value": 24,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14.webp?v=1797581177",
+        "observedOn": "2026-12-26"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-CAM-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-18"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 24,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-26"
+        },
+        "title": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "24.0x24.0x13.5mm",
+          "24.0x24.0x14.1mm",
+          "7.3g",
+          "6.5g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R-CAM: 24.0 x 24.0 x 13.5mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R-CAM: 7.3g Atomic Voice Base: 6.5g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14_1200x.webp?v=1797581177"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 40520
+      }
     }
   ],
   "worklist": [
     {
       "hour": 5,
       "family": "智能收音",
-      "title": "DJI Mic Mini 2（两发一收，含充电盒）",
-      "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
-      "listedCNY": 599,
+      "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
+      "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
+      "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2026-12-25T23:28:43.680Z",
+      "checkedAt": "2026-12-26T00:55:25.288Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -8115,7 +8332,7 @@
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-20",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
