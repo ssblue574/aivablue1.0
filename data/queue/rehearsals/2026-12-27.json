@@ -1,0 +1,44 @@
+{
+  "day": "2026-12-27",
+  "counts": {
+    "product": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "intel": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "startup": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "flash": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "classic": {
+      "eligible": 5,
+      "passed": 5
+    }
+  },
+  "hashes": {
+    "classic-boston-shuttle-18510812": "9ec2bd2ce3d702909388ba0c897dd3762e785e57be5e7a832b998bc8cf8d07cd",
+    "classic-jiande-roof-19600422": "ef4e6226d41d6915eac09dfe9d8324181a8ad6bd4e90f62027d7a2c34fca6ef3",
+    "classic-potomac-terminal-18841206": "dfe00e38d4efcf724ef808e8a681760cfda59df7f5ff853cdec8b0e781e33190",
+    "classic-tarn-slide-20040528": "cb5048b981404314030bc80c1bded59699798debd05890ff89c6a8380cbfc875",
+    "classic-yichang-caisson-20160918": "41de79e0c4abddb17cd960e57aa867f12501d80f3ac9f3dd02f91ee3b26b294b"
+  },
+  "failed": [],
+  "skipped": [],
+  "passed": [
+    "classic-boston-shuttle-18510812",
+    "classic-jiande-roof-19600422",
+    "classic-potomac-terminal-18841206",
+    "classic-tarn-slide-20040528",
+    "classic-yichang-caisson-20160918"
+  ],
+  "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
+  "checkedAt": "2026-12-26T00:54:34.200Z",
+  "run": "51873663273"
+}
