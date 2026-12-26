@@ -1,0 +1,93 @@
+{
+  "id": "classic-schenectady-filament-19130509",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "早期X射线管里，为什么要加一根灯丝？",
+  "gist": "旧式管子里的气压一变，射线强度和穿透能力都跟着变。库利奇把产生电子和加速电子分给了两套电路。",
+  "source": "昆士兰大学物理博物馆、美国专利档案、美国国家发明家名人堂",
+  "sourceUrl": "https://physicsmuseum.uq.edu.au/coolidge-x-ray-tube",
+  "verifiedSources": [
+    "https://physicsmuseum.uq.edu.au/coolidge-x-ray-tube",
+    "https://patents.google.com/patent/US1203495A/en",
+    "https://www.invent.org/inductees/william-d-coolidge"
+  ],
+  "occurredAt": "1913-05-09",
+  "category": "科学仪器",
+  "risk": "专利申请日与授权日不同，配图展示同类馆藏管件。",
+  "gap": "日期依据美国第1203495号专利申请记录，实拍于墨西哥医学博物馆。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/CoolidgeTubesDF.JPG",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:CoolidgeTubesDF.JPG",
+  "imageCredit": "Thelmadatter，CoolidgeTubesDF，Wikimedia Commons，CC BY-SA 3.0。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:CoolidgeTubesDF.JPG",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "美国 · 库利奇热阴极管",
+    "opening": "想让两次曝光条件一样，早期的操作人员却得跟一团看不见的气体较劲。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "玻璃管里要留一点气",
+        "body": "早期气体管在抽气时得留下一些气体。电子在管内加速，撞上气体分子，又撞出更多电子。麻烦在于管里的气压很难保持稳定，电子的数量和抵达阳极时的能量都受它影响。即使操作者没有碰开关，射线的表现也可能变。",
+        "facts": [
+          {
+            "label": "旧式管型",
+            "value": "气体管"
+          },
+          {
+            "label": "不稳定因素",
+            "value": "管内气压"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "从灯泡里借来钨丝",
+        "body": "威廉·库利奇在通用电气研究实验室做过白炽灯用的延性钨丝。1913年5月9日，他提交了一项真空管专利申请。在这种管子里，钨丝放在阴极，单独通电加热。灯丝热起来就能放出电子，玻璃管里的气体可以尽量抽走。",
+        "facts": [
+          {
+            "label": "申请年份",
+            "value": "1913年"
+          },
+          {
+            "label": "阴极材料",
+            "value": "钨丝"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "两件事可以分开调",
+        "body": "改变灯丝的加热电流，能改变它的温度，进而影响放出的电子数量。另一套电路在阴极和阳极之间提供加速电压，决定电子撞上靶面时能带多少能量。灯丝周围还有一个金属聚焦杯，把容易散开的电子束收向一小块靶面。",
+        "facts": [
+          {
+            "label": "电子来源",
+            "value": "热电子发射"
+          },
+          {
+            "label": "聚束部件",
+            "value": "金属聚焦杯"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "热量从另一头冒出来",
+        "body": "热阴极能提供更多电子，曝光所需的时间随之缩短。代价落在管子另一端，电子撞上阳极突然减速，只有一小部分动能变成X射线，大部分变成热。今天常用的医用X射线管仍沿用热阴极的基本思路，怎么把靶面上的热带走也一直是设计难题。",
+        "facts": [
+          {
+            "label": "主要能量去向",
+            "value": "阳极发热"
+          },
+          {
+            "label": "应用延续",
+            "value": "医用X射线管"
+          }
+        ]
+      }
+    ]
+  }
+}

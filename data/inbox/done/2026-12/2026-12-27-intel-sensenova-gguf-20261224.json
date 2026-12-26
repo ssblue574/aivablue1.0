@@ -1,0 +1,24 @@
+{
+  "id": "intel-sensenova-gguf-20261224",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-24",
+  "source": "商汤 OpenSenseNova",
+  "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF",
+  "verifiedSources": [
+    "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF",
+    "https://gitcode.com/SenseNova/SenseNova-Decision-4B-GGUF-Q4",
+    "https://aicoder.com/zh/news/news-20261225-sensetime-sensenova-decision-4b-gguf-open-source",
+    "https://m.ithome.com/html/1046560.htm"
+  ],
+  "title": "商汤发布决策模型两档量化权重，选小版本也要下载3.435 GB",
+  "lead": "SenseNova Decision 4B 新增 Q4 和 Q8 两个本地部署版本。官方命令行工具还要读入一份共享的视觉投影文件，纯文字任务也需要提供它。",
+  "content": "给一段视频标出某个动作从哪一秒开始、在哪一秒结束，或者从一张图片里框出指定物品，是商汤 SenseNova Decision 4B 可以接手的两类任务。继12月23日公开基础模型之后，商汤团队在24日提供了两套经过量化的 GGUF 文件。对准备把这类判断放在本地完成的开发者，最先改变的是要下载和保存多少数据。\n\n以体积较小的 Q4 版本为例，主文件为2.763 GB，包含分词器、量化后的语言模型和负责输出决策的部分。要按照团队给出的流程运行，还得准备一份0.672 GB的视觉投影文件，合计3.435 GB。换用 Q8 时，主文件增至4.502 GB，两份文件相加为5.174 GB。两档共用同一份视觉投影文件，想在同一台机器上比较效果，只需保存一份。两种版本也都保留了决策输出层原有的精度。\n\n实际接入时，应用可以给出问题和候选答案，读取每个选项的概率，或者直接取回目标框坐标、视频事件的起止时间。这样的输出便于接到已有的标注软件里。例如，审核员可以从模型标记的时间段开始回看，再手动修正边界。当前接口一次请求只能选图片或视频其中一种，做目标定位时只接受一张图片。\n\n官方列出的本地运行环境包括在 Linux 或 Windows 上使用支持 CUDA 的英伟达显卡，以及在配备苹果自研芯片的 Mac 上使用 Metal。处理视频还需要额外配置视频解码和媒体信息读取工具。文档标出的最高上下文长度为262144个词元，文字与视觉输入共用这个额度。设备内存、显存和运行设置都会限制实际可用长度，不能按下载包大小直接推算一台机器能处理多长的视频。",
+  "insight": "从 Q8 换到 Q4，两份必需文件的总量减少约三分之一。若用于视频粗标，建议对同一批中文指令和片段记录峰值内存、漏检次数及人工修正边界的耗时。输出层保留原精度，仍不足以证明压缩后的模型能省下同样多的复核时间。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Mac_mini_2024_M4.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Mac_mini_2024_M4.jpg",
+  "imageCredit": "Seasider53 / Wikimedia Commons，Apple 芯片本地部署平台示例 Mac mini M4（2024），非商汤测试现场，裁切转码，CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+}

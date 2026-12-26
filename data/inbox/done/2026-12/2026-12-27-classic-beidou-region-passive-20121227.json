@@ -1,0 +1,95 @@
+{
+  "id": "classic-beidou-region-passive-20121227",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "北斗二号让船上的接收机只听不发，也能算出位置",
+  "gist": "从十四颗卫星的轨道搭配到星上的铷原子钟，拆开看一次海上定位怎样完成。",
+  "source": "国家航天局、国务院新闻办公室与《中国科学院院刊》",
+  "sourceUrl": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760209/n6760215/c6809246/content.html",
+  "verifiedSources": [
+    "https://www.cnsa.gov.cn/n6758823/n6758844/n6760209/n6760215/c6809246/content.html",
+    "https://www.sastind.gov.cn/n10086167/n10086221/c10129812/content.html",
+    "https://www.sciengine.com/doi/pdf/5BE58BF360DB43C9AC548604E361E75A",
+    "https://www.cnsa.gov.cn/n6758824/n6759009/n6759043/n6759069/c6797105/content.html",
+    "https://www.cnsa.gov.cn/n6758823/n6758838/c6810140/content.html"
+  ],
+  "occurredAt": "2012-12-27",
+  "category": "卫星导航",
+  "risk": "区域服务有明确覆盖边界，短报文发送仍需要上行链路。",
+  "gap": "日期取区域服务正式开通日。封面为中国科学技术馆展示的北斗氢原子钟，对应第四章的后续技术，二号采用铷钟。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Beidou_atomic_clock_at_CSTM_02.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Beidou_atomic_clock_at_CSTM_02.jpg",
+  "imageCredit": "Shujianyang 摄，中国科学技术馆，Wikimedia Commons，CC BY-SA 4.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Beidou_atomic_clock_at_CSTM_02.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "中国 · 北斗二号区域卫星导航系统",
+    "opening": "一艘渔船想知道自己在哪儿，和它想把位置告诉岸上的家人，是两件不同的事。北斗二号让前一件事只靠接收信号就能办到。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "查船位不用先发问",
+        "body": "2012 年 12 月 27 日，北斗区域卫星导航系统正式向中国及亚太周边地区提供连续服务。二号保留了北斗一号的有源定位方式，又增加了无源定位。船上的终端可以接收多颗卫星的信号，在本地解算坐标。这里的无源说的是无需发射询问信号，接收机本身依然要用电。",
+        "facts": [
+          {
+            "label": "服务开通",
+            "value": "2012 年 12 月 27 日"
+          },
+          {
+            "label": "新增方式",
+            "value": "无源定位"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "十四颗星分三路走",
+        "body": "把天上的卫星画到一张图里，能看到三种走法。五颗地球静止轨道卫星相对地面守在固定方位，另五颗倾斜地球同步轨道卫星从地面看会南北移动，还有四颗运行在中圆地球轨道上。三组卫星共同组成区域星座，当时的服务范围还没有铺到全球。",
+        "facts": [
+          {
+            "label": "同步轨道",
+            "value": "静止五颗、倾斜五颗"
+          },
+          {
+            "label": "中圆轨道",
+            "value": "四颗"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "一微秒就差三百米",
+        "body": "接收机要从信号在路上花了多久来推算距离。电波以光速传播，时间差多算一微秒，折成路程就多出约三百米。北斗二号卫星带着铷原子钟，地面的监测站还要跟踪卫星的轨道和钟差。只有弄清卫星在哪里、何时发出信号，接收机才有可靠的测距依据。",
+        "facts": [
+          {
+            "label": "星载时钟",
+            "value": "铷原子钟"
+          },
+          {
+            "label": "一微秒光程",
+            "value": "约三百米"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "从看见船位到报出平安",
+        "body": "今天在中国科学技术馆能看到北斗的氢原子钟。它对应后来北斗三号的技术进展，2020 年 6 月 23 日升空的组网收官星就装有氢钟。回到渔船上，能在屏幕上读坐标的接收机，未必能发出一条报平安的消息。选设备时还得单独查它是否支持北斗短报文发送。",
+        "facts": [
+          {
+            "label": "后续星载设备",
+            "value": "氢原子钟"
+          },
+          {
+            "label": "向岸上发信",
+            "value": "短报文通信"
+          }
+        ]
+      }
+    ]
+  }
+}

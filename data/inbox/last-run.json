@@ -1,8 +1,43 @@
 {
-  "at": "2026-12-26T23:28:20.921+08:00",
-  "accepted": 0,
+  "at": "2026-12-27T00:59:08.187+08:00",
+  "accepted": 29,
+  "cards": 0,
+  "articles": 12,
   "rejected": 1,
   "skipped": 0,
+  "acceptedIds": [
+    "classic-beagle-earnshaw-509-18311227",
+    "classic-beidou-region-passive-20121227",
+    "classic-boston-shuttle-18510812",
+    "classic-claas-super-turn-1946",
+    "classic-fitzroy-doorway-1923",
+    "classic-gunma-cocoon-1872",
+    "classic-haloid-powder-1959",
+    "classic-jiande-roof-19600422",
+    "classic-le-creusot-gravity-hammer-1876",
+    "classic-potomac-terminal-18841206",
+    "classic-schenectady-filament-19130509",
+    "classic-ss1-rectifier-1968",
+    "classic-tarn-slide-20040528",
+    "classic-tiantan-rings-1889",
+    "classic-vientiane-control-20211203",
+    "classic-whampoa-upper-1912",
+    "classic-yichang-caisson-20160918",
+    "intel-aba-chengdu-uhv-20261225",
+    "intel-dutch-meta-glasses-20261224",
+    "intel-india-ham-talcher-20261224",
+    "intel-isro-uprighting-20261224",
+    "intel-jiangsu-spot-power-20261224",
+    "intel-korea-rail-safety-20261224",
+    "intel-rust-1101-function-optimization-20261224",
+    "intel-sensenova-gguf-20261224",
+    "startup-astrolab-surface-mating-20261221",
+    "startup-bcomp-flax-roving-20261124",
+    "startup-cartwheel-serve-dispatch-20261208",
+    "startup-playbook-operating-memory-20261123"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -23,22 +58,27 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1798300087239,
+      "retryAt": 1798305859824,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1798300087640,
+      "retryAt": 1798305860358,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-24-intel-poland-s11-bobolice-20261222.json",
       "id": "intel-poland-s11-bobolice-20261222",
       "candidateSha256": "6153e8c0d7d498c9d3975627319d31f135ba578b9026f6af8361c1128366e84a",
-      "retryAt": 1798300113732,
+      "retryAt": 1798305886851,
       "reason": "intel-poland-s11-bobolice-20261222 A 来源只有 1 条可读（需 2 条）；不合格：https://www.gov.pl/web/gddkia-szczecin/s11-bobolice---szczecinek-oddana-do-ruchu → timeout（The operation was aborted）；https://www.gov.pl/web/gddkia/s11-bobolice---szczecinek → timeout（The operation was aborted）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 304,
+    "articles": 517,
+    "classics": 249
+  }
 }
