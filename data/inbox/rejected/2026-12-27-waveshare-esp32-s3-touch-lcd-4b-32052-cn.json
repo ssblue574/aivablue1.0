@@ -1,0 +1,169 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-4b-32052-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-4B",
+  "price": {
+    "value": 199.98,
+    "currency": "CNY",
+    "type": "微雪中国商城单件含普票在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4B.htm",
+  "chinaPrice": {
+    "value": 199.98,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-27"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4B.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-4b.htm"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4B.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-4B/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4B/b065788346cb1b07bff4ebafa72f40789ba5e923/README_ZH.md",
+    "https://github.com/ycamp78/ultron-panel/commit/571cc0f26d98cce92baf669c3bab24ecdf32c3cc",
+    "https://github.com/ycamp78/ultron-panel/releases/tag/v2026.12.23-65",
+    "https://raw.githubusercontent.com/ycamp78/ultron-panel/d4d5b8f587a1f16a12eab1cac2adde8f76b0ac4e/BUILD.md",
+    "https://raw.githubusercontent.com/ycamp78/ultron-panel/d4d5b8f587a1f16a12eab1cac2adde8f76b0ac4e/components/altheon_bsp/README.md",
+    "https://raw.githubusercontent.com/ycamp78/ultron-panel/d4d5b8f587a1f16a12eab1cac2adde8f76b0ac4e/README.md",
+    "https://raw.githubusercontent.com/ycamp78/ultron-panel/d4d5b8f587a1f16a12eab1cac2adde8f76b0ac4e/main/altheon_main.c",
+    "https://raw.githubusercontent.com/ycamp78/ultron-panel/d4d5b8f587a1f16a12eab1cac2adde8f76b0ac4e/components/altheon_audio/altheon_audio.c",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-lcd-4b.htm"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4B/b065788346cb1b07bff4ebafa72f40789ba5e923/docs/images/esp32-s3-touch-lcd-4b.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4B/b065788346cb1b07bff4ebafa72f40789ba5e923/LICENSE",
+  "name": "微雪 ESP32-S3-Touch-LCD-4B 智能 86 盒开发板",
+  "title": "在微雪 4B 面板上点一下，语音助手怎么判断你说完了？",
+  "gist": "社区项目 Altheon 给微雪四英寸触控面板提供了可安装的语音助手。手指点屏开始一轮问答，面板根据音量和停顿截取语音，再由联网服务转写、生成回答并合成声音。",
+  "category": "智能硬件 · 语音交互",
+  "source": "微雪电子中国商城、原厂开发板文档与 ycamp78 的 Altheon 发行包、构建说明及音频源码",
+  "occurredAt": "2026-12-03",
+  "occurredAtBasis": "北京时间 2026 年 12 月 3 日，社区作者 ycamp78 在 ultron-panel 的首个提交 571cc0f 中交付面向 ESP32-S3-Touch-LCD-4B 的语音助手固件工程，项目随后更名为 Altheon。北京时间 12 月 24 日发布的 v2026.12.23-65 提供 Windows 安装包，同版源码可核对触屏启动、语音分段和识别回调。事件为第三方应用交付。",
+  "smartFeature": "点击触屏启动拾音，面板根据声音能量与停顿自动结束录音，联网识别语音和语言，交给对话模型生成回复并合成语音，用户提问时不用一直按住屏幕。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/ycamp78/ultron-panel/d4d5b8f587a1f16a12eab1cac2adde8f76b0ac4e/BUILD.md",
+  "risk": "录音及提问会送往外部服务，设置页需要填写网络信息和服务密钥。公共空间要避免误录旁人谈话。",
+  "gap": "未独立实测中文识别率、响应速度及大陆网络下的服务可用性。微雪配置清单只列开发板，须另核扬声器和服务费用。",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-4B 原厂文档开发板图，Apache License 2.0，缩放用作封面。图中为原厂展示画面。",
+  "features": [
+    "轻点屏幕启动当前角色的问候和录音",
+    "依据声音能量、静音时长和录音上限自动分段",
+    "利用转写服务返回的语种信息处理本轮提问并合成语音回复"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "32052"
+    },
+    {
+      "label": "模组",
+      "value": "ESP32-S3-WROOM-1-N16R8"
+    },
+    {
+      "label": "屏幕",
+      "value": "4 英寸 IPS LCD，480 × 480 像素"
+    },
+    {
+      "label": "触控",
+      "value": "GT911 五点电容触控"
+    },
+    {
+      "label": "音频",
+      "value": "ES7210 麦克风 ADC、ES8311 编解码器"
+    },
+    {
+      "label": "扬声器接口",
+      "value": "MX1.25 2P，支持 8 Ω 2 W"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash、8 MB PSRAM"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 社区语音助手",
+    "opening": "在厨房里看英文菜谱，遇到陌生的烹饪术语，可以点一下台边的小屏，问完就把手收回来。社区作者 ycamp78 把这样的短问答放到了微雪 4B 面板上。要让它听全一句话，先得弄清它怎样判断停顿。",
+    "chapters": [
+      {
+        "kicker": "启动",
+        "title": "轻点圆球，等到面板开始听",
+        "body": "12 月 3 日，ycamp78 公开了这套面板语音助手的固件工程，后来把它命名为 Altheon。以 12 月下旬发布的安装包为例，轻点界面上的圆球，触控程序会把这次请求交给一个独立任务。当前角色先发出问候，界面再切到聆听状态，随后程序开始读取麦克风数据。把问候和录音从绘制界面的任务里分开，是为了让屏幕不用停在那里等网络返回。使用时可以看状态再开口，也不用按住按钮等到说完。",
+        "facts": [
+          {
+            "label": "触摸控制器",
+            "value": "GT911"
+          },
+          {
+            "label": "输入路径",
+            "value": "ES7210 麦克风模数转换器"
+          }
+        ]
+      },
+      {
+        "kicker": "断句",
+        "title": "停顿接近一秒，后半句可能被截走",
+        "body": "面板逐段读取声音，计算每段信号的均方根值。只要达到设定的能量门槛，程序就标记为已经听到声音，同时将静音计时清零。之后如果声音一直低于门槛，静音累计到约 800 毫秒就结束录音。录音还有约十秒的上限。边想边说的人如果在菜名和问题之间停得太久，第一段可能已经送去识别。反过来，持续的抽油烟机声也可能超过门槛，让程序迟迟等不到安静的间隙。",
+        "facts": [
+          {
+            "label": "静音设置",
+            "value": "800 毫秒"
+          },
+          {
+            "label": "单次采集上限设置",
+            "value": "10000 毫秒"
+          }
+        ]
+      },
+      {
+        "kicker": "回答",
+        "title": "听到了声音，接下来才识别内容",
+        "body": "前面的音量判断只负责划出录音片段。程序检测到有效声音后，把音频交给联网转写服务。如果服务在文字之外还返回了语种，固件先处理语言信息，再把文本交给对话程序，方便这一轮回答就采用相应语言。生成的回答经过语音合成，才从音频输出端播放。这个过程要用到外部服务，断网时不能指望面板独立完成问答。接入家庭网络前，值得先确认服务能否在当地使用，以及录音交给谁处理。",
+        "facts": [
+          {
+            "label": "识别结果",
+            "value": "转写文本和可选的语种信息"
+          },
+          {
+            "label": "声音输出",
+            "value": "ES8311 编解码器与扬声器接口"
+          }
+        ]
+      },
+      {
+        "kicker": "安装",
+        "title": "199.98 元能买到哪些东西",
+        "body": "微雪中国商城的单件含普票价为 199.98 元，页面可直接下单，发货日以订单为准。国际商城同货号标价 33.99 美元。大陆配置清单只列一块开发板，计划听语音回复还要核对扬声器。Windows 用户可从社区发行页下载压缩包，解压后连接面板的 USB TO UART 口运行安装程序。首次启动用手机接入设置热点，填写无线网络和服务密钥。自行构建可按同版说明选用 ESP-IDF 5.4。硬件售后由购买渠道受理，社区固件的安装和服务接入需另行解决。",
+        "facts": [
+          {
+            "label": "硬件货号",
+            "value": "32052，ESP32-S3-Touch-LCD-4B"
+          },
+          {
+            "label": "核对版本",
+            "value": "Altheon v2026.12.23-65"
+          }
+        ]
+      }
+    ]
+  }
+}
