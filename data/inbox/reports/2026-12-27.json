@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
+      "admitted": 5,
+      "gap": 5,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 4,
+      "pendingRelease": 5,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -122,7 +122,7 @@
   "publication": {
     "nextCheck": "2026-12-27T09:00:00+08:00",
     "threshold": 10,
-    "pending": 31,
+    "pending": 32,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -131,7 +131,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 31,
+  "uniqueAdmitted": 32,
   "totalAdmitted": 27,
   "lines": {
     "科技": {
@@ -424,8 +424,9 @@
     },
     "startup": {
       "today": {
-        "total": 4,
+        "total": 5,
         "subjects": {
+          "CN": 1,
           "US": 2,
           "CH": 1,
           "DE": 1
@@ -434,13 +435,12 @@
         "markets": {},
         "sources": {},
         "exposed": {
+          "CN": 1,
           "US": 2,
           "CH": 1,
           "DE": 1
         },
         "concentrated": [
-          "CH",
-          "DE",
           "US"
         ],
         "topSources": [
@@ -459,12 +459,17 @@
           [
             "serverobotics.com",
             1
+          ],
+          [
+            "spirit-ai.com",
+            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 87,
+        "total": 88,
         "subjects": {
+          "CN": 9,
           "US": 24,
           "CH": 2,
           "DE": 8,
@@ -479,7 +484,6 @@
           "AU": 1,
           "FR": 3,
           "CA": 3,
-          "CN": 8,
           "BR": 2,
           "KR": 5,
           "SG": 3,
@@ -501,6 +505,7 @@
           "AE": 1
         },
         "exposed": {
+          "CN": 9,
           "US": 24,
           "CH": 2,
           "DE": 8,
@@ -515,7 +520,6 @@
           "AU": 1,
           "FR": 3,
           "CA": 3,
-          "CN": 8,
           "KR": 6,
           "BR": 2,
           "SG": 3,
@@ -572,7 +576,7 @@
   },
   "startup": {
     "since": "2026-12-27",
-    "admitted": 4,
+    "admitted": 5,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -616,7 +620,8 @@
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
-    "startup-playbook-operating-memory-20261123"
+    "startup-playbook-operating-memory-20261123",
+    "startup-spirit-moz1-unseen-tasks-20261208"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -650,7 +655,8 @@
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
-    "startup-playbook-operating-memory-20261123"
+    "startup-playbook-operating-memory-20261123",
+    "startup-spirit-moz1-unseen-tasks-20261208"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",

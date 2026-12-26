@@ -30213,6 +30213,55 @@
   ],
   "articles": [
     {
+      "id": "startup-spirit-moz1-unseen-tasks-20261208",
+      "channel": "startup",
+      "occurredAt": "2026-12-08",
+      "displayDate": "2026-12-08",
+      "line": "资讯",
+      "source": "千寻智能",
+      "sourceUrl": "https://www.spirit-ai.com/research/spirit-v1-8",
+      "locales": {
+        "zh": {
+          "title": "千寻智能开源 Spirit v1.8，Moz1 在陌生任务中完成四成操作",
+          "lead": "把机器人放进没见过的场景，换一批物品再下指令，它还能做对多少次？千寻智能公布了每个模型在同一款机器人上接受970次测试的结果。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12月8日，千寻智能开源了具身基础模型 Spirit v1.8。公司公布的技术报告把两件容易混淆的事分开测试，一是模型预测的动作和示范动作有多接近，二是装到机器人上以后，它能不能把一件事真正做完。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "先看训练。千寻智能在模型规模相近的条件下比较了两代产品。用500小时数据预训练的新版模型，动作预测误差低于用5000小时数据预训练的上一代 Spirit v1.5。这个结果针对的是预测误差。要估算一家工厂能省下多少采集费用，还得考虑设备适配、现场示范和验收各需要多长时间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "在真机环节，团队把新版模型和另外两个模型都装到自研的 Moz1 机器人上。由于各模型原先适配的机器人不同，研究人员先给它们相同数量的遥操作数据做适配，再拿出66个未见过的任务情境，逐一测试194条指令。每条重复五次，Spirit v1.8 在这970次尝试中取得了40.4%的成功率。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "如果允许先看少量示范，结果又会怎样？团队为每类任务提供20条示范，用来微调模型。新版在这一组测试中的成功率达到62.2%。这次考的是31个情境下的94个用例，题目和前一组不同，不能把两个百分比直接相减来衡量示范的收益。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "千寻智能成立于2024年，在杭州设有华东研发总部。杭州网此前报道，其机器人已进入宁德时代的生产场景。本次公布的数字来自公司组织的真机测试，不能据此推算宁德时代产线的作业合格率。"
+            }
+          ],
+          "insight": "工厂试用机器人时，可以留出一批从未用于训练的工件，先测直接操作，再给出示范后重测同一批工件。把人工接管次数和完成时间一起记下来，更容易判断换线时要投入多少人手。"
+        }
+      },
+      "image": "/images/cards/startup-spirit-moz1-unseen-tasks-20261208.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://mma.prnewswire.com/media/2920194/image4.jpg?p=original",
+      "imageCredit": "千寻智能（Spirit AI）供图，经 PR Newswire 分发。Moz1 在宁德时代电池产线作业的资料照片，非本次评测现场。",
+      "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/",
+      "founded": "2024年1月",
+      "location": "中国杭州市（华东研发总部）",
+      "customerType": "电池及汽车零部件等制造企业、机器人应用开发团队",
+      "stage": "已进入制造业产线，新版具身模型开源并披露真机评测",
+      "gap": "客户尚未在这些材料中披露新版模型的产线节拍和连续运行合格率。",
+      "admittedOn": "2026-12-27"
+    },
+    {
       "id": "intel-tianjin-g2-charging-20261225",
       "channel": "intel",
       "kind": "headline",
