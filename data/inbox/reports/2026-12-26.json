@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -132,8 +132,8 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 3,
+    "needed": 7,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -141,7 +141,7 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 18,
+  "uniqueAdmitted": 19,
   "totalAdmitted": 16,
   "lines": {
     "科技": {
@@ -433,19 +433,19 @@
     },
     "startup": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {
-          "US": 1,
-          "JP": 1
+          "JP": 2,
+          "US": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "JP": 1
+          "JP": 2
         },
         "exposed": {
-          "US": 1,
-          "JP": 1
+          "JP": 2,
+          "US": 1
         },
         "concentrated": [],
         "topSources": [
@@ -456,14 +456,18 @@
           [
             "kepple.co.jp",
             1
+          ],
+          [
+            "kyoto-unicap.co.jp",
+            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 86,
+        "total": 87,
         "subjects": {
+          "JP": 5,
           "US": 24,
-          "JP": 4,
           "DK": 1,
           "ES": 3,
           "GB": 6,
@@ -485,7 +489,7 @@
         "subjectUnknown": 2,
         "markets": {},
         "sources": {
-          "JP": 1,
+          "JP": 2,
           "DK": 1,
           "CA": 2,
           "DE": 2,
@@ -495,8 +499,8 @@
           "AE": 1
         },
         "exposed": {
+          "JP": 5,
           "US": 24,
-          "JP": 4,
           "DK": 1,
           "ES": 4,
           "GB": 9,
@@ -564,7 +568,7 @@
   },
   "startup": {
     "since": "2026-12-26",
-    "admitted": 2,
+    "admitted": 3,
     "target": 10
   },
   "candidateIdsToday": 74,
@@ -606,6 +610,7 @@
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224",
     "startup-marutope-one-ev-20261223",
+    "startup-rhinoflux-biomass-pilot-20261216",
     "startup-robustai-carter-vitamin-shoppe-20261222"
   ],
   "liveIds": [
@@ -628,6 +633,7 @@
   ],
   "awaitingReleaseIds": [
     "startup-marutope-one-ev-20261223",
+    "startup-rhinoflux-biomass-pilot-20261216",
     "startup-robustai-carter-vitamin-shoppe-20261222"
   ],
   "waitingIds": [
