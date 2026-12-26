@@ -1,0 +1,38 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-genopsys-800g-ovcs-delivery-20261216",
+  "founded": "2023年（据 FINDIT 创业资料，台湾分公司于当年3月获准设立）",
+  "location": "中国台湾新竹县竹北市（分公司经营地），公司在美国注册",
+  "customerType": "人工智能数据中心运营方，现场验证客户包括两家电信运营商和一家汽车制造商",
+  "stage": "400G 系统已销售，800G 光交换系统完成首次商业出货",
+  "occurredAt": "2026-12-16",
+  "title": "构光科技首次交付800G动态光交换系统，瞄准跨数据中心互连",
+  "lead": "在日本完成三次客户现场验证、卖出多套400G设备后，构光科技把光交换系统推进到800G商业交付。首批客户名称、采购数量和合同金额尚未披露。",
+  "content": "12月16日，台湾《经济日报》报道，构光科技（GeNopsys Technologies）已完成新款800G光虚电路交换系统的首次商业出货。公司次日发布英文公告，确认这批设备既面向单个数据中心内部的集群扩展，也面向不同数据中心之间的连接。\n\n构光科技由阳明交通大学教授团队创办，在美国注册，在新竹设有分公司。按照企业披露的商业化进度，团队此前在日本与两家电信运营商和一家大型汽车制造商完成了三次现场验证，从今年3月起陆续售出多套400G系统。日本网络设备企业 APRESIA 是当地分销合作伙伴。公司没有说明哪一家测试客户采购了新款设备。\n\n在一组服务器协同训练模型时，某一阶段需要频繁交换数据的机器，到了下一阶段可能就要与另一批机器通信。构光科技开发的 DOVINSY 系统通过软件控制光路，根据通信需求调整哪些端点彼此相连。它希望数据经过网络时能尽量沿光路传输，减少中途在光信号与电信号之间来回转换的次数。\n\n这并不意味着机房要撤掉所有电交换设备。公司正与交换机厂商 UfiSpace 及一家未具名的服务器制造商合作，把计算设备、接入层电交换机与动态光交换系统组合起来。英国行业媒体 IN Electronics & Design 指出，公开资料尚未说明这次收货的客户是否采用了这套组合。\n\n对准备扩容的机房，800G是设备速率指标。应用能否更快跑完，还取决于有多少条连接能同时工作、改变路径需要多长时间，以及任务运行中通信对象变动得有多频繁。此次出货消息没有给出客户现场与原有网络的对照数据。",
+  "insight": "国内算力中心做采购测试时，可以各选一组通信对象长期固定和频繁变化的任务，比较两套网络下的作业完成时间和总耗电量。两组结果的差距有助于判断光交换设备更适合放在哪一层。",
+  "gap": "按最早公开报道日记录首次出货消息，实际交接时刻、买方及订单规模未披露。",
+  "source": "经济日报",
+  "sourceUrl": "https://money.udn.com/money/story/5612/9944430?from=edn_next_story",
+  "referenceUrls": [
+    "https://www.prnewswire.com/apac/news-releases/genopsys-technologies-announces-commercial-delivery-of-the-worlds-first-800g-dynamic-optical-switching-system-for-ai-networking-302970270.html",
+    "https://www.inelectronics.co.uk/genopsys-delivers-first-800g-optical-switching-system/",
+    "https://findit.sme.gov.tw/tw/Startup/dFJRVXNybHpGekd3enRmeFpicGR5dz09/Basic",
+    "https://info.technews.tw/company/90009713-%E7%BE%8E%E5%95%86%E6%A7%8B%E5%85%89%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "https://www.sipa.gov.tw/home.jsp?contlink=ap%2Finformation_1_view.jsp&dataserno=202403290004&menudata=null&mserno=201001210001&serno=201001210002"
+  ],
+  "verifiedSources": [
+    "https://money.udn.com/money/story/5612/9944430?from=edn_next_story",
+    "https://www.prnewswire.com/apac/news-releases/genopsys-technologies-announces-commercial-delivery-of-the-worlds-first-800g-dynamic-optical-switching-system-for-ai-networking-302970270.html",
+    "https://www.inelectronics.co.uk/genopsys-delivers-first-800g-optical-switching-system/",
+    "https://findit.sme.gov.tw/tw/Startup/dFJRVXNybHpGekd3enRmeFpicGR5dz09/Basic",
+    "https://info.technews.tw/company/90009713-%E7%BE%8E%E5%95%86%E6%A7%8B%E5%85%89%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "https://www.sipa.gov.tw/home.jsp?contlink=ap%2Finformation_1_view.jsp&dataserno=202403290004&menudata=null&mserno=201001210001&serno=201001210002"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2055175/20261216091751EST_image_1.jpg?id=OA3134585&p=original",
+  "imageCredit": "GeNopsys Technologies, Inc. 经 PR Newswire 发布，团队在洛杉矶 OFC 2026 展位的资料照片，非交付现场",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}
