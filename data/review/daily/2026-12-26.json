@@ -224,6 +224,42 @@
         "classics": 227
       },
       "liveFp": "9cfe83e4b3eca7ff"
+    },
+    {
+      "at": "2026-12-26T21:08:49.665+08:00",
+      "slot": "BJ-21",
+      "runId": "51952173725",
+      "attempt": "1",
+      "upstreamId": 51950436068,
+      "stage": "fire",
+      "action": "hook"
+    },
+    {
+      "at": "2026-12-26T21:09:50.943+08:00",
+      "slot": "BJ-21",
+      "runId": "51952173725",
+      "attempt": "1",
+      "upstreamId": 51950436068,
+      "stage": "verify",
+      "action": "live-confirmed",
+      "before": {
+        "cards": 282,
+        "articles": 488,
+        "classics": 227
+      },
+      "after": {
+        "cards": 287,
+        "articles": 505,
+        "classics": 232
+      },
+      "main": {
+        "cards": 287,
+        "articles": 505,
+        "classics": 232
+      },
+      "match": true,
+      "seconds": 61,
+      "error": ""
     }
   ],
   "main": {
@@ -236,12 +272,12 @@
   },
   "mainSha": "0fee726c0f2e9f5f9dcd4b66f9aa564f56a8aef3",
   "lastRelease": {
-    "at": "2026-12-26T09:02:08.162+08:00",
-    "fp": "9cfe83e4b3eca7ff",
+    "at": "2026-12-26T21:09:50.944+08:00",
+    "fp": "2066c34c517eb743",
     "counts": {
-      "cards": 282,
-      "articles": 488,
-      "classics": 227
+      "cards": 287,
+      "articles": 505,
+      "classics": 232
     }
   }
 }
