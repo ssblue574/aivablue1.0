@@ -22,17 +22,17 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 6,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 16,
       "nextDayDrafts": 1,
       "reserveGap": 9,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 1,
       "verifiedReserveGap": 9
     },
@@ -91,8 +91,7 @@
   "priority": [
     "product",
     "flash",
-    "startup",
-    "intel"
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -141,8 +140,8 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 8,
-    "needed": 2,
+    "pending": 9,
+    "needed": 1,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -150,8 +149,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 24,
-  "totalAdmitted": 20,
+  "uniqueAdmitted": 25,
+  "totalAdmitted": 21,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -169,7 +168,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 9,
+      "admitted": 10,
       "waiting": 0,
       "reference": 10
     },
@@ -328,16 +327,16 @@
     },
     "intel": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 4,
+          "CN": 5,
           "NZ": 1
         },
         "exposed": {
-          "CN": 4,
+          "CN": 5,
           "NZ": 1
         },
         "concentrated": [
@@ -367,12 +366,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 105,
+        "total": 106,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 13,
+          "CN": 14,
           "NZ": 3,
           "BR": 4,
           "KR": 4,
@@ -389,7 +388,7 @@
           "ZA": 1
         },
         "exposed": {
-          "CN": 13,
+          "CN": 14,
           "NZ": 3,
           "BR": 4,
           "KR": 4,
@@ -631,6 +630,7 @@
     "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-hunyuan-computer-use-20261224",
+    "intel-jiaolong-indian-ocean-101-20261225",
     "intel-nea-wind-solar-additions-20261224",
     "intel-nz-pakowhai-interchange-20261223",
     "intel-pinggu-cross-border-fares-20261225",
@@ -664,6 +664,7 @@
     "classic-sumatra-pressure-20041226",
     "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
+    "intel-jiaolong-indian-ocean-101-20261225",
     "intel-nea-wind-solar-additions-20261224",
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
