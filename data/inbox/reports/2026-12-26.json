@@ -26,8 +26,8 @@
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
-      "visible": 6,
-      "pendingRelease": 7,
+      "visible": 13,
+      "pendingRelease": 0,
       "openTopics": 16,
       "nextDayDrafts": 7,
       "reserveGap": 3,
@@ -43,11 +43,11 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 10,
+      "visible": 10,
+      "pendingRelease": 0,
       "openTopics": 41,
-      "nextDayDrafts": 1,
-      "reserveGap": 9,
+      "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true,
       "rehearsed": 1,
@@ -77,14 +77,14 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 10,
-      "pendingRelease": 5,
+      "visible": 15,
+      "pendingRelease": 0,
       "openTopics": 3,
       "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     }
   },
@@ -99,6 +99,7 @@
     "rehearsal": {
       "passed": [
         "classic-boston-shuttle-18510812",
+        "classic-fitzroy-doorway-1923",
         "classic-gunma-cocoon-1872",
         "classic-haloid-powder-1959",
         "classic-jiande-roof-19600422",
@@ -106,6 +107,7 @@
         "classic-schenectady-filament-19130509",
         "classic-tarn-slide-20040528",
         "classic-tiantan-rings-1889",
+        "classic-vientiane-control-20211203",
         "classic-whampoa-upper-1912",
         "classic-yichang-caisson-20160918",
         "intel-aba-chengdu-uhv-20261225",
@@ -118,14 +120,13 @@
         "classic-bedok-fibres-2003"
       ],
       "untested": [
-        "classic-fitzroy-doorway-1923",
-        "classic-vientiane-control-20211203",
         "intel-india-ham-talcher-20261224",
         "intel-jiangsu-spot-power-20261224",
-        "intel-sensenova-gguf-20261224"
+        "intel-sensenova-gguf-20261224",
+        "startup-astrolab-surface-mating-20261221"
       ]
     },
-    "checkedAt": "2026-12-26T11:24:29.399Z",
+    "checkedAt": "2026-12-26T13:11:36.649Z",
     "eligibleIds": [
       "classic-boston-shuttle-18510812",
       "classic-fitzroy-doorway-1923",
@@ -146,6 +147,7 @@
       "intel-korea-rail-safety-20261224",
       "intel-rust-1101-function-optimization-20261224",
       "intel-sensenova-gguf-20261224",
+      "startup-astrolab-surface-mating-20261221",
       "startup-playbook-operating-memory-20261123"
     ],
     "skipped": [],
@@ -158,16 +160,16 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-26T21:00:00+08:00",
+    "nextCheck": "2026-12-27T09:00:00+08:00",
     "threshold": 10,
-    "pending": 22,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
-      "used": 1,
+      "used": 2,
       "limit": 2,
-      "left": 1
+      "left": 0
     },
-    "targetDay": "2026-12-26"
+    "targetDay": "2026-12-27"
   },
   "uniqueAdmitted": 38,
   "totalAdmitted": 28,
@@ -737,33 +739,31 @@
     "classic-avon-traveller-18641208",
     "classic-chicago-fold-1942",
     "classic-filisur-crane-1902",
+    "classic-kensington-tables-1991",
     "classic-liberty-bars-1986",
     "classic-naniwa-retrofit-1931",
     "classic-ohio-strip-19630702",
     "classic-painter-skirt-1892",
-    "classic-queensferry-arms-18900304",
-    "classic-wulingyuan-shaft-2002",
-    "classic-yangchun-grid-20091226",
-    "intel-hunyuan-computer-use-20261224",
-    "intel-nz-pakowhai-interchange-20261223",
-    "intel-pinggu-cross-border-fares-20261225",
-    "intel-rongpu-bridge-cable-support-20261225",
-    "intel-ruby-zjit-runtime-20261225",
-    "intel-yaogan51-december-trio-20261224"
-  ],
-  "awaitingReleaseIds": [
-    "classic-kensington-tables-1991",
     "classic-paris-lightspot-18981226",
+    "classic-queensferry-arms-18900304",
     "classic-sumatra-pressure-20041226",
+    "classic-wulingyuan-shaft-2002",
     "classic-yan-dun-shelter-20141226",
+    "classic-yangchun-grid-20091226",
     "classic-yongbi-sixtracks-20121226",
     "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-fujiyama-hathras-battery-20261223",
+    "intel-hunyuan-computer-use-20261224",
     "intel-jiaolong-indian-ocean-101-20261225",
     "intel-jibin-rail-opening-20261226",
     "intel-juazeiro-br407-20261223",
     "intel-nea-wind-solar-additions-20261224",
+    "intel-nz-pakowhai-interchange-20261223",
+    "intel-pinggu-cross-border-fares-20261225",
+    "intel-rongpu-bridge-cable-support-20261225",
+    "intel-ruby-zjit-runtime-20261225",
+    "intel-yaogan51-december-trio-20261224",
     "startup-axelera-europa-sipearl-20261202",
     "startup-bioelectrix-gobia-dressing-20261207",
     "startup-bounce-daily-sofina-20261223",
@@ -775,6 +775,7 @@
     "startup-skydio-danbury-dock-20261118",
     "startup-ventrilabs-zhaw-validation-20261118"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
