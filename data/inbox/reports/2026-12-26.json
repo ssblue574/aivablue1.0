@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 10,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 3,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -150,7 +150,7 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 19,
+    "pending": 20,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -159,8 +159,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 35,
-  "totalAdmitted": 25,
+  "uniqueAdmitted": 36,
+  "totalAdmitted": 26,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -183,7 +183,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 13,
+      "admitted": 14,
       "waiting": 0,
       "reference": 10
     }
@@ -624,10 +624,20 @@
     "admitted": 10,
     "target": 10
   },
-  "candidateIdsToday": 74,
+  "candidateIdsToday": 75,
   "selectedIds": 58,
-  "assignedDistinct": 58,
+  "assignedDistinct": 59,
   "batches": [
+    {
+      "version": "7fd4091220c684993eb78b6b842115a3fb6c66f3016a8f3d351924d81c3ec64e",
+      "planned": 58,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "current",
       "planned": 58,
@@ -654,6 +664,7 @@
     "classic-naniwa-retrofit-1931",
     "classic-ohio-strip-19630702",
     "classic-painter-skirt-1892",
+    "classic-paris-lightspot-18981226",
     "classic-queensferry-arms-18900304",
     "classic-sumatra-pressure-20041226",
     "classic-wulingyuan-shaft-2002",
@@ -702,6 +713,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-kensington-tables-1991",
+    "classic-paris-lightspot-18981226",
     "classic-sumatra-pressure-20041226",
     "classic-yongbi-sixtracks-20121226",
     "intel-arch-distrobox-go-20261226",
