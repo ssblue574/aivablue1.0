@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-26",
+  "mailboxCommit": "d0817e0968f3a52e2c8f5b5436da329c10d4040b",
+  "mailboxFiles": 3,
+  "processed": 3,
+  "deferred": 0,
+  "imported": 0,
+  "records": [
+    {
+      "file": "rss-handoff/2026-12-25/haply-harp-ces-2027-announcement-20261223.json",
+      "blob": "9a40d841230148b95caf3ce2aa3dc73df27737fa",
+      "mailboxCommit": "d0817e0968f3a52e2c8f5b5436da329c10d4040b",
+      "status": "existing-candidate-or-draft",
+      "packetSha256": "d14327f074ca94d3fbc4923c4fe0931457bf86322ce9aaa979aa6d2e09caa89e",
+      "eventKey": "haply-harp-ces-2027-announcement-20261223",
+      "requestedId": "intel-haply-harp-ces-2027-announcement-20261223",
+      "candidateId": "intel-haply-harp-ces-2027-announcement-20261223",
+      "origin": "data/queue/candidates",
+      "reason": "deduplication: existing event/source/title; not a new import",
+      "planStatus": "selected"
+    },
+    {
+      "file": "rss-handoff/2026-12-25/tactilia-schunk-spin-off-rename-20261118.json",
+      "blob": "c1e53c492df8dec8c24f69cbd644ab66a86e061e",
+      "mailboxCommit": "d0817e0968f3a52e2c8f5b5436da329c10d4040b",
+      "status": "existing-candidate-or-draft",
+      "packetSha256": "8573d8f15898662a56897dfe223a7cdb4992368b850c3872e170b34334236595",
+      "eventKey": "tactilia-schunk-spin-off-rename-20261118",
+      "requestedId": "startup-tactilia-schunk-spin-off-rename-20261118",
+      "candidateId": "startup-tactilia-schunk-spin-off-rename-20261118",
+      "origin": "data/queue/candidates",
+      "reason": "deduplication: existing event/source/title; not a new import",
+      "planStatus": "selected"
+    },
+    {
+      "file": "rss-handoff/2026-12-25/thames-beagley-ai-open-npu-driver-20261222.json",
+      "blob": "e2307ef00bae2c9c6957cb517cfaaccee96b2e83",
+      "mailboxCommit": "d0817e0968f3a52e2c8f5b5436da329c10d4040b",
+      "status": "blocked",
+      "packetSha256": "cbcbdb0b81273979858f778894e010de0c9fdef3df91144336fbac85c49f00b9",
+      "eventKey": "thames-beagley-ai-open-npu-driver-20261222",
+      "requestedId": "intel-thames-beagley-ai-open-npu-driver-20261222",
+      "reason": "outside occurrence window"
+    }
+  ],
+  "planGeneratedAt": "2026-12-26T09:52:24.296+08:00"
+}
