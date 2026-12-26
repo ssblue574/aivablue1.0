@@ -28255,6 +28255,51 @@
   ],
   "articles": [
     {
+      "id": "intel-hunyuan-computer-use-20261224",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-24",
+      "displayDate": "2026-12-24",
+      "line": "资讯",
+      "source": "腾讯混元",
+      "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash",
+      "locales": {
+        "zh": {
+          "title": "腾讯把混元 Hy4.1 flash 接入 WorkBuddy，电脑操作测试仍有约四分之一任务未完成",
+          "lead": "12月24日，腾讯公布新版混元模型并在WorkBuddy中提供电脑操作功能。腾讯报告的OSWorld 2.1任务成功率为74.9%，跨应用协作仍是团队列明的改进方向。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在浏览器里找到一份表格，把网页上的几个字段填进去，再把下载的文件归到指定文件夹，这些步骤都可以用来检验电脑操作助手。腾讯12月24日公布的Hy4.1 flash已接入WorkBuddy。团队在公开模型说明中列出了网页导航、填写表单和整理文件三类适用任务，同时提醒，多款应用之间的协调和专业工作流程还需要改进。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "腾讯给出的一项量化结果来自OSWorld 2.1。在这套电脑操作测试中，新模型的任务成功率为74.9%，比上一版Hy4 flash提高6.8个百分点。按同一口径倒推，旧版成功率约为68.1%。换成每百项测试任务来理解，新版平均能多做成接近七项，仍有约二十五项未能完成。这里统计的是任务结果，一项任务中可能包含多次点击、输入和窗口切换，不能把这个比例当作单次点击的准确率。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "开发者还可以从腾讯公布的模型页面取得标准版和INT4量化版的权重。根据模型说明，整个模型约有2200亿个参数，每处理一个词元会激活约120亿个参数。语言主干共42层，其中41层采用混合专家结构。处理不同输入时，模型只调用部分专家参与计算，但部署方仍要为整套权重安排存储和加载方式。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这一区别直接影响本地部署的预算。即使粗略地把全部2200亿个参数都按每个四比特计算，单是权重就约有1100亿字节。实际文件还会受到量化方式和保留精度的影响，运行时另有上下文缓存等开销。模型标称支持约一百万词元的上下文，团队如果想一次放进大量文件，还要单独测量长输入时的内存占用和等待时间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对于只打算使用现成客户端的人，最先能验证的是助手能否认对窗口、找到目标文件，并在修改后保存到正确的位置。腾讯公布的测试结果没有单独给出国内各类办公软件的成功率。"
+            }
+          ],
+          "insight": "企业试用时，建议把同一份任务拆成单应用和跨应用两组，记录最终结果正确且无需人工返工的比例。尤其要复查同名文件和重复提交，因为这类错误即使只发生在最后一步，也可能抵消前面自动操作节省的全部时间。"
+        }
+      },
+      "image": "/images/cards/intel-hunyuan-computer-use-20261224.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Tencent_Binhai_Mansion.jpg/960px-Tencent_Binhai_Mansion.jpg",
+      "imageCredit": "Wishva de Silva / Wikimedia Commons，2016年深圳腾讯滨海大厦资料照。裁切转码沿用 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Tencent_Binhai_Mansion.jpg",
+      "admittedOn": "2026-12-26"
+    },
+    {
       "id": "intel-yaogan51-december-trio-20261224",
       "channel": "intel",
       "kind": "headline",

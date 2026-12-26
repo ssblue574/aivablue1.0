@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
+      "admitted": 4,
+      "gap": 6,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 7,
+      "writeNow": 6,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -84,8 +84,8 @@
       "reserveGap": 5,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     }
   },
   "priority": [
@@ -99,17 +99,17 @@
   "inventory": {
     "day": "2026-12-27",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-boston-shuttle-18510812",
         "classic-jiande-roof-19600422",
         "classic-potomac-terminal-18841206",
         "classic-tarn-slide-20040528",
         "classic-yichang-caisson-20160918"
-      ]
+      ],
+      "failed": [],
+      "untested": []
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-26T00:54:34.200Z",
     "eligibleIds": [
       "classic-boston-shuttle-18510812",
       "classic-jiande-roof-19600422",
@@ -129,7 +129,7 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 13,
+    "pending": 14,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -138,8 +138,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 13,
-  "totalAdmitted": 13,
+  "uniqueAdmitted": 14,
+  "totalAdmitted": 14,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -157,7 +157,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 3,
+      "admitted": 4,
       "waiting": 0,
       "reference": 10
     },
@@ -316,7 +316,7 @@
     },
     "intel": {
       "today": {
-        "total": 3,
+        "total": 4,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -326,7 +326,9 @@
         "exposed": {
           "CN": 2
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN"
+        ],
         "topSources": [
           [
             "beijing.gov.cn",
@@ -337,13 +339,17 @@
             1
           ],
           [
+            "huggingface.co",
+            1
+          ],
+          [
             "ruby-lang.org",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 99,
+        "total": 100,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -555,6 +561,7 @@
     "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
+    "intel-hunyuan-computer-use-20261224",
     "intel-pinggu-cross-border-fares-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
@@ -571,6 +578,7 @@
     "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
+    "intel-hunyuan-computer-use-20261224",
     "intel-pinggu-cross-border-fares-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
