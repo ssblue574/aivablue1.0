@@ -33,8 +33,8 @@
       "reserveGap": 8,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 1,
-      "verifiedReserveGap": 9
+      "rehearsed": 2,
+      "verifiedReserveGap": 8
     },
     "startup": {
       "label": "初创雷达",
@@ -109,15 +109,15 @@
         "classic-tiantan-rings-1889",
         "classic-whampoa-upper-1912",
         "classic-yichang-caisson-20160918",
+        "intel-aba-chengdu-uhv-20261225",
         "intel-rust-1101-function-optimization-20261224"
       ],
       "failed": [],
       "untested": [
-        "classic-bedok-fibres-2003",
-        "intel-aba-chengdu-uhv-20261225"
+        "classic-bedok-fibres-2003"
       ]
     },
-    "checkedAt": "2026-12-26T04:54:06.756Z",
+    "checkedAt": "2026-12-26T07:22:04.547Z",
     "eligibleIds": [
       "classic-bedok-fibres-2003",
       "classic-boston-shuttle-18510812",
@@ -436,7 +436,7 @@
         ]
       },
       "next": {
-        "total": 1,
+        "total": 2,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -446,6 +446,10 @@
         "topSources": [
           [
             "blog.rust-lang.org",
+            1
+          ],
+          [
+            "www3.xinhuanet.com",
             1
           ]
         ]
