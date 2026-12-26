@@ -1,6 +1,166 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-s3-touch-amoled-18-29957-cn",
+      "name": "微雪 ESP32-S3-Touch-AMOLED-1.8 开发板（带锂电池版）",
+      "gist": "给微雪 1.8 英寸 V2 开发板刷入社区固件后，按住说话，松开就能把转写结果送进光标所在的窗口。新版能在四组识别配置间切换，适合英文听写，不能直接键入汉字。",
+      "source": "微雪电子中国商城、原厂硬件文档与 Stanislav Khromov 的 VocaKey 固件及同版说明",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.8.htm",
+      "occurredAt": "2026-12-11",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.com/about_us",
+      "model": "ESP32-S3-Touch-AMOLED-1.8",
+      "features": [
+        "按住屏幕或 BOOT 键录音，松开后提交语音识别",
+        "在触屏上切换最多四组转写服务、模型与语言配置",
+        "通过 USB 或蓝牙模拟键盘输入转写结果，支持撤销"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-touch-amoled-18-29957-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 169.68,
+        "currency": "CNY",
+        "type": "微雪中国商城单件含普票在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能硬件 · 语音输入",
+      "state": "在售",
+      "risk": "录音会发往选定的服务器，导出的配置文件含明文无线网络密码和服务密钥。输入前要确认光标所在窗口。",
+      "gap": "未核实各转写服务在中国大陆的可用性、费用与中文准确率。固件不能直接键入汉字，微雪未承诺为该社区应用提供售后。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/b28bc1abd5f52f9143b1af82f03417143759ba63/docs/images/ESP32-S3-Touch-AMOLED-1.8-hero.webp",
+      "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-AMOLED-1.8 原厂文档开发板图，Apache License 2.0，缩放用作封面。屏幕为原厂展示画面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/b28bc1abd5f52f9143b1af82f03417143759ba63/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 社区语音输入",
+        "opening": "在家用自己的服务器转写，出门换成另一家服务，过去要重新填写连接信息。VocaKey 现在把选择权放到了手边的小屏上。要先看清一个限制，识别服务即便返回中文，这块板也不能直接把汉字打出来。",
+        "chapters": [
+          {
+            "kicker": "录音",
+            "title": "把光标放好，再按住说话",
+            "body": "比如在英文表格里填写一段现场备注，先点进目标单元格，再按住屏幕上的说话按钮或机身的 BOOT 键。麦克风录下的声音以单声道形式暂存在板上，松手后固件才把这一段音频发给选好的转写服务。识别模型在服务器上处理声音，开发板等到最终文本返回，才通过 USB 或蓝牙逐个发送按键。这样做能避免识别过程反复修正前半句话时，表格里跟着一遍遍删除和重打。",
+            "facts": [
+              {
+                "label": "录音格式",
+                "value": "16 kHz 单声道 WAV"
+              },
+              {
+                "label": "输出方式",
+                "value": "USB 或蓝牙 HID 键盘"
+              }
+            ]
+          },
+          {
+            "kicker": "切换",
+            "title": "四组配置分别记住什么",
+            "body": "12 月 11 日，社区开发者 Stanislav Khromov 给 VocaKey 加入了四个配置位置。每一组都能分别保存接口地址、模型、语言和密钥。可以在设置网页上给第一组取名为“家里”，指向局域网中的兼容服务，再把第二组留给外部服务。出门前打开设备设置中的 Transcription，点选另一组，下一次听写就会用新的设置。选用第二到第四组时，主屏无线网络图标旁会显示编号，录音前可以再看一眼。",
+            "facts": [
+              {
+                "label": "配置上限",
+                "value": "四组，同时启用一组"
+              },
+              {
+                "label": "接口要求",
+                "value": "兼容 OpenAI 音频转写接口"
+              }
+            ]
+          },
+          {
+            "kicker": "边界",
+            "title": "服务能听懂，键盘却未必打得出",
+            "body": "电脑只把这块板当成普通键盘，使用时不需要常驻的配套程序。代价是固件必须按电脑当前的键盘布局生成按键，双方设置不同，标点就可能错位。汉字还需要主机输入法参与组字，不能指望切换识别语言就能直接填中文表格。试用时可以先在空白文本里说一句英文，核对结果后再用发送键。处理内部资料时，还要检查录音发往哪里，即使用自建服务，开发板也得能连到那台服务器。",
+            "facts": [
+              {
+                "label": "发送键",
+                "value": "默认发送回车"
+              },
+              {
+                "label": "凭据保护",
+                "value": "导出的设置文件含明文密钥"
+              }
+            ]
+          },
+          {
+            "kicker": "选购",
+            "title": "同名板要核对两颗芯片",
+            "body": "微雪中国商城带锂电池版单件含普票价为 169.68 元，页面提供立即购买，具体发货时间以下单时为准。国际商城同货号标价 29.99 美元。社区这一版只支持 V2，手里的旧板如果采用 SH8601 和 FT3168，就不适用。复现这次更新可以取对应提交的源码，用 Docker 和 Bun 构建后通过数据线刷写，再配置无线网络和转写服务。购买开发板不含服务额度，硬件退换要找销售渠道，第三方固件问题需向社区核实。",
+            "facts": [
+              {
+                "label": "大陆货号",
+                "value": "29957，带锂电池版"
+              },
+              {
+                "label": "适用版本",
+                "value": "V2，CO5300 显示驱动与 CST820 触控芯片"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "29957"
+        },
+        {
+          "label": "处理器",
+          "value": "ESP32-S3R8，最高 240 MHz"
+        },
+        {
+          "label": "屏幕",
+          "value": "1.8 英寸 AMOLED，368 × 448 像素"
+        },
+        {
+          "label": "V2 显示与触控",
+          "value": "CO5300、CST820"
+        },
+        {
+          "label": "存储",
+          "value": "16 MB Flash、8 MB PSRAM"
+        },
+        {
+          "label": "销售版本",
+          "value": "带锂电池"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "板载麦克风采集语音，固件按所选配置把录音交给语音识别模型转成文字，再以键盘按键输入当前窗口，用户可在本地服务器和外部服务之间切换。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/khromov/vocakey/0f32e5939f5ef1aa72303f8db63c77d43199c862/README.md",
+      "chinaPrice": {
+        "value": 169.68,
+        "currency": "CNY",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "checkedOn": "2026-12-27"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城",
+          "market": "中国大陆",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.8.htm"
+        },
+        {
+          "name": "Waveshare 国际商城",
+          "market": "国际市场",
+          "url": "https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm?sku=29957"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-Touch-AMOLED-1.8.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-Touch-AMOLED-1.8/",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/b28bc1abd5f52f9143b1af82f03417143759ba63/README_ZH.md",
+        "https://github.com/khromov/vocakey/commit/0f32e5939f5ef1aa72303f8db63c77d43199c862",
+        "https://raw.githubusercontent.com/khromov/vocakey/0f32e5939f5ef1aa72303f8db63c77d43199c862/README.md",
+        "https://github.com/khromov/vocakey/tree/0f32e5939f5ef1aa72303f8db63c77d43199c862",
+        "https://www.waveshare.com/about_us",
+        "https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm?sku=29957"
+      ],
+      "admittedOn": "2026-12-27"
+    },
+    {
       "id": "classic-beagle-earnshaw-509-18311227",
       "name": "小猎犬号出海，为什么要带二十二台航海钟？",
       "gist": "一台每天要上弦的钟，能让测量船带着出发地的时间走过大洋。",
