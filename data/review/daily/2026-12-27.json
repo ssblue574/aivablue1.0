@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-27",
+  "runs": [
+    {
+      "at": "2026-12-27T01:52:19.575+08:00",
+      "slot": "BJ-21",
+      "runId": "51985460687",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 0,
+        "articles": 14,
+        "classics": 17
+      },
+      "products": {
+        "checked": [],
+        "blocked": []
+      },
+      "live": {
+        "cards": 287,
+        "articles": 505,
+        "classics": 232
+      },
+      "liveFp": "2066c34c517eb743"
+    }
+  ],
+  "main": {
+    "counts": {
+      "cards": 304,
+      "articles": 519,
+      "classics": 249
+    },
+    "fp": "ec4d5a3deb1a3cba"
+  },
+  "mainSha": "ee1073bf71963a24fc985bf4b64e5794cdac2421"
+}
