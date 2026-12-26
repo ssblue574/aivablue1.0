@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
+      "admitted": 8,
+      "gap": 2,
       "waiting": 3,
       "stalled": 3,
       "visible": 6,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 16,
       "nextDayDrafts": 1,
       "reserveGap": 9,
-      "writeNow": 3,
+      "writeNow": 2,
       "met": false,
       "rehearsed": 1,
       "verifiedReserveGap": 9
@@ -142,8 +142,8 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -151,8 +151,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 22,
-  "totalAdmitted": 18,
+  "uniqueAdmitted": 23,
+  "totalAdmitted": 19,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -170,7 +170,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 7,
+      "admitted": 8,
       "waiting": 0,
       "reference": 10
     },
@@ -329,16 +329,16 @@
     },
     "intel": {
       "today": {
-        "total": 7,
+        "total": 8,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 3,
+          "CN": 4,
           "NZ": 1
         },
         "exposed": {
-          "CN": 3,
+          "CN": 4,
           "NZ": 1
         },
         "concentrated": [
@@ -368,12 +368,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 103,
+        "total": 104,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 12,
+          "CN": 13,
           "NZ": 3,
           "BR": 4,
           "KR": 4,
@@ -390,7 +390,7 @@
           "ZA": 1
         },
         "exposed": {
-          "CN": 12,
+          "CN": 13,
           "NZ": 3,
           "BR": 4,
           "KR": 4,
@@ -631,6 +631,7 @@
     "classic-yangchun-grid-20091226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-hunyuan-computer-use-20261224",
+    "intel-nea-wind-solar-additions-20261224",
     "intel-nz-pakowhai-interchange-20261223",
     "intel-pinggu-cross-border-fares-20261225",
     "intel-rongpu-bridge-cable-support-20261225",
@@ -662,6 +663,7 @@
   "awaitingReleaseIds": [
     "classic-sumatra-pressure-20041226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
+    "intel-nea-wind-solar-additions-20261224",
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
