@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 6,
-      "gap": 4,
+      "admitted": 7,
+      "gap": 3,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 6,
+      "pendingRelease": 7,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 4,
+      "writeNow": 3,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -122,7 +122,7 @@
   "publication": {
     "nextCheck": "2026-12-27T09:00:00+08:00",
     "threshold": 10,
-    "pending": 33,
+    "pending": 34,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -131,7 +131,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 33,
+  "uniqueAdmitted": 34,
   "totalAdmitted": 27,
   "lines": {
     "科技": {
@@ -424,8 +424,9 @@
     },
     "startup": {
       "today": {
-        "total": 6,
+        "total": 7,
         "subjects": {
+          "SA": 1,
           "NZ": 1,
           "CN": 1,
           "US": 2,
@@ -436,6 +437,7 @@
         "markets": {},
         "sources": {},
         "exposed": {
+          "SA": 1,
           "NZ": 1,
           "CN": 1,
           "US": 2,
@@ -463,14 +465,15 @@
             1
           ],
           [
-            "serverobotics.com",
+            "rooya.ai",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 89,
+        "total": 90,
         "subjects": {
+          "SA": 2,
           "NZ": 1,
           "CN": 9,
           "US": 24,
@@ -491,8 +494,7 @@
           "KR": 5,
           "SG": 3,
           "IL": 2,
-          "IT": 1,
-          "SA": 1
+          "IT": 1
         },
         "subjectUnknown": 2,
         "markets": {},
@@ -508,6 +510,7 @@
           "AE": 1
         },
         "exposed": {
+          "SA": 2,
           "NZ": 1,
           "CN": 9,
           "US": 24,
@@ -529,8 +532,7 @@
           "SG": 3,
           "IL": 2,
           "AE": 1,
-          "IT": 1,
-          "SA": 1
+          "IT": 1
         },
         "concentrated": [
           "US"
@@ -580,7 +582,7 @@
   },
   "startup": {
     "since": "2026-12-27",
-    "admitted": 6,
+    "admitted": 7,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -626,6 +628,7 @@
     "startup-cartwheel-serve-dispatch-20261208",
     "startup-playbook-operating-memory-20261123",
     "startup-re-leased-credia-series-c-20261201",
+    "startup-rooya-ccbcsa-fleet-20261221",
     "startup-spirit-moz1-unseen-tasks-20261208"
   ],
   "liveIds": [],
@@ -662,6 +665,7 @@
     "startup-cartwheel-serve-dispatch-20261208",
     "startup-playbook-operating-memory-20261123",
     "startup-re-leased-credia-series-c-20261201",
+    "startup-rooya-ccbcsa-fleet-20261221",
     "startup-spirit-moz1-unseen-tasks-20261208"
   ],
   "waitingIds": [
