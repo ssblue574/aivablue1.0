@@ -28522,6 +28522,51 @@
   ],
   "articles": [
     {
+      "id": "startup-axelera-europa-sipearl-20261202",
+      "channel": "startup",
+      "occurredAt": "2026-12-02",
+      "displayDate": "2026-12-02",
+      "line": "资讯",
+      "source": "SiPearl 与 Axelera AI 联合公告",
+      "sourceUrl": "https://sipearl.com/wp-content/uploads/2026/12/PR_SiPearl_Axelera_Ai_first_AI_European_server_VEN.pdf#page=1",
+      "locales": {
+        "zh": {
+          "title": "荷兰 Axelera AI 联手法国 SiPearl，把 Europa 加速器装进欧洲设计的服务器",
+          "lead": "两家芯片公司在巴黎公布合作方案，由 SiPearl 提供通用处理器，Axelera AI 负责人工智能推理加速。双方计划从2027年起面向欧洲及海外市场供货。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12月2日，荷兰芯片初创公司 Axelera AI 与法国处理器设计公司 SiPearl 在巴黎举行的科技峰会上宣布合作。次日发布的联合公告明确了服务器的两颗核心芯片，一颗是 SiPearl 的第一代中央处理器 Rhea1，另一颗是 Axelera AI 的 Europa 人工智能加速器。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Axelera AI 于2021年7月成立，总部设在荷兰埃因霍温高科技园区。它为已经训练好的模型提供推理硬件和配套软件，产品从嵌入式设备延伸到机架式系统。公司采用数字存内计算技术，让一部分运算在存放数据的地方完成，减少计算单元和存储单元之间来回搬运数据的需要。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次与它搭档的 Rhea1 采用80个 Arm Neoverse V1 核心，原本面向高性能计算。把两者放在一台服务器里，通用处理器可以承担操作系统和应用程序的日常工作，专用加速器则处理模型推理任务。Axelera AI 联合创始人兼首席执行官 Fabrizio Del Maffeo 表示，公司希望加速器能够适配多家厂商的处理器，让客户自行选择运行平台。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "双方把政府机构、研究中心、云服务商和企业列为目标用户。按12月3日公告，当时首批设备计划在几天内随一套平台方案交付，面向更多市场的供应安排在2027年。公告没有列出首批客户、成交价格或交付数量，也未提供客户验收记录。对准备迁移现有模型的用户，仍需单独验证应用软件能否在这套组合上运行。"
+            }
+          ],
+          "insight": "整机选型可以先用同一模型、相同并发量和响应时间要求做迁移测试，记录每个请求的耗电量和改写软件所需的工时。两项数据比单看芯片峰值算力更接近采购后的实际开支。"
+        }
+      },
+      "image": "/images/cards/startup-axelera-europa-sipearl-20261202.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://axelera.ai/hs-fs/hubfs/AxeleraAI-Board-Europa-AIPU.webp?height=1000&name=AxeleraAI-Board-Europa-AIPU.webp&width=1500",
+      "imageCredit": "Axelera AI 官方媒体包，Europa AIPU 板卡实拍，图中为加速芯片而非服务器整机。",
+      "imageLicenseUrl": "https://axelera.ai/news/media-kit",
+      "founded": "2021年7月",
+      "location": "荷兰埃因霍温",
+      "customerType": "部署本地人工智能服务的企业、公共机构、研究中心和云服务商",
+      "stage": "加速芯片已商业化，联合服务器方案发布",
+      "gap": "首批设备交付结果、用户验收数据和公开售价仍待披露。",
+      "admittedOn": "2026-12-26"
+    },
+    {
       "id": "startup-ventrilabs-zhaw-validation-20261118",
       "channel": "startup",
       "occurredAt": "2026-11-18",
