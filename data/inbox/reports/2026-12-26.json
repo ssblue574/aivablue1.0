@@ -39,17 +39,17 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 9,
+      "pendingRelease": 10,
       "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -90,8 +90,7 @@
   },
   "priority": [
     "product",
-    "flash",
-    "startup"
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -149,7 +148,7 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 18,
+    "pending": 19,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -158,7 +157,7 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 34,
+  "uniqueAdmitted": 35,
   "totalAdmitted": 25,
   "lines": {
     "科技": {
@@ -461,15 +460,15 @@
     },
     "startup": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {
+          "US": 2,
           "NL": 1,
           "SE": 2,
           "FI": 1,
           "IN": 1,
           "DE": 1,
-          "JP": 2,
-          "US": 1
+          "JP": 2
         },
         "subjectUnknown": 0,
         "markets": {},
@@ -478,18 +477,15 @@
           "JP": 2
         },
         "exposed": {
+          "US": 2,
           "NL": 1,
           "SE": 2,
           "FI": 1,
           "IN": 1,
           "DE": 1,
-          "JP": 2,
-          "US": 1
+          "JP": 2
         },
-        "concentrated": [
-          "JP",
-          "SE"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "business-standard.com",
@@ -500,29 +496,29 @@
             1
           ],
           [
+            "ctpublic.org",
+            1
+          ],
+          [
             "globenewswire.com",
             1
           ],
           [
             "kepple.co.jp",
             1
-          ],
-          [
-            "kyoto-unicap.co.jp",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 93,
+        "total": 94,
         "subjects": {
+          "US": 25,
           "NL": 1,
           "SE": 5,
           "FI": 1,
           "IN": 3,
           "DE": 8,
           "JP": 5,
-          "US": 24,
           "DK": 1,
           "ES": 3,
           "GB": 6,
@@ -552,13 +548,13 @@
           "AE": 1
         },
         "exposed": {
+          "US": 25,
           "NL": 1,
           "SE": 5,
           "FI": 1,
           "IN": 3,
           "DE": 8,
           "JP": 5,
-          "US": 24,
           "DK": 1,
           "ES": 4,
           "GB": 9,
@@ -623,7 +619,7 @@
   },
   "startup": {
     "since": "2026-12-26",
-    "admitted": 9,
+    "admitted": 10,
     "target": 10
   },
   "candidateIdsToday": 74,
@@ -681,6 +677,7 @@
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
     "startup-robustai-carter-vitamin-shoppe-20261222",
+    "startup-skydio-danbury-dock-20261118",
     "startup-ventrilabs-zhaw-validation-20261118"
   ],
   "liveIds": [
@@ -719,6 +716,7 @@
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
     "startup-robustai-carter-vitamin-shoppe-20261222",
+    "startup-skydio-danbury-dock-20261118",
     "startup-ventrilabs-zhaw-validation-20261118"
   ],
   "waitingIds": [
