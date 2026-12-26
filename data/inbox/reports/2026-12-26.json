@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 6,
-      "gap": 4,
+      "admitted": 7,
+      "gap": 3,
       "waiting": 3,
       "stalled": 3,
       "visible": 6,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 16,
       "nextDayDrafts": 1,
       "reserveGap": 9,
-      "writeNow": 4,
+      "writeNow": 3,
       "met": false,
       "rehearsed": 1,
       "verifiedReserveGap": 9
@@ -142,8 +142,8 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -151,8 +151,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 21,
-  "totalAdmitted": 17,
+  "uniqueAdmitted": 22,
+  "totalAdmitted": 18,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -170,7 +170,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 6,
+      "admitted": 7,
       "waiting": 0,
       "reference": 10
     },
@@ -329,7 +329,7 @@
     },
     "intel": {
       "today": {
-        "total": 6,
+        "total": 7,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -358,17 +358,17 @@
             1
           ],
           [
-            "huggingface.co",
+            "esahubble.org",
             1
           ],
           [
-            "ruby-lang.org",
+            "huggingface.co",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 102,
+        "total": 103,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -629,6 +629,7 @@
     "classic-sumatra-pressure-20041226",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
+    "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-hunyuan-computer-use-20261224",
     "intel-nz-pakowhai-interchange-20261223",
     "intel-pinggu-cross-border-fares-20261225",
@@ -660,6 +661,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-sumatra-pressure-20041226",
+    "intel-ds-tuc-hydrogen-inflow-20261224",
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
