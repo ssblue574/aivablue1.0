@@ -1,0 +1,95 @@
+{
+  "id": "classic-kensington-tables-1991",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "巴贝奇的二号差分机，为什么一半零件用来出表？",
+  "gist": "一道算式做对了，抄错一位数，印出来的整批数表还是会出错。巴贝奇连排版和制版都交给了机器。",
+  "source": "英国科学博物馆集团、美国计算机历史博物馆",
+  "sourceUrl": "https://collection.sciencemuseumgroup.org.uk/objects/co62748/babbages-difference-engine-no-2-2002-difference-engines",
+  "verifiedSources": [
+    "https://collection.sciencemuseumgroup.org.uk/objects/co62748/babbages-difference-engine-no-2-2002-difference-engines",
+    "https://www.computerhistory.org/babbage/modernsequel/",
+    "https://www.computerhistory.org/babbage/engines/",
+    "https://www.sciencemuseum.org.uk/sites/default/files/2023-09/DE2_Technical_Description.pdf",
+    "https://www.computerhistory.org/tdih/december/26/"
+  ],
+  "occurredAt": "1991",
+  "category": "机械计算",
+  "risk": "计算部分与打印部分分期建成。",
+  "gap": "取伦敦科学博物馆完成计算部分的年份，12月26日为设计者生日。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Difference_Engine_No._2.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Difference_Engine_No._2.jpg",
+  "imageCredit": "gocarts，Difference Engine No. 2，伦敦科学博物馆实景，Wikimedia Commons，CC BY 2.0。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Difference_Engine_No._2.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "英国伦敦 · 二号差分机",
+    "opening": "校对一本数表，最怕两行数字长得几乎一样。若能让算出答案的齿轮直接排字，能少抄几遍？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "把抄表这一步省掉",
+        "body": "1791年12月26日出生的查尔斯·巴贝奇，在1847年至1849年间完成了二号差分机的设计。图纸上，计算机构旁边还有一套庞大的输出装置。巴贝奇想让机器接连算出一串数值，自己把它们排成可以印刷的表格。",
+        "facts": [
+          {
+            "label": "设计年代",
+            "value": "1847至1849年"
+          },
+          {
+            "label": "设计者",
+            "value": "查尔斯·巴贝奇"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "算平方只用加法",
+        "body": "把一、四、九、十六依次排开，相邻两项相差三、五、七，这些差又每次增加二。于是先给七加二，再给十六加九，就得到了下一个平方数。二号差分机把这种逐层相加的办法交给机械机构，能处理最高七次的多项式，容纳三十一位十进制数。",
+        "facts": [
+          {
+            "label": "最高次数",
+            "value": "七次"
+          },
+          {
+            "label": "数字容量",
+            "value": "三十一位"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "二十张图还不能开工",
+        "body": "巴贝奇在世时没能造出这台机器。1985年，伦敦科学博物馆启动建造项目，接手的工程师发现，留下的二十张大图讲清了机构怎么动，却没有标明加工误差允许多大。他们重画零件图，用现代设备加工，同时把精度限制在巴贝奇时代能达到的范围内。",
+        "facts": [
+          {
+            "label": "项目启动",
+            "value": "1985年"
+          },
+          {
+            "label": "原设计大图",
+            "value": "二十张"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "纸上校对，软模制版",
+        "body": "1991年6月，计算部分完工。直到2002年，打印和制版装置才装上去。它能在纸上印出校样，还能把数字压进软材料，留下制作印版的模子。整机约八千个零件，两部分各占一半。今天把计算结果直接送进排版软件，省下的也是重新录入数字这道工序。",
+        "facts": [
+          {
+            "label": "计算部分完工",
+            "value": "1991年6月"
+          },
+          {
+            "label": "输出装置完工",
+            "value": "2002年"
+          }
+        ]
+      }
+    ]
+  }
+}

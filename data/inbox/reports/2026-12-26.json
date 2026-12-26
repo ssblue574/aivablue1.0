@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 11,
+      "admitted": 12,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 10,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 3,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -143,7 +143,7 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 13,
+    "pending": 14,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -152,8 +152,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 29,
-  "totalAdmitted": 22,
+  "uniqueAdmitted": 30,
+  "totalAdmitted": 23,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -176,7 +176,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 11,
+      "admitted": 12,
       "waiting": 0,
       "reference": 10
     }
@@ -634,6 +634,7 @@
     "classic-avon-traveller-18641208",
     "classic-chicago-fold-1942",
     "classic-filisur-crane-1902",
+    "classic-kensington-tables-1991",
     "classic-liberty-bars-1986",
     "classic-naniwa-retrofit-1931",
     "classic-ohio-strip-19630702",
@@ -680,6 +681,7 @@
     "intel-yaogan51-december-trio-20261224"
   ],
   "awaitingReleaseIds": [
+    "classic-kensington-tables-1991",
     "classic-sumatra-pressure-20041226",
     "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
