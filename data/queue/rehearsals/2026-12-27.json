@@ -6,12 +6,12 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 4,
-      "passed": 4
+      "eligible": 7,
+      "passed": 7
     },
     "startup": {
-      "eligible": 1,
-      "passed": 1
+      "eligible": 4,
+      "passed": 4
     },
     "flash": {
       "eligible": 0,
@@ -25,16 +25,22 @@
   "hashes": {
     "classic-bedok-fibres-2003": "ce154e485b392c5a21af4ff4b99c516c54a60bffdc85ad1ec353f60fd0b84e4c",
     "intel-aba-chengdu-uhv-20261225": "54b7d6127686c646988e1a549641a8e50880d74d2d179b8d118a0c2ad750634a",
-    "startup-playbook-operating-memory-20261123": "37f36f48d63f51016daf5d00ee75a02521bee1a9888132ff07c021e0029ec6cc",
+    "startup-astrolab-surface-mating-20261221": "5e940b012331c983a74328eeb76386ccb2f6c13b53a6f940ff046fd5cc462354",
     "classic-boston-shuttle-18510812": "9ec2bd2ce3d702909388ba0c897dd3762e785e57be5e7a832b998bc8cf8d07cd",
     "intel-dutch-meta-glasses-20261224": "9eec669a873bc53bbc4ef6f86382450adc93669781fa06d29293c96998ca66c2",
+    "startup-bcomp-flax-roving-20261124": "aa719d8be35c4997cc451f2c81a612009200ab9ffa488822667210c2ff96fc39",
     "classic-fitzroy-doorway-1923": "87ad599cc51c9484c3a2e5478d105189ae226c73df66e409ad70abbe523b34b9",
-    "intel-korea-rail-safety-20261224": "6f1bc1d4ad1e2dff759cc6635bd108745080fbd464adec6a559f37fd45c52f55",
+    "intel-india-ham-talcher-20261224": "0b4008f83da2cab720a0471cf9f9fb158af3225e26c9afb12799d74eb3ced596",
+    "startup-cartwheel-serve-dispatch-20261208": "b6d6dfc9aab81fc259620390a4c9ab01108bb30dceb215d21c1d5cfd35b85dff",
     "classic-gunma-cocoon-1872": "c8c9e32fd9f59412a519cdd4d7248a797debae53ca4abdd0498a867ebe484009",
-    "intel-rust-1101-function-optimization-20261224": "077ec39c9c52bfe6669e2d88954bcf4d9972bf3d75a8b55db823122535e0ae39",
+    "intel-jiangsu-spot-power-20261224": "466733b2b1b2a459ddbc383af596b8ca7a6c2755dd7d9cb9aacf85d9cc128894",
+    "startup-playbook-operating-memory-20261123": "37f36f48d63f51016daf5d00ee75a02521bee1a9888132ff07c021e0029ec6cc",
     "classic-haloid-powder-1959": "99598fa59b8b39ecb21f25b0e1212f7609fc0343fde4f9e32772b1d2e2f1bb88",
+    "intel-korea-rail-safety-20261224": "6f1bc1d4ad1e2dff759cc6635bd108745080fbd464adec6a559f37fd45c52f55",
     "classic-jiande-roof-19600422": "ef4e6226d41d6915eac09dfe9d8324181a8ad6bd4e90f62027d7a2c34fca6ef3",
+    "intel-rust-1101-function-optimization-20261224": "077ec39c9c52bfe6669e2d88954bcf4d9972bf3d75a8b55db823122535e0ae39",
     "classic-potomac-terminal-18841206": "dfe00e38d4efcf724ef808e8a681760cfda59df7f5ff853cdec8b0e781e33190",
+    "intel-sensenova-gguf-20261224": "912ecb0f75de6615372d28075dec8e3f4a01b35c233d67b890cbcd50a240cc35",
     "classic-schenectady-filament-19130509": "fa9c57a5e0cdf32199510962c225314ca146f52894b639ef38978e45328edd9f",
     "classic-tarn-slide-20040528": "cb5048b981404314030bc80c1bded59699798debd05890ff89c6a8380cbfc875",
     "classic-tiantan-rings-1889": "e115dcc1927625b183d64556abafc5a7d40b2d9c033206148b05bbe2db8cc71d",
@@ -48,22 +54,28 @@
       "channel": "classic",
       "file": "2026-12-27-classic-bedok-fibres-2003.json",
       "passed": false,
-      "reason": "classic-bedok-fibres-2003 A 来源只有 0 条可读（需 1 条）；不合格：https://www.pub.gov.sg/public/waterloop/ourwaterstory/newater → too-short；https://www.nas.gov.sg/archivesonline/data/pdfdoc/MSE_20040618001.pdf → unreadable（PDF 需单独核阅许可条款）；https://www.legco.gov.hk/yr15-16/english/hc/papers/hc20160603cb1-996-e.pdf → http-error（未返回 HTTP 200）"
+      "reason": "classic-bedok-fibres-2003 A 来源只有 0 条可读（需 1 条）；不合格：https://www.pub.gov.sg/public/waterloop/ourwaterstory/newater → too-short；https://www.nas.gov.sg/archivesonline/data/pdfdoc/MSE_20040618001.pdf → unreadable（PDF 需单独核阅许可条款）；https://www.legco.gov.hk/yr15-16/english/hc/papers/hc20160603cb1-996-e.pdf → timeout（The operation was aborted）"
     }
   ],
   "skipped": [],
   "passed": [
     "intel-aba-chengdu-uhv-20261225",
-    "startup-playbook-operating-memory-20261123",
+    "startup-astrolab-surface-mating-20261221",
     "classic-boston-shuttle-18510812",
     "intel-dutch-meta-glasses-20261224",
+    "startup-bcomp-flax-roving-20261124",
     "classic-fitzroy-doorway-1923",
-    "intel-korea-rail-safety-20261224",
+    "intel-india-ham-talcher-20261224",
+    "startup-cartwheel-serve-dispatch-20261208",
     "classic-gunma-cocoon-1872",
-    "intel-rust-1101-function-optimization-20261224",
+    "intel-jiangsu-spot-power-20261224",
+    "startup-playbook-operating-memory-20261123",
     "classic-haloid-powder-1959",
+    "intel-korea-rail-safety-20261224",
     "classic-jiande-roof-19600422",
+    "intel-rust-1101-function-optimization-20261224",
     "classic-potomac-terminal-18841206",
+    "intel-sensenova-gguf-20261224",
     "classic-schenectady-filament-19130509",
     "classic-tarn-slide-20040528",
     "classic-tiantan-rings-1889",
@@ -72,6 +84,6 @@
     "classic-yichang-caisson-20160918"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-26T13:11:36.649Z",
-  "run": "51952173652"
+  "checkedAt": "2026-12-26T15:24:17.911Z",
+  "run": "51967124401"
 }
