@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -90,9 +90,9 @@
   },
   "priority": [
     "product",
-    "intel",
     "startup",
-    "flash"
+    "flash",
+    "intel"
   ],
   "coreMet": false,
   "allMet": false,
@@ -129,7 +129,7 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 10,
+    "pending": 11,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -138,8 +138,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 10,
-  "totalAdmitted": 10,
+  "uniqueAdmitted": 11,
+  "totalAdmitted": 11,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -157,7 +157,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 10
     },
@@ -316,24 +316,33 @@
     },
     "intel": {
       "today": {
-        "total": 0,
-        "subjects": {},
-        "subjectUnknown": null,
-        "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
-      },
-      "lastSevenDays": {
-        "total": 96,
+        "total": 1,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 1
+        },
+        "exposed": {
+          "CN": 1
+        },
+        "concentrated": [],
+        "topSources": [
+          [
+            "beijing.gov.cn",
+            1
+          ]
+        ]
+      },
+      "lastSevenDays": {
+        "total": 97,
+        "subjects": {},
+        "subjectUnknown": null,
+        "markets": {},
+        "sources": {
+          "CN": 10,
           "BR": 4,
           "KR": 4,
-          "CN": 9,
           "SG": 1,
           "JP": 2,
           "VN": 2,
@@ -348,9 +357,9 @@
           "ZA": 1
         },
         "exposed": {
+          "CN": 10,
           "BR": 4,
           "KR": 4,
-          "CN": 9,
           "SG": 1,
           "JP": 2,
           "VN": 2,
@@ -537,7 +546,8 @@
     "classic-painter-skirt-1892",
     "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
-    "classic-yangchun-grid-20091226"
+    "classic-yangchun-grid-20091226",
+    "intel-pinggu-cross-border-fares-20261225"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -550,7 +560,8 @@
     "classic-painter-skirt-1892",
     "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
-    "classic-yangchun-grid-20091226"
+    "classic-yangchun-grid-20091226",
+    "intel-pinggu-cross-border-fares-20261225"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
