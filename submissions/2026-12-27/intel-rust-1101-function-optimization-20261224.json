@@ -1,0 +1,24 @@
+{
+  "id": "intel-rust-1101-function-optimization-20261224",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-24",
+  "source": "Rust 发布团队",
+  "sourceUrl": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+  "verifiedSources": [
+    "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+    "https://www.phoronix.com/news/Rust-1.101",
+    "https://doc.rust-lang.org/releases.html",
+    "https://docs.rust-embedded.org/discovery/microbit/05-led-roulette/build-it.html"
+  ],
+  "title": "Rust 1.101 开放逐函数优化，固件开发者可为关键代码单独选择速度优先",
+  "lead": "12月24日发布的 Rust 1.101.0 把三种函数优化提示纳入稳定版。团队可以在以缩小固件为目标的工程里，单独标出需要优先考虑执行速度的函数。",
+  "content": "一块开发板的闪存所剩不多，但处理传感器数据的循环又必须赶在下一组采样到来前跑完。对于用 Rust 写固件的人，这两个限制可能出现在同一个程序里。Rust 发布团队12月24日推出的 1.101.0 稳定版，允许开发者在函数定义上直接写明希望编译器优先考虑哪个目标。\n\n新稳定的 optimize 属性提供三种选择。size 提示编译器尽量缩小生成的机器码，适合在全局偏重速度的项目里尝试压缩较少调用的代码。speed 允许工程师把频繁调用的计算函数单独标出来，要求编译器优先考虑执行速度。第三个选项 none 会让指定函数避开大部分优化，方便调试人员跟踪某段代码，同时保留程序其他部分的优化设置。\n\n使用这些属性要先检查构建参数。按照发布团队的说明，当前实现只在已经启用优化的构建中起作用。如果编译时把优化级别设为零，给函数加上速度优先的标记也不会产生效果。即使启用了优化，最终结果也有可能与直觉相反。官方举出的一个例子是，同一函数以速度为目标生成的代码，有时反倒比以体积为目标时更小。\n\n以 Rust 嵌入式教程里的 micro:bit v2 开发板为例，教程给出了对应的交叉编译目标。开发者可以固定目标板和输入数据，先在同一套发布配置下编译两次，只改变采样处理函数的属性，再对照实际烧录镜像的大小和板上执行时间。教程说明了如何为这块板构建程序，具体能节省多少空间或时间仍需实测。\n\n这次更新还让构建工具 Cargo 的路径清理设置进入稳定版。团队可以在发布配置中启用 trim-paths，减少构建产物暴露本机用户名、主目录等信息的机会。依赖源文件路径定位故障的团队，启用后还要检查调试器和崩溃报告能否正确指向源码。",
+  "insight": "对有实时要求的设备，最有用的对照数据是最大负载下单次处理耗时和剩余闪存。只要最慢的一次仍会错过采样期限，平均速度改善就不足以支持发版。逐函数设置的价值在于能把这项取舍缩小到一段可单独验证的代码。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/BBC_micro_bit_v2.jpg/1280px-BBC_micro_bit_v2.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:BBC_micro_bit_v2.jpg",
+  "imageCredit": "Simon Waldherr / Wikimedia Commons，Rust 嵌入式教程所用型号 BBC micro:bit v2 开发板资料照，裁切转码，CC BY 4.0，https://creativecommons.org/licenses/by/4.0/"
+}
