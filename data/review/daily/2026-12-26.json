@@ -192,17 +192,49 @@
         "classics": 227
       },
       "liveFp": "9cfe83e4b3eca7ff"
+    },
+    {
+      "at": "2026-12-26T21:08:45.593+08:00",
+      "slot": "BJ-21",
+      "runId": "51952173725",
+      "attempt": "1",
+      "upstreamId": 51950436068,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 22 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 1,
+        "limit": 2,
+        "left": 1
+      },
+      "pending": {
+        "cards": 0,
+        "articles": 17,
+        "classics": 5
+      },
+      "products": {
+        "checked": [],
+        "blocked": []
+      },
+      "live": {
+        "cards": 282,
+        "articles": 488,
+        "classics": 227
+      },
+      "liveFp": "9cfe83e4b3eca7ff"
     }
   ],
   "main": {
     "counts": {
-      "cards": 283,
-      "articles": 500,
-      "classics": 228
+      "cards": 287,
+      "articles": 505,
+      "classics": 232
     },
-    "fp": "c8117d1f9923b3fb"
+    "fp": "2066c34c517eb743"
   },
-  "mainSha": "05a682be3533e666cdd81530addfed2fb7270a26",
+  "mainSha": "0fee726c0f2e9f5f9dcd4b66f9aa564f56a8aef3",
   "lastRelease": {
     "at": "2026-12-26T09:02:08.162+08:00",
     "fp": "9cfe83e4b3eca7ff",
