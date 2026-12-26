@@ -26,11 +26,11 @@
       "gap": 4,
       "waiting": 3,
       "stalled": 3,
-      "visible": 0,
-      "pendingRelease": 6,
+      "visible": 6,
+      "pendingRelease": 0,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 4,
       "met": false,
       "rehearsed": 0,
@@ -77,8 +77,8 @@
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
-      "visible": 0,
-      "pendingRelease": 10,
+      "visible": 10,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 5,
       "reserveGap": 5,
@@ -107,7 +107,9 @@
         "classic-yichang-caisson-20160918"
       ],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-rust-1101-function-optimization-20261224"
+      ]
     },
     "checkedAt": "2026-12-26T00:54:34.200Z",
     "eligibleIds": [
@@ -115,7 +117,8 @@
       "classic-jiande-roof-19600422",
       "classic-potomac-terminal-18841206",
       "classic-tarn-slide-20040528",
-      "classic-yichang-caisson-20160918"
+      "classic-yichang-caisson-20160918",
+      "intel-rust-1101-function-optimization-20261224"
     ],
     "skipped": [],
     "stalledIds": [
@@ -127,14 +130,14 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-26T09:00:00+08:00",
+    "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 16,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
-      "used": 0,
+      "used": 1,
       "limit": 2,
-      "left": 2
+      "left": 1
     },
     "targetDay": "2026-12-26"
   },
@@ -574,8 +577,7 @@
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "classic-avon-traveller-18641208",
     "classic-chicago-fold-1942",
     "classic-filisur-crane-1902",
@@ -593,6 +595,7 @@
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
