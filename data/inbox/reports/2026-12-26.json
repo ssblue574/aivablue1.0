@@ -33,8 +33,8 @@
       "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 4,
-      "verifiedReserveGap": 6
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 6,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 1,
-      "verifiedReserveGap": 9
+      "rehearsed": 4,
+      "verifiedReserveGap": 6
     },
     "flash": {
       "label": "发布快讯",
@@ -80,7 +80,7 @@
       "visible": 15,
       "pendingRelease": 0,
       "openTopics": 3,
-      "nextDayDrafts": 15,
+      "nextDayDrafts": 17,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -112,8 +112,14 @@
         "classic-yichang-caisson-20160918",
         "intel-aba-chengdu-uhv-20261225",
         "intel-dutch-meta-glasses-20261224",
+        "intel-india-ham-talcher-20261224",
+        "intel-jiangsu-spot-power-20261224",
         "intel-korea-rail-safety-20261224",
         "intel-rust-1101-function-optimization-20261224",
+        "intel-sensenova-gguf-20261224",
+        "startup-astrolab-surface-mating-20261221",
+        "startup-bcomp-flax-roving-20261124",
+        "startup-cartwheel-serve-dispatch-20261208",
         "startup-playbook-operating-memory-20261123"
       ],
       "failed": [
@@ -122,20 +128,17 @@
       "untested": [
         "classic-beagle-earnshaw-509-18311227",
         "classic-beidou-region-passive-20121227",
+        "classic-claas-super-turn-1946",
         "classic-le-creusot-gravity-hammer-1876",
-        "intel-india-ham-talcher-20261224",
-        "intel-jiangsu-spot-power-20261224",
-        "intel-sensenova-gguf-20261224",
-        "startup-astrolab-surface-mating-20261221",
-        "startup-bcomp-flax-roving-20261124",
-        "startup-cartwheel-serve-dispatch-20261208"
+        "classic-ss1-rectifier-1968"
       ]
     },
-    "checkedAt": "2026-12-26T13:11:36.649Z",
+    "checkedAt": "2026-12-26T15:24:17.911Z",
     "eligibleIds": [
       "classic-beagle-earnshaw-509-18311227",
       "classic-beidou-region-passive-20121227",
       "classic-boston-shuttle-18510812",
+      "classic-claas-super-turn-1946",
       "classic-fitzroy-doorway-1923",
       "classic-gunma-cocoon-1872",
       "classic-haloid-powder-1959",
@@ -143,6 +146,7 @@
       "classic-le-creusot-gravity-hammer-1876",
       "classic-potomac-terminal-18841206",
       "classic-schenectady-filament-19130509",
+      "classic-ss1-rectifier-1968",
       "classic-tarn-slide-20040528",
       "classic-tiantan-rings-1889",
       "classic-vientiane-control-20211203",
@@ -465,25 +469,34 @@
         ]
       },
       "next": {
-        "total": 4,
+        "total": 7,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "NL": 1,
+          "IN": 1,
+          "CN": 1,
           "KR": 1
         },
         "exposed": {
           "NL": 1,
+          "IN": 1,
+          "CN": 1,
           "KR": 1
         },
-        "concentrated": [
-          "KR",
-          "NL"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "blog.rust-lang.org",
+            1
+          ],
+          [
+            "huggingface.co",
+            1
+          ],
+          [
+            "jsb.nea.gov.cn",
             1
           ],
           [
@@ -491,11 +504,7 @@
             1
           ],
           [
-            "rechtspraak.nl",
-            1
-          ],
-          [
-            "www3.xinhuanet.com",
+            "pib.gov.in",
             1
           ]
         ]
@@ -641,20 +650,40 @@
         ]
       },
       "next": {
-        "total": 1,
+        "total": 4,
         "subjects": {
+          "US": 2,
+          "CH": 1,
           "DE": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
         "exposed": {
+          "US": 2,
+          "CH": 1,
           "DE": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CH",
+          "DE",
+          "US"
+        ],
         "topSources": [
           [
+            "astrolab.space",
+            1
+          ],
+          [
+            "bcomp.com",
+            1
+          ],
+          [
             "playbk.io",
+            1
+          ],
+          [
+            "serverobotics.com",
             1
           ]
         ]
