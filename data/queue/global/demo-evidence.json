@@ -1,11 +1,11 @@
 {
   "day": "2026-12-26",
-  "searched": 0,
-  "examined": 0,
-  "apiCalls": 2,
-  "readme": 0,
-  "refused": 0,
-  "status": "unavailable",
+  "searched": 120,
+  "examined": 21,
+  "apiCalls": 18,
+  "readme": 21,
+  "refused": 1,
+  "status": "ok",
   "candidates": [
     {
       "project": "leofrichudde/DevNest",
@@ -1857,12 +1857,6 @@
       "day": "2026-12-26"
     },
     {
-      "name": "isthisben/clot",
-      "updated": "2026-12-25T21:32:23Z",
-      "day": "2026-12-26",
-      "retryAt": 1798286653171
-    },
-    {
       "name": "TomoYoo1/vps-redoubt",
       "updated": "2026-12-25T08:25:47Z",
       "day": "2026-12-26"
@@ -1975,21 +1969,144 @@
       "name": "ishandutta2007/Awesome-Enterprise-Video-Messaging",
       "updated": "2026-12-25T16:04:24Z",
       "day": "2026-12-26"
+    },
+    {
+      "name": "tanyorg/toganomon",
+      "updated": "2026-12-26T10:03:12Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "yaojingang/GEOInflow-Lite",
+      "updated": "2026-12-25T03:28:17Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "GeorgeEkramy/credit-card-fraud-detection",
+      "updated": "2026-12-26T10:02:23Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "eerrgin/ktrace-zero",
+      "updated": "2026-12-25T12:54:05Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "nazeeh111/Return-Map",
+      "updated": "2026-12-26T10:01:34Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "CapobiancoR/Private-Agent-AI",
+      "updated": "2026-12-24T22:59:52Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "isthisben/clot",
+      "updated": "2026-12-26T09:48:34Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "mkh01/agent-supervisor",
+      "updated": "2026-12-25T20:07:45Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "gug007/explaincast",
+      "updated": "2026-12-26T09:47:49Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "2xx0/antigravity-usage",
+      "updated": "2026-12-25T13:55:14Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "weilan157/ActLLM",
+      "updated": "2026-12-26T09:29:20Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "ahmet4kadir/dilim",
+      "updated": "2026-12-25T05:00:16Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "vet402/vet402",
+      "updated": "2026-12-26T09:57:02Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "williamscohen/orca-agent-island",
+      "updated": "2026-12-26T03:31:36Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "arumes31/noxa",
+      "updated": "2026-12-26T09:27:50Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "w0520yb-cyber/txtlens",
+      "updated": "2026-12-26T09:43:08Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "johnhenry/ecmanim",
+      "updated": "2026-12-26T10:00:45Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "levn-crypto/TrailTerm",
+      "updated": "2026-12-25T03:48:54Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "thealanby/ownclip-mcp",
+      "updated": "2026-12-26T09:24:25Z",
+      "day": "2026-12-26"
+    },
+    {
+      "name": "rahatnoob/researchhub",
+      "updated": "2026-12-25T20:50:08Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
+    },
+    {
+      "name": "Open330/haejo",
+      "updated": "2026-12-26T09:21:47Z",
+      "day": "2026-12-26",
+      "retryAt": 1798301034919
     }
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"演示视频\" in:readme",
-      "unavailable": true
+      "date": "pushed",
+      "term": "\"recorded demo\" in:readme",
+      "returned": 60,
+      "eligible": 51
     },
     {
       "date": "created",
-      "term": "\"离线\" \"样例\" in:readme",
-      "unavailable": true
+      "term": "\"demo data\" \"releases\" in:readme",
+      "returned": 60,
+      "eligible": 59
     }
   ],
-  "releases": 0,
+  "releases": 10,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
