@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-26",
   "counts": {
-    "raw": 270,
-    "groups": 236,
+    "raw": 272,
+    "groups": 238,
     "merged": 34,
-    "firstSeen": 16,
+    "firstSeen": 18,
     "reportToday": 1,
     "catalogueToday": 0,
     "samePage": 6,
@@ -15,25 +15,25 @@
     "verify": 6,
     "other": 8,
     "undated": 3,
-    "index": 95,
+    "index": 97,
     "older": 93,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 68,
     "issued": 2,
-    "pending": 4,
+    "pending": 2,
     "restricted": 0,
-    "pages": 64,
-    "readable": 52,
+    "pages": 66,
+    "readable": 54,
     "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 39,
+    "nativeImages": 41,
     "imageChecked": 11,
     "imageHeaders": 11,
     "salesReview": 0,
-    "nativeFeatures": 25,
-    "nativeSpecs": 23,
+    "nativeFeatures": 26,
+    "nativeSpecs": 24,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 48
@@ -402,10 +402,10 @@
     {
       "day": "2026-12-26",
       "counts": {
-        "raw": 270,
-        "groups": 236,
+        "raw": 272,
+        "groups": 238,
         "merged": 34,
-        "firstSeen": 16,
+        "firstSeen": 18,
         "reportToday": 1,
         "catalogueToday": 0,
         "samePage": 6,
@@ -415,25 +415,25 @@
         "verify": 6,
         "other": 8,
         "undated": 3,
-        "index": 95,
+        "index": 97,
         "older": 93,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 68,
         "issued": 2,
-        "pending": 4,
+        "pending": 2,
         "restricted": 0,
-        "pages": 64,
-        "readable": 52,
+        "pages": 66,
+        "readable": 54,
         "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 39,
+        "nativeImages": 41,
         "imageChecked": 11,
         "imageHeaders": 11,
         "salesReview": 0,
-        "nativeFeatures": 25,
-        "nativeSpecs": 23,
+        "nativeFeatures": 26,
+        "nativeSpecs": 24,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 48
@@ -1273,6 +1273,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "477e5fda9192de3dce48",
+      "model": null,
+      "firstSeen": "2026-12-26",
+      "links": [
+        {
+          "title": "ACE Robotics unveils three dual-brain robots for retail, hotels and open spaces - news.lavx.hu",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRGE2Mll3LWlYNGhVYURITFdqeTJKQkNsWnFDYWVySmxyeGg3SjJuam4za3BGYkpCblk3VmlNTVlIQ09FMTg4MXVLbFNLcEl6cmc2RTQtNVgzQ3FmUkxWOXp2U3RVUFFkY0M3Zmw5OHhvWV91VFcwMHlaTURKTGZUS3N6WWcwVl9WQWYzeVNuYk91REpjN3pScW9JT2cxaEtId0lrZkoxczlPZ2c?oc=5",
+          "source": "北美开发者演示与发布回放",
+          "index": true,
+          "firstSeen": "2026-12-26",
+          "reportDate": "2026-12-26",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "9c8cd306ba270898cae3",
       "model": null,
       "firstSeen": "2026-12-26",
@@ -1320,6 +1347,33 @@
       "headlineCNY": [],
       "eventHints": [
         "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "c13529b69516dc69cfbe",
+      "model": null,
+      "firstSeen": "2026-12-26",
+      "links": [
+        {
+          "title": "ACE Robotics Launches Three Dual-Brain Robots on Kairos 3.2 - Emergent",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAweFN5Qk1oUEYwYXFmaUJjMUdFSHVrWkFNWWprc1pmbnJPeldrMGpVbmpBbWl1VU5yYmZ1RTRvcXU3eU9sVENwMjFwQ3hfenE3VHJ5SEV2RW5vMXc5WXY2dVpQX2o1RHM2a2ZWUTVOejhhOWlIOFpOTGRB?oc=5",
+          "source": "北美开发者演示与发布回放",
+          "index": true,
+          "firstSeen": "2026-12-26",
+          "reportDate": "2026-12-26",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -6176,7 +6230,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -6244,7 +6299,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -8815,6 +8871,24 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全地形负载达 70kg、可翻越 1m 高台,云深处发布大型轮足机器人山猫 P50 - IT之家",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "70kg",
+          "25cm",
+          "-30°C",
+          "55°C"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/13cf2acd-119b-40f9-8c5f-6107ecc146cf.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
       "day": "2026-12-26",
       "attempts": 1,
@@ -8905,6 +8979,24 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 36214
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/042/144.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "华为云联手 Soul 任意门、元汐发布 AI 硬件方案,首款终端“元力星星”亮相 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "1.73英寸",
+          "10毫米"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/78fb382f-efcb-4220-a878-8e04c62630a2.png?x-bce-process=image/format,f_auto"
       }
     },
     {
@@ -9308,22 +9400,22 @@
     },
     {
       "hour": 6,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-26T10:05:50.842Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 7,
       "family": "智能收音",
       "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
       "checkedAt": "2026-12-26T06:06:24.400Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 7,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-26T10:05:50.842Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
