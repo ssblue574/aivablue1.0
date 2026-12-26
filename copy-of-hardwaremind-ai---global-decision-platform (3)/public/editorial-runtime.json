@@ -1,6 +1,95 @@
 {
   "cards": [
     {
+      "id": "classic-sumatra-pressure-20041226",
+      "name": "海啸经过时，为什么要到海底量水压？",
+      "gist": "2004年印度洋海啸之后，美国把深海观测网扩充到39套。海面上能看到的浮标，只负责接力传话。",
+      "source": "美国国家海洋和大气管理局、联合国教科文组织政府间海洋学委员会",
+      "sourceUrl": "https://oceantoday.noaa.gov/indianoceantsunami/",
+      "occurredAt": "2004-12-26",
+      "image": "/images/cards/classic-sumatra-pressure-20041226.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "海洋观测",
+      "state": null,
+      "risk": "深海观测存在覆盖和传输时延，不能保证近岸有足够预警时间。",
+      "gap": "日期为印度洋海啸发生日。配图是2005年阿拉斯加湾回收海啸预警浮标的实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Ship1129_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "imageCredit": "T. P. Walker，NOAA FAIRWEATHER 号，NOAA Photo Library ship1129，经 Wikimedia Commons，CC BY 2.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Ship1129_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "印度洋海啸与深海观测系统 DART",
+        "opening": "知道海底发生了地震，沿岸城市还想知道水会淹到哪里。要回答后一个问题，得先追上正在大洋里传播的波。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "缺掉的那次测量",
+            "body": "2004年12月26日，苏门答腊岛北部以西海域发生9.1级地震，海啸波及印度洋沿岸多国。当时美国国家海洋和大气管理局只布设了六套DART深海观测设备。按该局事后回顾，当时能估计海啸何时抵达，却难以预报陆地会淹多深。",
+            "facts": [
+              {
+                "label": "地震震级",
+                "value": "矩震级9.1"
+              },
+              {
+                "label": "当时美方布设",
+                "value": "六套"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把秤放在海底",
+            "body": "看着海面上的浮标，很容易以为它靠上下起伏来量浪高。真正的压力记录仪固定在海底。波峰经过，头顶的水柱加高，压力随之上升，到了波谷则相反。由压力变化反推高度，连深海中约一厘米的海面变化也能测出来。",
+            "facts": [
+              {
+                "label": "测量位置",
+                "value": "海底"
+              },
+              {
+                "label": "可辨海面变化",
+                "value": "约一厘米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "浮标要守住位置",
+            "body": "记录仪用声波把读数传到单独系泊的海面浮标，浮标再经卫星把数据送往预警中心。这个中转站也会离岗。2005年7月，美国测量船费尔韦瑟号在阿拉斯加湾回收了一只脱离系泊的海啸预警浮标，照片里它正被吊回甲板。",
+            "facts": [
+              {
+                "label": "水下传输",
+                "value": "声波"
+              },
+              {
+                "label": "海面至岸站",
+                "value": "卫星通信"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "把实测波形送进预报",
+            "body": "到印度洋海啸十周年时，美国的观测网已扩至39套。预警中心把海上实测数据送入模型，更新对到达时间和沿岸淹水程度的估计。不过震源离陆地很近时，海水可能几分钟就到岸，离震源多远才能测到第一组数据，仍然关键。",
+            "facts": [
+              {
+                "label": "美方扩网规模",
+                "value": "39套"
+              },
+              {
+                "label": "预报用途",
+                "value": "到达时间与淹水程度"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-26"
+    },
+    {
       "id": "classic-chicago-fold-1942",
       "name": "一把开罐器，怎么挂上了士兵的身份牌？",
       "gist": "两片金属、一处铰接，把能随身带走的开罐工具缩到约38毫米长。",
@@ -49921,6 +50010,95 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-sumatra-pressure-20041226",
+      "name": "海啸经过时，为什么要到海底量水压？",
+      "gist": "2004年印度洋海啸之后，美国把深海观测网扩充到39套。海面上能看到的浮标，只负责接力传话。",
+      "source": "美国国家海洋和大气管理局、联合国教科文组织政府间海洋学委员会",
+      "sourceUrl": "https://oceantoday.noaa.gov/indianoceantsunami/",
+      "occurredAt": "2004-12-26",
+      "image": "/images/cards/classic-sumatra-pressure-20041226.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "海洋观测",
+      "state": null,
+      "risk": "深海观测存在覆盖和传输时延，不能保证近岸有足够预警时间。",
+      "gap": "日期为印度洋海啸发生日。配图是2005年阿拉斯加湾回收海啸预警浮标的实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Ship1129_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "imageCredit": "T. P. Walker，NOAA FAIRWEATHER 号，NOAA Photo Library ship1129，经 Wikimedia Commons，CC BY 2.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Ship1129_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "印度洋海啸与深海观测系统 DART",
+        "opening": "知道海底发生了地震，沿岸城市还想知道水会淹到哪里。要回答后一个问题，得先追上正在大洋里传播的波。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "缺掉的那次测量",
+            "body": "2004年12月26日，苏门答腊岛北部以西海域发生9.1级地震，海啸波及印度洋沿岸多国。当时美国国家海洋和大气管理局只布设了六套DART深海观测设备。按该局事后回顾，当时能估计海啸何时抵达，却难以预报陆地会淹多深。",
+            "facts": [
+              {
+                "label": "地震震级",
+                "value": "矩震级9.1"
+              },
+              {
+                "label": "当时美方布设",
+                "value": "六套"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把秤放在海底",
+            "body": "看着海面上的浮标，很容易以为它靠上下起伏来量浪高。真正的压力记录仪固定在海底。波峰经过，头顶的水柱加高，压力随之上升，到了波谷则相反。由压力变化反推高度，连深海中约一厘米的海面变化也能测出来。",
+            "facts": [
+              {
+                "label": "测量位置",
+                "value": "海底"
+              },
+              {
+                "label": "可辨海面变化",
+                "value": "约一厘米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "浮标要守住位置",
+            "body": "记录仪用声波把读数传到单独系泊的海面浮标，浮标再经卫星把数据送往预警中心。这个中转站也会离岗。2005年7月，美国测量船费尔韦瑟号在阿拉斯加湾回收了一只脱离系泊的海啸预警浮标，照片里它正被吊回甲板。",
+            "facts": [
+              {
+                "label": "水下传输",
+                "value": "声波"
+              },
+              {
+                "label": "海面至岸站",
+                "value": "卫星通信"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "把实测波形送进预报",
+            "body": "到印度洋海啸十周年时，美国的观测网已扩至39套。预警中心把海上实测数据送入模型，更新对到达时间和沿岸淹水程度的估计。不过震源离陆地很近时，海水可能几分钟就到岸，离震源多远才能测到第一组数据，仍然关键。",
+            "facts": [
+              {
+                "label": "美方扩网规模",
+                "value": "39套"
+              },
+              {
+                "label": "预报用途",
+                "value": "到达时间与淹水程度"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-26"
+    },
     {
       "id": "classic-chicago-fold-1942",
       "name": "一把开罐器，怎么挂上了士兵的身份牌？",

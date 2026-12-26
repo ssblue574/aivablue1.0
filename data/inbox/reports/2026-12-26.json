@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 10,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 3,
       "nextDayDrafts": 5,
       "reserveGap": 5,
@@ -132,8 +132,8 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -141,8 +141,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 20,
-  "totalAdmitted": 16,
+  "uniqueAdmitted": 21,
+  "totalAdmitted": 17,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -165,7 +165,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 10,
+      "admitted": 11,
       "waiting": 0,
       "reference": 10
     }
@@ -611,6 +611,7 @@
     "classic-ohio-strip-19630702",
     "classic-painter-skirt-1892",
     "classic-queensferry-arms-18900304",
+    "classic-sumatra-pressure-20041226",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
     "intel-hunyuan-computer-use-20261224",
@@ -643,6 +644,7 @@
     "intel-yaogan51-december-trio-20261224"
   ],
   "awaitingReleaseIds": [
+    "classic-sumatra-pressure-20041226",
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
