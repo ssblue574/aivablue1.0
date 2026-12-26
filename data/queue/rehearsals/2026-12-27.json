@@ -18,8 +18,8 @@
       "passed": 0
     },
     "classic": {
-      "eligible": 11,
-      "passed": 10
+      "eligible": 13,
+      "passed": 12
     }
   },
   "hashes": {
@@ -28,15 +28,17 @@
     "startup-playbook-operating-memory-20261123": "37f36f48d63f51016daf5d00ee75a02521bee1a9888132ff07c021e0029ec6cc",
     "classic-boston-shuttle-18510812": "9ec2bd2ce3d702909388ba0c897dd3762e785e57be5e7a832b998bc8cf8d07cd",
     "intel-dutch-meta-glasses-20261224": "9eec669a873bc53bbc4ef6f86382450adc93669781fa06d29293c96998ca66c2",
-    "classic-gunma-cocoon-1872": "c8c9e32fd9f59412a519cdd4d7248a797debae53ca4abdd0498a867ebe484009",
+    "classic-fitzroy-doorway-1923": "87ad599cc51c9484c3a2e5478d105189ae226c73df66e409ad70abbe523b34b9",
     "intel-korea-rail-safety-20261224": "6f1bc1d4ad1e2dff759cc6635bd108745080fbd464adec6a559f37fd45c52f55",
-    "classic-haloid-powder-1959": "99598fa59b8b39ecb21f25b0e1212f7609fc0343fde4f9e32772b1d2e2f1bb88",
+    "classic-gunma-cocoon-1872": "c8c9e32fd9f59412a519cdd4d7248a797debae53ca4abdd0498a867ebe484009",
     "intel-rust-1101-function-optimization-20261224": "077ec39c9c52bfe6669e2d88954bcf4d9972bf3d75a8b55db823122535e0ae39",
+    "classic-haloid-powder-1959": "99598fa59b8b39ecb21f25b0e1212f7609fc0343fde4f9e32772b1d2e2f1bb88",
     "classic-jiande-roof-19600422": "ef4e6226d41d6915eac09dfe9d8324181a8ad6bd4e90f62027d7a2c34fca6ef3",
     "classic-potomac-terminal-18841206": "dfe00e38d4efcf724ef808e8a681760cfda59df7f5ff853cdec8b0e781e33190",
     "classic-schenectady-filament-19130509": "fa9c57a5e0cdf32199510962c225314ca146f52894b639ef38978e45328edd9f",
     "classic-tarn-slide-20040528": "cb5048b981404314030bc80c1bded59699798debd05890ff89c6a8380cbfc875",
     "classic-tiantan-rings-1889": "e115dcc1927625b183d64556abafc5a7d40b2d9c033206148b05bbe2db8cc71d",
+    "classic-vientiane-control-20211203": "423da5bb025364164bf6b5220e0aad0c652cacdbce353ca685494aabdf79e8f1",
     "classic-whampoa-upper-1912": "28d90cdde9481221a8ccc6d1d338ce409dfa7b9f5affb4b3dc1442a43aadabdf",
     "classic-yichang-caisson-20160918": "41de79e0c4abddb17cd960e57aa867f12501d80f3ac9f3dd02f91ee3b26b294b"
   },
@@ -46,7 +48,7 @@
       "channel": "classic",
       "file": "2026-12-27-classic-bedok-fibres-2003.json",
       "passed": false,
-      "reason": "classic-bedok-fibres-2003 A 来源只有 0 条可读（需 1 条）；不合格：https://www.pub.gov.sg/public/waterloop/ourwaterstory/newater → too-short；https://www.nas.gov.sg/archivesonline/data/pdfdoc/MSE_20040618001.pdf → unreadable（PDF 需单独核阅许可条款）；https://www.legco.gov.hk/yr15-16/english/hc/papers/hc20160603cb1-996-e.pdf → timeout（The operation was aborted）"
+      "reason": "classic-bedok-fibres-2003 A 来源只有 0 条可读（需 1 条）；不合格：https://www.pub.gov.sg/public/waterloop/ourwaterstory/newater → too-short；https://www.nas.gov.sg/archivesonline/data/pdfdoc/MSE_20040618001.pdf → unreadable（PDF 需单独核阅许可条款）；https://www.legco.gov.hk/yr15-16/english/hc/papers/hc20160603cb1-996-e.pdf → http-error（未返回 HTTP 200）"
     }
   ],
   "skipped": [],
@@ -55,19 +57,21 @@
     "startup-playbook-operating-memory-20261123",
     "classic-boston-shuttle-18510812",
     "intel-dutch-meta-glasses-20261224",
-    "classic-gunma-cocoon-1872",
+    "classic-fitzroy-doorway-1923",
     "intel-korea-rail-safety-20261224",
-    "classic-haloid-powder-1959",
+    "classic-gunma-cocoon-1872",
     "intel-rust-1101-function-optimization-20261224",
+    "classic-haloid-powder-1959",
     "classic-jiande-roof-19600422",
     "classic-potomac-terminal-18841206",
     "classic-schenectady-filament-19130509",
     "classic-tarn-slide-20040528",
     "classic-tiantan-rings-1889",
+    "classic-vientiane-control-20211203",
     "classic-whampoa-upper-1912",
     "classic-yichang-caisson-20160918"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-26T11:24:29.399Z",
-  "run": "51940316142"
+  "checkedAt": "2026-12-26T13:11:36.649Z",
+  "run": "51952173652"
 }
