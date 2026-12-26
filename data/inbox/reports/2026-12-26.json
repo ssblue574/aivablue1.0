@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
+      "admitted": 8,
+      "gap": 2,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 7,
+      "pendingRelease": 8,
       "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 3,
+      "writeNow": 2,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -80,7 +80,7 @@
       "visible": 10,
       "pendingRelease": 3,
       "openTopics": 3,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -112,16 +112,16 @@
         "intel-aba-chengdu-uhv-20261225",
         "intel-rust-1101-function-optimization-20261224"
       ],
-      "failed": [],
+      "failed": [
+        "classic-bedok-fibres-2003"
+      ],
       "untested": [
-        "classic-bedok-fibres-2003",
         "intel-dutch-meta-glasses-20261224",
         "intel-korea-rail-safety-20261224"
       ]
     },
-    "checkedAt": "2026-12-26T07:22:04.547Z",
+    "checkedAt": "2026-12-26T08:51:21.389Z",
     "eligibleIds": [
-      "classic-bedok-fibres-2003",
       "classic-boston-shuttle-18510812",
       "classic-gunma-cocoon-1872",
       "classic-haloid-powder-1959",
@@ -149,7 +149,7 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 16,
+    "pending": 17,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -158,7 +158,7 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 32,
+  "uniqueAdmitted": 33,
   "totalAdmitted": 25,
   "lines": {
     "科技": {
@@ -461,9 +461,9 @@
     },
     "startup": {
       "today": {
-        "total": 7,
+        "total": 8,
         "subjects": {
-          "SE": 1,
+          "SE": 2,
           "FI": 1,
           "IN": 1,
           "DE": 1,
@@ -473,10 +473,11 @@
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
+          "SE": 1,
           "JP": 2
         },
         "exposed": {
-          "SE": 1,
+          "SE": 2,
           "FI": 1,
           "IN": 1,
           "DE": 1,
@@ -484,7 +485,8 @@
           "US": 1
         },
         "concentrated": [
-          "JP"
+          "JP",
+          "SE"
         ],
         "topSources": [
           [
@@ -510,9 +512,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 91,
+        "total": 92,
         "subjects": {
-          "SE": 4,
+          "SE": 5,
           "FI": 1,
           "IN": 3,
           "DE": 8,
@@ -536,6 +538,7 @@
         "subjectUnknown": 2,
         "markets": {},
         "sources": {
+          "SE": 1,
           "JP": 2,
           "DK": 1,
           "CA": 2,
@@ -546,7 +549,7 @@
           "AE": 1
         },
         "exposed": {
-          "SE": 4,
+          "SE": 5,
           "FI": 1,
           "IN": 3,
           "DE": 8,
@@ -616,7 +619,7 @@
   },
   "startup": {
     "since": "2026-12-26",
-    "admitted": 7,
+    "admitted": 8,
     "target": 10
   },
   "candidateIdsToday": 74,
@@ -672,7 +675,8 @@
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
-    "startup-robustai-carter-vitamin-shoppe-20261222"
+    "startup-robustai-carter-vitamin-shoppe-20261222",
+    "startup-ventrilabs-zhaw-validation-20261118"
   ],
   "liveIds": [
     "classic-avon-traveller-18641208",
@@ -708,7 +712,8 @@
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
-    "startup-robustai-carter-vitamin-shoppe-20261222"
+    "startup-robustai-carter-vitamin-shoppe-20261222",
+    "startup-ventrilabs-zhaw-validation-20261118"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
