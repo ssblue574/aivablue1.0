@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -129,7 +129,7 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 11,
+    "pending": 12,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -138,8 +138,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 11,
-  "totalAdmitted": 11,
+  "uniqueAdmitted": 12,
+  "totalAdmitted": 12,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -157,7 +157,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 10
     },
@@ -316,7 +316,7 @@
     },
     "intel": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -331,11 +331,15 @@
           [
             "beijing.gov.cn",
             1
+          ],
+          [
+            "ruby-lang.org",
+            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 97,
+        "total": 98,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -547,7 +551,8 @@
     "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
-    "intel-pinggu-cross-border-fares-20261225"
+    "intel-pinggu-cross-border-fares-20261225",
+    "intel-ruby-zjit-runtime-20261225"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -561,7 +566,8 @@
     "classic-queensferry-arms-18900304",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
-    "intel-pinggu-cross-border-fares-20261225"
+    "intel-pinggu-cross-border-fares-20261225",
+    "intel-ruby-zjit-runtime-20261225"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",

@@ -28255,6 +28255,51 @@
   ],
   "articles": [
     {
+      "id": "intel-ruby-zjit-runtime-20261225",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-25",
+      "displayDate": "2026-12-25",
+      "line": "资讯",
+      "source": "Ruby 项目组",
+      "sourceUrl": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+      "locales": {
+        "zh": {
+          "title": "Ruby 4.1 正式发布，ZJIT 在 49 项测试中赢了 30 项，真实应用表现如何？",
+          "lead": "12月25日，Ruby 项目组发布4.1.0正式版，并把新一代即时编译器ZJIT列为可用于生产的选项。官方测试中，越接近实际应用的那组任务，原有的YJIT平均表现仍略胜一筹。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一段反复执行的代码，如果每次循环都要进入一个小方法、再调用一段传入的代码块，就会反复付出调用成本。Ruby 4.1的即时编译器ZJIT可以把部分小方法连同传入的代码块一起展开。在项目组展示的遍历示例中，编译器最终只留下一个循环，原来的方法调用全部消失。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这种改进能让多少网站跑得更快？Ruby项目组引用了截至12月22日的测试结果。剔除专门测量单一操作的微基准后，ZJIT在49项测试中有30项快于YJIT。但单看其中最接近实际应用的16项，ZJIT平均还慢约3%。两组数据衡量的东西不同，一组只数赢了多少次，另一组还受每项快慢幅度的影响，选取的任务范围也更窄。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对使用Rails的开发团队，升级后更容易观察的变化可能是内存占用。官方在railsbench上测得Ruby 4.1使用96兆字节内存，比4.0少16%。主要改动是用更紧凑的方式存储程序内部的指令序列，同时把垃圾回收器分配对象时可选的空间规格从五档增加到十二档，让小对象少占一些用不到的空间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "另一个变化出现在并行处理上。Ruby把相互隔离的执行单元称作Ractor。新版允许各个单元在自己的线程上回收本地堆里的内存，减少其他单元为此停下来等待的情况。项目组在一台有16个逻辑处理器的Linux机器上，让16个工作单元合计解析32万份JSON文档。五次运行的耗时中位数从旧版的8.27秒降到0.96秒。只用一个工作单元时，新版反而从0.46秒增加到0.49秒。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "项目组仍将Ractor列为实验性功能。此次测试采用移动字符串所有权的方式传递文档，避免了复制数据，实际业务若需要频繁共享状态，不能直接照搬这组加速倍数。"
+            }
+          ],
+          "insight": "评估升级时可以先保持YJIT不变，测清版本升级本身带来的内存变化，再用相同的线上请求样本切换到ZJIT。尤其要把启动阶段和预热后的长时间运行分开计时，否则一次性编译开销很容易掩盖常驻服务节省的时间。"
+        }
+      },
+      "image": "/images/cards/intel-ruby-zjit-runtime-20261225.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Yukihiro_Matsumoto_EuRuKo_2011.jpg/1280px-Yukihiro_Matsumoto_EuRuKo_2011.jpg",
+      "imageCredit": "Mathias Meyer / Wikimedia Commons，Ruby 创始人松本行弘在 EuRuKo 2011 的资料照。裁切转码沿用 CC BY-SA 2.0，https://creativecommons.org/licenses/by-sa/2.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Yukihiro_Matsumoto_EuRuKo_2011.jpg",
+      "admittedOn": "2026-12-26"
+    },
+    {
       "id": "intel-pinggu-cross-border-fares-20261225",
       "channel": "intel",
       "kind": "headline",
