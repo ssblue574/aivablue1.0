@@ -22,17 +22,17 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 8,
+      "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
-      "writeNow": 2,
-      "met": false,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -91,8 +91,7 @@
   "priority": [
     "product",
     "flash",
-    "startup",
-    "intel"
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -101,10 +100,14 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-india-solar-pumps-20261225"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-india-solar-pumps-20261225"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-wii-pointer-20061202",
@@ -117,7 +120,7 @@
   "publication": {
     "nextCheck": "2026-12-27T09:00:00+08:00",
     "threshold": 10,
-    "pending": 29,
+    "pending": 31,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -126,8 +129,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 29,
-  "totalAdmitted": 25,
+  "uniqueAdmitted": 31,
+  "totalAdmitted": 27,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -145,7 +148,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 8,
+      "admitted": 10,
       "waiting": 0,
       "reference": 10
     },
@@ -303,28 +306,30 @@
     },
     "intel": {
       "today": {
-        "total": 8,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 2,
           "NL": 1,
           "IN": 2,
-          "CN": 1,
           "KR": 1
         },
         "exposed": {
+          "CN": 2,
           "NL": 1,
           "IN": 2,
-          "CN": 1,
           "KR": 1
         },
-        "concentrated": [
-          "IN"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "blog.rust-lang.org",
+            1
+          ],
+          [
+            "global.toyota",
             1
           ],
           [
@@ -338,22 +343,18 @@
           [
             "jsb.nea.gov.cn",
             1
-          ],
-          [
-            "korea.kr",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 106,
+        "total": 108,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 16,
           "NL": 1,
           "IN": 5,
-          "CN": 15,
           "KR": 5,
           "BR": 4,
           "NZ": 3,
@@ -368,9 +369,9 @@
           "ES": 1
         },
         "exposed": {
+          "CN": 16,
           "NL": 1,
           "IN": 5,
-          "CN": 15,
           "KR": 5,
           "BR": 4,
           "NZ": 3,
@@ -608,6 +609,8 @@
     "intel-korea-rail-safety-20261224",
     "intel-rust-1101-function-optimization-20261224",
     "intel-sensenova-gguf-20261224",
+    "intel-tianjin-g2-charging-20261225",
+    "intel-toyota-bev-mix-20261224",
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
@@ -640,6 +643,8 @@
     "intel-korea-rail-safety-20261224",
     "intel-rust-1101-function-optimization-20261224",
     "intel-sensenova-gguf-20261224",
+    "intel-tianjin-g2-charging-20261225",
+    "intel-toyota-bev-mix-20261224",
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
