@@ -2,9 +2,9 @@
   "schema": 1,
   "day": "2026-12-26",
   "counts": {
-    "raw": 264,
+    "raw": 265,
     "groups": 231,
-    "merged": 33,
+    "merged": 34,
     "firstSeen": 11,
     "reportToday": 0,
     "catalogueToday": 0,
@@ -22,18 +22,18 @@
     "priceConflicts": 0,
     "targets": 66,
     "issued": 8,
-    "pending": 18,
+    "pending": 10,
     "restricted": 0,
-    "pages": 48,
-    "readable": 37,
+    "pages": 56,
+    "readable": 43,
     "nativePrice": 9,
     "nativeCNY": 0,
-    "nativeImages": 25,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 31,
+    "imageChecked": 10,
+    "imageHeaders": 10,
     "salesReview": 0,
-    "nativeFeatures": 16,
-    "nativeSpecs": 15,
+    "nativeFeatures": 20,
+    "nativeSpecs": 19,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 47
@@ -402,9 +402,9 @@
     {
       "day": "2026-12-26",
       "counts": {
-        "raw": 264,
+        "raw": 265,
         "groups": 231,
-        "merged": 33,
+        "merged": 34,
         "firstSeen": 11,
         "reportToday": 0,
         "catalogueToday": 0,
@@ -422,18 +422,18 @@
         "priceConflicts": 0,
         "targets": 66,
         "issued": 8,
-        "pending": 18,
+        "pending": 10,
         "restricted": 0,
-        "pages": 48,
-        "readable": 37,
+        "pages": 56,
+        "readable": 43,
         "nativePrice": 9,
         "nativeCNY": 0,
-        "nativeImages": 25,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 31,
+        "imageChecked": 10,
+        "imageHeaders": 10,
         "salesReview": 0,
-        "nativeFeatures": 16,
-        "nativeSpecs": 15,
+        "nativeFeatures": 20,
+        "nativeSpecs": 19,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 47
@@ -3924,6 +3924,15 @@
           "reportDate": "2026-12-22",
           "event": "announcement",
           "originalReportDate": "2026-12-22"
+        },
+        {
+          "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSmM4eHE1bW9obnFVQzR1eGo1STk2X293ZDlPYnVJRFc1Y3A0UU1kdkQ0S0lyenBvMURjRWxQS2NHakNkc19NQ0VKUHZaTU5DdDJqQ2p2OVF2NGNrbzZJWjZtQ1NQOW5DbXgwaWV0bEVrMm1MeXZfZVllNXZnN05HM0ZQNlhDbVNneUR0Yw?oc=5",
+          "source": "Gizmochina",
+          "index": true,
+          "firstSeen": "2026-12-26",
+          "reportDate": "2026-12-22",
+          "event": "announcement"
         }
       ],
       "targets": [
@@ -5206,7 +5215,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -5370,7 +5380,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -6160,7 +6171,28 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -6206,7 +6238,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-02",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-02"
         }
       ],
       "targets": [
@@ -6259,7 +6292,34 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.switch-science.com/products/10975",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "左手"
+            }
+          ]
+        },
+        {
+          "url": "https://www.switch-science.com/products/10976",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "右手"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8048,6 +8108,39 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/595.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "北京人形发布最新款轮式人形机器人天轶 3.0,平均无故障工作时间达千小时级 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "11kg",
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/525.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "1.73米",
+          "75kg",
+          "14000W"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2026-12-26",
       "attempts": 1,
@@ -8158,6 +8251,12 @@
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "unexpected-page"
     },
     {
       "url": "https://news.mydrivers.com/1/1173/1173752.htm",
@@ -8552,6 +8651,11 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 130098
       }
     },
     {
@@ -8583,11 +8687,176 @@
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
       }
+    },
+    {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "TNY-360 V2 – An ESP32-S3 quadruped robot with 200Hz closed-loop control and modified MG996R servos - CNX Software",
+        "articleDate": "2026-12-02",
+        "specs": [
+          "360V",
+          "200Hz",
+          "240MHz",
+          "8MB",
+          "16MB",
+          "10cm",
+          "3MP",
+          "3W",
+          "6.7V",
+          "5V",
+          "3.3V",
+          "11.1V"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/TNY-360-quadruped-robot.jpg"
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10975",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
+        "model": "Amazing Hand - オープンソースロボットハンド(左手)",
+        "sku": "10975",
+        "supplierSku": "SEEED-100062181",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "左手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10976",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
+        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
+        "sku": "10976",
+        "supplierSku": "SEEED-100063642",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "右手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "unexpected-page"
     }
   ],
   "worklist": [
     {
       "hour": 5,
+      "family": "智能收音",
+      "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
+      "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
+      "listedCNY": 1199,
+      "stock": true,
+      "checkedAt": "2026-12-26T06:06:24.400Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 6,
       "family": "骑行与户外装备",
       "title": "Edge Explore 3 Plus",
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
@@ -8597,27 +8866,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 6,
-      "family": "智能收音",
-      "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
-      "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
-      "listedCNY": 1199,
-      "stock": true,
-      "checkedAt": "2026-12-26T00:55:25.288Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
       "hour": 7,
-      "family": "智能感知",
-      "title": "OAK-D-POE",
-      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
-      "listedCNY": 4030,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 8,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -8627,13 +8876,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 9,
+      "hour": 8,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 9,
+      "family": "智能感知",
+      "title": "OAK-D-POE",
+      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
+      "listedCNY": 4030,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -8700,16 +8959,6 @@
     },
     {
       "hour": 17,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 18,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB-POE-ETH",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
@@ -8719,13 +8968,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 19,
+      "hour": 18,
       "family": "移动机器人",
       "title": "UGV Rover PT Jetson Orin ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
       "listedCNY": 7020.51,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 19,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
