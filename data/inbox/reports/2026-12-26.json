@@ -33,8 +33,8 @@
       "reserveGap": 9,
       "writeNow": 4,
       "met": false,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "startup": {
       "label": "初创雷达",
@@ -80,8 +80,8 @@
       "visible": 10,
       "pendingRelease": 1,
       "openTopics": 3,
-      "nextDayDrafts": 7,
-      "reserveGap": 3,
+      "nextDayDrafts": 10,
+      "reserveGap": 0,
       "writeNow": 0,
       "met": true,
       "rehearsed": 5,
@@ -104,23 +104,29 @@
         "classic-jiande-roof-19600422",
         "classic-potomac-terminal-18841206",
         "classic-tarn-slide-20040528",
-        "classic-yichang-caisson-20160918"
+        "classic-yichang-caisson-20160918",
+        "intel-rust-1101-function-optimization-20261224"
       ],
       "failed": [],
       "untested": [
         "classic-gunma-cocoon-1872",
         "classic-haloid-powder-1959",
-        "intel-rust-1101-function-optimization-20261224"
+        "classic-schenectady-filament-19130509",
+        "classic-tiantan-rings-1889",
+        "classic-whampoa-upper-1912"
       ]
     },
-    "checkedAt": "2026-12-26T00:54:34.200Z",
+    "checkedAt": "2026-12-26T03:25:42.999Z",
     "eligibleIds": [
       "classic-boston-shuttle-18510812",
       "classic-gunma-cocoon-1872",
       "classic-haloid-powder-1959",
       "classic-jiande-roof-19600422",
       "classic-potomac-terminal-18841206",
+      "classic-schenectady-filament-19130509",
       "classic-tarn-slide-20040528",
+      "classic-tiantan-rings-1889",
+      "classic-whampoa-upper-1912",
       "classic-yichang-caisson-20160918",
       "intel-rust-1101-function-optimization-20261224"
     ],
@@ -425,14 +431,19 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 1,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {},
         "exposed": {},
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "blog.rust-lang.org",
+            1
+          ]
+        ]
       }
     },
     "startup": {
