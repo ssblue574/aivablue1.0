@@ -2,17 +2,17 @@
   "schema": 1,
   "day": "2026-12-26",
   "counts": {
-    "raw": 272,
-    "groups": 238,
+    "raw": 273,
+    "groups": 239,
     "merged": 34,
-    "firstSeen": 18,
-    "reportToday": 1,
+    "firstSeen": 19,
+    "reportToday": 2,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
-    "verify": 6,
+    "verify": 7,
     "other": 8,
     "undated": 3,
     "index": 97,
@@ -20,23 +20,23 @@
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 68,
+    "targets": 69,
     "issued": 2,
-    "pending": 2,
+    "pending": 1,
     "restricted": 0,
-    "pages": 66,
-    "readable": 54,
+    "pages": 68,
+    "readable": 56,
     "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 41,
-    "imageChecked": 11,
-    "imageHeaders": 11,
+    "nativeImages": 43,
+    "imageChecked": 12,
+    "imageHeaders": 12,
     "salesReview": 0,
-    "nativeFeatures": 26,
-    "nativeSpecs": 24,
+    "nativeFeatures": 27,
+    "nativeSpecs": 26,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 48
+    "researchLeads": 41
   },
   "providers": {
     "firecrawl": "当日暂停",
@@ -402,17 +402,17 @@
     {
       "day": "2026-12-26",
       "counts": {
-        "raw": 272,
-        "groups": 238,
+        "raw": 273,
+        "groups": 239,
         "merged": 34,
-        "firstSeen": 18,
-        "reportToday": 1,
+        "firstSeen": 19,
+        "reportToday": 2,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
-        "verify": 6,
+        "verify": 7,
         "other": 8,
         "undated": 3,
         "index": 97,
@@ -420,23 +420,23 @@
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 68,
+        "targets": 69,
         "issued": 2,
-        "pending": 2,
+        "pending": 1,
         "restricted": 0,
-        "pages": 66,
-        "readable": 54,
+        "pages": 68,
+        "readable": 56,
         "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 41,
-        "imageChecked": 11,
-        "imageHeaders": 11,
+        "nativeImages": 43,
+        "imageChecked": 12,
+        "imageHeaders": 12,
         "salesReview": 0,
-        "nativeFeatures": 26,
-        "nativeSpecs": 24,
+        "nativeFeatures": 27,
+        "nativeSpecs": 26,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 48
+        "researchLeads": 41
       },
       "usage": {
         "firecrawl": 1,
@@ -464,6 +464,36 @@
     }
   ],
   "groups": [
+    {
+      "id": "ab327bd77abe068a0217",
+      "model": null,
+      "firstSeen": "2026-12-26",
+      "links": [
+        {
+          "title": "天马宣布 AI 机器人智面屏 CES 2027 全球首发，适配头部曲面造型",
+          "url": "https://www.ithome.com/1/047/975.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-26",
+          "reportDate": "2026-12-26",
+          "event": "announcement",
+          "originalReportDate": "2026-12-26"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/047/975.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-26",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "fe7a32b842dcb1b423ba",
       "model": null,
@@ -6422,7 +6452,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "variant"
+          "event": "variant",
+          "originalReportDate": "2026-12-15"
         }
       ],
       "targets": [
@@ -6438,7 +6469,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.ithome.com/1/042/025.htm",
+          "articleDate": "2026-12-15",
+          "event": null,
+          "prices": [
+            {
+              "value": 2999,
+              "currency": "CNY",
+              "basis": "零售价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -7578,6 +7622,34 @@
     }
   ],
   "pages": [
+    {
+      "url": "https://www.ithome.com/1/047/975.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "天马宣布 AI 机器人智面屏 CES 2027 全球首发,适配头部曲面造型 - IT之家",
+        "articleDate": "2026-12-26",
+        "specs": [
+          "8英寸",
+          "13.2英寸",
+          "165Hz",
+          "14英寸",
+          "120Hz",
+          "18.5英寸",
+          "27英寸",
+          "144Hz",
+          "15.6英寸"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/f59f273d-e0ec-4c14-92b7-a7903a1d133d.png"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 953437
+      }
+    },
     {
       "url": "https://www.ithome.com/1/047/896.htm",
       "day": "2026-12-26",
@@ -9194,6 +9266,35 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/042/025.htm",
+      "day": "2026-12-26",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "极米记得 AI 眼镜 MemoMind One 中框版本发售:无摄像头设计,2999 元 - IT之家",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "16小时",
+          "46.6g",
+          "48.5g",
+          "30分钟",
+          "12小时",
+          "30小时"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ff619bf-cddb-45cd-ad3b-790f381d9305.png",
+        "reportedPrices": [
+          {
+            "value": 2999,
+            "currency": "CNY",
+            "basis": "零售价"
+          }
+        ]
+      }
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
       "day": "2026-12-26",
       "attempts": 1,
@@ -9405,7 +9506,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2026-12-26T06:06:24.400Z",
+      "checkedAt": "2026-12-26T14:07:02.410Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -9471,19 +9572,19 @@
     {
       "hour": 13,
       "family": "机械臂与抓取",
-      "title": "RoArm-M2-S",
-      "url": "https://www.waveshare.net/shop/RoArm-M2-S.htm",
-      "listedCNY": 1088.78,
+      "title": "RDK X5 8GB Roarm-M3 Kit 套餐",
+      "url": "https://www.waveshare.net/shop/RDK-X5-8GB-Roarm-M3-Kit.htm",
+      "listedCNY": 2746.19,
       "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
       "hour": 14,
       "family": "机器人",
-      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
-      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
-      "reportDate": "2026-12-20",
+      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
+      "url": "https://www.ifanr.com/1703310",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -9543,11 +9644,11 @@
     {
       "hour": 21,
       "family": "机器人套件",
-      "title": "PI5 WAVEGO Pro KIT",
-      "url": "https://www.waveshare.net/shop/PI5-WAVEGO-Pro-KIT.htm",
-      "listedCNY": 2747.2,
+      "title": "JetBot ROS AI Kit套餐 B",
+      "url": "https://www.waveshare.net/shop/JetBot-ROS-AI-Kit.htm",
+      "listedCNY": 4841,
       "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -9562,24 +9663,14 @@
     },
     {
       "hour": 23,
-      "family": "机械臂与抓取",
-      "title": "RoArm-M3-S-ORIN-NANO-AI-Kit",
-      "url": "https://www.waveshare.net/shop/RoArm-M3-S-ORIN-NANO-AI-Kit.htm",
-      "listedCNY": 6311.49,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 0,
       "family": "机器人",
-      "title": "AGIBOT and Chimelong Launch Daily Parade With a 101-Robot Finale",
-      "url": "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
-      "reportDate": "2026-12-25",
+      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "reportDate": "2026-12-16",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 1,
+      "hour": 0,
       "family": "运动与辅助",
       "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指，定制沙漠金配色",
       "url": "https://www.ithome.com/1/043/337.htm",
@@ -9587,7 +9678,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 2,
+      "hour": 1,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
@@ -9597,17 +9688,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 3,
-      "family": "机器人套件",
-      "title": "PiRacer PI4B 3GB AI Kit",
-      "url": "https://www.waveshare.net/shop/PiRacer-PI4B-3GB-AI-Kit.htm",
-      "listedCNY": 1686.7,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 4,
+      "hour": 2,
       "family": "边缘推理",
       "title": "RDK S100P",
       "url": "https://www.waveshare.net/shop/RDK-S100P.htm",
@@ -9617,45 +9698,25 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 5,
-      "family": "机械臂与抓取",
-      "title": "Robot Arm for Pi",
-      "url": "https://www.waveshare.net/shop/Robot-Arm-for-Pi.htm",
-      "listedCNY": 253.51,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 6,
+      "hour": 3,
       "family": "机器人",
-      "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
-      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
-      "reportDate": "2026-12-22",
+      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 7,
+      "hour": 4,
       "family": "移动机器人",
-      "title": "UGV Beast PT PI4B ROS2 Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
-      "listedCNY": 5152.01,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 8,
-      "family": "机器人套件",
-      "title": "JetBot ROS AI Kit套餐 B",
-      "url": "https://www.waveshare.net/shop/JetBot-ROS-AI-Kit.htm",
-      "listedCNY": 4841,
+      "title": "UGV Beast PT Jetson Orin ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-ROS2-Kit.htm",
+      "listedCNY": 7192.21,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 9,
+      "hour": 5,
       "family": "边缘推理",
       "title": "Jetson AGX Orin 64GB Developer Kit",
       "url": "https://www.waveshare.net/shop/Jetson-AGX-Orin-64GB-Developer-Kit.htm",
@@ -9665,71 +9726,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 10,
-      "family": "机械臂与抓取",
-      "title": "SO-ARM100 No-3DP Jetson Orin Nano Kit",
-      "url": "https://www.waveshare.net/shop/SO-ARM100-No-3DP-Jetson-Orin-Nano-Kit.htm",
-      "listedCNY": 5790.33,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 11,
-      "family": "机器人",
-      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
-      "url": "https://www.ifanr.com/1703310",
-      "reportDate": "2026-12-22",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 12,
-      "family": "机械臂与抓取",
-      "title": "SO-ARM101 No-3DP Jetson Orin Nano Kit (SE)",
-      "url": "https://www.waveshare.net/shop/SO-ARM101-No-3DP-Jetson-Orin-Nano-Kit-SE.htm",
-      "listedCNY": 5574.19,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 13,
-      "family": "机器人",
-      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
-      "url": "https://www.ithome.com/1/043/078.htm",
-      "reportDate": "2026-12-16",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 14,
-      "family": "机械臂与抓取",
-      "title": "RDK X5 8GB Roarm-M3 Kit 套餐",
-      "url": "https://www.waveshare.net/shop/RDK-X5-8GB-Roarm-M3-Kit.htm",
-      "listedCNY": 2746.19,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 15,
-      "family": "机器人",
-      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
-      "url": "https://www.ithome.com/1/044/638.htm",
-      "reportDate": "2026-12-20",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 16,
-      "family": "机械臂与抓取",
-      "title": "RoArm-M1",
-      "url": "https://www.waveshare.net/shop/RoArm-M1.htm",
-      "listedCNY": 1775.58,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 17,
+      "hour": 6,
       "family": "机器人",
       "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
       "url": "https://www.ithome.com/1/044/790.htm",
@@ -9737,7 +9734,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 18,
+      "hour": 7,
       "family": "机器人",
       "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
       "url": "https://www.ithome.com/1/045/391.htm",
@@ -9745,7 +9742,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 19,
+      "hour": 8,
       "family": "机器人",
       "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
       "url": "https://www.ithome.com/1/045/802.htm",
@@ -9753,7 +9750,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 20,
+      "hour": 9,
       "family": "机器人",
       "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
       "url": "https://www.ithome.com/1/046/094.htm",
@@ -9761,7 +9758,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 21,
+      "hour": 10,
       "family": "机器人",
       "title": "韩国“超级人形机器人”亮相：身高 2.9 米、重达 2 吨，双臂可举起 600 公斤重物",
       "url": "https://www.ithome.com/1/046/913.htm",
@@ -9769,7 +9766,15 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 22,
+      "hour": 11,
+      "family": "机器人",
+      "title": "天马宣布 AI 机器人智面屏 CES 2027 全球首发，适配头部曲面造型",
+      "url": "https://www.ithome.com/1/047/975.htm",
+      "reportDate": "2026-12-26",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 12,
       "family": "机器人",
       "title": "PUDU D9 升级款",
       "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
@@ -9777,7 +9782,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 23,
+      "hour": 13,
       "family": "机器人",
       "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
       "url": "https://www.qbitai.com/2026/12/518852.html",
@@ -9785,7 +9790,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 0,
+      "hour": 14,
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
@@ -9793,7 +9798,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 1,
+      "hour": 15,
       "family": "机器人",
       "title": "400台人形机器人同步迭代！Figure发布全球最大强化学习设施",
       "url": "https://news.mydrivers.com/1/1175/1175678.htm",
@@ -9801,7 +9806,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 2,
+      "hour": 16,
       "family": "机器人",
       "title": "韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物",
       "url": "https://news.mydrivers.com/1/1175/1175801.htm",
@@ -9809,7 +9814,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 3,
+      "hour": 17,
       "family": "机器人",
       "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
       "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
@@ -9817,11 +9822,35 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 4,
+      "hour": 18,
       "family": "机器人",
       "title": "HEBI Robotics launches modular actuators for underwater robots",
       "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
       "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 19,
+      "family": "机器人",
+      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
+      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
+      "reportDate": "2026-12-20",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 20,
+      "family": "机器人",
+      "title": "AGIBOT and Chimelong Launch Daily Parade With a 101-Robot Finale",
+      "url": "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
+      "reportDate": "2026-12-25",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 21,
+      "family": "机器人",
+      "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     }
   ],
@@ -9840,7 +9869,7 @@
       {
         "url": "https://github.com/78/xiaozhi-esp32/releases.atom",
         "status": "read",
-        "matches": 1
+        "matches": 0
       },
       {
         "url": "https://github.com/esphome/esphome/releases.atom",
@@ -9849,7 +9878,7 @@
       },
       {
         "url": "https://github.com/huggingface/lerobot/releases.atom",
-        "status": "read",
+        "status": "no-open-model",
         "matches": 0
       },
       {
@@ -9863,18 +9892,6 @@
         "matches": 0
       }
     ],
-    "leads": [
-      {
-        "family": "嵌入式智能",
-        "model": "ESP32-S3-Touch-RLCD-4.2C",
-        "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-RLCD-4.2C.htm",
-        "listing": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
-        "listedCNY": 179.78,
-        "eventUrl": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
-        "issuer": "开源项目",
-        "updated": "2026-12-25",
-        "match": "型号"
-      }
-    ]
+    "leads": []
   }
 }
