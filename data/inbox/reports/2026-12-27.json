@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 7,
+      "pendingRelease": 9,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 3,
+      "writeNow": 1,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -122,7 +122,7 @@
   "publication": {
     "nextCheck": "2026-12-27T09:00:00+08:00",
     "threshold": 10,
-    "pending": 34,
+    "pending": 36,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -131,7 +131,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 34,
+  "uniqueAdmitted": 36,
   "totalAdmitted": 27,
   "lines": {
     "科技": {
@@ -424,12 +424,12 @@
     },
     "startup": {
       "today": {
-        "total": 7,
+        "total": 9,
         "subjects": {
+          "US": 4,
           "SA": 1,
           "NZ": 1,
           "CN": 1,
-          "US": 2,
           "CH": 1,
           "DE": 1
         },
@@ -437,10 +437,10 @@
         "markets": {},
         "sources": {},
         "exposed": {
+          "US": 4,
           "SA": 1,
           "NZ": 1,
           "CN": 1,
-          "US": 2,
           "CH": 1,
           "DE": 1
         },
@@ -457,26 +457,26 @@
             1
           ],
           [
+            "firstascentbiomedical.com",
+            1
+          ],
+          [
             "ftvcapital.com",
             1
           ],
           [
-            "playbk.io",
-            1
-          ],
-          [
-            "rooya.ai",
+            "medivis.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 90,
+        "total": 92,
         "subjects": {
+          "US": 26,
           "SA": 2,
           "NZ": 1,
           "CN": 9,
-          "US": 24,
           "CH": 2,
           "DE": 8,
           "NL": 1,
@@ -510,10 +510,10 @@
           "AE": 1
         },
         "exposed": {
+          "US": 26,
           "SA": 2,
           "NZ": 1,
           "CN": 9,
-          "US": 24,
           "CH": 2,
           "DE": 8,
           "NL": 1,
@@ -582,7 +582,7 @@
   },
   "startup": {
     "since": "2026-12-27",
-    "admitted": 7,
+    "admitted": 9,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -626,6 +626,8 @@
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
+    "startup-first-ascent-xdrive-designation-20261119",
+    "startup-medivis-arloupes-optics-20261210",
     "startup-playbook-operating-memory-20261123",
     "startup-re-leased-credia-series-c-20261201",
     "startup-rooya-ccbcsa-fleet-20261221",
@@ -663,6 +665,8 @@
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
+    "startup-first-ascent-xdrive-designation-20261119",
+    "startup-medivis-arloupes-optics-20261210",
     "startup-playbook-operating-memory-20261123",
     "startup-re-leased-credia-series-c-20261201",
     "startup-rooya-ccbcsa-fleet-20261221",
