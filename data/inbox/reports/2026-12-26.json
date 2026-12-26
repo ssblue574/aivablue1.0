@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 5,
-      "gap": 5,
+      "admitted": 7,
+      "gap": 3,
       "waiting": 1,
       "stalled": 1,
       "visible": 0,
-      "pendingRelease": 5,
+      "pendingRelease": 7,
       "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 5,
+      "writeNow": 3,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -143,7 +143,7 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 11,
+    "pending": 13,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -152,7 +152,7 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 27,
+  "uniqueAdmitted": 29,
   "totalAdmitted": 22,
   "lines": {
     "科技": {
@@ -451,8 +451,10 @@
     },
     "startup": {
       "today": {
-        "total": 5,
+        "total": 7,
         "subjects": {
+          "SE": 1,
+          "FI": 1,
           "IN": 1,
           "DE": 1,
           "JP": 2,
@@ -464,6 +466,8 @@
           "JP": 2
         },
         "exposed": {
+          "SE": 1,
+          "FI": 1,
           "IN": 1,
           "DE": 1,
           "JP": 2,
@@ -478,6 +482,10 @@
             1
           ],
           [
+            "capaloai.com",
+            1
+          ],
+          [
             "globenewswire.com",
             1
           ],
@@ -488,16 +496,14 @@
           [
             "kyoto-unicap.co.jp",
             1
-          ],
-          [
-            "quantum-systems.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 89,
+        "total": 91,
         "subjects": {
+          "SE": 4,
+          "FI": 1,
           "IN": 3,
           "DE": 8,
           "JP": 5,
@@ -512,7 +518,6 @@
           "BR": 2,
           "KR": 9,
           "SG": 3,
-          "SE": 3,
           "IL": 2,
           "CH": 1,
           "IT": 1,
@@ -531,6 +536,8 @@
           "AE": 1
         },
         "exposed": {
+          "SE": 4,
+          "FI": 1,
           "IN": 3,
           "DE": 8,
           "JP": 5,
@@ -545,7 +552,6 @@
           "KR": 10,
           "BR": 2,
           "SG": 3,
-          "SE": 3,
           "IL": 2,
           "AE": 1,
           "CH": 1,
@@ -569,12 +575,12 @@
             3
           ],
           [
-            "prnewswire.co.uk",
+            "mynewsdesk.com",
             3
           ],
           [
-            "mynewsdesk.com",
-            2
+            "prnewswire.co.uk",
+            3
           ]
         ]
       },
@@ -600,7 +606,7 @@
   },
   "startup": {
     "since": "2026-12-26",
-    "admitted": 5,
+    "admitted": 7,
     "target": 10
   },
   "candidateIdsToday": 74,
@@ -647,7 +653,9 @@
     "intel-rongpu-bridge-cable-support-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224",
+    "startup-bioelectrix-gobia-dressing-20261207",
     "startup-bounce-daily-sofina-20261223",
+    "startup-capalo-solarigo-storage-20261207",
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
@@ -678,7 +686,9 @@
     "intel-fujiyama-hathras-battery-20261223",
     "intel-jiaolong-indian-ocean-101-20261225",
     "intel-nea-wind-solar-additions-20261224",
+    "startup-bioelectrix-gobia-dressing-20261207",
     "startup-bounce-daily-sofina-20261223",
+    "startup-capalo-solarigo-storage-20261207",
     "startup-marutope-one-ev-20261223",
     "startup-quantum-systems-series-d-extension-20261222",
     "startup-rhinoflux-biomass-pilot-20261216",
