@@ -22,16 +22,16 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
+      "admitted": 5,
+      "gap": 5,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 4,
+      "pendingRelease": 5,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -129,7 +129,7 @@
   "publication": {
     "nextCheck": "2026-12-26T09:00:00+08:00",
     "threshold": 10,
-    "pending": 14,
+    "pending": 15,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -138,8 +138,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 14,
-  "totalAdmitted": 14,
+  "uniqueAdmitted": 15,
+  "totalAdmitted": 15,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -157,7 +157,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 4,
+      "admitted": 5,
       "waiting": 0,
       "reference": 10
     },
@@ -316,20 +316,26 @@
     },
     "intel": {
       "today": {
-        "total": 4,
+        "total": 5,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "NZ": 1,
           "CN": 2
         },
         "exposed": {
+          "NZ": 1,
           "CN": 2
         },
         "concentrated": [
           "CN"
         ],
         "topSources": [
+          [
+            "beehive.govt.nz",
+            1
+          ],
           [
             "beijing.gov.cn",
             1
@@ -349,11 +355,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 100,
+        "total": 101,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "NZ": 3,
           "CN": 11,
           "BR": 4,
           "KR": 4,
@@ -366,11 +373,11 @@
           "PL": 3,
           "CA": 2,
           "AU": 4,
-          "NZ": 2,
           "ES": 1,
           "ZA": 1
         },
         "exposed": {
+          "NZ": 3,
           "CN": 11,
           "BR": 4,
           "KR": 4,
@@ -383,7 +390,6 @@
           "PL": 3,
           "CA": 2,
           "AU": 4,
-          "NZ": 2,
           "ES": 1,
           "ZA": 1
         },
@@ -406,7 +412,7 @@
             2
           ],
           [
-            "canada.ca",
+            "beehive.govt.nz",
             2
           ]
         ]
@@ -562,6 +568,7 @@
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
     "intel-hunyuan-computer-use-20261224",
+    "intel-nz-pakowhai-interchange-20261223",
     "intel-pinggu-cross-border-fares-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
@@ -579,6 +586,7 @@
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
     "intel-hunyuan-computer-use-20261224",
+    "intel-nz-pakowhai-interchange-20261223",
     "intel-pinggu-cross-border-fares-20261225",
     "intel-ruby-zjit-runtime-20261225",
     "intel-yaogan51-december-trio-20261224"
