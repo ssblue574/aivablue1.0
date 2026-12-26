@@ -73,14 +73,14 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 12,
+      "admitted": 13,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 10,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 3,
-      "nextDayDrafts": 10,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -113,11 +113,13 @@
       ],
       "failed": [],
       "untested": [
+        "classic-bedok-fibres-2003",
         "intel-aba-chengdu-uhv-20261225"
       ]
     },
     "checkedAt": "2026-12-26T04:54:06.756Z",
     "eligibleIds": [
+      "classic-bedok-fibres-2003",
       "classic-boston-shuttle-18510812",
       "classic-gunma-cocoon-1872",
       "classic-haloid-powder-1959",
@@ -143,7 +145,7 @@
   "publication": {
     "nextCheck": "2026-12-26T21:00:00+08:00",
     "threshold": 10,
-    "pending": 14,
+    "pending": 15,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -152,8 +154,8 @@
     },
     "targetDay": "2026-12-26"
   },
-  "uniqueAdmitted": 30,
-  "totalAdmitted": 23,
+  "uniqueAdmitted": 31,
+  "totalAdmitted": 24,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -176,7 +178,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 12,
+      "admitted": 13,
       "waiting": 0,
       "reference": 10
     }
@@ -643,6 +645,7 @@
     "classic-sumatra-pressure-20041226",
     "classic-wulingyuan-shaft-2002",
     "classic-yangchun-grid-20091226",
+    "classic-yongbi-sixtracks-20121226",
     "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-fujiyama-hathras-battery-20261223",
@@ -683,6 +686,7 @@
   "awaitingReleaseIds": [
     "classic-kensington-tables-1991",
     "classic-sumatra-pressure-20041226",
+    "classic-yongbi-sixtracks-20121226",
     "intel-arch-distrobox-go-20261226",
     "intel-ds-tuc-hydrogen-inflow-20261224",
     "intel-fujiyama-hathras-battery-20261223",
