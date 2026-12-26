@@ -1,8 +1,8 @@
 # 智能硬件核查清单 · 2026-12-27
 
 按北京时间统计。273 条原始线索合并为 239 组，减少 34 条重复。今天首次看到 0 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
-本日详情页已检查 **24 / 69**，还有 45 页未检查。本轮实际请求 8 页，包含复查。原站拒绝或限流 0 页，未转交第三方。
-含同日缓存，原站可读 21 / 24 页，其中 1 页列出人民币价且未发现冲突、10 页有功能线索、7 页有至少四项数值线索、12 页有图片链接。分项可重叠。
+本日详情页已检查 **32 / 69**，还有 37 页未检查。本轮实际请求 8 页，包含复查。原站拒绝或限流 0 页，未转交第三方。
+含同日缓存，原站可读 27 / 32 页，其中 1 页列出人民币价且未发现冲突、12 页有功能线索、9 页有至少四项数值线索、16 页有图片链接。分项可重叠。
 在 1 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 1 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
 原厂规格表中，有 5 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 1 组。
 图片响应头抽查通过 4 / 4。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
@@ -58,7 +58,7 @@
 - 19 时 · 机器人 · [天马宣布 AI 机器人智面屏 CES 2027 全球首发，适配头部曲面造型](<https://www.ithome.com/1/047/975.htm>) · 报道 2026-12-26 · 核对厂商原文与大陆同款在售货号、独立图权
 - 20 时 · 机器人 · [PUDU D9 升级款](<https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en>) · 报道 2026-12-11 · 核对厂商原文与大陆同款在售货号、独立图权
 - 21 时 · 机器人 · [厘清智能发布Litchi World，推动机器人训练环境随任务扩展](<https://www.qbitai.com/2026/12/518852.html>) · 报道 2026-12-22 · 核对厂商原文与大陆同款在售货号、独立图权
-- 22 时 · 机器人 · [机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级](<https://news.mydrivers.com/1/1174/1174653.htm>) · 报道 2026-12-20 · 核对厂商原文与大陆同款在售货号、独立图权
+- 22 时 · 机器人 · [机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级](<https://news.mydrivers.com/1/1174/1174653.htm>) · 报道 2026-12-19 · 核对厂商原文与大陆同款在售货号、独立图权
 - 23 时 · 机器人 · [400台人形机器人同步迭代！Figure发布全球最大强化学习设施](<https://news.mydrivers.com/1/1175/1175678.htm>) · 报道 2026-12-24 · 核对厂商原文与大陆同款在售货号、独立图权
 - 00 时 · 机器人 · [韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物](<https://news.mydrivers.com/1/1175/1175801.htm>) · 报道 2026-12-24 · 核对厂商原文与大陆同款在售货号、独立图权
 - 01 时 · 机器人 · [Deep Robotics launches heavy-duty wheeled-legged robot](<https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/>) · 报道 2026-12-19 · 核对厂商原文与大陆同款在售货号、独立图权
@@ -146,6 +146,14 @@
 | [400台人形机器人同步迭代!Figure发布全球最大强化学习设施--快科技--科技改变未来](<https://news.mydrivers.com/1/1175/1175678.htm>) | 可读 | 待查 | 24小时、5分钟 | 待查 | — |
 | [PONO PN32-60m 3D LiDAR](<https://www.switch-science.com/products/11544>) · 11544 / PONO-PN32 | 可读 | JPY 113960 · 日本店标价 | 80°C、10Hz、20mm、30mm | [查源](<https://www.switch-science.com/cdn/shop/files/802b8707-83a3-4949-b00d-96665c8eb3a1_1024x1024.png?v=1796622319>) | — |
 | [韩国“超级人形机器人”亮相:身高 2.9 米、重达 2 吨,双臂可举起 600 公斤重物 - I](<https://www.ithome.com/1/046/913.htm>) | 可读 | 待查 | 2.9米 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/025807ff-d881-46b0-b2b5-5d0b12fce0fd.jpg?x-bce-process=image/format,f_auto>) | — |
+| [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000052.000066814.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
+| [韩国超级人形机器人亮相!2.9米高、2吨重 双臂可举起600公斤重物--快科技--科技改变未来](<https://news.mydrivers.com/1/1175/1175801.htm>) | 可读 | 待查 | 2.9米 | 待查 | — |
+| [Asus launches an adorable AI plush robot that ca](<https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/>) | 可读 | 待查 | 无线连接、143x136x140mm、2.4GHz、200mAh、48hours | [查源](<https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png>) | — |
+| [宇树 G1-D 双臂人形机器人在汽配产线落地,承担多个工件上料与下料作业 - IT之家](<https://www.ithome.com/1/046/462.htm>) | 可读 | 待查 | 2米 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/b0606611-b92c-4442-b237-7626acc716ca.jpg?x-bce-process=image/format,f_auto>) | — |
+| [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000006.000075627.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
+| [加速进化 BOOSTER 1 人形机器人亮相:身高 95cm,全身 23 个自由度 - IT之家](<https://www.ithome.com/1/046/094.htm>) | 可读 | 待查 | 95cm、15kg | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/0f5b603d-97c2-4f81-bb9c-be29364ee38e.jpg>) | — |
+| [Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3](<https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/>) | 可读 | 待查 | 触控交互、无线连接、240MHz、8MB、16MB、2.4GHz | [查源](<https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg>) | — |
+| [机器人真要进厂打工了!北京人形发布天轶3.0:连续工作千小时级--快科技--科技改变未来](<https://news.mydrivers.com/1/1174/1174653.htm>) | 可读 | 待查 | 2米 | 待查 | — |
 
 ## 近七天对照
 
@@ -157,7 +165,7 @@
 | 2026-12-24 | 237 | 210 | 51 | 10 | 23 | 10 | 0 / 0 | 0 / 1 | 1 / 1 |
 | 2026-12-25 | 253 | 221 | 38 | 9 | 16 | 9 | 0 / 0 | 0 / 1 | 0 / 0 |
 | 2026-12-26 | 273 | 239 | 56 | 10 | 26 | 10 | 0 / 1 | 0 / 2 | 0 / 0 |
-| 2026-12-27 | 273 | 239 | 21 | 5 | 7 | 5 | 0 / 1 | 0 / 1 | 0 / 0 |
+| 2026-12-27 | 273 | 239 | 27 | 5 | 9 | 5 | 0 / 1 | 0 / 1 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
 
@@ -165,23 +173,26 @@
 
 按商品地址去重，展示本日最后一次核价记录。前轮价格仅供选题，写稿前重新打开详情页核实同款、现货及实价。当天复查失败即撤下旧价，跨日清空。
 
-- 大疆中国商城智能清洁及收音设备 已查 9 款，最后一次核出报价 5 款。
+- 大疆中国商城智能清洁及收音设备 已查 11 款，最后一次核出报价 7 款。
   - 02:10 前轮，需复查 [dji-mic](https://store.dji.com/cn/product/dji-mic?set_region=CN) 未核出报价
   - 02:10 前轮，需复查 [dji-mic-2](https://store.dji.com/cn/product/dji-mic-2?set_region=CN) 未核出报价
-  - 04:15 本轮 [dji-mic-3](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 未核出报价
-  - 04:15 本轮 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
-  - 04:15 本轮 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
-  - 01:01 前轮，需复查 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
+  - 04:15 前轮，需复查 [dji-mic-3](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 未核出报价
+  - 04:15 前轮，需复查 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
+  - 04:15 前轮，需复查 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
+  - 06:08 本轮 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
+  - 06:08 本轮 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥4499
+  - 06:08 本轮 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
   - 01:01 前轮，需复查 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥4999
   - 01:01 前轮，需复查 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
   - 02:10 前轮，需复查 [DJI ROMO S 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-s-water-tank-version?set_region=CN) 当时 ¥4299
-- 佳明中国官方在售运动设备 已查 9 款，最后一次核出报价 2 款。
+- 佳明中国官方在售运动设备 已查 10 款，最后一次核出报价 2 款。
   - 01:01 前轮，需复查 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
   - 02:10 前轮，需复查 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
   - 02:10 前轮，需复查 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
   - 02:10 前轮，需复查 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
-  - 04:15 本轮 [marq-adventurer-gen3](https://www.garmin.com.cn/products/wearables/marq-adventurer-gen3/) 未核出报价
-  - 04:15 本轮 [marq-athlete-gen3](https://www.garmin.com.cn/products/wearables/marq-athlete-gen3/) 未核出报价
-  - 04:15 本轮 [marq-aviator-gen3](https://www.garmin.com.cn/products/wearables/marq-aviator-gen3/) 未核出报价
-  - 01:01 前轮，需复查 [marq-diver-gen3](https://www.garmin.com.cn/products/wearables/marq-diver-gen3/) 未核出报价
-  - 01:01 前轮，需复查 [marq-golfer-gen3](https://www.garmin.com.cn/products/wearables/marq-golfer-gen3/) 未核出报价
+  - 04:15 前轮，需复查 [marq-adventurer-gen3](https://www.garmin.com.cn/products/wearables/marq-adventurer-gen3/) 未核出报价
+  - 04:15 前轮，需复查 [marq-athlete-gen3](https://www.garmin.com.cn/products/wearables/marq-athlete-gen3/) 未核出报价
+  - 04:15 前轮，需复查 [marq-aviator-gen3](https://www.garmin.com.cn/products/wearables/marq-aviator-gen3/) 未核出报价
+  - 06:08 本轮 [marq-commander-gen3](https://www.garmin.com.cn/products/wearables/marq-commander-gen3/) 未核出报价
+  - 06:08 本轮 [marq-diver-gen3](https://www.garmin.com.cn/products/wearables/marq-diver-gen3/) 未核出报价
+  - 06:08 本轮 [marq-golfer-gen3](https://www.garmin.com.cn/products/wearables/marq-golfer-gen3/) 未核出报价

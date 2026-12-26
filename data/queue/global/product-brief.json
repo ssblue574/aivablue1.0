@@ -22,18 +22,18 @@
     "priceConflicts": 0,
     "targets": 69,
     "issued": 8,
-    "pending": 45,
+    "pending": 37,
     "restricted": 0,
-    "pages": 24,
-    "readable": 21,
+    "pages": 32,
+    "readable": 27,
     "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 12,
+    "nativeImages": 16,
     "imageChecked": 4,
     "imageHeaders": 4,
     "salesReview": 0,
-    "nativeFeatures": 10,
-    "nativeSpecs": 7,
+    "nativeFeatures": 12,
+    "nativeSpecs": 9,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 49
@@ -426,18 +426,18 @@
         "priceConflicts": 0,
         "targets": 69,
         "issued": 8,
-        "pending": 45,
+        "pending": 37,
         "restricted": 0,
-        "pages": 24,
-        "readable": 21,
+        "pages": 32,
+        "readable": 27,
         "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 12,
+        "nativeImages": 16,
         "imageChecked": 4,
         "imageHeaders": 4,
         "salesReview": 0,
-        "nativeFeatures": 10,
-        "nativeSpecs": 7,
+        "nativeFeatures": 12,
+        "nativeSpecs": 9,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 49
@@ -4019,7 +4019,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -4165,7 +4166,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         },
         {
           "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
@@ -4203,7 +4205,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
@@ -4297,7 +4300,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
@@ -5166,7 +5170,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -5307,14 +5312,15 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1174/1174653.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-20",
+      "latestReport": "2026-12-19",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -8153,6 +8159,131 @@
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/025807ff-d881-46b0-b2b5-5d0b12fce0fd.jpg?x-bce-process=image/format,f_auto"
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000052.000066814.html",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国超级人形机器人亮相!2.9米高、2吨重 双臂可举起600公斤重物--快科技--科技改变未来",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "2.9米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "143x136x140mm",
+          "2.4GHz",
+          "200mAh",
+          "48hours",
+          "25W",
+          "750Hz",
+          "680Hz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/046/462.htm",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "宇树 G1-D 双臂人形机器人在汽配产线落地,承担多个工件上料与下料作业 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/b0606611-b92c-4442-b237-7626acc716ca.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/046/094.htm",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "加速进化 BOOSTER 1 人形机器人亮相:身高 95cm,全身 23 个自由度 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "95cm",
+          "15kg"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/0f5b603d-97c2-4f81-bb9c-be29364ee38e.jpg"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding) - CNX Software",
+        "articleDate": "2026-12-21",
+        "specs": [
+          "240MHz",
+          "8MB",
+          "16MB",
+          "2.4GHz",
+          "2.0GHz",
+          "845MHz",
+          "160MHz",
+          "2GB",
+          "4GB",
+          "32GB",
+          "8MP",
+          "200Hz"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人真要进厂打工了!北京人形发布天轶3.0:连续工作千小时级--快科技--科技改变未来",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": null
+      }
     }
   ],
   "worklist": [
@@ -8534,7 +8665,7 @@
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-20",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
