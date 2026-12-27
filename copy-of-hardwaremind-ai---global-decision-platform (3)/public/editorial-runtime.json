@@ -31049,6 +31049,56 @@
   ],
   "articles": [
     {
+      "id": "flash-wheelwindow-upload-replay-20261227",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-27",
+      "displayDate": "2026-12-27",
+      "line": "资讯",
+      "source": "WheelWindow 项目组（a842869143-source）",
+      "sourceUrl": "https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0",
+      "locales": {
+        "zh": {
+          "title": "WheelWindow 公开演示 Python 软件包上传回放，分清文件是晚到还是缺失",
+          "lead": "12 月 27 日，WheelWindow 项目组发布 0.3.0 版交互演示。开发者可以按时间顺序回放上传记录，直接跳到某个平台的安装包出现的时刻，再与最初的检查结果对照。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "从发行页下载离线网页，用浏览器打开，里面有六组保存好的回放。选中 pandas 2.2.3，找到 Linux ARM64 上的 CPython 3.12，点击「跳到上传时刻」。时间指针会移到首次上传后的 5 小时 53 分 21 秒。图表下方仍保留第 5 分钟的检查结果，方便对照当时为什么找不到匹配文件。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "在另一组演示中，项目组为 cargo-xwin 的六个版本选定了八种目标环境。把检查时点从 5 分钟切到 1 小时，0.22.0 版能匹配的环境从三个增至八个，0.24.2 版仍只有五个。点选空缺的 Windows 环境，还可以查看相邻版本中哪一版提供了对应文件。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "工具依据文件标签、Python 版本要求和留存的上传记录判断匹配情况。它不会安装软件包或检查依赖能否同时满足，也无法还原已经删除的文件。"
+            }
+          ],
+          "insight": "发布团队可以把首次检查和稍后复查的结果并排看。晚到的文件值得追查构建耗时，连续几个版本都缺少的文件则要对照支持清单，检查相应平台是否遗漏了构建任务。"
+        }
+      },
+      "image": "/images/cards/flash-wheelwindow-upload-replay-20261227.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/docs/images/matrix-en-light.webp",
+      "imageCredit": "WheelWindow 0.3.0 对照六个 cargo-xwin 版本的文件匹配情况。Copyright (c) 2026 WheelWindow contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/LICENSE",
+      "launch": true,
+      "eventName": "WheelWindow 项目组公开演示 Python 软件包上传回放与跨版本核对",
+      "eventSourceUrl": "https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0",
+      "verifiedSources": [
+        "https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0",
+        "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/README.md",
+        "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/README.zh-CN.md",
+        "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/docs/index.html",
+        "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/docs/cases.md",
+        "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/CHANGELOG.md",
+        "https://raw.githubusercontent.com/a842869143-source/wheelwindow/ca414e7f7fb638b5c3715b12ab47448e627492e1/src/wheelwindow/samples/pandas-2.2.3.json",
+        "https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html"
+      ],
+      "admittedOn": "2026-12-27"
+    },
+    {
       "id": "startup-bvio-violoop-seed-20261215",
       "channel": "startup",
       "occurredAt": "2026-12-15",

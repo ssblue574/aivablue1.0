@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -185,7 +185,7 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 10,
+    "pending": 11,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -194,7 +194,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 48,
+  "uniqueAdmitted": 49,
   "totalAdmitted": 36,
   "lines": {
     "科技": {
@@ -309,7 +309,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 155,
+    "withGaps": 156,
     "core": 104,
     "applied": 30,
     "review": 163,
@@ -729,7 +729,7 @@
     }
   },
   "flash": {
-    "admitted": 0,
+    "admitted": 1,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -782,6 +782,7 @@
     "classic-vientiane-control-20211203",
     "classic-whampoa-upper-1912",
     "classic-yichang-caisson-20160918",
+    "flash-wheelwindow-upload-replay-20261227",
     "intel-aba-chengdu-uhv-20261225",
     "intel-dutch-meta-glasses-20261224",
     "intel-gandhinagar-png-villages-20261226",
@@ -855,6 +856,7 @@
   "awaitingReleaseIds": [
     "classic-huinanzhuang-flow-20141227",
     "classic-unimate-drum-1961",
+    "flash-wheelwindow-upload-replay-20261227",
     "intel-gandhinagar-png-villages-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-tongyu-salt-heater-20261226",
