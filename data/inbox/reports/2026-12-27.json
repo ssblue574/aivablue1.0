@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 22,
+      "admitted": 23,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 17,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 9,
       "nextDayDrafts": 14,
       "reserveGap": 0,
@@ -195,7 +195,7 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 19,
+    "pending": 20,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -204,8 +204,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 57,
-  "totalAdmitted": 42,
+  "uniqueAdmitted": 58,
+  "totalAdmitted": 43,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -228,7 +228,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 22,
+      "admitted": 23,
       "waiting": 0,
       "reference": 10
     }
@@ -758,10 +758,20 @@
     "admitted": 13,
     "target": 10
   },
-  "candidateIdsToday": 76,
+  "candidateIdsToday": 77,
   "selectedIds": 60,
-  "assignedDistinct": 60,
+  "assignedDistinct": 61,
   "batches": [
+    {
+      "version": "143aab40802be120b1950647ba3426c2c5d6a8ba3452a840a5d221f1ba1584d3",
+      "planned": 60,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "current",
       "planned": 60,
@@ -790,6 +800,7 @@
     "classic-huinanzhuang-flow-20141227",
     "classic-jiande-roof-19600422",
     "classic-le-creusot-gravity-hammer-1876",
+    "classic-palomar-pyrex-blank-1934",
     "classic-potomac-terminal-18841206",
     "classic-schenectady-filament-19130509",
     "classic-ss1-rectifier-1968",
@@ -880,6 +891,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-huinanzhuang-flow-20141227",
+    "classic-palomar-pyrex-blank-1934",
     "classic-unimate-drum-1961",
     "classic-up-4014-ball-joint-1941",
     "classic-wilson-droplet-tracks-1911",
