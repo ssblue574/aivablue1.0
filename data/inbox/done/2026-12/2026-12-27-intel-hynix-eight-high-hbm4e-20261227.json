@@ -1,0 +1,23 @@
+{
+  "id": "intel-hynix-eight-high-hbm4e-20261227",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-27",
+  "source": "SK海力士新闻室",
+  "sourceUrl": "https://news.skhynix.com/en/mass-production-hbm4e/",
+  "verifiedSources": [
+    "https://news.skhynix.com/en/mass-production-hbm4e/",
+    "https://www.yna.co.kr/amp/view/AKR20261227012800003",
+    "https://www.koreatimes.co.kr/business/companies/20261227/sk-hynix-begins-mass-production-of-hbm4e"
+  ],
+  "title": "SK海力士启动八层HBM4E量产，为什么先做32GB？",
+  "lead": "6月先送样的是十二层48GB版本，12月27日韩国SK海力士宣布率先量产的却是八层32GB版本。公司给出的原因是客户对单个内存堆栈的容量需求有了变化。",
+  "content": "把八片标着32Gb的存储芯片叠在一起，得到多少容量？SK海力士12月27日公布的第七代高带宽内存HBM4E，恰好提供了一个容易算错的例子。单片容量用小写的b表示比特，八片合计256吉比特。换成通常标注内存容量的字节单位，除以八，整个堆栈的容量就是32GB。\n\n单个堆栈和整块加速卡还有一层区别。配图是2015年AMD Fiji的封装实物，图形处理器和高带宽内存通过中介层装在同一个封装内，便于辨认两者的相对位置。图中是早期产品。要从今天公布的32GB推算一块新加速卡能容纳多大的模型，还要知道它配了几个堆栈，以及软件运行时需要预留多少空间。\n\n据韩联社和《韩国时报》报道，海力士6月已向客户提供十二层48GB的HBM4E样品，同时准备了八层方案。公司解释，随着客户调整人工智能系统架构，对八层32GB配置的需求上升。此次先量产较小容量版本，给了客户用正式生产工艺制造的器件进行资格验证的机会。十二层版本的送样记录与八层版本的量产进度要分开看。\n\n新器件的存储芯片采用海力士第六代十纳米级工艺，位于最下方的基础芯片采用12纳米工艺。后者负责在存储层和外部系统之间传送数据。堆叠之后，封装过程中还要把液态保护材料注入芯片间隙并固化，以保护内部电路。基础芯片另有分工，不能按第九片存储芯片把它计入容量。\n\n按海力士公布的数据，新品每个引脚的数据速率超过16Gbps，相比上一代HBM4，能效提升超过20%。这些是厂商披露的器件指标。公开材料尚未列明各客户完成验证的时间、实际采购数量，也没有给出在相同模型和并发条件下，整台服务器能节省多少电。",
+  "insight": "选型时可以先看工作负载会不会因容量缩小而多占一张卡。若模型权重和运行缓存仍能放进原有卡数，带宽与能效改善才有机会直接体现。若需要跨卡分摊，就得把新增通信时间和用电计入每次推理成本。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:AMD_Fiji_GPU_package_with_GPU,_HBM_memory_and_interposer.jpg",
+  "imageCredit": "C. Spille / pcgameshardware.de，经 Wikimedia Commons，2015年 AMD Fiji 与 HBM 封装资料照，非 HBM4E。裁切、转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+}

@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 11,
+      "admitted": 12,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 10,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 14,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -181,8 +181,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -190,8 +190,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 43,
-  "totalAdmitted": 32,
+  "uniqueAdmitted": 44,
+  "totalAdmitted": 33,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +209,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 11,
+      "admitted": 12,
       "waiting": 0,
       "reference": 10
     },
@@ -378,7 +378,7 @@
     },
     "intel": {
       "today": {
-        "total": 11,
+        "total": 12,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -421,7 +421,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 109,
+        "total": 110,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -773,6 +773,7 @@
     "classic-yichang-caisson-20160918",
     "intel-aba-chengdu-uhv-20261225",
     "intel-dutch-meta-glasses-20261224",
+    "intel-hynix-eight-high-hbm4e-20261227",
     "intel-india-ham-talcher-20261224",
     "intel-isro-uprighting-20261224",
     "intel-jiangsu-spot-power-20261224",
@@ -839,6 +840,7 @@
   "awaitingReleaseIds": [
     "classic-huinanzhuang-flow-20141227",
     "classic-unimate-drum-1961",
+    "intel-hynix-eight-high-hbm4e-20261227",
     "intel-tongyu-salt-heater-20261226",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
     "waveshare-esp32-s3-touch-lcd-154-33869-cn"
