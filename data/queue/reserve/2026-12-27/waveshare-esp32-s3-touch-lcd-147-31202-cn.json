@@ -1,0 +1,166 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-147-31202-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-1.47",
+  "price": {
+    "value": 82.82,
+    "currency": "CNY",
+    "type": "微雪中国商城单件含普票在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.47.htm",
+  "chinaPrice": {
+    "value": 82.82,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-27"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.47.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-1.47.htm?sku=31202"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.47.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.47/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.47/b5043f2b68255bd45dfb3da863db2f46311493e8/README_ZH.md",
+    "https://github.com/dwisnowski/PerfectPark/commit/7240795655cd96c01baf78a839f1422ed4d76368",
+    "https://github.com/dwisnowski/PerfectPark/commit/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852",
+    "https://raw.githubusercontent.com/dwisnowski/PerfectPark/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852/README.md",
+    "https://raw.githubusercontent.com/dwisnowski/PerfectPark/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852/firmware-arduino/src/parking_manager.cpp",
+    "https://raw.githubusercontent.com/dwisnowski/PerfectPark/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852/firmware-arduino/src/ultrasonic.cpp",
+    "https://raw.githubusercontent.com/dwisnowski/PerfectPark/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852/docs/wiring.md",
+    "https://raw.githubusercontent.com/dwisnowski/PerfectPark/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852/firmware-arduino/include/config.h",
+    "https://raw.githubusercontent.com/dwisnowski/PerfectPark/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852/firmware-arduino/src/park_settings.cpp",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-lcd-1.47.htm?sku=31202"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.47/b5043f2b68255bd45dfb3da863db2f46311493e8/docs/images/esp32-s3-touch-lcd-1.47.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.47/b5043f2b68255bd45dfb3da863db2f46311493e8/LICENSE",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-1.47 原厂文档开发板图，Apache License 2.0，缩放用作封面。图中为原厂展示画面。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/dwisnowski/PerfectPark/6d1daf7b6c1d9e63f3c71ad8fc0c8d4eac676852/README.md",
+  "name": "微雪 ESP32-S3-Touch-LCD-1.47 开发板（未焊接排针版）",
+  "title": "车头离墙多远算停好？PerfectPark 让微雪小屏记住停车区间",
+  "gist": "给微雪 1.47 英寸触控板接上超声波传感器，就能在手机上设定停车距离的上下限。社区项目 PerfectPark 把设定保存在板上，再按回波距离显示车位状态。",
+  "category": "智能硬件 · 车位感知",
+  "source": "微雪电子中国商城、原厂硬件文档与 dwisnowski 的 PerfectPark 工程及接线说明",
+  "occurredAt": "2026-12-27",
+  "occurredAtBasis": "社区作者 dwisnowski 于 UTC 2026-12-26 17:12:41（北京时间 12 月 27 日 01:12）提交 PerfectPark 6d1daf7，新增板端停车区间保存、设置接口和依据自定义上下限分类的逻辑。同版接线说明指定微雪 ESP32-S3-Touch-LCD-1.47。此前 7240795 已引入该板型，本次报道可配置区间交付。",
+  "smartFeature": "开发板读取各车位的超声波回波，按本机保存的距离上下限自动判断过近、到位或接近，并向手机页面提供结果。",
+  "risk": "测距只反映探头前方的回波，不能识别车辆或接管制动。五伏传感器的回波端需要分压。",
+  "gap": "社区作者未给出不同车型的现场误判率。大陆报价只含开发板对应规格，传感器及接线材料须另备。",
+  "features": [
+    "按车位采集超声波距离并过滤无效读数",
+    "通过网页设定停车区间，断电后保留上下限",
+    "在局域网内查看多个车位的实时状态"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "31202"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.47 英寸，172 × 320 像素"
+    },
+    {
+      "label": "显示驱动",
+      "value": "JD9853，SPI 接口"
+    },
+    {
+      "label": "触控",
+      "value": "AXS5106L，I²C 接口"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash，8 MB PSRAM"
+    },
+    {
+      "label": "销售版本",
+      "value": "未焊接排针版"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 车位感知",
+    "opening": "车库靠墙放了置物架，原来的停车位置可能就不合适了。PerfectPark 新增的设置让车主能在手机上改动目标距离，开发板按新范围重新判断车位状态。",
+    "chapters": [
+      {
+        "kicker": "车库",
+        "title": "把一个停车点改成一段距离",
+        "body": "假如车头前面还要给柜门留出空间，车主关心的往往是车停下以后，柜门能不能完全打开。社区开发者 dwisnowski 在北京时间 12 月 27 日提交的 PerfectPark 代码里，把停车位置的远近两条边界交给用户设置。网页以英尺接收数值，开发板先校验上下限，再把这组设置写进本机存储。车库重新布置后，用户可以从网页调整区间，省去修改源代码和重新烧录固件的步骤。当前程序用同一组边界判断多个车位，墙面深浅不同的车位需要特别留意这一点。",
+        "facts": [
+          {
+            "label": "新增设置",
+            "value": "停车距离下限和上限"
+          },
+          {
+            "label": "设置保存位置",
+            "value": "开发板本机"
+          }
+        ]
+      },
+      {
+        "kicker": "判断",
+        "title": "回波先换成厘米，再和两条边界比较",
+        "body": "每个车位配一只 HC-SR04。控制板读取超声波往返所花的时间，换算出探头到前方物体的距离。程序通常从一组读数里挑出有效值，取中位数来减小个别跳动的影响。如果整组都没有有效回波，页面对应的状态是测量出错。有效距离超过 213 厘米时，程序把车位标为空。在检测范围内，读数低于下限表示过近，落在两条边界之间或正好碰到边界就算到位。超过上限则显示接近中，哪怕物体静止也可能出现这一提示。",
+        "facts": [
+          {
+            "label": "空位判断",
+            "value": "有效距离大于 213 厘米"
+          },
+          {
+            "label": "无有效样本",
+            "value": "返回错误状态"
+          }
+        ]
+      },
+      {
+        "kicker": "安装",
+        "title": "先接好探头，再把网页和程序一起写入",
+        "body": "作者的接线图使用微雪 ESP32-S3-Touch-LCD-1.47，默认配置对应三个车位。只装两个探头时，可以按文档保留前两组接线，并将编译配置改为两个车位。传感器使用五伏供电，回波信号要经过分压电路才能接入开发板。项目为 Windows 和 Mac 提供了构建步骤，除了主程序，还要把网页资源写进 LittleFS 文件系统。首次启动时，小屏会显示联网提示。用手机连上 PerfectPark-Setup 完成配网后，用户就能在家中局域网打开板子托管的页面。",
+        "facts": [
+          {
+            "label": "测距模块",
+            "value": "每个车位一只 HC-SR04"
+          },
+          {
+            "label": "写入内容",
+            "value": "固件及 LittleFS 网页资源"
+          }
+        ]
+      },
+      {
+        "kicker": "选购",
+        "title": "82.82 元买到的是哪一部分",
+        "body": "12 月 27 日核对微雪中国商城时，货号 31202 对应未焊接排针的开发板，单件含普票价格为 82.82 元，可在详情页下单。国际商城同货号标价 14.99 美元。板子带有一块分辨率为 172 × 320 的电容触控屏，组装停车提示器还要另备探头、分压电阻和连接线，选购前也要考虑焊接条件。PerfectPark 由社区作者维护，商城价格没有包含这套工程的安装调试服务。探头前的储物箱同样会产生回波，屏幕显示到位也不能替代驾驶员观察四周。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "31202，未焊接排针版"
+          },
+          {
+            "label": "应用维护方",
+            "value": "PerfectPark 社区作者 dwisnowski"
+          }
+        ]
+      }
+    ]
+  }
+}
