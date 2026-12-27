@@ -1,0 +1,23 @@
+{
+  "id": "intel-ling33-document-20261226",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-26",
+  "source": "蚂蚁百灵开发者平台、inclusionAI 模型卡",
+  "sourceUrl": "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/",
+  "verifiedSources": [
+    "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/",
+    "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "https://www.bjnews.com.cn/detail/1798260168129048.html"
+  ],
+  "title": "蚂蚁开源 Ling-3.3-flash，长文档测试中有38%的任务满足全部要求",
+  "lead": "蚂蚁百灵上线新一代多模态模型，保留百万词元上下文。团队披露的文档测试显示，新版本更常交出符合全部要求的结果，但仍有六成以上任务至少漏掉一项要求。",
+  "content": "12月26日，蚂蚁百灵在开发者平台上线 Ling-3.3-flash，团队同步在 Hugging Face 发布模型，页面标注采用 MIT 许可。对需要从多份材料中提取数字、核对图表再生成报告的用户，有两条使用路径可选。可以直接调用百灵提供的在线服务，也可以取得模型权重，在自己的环境中部署。\n\n这两条路径能够接收的材料要分开看。团队发布的模型卡列出文字、图片和视频三种输入，上下文窗口为100万词元。百灵开发者平台当天的更新日志则明确写到，开发者能通过 Chat Completions 和 Messages 两种接口传入文字和图片。准备批量处理巡检录像的团队，还需单独确认所用接口的视频接入方式和限制。\n\n新版沿用上一代的参数规模，采用混合专家架构，总计5600亿个参数，每处理一个词元激活其中约250亿个。激活量描述一次计算会动用多少参数。不同词元可能调用不同的专家，估算本地部署需要多少存储和显存时，还得考虑其余权重放在哪里，以及长输入和并发请求要占用多少缓存。\n\n在名为 GDP.pdf 的专业文档评测中，研究团队统计了一项严格的指标，即有多少任务的输出满足了全部要求。上一代 Ling-3.2-flash 的这一比例为24.8%，新版为38%，提高13.2个百分点。按这个口径，一份报告即使大部分内容正确，只要有一项要求未满足，整项任务就不能计入通过。由此也无法推算出每个字段的错误率。\n\n评测材料本身也有变化。团队在另一项测试 SkillsBench 的说明中披露，他们调整了87项任务中的32项，其中19项细化了评分标准，另外13项修正了指令、教程或配套材料。引用这组成绩做横向比较时，需要先确认其他模型是否使用了相同版本的题目和评分标准。公开成绩尚不能回答它在特定企业的中文扫描件上能节省多少复核时间。",
+  "insight": "对照新旧版本时，可以给两者同一批含跨页表格的中文报告，让复核人员记录每份报告漏掉的条件和修订用时。若错误集中在单位换算或表格脚注，即使全项通过率上升，人工逐表核对的工作量也可能变化很小。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Ant_A_Space%2C_Hangzhou%2C_2021-12-02.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Ant_A_Space,_Hangzhou,_2021-12-02.jpg",
+  "imageCredit": "Siyuwj / Wikimedia Commons，杭州蚂蚁A空间，2021年12月2日资料照，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+}
