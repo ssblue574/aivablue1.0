@@ -1,0 +1,176 @@
+{
+  "id": "waveshare-esp32-c6-touch-lcd-154-34659-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-C6-Touch-LCD-1.54",
+  "price": {
+    "value": 99.99,
+    "currency": "CNY",
+    "type": "微雪中国商城单件含普票在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-C6-Touch-LCD-1.54.htm",
+  "chinaPrice": {
+    "value": 99.99,
+    "currency": "CNY",
+    "checkedOn": "2026-12-28",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城（正常在售）",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-C6-Touch-LCD-1.54.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-c6-lcd-1.54.htm?sku=34659"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-C6-Touch-LCD-1.54.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-C6-Touch-LCD-1.54/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-LCD-1.54/ac1aee955f29a1c7e7d9ac5feb89ae2462b3a13a/README_ZH.md",
+    "https://github.com/belovai84/NOVA-OS/commit/c0e1bd95d0c612784217d1f59cf6daabb834e4b3",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/README.md",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/README_EN.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-c6-lcd-1.54.htm?sku=34659",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/c0e1bd95d0c612784217d1f59cf6daabb834e4b3/README.md",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/main/wake.c",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/main/nova.c",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/main/audio.c",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/RELEASE_NOTES.md",
+    "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/main/board.c"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-LCD-1.54/ac1aee955f29a1c7e7d9ac5feb89ae2462b3a13a/assets/ESP32-C6-Touch-LCD-1.54-1.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-LCD-1.54/ac1aee955f29a1c7e7d9ac5feb89ae2462b3a13a/LICENSE",
+  "imageCredit": "Waveshare 微雪电子，ESP32-C6-Touch-LCD-1.54 原厂文档开发板图，Apache License 2.0，缩放作封面。屏幕为原厂展示画面。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/belovai84/NOVA-OS/9b71fbd63bf349208f57d5f0589a6cc1c6b9b07b/README_EN.md",
+  "name": "微雪 ESP32-C6-Touch-LCD-1.54 开发板（触控无锂电池版）",
+  "title": "说三遍“Hej Nova”，让微雪小屏在本地学习唤醒短语",
+  "gist": "社区开发者 belovai84 为微雪 1.54 英寸触控板公开了 NOVA OS 源码。板上程序用三次录音学习瑞典语唤醒短语，可在麦克风页面观察匹配结果。云端语音应答需另行配置。",
+  "category": "智能硬件 · 本地语音交互",
+  "source": "微雪中国商城、微雪硬件文档及 belovai84 的 NOVA OS Community 源码和安装指南",
+  "occurredAt": "2026-12-12",
+  "occurredAtBasis": "北京时间 12 月 12 日，belovai84 在提交 c0e1bd9 中同时加入该板的音频采集、唤醒短语训练与匹配、触控界面和构建文件。原有硬件已支持双麦克风，此次交付的是社区应用源码。后续英文说明和拟议版本清单不作为发行日期，未确认经实机复测的二进制包。",
+  "smartFeature": "板载麦克风采集短语后，程序在本地提取声音特征，与三组训练样本比较，判断是否唤醒并在屏幕反馈。",
+  "risk": "相似声音可能触发误唤醒。启用在线语音会向 Google 发送音频，设备设置默认没有加密。",
+  "gap": "作者未提供此次源码的完整实机复测记录和中文唤醒准确率。微雪售后对第三方固件的支持尚未确认。",
+  "features": [
+    "在开发板上采集三组唤醒短语样本",
+    "结合环境噪声筛选语音片段并比较声音特征",
+    "触屏调整唤醒灵敏度并查看匹配提示",
+    "支持另行配置 Gemini Live 云端语音实验"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "34659"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-C6，单核 RISC-V，最高 160 MHz"
+    },
+    {
+      "label": "闪存",
+      "value": "16 MB"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.54 英寸 LCD，240 × 240 像素"
+    },
+    {
+      "label": "触控",
+      "value": "CST816 电容触控"
+    },
+    {
+      "label": "音频输入",
+      "value": "ES7210，双麦克风阵列"
+    },
+    {
+      "label": "无线",
+      "value": "2.4 GHz Wi-Fi 6、低功耗蓝牙 5"
+    },
+    {
+      "label": "出货版本",
+      "value": "带触控，不带锂电池"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 本地语音交互",
+    "opening": "桌上的语音助手没有回答，究竟是没听见唤醒词，还是在线服务没接通？NOVA OS 把这两个环节分开，让开发者能先在小屏上看本地匹配结果。",
+    "chapters": [
+      {
+        "kicker": "训练",
+        "title": "先试一句固定短语",
+        "body": "社区开发者 belovai84 在十二月十二日公开了针对微雪这款触控板的 NOVA OS Community 程序。按照作者的操作说明，首次设置时可以关闭联网向导，进入麦克风训练环节，连续说三遍瑞典语短语“Hej Nova”。程序会比较这三次发音的一致性。如果录音相差太远，训练可能要重来。训练成功后，程序把样本特征和匹配门槛存进板上的非易失存储区。换一个人使用，或想试试说话距离对结果的影响，可以从麦克风菜单重新训练。",
+        "facts": [
+          {
+            "label": "训练样本",
+            "value": "三组"
+          },
+          {
+            "label": "界面语言",
+            "value": "瑞典语"
+          }
+        ]
+      },
+      {
+        "kicker": "识别",
+        "title": "为什么录三次却不用每次都一样",
+        "body": "音频采集程序以每秒一万六千次的频率取样，唤醒模块会跟随背景噪声变化调整声音门槛。进入比较环节后，一段发音被整理成二十个时间位置，每个位置记录十个频带的特征。程序要求至少两组样本支持这次匹配，同时还要检查最接近的那一组是否足够相似。这样，一次碰巧相近的读音就不能单独决定结果。用户可以在触屏上改变灵敏度，在安静的书房和有风扇声的桌边分别测试误触发次数。",
+        "facts": [
+          {
+            "label": "采样率",
+            "value": "16 千赫兹"
+          },
+          {
+            "label": "匹配条件",
+            "value": "至少两组样本符合要求，并通过最近样本检查"
+          }
+        ]
+      },
+      {
+        "kicker": "反馈",
+        "title": "在麦克风页面看三秒提示",
+        "body": "调试时可以先停留在麦克风页面。程序检测到匹配后，会让识别提示保留约三秒。在主表情页面，同一次匹配则会尝试启动对话。前一个测试只需要本地处理，后一个环节要获得在线语音回答，还需要用户自己的 Gemini Live 访问条件。作者另外提供了通过 USB 串口进行语音测试的工具。启用语音服务会把音频发给 Google，国内用户应先确认网络、账号和服务可用范围。英文安装指南也没有把设备菜单改成英文或中文。",
+        "facts": [
+          {
+            "label": "本地提示",
+            "value": "约三秒"
+          },
+          {
+            "label": "在线应答",
+            "value": "需单独配置 Gemini Live"
+          }
+        ]
+      },
+      {
+        "kicker": "复现",
+        "title": "确认触控版本再动手",
+        "body": "微雪中国商城的货号 34659 带触控、不含锂电池，单件含普票价 99.99 元，当前可下单。国际商城同货号标价 17.99 美元。这个价格只对应开发板，用户需要自行编译社区程序。指南采用 ESP-IDF 5.5.1，目标为 ESP32-C6，首次构建需要下载依赖。刷写前应备份原有固件和设置，整片擦除会清掉原厂注册信息。项目仍处于早期试验阶段，作者列出的首次启动和麦克风验证项目尚未勾选。现有材料能核对程序逻辑和安装步骤，无法据此承诺实际唤醒率或中文对话效果。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "34659"
+          },
+          {
+            "label": "构建环境",
+            "value": "ESP-IDF 5.5.1"
+          }
+        ]
+      }
+    ]
+  }
+}
