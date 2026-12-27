@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 12,
+      "admitted": 13,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 10,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 14,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -181,8 +181,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -190,8 +190,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 44,
-  "totalAdmitted": 33,
+  "uniqueAdmitted": 45,
+  "totalAdmitted": 34,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +209,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 12,
+      "admitted": 13,
       "waiting": 0,
       "reference": 10
     },
@@ -378,26 +378,31 @@
     },
     "intel": {
       "today": {
-        "total": 12,
+        "total": 13,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 3,
           "CN": 3,
           "NL": 1,
-          "IN": 2,
           "KR": 1
         },
         "exposed": {
+          "IN": 3,
           "CN": 3,
           "NL": 1,
-          "IN": 2,
           "KR": 1
         },
         "concentrated": [
-          "CN"
+          "CN",
+          "IN"
         ],
         "topSources": [
+          [
+            "pib.gov.in",
+            2
+          ],
           [
             "blog.rust-lang.org",
             1
@@ -413,22 +418,18 @@
           [
             "isro.gov.in",
             1
-          ],
-          [
-            "jsb.nea.gov.cn",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 110,
+        "total": 111,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 6,
           "CN": 17,
           "NL": 1,
-          "IN": 5,
           "KR": 5,
           "BR": 4,
           "NZ": 3,
@@ -443,9 +444,9 @@
           "ES": 1
         },
         "exposed": {
+          "IN": 6,
           "CN": 17,
           "NL": 1,
-          "IN": 5,
           "KR": 5,
           "BR": 4,
           "NZ": 3,
@@ -470,11 +471,11 @@
             4
           ],
           [
-            "news.cn",
-            3
+            "pib.gov.in",
+            4
           ],
           [
-            "pib.gov.in",
+            "news.cn",
             3
           ],
           [
@@ -773,6 +774,7 @@
     "classic-yichang-caisson-20160918",
     "intel-aba-chengdu-uhv-20261225",
     "intel-dutch-meta-glasses-20261224",
+    "intel-gandhinagar-png-villages-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-india-ham-talcher-20261224",
     "intel-isro-uprighting-20261224",
@@ -840,6 +842,7 @@
   "awaitingReleaseIds": [
     "classic-huinanzhuang-flow-20141227",
     "classic-unimate-drum-1961",
+    "intel-gandhinagar-png-villages-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-tongyu-salt-heater-20261226",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
