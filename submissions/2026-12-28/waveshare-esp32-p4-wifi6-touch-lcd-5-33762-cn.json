@@ -1,0 +1,172 @@
+{
+  "id": "waveshare-esp32-p4-wifi6-touch-lcd-5-33762-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-P4-WIFI6-Touch-LCD-5",
+  "price": {
+    "value": 257.55,
+    "currency": "CNY",
+    "type": "微雪中国商城单件含普票在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-5.htm",
+  "chinaPrice": {
+    "value": 257.55,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-28"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城（正常在售）",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-5.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-5.htm?sku=33762"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-5.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-P4-WIFI6-Touch-LCD-5/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-5/3c7ec3151348d3cff08bf396617ce47b79a92400/README_ZH.md",
+    "https://github.com/baitisj/pigalarm/commit/f1d23edb0316114d5ddbc95c2839d4ff32538975",
+    "https://raw.githubusercontent.com/baitisj/pigalarm/293931f1d52b32c64ed485b6d8d0b2c5ddcaf7da/README.md",
+    "https://raw.githubusercontent.com/baitisj/pigalarm/293931f1d52b32c64ed485b6d8d0b2c5ddcaf7da/main/ntfy_msg.c",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-5.htm?sku=33762",
+    "https://raw.githubusercontent.com/baitisj/pigalarm/293931f1d52b32c64ed485b6d8d0b2c5ddcaf7da/main/alert_manager.c",
+    "https://raw.githubusercontent.com/baitisj/pigalarm/293931f1d52b32c64ed485b6d8d0b2c5ddcaf7da/main/ntfy_client.c",
+    "https://raw.githubusercontent.com/baitisj/pigalarm/293931f1d52b32c64ed485b6d8d0b2c5ddcaf7da/main/ui_ntfy.c",
+    "https://github.com/baitisj/pigalarm/commit/c5928aca39d668555ed209f5f71a939baa22b9b1",
+    "https://raw.githubusercontent.com/baitisj/pigalarm/293931f1d52b32c64ed485b6d8d0b2c5ddcaf7da/main/Kconfig.projbuild",
+    "https://github.com/baitisj/pigalarm/commit/ac75c7bd948ba270db58109c582cfeec8911bac5"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-5/3c7ec3151348d3cff08bf396617ce47b79a92400/docs/images/ESP32-P4-WIFI6-Touch-LCD-5.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-5/3c7ec3151348d3cff08bf396617ce47b79a92400/LICENSE",
+  "imageCredit": "Copyright 2026 Waveshare，ESP32-P4-WIFI6-Touch-LCD-5 原厂文档开发板图，Apache License 2.0，缩放作封面。屏幕为原厂示意画面。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/baitisj/pigalarm/293931f1d52b32c64ed485b6d8d0b2c5ddcaf7da/README.md",
+  "name": "微雪 ESP32-P4-WIFI6-Touch-LCD-5 开发板（不带摄像头版）",
+  "title": "低温还是探头掉线？PigAlarm 让微雪五英寸屏向手机发送不同提醒",
+  "gist": "给微雪五英寸触控板接上 BME280，社区固件 PigAlarm 能分辨低温和传感器失联。新增的手机通知会标出离线期间积压的时间，方便远程值守者判断消息有多新。",
+  "category": "智能硬件 · 环境监测",
+  "source": "微雪电子中国商城、原厂技术文档与 baitisj 的 PigAlarm 社区项目",
+  "occurredAt": "2026-12-17",
+  "occurredAtBasis": "北京时间 12 月 17 日，baitisj/pigalarm 合入第 31 号变更，在原有温度判断和无线电告警之外，为这款五英寸板增加 ntfy 手机推送、触屏订阅页和离线队列。同日第 35 号变更修复启动循环。事件取手机告警代码合入日，社区项目没有独立发行包，复现依据为修复后的源码。",
+  "smartFeature": "开发板比较温度与设定阈值，并统计连续读数失败次数，分别推送低温、探头故障和恢复通知。",
+  "risk": "离线补发可能滞后，公开主题可能被旁人读取。此方案没有自动供暖控制，不能作为唯一防冻措施。",
+  "gap": "未核实中国大陆各网络的推送时延和送达率。传感器、接线与网络服务另备，原厂售后对社区固件的支持未获确认。",
+  "features": [
+    "分辨低温和连续采样失败，发送不同告警",
+    "用独立的恢复温度减少临界点附近的反复报警",
+    "触屏生成订阅二维码，支持发送测试消息",
+    "断网暂存消息，恢复后标明等待时间"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "33762"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-P4NRW32"
+    },
+    {
+      "label": "屏幕",
+      "value": "5 英寸 IPS，720 × 1280 像素"
+    },
+    {
+      "label": "触控",
+      "value": "GT911，五点电容触控"
+    },
+    {
+      "label": "无线",
+      "value": "ESP32-C6-MINI-1，2.4 GHz Wi-Fi 6 与低功耗蓝牙"
+    },
+    {
+      "label": "存储",
+      "value": "32 MB NOR Flash、32 MB PSRAM"
+    },
+    {
+      "label": "出货版本",
+      "value": "不带摄像头"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 环境监测",
+    "opening": "冬天离开工作室后，手机上的温度停在离开前的数字，可能是室内一直暖和，也可能是测温线松了。PigAlarm 让这两种情况有了不同的处理办法。",
+    "chapters": [
+      {
+        "kicker": "现场",
+        "title": "手机收到的是哪一种异常",
+        "body": "把探头装在窗边，人在另一处值班，看到低温通知时可以先请人查看窗户和供暖。如果收到的是探头失联提醒，现场人员就该先查传感器和接线。社区项目 baitisj/pigalarm 原先能把警报送往无线电设备，12 月 17 日合入的代码又给这块五英寸触控板加了一条通往手机的路径。开发板通过无线网络向 ntfy 服务发送消息，低温和传感器失联各用一个标题，两者都按紧急级别发送。情况解除后，手机还会收到一条普通优先级的恢复通知。",
+        "facts": [
+          {
+            "label": "消息服务",
+            "value": "ntfy"
+          },
+          {
+            "label": "紧急通知",
+            "value": "低温、传感器失联"
+          }
+        ]
+      },
+      {
+        "kicker": "判断",
+        "title": "为什么回暖一点还没解除警报",
+        "body": "接入外置 BME280 后，板上的程序会把有效温度与用户设置的下限比较。温度在临界点上下浮动时，如果每过一次线就切换状态，手机很容易被来回刷屏。程序在下限上另加一段回差作为解除条件，让温度回升到更高的位置再解除低温警报。读取失败则走另一套判断，连续出错达到配置的次数才转入探头故障状态。屏幕上可以调整温度下限，配置保存在板上，重新通电后仍可沿用。",
+        "facts": [
+          {
+            "label": "测量输入",
+            "value": "外接 BME280"
+          },
+          {
+            "label": "恢复条件",
+            "value": "温度下限加回差"
+          }
+        ]
+      },
+      {
+        "kicker": "通知",
+        "title": "先看消息等了多久",
+        "body": "在触屏设置中打开手机告警页，首次启动生成的随机主题会显示为二维码。值班人员用安卓手机或 iPhone 在 ntfy 应用中订阅，再从板上发送测试消息。若用公共服务，知道主题名的人也能读取消息，二维码要避免出现在公开照片里。网络中断时，板上队列最多容纳十六条消息，同一警报的新提醒会替换仍在等待的重复提醒。重新联网后，补发内容会说明等待时长。收到延迟警报时，应再看有没有更新的恢复消息，不能把旧读数当成此刻的室温。",
+        "facts": [
+          {
+            "label": "离线队列",
+            "value": "最多 16 条"
+          },
+          {
+            "label": "订阅方式",
+            "value": "触屏二维码"
+          }
+        ]
+      },
+      {
+        "kicker": "安装",
+        "title": "下单前先算上探头和调试时间",
+        "body": "微雪中国商城货号 33762 的不带摄像头版本可下单，单件含普票价 257.55 元。国际商城同货号标价 46.99 美元。测温需要另备传感器，摄像头不参与判断。社区项目需要自行编译烧录，建议使用 ESP-IDF 5.5 系列，先核对芯片修订版再选择构建配置。首次合入手机推送的版本有启动循环问题，可参照修复后的 293931f 版本。说明书菜单段落仍列有旧引脚，接线表和该版配置文件一致，默认数据线接 GPIO31，时钟线接 GPIO30。大陆用户还需在使用地点实测通知服务是否可达，社区程序的问题应向项目维护者反馈。",
+        "facts": [
+          {
+            "label": "大陆版本",
+            "value": "33762，不带摄像头"
+          },
+          {
+            "label": "构建环境",
+            "value": "项目建议 ESP-IDF 5.5 系列"
+          }
+        ]
+      }
+    ]
+  }
+}
