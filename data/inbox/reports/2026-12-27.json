@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 15,
+      "admitted": 16,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 10,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 14,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -189,7 +189,7 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 16,
+    "pending": 17,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -198,8 +198,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 54,
-  "totalAdmitted": 41,
+  "uniqueAdmitted": 55,
+  "totalAdmitted": 42,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -217,7 +217,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 15,
+      "admitted": 16,
       "waiting": 0,
       "reference": 10
     },
@@ -388,7 +388,7 @@
     },
     "intel": {
       "today": {
-        "total": 15,
+        "total": 16,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -414,6 +414,10 @@
             2
           ],
           [
+            "blog.github.com",
+            1
+          ],
+          [
             "blog.rust-lang.org",
             1
           ],
@@ -424,15 +428,11 @@
           [
             "huggingface.co",
             1
-          ],
-          [
-            "indiatoday.in",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 113,
+        "total": 114,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -797,6 +797,7 @@
     "intel-delhi-deepali-trials-20261226",
     "intel-dutch-meta-glasses-20261224",
     "intel-gandhinagar-png-villages-20261226",
+    "intel-github-oauth-push-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-india-ham-talcher-20261224",
     "intel-isro-uprighting-20261224",
@@ -874,6 +875,7 @@
     "flash-wheelwindow-upload-replay-20261227",
     "intel-delhi-deepali-trials-20261226",
     "intel-gandhinagar-png-villages-20261226",
+    "intel-github-oauth-push-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-liaoyuan-methanol-20261226",
     "intel-tongyu-salt-heater-20261226",
