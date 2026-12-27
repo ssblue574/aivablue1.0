@@ -1,15 +1,8 @@
 {
-  "at": "2026-12-27T11:32:20.449+08:00",
-  "accepted": 1,
-  "cards": 0,
-  "articles": 0,
+  "at": "2026-12-27T11:33:59.959+08:00",
+  "accepted": 0,
   "rejected": 1,
   "skipped": 0,
-  "acceptedIds": [
-    "classic-unimate-drum-1961"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -44,13 +37,8 @@
       "file": "2026-12-24-intel-poland-s11-bobolice-20261222.json",
       "id": "intel-poland-s11-bobolice-20261222",
       "candidateSha256": "6153e8c0d7d498c9d3975627319d31f135ba578b9026f6af8361c1128366e84a",
-      "retryAt": 1798341863867,
+      "retryAt": 1798344224140,
       "reason": "intel-poland-s11-bobolice-20261222 A 来源只有 1 条可读（需 2 条）；不合格：https://www.gov.pl/web/gddkia-szczecin/s11-bobolice---szczecinek-oddana-do-ruchu → timeout（The operation was aborted）；https://www.gov.pl/web/gddkia/s11-bobolice---szczecinek → timeout（The operation was aborted）"
     }
-  ],
-  "totals": {
-    "cards": 308,
-    "articles": 526,
-    "classics": 251
-  }
+  ]
 }
