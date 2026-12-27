@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 0,
       "stalled": 0,
       "visible": 1,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 20,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 12,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -103,9 +103,12 @@
         "classic-chongqing-twin-ropes-19871024",
         "classic-fushouling-platform-1969",
         "classic-gezhouba-lock-two-19810627",
+        "classic-greenford-incline-2015",
         "classic-lee-stocking-frame-1589",
         "classic-lumiere-claw-18951228",
+        "classic-pamban-rolling-lift-19140224",
         "classic-seattle-suspended-deck-20170914",
+        "classic-songji-three-rod-pump-19590926",
         "classic-toyoda-shuttle-g-1924",
         "intel-chongqing-bess-rail-20261226",
         "intel-cosco-tianjin-yard-20261225",
@@ -130,13 +133,9 @@
         "classic-emerson-diaphragm-1931",
         "intel-b1095-tenth-landing-20261227"
       ],
-      "untested": [
-        "classic-greenford-incline-2015",
-        "classic-pamban-rolling-lift-19140224",
-        "classic-songji-three-rod-pump-19590926"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-27T03:00:08.699Z",
+    "checkedAt": "2026-12-27T04:53:46.911Z",
     "eligibleIds": [
       "classic-bell-rock-reflectors-1811",
       "classic-bianjing-waterwheel-1092",
@@ -181,8 +180,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 7,
-    "needed": 3,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -190,8 +189,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 45,
-  "totalAdmitted": 34,
+  "uniqueAdmitted": 46,
+  "totalAdmitted": 35,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -204,7 +203,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 2,
+      "admitted": 3,
       "waiting": 0,
       "reference": 12
     },
@@ -223,18 +222,18 @@
     "since": "2026-12-21",
     "through": "2026-12-27",
     "today": {
-      "china": 2,
+      "china": 3,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
       "shareKnown": 1
     },
     "lastSevenDays": {
-      "china": 9,
+      "china": 10,
       "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.9
+      "shareKnown": 0.9090909090909091
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -252,7 +251,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 2,
+        "china": 1,
         "overseas": 6
       },
       "met": false
@@ -315,40 +314,40 @@
   "regions": {
     "product": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {
-          "CN": 2
+          "CN": 3
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 2
+          "CN": 3
         },
         "sources": {},
         "exposed": {
-          "CN": 2
+          "CN": 3
         },
         "concentrated": [],
         "topSources": [
           [
             "waveshare.net",
-            2
+            3
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 10,
+        "total": 11,
         "subjects": {
-          "CN": 9,
+          "CN": 10,
           "US": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 9,
+          "CN": 10,
           "US": 1
         },
         "sources": {},
         "exposed": {
-          "CN": 9,
+          "CN": 10,
           "US": 1
         },
         "concentrated": [
@@ -357,7 +356,7 @@
         "topSources": [
           [
             "waveshare.net",
-            9
+            10
           ],
           [
             "docs.luxonis.com",
@@ -796,6 +795,7 @@
     "startup-re-leased-credia-series-c-20261201",
     "startup-rooya-ccbcsa-fleet-20261221",
     "startup-spirit-moz1-unseen-tasks-20261208",
+    "waveshare-esp32-p4-wifi6-touch-lcd-43-33874-cn",
     "waveshare-esp32-s3-touch-amoled-18-29957-cn",
     "waveshare-esp32-s3-touch-lcd-154-33869-cn"
   ],
@@ -846,6 +846,7 @@
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-tongyu-salt-heater-20261226",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
+    "waveshare-esp32-p4-wifi6-touch-lcd-43-33874-cn",
     "waveshare-esp32-s3-touch-lcd-154-33869-cn"
   ],
   "waitingIds": [
