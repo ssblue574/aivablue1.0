@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-27",
   "counts": {
-    "raw": 275,
-    "groups": 240,
+    "raw": 276,
+    "groups": 241,
     "merged": 35,
-    "firstSeen": 1,
+    "firstSeen": 2,
     "reportToday": 1,
     "catalogueToday": 0,
     "samePage": 6,
@@ -15,20 +15,20 @@
     "verify": 4,
     "other": 4,
     "undated": 3,
-    "index": 97,
+    "index": 98,
     "older": 101,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 70,
-    "issued": 7,
-    "pending": 7,
+    "issued": 2,
+    "pending": 5,
     "restricted": 0,
-    "pages": 63,
-    "readable": 51,
+    "pages": 65,
+    "readable": 53,
     "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 38,
+    "nativeImages": 40,
     "imageChecked": 10,
     "imageHeaders": 10,
     "salesReview": 0,
@@ -406,10 +406,10 @@
     {
       "day": "2026-12-27",
       "counts": {
-        "raw": 275,
-        "groups": 240,
+        "raw": 276,
+        "groups": 241,
         "merged": 35,
-        "firstSeen": 1,
+        "firstSeen": 2,
         "reportToday": 1,
         "catalogueToday": 0,
         "samePage": 6,
@@ -419,20 +419,20 @@
         "verify": 4,
         "other": 4,
         "undated": 3,
-        "index": 97,
+        "index": 98,
         "older": 101,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 70,
-        "issued": 7,
-        "pending": 7,
+        "issued": 2,
+        "pending": 5,
         "restricted": 0,
-        "pages": 63,
-        "readable": 51,
+        "pages": 65,
+        "readable": 53,
         "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 38,
+        "nativeImages": 40,
         "imageChecked": 10,
         "imageHeaders": 10,
         "salesReview": 0,
@@ -936,6 +936,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "9c78d79a645ad52a039d",
+      "model": null,
+      "firstSeen": "2026-12-27",
+      "links": [
+        {
+          "title": "Chery's robot traffic officers go from one crossing to 1,000 orders - AutoNext.co",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE80LWEtdVBYRjJ1ci1OWmxIdWlhcWRkaXlWWTdObVJRNTJSVExGcjRFZm5zcDFkc0JLdlRSUEwtN3lqX0x4X1k0alA3YklLOU1CeklSNlN3bXY0b2dIRE8yR3F1SFdjbTJSZ1pLalRqZ2RDT01aZlR5NllIZw?oc=5",
+          "source": "北美开发者演示与发布回放",
+          "index": true,
+          "firstSeen": "2026-12-27",
+          "reportDate": "2026-12-27",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -5966,7 +5993,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -5995,7 +6023,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -8708,6 +8737,32 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/337.htm",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/322.htm",
+      "day": "2026-12-27",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
       "day": "2026-12-27",
       "attempts": 1,
@@ -9422,16 +9477,6 @@
     },
     {
       "hour": 7,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-27T06:08:42.963Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 8,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
@@ -9441,17 +9486,17 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 9,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+      "hour": 8,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-27T06:08:42.963Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 10,
+      "hour": 9,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB-POE-ETH",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
@@ -9461,13 +9506,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 11,
+      "hour": 10,
       "family": "移动机器人",
       "title": "UGV Rover PT PI4B ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-PT-PI4B-ROS2-Kit.htm",
       "listedCNY": 5020.71,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 11,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -9542,16 +9597,6 @@
     },
     {
       "hour": 20,
-      "family": "智能感知",
-      "title": "OAK-D-Pro",
-      "url": "https://www.waveshare.net/shop/OAK-D-Pro.htm",
-      "listedCNY": 3630,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 21,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -9561,11 +9606,21 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 22,
+      "hour": 21,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
       "listedCNY": 494.9,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 22,
+      "family": "智能感知",
+      "title": "OAK-D-Pro",
+      "url": "https://www.waveshare.net/shop/OAK-D-Pro.htm",
+      "listedCNY": 3630,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
