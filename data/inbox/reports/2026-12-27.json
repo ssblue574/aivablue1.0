@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 10,
-      "pendingRelease": 4,
+      "pendingRelease": 5,
       "openTopics": 14,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -189,7 +189,7 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 15,
+    "pending": 16,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -198,8 +198,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 53,
-  "totalAdmitted": 40,
+  "uniqueAdmitted": 54,
+  "totalAdmitted": 41,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -217,7 +217,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 14,
+      "admitted": 15,
       "waiting": 0,
       "reference": 10
     },
@@ -388,19 +388,19 @@
     },
     "intel": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 4,
           "CN": 4,
-          "IN": 3,
           "NL": 1,
           "KR": 1
         },
         "exposed": {
+          "IN": 4,
           "CN": 4,
-          "IN": 3,
           "NL": 1,
           "KR": 1
         },
@@ -426,19 +426,19 @@
             1
           ],
           [
-            "isro.gov.in",
+            "indiatoday.in",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 112,
+        "total": 113,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 7,
           "CN": 18,
-          "IN": 6,
           "NL": 1,
           "KR": 5,
           "BR": 4,
@@ -454,8 +454,8 @@
           "ES": 1
         },
         "exposed": {
+          "IN": 7,
           "CN": 18,
-          "IN": 6,
           "NL": 1,
           "KR": 5,
           "BR": 4,
@@ -794,6 +794,7 @@
     "classic-yongle-wheel-assembly-2008",
     "flash-wheelwindow-upload-replay-20261227",
     "intel-aba-chengdu-uhv-20261225",
+    "intel-delhi-deepali-trials-20261226",
     "intel-dutch-meta-glasses-20261224",
     "intel-gandhinagar-png-villages-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
@@ -871,6 +872,7 @@
     "classic-wilson-droplet-tracks-1911",
     "classic-yongle-wheel-assembly-2008",
     "flash-wheelwindow-upload-replay-20261227",
+    "intel-delhi-deepali-trials-20261226",
     "intel-gandhinagar-png-villages-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-liaoyuan-methanol-20261226",
