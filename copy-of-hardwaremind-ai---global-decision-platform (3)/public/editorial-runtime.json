@@ -1,6 +1,95 @@
 {
   "cards": [
     {
+      "id": "classic-unimate-drum-1961",
+      "name": "刚出模的金属件烫手，Unimate 怎么记住往哪儿放？",
+      "gist": "这条液压机械臂把动作顺序存在磁鼓上，替人一遍遍搬走高温压铸件。",
+      "source": "计算机历史博物馆、亨利·福特博物馆、国际机器人联合会与IEEE机器人指南",
+      "sourceUrl": "https://www.computerhistory.org/timeline/1961/",
+      "occurredAt": "1961",
+      "image": "/images/cards/classic-unimate-drum-1961.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "工业机器人",
+      "state": null,
+      "risk": "预编动作依赖工位布置，不能据此推断机器能自行识别任意物体。",
+      "gap": "1961年为通用汽车工厂安装年份。封面是1967年的同系列倒咖啡演示，非生产线原机。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Unimate_pouring_coffee_for_a_woman_at_Biltmore_Hotel%2C_1967.jpg",
+      "imageCredit": "Frank Q. Brown 摄，Los Angeles Times，1967年10月3日，Wikimedia Commons，CC BY 4.0",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Unimate_pouring_coffee_for_a_woman_at_Biltmore_Hotel%2C_1967.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · Unimation 工业机器人 Unimate",
+        "opening": "刚脱模的金属件还烫着，下一件又要出来了。让机器替人搬，除了要有力气，它还得记得上一件放在了哪儿，这一次手臂该停在哪里。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从一件烫手的活开始",
+            "body": "1961年，美国通用汽车在新泽西州的一家工厂安装了Unimate。这里生产汽车门窗把手、换挡旋钮等零件。机械臂接手的是压铸工序里单调又危险的一段工作，把热金属件按顺序搬开、码放起来。只要生产线继续出件，它就要回到原处，再走一遍。",
+            "facts": [
+              {
+                "label": "投用年份",
+                "value": "1961年"
+              },
+              {
+                "label": "搬运对象",
+                "value": "高温压铸件"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先把一个动作拆成几步",
+            "body": "发明人乔治·德沃尔在1954年申请的专利里，描述了一种能储存数字指令的搬运设备。后来他与约瑟夫·恩格尔伯格合作，在1958年做出了原型。把搬运拆开看，手臂先接近工件，夹住它，移到放置点，再松手返回。每一步都能分别记录，连起来就是一轮动作。",
+            "facts": [
+              {
+                "label": "专利申请",
+                "value": "1954年"
+              },
+              {
+                "label": "合作原型",
+                "value": "1958年"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "磁鼓记顺序，液压装置出力",
+            "body": "早期Unimate把一步步的指令存在磁鼓上，再由液压执行机构推动手臂。这样，决定动作先后的信息和驱动手臂的动力可以分开处理。它能把规定的动作反复做下去，但假如料架挪了位置，磁鼓里原先记下的落点并不会跟着料架一起移动。",
+            "facts": [
+              {
+                "label": "指令存储",
+                "value": "磁鼓"
+              },
+              {
+                "label": "执行机构",
+                "value": "液压驱动"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一壶咖啡和一摞铸件",
+            "body": "1967年，摄影记者在比尔特莫尔酒店拍下Unimate举壶倒咖啡的场面。壶嘴要停在杯口上方，和把铸件放到指定位置有相通之处。后来汽车厂也用这类机械臂焊接。今天看一台机器人演示，想知道它能适应多少变化，可以留意杯子换个位置后，它还能不能找到杯口。",
+            "facts": [
+              {
+                "label": "照片拍摄年份",
+                "value": "1967年"
+              },
+              {
+                "label": "另一项工业用途",
+                "value": "汽车焊接"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-27"
+    },
+    {
       "id": "classic-huinanzhuang-flow-20141227",
       "name": "江水能一路自流到北京，为什么还要在进城前加压？",
       "gist": "从惠南庄泵站到大宁调压池，五十多公里管道连接着长距离调水与城市用水的两种节奏。",
@@ -53828,6 +53917,95 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-unimate-drum-1961",
+      "name": "刚出模的金属件烫手，Unimate 怎么记住往哪儿放？",
+      "gist": "这条液压机械臂把动作顺序存在磁鼓上，替人一遍遍搬走高温压铸件。",
+      "source": "计算机历史博物馆、亨利·福特博物馆、国际机器人联合会与IEEE机器人指南",
+      "sourceUrl": "https://www.computerhistory.org/timeline/1961/",
+      "occurredAt": "1961",
+      "image": "/images/cards/classic-unimate-drum-1961.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "工业机器人",
+      "state": null,
+      "risk": "预编动作依赖工位布置，不能据此推断机器能自行识别任意物体。",
+      "gap": "1961年为通用汽车工厂安装年份。封面是1967年的同系列倒咖啡演示，非生产线原机。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Unimate_pouring_coffee_for_a_woman_at_Biltmore_Hotel%2C_1967.jpg",
+      "imageCredit": "Frank Q. Brown 摄，Los Angeles Times，1967年10月3日，Wikimedia Commons，CC BY 4.0",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Unimate_pouring_coffee_for_a_woman_at_Biltmore_Hotel%2C_1967.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · Unimation 工业机器人 Unimate",
+        "opening": "刚脱模的金属件还烫着，下一件又要出来了。让机器替人搬，除了要有力气，它还得记得上一件放在了哪儿，这一次手臂该停在哪里。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从一件烫手的活开始",
+            "body": "1961年，美国通用汽车在新泽西州的一家工厂安装了Unimate。这里生产汽车门窗把手、换挡旋钮等零件。机械臂接手的是压铸工序里单调又危险的一段工作，把热金属件按顺序搬开、码放起来。只要生产线继续出件，它就要回到原处，再走一遍。",
+            "facts": [
+              {
+                "label": "投用年份",
+                "value": "1961年"
+              },
+              {
+                "label": "搬运对象",
+                "value": "高温压铸件"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先把一个动作拆成几步",
+            "body": "发明人乔治·德沃尔在1954年申请的专利里，描述了一种能储存数字指令的搬运设备。后来他与约瑟夫·恩格尔伯格合作，在1958年做出了原型。把搬运拆开看，手臂先接近工件，夹住它，移到放置点，再松手返回。每一步都能分别记录，连起来就是一轮动作。",
+            "facts": [
+              {
+                "label": "专利申请",
+                "value": "1954年"
+              },
+              {
+                "label": "合作原型",
+                "value": "1958年"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "磁鼓记顺序，液压装置出力",
+            "body": "早期Unimate把一步步的指令存在磁鼓上，再由液压执行机构推动手臂。这样，决定动作先后的信息和驱动手臂的动力可以分开处理。它能把规定的动作反复做下去，但假如料架挪了位置，磁鼓里原先记下的落点并不会跟着料架一起移动。",
+            "facts": [
+              {
+                "label": "指令存储",
+                "value": "磁鼓"
+              },
+              {
+                "label": "执行机构",
+                "value": "液压驱动"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一壶咖啡和一摞铸件",
+            "body": "1967年，摄影记者在比尔特莫尔酒店拍下Unimate举壶倒咖啡的场面。壶嘴要停在杯口上方，和把铸件放到指定位置有相通之处。后来汽车厂也用这类机械臂焊接。今天看一台机器人演示，想知道它能适应多少变化，可以留意杯子换个位置后，它还能不能找到杯口。",
+            "facts": [
+              {
+                "label": "照片拍摄年份",
+                "value": "1967年"
+              },
+              {
+                "label": "另一项工业用途",
+                "value": "汽车焊接"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-27"
+    },
     {
       "id": "classic-huinanzhuang-flow-20141227",
       "name": "江水能一路自流到北京，为什么还要在进城前加压？",

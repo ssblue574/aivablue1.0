@@ -73,15 +73,15 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 18,
+      "admitted": 19,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 17,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 9,
-      "nextDayDrafts": 9,
-      "reserveGap": 1,
+      "nextDayDrafts": 10,
+      "reserveGap": 0,
       "writeNow": 0,
       "met": true,
       "rehearsed": 9,
@@ -130,7 +130,9 @@
         "classic-emerson-diaphragm-1931",
         "intel-b1095-tenth-landing-20261227"
       ],
-      "untested": []
+      "untested": [
+        "classic-greenford-incline-2015"
+      ]
     },
     "checkedAt": "2026-12-27T03:00:08.699Z",
     "eligibleIds": [
@@ -139,6 +141,7 @@
       "classic-chongqing-twin-ropes-19871024",
       "classic-fushouling-platform-1969",
       "classic-gezhouba-lock-two-19810627",
+      "classic-greenford-incline-2015",
       "classic-lee-stocking-frame-1589",
       "classic-lumiere-claw-18951228",
       "classic-seattle-suspended-deck-20170914",
@@ -174,8 +177,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 3,
-    "needed": 7,
+    "pending": 4,
+    "needed": 6,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -183,8 +186,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 41,
-  "totalAdmitted": 30,
+  "uniqueAdmitted": 42,
+  "totalAdmitted": 31,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -207,7 +210,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 18,
+      "admitted": 19,
       "waiting": 0,
       "reference": 10
     }
@@ -758,6 +761,7 @@
     "classic-ss1-rectifier-1968",
     "classic-tarn-slide-20040528",
     "classic-tiantan-rings-1889",
+    "classic-unimate-drum-1961",
     "classic-vientiane-control-20211203",
     "classic-whampoa-upper-1912",
     "classic-yichang-caisson-20160918",
@@ -827,6 +831,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-huinanzhuang-flow-20141227",
+    "classic-unimate-drum-1961",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
     "waveshare-esp32-s3-touch-lcd-154-33869-cn"
   ],
