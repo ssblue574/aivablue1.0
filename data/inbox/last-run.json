@@ -1,8 +1,59 @@
 {
-  "at": "2026-12-27T23:36:16.264+08:00",
-  "accepted": 0,
+  "at": "2026-12-28T01:00:30.549+08:00",
+  "accepted": 45,
+  "cards": 0,
+  "articles": 26,
   "rejected": 1,
   "skipped": 0,
+  "acceptedIds": [
+    "classic-arecibo-gregorian-dome-1997",
+    "classic-bell-rock-reflectors-1811",
+    "classic-bianjing-waterwheel-1092",
+    "classic-casio-dw5000c-core-1983",
+    "classic-chongqing-twin-ropes-19871024",
+    "classic-fushouling-platform-1969",
+    "classic-gezhouba-lock-two-19810627",
+    "classic-greenford-incline-2015",
+    "classic-guangji-pontoons-2007",
+    "classic-jiefang-ca10-toolkit-19560713",
+    "classic-lanzhou-truss-1909",
+    "classic-lee-stocking-frame-1589",
+    "classic-lumiere-claw-18951228",
+    "classic-montgolfier-water-hammer-1796",
+    "classic-pamban-rolling-lift-19140224",
+    "classic-pantheon-foucault-sand-1851",
+    "classic-seattle-suspended-deck-20170914",
+    "classic-songji-three-rod-pump-19590926",
+    "classic-toyoda-shuttle-g-1924",
+    "intel-chongqing-bess-rail-20261226",
+    "intel-cosco-tianjin-yard-20261225",
+    "intel-india-solar-pumps-20261225",
+    "intel-kavach-year-review-20261226",
+    "intel-ling33-document-20261226",
+    "intel-liuying-recovery-20261227",
+    "intel-moscow-sofia-desna-20261226",
+    "intel-qena-sleeper-supply-20261226",
+    "intel-sungei-bedok-interchange-20261226",
+    "intel-taihang-xiyu-20261226",
+    "intel-xuwei-unit-two-20261227",
+    "intel-yaogan56-area-sampling-20261226",
+    "intel-yulin-cenxi-20261226",
+    "startup-air-vev-suntrax-auburndale-20261208",
+    "startup-aitomatic-pqpoc-block-b-20261213",
+    "startup-chompshop-philly-classrooms-20261201",
+    "startup-genopsys-800g-ovcs-delivery-20261216",
+    "startup-inspatio-r2s2r-workcell-20261214",
+    "startup-lab-of-future-andheri-centre-20261212",
+    "startup-mothgo-helios-board-map-20261217",
+    "startup-neptune-dnv-hull-efficiency-20261211",
+    "startup-oval-adapt-nyc-trial-20261203",
+    "startup-quantumart-megazone-korea-20261218",
+    "startup-romodynamics-rp1-actuator-supply-20261217",
+    "startup-tensor-robocar-haiphong-sop-20261128",
+    "startup-xpertinc-owl-umeda-paid-pilot-20261210"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -15,7 +66,7 @@
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "原图读取超时，保留原稿，2026-12-27T16:50:57.019Z 后重试"
+      "reason": "原图读取超时，保留原稿，2026-12-27T20:57:50.830Z 后重试"
     }
   ],
   "pendingSourceDetail": [
@@ -23,22 +74,34 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1798386603951,
+      "retryAt": 1798392272299,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1798386604354,
+      "retryAt": 1798392272695,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-24-intel-poland-s11-bobolice-20261222.json",
       "id": "intel-poland-s11-bobolice-20261222",
       "candidateSha256": "6153e8c0d7d498c9d3975627319d31f135ba578b9026f6af8361c1128366e84a",
-      "retryAt": 1798386630564,
+      "retryAt": 1798392298930,
       "reason": "intel-poland-s11-bobolice-20261222 A 来源只有 1 条可读（需 2 条）；不合格：https://www.gov.pl/web/gddkia-szczecin/s11-bobolice---szczecinek-oddana-do-ruchu → timeout（The operation was aborted）；https://www.gov.pl/web/gddkia/s11-bobolice---szczecinek → timeout（The operation was aborted）"
+    },
+    {
+      "file": "2026-12-28-startup-sandbase-cloud-sandbox-seed-20261211.json",
+      "id": "startup-sandbase-cloud-sandbox-seed-20261211",
+      "candidateSha256": "616453c2edba106db87dc28d893027a56b0279355d683e7cc575c00905156c3d",
+      "retryAt": 1798392426147,
+      "reason": "startup-sandbase-cloud-sandbox-seed-20261211 A 来源只有 1 条可读（需 2 条）；不合格：https://pitchbook.com/profiles/company/1677970-09 → blocked（来源访问受限）；https://www.startupresearcher.com/news/sandbase-raises-several-million-us-dollars-in-seed-funding → blocked（来源访问受限）；https://www.sandbase.ai/ → too-short"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 335,
+    "articles": 563,
+    "classics": 276
+  }
 }
