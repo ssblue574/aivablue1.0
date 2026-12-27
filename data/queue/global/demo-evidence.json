@@ -1,12 +1,34 @@
 {
   "day": "2026-12-27",
-  "searched": 0,
-  "examined": 0,
-  "apiCalls": 2,
-  "readme": 0,
+  "searched": 120,
+  "examined": 21,
+  "apiCalls": 17,
+  "readme": 21,
   "refused": 0,
-  "status": "unavailable",
-  "candidates": [],
+  "status": "ok",
+  "candidates": [
+    {
+      "project": "Huang-Yuchi/LabPilot",
+      "published": "2026-12-26",
+      "url": "https://github.com/Huang-Yuchi/LabPilot/releases/tag/v2.2.0",
+      "readme": "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/README.md",
+      "license": "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/LICENSE",
+      "art": [
+        {
+          "url": "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/docs/quality.png",
+          "mime": "image/png",
+          "size": 227874
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/docs/studio.png",
+          "mime": "image/png",
+          "size": 176496
+        }
+      ],
+      "type": "interactive",
+      "seenOn": "2026-12-27"
+    }
+  ],
   "transportErrors": 0,
   "apiTexts": 0,
   "inspected": [
@@ -998,12 +1020,6 @@
       "retryAt": 1798286653171
     },
     {
-      "name": "Oncillaa/contextparcel",
-      "updated": "2026-12-25T13:42:44Z",
-      "day": "2026-12-26",
-      "retryAt": 1798286653171
-    },
-    {
       "name": "s19003045/home-video-to-3d",
       "updated": "2026-12-25T14:18:21Z",
       "day": "2026-12-26",
@@ -1179,12 +1195,6 @@
     {
       "name": "charles-ycg/agent-eval-studio",
       "updated": "2026-12-25T15:24:15Z",
-      "day": "2026-12-26",
-      "retryAt": 1798310788256
-    },
-    {
-      "name": "lerxiu-frst/CodeTree",
-      "updated": "2026-12-25T06:49:47Z",
       "day": "2026-12-26",
       "retryAt": 1798310788256
     },
@@ -1493,12 +1503,6 @@
       "updated": "2026-12-26T16:46:35Z",
       "day": "2026-12-27",
       "retryAt": 1798325981151
-    },
-    {
-      "name": "haskaomni/mawari",
-      "updated": "2026-12-26T14:13:44Z",
-      "day": "2026-12-27",
-      "retryAt": 1798330089056
     },
     {
       "name": "ArnavPundir22/gitpulse-ai",
@@ -1826,21 +1830,139 @@
       "updated": "2026-12-26T08:53:52Z",
       "day": "2026-12-27",
       "retryAt": 1798344391417
+    },
+    {
+      "name": "haskaomni/mawari",
+      "updated": "2026-12-26T14:13:44Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "lerxiu-frst/CodeTree",
+      "updated": "2026-12-25T06:49:47Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "spermobak-dev/ViceBox",
+      "updated": "2026-12-26T14:51:14Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "alpha-ouattara/design-max",
+      "updated": "2026-12-27T00:11:43Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "xpanagix/harness-bot",
+      "updated": "2026-12-26T07:53:20Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "xiyangsuna/StaffOS",
+      "updated": "2026-12-26T05:30:30Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "Pokemonarmy360/love-me-not-esp32-tft",
+      "updated": "2026-12-26T04:07:48Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "marcelgb-dev/element-picker",
+      "updated": "2026-12-26T17:21:48Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "Priyanshu459/FreeDish-TV",
+      "updated": "2026-12-25T14:12:16Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "omerfarukkocaoglu/Snap32",
+      "updated": "2026-12-26T15:27:34Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "sounkou-bioinfo/pi-roam-quarto",
+      "updated": "2026-12-26T15:34:11Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "Huang-Yuchi/LabPilot",
+      "updated": "2026-12-26T13:51:04Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "hatimbenayad/rolltape",
+      "updated": "2026-12-27T01:08:01Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "gbougakov/bestie",
+      "updated": "2026-12-26T13:27:08Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "darkboy158/flickerlint",
+      "updated": "2026-12-26T01:35:09Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "Oncillaa/contextparcel",
+      "updated": "2026-12-26T14:48:17Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "ThereisnoholidayonFriday/silkworm",
+      "updated": "2026-12-25T10:03:43Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "xevrane/fylune",
+      "updated": "2026-12-26T16:13:52Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "matt-quant-heads-io/weightsmith",
+      "updated": "2026-12-27T00:50:04Z",
+      "day": "2026-12-27"
+    },
+    {
+      "name": "eddit-git/eStrimin",
+      "updated": "2026-12-27T00:56:31Z",
+      "day": "2026-12-27",
+      "retryAt": 1798358606437
+    },
+    {
+      "name": "wizhehe/diff2demo",
+      "updated": "2026-12-24T22:19:17Z",
+      "day": "2026-12-27"
     }
   ],
   "searches": [
     {
       "date": "created",
-      "term": "demo in:readme stars:>=5",
-      "unavailable": true
+      "term": "\"demo.mp4\" in:readme",
+      "returned": 60,
+      "eligible": 55
     },
     {
       "date": "created",
-      "term": "\"offline demo\" in:readme",
-      "unavailable": true
+      "term": "\"demo.html\" in:readme",
+      "returned": 60,
+      "eligible": 54
     }
   ],
-  "releases": 0,
-  "withDemo": 0,
+  "releases": 6,
+  "withDemo": 1,
   "alreadySubmitted": 0
 }
