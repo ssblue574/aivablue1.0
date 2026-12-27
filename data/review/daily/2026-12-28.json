@@ -33,6 +33,39 @@
         "classics": 257
       },
       "liveFp": "c04bc83cd6727e11"
+    },
+    {
+      "at": "2026-12-28T02:22:34.737+08:00",
+      "slot": "BJ-21",
+      "runId": "52151740733",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 1,
+        "articles": 26,
+        "classics": 19
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 316,
+        "articles": 537,
+        "classics": 257
+      },
+      "liveFp": "c04bc83cd6727e11"
     }
   ],
   "main": {
@@ -43,5 +76,5 @@
     },
     "fp": "a073ce32434859e3"
   },
-  "mainSha": "d737c3fec714a2194e69cefffea3172907c83a78"
+  "mainSha": "df495ccb6d5e48cf730f94f03421b4a80ad35362"
 }
