@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 10,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 14,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -181,8 +181,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -190,8 +190,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 42,
-  "totalAdmitted": 31,
+  "uniqueAdmitted": 43,
+  "totalAdmitted": 32,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +209,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 10,
+      "admitted": 11,
       "waiting": 0,
       "reference": 10
     },
@@ -378,23 +378,25 @@
     },
     "intel": {
       "today": {
-        "total": 10,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 2,
+          "CN": 3,
           "NL": 1,
           "IN": 2,
           "KR": 1
         },
         "exposed": {
-          "CN": 2,
+          "CN": 3,
           "NL": 1,
           "IN": 2,
           "KR": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN"
+        ],
         "topSources": [
           [
             "blog.rust-lang.org",
@@ -419,12 +421,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 108,
+        "total": 109,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 16,
+          "CN": 17,
           "NL": 1,
           "IN": 5,
           "KR": 5,
@@ -441,7 +443,7 @@
           "ES": 1
         },
         "exposed": {
-          "CN": 16,
+          "CN": 17,
           "NL": 1,
           "IN": 5,
           "KR": 5,
@@ -468,15 +470,15 @@
             4
           ],
           [
+            "news.cn",
+            3
+          ],
+          [
             "pib.gov.in",
             3
           ],
           [
             "beehive.govt.nz",
-            2
-          ],
-          [
-            "chinanews.com",
             2
           ]
         ]
@@ -778,6 +780,7 @@
     "intel-rust-1101-function-optimization-20261224",
     "intel-sensenova-gguf-20261224",
     "intel-tianjin-g2-charging-20261225",
+    "intel-tongyu-salt-heater-20261226",
     "intel-toyota-bev-mix-20261224",
     "startup-apfs-nextfin-premiums-20261217",
     "startup-astrolab-surface-mating-20261221",
@@ -836,6 +839,7 @@
   "awaitingReleaseIds": [
     "classic-huinanzhuang-flow-20141227",
     "classic-unimate-drum-1961",
+    "intel-tongyu-salt-heater-20261226",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
     "waveshare-esp32-s3-touch-lcd-154-33869-cn"
   ],
