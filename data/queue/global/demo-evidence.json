@@ -1,11 +1,11 @@
 {
   "day": "2026-12-27",
-  "searched": 40,
-  "examined": 21,
-  "apiCalls": 7,
-  "readme": 21,
+  "searched": 0,
+  "examined": 0,
+  "apiCalls": 2,
+  "readme": 0,
   "refused": 0,
-  "status": "ok",
+  "status": "unavailable",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1830,19 +1830,17 @@
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"デモ動画\" in:readme",
-      "returned": 26,
-      "eligible": 24
+      "date": "created",
+      "term": "demo in:readme stars:>=5",
+      "unavailable": true
     },
     {
       "date": "created",
-      "term": "\"デモ\" \"ダウンロード\" in:readme",
-      "returned": 14,
-      "eligible": 11
+      "term": "\"offline demo\" in:readme",
+      "unavailable": true
     }
   ],
-  "releases": 2,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
