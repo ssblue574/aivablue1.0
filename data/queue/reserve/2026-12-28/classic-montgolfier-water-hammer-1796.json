@@ -1,0 +1,94 @@
+{
+  "id": "classic-montgolfier-water-hammer-1796",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "水锤泵为什么一边往山上送水，一边往外漏水？",
+  "gist": "一台没有电机的泵，进来十桶水，送上坡的可能只有一桶。其余九桶顺坡流走时，已经把抬高那一桶水的力气交给了泵。",
+  "source": "联合国粮农组织、休斯敦大学、北卡罗来纳州立大学、英国科学博物馆集团",
+  "sourceUrl": "https://www.fao.org/4/ah810e/ah810e12.htm",
+  "verifiedSources": [
+    "https://www.fao.org/4/ah810e/ah810e12.htm",
+    "https://engines.egr.uh.edu/episode/2116",
+    "https://content.ces.ncsu.edu/hydraulic-ram-pumps",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co61390/blakes-patent-self-acting-hydraulic-ram"
+  ],
+  "occurredAt": "1796",
+  "category": "农业提水机械",
+  "risk": "十比一来自特定落差和效率下的计算示例，实际比例随现场条件变化。",
+  "gap": "1796年指法国自动水锤泵发明，照片是英国替代技术中心的布莱克水锤泵，非发明原件。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/DSCN3606-hydraulic-ram.JPG",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:DSCN3606-hydraulic-ram.JPG",
+  "imageCredit": "William M. Connolley 摄，Wikimedia Commons，CC BY-SA 3.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:DSCN3606-hydraulic-ram.JPG",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "法国 · 蒙戈尔菲耶水锤泵",
+    "opening": "坡脚有溪流，牲畜的饮水槽却在坡上。附近没有电，只要溪水还能往低处落一截，就有办法把其中一部分送到比溪面更高的地方。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先让水往低处跑",
+        "body": "1796年，法国造纸业者约瑟夫·蒙戈尔菲耶为纸厂研制了自动水锤泵。要看懂它，先别看通向高处的细管。泵放在取水点下方，起初排水阀敞着，水沿着进水管往下冲，直接从阀口流出去。这样，管里一整列水就跑了起来。",
+        "facts": [
+          {
+            "label": "研制年份",
+            "value": "1796年"
+          },
+          {
+            "label": "初始状态",
+            "value": "排水阀开启"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "突然关阀的那一声响",
+        "body": "水流越来越快，终于把排水阀顶到关闭位置。前面的出口突然堵住，后面的水还在向前冲，管内压力随之猛增。平常关水龙头太快，水管里可能咚地响一声，这就是水锤。泵借这一下压力推开另一道阀，让一股水挤进气室。",
+        "facts": [
+          {
+            "label": "压力来源",
+            "value": "水锤效应"
+          },
+          {
+            "label": "入水位置",
+            "value": "气室"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "把一记冲击变成持续推力",
+        "body": "气室顶部留着空气。水挤进来，空气受压缩，等进水的冲劲过去，阀门关闭，空气又膨胀起来，把水往上坡的输水管里推。与此同时，排水阀重新打开，下一轮加速开始了。英国科学博物馆集团至今收藏着一台1889年的布莱克自动水锤泵。",
+        "facts": [
+          {
+            "label": "储能介质",
+            "value": "压缩空气"
+          },
+          {
+            "label": "馆藏实例",
+            "value": "1889年"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "十桶水能送上去几桶",
+        "body": "北卡罗来纳州立大学给过一道算例。进水落差四英尺，水箱高出泵二十四英尺，效率按六成算，每分钟流进二十美制加仑，只能送上去两加仑。今天给偏远牧场选泵，得先看溪水能否长流，再看水箱能否攒够牲畜集中饮水时的用量。",
+        "facts": [
+          {
+            "label": "算例扬程与落差比",
+            "value": "6比1"
+          },
+          {
+            "label": "算例提水比例",
+            "value": "10%"
+          }
+        ]
+      }
+    ]
+  }
+}
