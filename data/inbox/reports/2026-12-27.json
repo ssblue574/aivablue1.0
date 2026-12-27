@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 10,
+      "admitted": 11,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 10,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 41,
       "nextDayDrafts": 5,
       "reserveGap": 5,
@@ -170,8 +170,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 1,
+    "needed": 9,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -179,7 +179,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 38,
+  "uniqueAdmitted": 39,
   "totalAdmitted": 28,
   "lines": {
     "科技": {
@@ -511,13 +511,13 @@
     },
     "startup": {
       "today": {
-        "total": 10,
+        "total": 11,
         "subjects": {
+          "CN": 2,
           "TH": 1,
           "US": 4,
           "SA": 1,
           "NZ": 1,
-          "CN": 1,
           "CH": 1,
           "DE": 1
         },
@@ -525,11 +525,11 @@
         "markets": {},
         "sources": {},
         "exposed": {
+          "CN": 2,
           "TH": 1,
           "US": 4,
           "SA": 1,
           "NZ": 1,
-          "CN": 1,
           "CH": 1,
           "DE": 1
         },
@@ -560,13 +560,13 @@
         ]
       },
       "lastSevenDays": {
-        "total": 93,
+        "total": 94,
         "subjects": {
+          "CN": 10,
           "TH": 1,
           "US": 26,
           "SA": 2,
           "NZ": 1,
-          "CN": 9,
           "CH": 2,
           "DE": 8,
           "NL": 1,
@@ -600,11 +600,11 @@
           "AE": 1
         },
         "exposed": {
+          "CN": 10,
           "TH": 1,
           "US": 26,
           "SA": 2,
           "NZ": 1,
-          "CN": 9,
           "CH": 2,
           "DE": 8,
           "NL": 1,
@@ -631,7 +631,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            18
+            19
           ],
           [
             "globenewswire.com",
@@ -706,7 +706,7 @@
   },
   "startup": {
     "since": "2026-12-27",
-    "admitted": 10,
+    "admitted": 11,
     "target": 10
   },
   "candidateIdsToday": 76,
@@ -762,6 +762,7 @@
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
     "startup-cartwheel-serve-dispatch-20261208",
+    "startup-deeplumen-mongkok-tea-pilot-20261210",
     "startup-first-ascent-xdrive-designation-20261119",
     "startup-medivis-arloupes-optics-20261210",
     "startup-playbook-operating-memory-20261123",
@@ -810,7 +811,9 @@
     "startup-spirit-moz1-unseen-tasks-20261208",
     "waveshare-esp32-s3-touch-amoled-18-29957-cn"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "startup-deeplumen-mongkok-tea-pilot-20261210"
+  ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
