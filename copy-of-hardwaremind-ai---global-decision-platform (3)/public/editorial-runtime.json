@@ -31316,6 +31316,54 @@
   ],
   "articles": [
     {
+      "id": "flash-spancensus-token-accounting-20261227",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-27",
+      "displayDate": "2026-12-27",
+      "line": "资讯",
+      "source": "SpanCensus 项目组（LoveMiku831）",
+      "sourceUrl": "https://github.com/LoveMiku831/SpanCensus/releases/tag/v0.6.0",
+      "locales": {
+        "zh": {
+          "title": "SpanCensus 公开演示如何核对 AI 用量，追查同一份工具结果被发送了几次",
+          "lead": "12 月 27 日，SpanCensus 项目组随 0.6.0 版发布三份中英文交互报告，演示了如何区分模型反复读取同一段文字、工具重复运行和多处上报同一次调用。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "从发行页下载「重复输入」示例，用浏览器离线打开，点击「第 4 次调用」，就能看到这次请求复用了哪三份工具结果，合计约 701 个词元。整份报告估算，反复发送的工具结果占了约 3,023 个词元，这部分已经算在 17,000 个输入词元里。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "换到「工具循环」示例，点击「定位循环」，页面会标出连续运行三轮的两个步骤。日志可以证明动作重复，却没有足够的信息单独算出这段循环的用量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "第三份报告把各处上报的 21,300 个词元去重后，实际计入 6,600 个。点击「展开变化明细」，可以看到比基线多出的 600 个词元全部来自网关的聊天请求输入。三份报告均用合成数据，无需安装 Python。要用新版界面查看自己的旧记录，需从原始日志重新生成报告。"
+            }
+          ],
+          "insight": "排查用量突增时，先用调用记录核对有没有重复上报，再检查模型实际读了哪些内容。去掉重复上报只会改变统计数字，缩短反复发送的工具结果才可能减少模型输入。"
+        }
+      },
+      "image": "/images/cards/flash-spancensus-token-accounting-20261227.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/LoveMiku831/SpanCensus/a03e885ccd0e9abde561b90087c4c589f88686ca/docs/overview.png",
+      "imageCredit": "SpanCensus 0.6.0 用量解读与工具循环演示，使用合成数据。Copyright (c) 2026 SpanCensus contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/LoveMiku831/SpanCensus/a03e885ccd0e9abde561b90087c4c589f88686ca/LICENSE",
+      "launch": true,
+      "eventName": "SpanCensus 项目组公开演示 AI 模型用量核对与工具循环定位",
+      "eventSourceUrl": "https://github.com/LoveMiku831/SpanCensus/releases/tag/v0.6.0",
+      "verifiedSources": [
+        "https://github.com/LoveMiku831/SpanCensus/releases/tag/v0.6.0",
+        "https://raw.githubusercontent.com/LoveMiku831/SpanCensus/a03e885ccd0e9abde561b90087c4c589f88686ca/README.md",
+        "https://raw.githubusercontent.com/LoveMiku831/SpanCensus/a03e885ccd0e9abde561b90087c4c589f88686ca/README.zh-CN.md",
+        "https://github.com/LoveMiku831/SpanCensus/releases/download/v0.6.0/baseline-0.6.0.html",
+        "https://github.com/LoveMiku831/SpanCensus/releases/download/v0.6.0/demo-0.6.0.html",
+        "https://github.com/LoveMiku831/SpanCensus/releases/download/v0.6.0/replay-0.6.0.html"
+      ],
+      "admittedOn": "2026-12-27"
+    },
+    {
       "id": "startup-lightorigins-lightmanip-beta-20261224",
       "channel": "startup",
       "occurredAt": "2026-12-24",

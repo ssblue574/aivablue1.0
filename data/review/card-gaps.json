@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-27",
   "summary": {
-    "total": 848,
-    "uniqueIds": 848,
-    "withGaps": 156,
+    "total": 849,
+    "uniqueIds": 849,
+    "withGaps": 157,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 39,
+      "video": 40,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 63,
+      "withGaps": 45,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 40,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "startup": {
       "total": 205,
       "withGaps": 13,
@@ -118,17 +129,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 62,
-      "withGaps": 44,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 39,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-spancensus-token-accounting-20261227",
+      "channel": "flash",
+      "title": "SpanCensus 公开演示如何核对 AI 用量，追查同一份工具结果被发送了几次",
+      "missing": [
+        "video"
       ]
     },
     {
