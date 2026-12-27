@@ -1,6 +1,176 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn",
+      "name": "微雪 ESP32-P4-WIFI6-Touch-LCD-3.5 开发板（不带电池版）",
+      "gist": "社区开发者 MukeshSankhla 用测距模块和读卡器，把微雪的 3.5 英寸视觉开发板做成签到演示机。进入指定距离会触发抓拍，刷卡后屏幕显示确认信息，当前版本没有后台考勤记录。",
+      "source": "微雪电子中国商城、原厂技术文档及 MukeshSankhla 的 Zenesis Attendance System 源码与说明",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-3.5.htm",
+      "occurredAt": "2026-12-10",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.com/about_us",
+      "model": "ESP32-P4-WIFI6-Touch-LCD-3.5",
+      "features": [
+        "根据测距读数更新站位提示",
+        "进入六十至八十厘米范围时自动触发抓拍",
+        "读出卡片标识并在屏幕上显示确认结果",
+        "设置页面打开时暂停处理签到事件"
+      ],
+      "image": "/images/cards/waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 235.33,
+        "currency": "CNY",
+        "type": "微雪中国商城单件含普票在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能硬件 · 近距感知",
+      "state": "在售",
+      "risk": "距离传感器无法确认人脸或持卡人身份。项目说明当前网页管理和相机预览缺少身份验证，演示应隔离网络并使用测试卡与道具。",
+      "gap": "没有后台考勤同步和持久化签到记录。开发板价格不含外接测距和读卡组件，社区固件不在已核实的原厂支持范围内。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-3.5/bbc6e5c2c21aca92e08dd7c2b9a9cb771a1a238c/docs/images/esp32-p4-wifi6-touch-lcd-3.5.jpg",
+      "imageCredit": "Copyright 2026 Waveshare，ESP32-P4-WIFI6-Touch-LCD-3.5 原厂开发板文档图，Apache License 2.0，缩放作封面。屏幕内容为原厂示意。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-3.5/bbc6e5c2c21aca92e08dd7c2b9a9cb771a1a238c/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 近距感知",
+        "opening": "做一台签到样机，什么时候拍照是个容易忽略的问题。Zenesis 把这个决定交给距离传感器，拿一块纸板靠近也能试出它的工作边界。",
+        "chapters": [
+          {
+            "kicker": "站位",
+            "title": "让距离变化代替快门按钮",
+            "body": "在社团活动签到台上，如果每个人都要先找拍照键，再拿卡片对准读卡器，操作提示往往得讲两遍。12 月 10 日，社区开发者 MukeshSankhla 公开了一套针对微雪 3.5 英寸触控板的签到程序。它用外接的飞行时间测距模块查看目标离面板多远，每隔一百毫秒读一次距离，每两次有效读取更新一次屏幕提示。程序把六百到八百毫米划为拍照区，比较本次和上次的区内状态。目标从外面进入才触发事件，一直停在范围里不会每隔一百毫秒拍一张。",
+            "facts": [
+              {
+                "label": "采样周期",
+                "value": "100 毫秒"
+              },
+              {
+                "label": "触发范围",
+                "value": "600 至 800 毫米"
+              }
+            ]
+          },
+          {
+            "kicker": "反馈",
+            "title": "抓拍和刷卡可以分开验证",
+            "body": "在待机界面前移动道具进入指定距离，可以观察板上的摄像头是否拍下图像。抓拍成功后，屏幕显示缩略图，提示下一步刷卡，并用倒计时标出等待时间。读卡模块随后把卡片的标识送到开发板，界面切换到确认状态。测试时还可以先让道具离开，等界面回到待机，再直接刷测试卡。程序允许这条路径，所以看到刷卡成功并不能证明画面里的人就是持卡人。距离传感器也无法区分挡在前面的是人还是纸板。",
+            "facts": [
+              {
+                "label": "图像输入",
+                "value": "OV5647 摄像头"
+              },
+              {
+                "label": "卡片输入",
+                "value": "MFRC522 读卡模块"
+              }
+            ]
+          },
+          {
+            "kicker": "复现",
+            "title": "买到开发板还要准备什么",
+            "body": "微雪中国商城的不带电池版本货号为 33360，单件含普票价 235.33 元，正常在售。国际商城相同货号标价 41.99 美元。板上已有摄像头接口和配套的五百万像素摄像头，复现项目还需要另备测距模块、读卡模块及接线材料。社区作者给出的测试环境是 ESP-IDF 5.5.5，编译目标选 ESP32-P4。烧录前要查芯片修订版，第三版芯片要选用项目提供的 rev3_x 配置。原厂提供开发板资料，签到程序的安装和维护需要自行处理。",
+            "facts": [
+              {
+                "label": "大陆货号",
+                "value": "33360"
+              },
+              {
+                "label": "测试环境",
+                "value": "ESP-IDF 5.5.5"
+              }
+            ]
+          },
+          {
+            "kicker": "边界",
+            "title": "确认画面消失后还剩什么",
+            "body": "这套工程适合在隔离的实验台上学习传感器联动。刷卡后的确认信息只在屏幕上停留五秒，当前版本没有把签到记录写入闪存或存储卡，也没有上传考勤服务器。要回看一天的出勤情况，单靠这块板做不到。还要注意，项目文档明确说明网页管理和相机预览尚未设置身份验证。演示时应使用测试卡和道具，避开真实人员和证件，保持设备与日常办公网络隔离。即使本地演示顺利，也不能据此认定它可以直接用于员工考勤。",
+            "facts": [
+              {
+                "label": "确认显示",
+                "value": "5 秒"
+              },
+              {
+                "label": "后台同步",
+                "value": "当前版本未实现"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "33360"
+        },
+        {
+          "label": "主控",
+          "value": "ESP32-P4NRW32"
+        },
+        {
+          "label": "显示",
+          "value": "3.5 英寸 IPS，320 × 480 像素"
+        },
+        {
+          "label": "摄像头",
+          "value": "OV5647，500 万像素，MIPI-CSI 接口"
+        },
+        {
+          "label": "触控",
+          "value": "FT6336 电容触控"
+        },
+        {
+          "label": "存储",
+          "value": "32 MB PSRAM、16 MB NOR Flash"
+        },
+        {
+          "label": "无线",
+          "value": "ESP32-C6FH8，2.4 GHz Wi-Fi 6 和低功耗蓝牙"
+        },
+        {
+          "label": "版本",
+          "value": "不带电池"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "每隔一百毫秒检测前方距离，判断目标是否刚进入设定范围，自动控制摄像头拍照并在屏幕上提示刷卡。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/MukeshSankhla/attendance_system_p4/39d1258ffdb68f9701ef610f2b8853ac1146f79c/README.md",
+      "chinaPrice": {
+        "value": 235.33,
+        "currency": "CNY",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "checkedOn": "2026-12-28"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城（正常在售）",
+          "market": "中国大陆",
+          "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-3.5.htm"
+        },
+        {
+          "name": "Waveshare 国际商城",
+          "market": "国际市场",
+          "url": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm?sku=33360"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-3.5.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-P4-WIFI6-Touch-LCD-3.5/",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-3.5/bbc6e5c2c21aca92e08dd7c2b9a9cb771a1a238c/README_ZH.md",
+        "https://github.com/MukeshSankhla/attendance_system_p4/commit/39d1258ffdb68f9701ef610f2b8853ac1146f79c",
+        "https://raw.githubusercontent.com/MukeshSankhla/attendance_system_p4/39d1258ffdb68f9701ef610f2b8853ac1146f79c/README.md",
+        "https://www.waveshare.com/about_us",
+        "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.5.htm?sku=33360",
+        "https://raw.githubusercontent.com/MukeshSankhla/attendance_system_p4/39d1258ffdb68f9701ef610f2b8853ac1146f79c/main/main.c",
+        "https://raw.githubusercontent.com/MukeshSankhla/attendance_system_p4/39d1258ffdb68f9701ef610f2b8853ac1146f79c/main/app_common.h"
+      ],
+      "admittedOn": "2026-12-28"
+    },
+    {
       "id": "classic-arecibo-gregorian-dome-1997",
       "name": "阿雷西博的大锅转不动，怎样换个方向看天空？",
       "gist": "波多黎各山谷里，三百零五米宽的反射面固定在地上。天文学家想换个方向观测，移动的是悬在它上面的那座圆顶。",

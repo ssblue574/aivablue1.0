@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -89,8 +89,8 @@
     }
   },
   "priority": [
-    "product",
-    "flash"
+    "flash",
+    "product"
   ],
   "coreMet": false,
   "allMet": false,
@@ -124,7 +124,7 @@
   "publication": {
     "nextCheck": "2026-12-28T09:00:00+08:00",
     "threshold": 10,
-    "pending": 45,
+    "pending": 46,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -133,8 +133,8 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 45,
-  "totalAdmitted": 32,
+  "uniqueAdmitted": 46,
+  "totalAdmitted": 33,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -147,7 +147,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 12
     },
@@ -166,18 +166,18 @@
     "since": "2026-12-22",
     "through": "2026-12-28",
     "today": {
-      "china": 0,
+      "china": 1,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
-      "shareKnown": null
+      "shareKnown": 1
     },
     "lastSevenDays": {
-      "china": 11,
+      "china": 12,
       "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.9166666666666666
+      "shareKnown": 0.9230769230769231
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -195,7 +195,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 4,
+        "china": 3,
         "overseas": 6
       },
       "met": false
@@ -258,29 +258,40 @@
   "regions": {
     "product": {
       "today": {
-        "total": 0,
-        "subjects": {},
+        "total": 1,
+        "subjects": {
+          "CN": 1
+        },
         "subjectUnknown": 0,
-        "markets": {},
+        "markets": {
+          "CN": 1
+        },
         "sources": {},
-        "exposed": {},
+        "exposed": {
+          "CN": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "waveshare.net",
+            1
+          ]
+        ]
       },
       "lastSevenDays": {
-        "total": 12,
+        "total": 13,
         "subjects": {
-          "CN": 11,
+          "CN": 12,
           "US": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 11,
+          "CN": 12,
           "US": 1
         },
         "sources": {},
         "exposed": {
-          "CN": 11,
+          "CN": 12,
           "US": 1
         },
         "concentrated": [
@@ -289,7 +300,7 @@
         "topSources": [
           [
             "waveshare.net",
-            11
+            12
           ],
           [
             "docs.luxonis.com",
@@ -658,7 +669,8 @@
     "startup-quantumart-megazone-korea-20261218",
     "startup-romodynamics-rp1-actuator-supply-20261217",
     "startup-tensor-robocar-haiphong-sop-20261128",
-    "startup-xpertinc-owl-umeda-paid-pilot-20261210"
+    "startup-xpertinc-owl-umeda-paid-pilot-20261210",
+    "waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -706,7 +718,8 @@
     "startup-quantumart-megazone-korea-20261218",
     "startup-romodynamics-rp1-actuator-supply-20261217",
     "startup-tensor-robocar-haiphong-sop-20261128",
-    "startup-xpertinc-owl-umeda-paid-pilot-20261210"
+    "startup-xpertinc-owl-umeda-paid-pilot-20261210",
+    "waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
