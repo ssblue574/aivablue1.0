@@ -1,0 +1,83 @@
+{
+  "day": "2026-12-28",
+  "counts": {
+    "product": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "intel": {
+      "eligible": 6,
+      "passed": 6
+    },
+    "startup": {
+      "eligible": 5,
+      "passed": 5
+    },
+    "flash": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "classic": {
+      "eligible": 10,
+      "passed": 9
+    }
+  },
+  "hashes": {
+    "classic-bell-rock-reflectors-1811": "b144d18405ba53f29af1883886a8adee6a757f8d72fcb90cb2762ea37c96570a",
+    "intel-chongqing-bess-rail-20261226": "e8e57362180d9f4cb8cbb66b98de9cc957ab5cc32a3b176b72c50c2d36ba6c54",
+    "startup-aitomatic-pqpoc-block-b-20261213": "1708a2207ef5ca5a8711d9c4147521cb522aa5b1dc897e489a264c0c410c8d6d",
+    "classic-bianjing-waterwheel-1092": "e99b9d88149262664517a4540b9672a33ede9a720c9ec2f6beaf6159bd49dd45",
+    "intel-india-solar-pumps-20261225": "ea1968651decd026f580351841960c9bbe25d449e5566d3fc3334c6b258d6185",
+    "startup-chompshop-philly-classrooms-20261201": "c8b49fcb34037734260e4d03f1521eb22975e532860e908a3f527fdf05314283",
+    "classic-chongqing-twin-ropes-19871024": "af6130a1d0e7445a0a8c2ef93c70b0e1e1dfa57c3d8f86980e4db03cec307381",
+    "intel-kavach-year-review-20261226": "15f2365a6aa6f335350f7d5dbe9ebb6011f019caa3a2bdd2baa40c6274e832f1",
+    "startup-genopsys-800g-ovcs-delivery-20261216": "956659e278304de4fc9355398cf719fe8de54cc59b79907d159b178cc7eb1aac",
+    "classic-emerson-diaphragm-1931": "7df16e92163e9e4f0563ff063e2a4298dcd28a8079c37bcd58bd7a8afd5c0ccc",
+    "intel-sungei-bedok-interchange-20261226": "1647eab5885b51037ee81317eeb581cc5c2e5ca82bd381c12a6544a409eaa931",
+    "startup-neptune-dnv-hull-efficiency-20261211": "a77a73b43e913e91550ba2ea7a1c0c172709c3d8ebd6c8695a9fefff19ec2d29",
+    "classic-fushouling-platform-1969": "d5d686f84694562d3db716c7e44095a12e249f75af659dabd0a809a8aee2f694",
+    "intel-taihang-xiyu-20261226": "46538f70d99c0a79a89c03680a62025814447fa376c176e0c0b5221723dcb1a0",
+    "startup-quantumart-megazone-korea-20261218": "a83307a1be7b6a5d055ec2aa3523e74e0d9e8492cb05688599a6d0ef74709550",
+    "classic-gezhouba-lock-two-19810627": "fc697ade59ffbd71b76613fbeb242b3d77d9247167b2ec096cb6e14b0f019c09",
+    "intel-yulin-cenxi-20261226": "037913a4524d0bbd264e18f3e15b843239560d47ae431f95895eb8d57b00e37e",
+    "classic-lee-stocking-frame-1589": "c629897f0632d0b9c64f1139a1422299e3e5b808b720434b5c9e5a5561d334ff",
+    "classic-lumiere-claw-18951228": "96eddfe816fd2b86f803a0bbdc98dbb60f6599cebbec67a2a1d156d7eabb29e5",
+    "classic-seattle-suspended-deck-20170914": "f5fdab8137b304e6280ac569f5f620753c7485229e13ac63bc6b03f9a3a463bf",
+    "classic-toyoda-shuttle-g-1924": "0ae8c893d8b357e75427bbf90a29befca55c4012bf8322365010879fe936537e"
+  },
+  "failed": [
+    {
+      "id": "classic-emerson-diaphragm-1931",
+      "channel": "classic",
+      "file": "2026-12-28-classic-emerson-diaphragm-1931.json",
+      "passed": false,
+      "reason": "classic-emerson-diaphragm-1931 A 来源只有 0 条可读（需 1 条）；不合格：https://www.si.edu/object/nmah_728031 → blocked（来源访问受限）；https://www.woodlibrarymuseum.org/museum/iron-lung-2/ → blocked（来源访问受限）"
+    }
+  ],
+  "skipped": [],
+  "passed": [
+    "classic-bell-rock-reflectors-1811",
+    "intel-chongqing-bess-rail-20261226",
+    "startup-aitomatic-pqpoc-block-b-20261213",
+    "classic-bianjing-waterwheel-1092",
+    "intel-india-solar-pumps-20261225",
+    "startup-chompshop-philly-classrooms-20261201",
+    "classic-chongqing-twin-ropes-19871024",
+    "intel-kavach-year-review-20261226",
+    "startup-genopsys-800g-ovcs-delivery-20261216",
+    "intel-sungei-bedok-interchange-20261226",
+    "startup-neptune-dnv-hull-efficiency-20261211",
+    "classic-fushouling-platform-1969",
+    "intel-taihang-xiyu-20261226",
+    "startup-quantumart-megazone-korea-20261218",
+    "classic-gezhouba-lock-two-19810627",
+    "intel-yulin-cenxi-20261226",
+    "classic-lee-stocking-frame-1589",
+    "classic-lumiere-claw-18951228",
+    "classic-seattle-suspended-deck-20170914",
+    "classic-toyoda-shuttle-g-1924"
+  ],
+  "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
+  "checkedAt": "2026-12-27T00:54:51.718Z",
+  "run": "52034096916"
+}
