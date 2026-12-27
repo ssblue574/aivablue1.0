@@ -1,0 +1,36 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-inspatio-r2s2r-workcell-20261214",
+  "founded": "2025年7月",
+  "location": "中国上海（公司注册地），具身仿真数采中心位于杭州",
+  "customerType": "机器人厂商、具身模型开发团队及零售分拣系统集成商，未披露本项目付费客户",
+  "stage": "已完成 Pre-A 轮融资，开源系统完成双臂真机验证",
+  "occurredAt": "2026-12-14",
+  "title": "影溯开源机器人抓放训练系统，换上20种陌生物品后成功率为80%",
+  "lead": "12月14日，上海影溯智能开放了从复建工位到真机测试的整套代码。团队用仿真生成的4400条操作轨迹微调模型，再让真实机械臂抓放桌上的商品。",
+  "content": "一张操作台上放着饮料和零食。要让双臂机器人学会把商品拿起来再放到指定位置，常用的办法是让人遥控机械臂，一遍遍示范。上海影溯智能这次先把操作台搬进模拟环境，等模型练完再回到真实桌面，观察它碰到陌生物品时还能做对多少次。\n\n影溯成立于2025年7月，今年6月披露了由光合创投、顺为资本等参与的 Pre-A 轮融资。此次开放的 INSPATIO-R2S2R V1.0 包括工位重建、仿真数据生成、模型训练和真机部署代码。团队还提供了超过一千件商品的三维仿真资产，实际用来生成这批训练轨迹的商品有二十二种。\n\n在虚拟工位里，系统先改变物理条件，批量计算机械臂可以怎样移动，检查物品是否放到了目标位置。只有通过检查的动作才进入下一步，生成带有不同视觉条件的训练画面。这样可以少花一些算力去绘制注定失败的尝试。现实中的工作仍要从测量开始，机器人底座的位置和相机与机械臂的相对关系都需要校准。\n\n按团队公开的评测记录，从已有权重出发微调的视觉语言动作模型，在熟悉商品上做了八十八次真机试验，成功率为92%。另换二十种未参与这轮训练的物品，四十次试验中成功了三十二次。两组测试相差十二个百分点。这里省下的是为这项抓放任务逐条采集真人示范的工作，模型本身有预训练基础，试验也没有覆盖真实仓库连续多班次的运行条件。",
+  "insight": "零售仓试用这类系统时，可以把下个月才上架的商品留作盲测，按照软包装、透明瓶和易滚动物品分别记录失败次数。这样的数据更适合估算换季上新时还要补多少人工示范。",
+  "gap": "尚无付费客户连续作业数据，跨工位复用成本和实际分拣吞吐量未披露。",
+  "source": "影溯智能 InSpatio",
+  "sourceUrl": "https://r2s2r.inspatio.com/",
+  "referenceUrls": [
+    "https://www.qbitai.com/2026/12/517350.html",
+    "https://www.prnewswire.com/news-releases/inspatio-open-sources-full-stack-real2sim2real-system-enabling-real-world-deployment-of-embodied-ai-models-using-only-simulation-data-302967123.html",
+    "https://stock.stockstar.com/RB2026062000008718.shtml",
+    "https://www.ithome.com/1/041/671.htm"
+  ],
+  "verifiedSources": [
+    "https://r2s2r.inspatio.com/",
+    "https://www.qbitai.com/2026/12/517350.html",
+    "https://www.prnewswire.com/news-releases/inspatio-open-sources-full-stack-real2sim2real-system-enabling-real-world-deployment-of-embodied-ai-models-using-only-simulation-data-302967123.html",
+    "https://stock.stockstar.com/RB2026062000008718.shtml",
+    "https://www.ithome.com/1/041/671.htm"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2053240/20261214082418EST_image_1.jpg?id=OA3129394&p=original",
+  "imageCredit": "InSpatio 经 PR Newswire 发布，INSPATIO-R2S2R V1.0 官方四阶段系统流程图",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}
