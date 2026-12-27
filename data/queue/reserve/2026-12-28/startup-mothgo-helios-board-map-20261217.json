@@ -1,0 +1,36 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-mothgo-helios-board-map-20261217",
+  "founded": "2022年（公司官网及英国量子行业名录）",
+  "location": "英国伦敦，另在瑞士巴塞尔和美国纽约布鲁克林设有团队",
+  "customerType": "游戏开发者、创意工作室及在线围棋玩家，未披露付费客户",
+  "stage": "研发验证，已开放网页版体验并公布硬件实验结果",
+  "occurredAt": "2026-12-17",
+  "title": "英国初创 Moth 开放围棋体验，用81个量子比特画出一张棋局影响图",
+  "lead": "12月17日，伦敦量子软件公司 Moth 公布 MothGo 实验结果。玩家可以在线下棋，但网页默认运行模拟程序，真正送上量子处理器的是一幅固定棋局。",
+  "content": "棋盘上落下一颗黑子，几格之外的空位会受到多大影响？英国初创公司 Moth 把这个问题做成了一个能看见结果的实验。它在12月17日公开了九路围棋棋局的计算结果，同时向公众介绍了可以在线对弈的 MothGo。公司披露，使用真机的那次测试是在11月完成的。\n\nMoth 于2022年创立，团队分布在伦敦、巴塞尔和纽约布鲁克林，主要为游戏、音乐和视觉创作开发量子计算应用。这次团队把九行九列的棋盘对应到八十一个量子比特上。每个交叉点好比一枚小磁铁，落子决定了初始状态。让这些点相互作用一段时间后，再读取各处的变化，就能用不同深浅的颜色画出一张图。\n\n研究人员在 Quantinuum 的 Helios 设备上重复测量四百次，再把各个点的结果和传统计算机算出的参考图逐一比较。按团队设定的评分方法，这组实验得到0.93分。如果只放入起始棋子，跳过相互作用的过程，得分为0.27。两者的差距说明计算过程改变了输出，单凭这组数字无法判断程序能赢几盘棋。\n\n独立科技媒体 QubitWire 查看了网页版的运行选项。玩家进入游戏时，后台默认使用模拟计算。选择支持特征图显示的程序，可以观察它怎样理解落子后的盘面。公司也明确说明，这次挑选的题目仍能用传统计算机求出答案。保留一份可以逐点核对的参考结果，正是团队评估硬件误差的前提。",
+  "insight": "把科研演示做成公众产品时，可以把计算方式和结果放在同一个界面。玩家既能查看每一步的变化，也能辨认哪些结果来自模拟器、哪些来自真实设备，避免把实验评分当成棋力排名。",
+  "gap": "未披露在线玩家数量、商业授权收入和完整对局的真机运行成本。",
+  "source": "Moth Quantum",
+  "sourceUrl": "https://mothquantum.com/news/2026/12/17/moth-runs-quantum-powered-go-on-quantinuum-helios",
+  "referenceUrls": [
+    "https://qubitwire.com/articles/mothgo-go-game-quantinuum-helios-simulation",
+    "https://mothquantum.com/faq",
+    "https://quantum.org.uk/organisations/moth-quantum/",
+    "https://www.prnewswire.com/news-releases/ten-years-after-alphago-moth-runs-quantum-powered-go-on-quantinuums-and-ibms-most-advanced-machines-302969928.html"
+  ],
+  "verifiedSources": [
+    "https://mothquantum.com/news/2026/12/17/moth-runs-quantum-powered-go-on-quantinuum-helios",
+    "https://qubitwire.com/articles/mothgo-go-game-quantinuum-helios-simulation",
+    "https://mothquantum.com/faq",
+    "https://quantum.org.uk/organisations/moth-quantum/",
+    "https://www.prnewswire.com/news-releases/ten-years-after-alphago-moth-runs-quantum-powered-go-on-quantinuums-and-ibms-most-advanced-machines-302969928.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2053440/card.jpg?id=OA3130329&p=original",
+  "imageCredit": "Moth 经 PR Newswire 发布，MothGo 官方项目配图",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}

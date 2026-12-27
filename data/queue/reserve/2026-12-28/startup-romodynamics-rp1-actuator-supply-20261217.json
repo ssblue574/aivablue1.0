@@ -1,0 +1,32 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-romodynamics-rp1-actuator-supply-20261217",
+  "founded": "2026年3月",
+  "location": "中国上海",
+  "customerType": "人形机器人、四足机器人和机械臂厂商及高校实验室，已披露使用方为 RoboParty",
+  "stage": "关节模组已用于量产机型，开始对外公开销售",
+  "occurredAt": "2026-12-17",
+  "title": "上海傲动动力对外销售八款机器人关节，RoboParty 的 RP1 已用上商用系列",
+  "lead": "12月17日，傲动动力宣布面向整机厂和实验室销售两组行星关节模组。四款商用型号同步开放机械图纸和硬件设计文件，方便采购前核对结构。",
+  "content": "机器人在空中转两圈再落地，关节既要在起跳时迅速输出动力，也得在着地时承受冲击。上海傲动动力在介绍首批对外供应的关节时，展示了 RoboParty 人形机器人 RP1 完成这一动作的测试。机器人行业媒体 Rocking Robots 也报道了该机型采用傲动动力商用系列的情况。双方没有披露采购数量和合同金额。\n\n这家成立于今年3月的公司在12月17日把八款关节分成两组推出。四款 ROMOMO 系列面向人形机器人、四足机器人和机械臂等设备，峰值扭矩从30牛米到160牛米。另四款 EDU 系列针对高校实验和样机开发，把驱动与编码器电路布置在同一块板上，减少需要单独连接的部件。\n\n装到机器人身上时，工程师还要解决线束从哪里穿过的问题。商用系列把电机、两级行星齿轮、两个编码器和驱动器装进金属外壳。其中 RMM6562、RMM8463 和 RMM10062 允许线缆从中轴穿过。配合公开的机械图纸，整机团队可以在机身设计阶段就核对走线空间和安装位置。\n\n两组模组共用 RoboDrive 调试软件和开发工具包，也支持在两种常用仿真环境中测试。实验室先用科研系列验证动作，换到商用型号时可以沿用部分工具。不过，整机连续工作时能搬多重、跑多久，还取决于具体关节的持续输出和散热表现。一次腾空转体展示了短时动作能力，无法回答这些长期运行问题。",
+  "insight": "采购关节前，可以把样机最频繁的动作编成重复测试，记录温升、位置误差和线束磨损。再把换型需要重做的支架和调试工时计入成本，才便于比较两种模组的实际采购价值。",
+  "gap": "RP1 采购规模、各型号批量交付周期和独立耐久测试数据未披露。",
+  "source": "RomoDynamics 傲动动力",
+  "sourceUrl": "https://www.prnewswire.com/news-releases/inside-the-muscles-behind-a-720-humanoid-corkscrew-romodynamics-launches-romomo-high-performance-planetary-actuators-302970901.html",
+  "referenceUrls": [
+    "https://www.rockingrobots.com/romodynamics-introduces-planetary-actuators-for-humanoid-robots/",
+    "https://www.elibot.com/tideflow/romodynamics-8-planetary-joint-actuators-open-source.html"
+  ],
+  "verifiedSources": [
+    "https://www.prnewswire.com/news-releases/inside-the-muscles-behind-a-720-humanoid-corkscrew-romodynamics-launches-romomo-high-performance-planetary-actuators-302970901.html",
+    "https://www.rockingrobots.com/romodynamics-introduces-planetary-actuators-for-humanoid-robots/",
+    "https://www.elibot.com/tideflow/romodynamics-8-planetary-joint-actuators-open-source.html"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2055932/20261217075501EST_video_1.mp4?id=OA3136988&p=thumbnail",
+  "imageCredit": "RomoDynamics 经 PR Newswire 发布，RMM 与 EDU 关节模组官方演示视频封面（JPEG）",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}
