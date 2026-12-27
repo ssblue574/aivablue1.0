@@ -29,11 +29,11 @@
       "visible": 17,
       "pendingRelease": 0,
       "openTopics": 14,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -46,11 +46,11 @@
       "visible": 13,
       "pendingRelease": 0,
       "openTopics": 41,
-      "nextDayDrafts": 14,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 12,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     },
     "flash": {
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 15,
+      "rehearsed": 16,
       "verifiedReserveGap": 0
     }
   },
@@ -106,6 +106,7 @@
         "classic-gezhouba-lock-two-19810627",
         "classic-greenford-incline-2015",
         "classic-guangji-pontoons-2007",
+        "classic-lanzhou-truss-1909",
         "classic-lee-stocking-frame-1589",
         "classic-lumiere-claw-18951228",
         "classic-pamban-rolling-lift-19140224",
@@ -117,11 +118,13 @@
         "intel-cosco-tianjin-yard-20261225",
         "intel-india-solar-pumps-20261225",
         "intel-kavach-year-review-20261226",
+        "intel-ling33-document-20261226",
         "intel-liuying-recovery-20261227",
         "intel-moscow-sofia-desna-20261226",
         "intel-qena-sleeper-supply-20261226",
         "intel-sungei-bedok-interchange-20261226",
         "intel-taihang-xiyu-20261226",
+        "intel-xuwei-unit-two-20261227",
         "intel-yaogan56-area-sampling-20261226",
         "intel-yulin-cenxi-20261226",
         "startup-air-vev-suntrax-auburndale-20261208",
@@ -132,6 +135,7 @@
         "startup-lab-of-future-andheri-centre-20261212",
         "startup-mothgo-helios-board-map-20261217",
         "startup-neptune-dnv-hull-efficiency-20261211",
+        "startup-oval-adapt-nyc-trial-20261203",
         "startup-quantumart-megazone-korea-20261218",
         "startup-romodynamics-rp1-actuator-supply-20261217",
         "startup-tensor-robocar-haiphong-sop-20261128",
@@ -140,19 +144,15 @@
       "failed": [
         "classic-emerson-diaphragm-1931",
         "intel-b1095-tenth-landing-20261227",
-        "intel-ling33-document-20261226"
+        "startup-sandbase-cloud-sandbox-seed-20261211"
       ],
       "untested": [
         "classic-arecibo-gregorian-dome-1997",
         "classic-jiefang-ca10-toolkit-19560713",
-        "classic-lanzhou-truss-1909",
-        "classic-montgolfier-water-hammer-1796",
-        "intel-xuwei-unit-two-20261227",
-        "startup-oval-adapt-nyc-trial-20261203",
-        "startup-sandbase-cloud-sandbox-seed-20261211"
+        "classic-montgolfier-water-hammer-1796"
       ]
     },
-    "checkedAt": "2026-12-27T12:57:11.321Z",
+    "checkedAt": "2026-12-27T15:26:41.247Z",
     "eligibleIds": [
       "classic-arecibo-gregorian-dome-1997",
       "classic-bell-rock-reflectors-1811",
@@ -177,6 +177,7 @@
       "intel-cosco-tianjin-yard-20261225",
       "intel-india-solar-pumps-20261225",
       "intel-kavach-year-review-20261226",
+      "intel-ling33-document-20261226",
       "intel-liuying-recovery-20261227",
       "intel-moscow-sofia-desna-20261226",
       "intel-qena-sleeper-supply-20261226",
@@ -196,7 +197,6 @@
       "startup-oval-adapt-nyc-trial-20261203",
       "startup-quantumart-megazone-korea-20261218",
       "startup-romodynamics-rp1-actuator-supply-20261217",
-      "startup-sandbase-cloud-sandbox-seed-20261211",
       "startup-tensor-robocar-haiphong-sop-20261128",
       "startup-xpertinc-owl-umeda-paid-pilot-20261210"
     ],
@@ -518,7 +518,7 @@
         ]
       },
       "next": {
-        "total": 11,
+        "total": 13,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -549,15 +549,15 @@
             2
           ],
           [
+            "developer.ant-ling.com",
+            1
+          ],
+          [
+            "huacheng.gz-cmc.com",
+            1
+          ],
+          [
             "jtj.sjz.gov.cn",
-            1
-          ],
-          [
-            "lta.gov.sg",
-            1
-          ],
-          [
-            "max.ru",
             1
           ]
         ]
@@ -714,14 +714,14 @@
         ]
       },
       "next": {
-        "total": 12,
+        "total": 13,
         "subjects": {
           "IL": 2,
           "US": 3,
           "TW": 1,
           "CN": 2,
           "AE": 1,
-          "GB": 1,
+          "GB": 2,
           "SG": 1,
           "KR": 1
         },
@@ -734,7 +734,7 @@
           "TW": 1,
           "CN": 2,
           "AE": 1,
-          "GB": 1,
+          "GB": 2,
           "SG": 1,
           "KR": 1
         },
@@ -744,7 +744,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            4
+            5
           ],
           [
             "airev.aero",
