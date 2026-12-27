@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 11,
+      "admitted": 12,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 10,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 41,
       "nextDayDrafts": 8,
       "reserveGap": 2,
@@ -180,8 +180,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 9,
-    "needed": 1,
+    "pending": 10,
+    "needed": 0,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -189,7 +189,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 47,
+  "uniqueAdmitted": 48,
   "totalAdmitted": 36,
   "lines": {
     "科技": {
@@ -531,8 +531,9 @@
     },
     "startup": {
       "today": {
-        "total": 11,
+        "total": 12,
         "subjects": {
+          "HK": 1,
           "CN": 2,
           "TH": 1,
           "US": 4,
@@ -545,6 +546,7 @@
         "markets": {},
         "sources": {},
         "exposed": {
+          "HK": 1,
           "CN": 2,
           "TH": 1,
           "US": 4,
@@ -557,6 +559,10 @@
           "US"
         ],
         "topSources": [
+          [
+            "prnewswire.com",
+            2
+          ],
           [
             "astrolab.space",
             1
@@ -572,16 +578,13 @@
           [
             "ftvcapital.com",
             1
-          ],
-          [
-            "medivis.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 94,
+        "total": 95,
         "subjects": {
+          "HK": 1,
           "CN": 10,
           "TH": 1,
           "US": 26,
@@ -620,6 +623,7 @@
           "AE": 1
         },
         "exposed": {
+          "HK": 1,
           "CN": 10,
           "TH": 1,
           "US": 26,
@@ -651,7 +655,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            19
+            20
           ],
           [
             "globenewswire.com",
@@ -729,7 +733,7 @@
   },
   "startup": {
     "since": "2026-12-27",
-    "admitted": 11,
+    "admitted": 12,
     "target": 10
   },
   "candidateIdsToday": 76,
@@ -789,6 +793,7 @@
     "startup-apfs-nextfin-premiums-20261217",
     "startup-astrolab-surface-mating-20261221",
     "startup-bcomp-flax-roving-20261124",
+    "startup-bvio-violoop-seed-20261215",
     "startup-cartwheel-serve-dispatch-20261208",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
     "startup-first-ascent-xdrive-designation-20261119",
@@ -848,6 +853,7 @@
     "intel-gandhinagar-png-villages-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
     "intel-tongyu-salt-heater-20261226",
+    "startup-bvio-violoop-seed-20261215",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
     "waveshare-esp32-p4-wifi6-touch-lcd-43-33874-cn",
     "waveshare-esp32-s3-touch-lcd-147-31202-cn",
