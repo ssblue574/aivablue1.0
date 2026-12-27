@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 12,
+      "admitted": 13,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 10,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 41,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 12,
+      "rehearsed": 14,
       "verifiedReserveGap": 0
     }
   },
@@ -100,10 +100,12 @@
       "passed": [
         "classic-bell-rock-reflectors-1811",
         "classic-bianjing-waterwheel-1092",
+        "classic-casio-dw5000c-core-1983",
         "classic-chongqing-twin-ropes-19871024",
         "classic-fushouling-platform-1969",
         "classic-gezhouba-lock-two-19810627",
         "classic-greenford-incline-2015",
+        "classic-guangji-pontoons-2007",
         "classic-lee-stocking-frame-1589",
         "classic-lumiere-claw-18951228",
         "classic-pamban-rolling-lift-19140224",
@@ -136,12 +138,10 @@
         "intel-b1095-tenth-landing-20261227"
       ],
       "untested": [
-        "classic-casio-dw5000c-core-1983",
-        "classic-guangji-pontoons-2007",
         "intel-ling33-document-20261226"
       ]
     },
-    "checkedAt": "2026-12-27T07:31:18.938Z",
+    "checkedAt": "2026-12-27T08:58:39.736Z",
     "eligibleIds": [
       "classic-bell-rock-reflectors-1811",
       "classic-bianjing-waterwheel-1092",
@@ -191,7 +191,7 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 17,
+    "pending": 18,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -200,7 +200,7 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 55,
+  "uniqueAdmitted": 56,
   "totalAdmitted": 42,
   "lines": {
     "科技": {
@@ -542,10 +542,10 @@
     },
     "startup": {
       "today": {
-        "total": 12,
+        "total": 13,
         "subjects": {
+          "CN": 3,
           "HK": 1,
-          "CN": 2,
           "TH": 1,
           "US": 4,
           "SA": 1,
@@ -555,10 +555,12 @@
         },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
+        "sources": {
+          "CN": 1
+        },
         "exposed": {
+          "CN": 3,
           "HK": 1,
-          "CN": 2,
           "TH": 1,
           "US": 4,
           "SA": 1,
@@ -567,6 +569,7 @@
           "DE": 1
         },
         "concentrated": [
+          "CN",
           "US"
         ],
         "topSources": [
@@ -593,10 +596,10 @@
         ]
       },
       "lastSevenDays": {
-        "total": 95,
+        "total": 96,
         "subjects": {
+          "CN": 11,
           "HK": 1,
-          "CN": 10,
           "TH": 1,
           "US": 26,
           "SA": 2,
@@ -623,6 +626,7 @@
         "subjectUnknown": 2,
         "markets": {},
         "sources": {
+          "CN": 1,
           "SE": 1,
           "JP": 2,
           "DK": 1,
@@ -634,8 +638,8 @@
           "AE": 1
         },
         "exposed": {
+          "CN": 11,
           "HK": 1,
-          "CN": 10,
           "TH": 1,
           "US": 26,
           "SA": 2,
@@ -747,7 +751,7 @@
   },
   "startup": {
     "since": "2026-12-27",
-    "admitted": 12,
+    "admitted": 13,
     "target": 10
   },
   "candidateIdsToday": 76,
@@ -818,6 +822,7 @@
     "startup-cartwheel-serve-dispatch-20261208",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
     "startup-first-ascent-xdrive-designation-20261119",
+    "startup-lightorigins-lightmanip-beta-20261224",
     "startup-medivis-arloupes-optics-20261210",
     "startup-playbook-operating-memory-20261123",
     "startup-re-leased-credia-series-c-20261201",
@@ -883,6 +888,7 @@
     "intel-tongyu-salt-heater-20261226",
     "startup-bvio-violoop-seed-20261215",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
+    "startup-lightorigins-lightmanip-beta-20261224",
     "waveshare-esp32-p4-wifi6-touch-lcd-43-33874-cn",
     "waveshare-esp32-s3-touch-lcd-147-31202-cn",
     "waveshare-esp32-s3-touch-lcd-154-33869-cn"

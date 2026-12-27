@@ -1,0 +1,38 @@
+{
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "id": "startup-lightorigins-lightmanip-beta-20261224",
+  "founded": "2024年底（据公司披露）",
+  "location": "中国深圳，另在北京和新加坡设有团队",
+  "customerType": "机器人制造商、应用开发者及研究团队，公测付费客户未披露",
+  "stage": "已完成 Pre-A 轮融资，操作模型接口公开测试",
+  "occurredAt": "2026-12-24",
+  "title": "深圳亮源新创开放机器人操作模型公测，三种双臂机器人仿真成绩相差21个百分点",
+  "lead": "12月24日，亮源新创向开发者开放 LightManip-0 接口。团队可以接入摄像头画面和自然语言指令，测试同一套模型换到不同机械臂上还能完成多少任务。",
+  "content": "让机器人把杯子放进柜子，看起来只要一句话。真正动手前，机器人还得找到杯子、看清柜子里哪里有空位，再决定用哪只手去拿。即便这些判断都正确，换一个夹爪或者挪一下相机，原先能抓稳杯子的动作也可能落空。\n\n成立于2024年底的亮源新创把这道移植难题交给了外部团队测试。公司今年8月宣布完成数亿元人民币的 Pre-A 轮融资，12月24日开放机器人操作模型 LightManip-0 的公测接口，同步提供部署代码和在线体验入口。开发者可以用自己的硬件和工作环境验证效果。\n\n根据公司技术报告，模型先把用户的要求和眼前的场景对应起来，排出可以执行的步骤。机械臂运动过程中，摄像头不断送回新画面，控制部分据此调整动作。一次规划可以指导多次动作更新，夹爪靠近物体时无需每动一下就从头考虑整项任务。\n\n不同设备上的结果仍有明显差距。科技媒体 OrigoTech 对照技术报告指出，团队在三种双臂机器人的仿真环境中测试了六项任务，使用相同的模型权重，没有为每个平台单独微调。模型在 Flexiv 上的成功率为54%，在 YAM 上为44.8%，在 X2Robot 上为32.6%。最高与最低相差21.4个百分点。\n\n三者的简单平均值为43.8%。公司还展示了真实机器人执行操作的视频，但这些片段无法说明同一工位连续运行时需要多少次人工干预。对准备接入的工厂来说，最值得先复测的是自己正在使用的夹爪和相机组合。",
+  "insight": "集成商可以保留一组固定任务，每次只更换夹爪或相机位置，分别记录首次抓取、失败后重试和人工接管次数。这样更容易判断下一条产线能复用多少调试工作。",
+  "gap": "公测尚未披露付费客户数量、真机连续作业成功率及现场接管频率。",
+  "source": "亮源新创 Light Origins",
+  "sourceUrl": "https://www.lightorigins.cn/en/blog/lightmanip-0",
+  "referenceUrls": [
+    "https://origotech.dev/articles/lightmanip-0-robotics-api/",
+    "https://lightorigins.cn/en/news/pre-a-2026",
+    "https://lightorigins.cn/about",
+    "https://www.prnewswire.com/news-releases/light-origins-unveils-lightmanip-0-a-general-purpose-foundation-model-for-zero-shot-manipulation-across-robots-environments-and-tasks-302974753.html",
+    "https://insidechinaai.com/light-origins/"
+  ],
+  "verifiedSources": [
+    "https://www.lightorigins.cn/en/blog/lightmanip-0",
+    "https://origotech.dev/articles/lightmanip-0-robotics-api/",
+    "https://lightorigins.cn/en/news/pre-a-2026",
+    "https://lightorigins.cn/about",
+    "https://www.prnewswire.com/news-releases/light-origins-unveils-lightmanip-0-a-general-purpose-foundation-model-for-zero-shot-manipulation-across-robots-environments-and-tasks-302974753.html",
+    "https://insidechinaai.com/light-origins/"
+  ],
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2058425/20261224015006EST_image_1.jpg?id=OA3143834&p=original",
+  "imageCredit": "Light Origins 经 PR Newswire 发布，LightManip-0 技术报告配套的规划与动作控制原理图",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/"
+}
