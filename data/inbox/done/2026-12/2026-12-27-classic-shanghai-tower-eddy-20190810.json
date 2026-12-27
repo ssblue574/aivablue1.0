@@ -1,0 +1,93 @@
+{
+  "id": "classic-shanghai-tower-eddy-20190810",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "上海中心的千吨大摆，摆了七十厘米算多吗？",
+  "gist": "台风天，监测人员盯着楼顶一块会移动的重物。读懂它的行程，先要分清楼在怎么晃，摆又相对楼走了多远。",
+  "source": "上海中心大厦、新华网、央广网刊载东方网现场报道",
+  "sourceUrl": "https://www.shanghaitower.com/news_2/33.html",
+  "verifiedSources": [
+    "https://www.shanghaitower.com/news_2/33.html",
+    "https://www.xinhuanet.com/2021-08/10/c_1310118587.htm",
+    "https://www.cnr.cn/shanghai/tt/20190810/t20190810_524726442.shtml"
+  ],
+  "occurredAt": "2019-08-10",
+  "category": "建筑减振设备",
+  "risk": "七十厘米为台风期间阻尼器单边瞬时峰值，不能作为楼顶位移。",
+  "gap": "日期对应利奇马期间的现场观测，配图为同年12月的设备实拍。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/20191222%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E9%98%BB%E5%B0%BC%E5%99%A8.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:20191222%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E9%98%BB%E5%B0%BC%E5%99%A8.jpg",
+  "imageCredit": "MasaneMiyaPA 摄，Wikimedia Commons，CC BY-SA 4.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:20191222%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E9%98%BB%E5%B0%BC%E5%99%A8.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "中国 · 上海中心大厦电涡流阻尼器",
+    "opening": "站在高楼上，窗外看不出变化，身体却可能先感到脚下在晃。上海中心的工程师在高处吊起一千吨重物，特意让它能动。 ",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "同一天的两把尺子",
+        "body": "2019年8月10日，台风“利奇马”影响上海。上午十点左右，现场看到阻尼器摆幅接近半米，下午两点又大了些。后来工程人员回顾这场台风，给出的单边瞬时峰值约七十厘米。前者记录一个时刻，后者取的是整场风里最远的一次。",
+        "facts": [
+          {
+            "label": "上午观测",
+            "value": "接近50厘米"
+          },
+          {
+            "label": "单边峰值",
+            "value": "约70厘米"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "在楼里另挂一只摆",
+        "body": "吊索和质量块组成一只巨摆。风把楼推向一边时，沉重的质量块由于惯性，跟不上悬挂点的移动。工程师把摆的振动节奏调到与楼体相配，让它在来回摆动中给结构施加反作用力，减轻高处的人感受到的晃动。",
+        "facts": [
+          {
+            "label": "质量块",
+            "value": "约1000吨"
+          },
+          {
+            "label": "装置类型",
+            "value": "被动式调谐质量阻尼器"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "摆接过来的能量往哪儿去",
+        "body": "重物一旦荡开，自己也要往复运动。上海中心在摆上配了电涡流阻尼系统。导体与磁场发生相对运动，导体内部就会出现环流，由此产生的阻力妨碍两者继续相对运动。摆每走一趟，都有一部分机械能变成热。",
+        "facts": [
+          {
+            "label": "阻尼原理",
+            "value": "电涡流"
+          },
+          {
+            "label": "作用对象",
+            "value": "相对运动"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "楼顶还得给它留出空地",
+        "body": "七十厘米量的是摆从中心向一侧走过的距离。设计给它留出的单边极限是两米，接近极限时还有限位保护，避免重物撞到周围构件。今天再看这套设备的照片，质量块旁边那圈空当，也是它工作时要用到的空间。",
+        "facts": [
+          {
+            "label": "单边极限",
+            "value": "2米"
+          },
+          {
+            "label": "保护措施",
+            "value": "限位装置"
+          }
+        ]
+      }
+    ]
+  }
+}
