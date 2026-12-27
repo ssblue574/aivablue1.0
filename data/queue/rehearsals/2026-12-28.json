@@ -6,20 +6,20 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 13,
-      "passed": 11
+      "eligible": 14,
+      "passed": 13
     },
     "startup": {
-      "eligible": 12,
-      "passed": 12
+      "eligible": 14,
+      "passed": 13
     },
     "flash": {
       "eligible": 0,
       "passed": 0
     },
     "classic": {
-      "eligible": 16,
-      "passed": 15
+      "eligible": 17,
+      "passed": 16
     }
   },
   "hashes": {
@@ -49,18 +49,22 @@
     "startup-neptune-dnv-hull-efficiency-20261211": "a77a73b43e913e91550ba2ea7a1c0c172709c3d8ebd6c8695a9fefff19ec2d29",
     "classic-guangji-pontoons-2007": "ed1c51f5addbd0499130a5d02d216b7b818306fe18a079fe65600aaa990d9691",
     "intel-qena-sleeper-supply-20261226": "dda92ca7a6d775845434a31b5c81d2c1cf8c268a513ebef470e32108a8890c7c",
+    "startup-oval-adapt-nyc-trial-20261203": "977f31ec45c8feeeeb63c89e8c2e6848a07a4899d9920371aa021ae1aec95877",
+    "classic-lanzhou-truss-1909": "2c91108dd5f910313e1ee9ff87662e234c8680532570369af514896edbb2bfcf",
+    "intel-sungei-bedok-interchange-20261226": "1647eab5885b51037ee81317eeb581cc5c2e5ca82bd381c12a6544a409eaa931",
     "startup-quantumart-megazone-korea-20261218": "a83307a1be7b6a5d055ec2aa3523e74e0d9e8492cb05688599a6d0ef74709550",
     "classic-lee-stocking-frame-1589": "c629897f0632d0b9c64f1139a1422299e3e5b808b720434b5c9e5a5561d334ff",
-    "intel-sungei-bedok-interchange-20261226": "1647eab5885b51037ee81317eeb581cc5c2e5ca82bd381c12a6544a409eaa931",
+    "intel-taihang-xiyu-20261226": "46538f70d99c0a79a89c03680a62025814447fa376c176e0c0b5221723dcb1a0",
     "startup-romodynamics-rp1-actuator-supply-20261217": "6c27c2a5f736c3d4672329788264df62da93eb839f337fb21b8b61404ab180ba",
     "classic-lumiere-claw-18951228": "96eddfe816fd2b86f803a0bbdc98dbb60f6599cebbec67a2a1d156d7eabb29e5",
-    "intel-taihang-xiyu-20261226": "46538f70d99c0a79a89c03680a62025814447fa376c176e0c0b5221723dcb1a0",
-    "startup-tensor-robocar-haiphong-sop-20261128": "32e8b10ea9ddda1ee96e97bd4b0a1831e13e06e9cf9456d51b2c19fb24c10c30",
+    "intel-xuwei-unit-two-20261227": "b0ccd553fc047137427762cde0cc150003b63344a40fbc2c1a54affcca13d93a",
+    "startup-sandbase-cloud-sandbox-seed-20261211": "616453c2edba106db87dc28d893027a56b0279355d683e7cc575c00905156c3d",
     "classic-pamban-rolling-lift-19140224": "d8b8cb079c8b95e7ea1523423f079a441f9410988259ee247f97a623caf9bbc8",
     "intel-yaogan56-area-sampling-20261226": "4b164b35cfe16107228fe4b17481916b3937248b1c4c6a3e9eba8335f5184346",
-    "startup-xpertinc-owl-umeda-paid-pilot-20261210": "7d19d0aea9da4c8a8f96ba241641f04c8d9384fc00615fcfb1495e64594c2da5",
+    "startup-tensor-robocar-haiphong-sop-20261128": "32e8b10ea9ddda1ee96e97bd4b0a1831e13e06e9cf9456d51b2c19fb24c10c30",
     "classic-pantheon-foucault-sand-1851": "23356f2c17ab2a0da8994c926d11e60e13f6e66ef0ee10c405a446c58b301717",
     "intel-yulin-cenxi-20261226": "037913a4524d0bbd264e18f3e15b843239560d47ae431f95895eb8d57b00e37e",
+    "startup-xpertinc-owl-umeda-paid-pilot-20261210": "7d19d0aea9da4c8a8f96ba241641f04c8d9384fc00615fcfb1495e64594c2da5",
     "classic-seattle-suspended-deck-20170914": "f5fdab8137b304e6280ac569f5f620753c7485229e13ac63bc6b03f9a3a463bf",
     "classic-songji-three-rod-pump-19590926": "8a87281444b0df0f5535a9628921ce2d5c9d21642dee918c61cddcb7eea044ee",
     "classic-toyoda-shuttle-g-1924": "0ae8c893d8b357e75427bbf90a29befca55c4012bf8322365010879fe936537e"
@@ -81,11 +85,11 @@
       "reason": "classic-emerson-diaphragm-1931 A 来源只有 0 条可读（需 1 条）；不合格：https://www.si.edu/object/nmah_728031 → blocked（来源访问受限）；https://www.woodlibrarymuseum.org/museum/iron-lung-2/ → blocked（来源访问受限）"
     },
     {
-      "id": "intel-ling33-document-20261226",
-      "channel": "intel",
-      "file": "2026-12-28-intel-ling33-document-20261226.json",
+      "id": "startup-sandbase-cloud-sandbox-seed-20261211",
+      "channel": "startup",
+      "file": "2026-12-28-startup-sandbase-cloud-sandbox-seed-20261211.json",
       "passed": false,
-      "reason": "intel-ling33-document-20261226 A 来源只有 1 条可读（需 2 条）；不合格：https://huggingface.co/inclusionAI/Ling-3.3-flash → too-short；https://www.bjnews.com.cn/detail/1798260168129048.html → timeout（The operation was aborted）"
+      "reason": "startup-sandbase-cloud-sandbox-seed-20261211 A 来源只有 1 条可读（需 2 条）；不合格：https://pitchbook.com/profiles/company/1677970-09 → blocked（来源访问受限）；https://www.startupresearcher.com/news/sandbase-raises-several-million-us-dollars-in-seed-funding → blocked（来源访问受限）；https://www.sandbase.ai/ → too-short"
     }
   ],
   "skipped": [],
@@ -104,6 +108,7 @@
     "intel-kavach-year-review-20261226",
     "startup-inspatio-r2s2r-workcell-20261214",
     "classic-fushouling-platform-1969",
+    "intel-ling33-document-20261226",
     "startup-lab-of-future-andheri-centre-20261212",
     "classic-gezhouba-lock-two-19810627",
     "intel-liuying-recovery-20261227",
@@ -113,23 +118,26 @@
     "startup-neptune-dnv-hull-efficiency-20261211",
     "classic-guangji-pontoons-2007",
     "intel-qena-sleeper-supply-20261226",
+    "startup-oval-adapt-nyc-trial-20261203",
+    "classic-lanzhou-truss-1909",
+    "intel-sungei-bedok-interchange-20261226",
     "startup-quantumart-megazone-korea-20261218",
     "classic-lee-stocking-frame-1589",
-    "intel-sungei-bedok-interchange-20261226",
+    "intel-taihang-xiyu-20261226",
     "startup-romodynamics-rp1-actuator-supply-20261217",
     "classic-lumiere-claw-18951228",
-    "intel-taihang-xiyu-20261226",
-    "startup-tensor-robocar-haiphong-sop-20261128",
+    "intel-xuwei-unit-two-20261227",
     "classic-pamban-rolling-lift-19140224",
     "intel-yaogan56-area-sampling-20261226",
-    "startup-xpertinc-owl-umeda-paid-pilot-20261210",
+    "startup-tensor-robocar-haiphong-sop-20261128",
     "classic-pantheon-foucault-sand-1851",
     "intel-yulin-cenxi-20261226",
+    "startup-xpertinc-owl-umeda-paid-pilot-20261210",
     "classic-seattle-suspended-deck-20170914",
     "classic-songji-three-rod-pump-19590926",
     "classic-toyoda-shuttle-g-1924"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-27T12:57:11.321Z",
-  "run": "52111217319"
+  "checkedAt": "2026-12-27T15:26:41.247Z",
+  "run": "52129329726"
 }
