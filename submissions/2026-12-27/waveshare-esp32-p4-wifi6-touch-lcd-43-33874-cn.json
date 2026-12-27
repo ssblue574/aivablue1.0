@@ -1,0 +1,168 @@
+{
+  "id": "waveshare-esp32-p4-wifi6-touch-lcd-43-33874-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-P4-WIFI6-Touch-LCD-4.3",
+  "price": {
+    "value": 196.95,
+    "currency": "CNY",
+    "type": "微雪中国商城单件含普票在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-4.3.htm",
+  "chinaPrice": {
+    "value": 196.95,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-27"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-4.3.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm?sku=33874"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-P4-WIFI6-Touch-LCD-4.3.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-P4-WIFI6-Touch-LCD-4.3/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-4.3/e5cc421f3b40a4a6a35ee1cb773d6a6ea4a22532/README_ZH.md",
+    "https://github.com/fpt/esp32-p4-tts/commit/3148f96a7f162644d8e03a8c8c2072ba39d9cc11",
+    "https://github.com/fpt/esp32-p4-tts/tree/3148f96a7f162644d8e03a8c8c2072ba39d9cc11",
+    "https://raw.githubusercontent.com/fpt/esp32-p4-tts/3148f96a7f162644d8e03a8c8c2072ba39d9cc11/README.md",
+    "https://github.com/fpt/esp32-p4-tts/releases/tag/v0.2.0",
+    "https://raw.githubusercontent.com/fpt/esp32-p4-tts/v0.2.0/README.md",
+    "https://raw.githubusercontent.com/fpt/esp32-p4-tts/v0.2.0/components/p4_tts/README.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm?sku=33874"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-4.3/e5cc421f3b40a4a6a35ee1cb773d6a6ea4a22532/docs/images/esp32-p4-wifi6-touch-lcd-4.3.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-4.3/e5cc421f3b40a4a6a35ee1cb773d6a6ea4a22532/LICENSE",
+  "imageCredit": "微雪电子 Waveshare，ESP32-P4-WIFI6-Touch-LCD-4.3 原厂文档开发板图，Apache License 2.0，缩放用作封面。图中为原厂展示画面。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/fpt/esp32-p4-tts/v0.2.0/README.md",
+  "name": "微雪 ESP32-P4-WIFI6-Touch-LCD-4.3 开发板（基础版）",
+  "title": "断网也能读出英文提示，微雪 P4 小屏怎样在本地合成语音？",
+  "gist": "社区开发者 fpt 把英语和日语语音模型搬上微雪 4.3 英寸开发板。模型预先写入后，应用只需交给芯片一段文字，就能从扬声器听到提示。两种语言需要分别构建。",
+  "category": "智能硬件 · 离线语音合成",
+  "source": "微雪电子中国商城、原厂开发板文档及 fpt 的 p4_tts 发行记录与同版实测",
+  "occurredAt": "2026-12-25",
+  "occurredAtBasis": "北京时间 12 月 25 日，社区作者 fpt 在提交 3148f96 中交付英语本地合成引擎、模型写入工具和串口应用，记录微雪 ESP32-P4-WIFI6-Touch-LCD-4.3 实测。12 月 26 日的 v0.2.0 给出了同板英日语测试和安装说明，新增四种音素输入语言。日期按英语应用首次交付计。",
+  "smartFeature": "开发板读取应用传来的文字，在本地执行读音转换和神经网络推理，生成音频交给扬声器播放，断网时也能朗读临时变化的提示。",
+  "risk": "模型另有使用条件，英语音频须保留水印。写入前要备份原程序，核对芯片修订版和分区。",
+  "gap": "作者只在 v3.2 芯片上实测，未提供普通话模型和多任务环境下的持续播放保证。商城未注明每批芯片的修订号。",
+  "features": [
+    "在开发板上将英语或日语文字合成为语音",
+    "按所选语言写入模型，运行时无需联网或调用密钥",
+    "输出 24 kHz 音频，配合随板扬声器播放动态提示"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "33874"
+    },
+    {
+      "label": "屏幕",
+      "value": "4.3 英寸 IPS，480 × 800 像素"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-P4"
+    },
+    {
+      "label": "存储",
+      "value": "32 MB Flash，32 MB PSRAM"
+    },
+    {
+      "label": "触控",
+      "value": "GT911，I²C 接口"
+    },
+    {
+      "label": "音频",
+      "value": "ES8311 与 ES7210"
+    },
+    {
+      "label": "基础版附件",
+      "value": "8 Ω 2 W 扬声器"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 离线语音合成",
+    "opening": "自助取号机每天要念出不同的号码，展柜也会临时更换讲解词。如果设备只存了一批录音，改一句就得重新录制。社区作者 fpt 为微雪的一块触摸屏开发板提供了另一种办法，让板子直接把文字读出来。",
+    "chapters": [
+      {
+        "kicker": "路径",
+        "title": "文字送到板上，声音从哪里来",
+        "body": "在程序里生成一句英文提示，把文本交给语音组件，板上的读音转换程序先处理拼写，再由约七百万参数的英语语音模型生成音频。示例通过开发板的音频电路驱动扬声器，运行时不需要把这句话上传给云端。这样，开发者可以把随时变化的房间号、排队顺序写进句子里。要注意输入从文字开始，想让设备听懂人说的话，还要另外接入语音识别。",
+        "facts": [
+          {
+            "label": "输入格式",
+            "value": "UTF-8 文本"
+          },
+          {
+            "label": "输出格式",
+            "value": "24 kHz PCM 音频"
+          }
+        ]
+      },
+      {
+        "kicker": "实测",
+        "title": "合成得快，听到第一声还要等多久",
+        "body": "作者在十二月二十五日用七段英语和九段日语做了测试。在没有其他任务争抢资源的情况下，计入文本处理后，英语的生成速度为正常播放速度的 1.27 倍，日语为 1.41 倍。但日语按短语处理，第一段声音要等零点九至二点四秒才出来。对于按下按钮就希望听到回音的设备，可以先让屏幕显示按键已生效，再等语音响起。若同时刷新画面或连接无线网络，还要重新测量等待时间。",
+        "facts": [
+          {
+            "label": "英语首段音频",
+            "value": "0.15 至 0.75 秒"
+          },
+          {
+            "label": "测试芯片",
+            "value": "ESP32-P4 v3.2，400 MHz"
+          }
+        ]
+      },
+      {
+        "kicker": "语言",
+        "title": "能读文字和只能接收音素有何区别",
+        "body": "这次核对的社区版一次只构建一种语言，也只处理一个请求。选择英语或日语时，应用可以直接送入普通文字。十二月二十六日发布的版本还提供德语、西班牙语、法语和意大利语声音，但需要上层程序先把词句转换为标注读音的音素。准备做中文导览的团队要留意，这份发行说明没有列出普通话支持。用于收费项目之前还要核对模型的商业使用条件，并保留英语语音的音频水印。",
+        "facts": [
+          {
+            "label": "核对版本",
+            "value": "p4_tts v0.2.0"
+          },
+          {
+            "label": "模型占用闪存",
+            "value": "英语 11.6 MB，日语 15.7 MB"
+          }
+        ]
+      },
+      {
+        "kicker": "安装",
+        "title": "先核对芯片，再决定是否买板",
+        "body": "微雪中国商城基础版单件含普票价为 196.95 元，页面可下单，发货时间以订单为准。国际商城同货号标价 34.99 美元。基础套装随附扬声器，不需要选带摄像头的版本。复现示例要先准备 ESP-IDF 6.0.3 和 uv，通过串口将模型和程序分别写入。模型首次下载需要联网，之后可断网运行。作者没有在较早的芯片上验证同样的表现，买前宜向销售渠道确认修订号。硬件售后找商家，语音组件由社区维护。",
+        "facts": [
+          {
+            "label": "基础版货号",
+            "value": "33874"
+          },
+          {
+            "label": "随附扬声器",
+            "value": "8 Ω、2 W，GH1.25 双针接口"
+          }
+        ]
+      }
+    ]
+  }
+}
