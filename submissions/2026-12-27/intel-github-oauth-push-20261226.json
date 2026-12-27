@@ -1,0 +1,23 @@
+{
+  "id": "intel-github-oauth-push-20261226",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-26",
+  "source": "GitHub 更新日志",
+  "sourceUrl": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+  "verifiedSources": [
+    "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+    "https://windowsforum.com/news/github-adds-six-secret-scanning-patterns-default-push-protection-for-anthropic-oauth.458605/",
+    "https://docs.baseten.co/organization/api-keys"
+  ],
+  "title": "GitHub 新增六类凭据检测，三类 Anthropic 凭据进入默认推送拦截范围",
+  "lead": "GitHub 在已启用推送保护的仓库中扩大了默认拦截范围。公开仓库里发现的 Baseten 密钥另有一条处理路径，平台会通知密钥签发方。",
+  "content": "12月26日，GitHub 公布了代码仓库凭据扫描规则的调整。开发者把本地代码推到远端时，如果提交中夹带了 Anthropic 的 OAuth 访问令牌、刷新令牌或客户端密钥，已经开启推送保护的仓库会按新默认规则拦截这次推送。这里有个容易漏读的前提，公告调整了保护功能开启后检查的内容，并未宣布替所有仓库打开这项功能。\n\n同一份更新还增加了对另外三类凭据的检测，分别涉及模型部署平台 Baseten 的接口密钥、监控服务 LogicMonitor 的用户同步令牌，以及支付企业 Stone Pagamentos 的生产环境交易接口密钥。它们出现在新增扫描告警清单中。对照官方单独列出的默认拦截清单，这三类没有随本次更新一起进入默认拦截范围。\n\n以开发团队常用的模型推理服务为例，Baseten 的文档说明，接口密钥可以用于推理请求，也可以用于模型部署和管理，具体取决于分配的权限。如果扫描器在公开仓库中发现这类密钥，GitHub 会通过合作机制把情况报告给 Baseten，为撤销或更换密钥提供依据。通知发出后，原来那把密钥何时失效，还要到签发方核实。\n\n这一区别会影响团队处理告警的顺序。假设一个定时任务仍用旧密钥调用模型，仅从最新一版代码中删掉那行配置，既没有改变旧密钥的授权状态，也没有给定时任务换上新凭据。维护者需要查清哪些任务在用它，确认旧凭据已被撤销，并核实依赖它的任务能用替换后的凭据正常运行。\n\n此次更新对公开仓库免费。组织名下的私有仓库和内部仓库要使用这些能力，需要具备 GitHub Secret Protection。对把开源示例放在公开仓库、把部署脚本留在内部仓库的团队，两处的保护配置需要分别核实。GitHub 没有在这次公告中披露误报率，也没有给出从发现问题到密钥失效的平均时长。",
+  "insight": "衡量这次更新的效果，建议把推送前拦下的提交与已经公开的密钥分开统计。前者记录有多少次误提交在进入远端前被纠正，后者追踪从首次公开到旧密钥失效的时长。新增规则本身就可能推高告警数，只看总数很难判断暴露风险有没有下降。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/GitHub_Workshop_%288978326348%29.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:GitHub_Workshop_(8978326348).jpg",
+  "imageCredit": "Lisa Risager / Wikimedia Commons，2013年6月7日 GitHub 工作坊资料照，裁切转码沿用 CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+}
