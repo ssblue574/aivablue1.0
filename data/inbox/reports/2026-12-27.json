@@ -29,12 +29,12 @@
       "visible": 10,
       "pendingRelease": 0,
       "openTopics": 14,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 6,
-      "verifiedReserveGap": 4
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 2,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 5,
-      "verifiedReserveGap": 5
+      "rehearsed": 8,
+      "verifiedReserveGap": 2
     },
     "flash": {
       "label": "发布快讯",
@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 17,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 9,
       "nextDayDrafts": 9,
       "reserveGap": 1,
@@ -108,32 +108,31 @@
         "classic-seattle-suspended-deck-20170914",
         "classic-toyoda-shuttle-g-1924",
         "intel-chongqing-bess-rail-20261226",
+        "intel-cosco-tianjin-yard-20261225",
         "intel-india-solar-pumps-20261225",
         "intel-kavach-year-review-20261226",
+        "intel-moscow-sofia-desna-20261226",
+        "intel-qena-sleeper-supply-20261226",
         "intel-sungei-bedok-interchange-20261226",
         "intel-taihang-xiyu-20261226",
+        "intel-yaogan56-area-sampling-20261226",
         "intel-yulin-cenxi-20261226",
+        "startup-air-vev-suntrax-auburndale-20261208",
         "startup-aitomatic-pqpoc-block-b-20261213",
         "startup-chompshop-philly-classrooms-20261201",
         "startup-genopsys-800g-ovcs-delivery-20261216",
+        "startup-lab-of-future-andheri-centre-20261212",
         "startup-neptune-dnv-hull-efficiency-20261211",
-        "startup-quantumart-megazone-korea-20261218"
+        "startup-quantumart-megazone-korea-20261218",
+        "startup-tensor-robocar-haiphong-sop-20261128"
       ],
       "failed": [
-        "classic-emerson-diaphragm-1931"
+        "classic-emerson-diaphragm-1931",
+        "intel-b1095-tenth-landing-20261227"
       ],
-      "untested": [
-        "intel-b1095-tenth-landing-20261227",
-        "intel-cosco-tianjin-yard-20261225",
-        "intel-moscow-sofia-desna-20261226",
-        "intel-qena-sleeper-supply-20261226",
-        "intel-yaogan56-area-sampling-20261226",
-        "startup-air-vev-suntrax-auburndale-20261208",
-        "startup-lab-of-future-andheri-centre-20261212",
-        "startup-tensor-robocar-haiphong-sop-20261128"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-27T00:54:51.718Z",
+    "checkedAt": "2026-12-27T03:00:08.699Z",
     "eligibleIds": [
       "classic-bell-rock-reflectors-1811",
       "classic-bianjing-waterwheel-1092",
@@ -144,7 +143,6 @@
       "classic-lumiere-claw-18951228",
       "classic-seattle-suspended-deck-20170914",
       "classic-toyoda-shuttle-g-1924",
-      "intel-b1095-tenth-landing-20261227",
       "intel-chongqing-bess-rail-20261226",
       "intel-cosco-tianjin-yard-20261225",
       "intel-india-solar-pumps-20261225",
@@ -176,8 +174,8 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 3,
+    "needed": 7,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -185,8 +183,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 40,
-  "totalAdmitted": 29,
+  "uniqueAdmitted": 41,
+  "totalAdmitted": 30,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +207,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 17,
+      "admitted": 18,
       "waiting": 0,
       "reference": 10
     }
@@ -477,23 +475,24 @@
         ]
       },
       "next": {
-        "total": 6,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 3,
+          "CN": 5,
           "IN": 2,
+          "EG": 1,
           "SG": 1
         },
         "exposed": {
-          "CN": 3,
+          "CN": 5,
           "IN": 2,
+          "EG": 1,
           "SG": 1
         },
         "concentrated": [
-          "CN",
-          "IN"
+          "CN"
         ],
         "topSources": [
           [
@@ -510,6 +509,10 @@
           ],
           [
             "lta.gov.sg",
+            1
+          ],
+          [
+            "max.ru",
             1
           ]
         ]
@@ -658,26 +661,37 @@
         ]
       },
       "next": {
-        "total": 5,
+        "total": 8,
         "subjects": {
-          "US": 2,
+          "IL": 2,
+          "US": 3,
           "TW": 1,
-          "SG": 1,
-          "IL": 1
+          "AE": 1,
+          "SG": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
         "exposed": {
-          "US": 2,
+          "IL": 2,
+          "US": 3,
           "TW": 1,
-          "SG": 1,
-          "IL": 1
+          "AE": 1,
+          "SG": 1
         },
         "concentrated": [
+          "IL",
           "US"
         ],
         "topSources": [
+          [
+            "prnewswire.com",
+            2
+          ],
+          [
+            "airev.aero",
+            1
+          ],
           [
             "aitomatic.com",
             1
@@ -688,14 +702,6 @@
           ],
           [
             "money.udn.com",
-            1
-          ],
-          [
-            "prnewswire.com",
-            1
-          ],
-          [
-            "thefundsdp.org",
             1
           ]
         ]
@@ -744,6 +750,7 @@
     "classic-fitzroy-doorway-1923",
     "classic-gunma-cocoon-1872",
     "classic-haloid-powder-1959",
+    "classic-huinanzhuang-flow-20141227",
     "classic-jiande-roof-19600422",
     "classic-le-creusot-gravity-hammer-1876",
     "classic-potomac-terminal-18841206",
@@ -819,6 +826,7 @@
     "waveshare-esp32-s3-touch-amoled-18-29957-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-huinanzhuang-flow-20141227",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
     "waveshare-esp32-s3-touch-lcd-154-33869-cn"
   ],

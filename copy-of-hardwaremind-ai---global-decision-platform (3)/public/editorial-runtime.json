@@ -1,6 +1,95 @@
 {
   "cards": [
     {
+      "id": "classic-huinanzhuang-flow-20141227",
+      "name": "江水能一路自流到北京，为什么还要在进城前加压？",
+      "gist": "从惠南庄泵站到大宁调压池，五十多公里管道连接着长距离调水与城市用水的两种节奏。",
+      "source": "北京市水务局、中国新闻网英文网与北京市政府新闻办",
+      "sourceUrl": "https://swj.beijing.gov.cn/swdt/swyw/202411/t20241121_3947155.html",
+      "occurredAt": "2014-12-27",
+      "image": "/images/cards/classic-huinanzhuang-flow-20141227.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "城市供水工程",
+      "state": null,
+      "risk": "自流条件与高峰期输水能力需分开理解，地下环路闭合晚于首次进京。",
+      "gap": "日期取中线江水进京日。照片展示中线河南焦作段明渠，非北京泵站。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/20230331_Central_Line_of_South%E2%80%93North_Water_Transfer_in_Jiaozuo.jpg",
+      "imageCredit": "Windmemories 摄，南水北调中线焦作段，Wikimedia Commons，CC BY-SA 4.0",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:20230331_Central_Line_of_South%E2%80%93North_Water_Transfer_in_Jiaozuo.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "中国 · 南水北调中线北京段",
+        "opening": "拧开水龙头，家里最容易察觉的是水流够不够大。放到一座城市，水能沿着坡度流到城边，还得在大家都要用水时，及时把足够多的水送到各座水厂。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "十五天走到团城湖",
+            "body": "2014年12月12日，河南南阳陶岔渠首开闸。丹江口水库的水沿着中线总干渠向北，途中经过图中的焦作段。十五天后，也就是12月27日，江水到达北京团城湖调节池。沿线地势提供了让水自流进京的高差，可到了北京，输水工程还得应付另一道考题。",
+            "facts": [
+              {
+                "label": "渠首开闸",
+                "value": "2014年12月12日"
+              },
+              {
+                "label": "江水进京",
+                "value": "2014年12月27日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "到了城边再推一把",
+            "body": "北京段的第一站叫惠南庄。这里的泵站给来水加压，接下来是长达56.4公里的预应力钢筒混凝土管道。水沿管壁流动会损失能量，要在同一根管子里送得更快，沿途的损失还会增加。泵站补上这部分动力，是为了在用水量大的时候也能把水及时送到大宁调压池。",
+            "facts": [
+              {
+                "label": "加压地点",
+                "value": "惠南庄泵站"
+              },
+              {
+                "label": "加压后管段",
+                "value": "56.4公里"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "水面下藏着五道分水闸",
+            "body": "到了房山大宁村，地下管道送来的水从水面下方进入调压池。池下设有五孔闸门，把来水分往主城区、大兴和城市副中心等方向。管理人员在2024年的采访中提到，夏季高峰一天曾送出约420万立方米，入冬后每天约200万立方米。闸门面对的流量，两个季节能差出一倍多。",
+            "facts": [
+              {
+                "label": "分水设施",
+                "value": "五孔闸门"
+              },
+              {
+                "label": "夏季峰值记录",
+                "value": "约420万立方米一天"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "给水厂再留一条来路",
+            "body": "最初，团城湖到第九水厂有一段水还得走露天明渠，容易受季节和天气影响。2023年6月9日，这一段的二期工程建成，北京约107公里的地下输水环路才全部接通。环路另一头连着密云水库的输水干线，南来水源需要暂停时，沿线水厂还能改从本地水库接水。",
+            "facts": [
+              {
+                "label": "地下环路闭合",
+                "value": "2023年6月9日"
+              },
+              {
+                "label": "备用水源",
+                "value": "密云水库"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-27"
+    },
+    {
       "id": "waveshare-esp32-s3-touch-lcd-154-33869-cn",
       "name": "微雪 ESP32-S3-Touch-LCD-1.54 开发板（触控带锂电池版）",
       "gist": "社区开发者 zjchenxk 为微雪 1.54 英寸触控板发布了赛博鱼缸固件。小屏能感知倾斜、区分轻点和投喂，还会用最饿那条鱼的状态提醒主人。",
@@ -53739,6 +53828,95 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-huinanzhuang-flow-20141227",
+      "name": "江水能一路自流到北京，为什么还要在进城前加压？",
+      "gist": "从惠南庄泵站到大宁调压池，五十多公里管道连接着长距离调水与城市用水的两种节奏。",
+      "source": "北京市水务局、中国新闻网英文网与北京市政府新闻办",
+      "sourceUrl": "https://swj.beijing.gov.cn/swdt/swyw/202411/t20241121_3947155.html",
+      "occurredAt": "2014-12-27",
+      "image": "/images/cards/classic-huinanzhuang-flow-20141227.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "城市供水工程",
+      "state": null,
+      "risk": "自流条件与高峰期输水能力需分开理解，地下环路闭合晚于首次进京。",
+      "gap": "日期取中线江水进京日。照片展示中线河南焦作段明渠，非北京泵站。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/20230331_Central_Line_of_South%E2%80%93North_Water_Transfer_in_Jiaozuo.jpg",
+      "imageCredit": "Windmemories 摄，南水北调中线焦作段，Wikimedia Commons，CC BY-SA 4.0",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:20230331_Central_Line_of_South%E2%80%93North_Water_Transfer_in_Jiaozuo.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "中国 · 南水北调中线北京段",
+        "opening": "拧开水龙头，家里最容易察觉的是水流够不够大。放到一座城市，水能沿着坡度流到城边，还得在大家都要用水时，及时把足够多的水送到各座水厂。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "十五天走到团城湖",
+            "body": "2014年12月12日，河南南阳陶岔渠首开闸。丹江口水库的水沿着中线总干渠向北，途中经过图中的焦作段。十五天后，也就是12月27日，江水到达北京团城湖调节池。沿线地势提供了让水自流进京的高差，可到了北京，输水工程还得应付另一道考题。",
+            "facts": [
+              {
+                "label": "渠首开闸",
+                "value": "2014年12月12日"
+              },
+              {
+                "label": "江水进京",
+                "value": "2014年12月27日"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "到了城边再推一把",
+            "body": "北京段的第一站叫惠南庄。这里的泵站给来水加压，接下来是长达56.4公里的预应力钢筒混凝土管道。水沿管壁流动会损失能量，要在同一根管子里送得更快，沿途的损失还会增加。泵站补上这部分动力，是为了在用水量大的时候也能把水及时送到大宁调压池。",
+            "facts": [
+              {
+                "label": "加压地点",
+                "value": "惠南庄泵站"
+              },
+              {
+                "label": "加压后管段",
+                "value": "56.4公里"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "水面下藏着五道分水闸",
+            "body": "到了房山大宁村，地下管道送来的水从水面下方进入调压池。池下设有五孔闸门，把来水分往主城区、大兴和城市副中心等方向。管理人员在2024年的采访中提到，夏季高峰一天曾送出约420万立方米，入冬后每天约200万立方米。闸门面对的流量，两个季节能差出一倍多。",
+            "facts": [
+              {
+                "label": "分水设施",
+                "value": "五孔闸门"
+              },
+              {
+                "label": "夏季峰值记录",
+                "value": "约420万立方米一天"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "给水厂再留一条来路",
+            "body": "最初，团城湖到第九水厂有一段水还得走露天明渠，容易受季节和天气影响。2023年6月9日，这一段的二期工程建成，北京约107公里的地下输水环路才全部接通。环路另一头连着密云水库的输水干线，南来水源需要暂停时，沿线水厂还能改从本地水库接水。",
+            "facts": [
+              {
+                "label": "地下环路闭合",
+                "value": "2023年6月9日"
+              },
+              {
+                "label": "备用水源",
+                "value": "密云水库"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-27"
+    },
     {
       "id": "classic-beagle-earnshaw-509-18311227",
       "name": "小猎犬号出海，为什么要带二十二台航海钟？",
