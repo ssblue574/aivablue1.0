@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 10,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 14,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -50,8 +50,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 8,
-      "verifiedReserveGap": 2
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
@@ -124,10 +124,12 @@
         "startup-aitomatic-pqpoc-block-b-20261213",
         "startup-chompshop-philly-classrooms-20261201",
         "startup-genopsys-800g-ovcs-delivery-20261216",
+        "startup-inspatio-r2s2r-workcell-20261214",
         "startup-lab-of-future-andheri-centre-20261212",
         "startup-neptune-dnv-hull-efficiency-20261211",
         "startup-quantumart-megazone-korea-20261218",
-        "startup-tensor-robocar-haiphong-sop-20261128"
+        "startup-tensor-robocar-haiphong-sop-20261128",
+        "startup-xpertinc-owl-umeda-paid-pilot-20261210"
       ],
       "failed": [
         "classic-emerson-diaphragm-1931",
@@ -135,12 +137,10 @@
       ],
       "untested": [
         "classic-casio-dw5000c-core-1983",
-        "classic-guangji-pontoons-2007",
-        "startup-inspatio-r2s2r-workcell-20261214",
-        "startup-xpertinc-owl-umeda-paid-pilot-20261210"
+        "classic-guangji-pontoons-2007"
       ]
     },
-    "checkedAt": "2026-12-27T04:53:46.911Z",
+    "checkedAt": "2026-12-27T07:31:18.938Z",
     "eligibleIds": [
       "classic-bell-rock-reflectors-1811",
       "classic-bianjing-waterwheel-1092",
@@ -189,7 +189,7 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 14,
+    "pending": 15,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -198,8 +198,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 52,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 53,
+  "totalAdmitted": 40,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -217,7 +217,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 13,
+      "admitted": 14,
       "waiting": 0,
       "reference": 10
     },
@@ -388,19 +388,19 @@
     },
     "intel": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 4,
           "IN": 3,
-          "CN": 3,
           "NL": 1,
           "KR": 1
         },
         "exposed": {
+          "CN": 4,
           "IN": 3,
-          "CN": 3,
           "NL": 1,
           "KR": 1
         },
@@ -432,13 +432,13 @@
         ]
       },
       "lastSevenDays": {
-        "total": 111,
+        "total": 112,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 18,
           "IN": 6,
-          "CN": 17,
           "NL": 1,
           "KR": 5,
           "BR": 4,
@@ -454,8 +454,8 @@
           "ES": 1
         },
         "exposed": {
+          "CN": 18,
           "IN": 6,
-          "CN": 17,
           "NL": 1,
           "KR": 5,
           "BR": 4,
@@ -685,13 +685,15 @@
         ]
       },
       "next": {
-        "total": 8,
+        "total": 10,
         "subjects": {
           "IL": 2,
           "US": 3,
           "TW": 1,
+          "CN": 1,
           "AE": 1,
-          "SG": 1
+          "SG": 1,
+          "KR": 1
         },
         "subjectUnknown": 0,
         "markets": {},
@@ -700,17 +702,18 @@
           "IL": 2,
           "US": 3,
           "TW": 1,
+          "CN": 1,
           "AE": 1,
-          "SG": 1
+          "SG": 1,
+          "KR": 1
         },
         "concentrated": [
-          "IL",
           "US"
         ],
         "topSources": [
           [
             "prnewswire.com",
-            2
+            3
           ],
           [
             "airev.aero",
@@ -798,6 +801,7 @@
     "intel-isro-uprighting-20261224",
     "intel-jiangsu-spot-power-20261224",
     "intel-korea-rail-safety-20261224",
+    "intel-liaoyuan-methanol-20261226",
     "intel-rust-1101-function-optimization-20261224",
     "intel-sensenova-gguf-20261224",
     "intel-tianjin-g2-charging-20261225",
@@ -869,6 +873,7 @@
     "flash-wheelwindow-upload-replay-20261227",
     "intel-gandhinagar-png-villages-20261226",
     "intel-hynix-eight-high-hbm4e-20261227",
+    "intel-liaoyuan-methanol-20261226",
     "intel-tongyu-salt-heater-20261226",
     "startup-bvio-violoop-seed-20261215",
     "startup-deeplumen-mongkok-tea-pilot-20261210",
