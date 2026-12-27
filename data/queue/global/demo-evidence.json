@@ -1,11 +1,11 @@
 {
   "day": "2026-12-28",
-  "searched": 53,
-  "examined": 21,
-  "apiCalls": 16,
-  "readme": 20,
+  "searched": 0,
+  "examined": 0,
+  "apiCalls": 2,
+  "readme": 0,
   "refused": 0,
-  "status": "ok",
+  "status": "unavailable",
   "candidates": [
     {
       "project": "Huang-Yuchi/LabPilot",
@@ -1902,19 +1902,17 @@
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"scripted\" \"tour\" in:readme",
-      "returned": 36,
-      "eligible": 31
+      "date": "pushed",
+      "term": "\"デモ動画\" in:readme",
+      "unavailable": true
     },
     {
       "date": "created",
-      "term": "\"self-contained demo\" in:readme",
-      "returned": 17,
-      "eligible": 17
+      "term": "\"デモ\" \"ダウンロード\" in:readme",
+      "unavailable": true
     }
   ],
-  "releases": 6,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
