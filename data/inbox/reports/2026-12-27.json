@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 10,
       "openTopics": 0,
-      "nextDayDrafts": 8,
-      "reserveGap": 2,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 6,
+      "verifiedReserveGap": 4
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 5,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "flash": {
       "label": "发布快讯",
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 17,
       "openTopics": 0,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     }
   },
   "priority": [
@@ -97,22 +97,17 @@
   "inventory": {
     "day": "2026-12-28",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-bell-rock-reflectors-1811",
         "classic-bianjing-waterwheel-1092",
         "classic-chongqing-twin-ropes-19871024",
-        "classic-emerson-diaphragm-1931",
         "classic-fushouling-platform-1969",
         "classic-gezhouba-lock-two-19810627",
         "classic-lee-stocking-frame-1589",
         "classic-lumiere-claw-18951228",
         "classic-seattle-suspended-deck-20170914",
         "classic-toyoda-shuttle-g-1924",
-        "intel-b1095-tenth-landing-20261227",
         "intel-chongqing-bess-rail-20261226",
-        "intel-cosco-tianjin-yard-20261225",
         "intel-india-solar-pumps-20261225",
         "intel-kavach-year-review-20261226",
         "intel-sungei-bedok-interchange-20261226",
@@ -123,14 +118,21 @@
         "startup-genopsys-800g-ovcs-delivery-20261216",
         "startup-neptune-dnv-hull-efficiency-20261211",
         "startup-quantumart-megazone-korea-20261218"
+      ],
+      "failed": [
+        "classic-emerson-diaphragm-1931"
+      ],
+      "untested": [
+        "intel-b1095-tenth-landing-20261227",
+        "intel-cosco-tianjin-yard-20261225",
+        "intel-moscow-sofia-desna-20261226"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-27T00:54:51.718Z",
     "eligibleIds": [
       "classic-bell-rock-reflectors-1811",
       "classic-bianjing-waterwheel-1092",
       "classic-chongqing-twin-ropes-19871024",
-      "classic-emerson-diaphragm-1931",
       "classic-fushouling-platform-1969",
       "classic-gezhouba-lock-two-19810627",
       "classic-lee-stocking-frame-1589",
@@ -142,6 +144,7 @@
       "intel-cosco-tianjin-yard-20261225",
       "intel-india-solar-pumps-20261225",
       "intel-kavach-year-review-20261226",
+      "intel-moscow-sofia-desna-20261226",
       "intel-sungei-bedok-interchange-20261226",
       "intel-taihang-xiyu-20261226",
       "intel-yulin-cenxi-20261226",
@@ -464,14 +467,42 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 6,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
+        "sources": {
+          "CN": 3,
+          "IN": 2,
+          "SG": 1
+        },
+        "exposed": {
+          "CN": 3,
+          "IN": 2,
+          "SG": 1
+        },
+        "concentrated": [
+          "CN",
+          "IN"
+        ],
+        "topSources": [
+          [
+            "kandian.sina.cn",
+            2
+          ],
+          [
+            "pib.gov.in",
+            2
+          ],
+          [
+            "jtj.sjz.gov.cn",
+            1
+          ],
+          [
+            "lta.gov.sg",
+            1
+          ]
+        ]
       }
     },
     "startup": {
@@ -617,14 +648,47 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 5,
+        "subjects": {
+          "US": 2,
+          "TW": 1,
+          "SG": 1,
+          "IL": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
+        "exposed": {
+          "US": 2,
+          "TW": 1,
+          "SG": 1,
+          "IL": 1
+        },
+        "concentrated": [
+          "US"
+        ],
+        "topSources": [
+          [
+            "aitomatic.com",
+            1
+          ],
+          [
+            "megazone.com",
+            1
+          ],
+          [
+            "money.udn.com",
+            1
+          ],
+          [
+            "prnewswire.com",
+            1
+          ],
+          [
+            "thefundsdp.org",
+            1
+          ]
+        ]
       }
     }
   },
