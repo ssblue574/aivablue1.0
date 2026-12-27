@@ -1,0 +1,29 @@
+{
+  "id": "flash-labpilot-lora-routing-20261226",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Huang-Yuchi 发布 LabPilot 2.2.0 银行客服分流与微调预算交互演示",
+  "occurredAt": "2026-12-26",
+  "source": "Huang-Yuchi（LabPilot 项目）",
+  "sourceUrl": "https://github.com/Huang-Yuchi/LabPilot/releases/tag/v2.2.0",
+  "eventSourceUrl": "https://github.com/Huang-Yuchi/LabPilot/releases/tag/v2.2.0",
+  "verifiedSources": [
+    "https://github.com/Huang-Yuchi/LabPilot/releases/tag/v2.2.0",
+    "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/README.md",
+    "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/README.zh-CN.md",
+    "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/docs/benchmarks/quality.md",
+    "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/docs/benchmarks/quality_explorer.html",
+    "https://github.com/Huang-Yuchi/LabPilot/releases/download/v2.2.0/LabPilot-2.2.0-quality.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/docs/quality.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/Huang-Yuchi/LabPilot/19a69615a9d77ff7fc17876aa61d2c326fcb8e28/LICENSE",
+  "imageCredit": "LabPilot 2.2.0 客服分流演示，随机种子 17 的验证与测试结果。Copyright (c) 2026 LabPilot contributors，MIT License。",
+  "title": "LabPilot 演示如何缩减微调预算，少做 102 次更新仍分对同样多的客服请求",
+  "lead": "12 月 26 日，Huang-Yuchi 随 LabPilot 2.2.0 发布离线交互报告。读者无需显卡，就能对照三种训练方案，看哪些配置被提前淘汰，以及这会怎样影响客服请求的分流。",
+  "content": "从发行页下载报告，用浏览器打开并切换到中文。选中 Qwen3-0.6B，把训练随机种子设为 17，再依次点选「完整网格」、Hyperband 和「逐次减半」。右侧列出各轮验证成绩，左侧显示入选模型把多少条请求分到了正确的队列。前两种方案都答对了 120 条中的 117 条。逐次减半在第 6 步就淘汰了最终表现最好的配置，少答对 13 条。\n\n项目组在一台搭载 RTX 4060 笔记本显卡的电脑上，用三个随机种子重复测试。完整网格和 Hyperband 的平均准确率均为 95%，后者把每次搜索的参数更新次数从 288 次降到 186 次，平均总耗时从 193.1 秒缩短到 140.3 秒。\n\n离线页面展示已有记录。要换成自己的业务数据重新训练，还需另备模型权重和训练环境。",
+  "insight": "三轮测试复用了同一批 120 条请求。评估自己的客服系统时，可以先挑出最容易分错的两类请求，逐条核对压缩预算前后的去向。平均准确率相同，也可能掩盖某一类工单的漏分。"
+}
