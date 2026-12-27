@@ -1,0 +1,167 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-154-33869-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-1.54",
+  "price": {
+    "value": 106.05,
+    "currency": "CNY",
+    "type": "微雪中国商城触控带锂电池版单件含普票在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.54.htm",
+  "chinaPrice": {
+    "value": 106.05,
+    "currency": "CNY",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-27"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.54.htm"
+    },
+    {
+      "name": "Waveshare 国际商城",
+      "market": "国际市场",
+      "url": "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-1.54.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-1.54/",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.54/cf676aa6351b7580c79f6d50a1a296a68e149273/README_ZH.md",
+    "https://github.com/zjchenxk/CyberAquarium/releases/tag/v1.2.3",
+    "https://raw.githubusercontent.com/zjchenxk/CyberAquarium/2d5a7681ab4d8eaf7d4df8625852af3a6232773a/README.md",
+    "https://github.com/zjchenxk/CyberAquarium/commit/a224eece68d8d7687636281b77245e54487db178",
+    "https://raw.githubusercontent.com/zjchenxk/CyberAquarium/2d5a7681ab4d8eaf7d4df8625852af3a6232773a/src/main.cpp",
+    "https://raw.githubusercontent.com/zjchenxk/CyberAquarium/2d5a7681ab4d8eaf7d4df8625852af3a6232773a/src/core/ascii_tank.cpp",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.54/cf676aa6351b7580c79f6d50a1a296a68e149273/assets/ESP32-S3-Touch-LCD-1.54-1.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-1.54/cf676aa6351b7580c79f6d50a1a296a68e149273/LICENSE",
+  "name": "微雪 ESP32-S3-Touch-LCD-1.54 开发板（触控带锂电池版）",
+  "title": "歪一歪屏幕看哪条鱼饿了，微雪小屏有了互动鱼缸",
+  "gist": "社区开发者 zjchenxk 为微雪 1.54 英寸触控板发布了赛博鱼缸固件。小屏能感知倾斜、区分轻点和投喂，还会用最饿那条鱼的状态提醒主人。",
+  "category": "智能硬件 · 桌面互动",
+  "source": "微雪电子中国商城、原厂硬件文档与 zjchenxk 的 CyberAquarium 发行页及同版源码",
+  "occurredAt": "2026-12-20",
+  "occurredAtBasis": "北京时间 12 月 18 日，社区作者 zjchenxk 提交这款微雪触控板的赛博鱼缸工程。12 月 20 日发布首个定稿版 v1.2.3，交付带触摸过滤、姿态切页、逐条饱食度查看和手机控制的 Windows 烧录包。日期取社区应用正式交付日，开发板此前已在售。",
+  "smartFeature": "六轴传感器检测倾斜，固件按基准角、回正幅度和冷却时间判断是否切页，结合触摸时长和坐标控制鱼群反应，再根据最低饱食度提示用户投喂。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/zjchenxk/CyberAquarium/2d5a7681ab4d8eaf7d4df8625852af3a6232773a/README.md",
+  "risk": "刷写会替换板上原有应用，发行包保留网络配置。交给他人使用前应清理个人设置。",
+  "gap": "未独立验证不同棱镜的触摸灵敏度和续航，商城清单未列分光棱镜。第三方固件的维护需向社区核实。",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-1.54 原厂文档开发板图，Apache License 2.0，缩放用作封面。图中为原厂展示画面。",
+  "features": [
+    "根据倾斜和回正动作切换信息页，避免一次倾斜连续翻页",
+    "识别轻点、双击和持续拖动，控制虚拟鱼群躲避、抢食或跟随",
+    "按最饿一条鱼的状态改变提示颜色，支持逐条查看饱食度"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "33869"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3R8，双核，最高 240 MHz"
+    },
+    {
+      "label": "屏幕",
+      "value": "1.54 英寸电容触控 LCD，240 × 240 像素"
+    },
+    {
+      "label": "姿态传感器",
+      "value": "QMI8658，三轴加速度计与三轴陀螺仪"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash，8 MB PSRAM"
+    },
+    {
+      "label": "音频",
+      "value": "ES8311、ES7210"
+    },
+    {
+      "label": "随附电池",
+      "value": "3.7 V，1000 mAh"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 社区桌面互动",
+    "opening": "屏幕上显示整缸的鱼平均还有六成饱，却亮起了红色提醒。想知道是哪一条没吃到，拿起小屏往右歪一下，就能翻到逐条查看的状态页。这个小细节来自社区作者 zjchenxk 为微雪触控板制作的赛博鱼缸。",
+    "chapters": [
+      {
+        "kicker": "状态",
+        "title": "数字看平均，颜色看最饿的一条",
+        "body": "一块只有一英寸多的屏幕，怎么同时交代八条鱼的状态？CyberAquarium 把两个问题分开处理。主画面顶部的百分数取全缸平均值，字的颜色却由饱食度最低的那条鱼决定。只要有一条低于四成，提示就转为琥珀色，低于百分之十五时进一步变红。翻到状态页，点下半屏左右两侧，就能逐条看品种、进度条和百分数。即使其他鱼刚抢到食物，也很容易发现落在后面的那一条。",
+        "facts": [
+          {
+            "label": "鱼缸容量",
+            "value": "最多八条鱼"
+          },
+          {
+            "label": "状态提醒",
+            "value": "按最低饱食度分三级显示"
+          }
+        ]
+      },
+      {
+        "kicker": "姿态",
+        "title": "歪着不放，为什么只翻一页",
+        "body": "开发板上的六轴传感器负责感知动作。开机后先立稳约零点四秒，固件会记下一个基准角度，桌面支架略有倾斜也能以这个姿势为起点。向右倾斜超过二十七度进入下一页，向左则返回上一页。为了避免手腕稍微一晃就连翻几页，程序要求先回到基准角附近十二度以内，还要经过九百毫秒的冷却时间。页面切换时，屏幕会弹出名称，用户也可以让板子留在支架上，直接左右滑动。",
+        "facts": [
+          {
+            "label": "感知器件",
+            "value": "QMI8658"
+          },
+          {
+            "label": "可切换内容",
+            "value": "鱼缸、状态、天气、时间、电量和网络"
+          }
+        ]
+      },
+      {
+        "kicker": "触摸",
+        "title": "指尖落在哪儿，鱼食就撒在哪儿",
+        "body": "点一下鱼可能把它吓跑，连点两下却能喂食。为了区分这两个动作，程序把单击判定往后推了三百二十毫秒，给第二次触碰留出时间。双击会在落点撒下一到三颗鱼食，按住拖动则能吸引鱼群跟着手指游。作者还为隔着棱镜操作设置了四十五毫秒的触摸确认时间，过滤短促误触。这些反应由本地规则控制，联网后才会增加自动校时和天气刷新等功能。",
+        "facts": [
+          {
+            "label": "显示风格",
+            "value": "字符画或卡通图形"
+          },
+          {
+            "label": "画面方向",
+            "value": "支持翻转并同步映射触摸坐标"
+          }
+        ]
+      },
+      {
+        "kicker": "选购",
+        "title": "先用裸屏试，再决定是否添棱镜",
+        "body": "12 月 20 日发布的社区版附有 Windows 烧录包，按住 BOOT 键连接 USB-C 数据线后，可在工具里选择串口刷写。直接看屏幕可以用正常方向，要营造悬浮效果，作者用的是三十毫米分光棱镜。微雪中国商城这款带触控和锂电池的版本单件含普票价为 106.05 元，可直接下单，发货时间以订单为准。清单列出主机、电池和绝缘片，棱镜需另备。国际商城同货号为 18.99 美元。硬件售后找购买渠道，固件安装问题则要查社区说明。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "33869，触控带锂电池版"
+          },
+          {
+            "label": "社区固件",
+            "value": "CyberAquarium v1.2.3"
+          }
+        ]
+      }
+    ]
+  }
+}
