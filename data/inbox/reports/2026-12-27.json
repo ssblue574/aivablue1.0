@@ -29,12 +29,12 @@
       "visible": 10,
       "pendingRelease": 7,
       "openTopics": 14,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
@@ -73,18 +73,18 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 24,
+      "admitted": 25,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 17,
-      "pendingRelease": 7,
-      "openTopics": 9,
+      "pendingRelease": 8,
+      "openTopics": 8,
       "nextDayDrafts": 15,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 14,
+      "rehearsed": 15,
       "verifiedReserveGap": 0
     }
   },
@@ -109,6 +109,7 @@
         "classic-lee-stocking-frame-1589",
         "classic-lumiere-claw-18951228",
         "classic-pamban-rolling-lift-19140224",
+        "classic-pantheon-foucault-sand-1851",
         "classic-seattle-suspended-deck-20170914",
         "classic-songji-three-rod-pump-19590926",
         "classic-toyoda-shuttle-g-1924",
@@ -116,7 +117,9 @@
         "intel-cosco-tianjin-yard-20261225",
         "intel-india-solar-pumps-20261225",
         "intel-kavach-year-review-20261226",
+        "intel-liuying-recovery-20261227",
         "intel-moscow-sofia-desna-20261226",
+        "intel-qena-sleeper-supply-20261226",
         "intel-sungei-bedok-interchange-20261226",
         "intel-taihang-xiyu-20261226",
         "intel-yaogan56-area-sampling-20261226",
@@ -137,16 +140,13 @@
       "failed": [
         "classic-emerson-diaphragm-1931",
         "intel-b1095-tenth-landing-20261227",
-        "intel-ling33-document-20261226",
-        "intel-qena-sleeper-supply-20261226"
+        "intel-ling33-document-20261226"
       ],
       "untested": [
-        "classic-pantheon-foucault-sand-1851",
-        "intel-liuying-recovery-20261227",
         "intel-xuwei-unit-two-20261227"
       ]
     },
-    "checkedAt": "2026-12-27T11:27:45.071Z",
+    "checkedAt": "2026-12-27T12:57:11.321Z",
     "eligibleIds": [
       "classic-bell-rock-reflectors-1811",
       "classic-bianjing-waterwheel-1092",
@@ -169,6 +169,7 @@
       "intel-kavach-year-review-20261226",
       "intel-liuying-recovery-20261227",
       "intel-moscow-sofia-desna-20261226",
+      "intel-qena-sleeper-supply-20261226",
       "intel-sungei-bedok-interchange-20261226",
       "intel-taihang-xiyu-20261226",
       "intel-xuwei-unit-two-20261227",
@@ -199,7 +200,7 @@
   "publication": {
     "nextCheck": "2026-12-27T21:00:00+08:00",
     "threshold": 10,
-    "pending": 22,
+    "pending": 23,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -208,8 +209,8 @@
     },
     "targetDay": "2026-12-27"
   },
-  "uniqueAdmitted": 60,
-  "totalAdmitted": 45,
+  "uniqueAdmitted": 61,
+  "totalAdmitted": 46,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -232,7 +233,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 24,
+      "admitted": 25,
       "waiting": 0,
       "reference": 10
     }
@@ -505,23 +506,26 @@
         ]
       },
       "next": {
-        "total": 9,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "CN": 5,
           "IN": 2,
+          "TW": 1,
+          "EG": 1,
           "SG": 1
         },
         "exposed": {
           "CN": 5,
           "IN": 2,
+          "TW": 1,
+          "EG": 1,
           "SG": 1
         },
         "concentrated": [
-          "CN",
-          "IN"
+          "CN"
         ],
         "topSources": [
           [
@@ -772,7 +776,7 @@
       "planned": 60,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -782,7 +786,7 @@
       "planned": 60,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -798,6 +802,7 @@
     "classic-beagle-earnshaw-509-18311227",
     "classic-beidou-region-passive-20121227",
     "classic-boston-shuttle-18510812",
+    "classic-cad78029a2d56ca5",
     "classic-claas-super-turn-1946",
     "classic-fitzroy-doorway-1923",
     "classic-gunma-cocoon-1872",
@@ -897,6 +902,7 @@
     "waveshare-esp32-s3-touch-amoled-18-29957-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-cad78029a2d56ca5",
     "classic-huinanzhuang-flow-20141227",
     "classic-palomar-pyrex-blank-1934",
     "classic-shanghai-tower-eddy-20190810",
