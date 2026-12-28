@@ -29,11 +29,11 @@
       "visible": 13,
       "pendingRelease": 7,
       "openTopics": 14,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -50,7 +50,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 11,
       "verifiedReserveGap": 0
     },
     "flash": {
@@ -80,11 +80,11 @@
       "visible": 19,
       "pendingRelease": 9,
       "openTopics": 9,
-      "nextDayDrafts": 17,
+      "nextDayDrafts": 18,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 14,
+      "rehearsed": 15,
       "verifiedReserveGap": 0
     }
   },
@@ -100,6 +100,7 @@
       "passed": [
         "classic-chengyang-mortise-1983",
         "classic-crompton-carriage-1779",
+        "classic-denge-strip-1930",
         "classic-guangzhou-overflow-clock-1316",
         "classic-hankow-customs-weights-19240118",
         "classic-keage-boat-cradle-1890",
@@ -114,19 +115,23 @@
         "classic-yangshupu-slow-beds-18830801",
         "intel-byd-city-navigation-20261227",
         "intel-changchun-line3-south-20261227",
+        "intel-electron-105-mahia-20261227",
         "intel-geespace-iot-72-20261227",
         "intel-gia-bay-bridge-20261227",
+        "intel-hcmc-ring3-viaduct-20261228",
         "intel-hcmc-tidal-gates-20261227",
         "intel-heliopolis-cable-20261227",
         "intel-hk-ai-forms-20261227",
         "intel-iss-spare-pump-20261227",
         "intel-qinghua-express-20261227",
         "intel-rooppur-trial-licence-20261227",
+        "intel-sanand-warning-pa-20261227",
         "startup-boodlebox-shared-context-20261207",
         "startup-entaar-dolphin-series-a-20261202",
         "startup-palats-amf-skandia-reuse-20261117",
         "startup-pettichat-pettilive-collar-20261121",
         "startup-pulmogate-seed-mdd-20261118",
+        "startup-quandela-photonic-chips-20261201",
         "startup-solvei-vastlanken-fiber-20261210",
         "startup-thomastone-vietnam-oral-pilot-20261210",
         "startup-vastnaut-one-fulfillment-20261210",
@@ -136,19 +141,15 @@
       "failed": [
         "classic-kalkabury-vixen-1876",
         "intel-abutisht-grade-separation-20261227",
-        "intel-linux75-strix-20261227",
-        "intel-sanand-warning-pa-20261227"
+        "intel-linux75-strix-20261227"
       ],
       "untested": [
-        "classic-denge-strip-1930",
         "classic-gongguan-gravity-1908",
         "classic-halifax-three-weights-1803",
-        "intel-electron-105-mahia-20261227",
-        "intel-hcmc-ring3-viaduct-20261228",
-        "startup-quandela-photonic-chips-20261201"
+        "classic-shiwan-fireholes-2001"
       ]
     },
-    "checkedAt": "2026-12-28T12:57:45.230Z",
+    "checkedAt": "2026-12-28T15:29:37.245Z",
     "eligibleIds": [
       "classic-chengyang-mortise-1983",
       "classic-crompton-carriage-1779",
@@ -163,6 +164,7 @@
       "classic-newport-trolley-19060912",
       "classic-penfold-aperture-1866",
       "classic-point-reyes-lens-1870",
+      "classic-shiwan-fireholes-2001",
       "classic-surveyor-camera-dust-1969",
       "classic-tianjin-jiefang-counterweight-1927",
       "classic-wouda-flywheels-19201007",
@@ -179,6 +181,7 @@
       "intel-iss-spare-pump-20261227",
       "intel-qinghua-express-20261227",
       "intel-rooppur-trial-licence-20261227",
+      "intel-sanand-warning-pa-20261227",
       "startup-boodlebox-shared-context-20261207",
       "startup-entaar-dolphin-series-a-20261202",
       "startup-palats-amf-skandia-reuse-20261117",
@@ -514,23 +517,27 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 13,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "CN": 1,
-          "VN": 2,
+          "VN": 3,
           "EG": 1,
-          "HK": 1
+          "HK": 1,
+          "IN": 1
         },
         "exposed": {
           "CN": 1,
-          "VN": 2,
+          "VN": 3,
           "EG": 1,
-          "HK": 1
+          "HK": 1,
+          "IN": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "VN"
+        ],
         "topSources": [
           [
             "baochinhphu.vn",
@@ -711,12 +718,13 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 11,
         "subjects": {
           "US": 1,
           "JP": 2,
           "SE": 3,
           "CN": 2,
+          "FR": 1,
           "KR": 1,
           "SG": 1
         },
@@ -730,6 +738,7 @@
           "JP": 2,
           "SE": 3,
           "CN": 2,
+          "FR": 1,
           "KR": 1,
           "SG": 1
         },
@@ -754,7 +763,7 @@
             1
           ],
           [
-            "skandiafastigheter.se",
+            "quandela.com",
             1
           ]
         ]
