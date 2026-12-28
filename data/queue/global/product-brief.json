@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-28",
   "counts": {
-    "raw": 280,
-    "groups": 245,
+    "raw": 281,
+    "groups": 246,
     "merged": 35,
-    "firstSeen": 6,
+    "firstSeen": 7,
     "reportToday": 3,
     "catalogueToday": 0,
-    "samePage": 5,
-    "withFields": 5,
-    "namedSpecPages": 9,
-    "withNamedFields": 5,
+    "samePage": 6,
+    "withFields": 6,
+    "namedSpecPages": 10,
+    "withNamedFields": 6,
     "verify": 7,
     "other": 1,
     "undated": 3,
-    "index": 97,
+    "index": 98,
     "older": 106,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 75,
     "issued": 8,
-    "pending": 27,
+    "pending": 19,
     "restricted": 2,
-    "pages": 48,
-    "readable": 37,
-    "nativePrice": 9,
+    "pages": 56,
+    "readable": 43,
+    "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 22,
-    "imageChecked": 7,
-    "imageHeaders": 7,
+    "nativeImages": 28,
+    "imageChecked": 8,
+    "imageHeaders": 8,
     "salesReview": 0,
-    "nativeFeatures": 15,
-    "nativeSpecs": 14,
+    "nativeFeatures": 19,
+    "nativeSpecs": 19,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 50
@@ -410,38 +410,38 @@
     {
       "day": "2026-12-28",
       "counts": {
-        "raw": 280,
-        "groups": 245,
+        "raw": 281,
+        "groups": 246,
         "merged": 35,
-        "firstSeen": 6,
+        "firstSeen": 7,
         "reportToday": 3,
         "catalogueToday": 0,
-        "samePage": 5,
-        "withFields": 5,
-        "namedSpecPages": 9,
-        "withNamedFields": 5,
+        "samePage": 6,
+        "withFields": 6,
+        "namedSpecPages": 10,
+        "withNamedFields": 6,
         "verify": 7,
         "other": 1,
         "undated": 3,
-        "index": 97,
+        "index": 98,
         "older": 106,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 75,
         "issued": 8,
-        "pending": 27,
+        "pending": 19,
         "restricted": 2,
-        "pages": 48,
-        "readable": 37,
-        "nativePrice": 9,
+        "pages": 56,
+        "readable": 43,
+        "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 22,
-        "imageChecked": 7,
-        "imageHeaders": 7,
+        "nativeImages": 28,
+        "imageChecked": 8,
+        "imageHeaders": 8,
         "salesReview": 0,
-        "nativeFeatures": 15,
-        "nativeSpecs": 14,
+        "nativeFeatures": 19,
+        "nativeSpecs": 19,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 50
@@ -944,6 +944,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "01fee59988745322c79c",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "ロボットハンドでピアノを練習すると20分足らずで59音を正しく演奏 GPT-Ada×WUJI Hand 2【動画】 - ロボスタ",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA3dWVPSzJ1UDkxQmFFRFZ1RU9lZ2Zpd0U4aGtVWDhDUWptUnVreXNWZ1lmeGswMTlyNEtOV1R1Y25ReXNzbmNTcll5QjBJeUFIZ3c1ZURfUFNUeUFoTFJpOGkzSkQ?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-28",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -5440,7 +5467,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -5469,7 +5497,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -6537,7 +6566,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -6577,7 +6607,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-14",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -6592,7 +6623,28 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8525,6 +8577,18 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000022.000163087.html",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
       "day": "2026-12-28",
       "attempts": 1,
@@ -8551,6 +8615,38 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "OpenAI 推出 Voyager 项目:向少数企业开放前沿 AI 能力,首款模型 GPT-Ada 覆盖芯片设计、机器人等方向 - IT之家",
+        "articleDate": "2026-12-21",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d91f9699-a294-423a-9f16-df47e0c40108.png"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/701.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Meta 在美推出 Hologram 高拟真虚拟分身功能:登陆雷朋智能眼镜,支持 WhatsApp 视频通话 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [
+          "5分钟",
+          "500毫秒",
+          "160毫秒",
+          "80毫秒",
+          "240毫秒"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e440ddbd-7c89-4e8a-badd-9dfbf2a3443d.png?x-bce-process=image/format,f_auto"
       }
     },
     {
@@ -8955,6 +9051,200 @@
           }
         ],
         "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 36214
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
+        "articleDate": "2026-12-05",
+        "specs": [
+          "16MB",
+          "32MB",
+          "2.4GHz",
+          "1W",
+          "400MHz",
+          "40MHz",
+          "5V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "currency": "USD",
+        "value": 59,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
+        "observedOn": "2026-12-28"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
+        "availability": "in-stock",
+        "price": {
+          "value": 59,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-28"
+        },
+        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "400MHz",
+          "40MHz",
+          "16MB",
+          "32MB",
+          "1W",
+          "5V",
+          "0.4V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "51.7g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "32MB"
+          },
+          {
+            "label": "Display",
+            "value": "2.64\" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface"
+          },
+          {
+            "label": "Ethernet",
+            "value": "10/100 Mbps Ethernet, IP101GRI"
+          },
+          {
+            "label": "IMU",
+            "value": "LSM6DS3TR-C 6-axis motion sensor"
+          },
+          {
+            "label": "Speaker",
+            "value": "AW8737A amplifier, 1W @ 8Ω speaker"
+          },
+          {
+            "label": "Microphone",
+            "value": "ES7210 audio ADC, dual MEMS microphones, AEC support"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/14/geoshake-t1-pro-earthquake-monitoring-sensor-features-a-4-5-hz-geophone-32-bit-adc-wifi-6-and-poe/",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro earthquake monitoring sensor features a 4.5 Hz geophone, 32-bit ADC, WiFi 6, and PoE - CNX Software",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "4.5Hz",
+          "400MHz",
+          "32MB",
+          "2.4GHz",
+          "1.25mm",
+          "28.8V",
+          "4g",
+          "8g",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V"
+        ],
+        "features": [
+          "触控交互",
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
+      }
+    },
+    {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
       }
     }
   ],
@@ -8992,6 +9282,16 @@
     },
     {
       "hour": 10,
+      "family": "智能感知",
+      "title": "OAK-D-S2",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
+      "listedCNY": 2810,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 11,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -9001,21 +9301,11 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 11,
+      "hour": 12,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
       "listedCNY": 494.9,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 12,
-      "family": "智能感知",
-      "title": "OAK-D-S2",
-      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
-      "listedCNY": 2810,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
@@ -9084,6 +9374,16 @@
     },
     {
       "hour": 20,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 21,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB-POE-ETH",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
@@ -9093,23 +9393,13 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 21,
+      "hour": 22,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-ROS2-Kit.htm",
       "listedCNY": 7192.21,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 22,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
