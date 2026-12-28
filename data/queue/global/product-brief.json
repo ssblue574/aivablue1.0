@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-29",
   "counts": {
-    "raw": 288,
-    "groups": 254,
-    "merged": 34,
-    "firstSeen": 3,
+    "raw": 291,
+    "groups": 256,
+    "merged": 35,
+    "firstSeen": 4,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 0,
-    "withFields": 0,
-    "namedSpecPages": 2,
-    "withNamedFields": 0,
-    "verify": 6,
-    "other": 3,
-    "undated": 7,
+    "samePage": 1,
+    "withFields": 1,
+    "namedSpecPages": 5,
+    "withNamedFields": 1,
+    "verify": 7,
+    "other": 4,
+    "undated": 5,
     "index": 101,
-    "older": 106,
-    "hold": 29,
+    "older": 107,
+    "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 80,
+    "targets": 81,
     "issued": 8,
-    "pending": 72,
+    "pending": 65,
     "restricted": 0,
-    "pages": 8,
-    "readable": 7,
-    "nativePrice": 1,
-    "nativeCNY": 0,
-    "nativeImages": 4,
-    "imageChecked": 3,
-    "imageHeaders": 3,
+    "pages": 16,
+    "readable": 14,
+    "nativePrice": 4,
+    "nativeCNY": 1,
+    "nativeImages": 7,
+    "imageChecked": 4,
+    "imageHeaders": 4,
     "salesReview": 0,
-    "nativeFeatures": 2,
-    "nativeSpecs": 2,
+    "nativeFeatures": 6,
+    "nativeSpecs": 4,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 51
@@ -408,38 +408,38 @@
     {
       "day": "2026-12-29",
       "counts": {
-        "raw": 288,
-        "groups": 254,
-        "merged": 34,
-        "firstSeen": 3,
+        "raw": 291,
+        "groups": 256,
+        "merged": 35,
+        "firstSeen": 4,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 0,
-        "withFields": 0,
-        "namedSpecPages": 2,
-        "withNamedFields": 0,
-        "verify": 6,
-        "other": 3,
-        "undated": 7,
+        "samePage": 1,
+        "withFields": 1,
+        "namedSpecPages": 5,
+        "withNamedFields": 1,
+        "verify": 7,
+        "other": 4,
+        "undated": 5,
         "index": 101,
-        "older": 106,
-        "hold": 29,
+        "older": 107,
+        "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 80,
+        "targets": 81,
         "issued": 8,
-        "pending": 72,
+        "pending": 65,
         "restricted": 0,
-        "pages": 8,
-        "readable": 7,
-        "nativePrice": 1,
-        "nativeCNY": 0,
-        "nativeImages": 4,
-        "imageChecked": 3,
-        "imageHeaders": 3,
+        "pages": 16,
+        "readable": 14,
+        "nativePrice": 4,
+        "nativeCNY": 1,
+        "nativeImages": 7,
+        "imageChecked": 4,
+        "imageHeaders": 4,
         "salesReview": 0,
-        "nativeFeatures": 2,
-        "nativeSpecs": 2,
+        "nativeFeatures": 6,
+        "nativeSpecs": 4,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 51
@@ -453,7 +453,16 @@
         "apify": []
       },
       "paused": [],
-      "editorial": null
+      "editorial": {
+        "admitted": 0,
+        "visible": 0,
+        "waiting": 0,
+        "gap": 10,
+        "balanceGap": {
+          "china": 4,
+          "overseas": 6
+        }
+      }
     }
   ],
   "groups": [
@@ -485,6 +494,51 @@
       "releaseDate": null,
       "queue": "verify",
       "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "9d73b6b0760dec2c0dca",
+      "model": null,
+      "firstSeen": "2026-12-29",
+      "links": [
+        {
+          "title": "众筹价69元！小米智能插座4 Pro发布：自带彩屏 支持功率/电量统计",
+          "url": "https://news.mydrivers.com/1/1176/1176605.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-29",
+          "reportDate": "2026-12-29",
+          "event": "announcement",
+          "originalReportDate": "2026-12-28"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1176/1176605.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-28",
+      "headlineCNY": [
+        69
+      ],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1176/1176605.htm",
+          "articleDate": "2026-12-28",
+          "event": null,
+          "prices": [
+            {
+              "value": 79,
+              "currency": "CNY",
+              "basis": "建议零售价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -666,6 +720,36 @@
       "unverifiedPrices": []
     },
     {
+      "id": "9aa7455603762ab37450",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "川崎重工CEO泼冷水！人形机器人量产价值被高估：样样都会可能样样不精",
+          "url": "https://news.mydrivers.com/1/1176/1176546.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-29",
+          "event": "reference",
+          "originalReportDate": "2026-12-28"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1176/1176546.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-28",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "b2f084269b5e5261774f",
       "model": null,
       "firstSeen": "2026-12-28",
@@ -677,7 +761,8 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
@@ -720,37 +805,6 @@
       ],
       "releaseDate": null,
       "queue": "other",
-      "evidence": [],
-      "unverifiedPrices": []
-    },
-    {
-      "id": "879f9c5bd41923a3bf99",
-      "model": null,
-      "firstSeen": "2026-12-29",
-      "links": [
-        {
-          "title": "69元！小米智能插座4 Pro发布：自带彩屏、功率/电量统计",
-          "url": "https://news.mydrivers.com/1/1176/1176605.htm",
-          "source": "快科技",
-          "index": false,
-          "firstSeen": "2026-12-29",
-          "reportDate": null,
-          "event": "announcement"
-        }
-      ],
-      "targets": [
-        "https://news.mydrivers.com/1/1176/1176605.htm"
-      ],
-      "indexOnly": false,
-      "latestReport": null,
-      "headlineCNY": [
-        69
-      ],
-      "eventHints": [
-        "announcement"
-      ],
-      "releaseDate": null,
-      "queue": "undated",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -887,7 +941,16 @@
       "releaseDate": null,
       "queue": "undated",
       "evidence": [],
-      "unverifiedPrices": []
+      "unverifiedPrices": [
+        "https://www.dfrobot.com.cn/goods-4356.html"
+      ],
+      "crossCheck": {
+        "sku": "DFR1303",
+        "match": false,
+        "local": "https://www.dfrobot.com.cn/goods-4356.html",
+        "foreign": "https://www.dfrobot.com/product-3154.html",
+        "documentDate": null
+      }
     },
     {
       "id": "e870634a8190fcfd189e",
@@ -915,9 +978,16 @@
         "reference"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
-      "unverifiedPrices": []
+      "unverifiedPrices": [],
+      "crossCheck": {
+        "sku": "SEN0670",
+        "match": true,
+        "local": "https://www.dfrobot.com.cn/goods-4346.html",
+        "foreign": "https://www.dfrobot.com/product-3135.html",
+        "documentDate": "2026-08-20"
+      }
     },
     {
       "id": "77393cd83cc8f739ccf2",
@@ -1078,6 +1148,15 @@
           "source": "中国智能新品大陆定价",
           "index": true,
           "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-28",
+          "event": "sale"
+        },
+        {
+          "title": "一图解码 优艾智合上市在即 移动操作机器人全球第一 营收两年增2倍 - 凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9hX19YdVdOU0wwNHNiSDJNYlN0NWZQaE12enVPMjl0N3FUMFJaNXAxZWdfaTdYUUxRV2tremg5OGg5bHFzMld0TW9pb2FOQmN6?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-29",
           "reportDate": "2026-12-28",
           "event": "sale"
         }
@@ -7015,6 +7094,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "13ba82178f2e638381f3",
+      "model": null,
+      "firstSeen": "2026-12-29",
+      "links": [
+        {
+          "title": "突发！一机器人公司延期上市，将退回股款 - 大河财立方",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5LZGZrZFNaUlVnbDBJcm5JdDZZSmpITFh1SE9fcGNiTnRiQ2VxdEdRclNES1VhbGU5VzR6RXFXbEdEOTBwT1ZzRGFzWTRvbWJrRGc?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-29",
+          "reportDate": "2026-12-28",
+          "event": "context"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "context"
+      ],
+      "releaseDate": null,
+      "queue": "hold",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "6e98b1852f832952c676",
       "model": null,
       "firstSeen": "2026-12-27",
@@ -7840,6 +7946,34 @@
       }
     },
     {
+      "url": "https://news.mydrivers.com/1/1176/1176605.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "众筹价69元!小米智能插座4 Pro发布:自带彩屏 支持功率/电量统计--快科技--科技改变未来",
+        "articleDate": "2026-12-28",
+        "specs": [
+          "2.4GHz",
+          "8小时",
+          "2500W"
+        ],
+        "features": [
+          "环境感应",
+          "语音控制",
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 79,
+            "currency": "CNY",
+            "basis": "建议零售价"
+          }
+        ]
+      }
+    },
+    {
       "url": "https://www.ithome.com/1/048/332.htm",
       "day": "2026-12-29",
       "attempts": 1,
@@ -7850,6 +7984,11 @@
         "specs": [],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 67056
       }
     },
     {
@@ -7885,6 +8024,12 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/047/999.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "http-404"
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/28/samsung-isocell-hpu-brings-bigger-pixels-to-a-1-1-1-inch-200mp-sensor/",
       "day": "2026-12-29",
       "attempts": 1,
@@ -7910,6 +8055,32 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 44074
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176546.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "川崎重工CEO泼冷水!人形机器人量产价值被高估:样样都会可能样样不精--快科技--科技改变未来",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/048/713.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "曾承诺“买断无订阅”:Rabbit R1 取消所有免费 AI 功能,年费超硬件原价 - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e911d357-67c5-44cd-8f44-9bb2093058b9.png?x-bce-process=image/format,f_auto"
       }
     },
     {
@@ -8033,11 +8204,234 @@
           "basis": "国际站同货号标价"
         }
       }
+    },
+    {
+      "url": "https://www.dfrobot.com.cn/goods-4356.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "RDK S100P AI开发套件欧标版本:128 TOPS 算控一体化机器人计算平台 - DFRobot创客商城",
+        "articleDate": null,
+        "specs": [
+          "128TOPS",
+          "24GB",
+          "60FPS",
+          "2.0GHz",
+          "1GHz",
+          "64GB",
+          "20V",
+          "120x121x51mm"
+        ],
+        "features": [
+          "本地推理",
+          "无线连接"
+        ],
+        "image": "https://ws.dfrobot.com.cn/FjMh6VtN5Uw6ZCbQEYdY-KC_hlIA?imageView2/1/w/486/h/486",
+        "conflict": true,
+        "model": "RDK S100P 地瓜机器人AI智能开发套件(128 TOPS AI算力,欧标插头)",
+        "sku": "DFR1303",
+        "availability": "unverified"
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com/product-3154.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "RDK S100P 128 TOPS AI Computing & Robot Control Development Kit EU Version - DFRobot",
+        "model": "RDK S100P Development Kit for Robotics (128 TOPS AI computing performance, EU Plug)",
+        "sku": "DFR1303",
+        "articleDate": null,
+        "features": [],
+        "specs": [
+          "128TOPS",
+          "24GB",
+          "64GB"
+        ],
+        "specPairs": [
+          {
+            "label": "AI Performance",
+            "value": "128 TOPS"
+          },
+          {
+            "label": "CPU",
+            "value": "6x Arm Cortex-A78AE@2.0GHz"
+          },
+          {
+            "label": "MCU",
+            "value": "4x Arm Cortex-R52+@1.2GHz"
+          },
+          {
+            "label": "GPU",
+            "value": "1x Arm Mali-G78AE@100 GFLOPS"
+          },
+          {
+            "label": "Memory",
+            "value": "24GB LPDDR5, 96-bit"
+          },
+          {
+            "label": "Storage",
+            "value": "64GB eMMC；M.2 Key M (PCIe 3.0 x1) * 1"
+          },
+          {
+            "label": "Display",
+            "value": "HDMI 1.4 up to 2K@60FPS"
+          }
+        ],
+        "image": null,
+        "market": "国际站",
+        "price": {
+          "value": 899,
+          "currency": "USD",
+          "basis": "国际站同货号标价"
+        }
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com.cn/goods-4346.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)-AI 人工智能-DFRobot创客商城",
+        "articleDate": null,
+        "specs": [
+          "37×37mm",
+          "3.3V",
+          "5V",
+          "0.5米",
+          "2米",
+          "2.54mm",
+          "5FPS",
+          "10FPS",
+          "3.01mm",
+          "37mm",
+          "30mm",
+          "3.2mm"
+        ],
+        "features": [
+          "动作感知"
+        ],
+        "image": "https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486",
+        "model": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
+        "sku": "SEN0670",
+        "availability": "in-stock",
+        "price": {
+          "value": 169,
+          "currency": "CNY",
+          "basis": "商品页标价"
+        },
+        "specPairs": [
+          {
+            "label": "手部关键点",
+            "value": "21个关键点"
+          },
+          {
+            "label": "人体骨架关键点",
+            "value": "17个关键点"
+          },
+          {
+            "label": "固定手势识别类型",
+            "value": "13个固定手势"
+          },
+          {
+            "label": "手势有效识别距离",
+            "value": "良好光照条件下 0.1-1m，建议0.5m"
+          },
+          {
+            "label": "姿势有效识别距离",
+            "value": "良好光照条件下 2m-4m，建议2m"
+          },
+          {
+            "label": "手势识别帧率",
+            "value": "约 5 FPS"
+          },
+          {
+            "label": "骨架识别帧率",
+            "value": "约 10 FPS"
+          },
+          {
+            "label": "供电电压",
+            "value": "3.3V-5V"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.dfrobot.com/product-3135.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "AI Pose Gesture Detection Sensor with Custom Learning - DFRobot",
+        "model": "Gravity: AI Pose & Gesture Recognition Sensor with Custom Learning (I2C / UART)",
+        "sku": "SEN0670",
+        "articleDate": null,
+        "features": [
+          "动作感知"
+        ],
+        "specs": [],
+        "specPairs": [
+          {
+            "label": "Hand Keypoints",
+            "value": "21 keypoints"
+          },
+          {
+            "label": "Human Skeleton Keypoints",
+            "value": "17 keypoints"
+          },
+          {
+            "label": "Fixed Gesture Types",
+            "value": "13 fixed gestures"
+          },
+          {
+            "label": "Custom Gesture Capacity",
+            "value": "Up to 8, deletable and re-learnable"
+          },
+          {
+            "label": "Custom Pose Capacity",
+            "value": "Up to 8, deletable and re-learnable"
+          },
+          {
+            "label": "Supply Voltage",
+            "value": "3.3V–5V"
+          },
+          {
+            "label": "Operating Current",
+            "value": "Typical 40mA@3.3V"
+          },
+          {
+            "label": "Communication",
+            "value": "I2C / UART"
+          }
+        ],
+        "image": null,
+        "market": "国际站",
+        "price": {
+          "value": 29.9,
+          "currency": "USD",
+          "basis": "国际站同货号标价"
+        },
+        "documentDate": "2026-08-20"
+      }
     }
   ],
   "worklist": [
     {
       "hour": 8,
+      "family": "智能感知",
+      "title": "Gravity:AI视觉姿势&手势传感器(I2C/UART)",
+      "url": "https://www.dfrobot.com.cn/goods-4346.html",
+      "listedCNY": 169,
+      "stock": true,
+      "sku": "SEN0670",
+      "paired": "https://www.dfrobot.com/product-3135.html",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 9,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
@@ -8047,7 +8441,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 9,
+      "hour": 10,
       "family": "骑行与户外装备",
       "title": "Edge Explore 3 Plus",
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
@@ -8057,7 +8451,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 10,
+      "hour": 11,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
@@ -8067,7 +8461,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 11,
+      "hour": 12,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB-POE-ETH",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
@@ -8077,7 +8471,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 12,
+      "hour": 13,
       "family": "移动机器人",
       "title": "UGV Beast PT PI4B ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
@@ -8087,7 +8481,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 13,
+      "hour": 14,
       "family": "机器人套件",
       "title": "JetBot AI Kit套餐 B",
       "url": "https://www.waveshare.net/shop/JetBot-AI-Kit.htm",
@@ -8097,7 +8491,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 14,
+      "hour": 15,
       "family": "边缘推理",
       "title": "Jetson AGX Orin 64GB Developer Kit",
       "url": "https://www.waveshare.net/shop/Jetson-AGX-Orin-64GB-Developer-Kit.htm",
@@ -8107,7 +8501,7 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 15,
+      "hour": 16,
       "family": "机械臂与抓取",
       "title": "SO-ARM100 Jetson Orin Nano Kit",
       "url": "https://www.waveshare.net/shop/SO-ARM100-Jetson-Orin-Nano-Kit.htm",
@@ -8117,19 +8511,11 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 16,
+      "hour": 17,
       "family": "机器人",
       "title": "HEBI Robotics launches modular actuators for underwater robots",
       "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
       "reportDate": "2026-12-19",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 17,
-      "family": "机械臂与抓取",
-      "title": "华擎推出 RBK-100 物理 AI 开发套件：自带 NUC BOX-358H 迷你主机、两条机械臂",
-      "url": "https://www.ithome.com/1/047/999.htm",
-      "reportDate": "2026-12-27",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {

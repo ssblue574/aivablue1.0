@@ -1,11 +1,11 @@
 # 智能硬件核查清单 · 2026-12-29
 
-按北京时间统计。288 条原始线索合并为 254 组，减少 34 条重复。今天首次看到 3 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
-本日详情页已检查 **8 / 80**，还有 72 页未检查。本轮实际请求 8 页，包含复查。原站拒绝或限流 0 页，未转交第三方。
-含同日缓存，原站可读 7 / 8 页，其中 0 页列出人民币价且未发现冲突、2 页有功能线索、2 页有至少四项数值线索、4 页有图片链接。分项可重叠。
-在 0 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 0 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
-原厂规格表中，有 2 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 0 组。
-图片响应头抽查通过 3 / 3。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
+按北京时间统计。291 条原始线索合并为 256 组，减少 35 条重复。今天首次看到 4 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
+本日详情页已检查 **16 / 81**，还有 65 页未检查。本轮实际请求 8 页，包含复查。原站拒绝或限流 0 页，未转交第三方。
+含同日缓存，原站可读 14 / 16 页，其中 1 页列出人民币价且未发现冲突、6 页有功能线索、4 页有至少四项数值线索、7 页有图片链接。分项可重叠。
+在 1 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 1 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
+原厂规格表中，有 5 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 1 组。
+图片响应头抽查通过 4 / 4。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 ## 大陆同款目录与近期软件线索
@@ -18,16 +18,16 @@
 
 按北京时间分配首查，先看本小时，再看未查的其它组。目录价需先查能否下单，报道日期不等于发布日期。原图许可和实际新功能均须独立核实。本表不计入库。
 
-- 08 时 · 智能收音 · [DJI Mic Mini 2（两发一收，含充电盒）](<https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN>) · 在售页核价 ¥599 · 先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权
-- 09 时 · 骑行与户外装备 · [Edge Explore 3 Plus](<https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/>) · 在售页核价 ¥3990 · 先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权
-- 10 时 · 智能感知 · [固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）](<https://www.dfrobot.com.cn/goods-4393.html>) · 目录标价 ¥1799 · [目录](<https://www.dfrobot.com.cn/category-217.html>) · 先查同型号可下单状态和版本，再查首次发布与图权
-- 11 时 · 语音交互 · [ESP32-P4-WIFI6-DB-POE-ETH](<https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm>) · 目录标价 ¥151.5 · [目录](<https://www.waveshare.net/left_column/new.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
-- 12 时 · 移动机器人 · [UGV Beast PT PI4B ROS2 Kit](<https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm>) · 目录标价 ¥5152.01 · [目录](<https://www.waveshare.net/left_column/AI-Robotics.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
-- 13 时 · 机器人套件 · [JetBot AI Kit套餐 B](<https://www.waveshare.net/shop/JetBot-AI-Kit.htm>) · 目录标价 ¥3911 · [目录](<https://www.waveshare.net/left_column/AI-Board-Kit.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
-- 14 时 · 边缘推理 · [Jetson AGX Orin 64GB Developer Kit](<https://www.waveshare.net/shop/Jetson-AGX-Orin-64GB-Developer-Kit.htm>) · 目录标价 ¥32399 · [目录](<https://www.waveshare.net/left_column/AI-Board-Kit.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
-- 15 时 · 机械臂与抓取 · [SO-ARM100 Jetson Orin Nano Kit](<https://www.waveshare.net/shop/SO-ARM100-Jetson-Orin-Nano-Kit.htm>) · 目录标价 ¥6321.59 · [目录](<https://www.waveshare.net/left_column/AI-Robotics.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
-- 16 时 · 机器人 · [HEBI Robotics launches modular actuators for underwater robots](<https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/>) · 报道 2026-12-19 · 核对厂商原文与大陆同款在售货号、独立图权
-- 17 时 · 机械臂与抓取 · [华擎推出 RBK-100 物理 AI 开发套件：自带 NUC BOX-358H 迷你主机、两条机械臂](<https://www.ithome.com/1/047/999.htm>) · 报道 2026-12-27 · 核对厂商原文与大陆同款在售货号、独立图权
+- 08 时 · 智能感知 · [Gravity:AI视觉姿势&手势传感器 I2C/UART ](<https://www.dfrobot.com.cn/goods-4346.html>) · SEN0670 · 在售页核价 ¥169 · [同货号对照](<https://www.dfrobot.com/product-3135.html>) · 先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权
+- 09 时 · 智能收音 · [DJI Mic Mini 2（两发一收，含充电盒）](<https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN>) · 在售页核价 ¥599 · 先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权
+- 10 时 · 骑行与户外装备 · [Edge Explore 3 Plus](<https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/>) · 在售页核价 ¥3990 · 先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权
+- 11 时 · 智能感知 · [固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）](<https://www.dfrobot.com.cn/goods-4393.html>) · 目录标价 ¥1799 · [目录](<https://www.dfrobot.com.cn/category-217.html>) · 先查同型号可下单状态和版本，再查首次发布与图权
+- 12 时 · 语音交互 · [ESP32-P4-WIFI6-DB-POE-ETH](<https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm>) · 目录标价 ¥151.5 · [目录](<https://www.waveshare.net/left_column/new.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
+- 13 时 · 移动机器人 · [UGV Beast PT PI4B ROS2 Kit](<https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm>) · 目录标价 ¥5152.01 · [目录](<https://www.waveshare.net/left_column/AI-Robotics.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
+- 14 时 · 机器人套件 · [JetBot AI Kit套餐 B](<https://www.waveshare.net/shop/JetBot-AI-Kit.htm>) · 目录标价 ¥3911 · [目录](<https://www.waveshare.net/left_column/AI-Board-Kit.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
+- 15 时 · 边缘推理 · [Jetson AGX Orin 64GB Developer Kit](<https://www.waveshare.net/shop/Jetson-AGX-Orin-64GB-Developer-Kit.htm>) · 目录标价 ¥32399 · [目录](<https://www.waveshare.net/left_column/AI-Board-Kit.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
+- 16 时 · 机械臂与抓取 · [SO-ARM100 Jetson Orin Nano Kit](<https://www.waveshare.net/shop/SO-ARM100-Jetson-Orin-Nano-Kit.htm>) · 目录标价 ¥6321.59 · [目录](<https://www.waveshare.net/left_column/AI-Robotics.htm>) · 先查同型号可下单状态和版本，再查首次发布与图权
+- 17 时 · 机器人 · [HEBI Robotics launches modular actuators for underwater robots](<https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/>) · 报道 2026-12-19 · 核对厂商原文与大陆同款在售货号、独立图权
 - 18 时 · 运动与辅助 · [Ultrahuman 推出《沙丘 3》电影联名款智能戒指，定制沙漠金配色](<https://www.ithome.com/1/043/337.htm>) · 报道 2026-12-17 · 核对厂商原文与大陆同款在售货号、独立图权
 - 19 时 · 智能感知 · [RoboSense Launches Safety Airy, the World's First 3D Safety LiDAR Certified by TÜV Rheinland](<https://www.prnewswire.com/news-releases/robosense-launches-safety-airy-the-worlds-first-3d-safety-lidar-certified-by-tuv-rheinland-302974308.html>) · 报道 2026-12-23 · 核对厂商原文与大陆同款在售货号、独立图权
 - 20 时 · 智能家居 · [小米智能屏显开关 2 · 双开四键](<https://news.mydrivers.com/1/1173/1173378.htm>) · 报道 2026-12-15 · 核对厂商原文与大陆同款在售货号、独立图权
@@ -75,34 +75,38 @@
 - Firecrawl 已配置，今日尚未请求。
 - Apify 已配置，今日尚未请求。
 
+当日收稿报告快照显示入库 0，可见 0，距产品合计目标差 10。按品牌还缺国货 4、海外 6。 [当日日报](../../inbox/reports/2026-12-29.json)
+
 ## 优先核实
 
 | 分组 | 线索 | 首见 | 报道或目录日期 | 核查方向 |
 |---|---|---|---|---|
 | 优先查发布原文 | [腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人](<https://www.ithome.com/1/048/787.htm>) | 2026-12-29 | 2026-12-28 | 发布措辞 |
+| 优先查发布原文 | [众筹价69元！小米智能插座4 Pro发布：自带彩屏 支持功率/电量统计](<https://news.mydrivers.com/1/1176/1176605.htm>) | 2026-12-29 | 2026-12-28 | 发布措辞 |
 | 优先查发布原文 | [新版家用清洁机器人性能测试国家标准发布：不光看“能不能扫”，还要看“扫得准不准、覆盖全不全”](<https://www.ithome.com/1/048/332.htm>) | 2026-12-28 | 2026-12-28 | 发布措辞 |
 | 优先查发布原文 | [家用清洁机器人新版国标发布！清扫、导航、能耗测试全面升级](<https://news.mydrivers.com/1/1176/1176456.htm>) | 2026-12-28 | 2026-12-28 | 发布措辞 |
 | 优先查发布原文 | [机器人也要出道了！智元首发超拟人NORA：号称全球首个具身偶像](<https://news.mydrivers.com/1/1176/1176366.htm>) | 2026-12-28 | 2026-12-27 | 发布措辞 |
 | 优先查发布原文 | [「日本のロボットは、キャラクターで勝つ」早稲田大学・尾形哲也教授×HatsuMuv 陽品駒の対談記事を公開](<https://prtimes.jp/main/html/rd/p/000000014.000127494.html>) | 2026-12-28 | 2026-12-28 | 发布措辞 |
 | 优先查发布原文 | [华擎推出 RBK-100 物理 AI 开发套件：自带 NUC BOX-358H 迷你主机、两条机械臂](<https://www.ithome.com/1/047/999.htm>) | 2026-12-27 | 2026-12-27 | 发布措辞 |
 | 近期报道 | [Samsung ISOCELL HPU brings bigger pixels to a 1/1.1-inch 200MP sensor](<https://www.gizmochina.com/2026/12/28/samsung-isocell-hpu-brings-bigger-pixels-to-a-1-1-1-inch-200mp-sensor/>) | 2026-12-29 | 2026-12-28 | 资料 |
+| 近期报道 | [川崎重工CEO泼冷水！人形机器人量产价值被高估：样样都会可能样样不精](<https://news.mydrivers.com/1/1176/1176546.htm>) | 2026-12-28 | 2026-12-28 | 资料 |
 | 近期报道 | [曾承诺“买断无订阅”：Rabbit R1 取消所有免费 AI 功能，年费超硬件原价](<https://www.ithome.com/1/048/713.htm>) | 2026-12-28 | 2026-12-28 | 资料 |
 | 近期报道 | [川崎重工 CEO 桥本康彦：人形机器人难胜任工厂量产工作，非人形机器人更有潜力](<https://www.ithome.com/1/048/206.htm>) | 2026-12-27 | 2026-12-27 | 资料 |
-| 日期待查 | [69元！小米智能插座4 Pro发布：自带彩屏、功率/电量统计](<https://news.mydrivers.com/1/1176/1176605.htm>) | 2026-12-29 | 待查 | 发布措辞 |
 | 日期待查 | [六项空气监测、RGB氛围灯、丰富自动化，鸿雁HM2空气监测开关](<https://post.smzdm.com/p/axk6k6vw/>) | 2026-12-25 | 待查 | 资料 |
 | 日期待查 | [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [RDK S100P 地瓜机器人AI智能开发套件（128 TOPS AI算力，欧标插头）](<https://www.dfrobot.com.cn/goods-4356.html>) | 2026-12-14 | 待查 | 资料 |
-| 日期待查 | [Gravity：AI视觉姿势&手势传感器（I2C/UART）](<https://www.dfrobot.com.cn/goods-4346.html>) | 2026-12-14 | 待查 | 资料 |
 | 日期待查 | [Amazon introduces the all-new Echo Show 16—our most advanced, versatile smart di](<https://www.aboutamazon.com/news/devices/echo-show-16-smart-display>) | 2026-12-13 | 待查 | 发布措辞 |
 | 日期待查 | [Ring announces Ring Robotics, ushering in a new era of security](<https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot>) | 2026-12-13 | 待查 | 发布措辞 |
 
-另有 101 组由索引发现（已补读原文或商城 0 组）、106 组旧报道或已有资料、29 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
+另有 101 组由索引发现（已补读原文或商城 0 组）、107 组旧报道或已有资料、30 组预告或背景。全部原始网址和分组依据见[明细](product-brief.json)。
 
 ## 商城交叉核对
 
 只对照货号，分市场保留报价。资料日期不能用作发布日期。
 
 - DFR1283 · [大陆](<https://www.dfrobot.com.cn/goods-4361.html>) / [国际站 USD 67](<https://www.dfrobot.com/product-3152.html>) · 货号一致
+- DFR1303 · [大陆](<https://www.dfrobot.com.cn/goods-4356.html>) / [国际站 USD 899](<https://www.dfrobot.com/product-3154.html>) · 大陆页信息存在冲突，暂不配对
+- SEN0670 · [大陆 CNY 169](<https://www.dfrobot.com.cn/goods-4346.html>) / [国际站 USD 29.9](<https://www.dfrobot.com/product-3135.html>) · 货号一致 · 已有同款演示资料，上传于 2026-08-20
 
 **近期投稿关联**　2 组暂停重复补查。关联只用于安排复核，不代表已录用或同一销售规格。
 
@@ -113,6 +117,7 @@
 
 这里记录原文说法，供逐项核对。预售和建议零售价不等于当前在售价。
 
+- [众筹价69元！小米智能插座4 Pro发布：自带彩屏 支持功率/电量统计](<https://news.mydrivers.com/1/1176/1176605.htm>) · 2026-12-28 · 建议零售价 CNY 79
 - [EDGE101工业级ESP32物联网可编程控制器（含4G CAT1，RS485/CAN/以太网）](<https://www.dfrobot.com.cn/goods-4361.html>) · 日期待核 · 商城标价（缺货） CNY 469
 
 ## 原站与补查
@@ -124,13 +129,21 @@
 | 页面与货号 | 结果 | 原站价或目录线索 | 功能与规格摘录 | 图片 | 补查状态 |
 |---|---|---|---|---|---|
 | [腾讯混元发布物理世界智能体 Hypa,让通用 AI 智能体也能操控机器人 - IT之家](<https://www.ithome.com/1/048/787.htm>) | 可读 | 待查 | 待查 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/c4c71144-e5e2-485a-9c6f-0de5725188f0.png?x-bce-process=image/format,f_auto>) | — |
-| [新版家用清洁机器人性能测试国家标准发布:不光看“能不能扫”,还要看“扫得准不准、覆盖全不全” -](<https://www.ithome.com/1/048/332.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg>) | — |
+| [众筹价69元!小米智能插座4 Pro发布:自带彩屏 支持功率/电量统计--快科技--科技改变未来](<https://news.mydrivers.com/1/1176/1176605.htm>) | 可读 | 待查 | 环境感应、语音控制、无线连接、2.4GHz、8小时、2500W | 待查 | — |
+| [新版家用清洁机器人性能测试国家标准发布:不光看“能不能扫”,还要看“扫得准不准、覆盖全不全” -](<https://www.ithome.com/1/048/332.htm>) | 可读 | 待查 | 待查 | [响应正常](<https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg>) | — |
 | [家用清洁机器人新版国标发布!清扫、导航、能耗测试全面升级--快科技--科技改变未来](<https://news.mydrivers.com/1/1176/1176456.htm>) | 可读 | 待查 | 待查 | 待查 | — |
 | [机器人也要出道了!智元首发超拟人NORA:号称全球首个具身偶像--快科技--科技改变未来](<https://news.mydrivers.com/1/1176/1176366.htm>) | 可读 | 待查 | 待查 | 待查 | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000014.000127494.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
+| [www.ithome.com](<https://www.ithome.com/1/047/999.htm>) | 原站 HTTP 404 | 待查 | 待查 | 待查 | — |
 | [Samsung ISOCELL HPU brings bigger pixels to a 1/](<https://www.gizmochina.com/2026/12/28/samsung-isocell-hpu-brings-bigger-pixels-to-a-1-1-1-inch-200mp-sensor/>) | 可读 | 待查 | 200MP、7.5fps、30fps、50MP | [响应正常](<https://www.gizmochina.com/wp-content/uploads/2026/12/Samsung-ISOCELL-HPU-Announced.jpg>) | — |
+| [川崎重工CEO泼冷水!人形机器人量产价值被高估:样样都会可能样样不精--快科技--科技改变未来](<https://news.mydrivers.com/1/1176/1176546.htm>) | 可读 | 待查 | 待查 | 待查 | — |
+| [曾承诺“买断无订阅”:Rabbit R1 取消所有免费 AI 功能,年费超硬件原价 - IT之家](<https://www.ithome.com/1/048/713.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/e911d357-67c5-44cd-8f44-9bb2093058b9.png?x-bce-process=image/format,f_auto>) | — |
 | [EDGE101工业级ESP32物联网可编程控制器 含4G CAT1,RS485/CAN/以太网 ](<https://www.dfrobot.com.cn/goods-4361.html>) · DFR1283 | 可读 | 缺货，仅留标价 | 无线连接、处理器 `ESP32 双核 32 位处理器，主频 240 MHz，运算能力高达 600 MIPS`、Flash `16 MB`、RAM `520 KB SRAM，16 KB RTC SRAM`、供电电压 `9–26 V，或通过USB Type-C 5V 2A供电` | [响应正常](<https://ws.dfrobot.com.cn/Fpe4TwvBwXJdSH_nWs4UDpZbETHl?imageView2/1/w/486/h/486>) | — |
 | [EDGE101 Industrial ESP32 IoT Programmable Contro](<https://www.dfrobot.com/product-3152.html>) · DFR1283 | 可读 | USD 67 · 国际站同货号标价 | 无线连接、Processor `ESP32 dual-core 32-bit processor with a clock speed of 240 MHz and computing capability of up to 600 MIPS`、Flash `16 MB`、RAM `520 KB SRAM, 16 KB RTC SRAM`、Supply Voltage `9–26 V, or 5 V 2 A via USB Type-C` | 待查 | — |
+| [RDK S100P 地瓜机器人AI智能开发套件 128 TOPS AI算力,欧标插头 ](<https://www.dfrobot.com.cn/goods-4356.html>) · DFR1303 | 可读 | 型号或价格冲突 | 本地推理、无线连接、128TOPS、24GB、60FPS、2.0GHz | [查源](<https://ws.dfrobot.com.cn/FjMh6VtN5Uw6ZCbQEYdY-KC_hlIA?imageView2/1/w/486/h/486>) | 需核对货号或金额 |
+| [RDK S100P Development Kit for Robotics  128 TOPS](<https://www.dfrobot.com/product-3154.html>) · DFR1303 | 可读 | USD 899 · 国际站同货号标价 | AI Performance `128 TOPS`、CPU `6x Arm Cortex-A78AE@2.0GHz`、MCU `4x Arm Cortex-R52+@1.2GHz`、GPU `1x Arm Mali-G78AE@100 GFLOPS` | 待查 | — |
+| [Gravity:AI视觉姿势&手势传感器 I2C/UART ](<https://www.dfrobot.com.cn/goods-4346.html>) · SEN0670 | 可读 | CNY 169 · 商品页标价 | 动作感知、手部关键点 `21个关键点`、人体骨架关键点 `17个关键点`、固定手势识别类型 `13个固定手势`、手势有效识别距离 `良好光照条件下 0.1-1m，建议0.5m` | [查源](<https://ws.dfrobot.com.cn/FpMF9CSIqcPeu6wWsXVvHPlMSdDd?imageView2/1/w/486/h/486>) | — |
+| [Gravity: AI Pose & Gesture Recognition Sensor wi](<https://www.dfrobot.com/product-3135.html>) · SEN0670 | 可读 | USD 29.9 · 国际站同货号标价 | 动作感知、Hand Keypoints `21 keypoints`、Human Skeleton Keypoints `17 keypoints`、Fixed Gesture Types `13 fixed gestures`、Custom Gesture Capacity `Up to 8, deletable and re-learnable` | 待查 | — |
 
 ## 近七天对照
 
@@ -142,7 +155,7 @@
 | 2026-12-26 | 273 | 239 | 56 | 10 | 26 | 10 | 0 / 1 | 0 / 2 | 0 / 0 |
 | 2026-12-27 | 279 | 243 | 59 | 10 | 27 | 10 | 0 / 1 | 0 / 1 | 4 / 4 |
 | 2026-12-28 | 287 | 251 | 59 | 10 | 24 | 10 | 0 / 0 | 0 / 0 | 2 / 2 |
-| 2026-12-29 | 288 | 254 | 7 | 1 | 2 | 2 | 0 / 0 | 0 / 0 | 待核 |
+| 2026-12-29 | 291 | 256 | 14 | 4 | 4 | 5 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
 
@@ -150,11 +163,17 @@
 
 按商品地址去重，展示本日最后一次核价记录。前轮价格仅供选题，写稿前重新打开详情页核实同款、现货及实价。当天复查失败即撤下旧价，跨日清空。
 
-- 大疆中国商城智能清洁及收音设备 已查 3 款，最后一次核出报价 1 款。
-  - 00:08 本轮 [dji-mic-3](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 未核出报价
-  - 00:08 本轮 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
-  - 00:08 本轮 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
-- 佳明中国官方在售运动设备 已查 3 款，最后一次核出报价 2 款。
-  - 00:08 本轮 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
-  - 00:08 本轮 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
-  - 00:08 本轮 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
+- 大疆中国商城智能清洁及收音设备 已查 6 款，最后一次核出报价 4 款。
+  - 00:08 前轮，需复查 [dji-mic-3](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 未核出报价
+  - 00:08 前轮，需复查 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
+  - 00:08 前轮，需复查 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
+  - 02:13 本轮 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
+  - 02:13 本轮 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥4499
+  - 02:13 本轮 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥4599
+- 佳明中国官方在售运动设备 已查 6 款，最后一次核出报价 2 款。
+  - 00:08 前轮，需复查 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
+  - 00:08 前轮，需复查 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
+  - 00:08 前轮，需复查 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
+  - 02:13 本轮 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
+  - 02:13 本轮 [marq-adventurer-gen3](https://www.garmin.com.cn/products/wearables/marq-adventurer-gen3/) 未核出报价
+  - 02:13 本轮 [marq-athlete-gen3](https://www.garmin.com.cn/products/wearables/marq-athlete-gen3/) 未核出报价
