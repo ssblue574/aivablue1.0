@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 13,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 13,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -191,7 +191,7 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 12,
+    "pending": 13,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -200,8 +200,8 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 59,
-  "totalAdmitted": 43,
+  "uniqueAdmitted": 60,
+  "totalAdmitted": 44,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -219,7 +219,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 0,
       "reference": 10
     },
@@ -388,11 +388,12 @@
     },
     "intel": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "KR": 1,
           "PL": 1,
           "CN": 6,
           "IN": 2,
@@ -401,6 +402,7 @@
           "SG": 1
         },
         "exposed": {
+          "KR": 1,
           "PL": 1,
           "CN": 6,
           "IN": 2,
@@ -435,11 +437,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 112,
+        "total": 113,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "KR": 4,
           "PL": 3,
           "CN": 21,
           "IN": 9,
@@ -447,7 +450,6 @@
           "EG": 1,
           "SG": 2,
           "NL": 1,
-          "KR": 3,
           "BR": 3,
           "NZ": 2,
           "JP": 2,
@@ -458,6 +460,7 @@
           "AU": 2
         },
         "exposed": {
+          "KR": 4,
           "PL": 3,
           "CN": 21,
           "IN": 9,
@@ -465,7 +468,6 @@
           "EG": 1,
           "SG": 2,
           "NL": 1,
-          "KR": 3,
           "BR": 3,
           "NZ": 2,
           "JP": 2,
@@ -814,6 +816,7 @@
     "intel-india-solar-pumps-20261225",
     "intel-jinghu-nonstop-20261228",
     "intel-kavach-year-review-20261226",
+    "intel-koges-insurance-link-20261228",
     "intel-ling33-document-20261226",
     "intel-liuying-recovery-20261227",
     "intel-moscow-sofia-desna-20261226",
@@ -901,6 +904,7 @@
     "classic-wujiazhai-hinged-arch-1908",
     "classic-yongle-bell-frame-1743",
     "intel-jinghu-nonstop-20261228",
+    "intel-koges-insurance-link-20261228",
     "intel-palghar-interlocking-20261227",
     "intel-poland-s11-bobolice-20261222",
     "startup-junipeer-monitor-mcp-20261216",
