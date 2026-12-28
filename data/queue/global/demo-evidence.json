@@ -1,11 +1,11 @@
 {
   "day": "2026-12-28",
-  "searched": 0,
-  "examined": 0,
-  "apiCalls": 2,
-  "readme": 0,
+  "searched": 120,
+  "examined": 21,
+  "apiCalls": 15,
+  "readme": 21,
   "refused": 0,
-  "status": "unavailable",
+  "status": "ok",
   "candidates": [
     {
       "project": "Huang-Yuchi/LabPilot",
@@ -1679,11 +1679,6 @@
       "day": "2026-12-28"
     },
     {
-      "name": "CARSONBOO/2026-schedule-c-csv-categorizer",
-      "updated": "2026-12-27T06:57:32Z",
-      "day": "2026-12-28"
-    },
-    {
       "name": "HangMine/cult-ui-vue",
       "updated": "2026-12-27T09:02:42Z",
       "day": "2026-12-28",
@@ -1898,21 +1893,141 @@
       "name": "brasseaux712/squadridge-v1-copy",
       "updated": "2026-12-26T22:30:37Z",
       "day": "2026-12-28"
+    },
+    {
+      "name": "DoneitP1/DepBisect",
+      "updated": "2026-12-27T22:05:24Z",
+      "day": "2026-12-28"
+    },
+    {
+      "name": "Geevo/CushtyUI",
+      "updated": "2026-12-27T22:55:30Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "farrashaykar/AnywhereMCP",
+      "updated": "2026-12-28T00:46:44Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "SiddDevZ/launch-video-skill",
+      "updated": "2026-12-26T14:39:43Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "CARSONBOO/2026-schedule-c-csv-categorizer",
+      "updated": "2026-12-27T22:13:30Z",
+      "day": "2026-12-28"
+    },
+    {
+      "name": "paipiange2/ai-minigame-publisher",
+      "updated": "2026-12-26T08:23:21Z",
+      "day": "2026-12-28"
+    },
+    {
+      "name": "nazeeh111/blood-anything",
+      "updated": "2026-12-28T00:09:57Z",
+      "day": "2026-12-28"
+    },
+    {
+      "name": "resarytrew/bookworm",
+      "updated": "2026-12-27T19:24:11Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "Benchmarks-Last-Exam/BenchAuditor",
+      "updated": "2026-12-28T00:51:06Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "pablojacobi/tsukumo",
+      "updated": "2026-12-27T04:35:40Z",
+      "day": "2026-12-28"
+    },
+    {
+      "name": "bravohenry/tahoeui",
+      "updated": "2026-12-27T09:07:03Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "bianxg/equity-anchor-workbench",
+      "updated": "2026-12-27T08:24:34Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "zhengnanli/round-gauge",
+      "updated": "2026-12-27T23:37:47Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "harsh-h4x/ThinkDock",
+      "updated": "2026-12-27T14:47:06Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "ribelo/skybleed",
+      "updated": "2026-12-27T07:08:24Z",
+      "day": "2026-12-28"
+    },
+    {
+      "name": "overbost/CybernetLW",
+      "updated": "2026-12-27T17:22:15Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "isthisben/jolt",
+      "updated": "2026-12-26T12:59:11Z",
+      "day": "2026-12-28"
+    },
+    {
+      "name": "praveen-tripathi0/prlens",
+      "updated": "2026-12-27T23:21:55Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "veraniusgate/veranius",
+      "updated": "2026-12-26T11:09:35Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "Libertyzz120/orca-task-inbox",
+      "updated": "2026-12-26T14:22:12Z",
+      "day": "2026-12-28",
+      "retryAt": 1798440702513
+    },
+    {
+      "name": "anomalyco/blood-web",
+      "updated": "2026-12-27T22:53:45Z",
+      "day": "2026-12-28"
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"デモ動画\" in:readme",
-      "unavailable": true
+      "date": "created",
+      "term": "demo in:readme stars:>=5",
+      "returned": 60,
+      "eligible": 57
     },
     {
       "date": "created",
-      "term": "\"デモ\" \"ダウンロード\" in:readme",
-      "unavailable": true
+      "term": "\"offline demo\" in:readme",
+      "returned": 60,
+      "eligible": 55
     }
   ],
-  "releases": 0,
+  "releases": 6,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
