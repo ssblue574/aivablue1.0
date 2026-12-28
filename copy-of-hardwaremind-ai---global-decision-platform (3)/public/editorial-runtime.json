@@ -34420,6 +34420,47 @@
   ],
   "articles": [
     {
+      "id": "intel-samsung-isocell-hpu-20261228",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-28",
+      "displayDate": "2026-12-28",
+      "line": "资讯",
+      "source": "三星半导体",
+      "sourceUrl": "https://semiconductor.samsung.com/image-sensor/mobile-image-sensor/isocell-hpu/",
+      "locales": {
+        "zh": {
+          "title": "三星公布两亿像素 ISOCELL HPU，单像素满阱容量提高12.5%",
+          "lead": "同样是两亿像素，三星把像素间距从0.6微米增至0.7微米，让亮部有更多记录余量。高速视频的最高帧率则取决于对焦模式。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12月28日，韩国三星半导体公开了移动图像传感器 ISOCELL HPU 的技术规格。它沿用了上一款 HPC 的 DeepPix 技术，光学格式从1/1.3英寸变为1/1.1英寸。把摄像模组拆开看，镜头负责把光投到感光面上，下面这块芯片负责把光转换为可读出的电荷。这次变化落在感光面上，关系到拍摄逆光人物时，脸和身后的天空能否同时保留纹理。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "以窗边拍人像为例，如果按人脸亮度曝光，窗外白云对应的像素可能先装满电荷。此后即使云层各处亮度不同，读出的值也会挤在上限附近。三星扩大了光电二极管的面积，公布的单像素满阱容量上限从16万个电子增至18万个电子。新增的两万个电子给记录亮部留下了空间，但像素收集电荷的速度也变了，不能由此直接推算整幅画面的动态范围提高了多少。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "三星给出的另一项变化是灵敏度比 HPC 提高36%。看这个数字时要对齐输出模式。按厂商的内部测试，照度为一勒克斯、曝光一秒时，全分辨率模式的灵敏度折算为1810个电子，1250万像素模式下为28960个电子。两者相差16倍，后者把更多感光单元的信号合在一起输出，画面的采样点也随之减少。拿后一组数和其他芯片的全分辨率数据比较，会把合并像素的收益算进单个像素的性能。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "视频规格也有取舍。三星把每秒180帧的4K录制限定在部分相位检测模式下，采用全像素相位检测自动对焦时，4K对应每秒120帧。拍摄快速移动的主体，前者能为慢放多留下一半画格，后者则提供更完整的相位检测覆盖。终端厂商会开放哪些组合、能持续录制多久，以及弱光下有多少画格能准确合焦，仍要等具体模组和整机实测。"
+            }
+          ],
+          "insight": "检验这次改动，最有用的是在相同快门、光圈和输出尺寸下拍一张窗边逆光人像，先对齐人脸亮度，再比较窗外过曝面积和脸部暗处噪声。灵敏度和满阱容量同时上升，只有把两端放在同一次曝光里看，才能判断新增容量能否换来更多可用层次。"
+        }
+      },
+      "image": "/images/cards/intel-samsung-isocell-hpu-20261228.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Samsung_SGH-D880_-_camera_exploded-0921.jpg",
+      "imageCredit": "© Raimond Spekking / Wikimedia Commons，三星 SGH-D880 旧款摄像模组拆解资料照，仅示意镜头与感光器件位置，非 HPU 实物。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Samsung_SGH-D880_-_camera_exploded-0921.jpg",
+      "admittedOn": "2026-12-28"
+    },
+    {
       "id": "startup-gaussy-dhc-omnisorter-20261222",
       "channel": "startup",
       "occurredAt": "2026-12-22",

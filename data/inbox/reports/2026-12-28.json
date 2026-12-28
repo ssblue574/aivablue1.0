@@ -22,13 +22,13 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 19,
+      "admitted": 20,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 13,
-      "pendingRelease": 6,
-      "openTopics": 13,
+      "pendingRelease": 7,
+      "openTopics": 14,
       "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
@@ -79,7 +79,7 @@
       "stalled": 1,
       "visible": 19,
       "pendingRelease": 9,
-      "openTopics": 7,
+      "openTopics": 9,
       "nextDayDrafts": 14,
       "reserveGap": 0,
       "writeNow": 0,
@@ -101,11 +101,11 @@
         "classic-chengyang-mortise-1983",
         "classic-guangzhou-overflow-clock-1316",
         "classic-hankow-customs-weights-19240118",
+        "classic-kalkabury-vixen-1876",
         "classic-keage-boat-cradle-1890",
         "classic-kennedy-crawler-level-19650123",
         "classic-kowloon-timeball-19080108",
         "classic-newport-trolley-19060912",
-        "classic-penfold-aperture-1866",
         "classic-point-reyes-lens-1870",
         "classic-surveyor-camera-dust-1969",
         "classic-tianjin-jiefang-counterweight-1927",
@@ -134,7 +134,7 @@
         "startup-zpark-qxb-haparanda-20261208"
       ],
       "failed": [
-        "classic-kalkabury-vixen-1876",
+        "classic-penfold-aperture-1866",
         "intel-abutisht-grade-separation-20261227",
         "intel-linux75-strix-20261227"
       ],
@@ -142,17 +142,17 @@
         "classic-crompton-carriage-1779"
       ]
     },
-    "checkedAt": "2026-12-28T08:53:42.097Z",
+    "checkedAt": "2026-12-28T11:27:04.854Z",
     "eligibleIds": [
       "classic-chengyang-mortise-1983",
       "classic-crompton-carriage-1779",
       "classic-guangzhou-overflow-clock-1316",
       "classic-hankow-customs-weights-19240118",
+      "classic-kalkabury-vixen-1876",
       "classic-keage-boat-cradle-1890",
       "classic-kennedy-crawler-level-19650123",
       "classic-kowloon-timeball-19080108",
       "classic-newport-trolley-19060912",
-      "classic-penfold-aperture-1866",
       "classic-point-reyes-lens-1870",
       "classic-surveyor-camera-dust-1969",
       "classic-tianjin-jiefang-counterweight-1927",
@@ -192,7 +192,7 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 19,
+    "pending": 20,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -201,8 +201,8 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 66,
-  "totalAdmitted": 49,
+  "uniqueAdmitted": 67,
+  "totalAdmitted": 50,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -220,7 +220,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 19,
+      "admitted": 20,
       "waiting": 0,
       "reference": 10
     },
@@ -389,7 +389,7 @@
     },
     "intel": {
       "today": {
-        "total": 19,
+        "total": 20,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -438,7 +438,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 115,
+        "total": 116,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -765,13 +765,23 @@
     "admitted": 17,
     "target": 10
   },
-  "candidateIdsToday": 73,
-  "selectedIds": 57,
-  "assignedDistinct": 57,
+  "candidateIdsToday": 91,
+  "selectedIds": 60,
+  "assignedDistinct": 66,
   "batches": [
     {
-      "version": "current",
+      "version": "06a5806389323a255d2353682327ce48960c588bd4566a369cde904be3d362eb",
       "planned": 57,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 60,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -828,6 +838,7 @@
     "intel-palghar-interlocking-20261227",
     "intel-poland-s11-bobolice-20261222",
     "intel-qena-sleeper-supply-20261226",
+    "intel-samsung-isocell-hpu-20261228",
     "intel-sungei-bedok-interchange-20261226",
     "intel-taihang-xiyu-20261226",
     "intel-xuwei-unit-two-20261227",
@@ -918,6 +929,7 @@
     "intel-koges-insurance-link-20261228",
     "intel-palghar-interlocking-20261227",
     "intel-poland-s11-bobolice-20261222",
+    "intel-samsung-isocell-hpu-20261228",
     "intel-yalong-zhalashan-wind-20261228",
     "startup-gaussy-dhc-omnisorter-20261222",
     "startup-junipeer-monitor-mcp-20261216",
