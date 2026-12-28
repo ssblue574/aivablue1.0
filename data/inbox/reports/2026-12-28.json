@@ -29,11 +29,11 @@
       "visible": 13,
       "pendingRelease": 6,
       "openTopics": 13,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 11,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     }
   },
@@ -99,18 +99,21 @@
     "rehearsal": {
       "passed": [
         "classic-chengyang-mortise-1983",
+        "classic-guangzhou-overflow-clock-1316",
         "classic-hankow-customs-weights-19240118",
         "classic-keage-boat-cradle-1890",
         "classic-kennedy-crawler-level-19650123",
         "classic-kowloon-timeball-19080108",
         "classic-newport-trolley-19060912",
         "classic-penfold-aperture-1866",
+        "classic-point-reyes-lens-1870",
         "classic-surveyor-camera-dust-1969",
         "classic-tianjin-jiefang-counterweight-1927",
         "classic-wouda-flywheels-19201007",
         "classic-yangshupu-slow-beds-18830801",
         "intel-byd-city-navigation-20261227",
         "intel-changchun-line3-south-20261227",
+        "intel-geespace-iot-72-20261227",
         "intel-gia-bay-bridge-20261227",
         "intel-hcmc-tidal-gates-20261227",
         "intel-heliopolis-cable-20261227",
@@ -132,16 +135,12 @@
       ],
       "failed": [
         "classic-kalkabury-vixen-1876",
+        "intel-abutisht-grade-separation-20261227",
         "intel-linux75-strix-20261227"
       ],
-      "untested": [
-        "classic-guangzhou-overflow-clock-1316",
-        "classic-point-reyes-lens-1870",
-        "intel-abutisht-grade-separation-20261227",
-        "intel-geespace-iot-72-20261227"
-      ]
+      "untested": []
     },
-    "checkedAt": "2026-12-28T04:57:39.029Z",
+    "checkedAt": "2026-12-28T08:53:42.097Z",
     "eligibleIds": [
       "classic-chengyang-mortise-1983",
       "classic-guangzhou-overflow-clock-1316",
@@ -156,7 +155,6 @@
       "classic-tianjin-jiefang-counterweight-1927",
       "classic-wouda-flywheels-19201007",
       "classic-yangshupu-slow-beds-18830801",
-      "intel-abutisht-grade-separation-20261227",
       "intel-byd-city-navigation-20261227",
       "intel-changchun-line3-south-20261227",
       "intel-geespace-iot-72-20261227",
@@ -502,7 +500,7 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -535,11 +533,11 @@
             1
           ],
           [
-            "info.gov.hk",
+            "geespace.com",
             1
           ],
           [
-            "nasa.gov",
+            "info.gov.hk",
             1
           ]
         ]
