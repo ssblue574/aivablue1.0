@@ -1,0 +1,23 @@
+{
+  "id": "intel-linux75-strix-20261227",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-27",
+  "source": "Phoronix 原始测试、Linux 内核开发文档及 AMD",
+  "sourceUrl": "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks",
+  "verifiedSources": [
+    "https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks",
+    "https://docs.kernel.org/process/2.Process.html",
+    "https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-300-series/amd-ryzen-ai-max-plus-pro-395.html"
+  ],
+  "title": "Linux 7.5 开发版初测，AMD 平台进程通信加快，重负载图形表现持平",
+  "lead": "Phoronix 在同一台工作站上对比了两个内核版本。管道、消息传递和本机网络吞吐测试都有改善，结果尚不能外推到其他处理器。",
+  "content": "12月27日，技术媒体 Phoronix 的迈克尔·拉拉贝尔公布了对 Linux 7.5 开发中代码的第一轮性能测试。在他使用的惠普 ZBook Ultra G1a 上，新内核在多项考查程序之间如何交换数据的测试里领先。把同一台机器用来运行更吃显卡性能的图形任务，两个版本的成绩却几乎没有拉开距离。\n\n这次对照用的是 Linux 7.4 稳定版和截至12月24日的内核开发代码。测试机搭载 AMD 锐龙 AI Max+ PRO 395，代号 Strix Halo，集成 Radeon 8060S 图形处理器。按照 Linux 内核团队公布的开发流程，新功能通常先集中合入主线，合并窗口关闭后才有首个候选版。拉拉贝尔取样时窗口仍然开放，后续提交的代码还可能改变结果。\n\n管道测试可以帮助理解这些分数的含义。一个进程向管道写数据，另一个进程从管道读数据，反复执行就能观察系统处理这类交接的效率。此次在两套不同的测试工具中，管道项目都是开发版跑得更快。使用 System V 消息传递机制和内存映射的单项测试也出现改善。\n\n网络部分尤其容易被误读。测试者用 fireperf 同时开了16条并行连接，客户端的发送速率和服务端的接收速率都在新内核下领先。但连接指向本机，数据不需要穿过办公室的交换机或无线接入点。这组数字能帮助排查同机服务之间的数据传输开销，无法预测更换内核后从外部服务器下载文件能快多少。\n\n在分辨率同为2880×1800的两项较轻游戏测试中，帧率只有小幅上升。结合高负载图形测试的持平结果，作者推测部分增益可能来自处理器调度改进。目前还没有逐项撤回相关补丁的对照实验，具体是哪一处代码带来的变化仍待确认。",
+  "insight": "运行本地推理服务的团队可以把请求排队、进程间传输和模型计算分别计时。此次差异主要出现在前两类开销相关的单项测试，若实际服务的大部分时间都花在显卡计算上，就没有依据用管道测试的增幅来估算每秒能生成多少个词元。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/LinuxCon_Europe_Linus_Torvalds_02.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_02.jpg",
+  "imageCredit": "Krd / Wikimedia Commons，Linus Torvalds 在2014年欧洲 LinuxCon 演讲的资料照，非评测现场。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+}
