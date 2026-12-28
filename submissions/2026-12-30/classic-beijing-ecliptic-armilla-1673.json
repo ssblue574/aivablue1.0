@@ -1,0 +1,94 @@
+{
+  "id": "classic-beijing-ecliptic-armilla-1673",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "清明在铜圈的哪一格？北京古观象台的黄道经纬仪",
+  "gist": "北京古观象台上有一只斜着安放的铜圈。把太阳在天空中的周年路径搬到圈上，春分和清明就隔了十五度。",
+  "source": "北京天文馆",
+  "sourceUrl": "https://www.bjp.org.cn/kxyj/zpzs/tql/4028f10f71765a28017177347f1000e3.shtml",
+  "verifiedSources": [
+    "https://www.bjp.org.cn/kxyj/zpzs/tql/4028f10f71765a28017177347f1000e3.shtml",
+    "https://mrijournal.riccimac.org/index.php/en/issues/issue-12/300-mrij12-ai-1-en",
+    "https://www.hko.gov.hk/sc/gts/time/24solarterms.htm",
+    "https://pg.js.cn/guide/AncientObservatory/ancient-astronomy/huang-dao-jing-wei-yi.html"
+  ],
+  "occurredAt": "1673",
+  "category": "天文仪器",
+  "risk": "靠日光投影对准刻度，阴天难以直接测读太阳位置。",
+  "gap": "节气等分的是黄经。要从角度得到日历上的交节时刻，还需要推算。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Beijing_Ancient_Observatory_91043.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Ancient_Observatory_91043.jpg",
+  "imageCredit": "G41rn8 摄，Beijing Ancient Observatory 91043，Wikimedia Commons，CC BY-SA 4.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Ancient_Observatory_91043.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "北京古观象台 · 黄道经纬仪",
+    "opening": "日历把清明标在某一天，天文台还能报出交节的具体时刻。要弄懂这个时刻究竟指什么，可以先到北京古观象台台顶找一只斜着的铜圈。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "把太阳一年的路安在台顶",
+        "body": "站在地球上，以远处的恒星作背景，太阳一年间在天球上走过的路线叫黄道。想记下太阳走到了哪里，最方便的办法之一，就是沿这条路标上度数。1669年至1673年，南怀仁监制了一架专为黄道坐标而设的仪器。今天它仍在台顶，高3.492米，重2752千克。",
+        "facts": [
+          {
+            "label": "制成时间",
+            "value": "1673年"
+          },
+          {
+            "label": "监制者",
+            "value": "南怀仁"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "斜圈和立圈各管什么",
+        "body": "从外往里看，先是一只沿南北方向竖立的子午圈。再往里，极至圈里套着倾斜的黄道圈，圈面与地球公转轨道所在的平面平行。穿过黄道南北两极的轴与这个面垂直，最里面的黄道经圈可以绕轴转动。这样一来，一圈标明沿黄道走了多远，另一圈量出天体偏离黄道多少。",
+        "facts": [
+          {
+            "label": "黄道圈",
+            "value": "标有度数和黄道十二宫"
+          },
+          {
+            "label": "黄道经圈",
+            "value": "可绕黄极轴旋转"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "让一线阳光落到轴上",
+        "body": "测节气时，观测者要转动黄道圈，让阳光沿着圈面照过来，再向东或向西移动圈上的游表。等到窄缝透过的光正好落在通轴上，就能读出游表所指的刻度。这套办法也有很直观的局限。厚云遮住太阳，缝里投不出清楚的亮线，观测者就少了判断是否对准的依据。",
+        "facts": [
+          {
+            "label": "可移动部件",
+            "value": "游表"
+          },
+          {
+            "label": "对准标志",
+            "value": "缝隙投光落在通轴上"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "从春分走十五度就是清明",
+        "body": "把整圈三百六十度分成二十四份，每份正好十五度。以春分点为零度，顺着黄经增加的方向数，第一站十五度是清明，到二百七十度是冬至。今天香港天文台公布的节气表仍按这套角度排列。查表时，清明一栏的日期和时刻，回答的正是当年铜圈上的问题，太阳何时走到黄经十五度？",
+        "facts": [
+          {
+            "label": "春分",
+            "value": "太阳黄经0°"
+          },
+          {
+            "label": "清明",
+            "value": "太阳黄经15°"
+          }
+        ]
+      }
+    ]
+  }
+}
