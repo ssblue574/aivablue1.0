@@ -33,8 +33,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 6,
+      "verifiedReserveGap": 4
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "flash": {
       "label": "发布快讯",
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 19,
       "openTopics": 0,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     }
   },
   "priority": [
@@ -97,11 +97,8 @@
   "inventory": {
     "day": "2026-12-29",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-hankow-customs-weights-19240118",
-        "classic-kalkabury-vixen-1876",
         "classic-keage-boat-cradle-1890",
         "classic-kennedy-crawler-level-19650123",
         "classic-kowloon-timeball-19080108",
@@ -111,12 +108,8 @@
         "classic-tianjin-jiefang-counterweight-1927",
         "classic-yangshupu-slow-beds-18830801",
         "intel-byd-city-navigation-20261227",
-        "intel-changchun-line3-south-20261227",
-        "intel-gia-bay-bridge-20261227",
-        "intel-hcmc-tidal-gates-20261227",
         "intel-heliopolis-cable-20261227",
         "intel-iss-spare-pump-20261227",
-        "intel-linux75-strix-20261227",
         "intel-qinghua-express-20261227",
         "intel-rooppur-trial-licence-20261227",
         "intel-sanand-warning-pa-20261227",
@@ -130,12 +123,21 @@
         "startup-vastnaut-one-fulfillment-20261210",
         "startup-vizzio-dubai-silicon-oasis-20261208",
         "startup-zpark-qxb-haparanda-20261208"
+      ],
+      "failed": [
+        "classic-kalkabury-vixen-1876",
+        "intel-linux75-strix-20261227"
+      ],
+      "untested": [
+        "intel-changchun-line3-south-20261227",
+        "intel-gia-bay-bridge-20261227",
+        "intel-hcmc-tidal-gates-20261227",
+        "intel-hk-ai-forms-20261227"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-28T00:54:39.967Z",
     "eligibleIds": [
       "classic-hankow-customs-weights-19240118",
-      "classic-kalkabury-vixen-1876",
       "classic-keage-boat-cradle-1890",
       "classic-kennedy-crawler-level-19650123",
       "classic-kowloon-timeball-19080108",
@@ -149,8 +151,8 @@
       "intel-gia-bay-bridge-20261227",
       "intel-hcmc-tidal-gates-20261227",
       "intel-heliopolis-cable-20261227",
+      "intel-hk-ai-forms-20261227",
       "intel-iss-spare-pump-20261227",
-      "intel-linux75-strix-20261227",
       "intel-qinghua-express-20261227",
       "intel-rooppur-trial-licence-20261227",
       "intel-sanand-warning-pa-20261227",
@@ -485,14 +487,43 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 6,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "CN": 1,
+          "EG": 1,
+          "IN": 1
+        },
+        "exposed": {
+          "CN": 1,
+          "EG": 1,
+          "IN": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "bssnews.net",
+            1
+          ],
+          [
+            "nasa.gov",
+            1
+          ],
+          [
+            "nbd.com.cn",
+            1
+          ],
+          [
+            "news.dayoo.com",
+            1
+          ],
+          [
+            "pib.gov.in",
+            1
+          ]
+        ]
       }
     },
     "startup": {
@@ -644,14 +675,53 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 10,
+        "subjects": {
+          "US": 1,
+          "JP": 2,
+          "SE": 3,
+          "CN": 2,
+          "KR": 1,
+          "SG": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
+        "sources": {
+          "SE": 2
+        },
+        "exposed": {
+          "US": 1,
+          "JP": 2,
+          "SE": 3,
+          "CN": 2,
+          "KR": 1,
+          "SG": 1
+        },
+        "concentrated": [
+          "SE"
+        ],
+        "topSources": [
+          [
+            "prnewswire.com",
+            4
+          ],
+          [
+            "beyondnextventures.com",
+            1
+          ],
+          [
+            "globalbrains.com",
+            1
+          ],
+          [
+            "mynewsdesk.com",
+            1
+          ],
+          [
+            "skandiafastigheter.se",
+            1
+          ]
+        ]
       }
     }
   },
