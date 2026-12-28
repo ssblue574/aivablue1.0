@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 15,
+      "admitted": 16,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 13,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 41,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -188,8 +188,8 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 7,
-    "needed": 3,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -197,7 +197,7 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 54,
+  "uniqueAdmitted": 55,
   "totalAdmitted": 39,
   "lines": {
     "科技": {
@@ -540,8 +540,9 @@
     },
     "startup": {
       "today": {
-        "total": 15,
+        "total": 16,
         "subjects": {
+          "JP": 1,
           "DE": 1,
           "SE": 1,
           "IL": 2,
@@ -556,9 +557,11 @@
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
+          "JP": 1,
           "DE": 1
         },
         "exposed": {
+          "JP": 1,
           "DE": 1,
           "SE": 1,
           "IL": 2,
@@ -585,18 +588,19 @@
             1
           ],
           [
-            "itwm.fraunhofer.de",
+            "en.tokuiten.jp",
             1
           ],
           [
-            "megazone.com",
+            "itwm.fraunhofer.de",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 93,
+        "total": 94,
         "subjects": {
+          "JP": 6,
           "DE": 8,
           "SE": 4,
           "IL": 3,
@@ -615,7 +619,6 @@
           "NL": 1,
           "FI": 1,
           "IN": 2,
-          "JP": 5,
           "DK": 1,
           "ES": 2,
           "AU": 1,
@@ -626,10 +629,10 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
+          "JP": 3,
           "DE": 3,
           "CN": 1,
           "SE": 1,
-          "JP": 2,
           "DK": 1,
           "CA": 2,
           "GB": 4,
@@ -638,6 +641,7 @@
           "AE": 1
         },
         "exposed": {
+          "JP": 6,
           "DE": 8,
           "SE": 4,
           "IL": 3,
@@ -656,7 +660,6 @@
           "NL": 1,
           "FI": 1,
           "IN": 2,
-          "JP": 5,
           "DK": 1,
           "ES": 3,
           "AU": 1,
@@ -751,7 +754,7 @@
   },
   "startup": {
     "since": "2026-12-28",
-    "admitted": 15,
+    "admitted": 16,
     "target": 10
   },
   "candidateIdsToday": 73,
@@ -827,6 +830,7 @@
     "startup-quantumart-megazone-korea-20261218",
     "startup-romodynamics-rp1-actuator-supply-20261217",
     "startup-tensor-robocar-haiphong-sop-20261128",
+    "startup-tokuiten-inochio-tahara-20261125",
     "startup-xpertinc-owl-umeda-paid-pilot-20261210",
     "waveshare-esp32-c6-touch-lcd-154-34659-cn",
     "waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn"
@@ -887,7 +891,8 @@
     "intel-jinghu-nonstop-20261228",
     "intel-palghar-interlocking-20261227",
     "startup-junipeer-monitor-mcp-20261216",
-    "startup-medabsy-itwm-virtual-inspection-20261214"
+    "startup-medabsy-itwm-virtual-inspection-20261214",
+    "startup-tokuiten-inochio-tahara-20261125"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",
