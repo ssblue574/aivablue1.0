@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 14,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -99,10 +99,14 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-iride-nimbus-vv31-20261228"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-iride-nimbus-vv31-20261228"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-wii-pointer-20061202",
