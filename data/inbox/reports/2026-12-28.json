@@ -22,19 +22,19 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 13,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 13,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 6,
-      "verifiedReserveGap": 4
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -108,11 +108,14 @@
         "classic-tianjin-jiefang-counterweight-1927",
         "classic-yangshupu-slow-beds-18830801",
         "intel-byd-city-navigation-20261227",
+        "intel-changchun-line3-south-20261227",
+        "intel-gia-bay-bridge-20261227",
+        "intel-hcmc-tidal-gates-20261227",
         "intel-heliopolis-cable-20261227",
+        "intel-hk-ai-forms-20261227",
         "intel-iss-spare-pump-20261227",
         "intel-qinghua-express-20261227",
         "intel-rooppur-trial-licence-20261227",
-        "intel-sanand-warning-pa-20261227",
         "startup-boodlebox-shared-context-20261207",
         "startup-entaar-dolphin-series-a-20261202",
         "startup-palats-amf-skandia-reuse-20261117",
@@ -126,18 +129,15 @@
       ],
       "failed": [
         "classic-kalkabury-vixen-1876",
-        "intel-linux75-strix-20261227"
+        "intel-linux75-strix-20261227",
+        "intel-sanand-warning-pa-20261227"
       ],
       "untested": [
         "classic-chengyang-mortise-1983",
-        "classic-wouda-flywheels-19201007",
-        "intel-changchun-line3-south-20261227",
-        "intel-gia-bay-bridge-20261227",
-        "intel-hcmc-tidal-gates-20261227",
-        "intel-hk-ai-forms-20261227"
+        "classic-wouda-flywheels-19201007"
       ]
     },
-    "checkedAt": "2026-12-28T00:54:39.967Z",
+    "checkedAt": "2026-12-28T03:29:21.333Z",
     "eligibleIds": [
       "classic-chengyang-mortise-1983",
       "classic-hankow-customs-weights-19240118",
@@ -159,7 +159,6 @@
       "intel-iss-spare-pump-20261227",
       "intel-qinghua-express-20261227",
       "intel-rooppur-trial-licence-20261227",
-      "intel-sanand-warning-pa-20261227",
       "startup-boodlebox-shared-context-20261207",
       "startup-entaar-dolphin-series-a-20261202",
       "startup-palats-amf-skandia-reuse-20261117",
@@ -184,8 +183,8 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -193,8 +192,8 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 51,
-  "totalAdmitted": 37,
+  "uniqueAdmitted": 52,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -212,7 +211,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 13,
+      "admitted": 14,
       "waiting": 0,
       "reference": 10
     },
@@ -381,19 +380,19 @@
     },
     "intel": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 5,
+          "CN": 6,
           "IN": 2,
           "TW": 1,
           "EG": 1,
           "SG": 1
         },
         "exposed": {
-          "CN": 5,
+          "CN": 6,
           "IN": 2,
           "TW": 1,
           "EG": 1,
@@ -416,22 +415,22 @@
             1
           ],
           [
-            "huacheng.gz-cmc.com",
+            "finance.sina.com.cn",
             1
           ],
           [
-            "jtj.sjz.gov.cn",
+            "huacheng.gz-cmc.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 109,
+        "total": 110,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 20,
+          "CN": 21,
           "IN": 9,
           "TW": 1,
           "EG": 1,
@@ -449,7 +448,7 @@
           "AU": 2
         },
         "exposed": {
-          "CN": 20,
+          "CN": 21,
           "IN": 9,
           "TW": 1,
           "EG": 1,
@@ -491,40 +490,44 @@
         ]
       },
       "next": {
-        "total": 6,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "CN": 1,
+          "VN": 2,
           "EG": 1,
-          "IN": 1
+          "HK": 1
         },
         "exposed": {
           "CN": 1,
+          "VN": 2,
           "EG": 1,
-          "IN": 1
+          "HK": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "VN"
+        ],
         "topSources": [
+          [
+            "baochinhphu.vn",
+            1
+          ],
+          [
+            "baoxaydung.vn",
+            1
+          ],
           [
             "bssnews.net",
             1
           ],
           [
+            "info.gov.hk",
+            1
+          ],
+          [
             "nasa.gov",
-            1
-          ],
-          [
-            "nbd.com.cn",
-            1
-          ],
-          [
-            "news.dayoo.com",
-            1
-          ],
-          [
-            "pib.gov.in",
             1
           ]
         ]
@@ -791,6 +794,7 @@
     "intel-chongqing-bess-rail-20261226",
     "intel-cosco-tianjin-yard-20261225",
     "intel-india-solar-pumps-20261225",
+    "intel-jinghu-nonstop-20261228",
     "intel-kavach-year-review-20261226",
     "intel-ling33-document-20261226",
     "intel-liuying-recovery-20261227",
@@ -871,6 +875,7 @@
     "classic-dawn-xenon-20150306",
     "classic-longzong-ice-vault-2016",
     "classic-sapporo-howard-738-18810812",
+    "intel-jinghu-nonstop-20261228",
     "startup-junipeer-monitor-mcp-20261216"
   ],
   "waitingIds": [
