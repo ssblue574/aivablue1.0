@@ -1,8 +1,57 @@
 {
-  "at": "2026-12-28T23:37:08.693+08:00",
-  "accepted": 0,
+  "at": "2026-12-29T01:14:18.530+08:00",
+  "accepted": 43,
+  "cards": 0,
+  "articles": 25,
   "rejected": 1,
   "skipped": 0,
+  "acceptedIds": [
+    "classic-chengyang-mortise-1983",
+    "classic-crompton-carriage-1779",
+    "classic-denge-strip-1930",
+    "classic-gongguan-gravity-1908",
+    "classic-guangzhou-overflow-clock-1316",
+    "classic-halifax-three-weights-1803",
+    "classic-hankow-customs-weights-19240118",
+    "classic-keage-boat-cradle-1890",
+    "classic-kennedy-crawler-level-19650123",
+    "classic-kowloon-timeball-19080108",
+    "classic-newport-trolley-19060912",
+    "classic-penfold-aperture-1866",
+    "classic-point-reyes-lens-1870",
+    "classic-shiwan-fireholes-2001",
+    "classic-surveyor-camera-dust-1969",
+    "classic-tianjin-jiefang-counterweight-1927",
+    "classic-wouda-flywheels-19201007",
+    "classic-yangshupu-slow-beds-18830801",
+    "intel-artemis3-tanking-rollout-20261228",
+    "intel-byd-city-navigation-20261227",
+    "intel-changchun-line3-south-20261227",
+    "intel-electron-105-mahia-20261227",
+    "intel-geespace-iot-72-20261227",
+    "intel-gia-bay-bridge-20261227",
+    "intel-hcmc-ring3-viaduct-20261228",
+    "intel-hcmc-tidal-gates-20261227",
+    "intel-heliopolis-cable-20261227",
+    "intel-hk-ai-forms-20261227",
+    "intel-huai-gushi-port-20261227",
+    "intel-iss-spare-pump-20261227",
+    "intel-qinghua-express-20261227",
+    "intel-rooppur-trial-licence-20261227",
+    "startup-boodlebox-shared-context-20261207",
+    "startup-entaar-dolphin-series-a-20261202",
+    "startup-palats-amf-skandia-reuse-20261117",
+    "startup-pettichat-pettilive-collar-20261121",
+    "startup-pulmogate-seed-mdd-20261118",
+    "startup-quandela-photonic-chips-20261201",
+    "startup-solvei-vastlanken-fiber-20261210",
+    "startup-thomastone-vietnam-oral-pilot-20261210",
+    "startup-vastnaut-one-fulfillment-20261210",
+    "startup-vizzio-dubai-silicon-oasis-20261208",
+    "startup-zpark-qxb-haparanda-20261208"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -23,22 +72,41 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1798473171269,
+      "retryAt": 1798478448857,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1798473171958,
+      "retryAt": 1798478449432,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-28-startup-sandbase-cloud-sandbox-seed-20261211.json",
       "id": "startup-sandbase-cloud-sandbox-seed-20261211",
       "candidateSha256": "616453c2edba106db87dc28d893027a56b0279355d683e7cc575c00905156c3d",
-      "retryAt": 1798473174456,
+      "retryAt": 1798478451632,
       "reason": "startup-sandbase-cloud-sandbox-seed-20261211 A 来源只有 1 条可读（需 2 条）；不合格：https://pitchbook.com/profiles/company/1677970-09 → blocked（来源访问受限）；https://www.startupresearcher.com/news/sandbase-raises-several-million-us-dollars-in-seed-funding → blocked（来源访问受限）；https://www.sandbase.ai/ → too-short"
+    },
+    {
+      "file": "2026-12-29-intel-linux75-strix-20261227.json",
+      "id": "intel-linux75-strix-20261227",
+      "candidateSha256": "aa4714e6e2403d62d45ae8ba467cd8ae576ef650730d932e036f10b4aa353239",
+      "retryAt": 1798478575560,
+      "reason": "intel-linux75-strix-20261227 A 来源只有 1 条可读（需 2 条）；不合格：https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks → blocked（来源访问受限）；https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-300-series/amd-ryzen-ai-max-plus-pro-395.html → timeout（The operation was aborted）"
+    },
+    {
+      "file": "2026-12-29-intel-sanand-warning-pa-20261227.json",
+      "id": "intel-sanand-warning-pa-20261227",
+      "candidateSha256": "f96e5569842715bf97944ba5a16d56898ac9615accb4260a17c9bbd63a88203a",
+      "retryAt": 1798478595271,
+      "reason": "intel-sanand-warning-pa-20261227 A 来源只有 1 条可读（需 2 条）；不合格：https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355732&lang=2&reg=48 → blocked（来源访问受限）；https://newsonair.gov.in/gujarat-amit-shah-inaugurates-lays-foundation-stones-for-various-development-projects-in-ahmedabad/ → network-error（socket hang up）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 364,
+    "articles": 600,
+    "classics": 303
+  }
 }

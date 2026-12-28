@@ -1,0 +1,26 @@
+{
+  "id": "intel-geespace-iot-72-20261227",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-27",
+  "source": "浙江时空道宇科技有限公司",
+  "sourceUrl": "https://www.geespace.com/news",
+  "verifiedSources": [
+    "https://www.geespace.com/news",
+    "https://www.geespace.com/constellation/",
+    "https://www.chinanews.com/gn/2026/12-27/10755511.shtml",
+    "https://zjnews.zjol.com.cn/zjnews/202612/t20261228_32113295.shtml?v=1.0",
+    "https://m.bjnews.com.cn/detail/1798341882129332.html",
+    "https://www.c114.com.cn/news/41/a1323363.html"
+  ],
+  "title": "时空道宇一期72颗卫星部署完成，远海设备多了几条回传路径",
+  "lead": "捷龙三号从山东海阳附近海域送出12颗物联网卫星，其中包括备份星。对海上浮标和船舶发动机，变化首先体现在短报文的传输保障上。",
+  "content": "12月27日8时51分，捷龙三号运载火箭从山东海阳附近海域起飞，将吉利星座07组的12颗卫星送入预定轨道。研制和运营这套系统的浙江时空道宇科技有限公司当天公布，一期规划的72颗卫星已经部署到位。自2022年6月首批卫星升空至今，这个低轨物联网星座共经历了七次发射。\n\n为什么一年前公司就曾宣布完成组网？在介绍前六次发射成果的技术页面上，时空道宇已经给出了南北极以外的地表覆盖范围，当时在南北纬60度之间可以实现一至两重覆盖。此次发射的卫星中包含规划内的备份星。按公司披露的满编指标，同一纬度范围内的覆盖重数提高到了三至四重。\n\n拿海上浮标来说，终端只需定期报告所在位置、供电状况或传感器读数。某个方向的信号条件变差时，多颗卫星同时覆盖能给系统留出选择其他链路的余地。至于一条告警能否赶在规定时间内到达岸上，还取决于天线周边有没有遮挡、终端何时唤醒以及网络如何调度。\n\n浙江在线报道的实际应用包括广东汕头航标处的浮标和潍柴动力船舶发动机的远海数据回传。陆地上也已有工程机械批量安装卫星通信设备，用于海外缺少地面移动网络的作业区。这些案例说明设备已经接入，现有报道尚未给出同一批设备在此次发射前后的失联时长对比。\n\n公司披露的单条通信能力为1930字节，系统每天可处理4.5亿次通信，可支持2000万用户。前者适合用来估算一次能装下多少条测量记录，后两项描述的是整张网络的容量。船队如果要连续回传机舱视频，不能从这几项数字推算出可用的视频带宽，也不能把可支持的用户数当成实际付费用户数。",
+  "insight": "船队评估这次扩容，最值得记录的是同一航线每次连续收不到数据的时长，以及告警在限时内送达的比例。覆盖重数增加提供了备用路径，只有长时间断报也随之减少，岸上调度人员才能更早识别异常。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Jielong-3_Carrier_Rocket_Maidan_Flight.png",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Jielong-3_Carrier_Rocket_Maidan_Flight.png",
+  "imageCredit": "中国新闻社 China News Service / Wikimedia Commons，捷龙三号2022年12月9日首飞实拍视频截图，非本次任务，裁切转码，CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+}
