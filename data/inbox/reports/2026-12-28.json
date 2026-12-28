@@ -73,15 +73,15 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 20,
+      "admitted": 21,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 19,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 7,
-      "nextDayDrafts": 9,
-      "reserveGap": 1,
+      "nextDayDrafts": 10,
+      "reserveGap": 0,
       "writeNow": 0,
       "met": true,
       "rehearsed": 9,
@@ -129,6 +129,7 @@
         "intel-linux75-strix-20261227"
       ],
       "untested": [
+        "classic-chengyang-mortise-1983",
         "intel-changchun-line3-south-20261227",
         "intel-gia-bay-bridge-20261227",
         "intel-hcmc-tidal-gates-20261227",
@@ -137,6 +138,7 @@
     },
     "checkedAt": "2026-12-28T00:54:39.967Z",
     "eligibleIds": [
+      "classic-chengyang-mortise-1983",
       "classic-hankow-customs-weights-19240118",
       "classic-keage-boat-cradle-1890",
       "classic-kennedy-crawler-level-19650123",
@@ -180,8 +182,8 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 3,
+    "needed": 7,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -189,8 +191,8 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 49,
-  "totalAdmitted": 35,
+  "uniqueAdmitted": 50,
+  "totalAdmitted": 36,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -213,7 +215,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 20,
+      "admitted": 21,
       "waiting": 0,
       "reference": 10
     }
@@ -779,6 +781,7 @@
     "classic-montgolfier-water-hammer-1796",
     "classic-pamban-rolling-lift-19140224",
     "classic-pantheon-foucault-sand-1851",
+    "classic-sapporo-howard-738-18810812",
     "classic-seattle-suspended-deck-20170914",
     "classic-songji-three-rod-pump-19590926",
     "classic-toyoda-shuttle-g-1924",
@@ -863,6 +866,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-dawn-xenon-20150306",
+    "classic-sapporo-howard-738-18810812",
     "startup-junipeer-monitor-mcp-20261216"
   ],
   "waitingIds": [
