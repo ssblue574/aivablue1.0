@@ -1,0 +1,24 @@
+{
+  "id": "intel-nio-cedar-nwm3-20261228",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-28",
+  "source": "蔚来官方微博",
+  "sourceUrl": "https://www.sina.cn/news/detail/5381039386265949.html",
+  "verifiedSources": [
+    "https://www.sina.cn/news/detail/5381039386265949.html",
+    "https://www.nio.com/news/20261125001",
+    "https://cnevpost.com/2026/12/28/nio-system-updates-nwm-3-0/",
+    "https://www.ithome.com/1/048/324.htm"
+  ],
+  "title": "蔚来开始跨芯片推送世界模型3.0，三款车型同步升级语音助手",
+  "lead": "搭载英伟达和蔚来自研芯片的车辆都进入本轮辅助驾驶更新范围。车主判断能否用上新版 NOMI，还要看车机系统分支。",
+  "content": "12月28日，蔚来开始通过在线更新向已交付车辆推送世界模型 NWM 3.0。此前这套辅助驾驶模型已于11月25日在技术日亮相。对老车主来说，这次推送解决了一个具体问题：使用较早一代计算平台的车，也有机会获得同一代模型的更新。\n\n这次更新分成三条软件线。榕系统升级到 Banyan 4.0.0，对应的计算平台采用英伟达 Orin X。雪松和雪松 S 系统分别升级到 Cedar 2.0.0 和 Cedar S 2.0.0，采用蔚来自研的神玑 NX9031 芯片。三条软件线都涉及辅助驾驶升级，但各自的座舱功能和版本号并不相同。即使车型名称相近，也要按车辆实际搭载的系统查看更新说明。\n\n蔚来在当天的公告中明确列出，ET9、ES9 和全新 ES8 随雪松 2.0.0 一起获得 NOMI Intelligence 4.0。这个版本的语音助手能够结合车内外信息，调用不同车载系统里的工具来完成任务。榕和雪松 S 车主即便已经收到新版辅助驾驶，也不能据此认定语音助手已经同步升级。此次公布的是推送起点，具体车辆收到安装包的时间仍可能不同。\n\n在辅助驾驶一侧，蔚来改变了处理连续画面的方式。系统把相邻画面里同一区域随时间产生的变化一起编码，以减少车端处理重复信息的计算量。蔚来此前披露，经过算法、芯片和底盘协同优化，整车控制延迟较上一代降低54%，驾驶员干预次数减少40%。这两项数字来自厂商，并未逐一列出两种芯片在相同道路、车速和天气条件下的对照结果。延迟下降也不能直接换算成相同比例的制动距离缩短。驾驶员仍需持续观察路况并准备接管。",
+  "insight": "跨平台更新最值得验证的是旧硬件能保留多少实际收益。将同一路段、相近车流下每百公里的人工干预次数按芯片和软件版本分别统计，再区分主动变道和因系统判断失误接管，才能看出老车型是否也获得了稳定改善。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Nio_ET9_008.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nio_ET9_008.jpg",
+  "imageCredit": "JustAnotherCarDesigner / Wikimedia Commons，蔚来 ET9 实车资料照，2025年4月3日，CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/"
+}
