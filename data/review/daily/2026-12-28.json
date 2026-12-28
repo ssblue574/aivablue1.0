@@ -66,15 +66,50 @@
         "classics": 257
       },
       "liveFp": "c04bc83cd6727e11"
+    },
+    {
+      "at": "2026-12-28T09:46:07.824+08:00",
+      "slot": "BJ-09",
+      "runId": "52204508199",
+      "attempt": "1",
+      "upstreamId": 52204196716,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 47 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 2,
+        "articles": 26,
+        "classics": 19
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-c6-touch-lcd-154-34659-cn",
+          "waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 316,
+        "articles": 537,
+        "classics": 257
+      },
+      "liveFp": "c04bc83cd6727e11"
     }
   ],
   "main": {
     "counts": {
-      "cards": 336,
+      "cards": 337,
       "articles": 563,
       "classics": 276
     },
-    "fp": "a073ce32434859e3"
+    "fp": "08471b433f9796e4"
   },
-  "mainSha": "df495ccb6d5e48cf730f94f03421b4a80ad35362"
+  "mainSha": "8a024de553c88377ba1d2e900565bf991a0a2247"
 }
