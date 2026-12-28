@@ -34420,6 +34420,54 @@
   ],
   "articles": [
     {
+      "id": "flash-actrig-heel-drift-20261228",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-28",
+      "displayDate": "2026-12-28",
+      "line": "资讯",
+      "source": "ActRig 作者小柯（codexiaoke）",
+      "sourceUrl": "https://github.com/codexiaoke/actrig/releases/tag/v0.6.0",
+      "locales": {
+        "zh": {
+          "title": "ActRig 公开演示三维动画校正，用一条红线看清接球时脚跟滑了多远",
+          "lead": "12 月 28 日，开发者小柯首次公开发布三维动作编排软件 ActRig 身段 0.6.0。作者用同一段篮球接球动作演示了如何固定支撑脚，读者可下载中文离线网页，在浏览器里对照校正前后的画面。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "打开演示页，选择「接球落脚」，红线标出了左脚跟第一次触地的位置。左右两幅画面使用相同的镜头和上半身动作。左边的球员接球时，脚跟沿地面滑离红线。右边启用支撑脚校正后，脚跟留在标记附近。切到「落地转身」，观察点就换到了前脚掌。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "作者公布的测量脚本从第 1312 毫秒到第 1428 毫秒，每毫秒取一次左脚跟的位置，计算它相对触地点的最大水平位移。这一次接地的峰值从 20.526 厘米降至 0.004 厘米，测量不包括脚在空中摆动的阶段。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "开发者可以用 TypeScript 或 JSON 编排动作，在浏览器或 Node.js 中检查关节位置。如果固定落脚点会造成双腿交叉，程序会尝试在脚离地时调整轨迹。两种方式都不合适时，程序保留原动作。"
+            }
+          ],
+          "insight": "判断动画里的脚有没有打滑，先要找准承重部位。转身时脚跟可以抬起，前脚掌仍然着地。只盯着脚踝的位置，容易把自然的提踵也当成错误。"
+        }
+      },
+      "image": "/images/cards/flash-actrig-heel-drift-20261228.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/codexiaoke/actrig/42f0d9f34475dfac2d647a9ee592d74590cf4748/.github/assets/footwork.webp",
+      "imageCredit": "ActRig 接球落脚时左脚跟位置的校正前后对照。Copyright (c) 2026 小柯 (codexiaoke)，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/codexiaoke/actrig/42f0d9f34475dfac2d647a9ee592d74590cf4748/LICENSE",
+      "launch": true,
+      "eventName": "ActRig 身段 0.6.0 三维人体动作编排软件首次公开演示",
+      "eventSourceUrl": "https://github.com/codexiaoke/actrig/releases/tag/v0.6.0",
+      "verifiedSources": [
+        "https://github.com/codexiaoke/actrig/releases/tag/v0.6.0",
+        "https://raw.githubusercontent.com/codexiaoke/actrig/42f0d9f34475dfac2d647a9ee592d74590cf4748/README.md",
+        "https://raw.githubusercontent.com/codexiaoke/actrig/42f0d9f34475dfac2d647a9ee592d74590cf4748/README.zh-CN.md",
+        "https://raw.githubusercontent.com/codexiaoke/actrig/42f0d9f34475dfac2d647a9ee592d74590cf4748/docs/MOTION.md",
+        "https://raw.githubusercontent.com/codexiaoke/actrig/42f0d9f34475dfac2d647a9ee592d74590cf4748/examples/plant-feet.mjs",
+        "https://github.com/codexiaoke/actrig/releases/download/v0.6.0/actrig-lab-0.6.0.html"
+      ],
+      "admittedOn": "2026-12-28"
+    },
+    {
       "id": "intel-samsung-isocell-hpu-20261228",
       "channel": "intel",
       "kind": "headline",

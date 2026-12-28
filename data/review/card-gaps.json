@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-28",
   "summary": {
-    "total": 920,
-    "uniqueIds": 920,
-    "withGaps": 157,
+    "total": 921,
+    "uniqueIds": 921,
+    "withGaps": 158,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 40,
+      "video": 41,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 64,
+      "withGaps": 46,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 41,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 289,
       "withGaps": 51,
@@ -118,17 +129,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "flash": {
-      "total": 63,
-      "withGaps": 45,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 40,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-actrig-heel-drift-20261228",
+      "channel": "flash",
+      "title": "ActRig 公开演示三维动画校正，用一条红线看清接球时脚跟滑了多远",
+      "missing": [
+        "video"
       ]
     },
     {
