@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-28",
   "counts": {
-    "raw": 284,
-    "groups": 248,
+    "raw": 286,
+    "groups": 250,
     "merged": 36,
-    "firstSeen": 9,
+    "firstSeen": 11,
     "reportToday": 3,
     "catalogueToday": 0,
     "samePage": 6,
@@ -15,20 +15,20 @@
     "verify": 7,
     "other": 1,
     "undated": 3,
-    "index": 100,
-    "older": 106,
+    "index": 101,
+    "older": 107,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 75,
-    "issued": 4,
-    "pending": 7,
+    "targets": 76,
+    "issued": 3,
+    "pending": 5,
     "restricted": 2,
-    "pages": 68,
-    "readable": 53,
+    "pages": 71,
+    "readable": 55,
     "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 37,
+    "nativeImages": 39,
     "imageChecked": 9,
     "imageHeaders": 9,
     "salesReview": 0,
@@ -410,10 +410,10 @@
     {
       "day": "2026-12-28",
       "counts": {
-        "raw": 284,
-        "groups": 248,
+        "raw": 286,
+        "groups": 250,
         "merged": 36,
-        "firstSeen": 9,
+        "firstSeen": 11,
         "reportToday": 3,
         "catalogueToday": 0,
         "samePage": 6,
@@ -423,20 +423,20 @@
         "verify": 7,
         "other": 1,
         "undated": 3,
-        "index": 100,
-        "older": 106,
+        "index": 101,
+        "older": 107,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 75,
-        "issued": 4,
-        "pending": 7,
+        "targets": 76,
+        "issued": 3,
+        "pending": 5,
         "restricted": 2,
-        "pages": 68,
-        "readable": 53,
+        "pages": 71,
+        "readable": 55,
         "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 37,
+        "nativeImages": 39,
         "imageChecked": 9,
         "imageHeaders": 9,
         "salesReview": 0,
@@ -1031,6 +1031,33 @@
       "headlineCNY": [],
       "eventHints": [
         "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "defd7d2e766cae670965",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "一图解码：优艾智合上市在即 移动操作机器人全球第一 营收两年增2倍 - 财华智库网",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBzS2FRSnVsWVBlams2bThBRFNXMV9lQ1lBeXYwTXVzcFB5S1ZZYTQ4MmxDNndLMXl4QTJIZk03VkEyQmFSUHl5cm8xeXNxN2xEeUU2RDNsZTlKM1pZZmhtblBvT0NVeGx2dUw0?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-28",
+          "event": "sale"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -3846,6 +3873,35 @@
       "unverifiedPrices": []
     },
     {
+      "id": "1c373e75ec0d0cd3ebb8",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "「うちの子」への想いを、毎日持ち歩けるカタチに。ＪＯＧＧＯが家族型ロボット「LOVOT」と初コラボ、LOVOTのシルエットを型押しした革小物2種を発売",
+          "url": "https://prtimes.jp/main/html/rd/p/000000014.000139291.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-24",
+          "event": "sale"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000014.000139291.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-24",
+      "headlineCNY": [],
+      "eventHints": [
+        "sale"
+      ],
+      "releaseDate": null,
+      "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "376698e901e38239d6aa",
       "model": null,
       "firstSeen": "2026-12-26",
@@ -6202,7 +6258,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -6231,7 +6288,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -8479,6 +8537,12 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000139291.html",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000204.000087924.html",
       "day": "2026-12-28",
       "attempts": 1,
@@ -8947,6 +9011,32 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 40520
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/337.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/322.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
       }
     },
     {
@@ -9664,22 +9754,22 @@
     },
     {
       "hour": 8,
+      "family": "智能收音",
+      "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
+      "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
+      "listedCNY": 1199,
+      "stock": true,
+      "checkedAt": "2026-12-28T10:06:25.044Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 9,
       "family": "骑行与户外装备",
       "title": "Edge Explore 3 Plus",
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
       "checkedAt": "2026-12-28T08:51:07.149Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 9,
-      "family": "智能收音",
-      "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
-      "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
-      "listedCNY": 1199,
-      "stock": true,
-      "checkedAt": "2026-12-28T03:27:53.694Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -10120,7 +10210,7 @@
       {
         "url": "https://github.com/78/xiaozhi-esp32/releases.atom",
         "status": "read",
-        "matches": 0
+        "matches": 1
       },
       {
         "url": "https://github.com/esphome/esphome/releases.atom",
@@ -10143,6 +10233,18 @@
         "matches": 0
       }
     ],
-    "leads": []
+    "leads": [
+      {
+        "family": "嵌入式智能",
+        "model": "ESP32-S3-Touch-RLCD-4.2C",
+        "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-RLCD-4.2C.htm",
+        "listing": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "listedCNY": 179.78,
+        "eventUrl": "https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.1",
+        "issuer": "开源项目",
+        "updated": "2026-12-25",
+        "match": "型号"
+      }
+    ]
   }
 }
