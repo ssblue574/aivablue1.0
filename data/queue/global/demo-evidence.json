@@ -1,11 +1,11 @@
 {
   "day": "2026-12-28",
-  "searched": 97,
-  "examined": 21,
-  "apiCalls": 5,
-  "readme": 21,
+  "searched": 120,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [
     {
       "project": "Huang-Yuchi/LabPilot",
@@ -1376,12 +1376,6 @@
       "day": "2026-12-27"
     },
     {
-      "name": "brunnojob/Star-badges",
-      "updated": "2026-12-26T03:05:09Z",
-      "day": "2026-12-27",
-      "retryAt": 1798397495339
-    },
-    {
       "name": "lerxiu-frst/CodeTree",
       "updated": "2026-12-25T06:49:47Z",
       "day": "2026-12-27",
@@ -2192,23 +2186,29 @@
       "name": "sriranga13/labimportbench",
       "updated": "2026-12-28T04:46:05Z",
       "day": "2026-12-28"
+    },
+    {
+      "name": "brunnojob/Star-badges",
+      "updated": "2026-12-26T03:05:09Z",
+      "day": "2026-12-28",
+      "retryAt": 1798464372827
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"interactive demo\" in:readme",
+      "date": "created",
+      "term": "walkthrough in:readme",
       "returned": 60,
-      "eligible": 56
+      "eligible": 50
     },
     {
       "date": "created",
-      "term": "\"交互演示\" in:readme",
-      "returned": 37,
-      "eligible": 36
+      "term": "\"sample report\" in:readme",
+      "returned": 60,
+      "eligible": 53
     }
   ],
-  "releases": 1,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
