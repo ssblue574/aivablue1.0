@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 19,
+      "admitted": 20,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 19,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 7,
       "nextDayDrafts": 9,
       "reserveGap": 1,
@@ -180,8 +180,8 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 1,
-    "needed": 9,
+    "pending": 2,
+    "needed": 8,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -189,8 +189,8 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 48,
-  "totalAdmitted": 34,
+  "uniqueAdmitted": 49,
+  "totalAdmitted": 35,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -213,7 +213,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 19,
+      "admitted": 20,
       "waiting": 0,
       "reference": 10
     }
@@ -767,6 +767,7 @@
     "classic-bianjing-waterwheel-1092",
     "classic-casio-dw5000c-core-1983",
     "classic-chongqing-twin-ropes-19871024",
+    "classic-dawn-xenon-20150306",
     "classic-fushouling-platform-1969",
     "classic-gezhouba-lock-two-19810627",
     "classic-greenford-incline-2015",
@@ -861,6 +862,7 @@
     "waveshare-esp32-p4-wifi6-touch-lcd-35-33360-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-dawn-xenon-20150306",
     "startup-junipeer-monitor-mcp-20261216"
   ],
   "waitingIds": [

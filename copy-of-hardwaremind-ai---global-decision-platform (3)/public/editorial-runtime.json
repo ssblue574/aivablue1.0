@@ -1,6 +1,95 @@
 {
   "cards": [
     {
+      "id": "classic-dawn-xenon-20150306",
+      "name": "最大推力还不到零点一牛，黎明号怎么追上谷神星？",
+      "gist": "从灶神星转场去谷神星，黎明号把一次急刹车拆成了漫长的调速。两片太阳翼决定了它能用多大劲。",
+      "source": "美国航天局、德国航空航天中心、喷气推进实验室、行星学会",
+      "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/spacecraft/",
+      "occurredAt": "2015-03-06",
+      "image": "/images/cards/classic-dawn-xenon-20150306.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "深空推进",
+      "state": null,
+      "risk": "低推力变轨需要提前规划，太阳翼的可用功率还随日距改变。",
+      "gap": "取进入谷神星轨道日。封面为发射前太阳翼展开测试实拍。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Dawn_solar_panel.jpg",
+      "imageCredit": "NASA/George Shelton，KSC-07PD-1246，Wikimedia Commons，美国公有领域（PD-USGov-NASA）",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Dawn_solar_panel.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · 黎明号离子推进系统",
+        "opening": "高速列车要进站，司机得提前减速。一艘追赶谷神星的飞船更麻烦，站台也在绕太阳跑。既要追上它，又不能冲过去，飞船该从多远开始收速度？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从六万多公里外开始减速",
+            "body": "二〇一五年三月六日，黎明号进入谷神星轨道。德国航空航天中心的记录把减速的起点标在约六万一千公里外。飞船此前已经绕灶神星飞行了一年多，离开后逐渐向太阳系外侧盘旋，一点点把自己绕太阳的路线调得更像谷神星的路线。",
+            "facts": [
+              {
+                "label": "前一站",
+                "value": "灶神星"
+              },
+              {
+                "label": "减速起点",
+                "value": "距谷神星约 6.1 万公里"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先让氙带上电",
+            "body": "发射时，黎明号带了四百二十五千克氙。发动机让氙原子失去电子，再用两层栅极之间的电场把带正电的氙离子加速喷出去。喷流向后，探测器向前。出口还要补进电子，让喷出去的粒子总体上保持电中性，免得飞船自己不断积累电荷。",
+            "facts": [
+              {
+                "label": "推进剂",
+                "value": "氙"
+              },
+              {
+                "label": "加速部件",
+                "value": "两层栅极"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "十九米多的翼展用来发电",
+            "body": "照片里展开的是黎明号的太阳翼。两端相距约十九点七米，在地球离太阳这么远的地方，两翼合计能提供超过十千瓦电力。到了任务中离太阳最远的位置，只剩约一点四千瓦。飞船还有仪器要开，工程师安排推进任务时，也得替其他设备留下用电余量。",
+            "facts": [
+              {
+                "label": "太阳翼数量",
+                "value": "两片"
+              },
+              {
+                "label": "最远处功率",
+                "value": "约 1.4 千瓦"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "把时间算进发动机性能",
+            "body": "这套系统的推力上限只有九十一毫牛。按进入谷神星轨道前后的一档工况，每天只消耗约一百二十克氙。推得轻，单次紧急机动就吃亏，但到这次会合时，黎明号已累计推进一千八百多天。今天评估一台电推进器能不能承担转场任务，除了看推力，还要把电源能供多久、航程允许推多久一起算进去。",
+            "facts": [
+              {
+                "label": "最大推力",
+                "value": "91 毫牛"
+              },
+              {
+                "label": "该阶段每日耗氙",
+                "value": "约 120 克"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-28"
+    },
+    {
       "id": "waveshare-esp32-c6-touch-lcd-154-34659-cn",
       "name": "微雪 ESP32-C6-Touch-LCD-1.54 开发板（触控无锂电池版）",
       "gist": "社区开发者 belovai84 为微雪 1.54 英寸触控板公开了 NOVA OS 源码。板上程序用三次录音学习瑞典语唤醒短语，可在麦克风页面观察匹配结果。云端语音应答需另行配置。",
@@ -58557,6 +58646,95 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-dawn-xenon-20150306",
+      "name": "最大推力还不到零点一牛，黎明号怎么追上谷神星？",
+      "gist": "从灶神星转场去谷神星，黎明号把一次急刹车拆成了漫长的调速。两片太阳翼决定了它能用多大劲。",
+      "source": "美国航天局、德国航空航天中心、喷气推进实验室、行星学会",
+      "sourceUrl": "https://science.nasa.gov/mission/dawn/technology/spacecraft/",
+      "occurredAt": "2015-03-06",
+      "image": "/images/cards/classic-dawn-xenon-20150306.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "深空推进",
+      "state": null,
+      "risk": "低推力变轨需要提前规划，太阳翼的可用功率还随日距改变。",
+      "gap": "取进入谷神星轨道日。封面为发射前太阳翼展开测试实拍。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Dawn_solar_panel.jpg",
+      "imageCredit": "NASA/George Shelton，KSC-07PD-1246，Wikimedia Commons，美国公有领域（PD-USGov-NASA）",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Dawn_solar_panel.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · 黎明号离子推进系统",
+        "opening": "高速列车要进站，司机得提前减速。一艘追赶谷神星的飞船更麻烦，站台也在绕太阳跑。既要追上它，又不能冲过去，飞船该从多远开始收速度？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从六万多公里外开始减速",
+            "body": "二〇一五年三月六日，黎明号进入谷神星轨道。德国航空航天中心的记录把减速的起点标在约六万一千公里外。飞船此前已经绕灶神星飞行了一年多，离开后逐渐向太阳系外侧盘旋，一点点把自己绕太阳的路线调得更像谷神星的路线。",
+            "facts": [
+              {
+                "label": "前一站",
+                "value": "灶神星"
+              },
+              {
+                "label": "减速起点",
+                "value": "距谷神星约 6.1 万公里"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先让氙带上电",
+            "body": "发射时，黎明号带了四百二十五千克氙。发动机让氙原子失去电子，再用两层栅极之间的电场把带正电的氙离子加速喷出去。喷流向后，探测器向前。出口还要补进电子，让喷出去的粒子总体上保持电中性，免得飞船自己不断积累电荷。",
+            "facts": [
+              {
+                "label": "推进剂",
+                "value": "氙"
+              },
+              {
+                "label": "加速部件",
+                "value": "两层栅极"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "十九米多的翼展用来发电",
+            "body": "照片里展开的是黎明号的太阳翼。两端相距约十九点七米，在地球离太阳这么远的地方，两翼合计能提供超过十千瓦电力。到了任务中离太阳最远的位置，只剩约一点四千瓦。飞船还有仪器要开，工程师安排推进任务时，也得替其他设备留下用电余量。",
+            "facts": [
+              {
+                "label": "太阳翼数量",
+                "value": "两片"
+              },
+              {
+                "label": "最远处功率",
+                "value": "约 1.4 千瓦"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "把时间算进发动机性能",
+            "body": "这套系统的推力上限只有九十一毫牛。按进入谷神星轨道前后的一档工况，每天只消耗约一百二十克氙。推得轻，单次紧急机动就吃亏，但到这次会合时，黎明号已累计推进一千八百多天。今天评估一台电推进器能不能承担转场任务，除了看推力，还要把电源能供多久、航程允许推多久一起算进去。",
+            "facts": [
+              {
+                "label": "最大推力",
+                "value": "91 毫牛"
+              },
+              {
+                "label": "该阶段每日耗氙",
+                "value": "约 120 克"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-28"
+    },
     {
       "id": "classic-arecibo-gregorian-dome-1997",
       "name": "阿雷西博的大锅转不动，怎样换个方向看天空？",
