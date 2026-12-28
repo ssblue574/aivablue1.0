@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-28",
   "counts": {
-    "raw": 276,
-    "groups": 241,
+    "raw": 280,
+    "groups": 245,
     "merged": 35,
-    "firstSeen": 2,
-    "reportToday": 0,
+    "firstSeen": 6,
+    "reportToday": 3,
     "catalogueToday": 0,
-    "samePage": 2,
-    "withFields": 2,
-    "namedSpecPages": 6,
-    "withNamedFields": 2,
-    "verify": 4,
+    "samePage": 5,
+    "withFields": 5,
+    "namedSpecPages": 9,
+    "withNamedFields": 5,
+    "verify": 7,
     "other": 1,
     "undated": 3,
-    "index": 96,
+    "index": 97,
     "older": 106,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 72,
+    "targets": 75,
     "issued": 8,
-    "pending": 32,
+    "pending": 27,
     "restricted": 2,
-    "pages": 40,
-    "readable": 31,
-    "nativePrice": 6,
+    "pages": 48,
+    "readable": 37,
+    "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 17,
-    "imageChecked": 4,
-    "imageHeaders": 4,
+    "nativeImages": 22,
+    "imageChecked": 7,
+    "imageHeaders": 7,
     "salesReview": 0,
-    "nativeFeatures": 12,
-    "nativeSpecs": 10,
+    "nativeFeatures": 15,
+    "nativeSpecs": 14,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 50
@@ -410,38 +410,38 @@
     {
       "day": "2026-12-28",
       "counts": {
-        "raw": 276,
-        "groups": 241,
+        "raw": 280,
+        "groups": 245,
         "merged": 35,
-        "firstSeen": 2,
-        "reportToday": 0,
+        "firstSeen": 6,
+        "reportToday": 3,
         "catalogueToday": 0,
-        "samePage": 2,
-        "withFields": 2,
-        "namedSpecPages": 6,
-        "withNamedFields": 2,
-        "verify": 4,
+        "samePage": 5,
+        "withFields": 5,
+        "namedSpecPages": 9,
+        "withNamedFields": 5,
+        "verify": 7,
         "other": 1,
         "undated": 3,
-        "index": 96,
+        "index": 97,
         "older": 106,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 72,
+        "targets": 75,
         "issued": 8,
-        "pending": 32,
+        "pending": 27,
         "restricted": 2,
-        "pages": 40,
-        "readable": 31,
-        "nativePrice": 6,
+        "pages": 48,
+        "readable": 37,
+        "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 17,
-        "imageChecked": 4,
-        "imageHeaders": 4,
+        "nativeImages": 22,
+        "imageChecked": 7,
+        "imageHeaders": 7,
         "salesReview": 0,
-        "nativeFeatures": 12,
-        "nativeSpecs": 10,
+        "nativeFeatures": 15,
+        "nativeSpecs": 14,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 50
@@ -457,7 +457,7 @@
       "paused": [],
       "editorial": {
         "admitted": 2,
-        "visible": 0,
+        "visible": 2,
         "waiting": 0,
         "gap": 8,
         "balanceGap": {
@@ -468,6 +468,66 @@
     }
   ],
   "groups": [
+    {
+      "id": "0014e4a5c169a44f3a79",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "新版家用清洁机器人性能测试国家标准发布：不光看“能不能扫”，还要看“扫得准不准、覆盖全不全”",
+          "url": "https://www.ithome.com/1/048/332.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-28",
+          "event": "announcement",
+          "originalReportDate": "2026-12-28"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/048/332.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-28",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "7f30f2fb33506204cc8a",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "家用清洁机器人新版国标发布！清扫、导航、能耗测试全面升级",
+          "url": "https://news.mydrivers.com/1/1176/1176456.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-28",
+          "event": "announcement",
+          "originalReportDate": "2026-12-28"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1176/1176456.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-28",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
     {
       "id": "8cdecf00e93b679eed5b",
       "model": null,
@@ -489,6 +549,35 @@
       ],
       "indexOnly": false,
       "latestReport": "2026-12-27",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e018348a95744105dfe1",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "「日本のロボットは、キャラクターで勝つ」早稲田大学・尾形哲也教授×HatsuMuv 陽品駒の対談記事を公開",
+          "url": "https://prtimes.jp/main/html/rd/p/000000014.000127494.html",
+          "source": "PR TIMES 原厂发布稿",
+          "index": false,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-28",
+          "event": "announcement"
+        }
+      ],
+      "targets": [
+        "https://prtimes.jp/main/html/rd/p/000000014.000127494.html"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-28",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -870,6 +959,33 @@
           "index": true,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-26",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "ff5b3810340cd694dbac",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "Lingtong Robot hat eine Pre-A-Finanzierungsrunde in Höhe von fast 100 Millionen Yuan abgeschlossen. - 36Kr",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qUk5jaFJPdDhiYllhYVRIZmVZdjBSNHNyNmJPZFNjcTBfbU5PVlVPdXZ5b2xfZ2JTako2SUxxTW1kREN3amhrSERQeFotQ2R6Q1c4Q20tVUVCZ1ZEOUhLQg?oc=5",
+          "source": "36氪",
+          "index": true,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-27",
           "event": "reference"
         }
       ],
@@ -4909,7 +5025,8 @@
           "index": false,
           "firstSeen": "2026-12-22",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         }
       ],
       "targets": [
@@ -6298,7 +6415,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -6356,7 +6483,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "articleDate": "2026-12-14",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-11"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -7557,6 +7694,37 @@
   ],
   "pages": [
     {
+      "url": "https://www.ithome.com/1/048/332.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "新版家用清洁机器人性能测试国家标准发布:不光看“能不能扫”,还要看“扫得准不准、覆盖全不全” - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 67056
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176456.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "家用清洁机器人新版国标发布!清扫、导航、能耗测试全面升级--快科技--科技改变未来",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://news.mydrivers.com/1/1176/1176366.htm",
       "day": "2026-12-28",
       "attempts": 1,
@@ -7568,6 +7736,12 @@
         "features": [],
         "image": null
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000127494.html",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "unexpected-page"
     },
     {
       "url": "https://www.ithome.com/1/047/999.htm",
@@ -8327,6 +8501,30 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "自变量发布新一代通用服务机器人“椰仔”:搭载旗舰具身模型,覆盖多元场景 - IT之家",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "60厘米",
+          "4厘米",
+          "1.8米",
+          "4小时"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/4f9e1ba1-4c1b-4325-9d60-2abfb9576c90.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
       "day": "2026-12-28",
       "attempts": 1,
@@ -8497,6 +8695,267 @@
         "features": [],
         "image": null
       }
+    },
+    {
+      "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://us.shelly.com/products/shelly-blu-gateway-gen3",
+        "sourceUrl": "https://us.shelly.com/collections/new-shelly-products.atom",
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "currency": "USD",
+        "value": 24.99,
+        "image": "https://cdn.shopify.com/s/files/1/0887/9941/2565/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848",
+        "observedOn": "2026-12-28"
+      },
+      "status": "ok",
+      "native": {
+        "model": "Shelly BLU Gateway Gen3",
+        "sku": "3800235261934",
+        "market": "Shelly 美国商城",
+        "articleDate": null,
+        "availability": "in-stock",
+        "price": {
+          "value": 24.99,
+          "currency": "USD",
+          "basis": "Shelly 美国商城目录与在售货号一致",
+          "observedOn": "2026-12-28"
+        },
+        "title": "Shelly BLU Gateway Gen3 - | Shelly USA",
+        "features": [
+          "蓝牙网关",
+          "无线连接"
+        ],
+        "specs": [
+          "60x27x11mm",
+          "10g",
+          "-20°C",
+          "40°C",
+          "5V",
+          "1W",
+          "5W",
+          "2480MHz",
+          "8MB"
+        ],
+        "specPairs": [
+          {
+            "label": "CPU",
+            "value": "Shelly ESP32 C3"
+          },
+          {
+            "label": "Flash",
+            "value": "8 MB"
+          },
+          {
+            "label": "Power supply",
+            "value": "5 V⎓ (from USB Type-A port)"
+          },
+          {
+            "label": "Power consumption",
+            "value": "< 1 W (up to 5 W peak)"
+          },
+          {
+            "label": "Ambient working temperature",
+            "value": "-20 °C to 40 °C / -5 °F to 105 °F"
+          },
+          {
+            "label": "Size (HxWxD)",
+            "value": "60x27x11 mm / 2.36x1.06x0.43 in"
+          },
+          {
+            "label": "Weight",
+            "value": "10 g / 0.35 oz"
+          }
+        ],
+        "image": "https://us.shelly.com/cdn/shop/files/Shelly-BLU-Gateway-Gen3-_ain-image.png?v=1795678848"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 13164
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2026-12-28"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-28"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 38736
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "currency": "USD",
+        "value": 44,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
+        "observedOn": "2026-12-28"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-11"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 44,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-28"
+        },
+        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
+        "features": [
+          "人脸识别",
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "16MB",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "200mAh",
+          "54.0x54.0x16.5mm",
+          "54.0g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "LCD Screen",
+            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
+          },
+          {
+            "label": "6-Axis IMU",
+            "value": "BMI270"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "16-bit I2S amplifier chip AW88298@1W"
+          },
+          {
+            "label": "Product Size",
+            "value": "54.0 x 54.0 x 16.5mm"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      }
     }
   ],
   "worklist": [
@@ -8518,7 +8977,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2026-12-27T20:06:03.448Z",
+      "checkedAt": "2026-12-28T03:27:53.694Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -8528,21 +8987,11 @@
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
-      "checkedAt": "2026-12-27T20:06:01.915Z",
+      "checkedAt": "2026-12-28T03:27:55.183Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
       "hour": 10,
-      "family": "智能感知",
-      "title": "OAK-D-S2",
-      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
-      "listedCNY": 2810,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 11,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -8552,11 +9001,21 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 12,
+      "hour": 11,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
       "listedCNY": 494.9,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 12,
+      "family": "智能感知",
+      "title": "OAK-D-S2",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
+      "listedCNY": 2810,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
@@ -8625,16 +9084,6 @@
     },
     {
       "hour": 20,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 21,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB-POE-ETH",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
@@ -8644,13 +9093,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 22,
+      "hour": 21,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-ROS2-Kit.htm",
       "listedCNY": 7192.21,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 22,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
