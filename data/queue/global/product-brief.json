@@ -22,18 +22,18 @@
     "priceConflicts": 0,
     "targets": 81,
     "issued": 8,
-    "pending": 57,
+    "pending": 49,
     "restricted": 1,
-    "pages": 24,
-    "readable": 21,
-    "nativePrice": 4,
+    "pages": 32,
+    "readable": 27,
+    "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 9,
+    "nativeImages": 13,
     "imageChecked": 5,
     "imageHeaders": 5,
     "salesReview": 0,
-    "nativeFeatures": 9,
-    "nativeSpecs": 5,
+    "nativeFeatures": 11,
+    "nativeSpecs": 8,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 51
@@ -428,18 +428,18 @@
         "priceConflicts": 0,
         "targets": 81,
         "issued": 8,
-        "pending": 57,
+        "pending": 49,
         "restricted": 1,
-        "pages": 24,
-        "readable": 21,
-        "nativePrice": 4,
+        "pages": 32,
+        "readable": 27,
+        "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 9,
+        "nativeImages": 13,
         "imageChecked": 5,
         "imageHeaders": 5,
         "salesReview": 0,
-        "nativeFeatures": 9,
-        "nativeSpecs": 5,
+        "nativeFeatures": 11,
+        "nativeSpecs": 8,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 51
@@ -3720,7 +3720,20 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 2799,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4047,7 +4060,8 @@
           "index": false,
           "firstSeen": "2026-12-26",
           "reportDate": "2026-12-26",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-26"
         }
       ],
       "targets": [
@@ -4076,7 +4090,8 @@
           "index": false,
           "firstSeen": "2026-12-26",
           "reportDate": "2026-12-26",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-26"
         }
       ],
       "targets": [
@@ -4271,14 +4286,15 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1175/1175581.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-24",
+      "latestReport": "2026-12-23",
       "headlineCNY": [],
       "eventHints": [
         "reference"
@@ -4356,7 +4372,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -8588,6 +8605,156 @@
       "day": "2026-12-29",
       "attempts": 1,
       "status": "http-403"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "120fps",
+          "16hours"
+        ],
+        "features": [
+          "眼动追踪"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
+        "reportedPrices": [
+          {
+            "value": 2799,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000139291.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000204.000087924.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/047/975.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "天马宣布 AI 机器人智面屏 CES 2027 全球首发,适配头部曲面造型 - IT之家",
+        "articleDate": "2026-12-26",
+        "specs": [
+          "8英寸",
+          "13.2英寸",
+          "165Hz",
+          "14英寸",
+          "120Hz",
+          "18.5英寸",
+          "27英寸",
+          "144Hz",
+          "15.6英寸"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/f59f273d-e0ec-4c14-92b7-a7903a1d133d.png"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/047/896.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "华为海思发布智能穿戴 RISC-V 芯片 Hi3322V:自研仿 3D GPU、支持星闪 2.0 - IT之家",
+        "articleDate": "2026-12-26",
+        "specs": [
+          "266MHz",
+          "64MHz",
+          "200MHz",
+          "300MHz",
+          "5.9mm",
+          "7.4mm",
+          "-30°C",
+          "85°C",
+          "1.1ms",
+          "2.91ms",
+          "60fps"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/81fa929d-0f4d-423d-9f34-f3d0c832fea1.png"
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1175/1175581.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "索尼曝光手柄按键预判专利!磁传感器搭配内置AI提前触发 未公布量产计划--快科技--科技改变未来",
+        "articleDate": "2026-12-23",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1175/1175678.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "400台人形机器人同步迭代!Figure发布全球最大强化学习设施--快科技--科技改变未来",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "24小时",
+          "5分钟"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/11544",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "PONO PN32-60m 3D LiDAR — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "80°C",
+          "10Hz",
+          "20mm",
+          "30mm",
+          "30V",
+          "4.5W",
+          "63mm",
+          "60mm",
+          "55°C",
+          "4g",
+          "1KHz"
+        ],
+        "features": [],
+        "image": "https://www.switch-science.com/cdn/shop/files/802b8707-83a3-4949-b00d-96665c8eb3a1_1024x1024.png?v=1796622319",
+        "model": "PONO PN32-60m 3D LiDAR",
+        "sku": "11544",
+        "supplierSku": "PONO-PN32",
+        "availability": "in-stock",
+        "price": {
+          "value": 113960,
+          "currency": "JPY",
+          "basis": "日本店标价"
+        }
+      }
     }
   ],
   "worklist": [
@@ -8604,22 +8771,22 @@
     },
     {
       "hour": 9,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-28T22:09:15.698Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 10,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
       "checkedAt": "2026-12-28T16:08:41.414Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 10,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-28T16:08:40.272Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
