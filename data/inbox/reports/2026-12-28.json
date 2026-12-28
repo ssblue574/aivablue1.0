@@ -29,22 +29,22 @@
       "visible": 13,
       "pendingRelease": 2,
       "openTopics": 13,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 13,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 41,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -98,6 +98,7 @@
     "day": "2026-12-29",
     "rehearsal": {
       "passed": [
+        "classic-chengyang-mortise-1983",
         "classic-hankow-customs-weights-19240118",
         "classic-keage-boat-cradle-1890",
         "classic-kennedy-crawler-level-19650123",
@@ -106,6 +107,7 @@
         "classic-penfold-aperture-1866",
         "classic-surveyor-camera-dust-1969",
         "classic-tianjin-jiefang-counterweight-1927",
+        "classic-wouda-flywheels-19201007",
         "classic-yangshupu-slow-beds-18830801",
         "intel-byd-city-navigation-20261227",
         "intel-changchun-line3-south-20261227",
@@ -116,6 +118,7 @@
         "intel-iss-spare-pump-20261227",
         "intel-qinghua-express-20261227",
         "intel-rooppur-trial-licence-20261227",
+        "intel-sanand-warning-pa-20261227",
         "startup-boodlebox-shared-context-20261207",
         "startup-entaar-dolphin-series-a-20261202",
         "startup-palats-amf-skandia-reuse-20261117",
@@ -129,17 +132,14 @@
       ],
       "failed": [
         "classic-kalkabury-vixen-1876",
-        "intel-linux75-strix-20261227",
-        "intel-sanand-warning-pa-20261227"
+        "intel-linux75-strix-20261227"
       ],
       "untested": [
-        "classic-chengyang-mortise-1983",
-        "classic-wouda-flywheels-19201007",
         "intel-abutisht-grade-separation-20261227",
         "intel-geespace-iot-72-20261227"
       ]
     },
-    "checkedAt": "2026-12-28T03:29:21.333Z",
+    "checkedAt": "2026-12-28T04:57:39.029Z",
     "eligibleIds": [
       "classic-chengyang-mortise-1983",
       "classic-hankow-customs-weights-19240118",
@@ -163,6 +163,7 @@
       "intel-iss-spare-pump-20261227",
       "intel-qinghua-express-20261227",
       "intel-rooppur-trial-licence-20261227",
+      "intel-sanand-warning-pa-20261227",
       "startup-boodlebox-shared-context-20261207",
       "startup-entaar-dolphin-series-a-20261202",
       "startup-palats-amf-skandia-reuse-20261117",
@@ -187,8 +188,8 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 7,
+    "needed": 3,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -196,7 +197,7 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 53,
+  "uniqueAdmitted": 54,
   "totalAdmitted": 39,
   "lines": {
     "科技": {
@@ -494,7 +495,7 @@
         ]
       },
       "next": {
-        "total": 9,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -502,17 +503,17 @@
           "CN": 1,
           "VN": 2,
           "EG": 1,
-          "HK": 1
+          "HK": 1,
+          "IN": 1
         },
         "exposed": {
           "CN": 1,
           "VN": 2,
           "EG": 1,
-          "HK": 1
+          "HK": 1,
+          "IN": 1
         },
-        "concentrated": [
-          "VN"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "baochinhphu.vn",
@@ -539,8 +540,9 @@
     },
     "startup": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {
+          "DE": 1,
           "SE": 1,
           "IL": 2,
           "US": 3,
@@ -553,8 +555,11 @@
         },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
+        "sources": {
+          "DE": 1
+        },
         "exposed": {
+          "DE": 1,
           "SE": 1,
           "IL": 2,
           "US": 3,
@@ -565,9 +570,7 @@
           "SG": 1,
           "KR": 1
         },
-        "concentrated": [
-          "US"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "prnewswire.com",
@@ -582,18 +585,19 @@
             1
           ],
           [
-            "megazone.com",
+            "itwm.fraunhofer.de",
             1
           ],
           [
-            "money.udn.com",
+            "megazone.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 92,
+        "total": 93,
         "subjects": {
+          "DE": 8,
           "SE": 4,
           "IL": 3,
           "US": 23,
@@ -608,7 +612,6 @@
           "SA": 1,
           "NZ": 1,
           "CH": 1,
-          "DE": 7,
           "NL": 1,
           "FI": 1,
           "IN": 2,
@@ -623,18 +626,19 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
+          "DE": 3,
           "CN": 1,
           "SE": 1,
           "JP": 2,
           "DK": 1,
           "CA": 2,
-          "DE": 2,
           "GB": 4,
           "KR": 2,
           "ES": 1,
           "AE": 1
         },
         "exposed": {
+          "DE": 8,
           "SE": 4,
           "IL": 3,
           "US": 23,
@@ -649,7 +653,6 @@
           "SA": 1,
           "NZ": 1,
           "CH": 1,
-          "DE": 7,
           "NL": 1,
           "FI": 1,
           "IN": 2,
@@ -748,7 +751,7 @@
   },
   "startup": {
     "since": "2026-12-28",
-    "admitted": 14,
+    "admitted": 15,
     "target": 10
   },
   "candidateIdsToday": 73,
@@ -817,6 +820,7 @@
     "startup-inspatio-r2s2r-workcell-20261214",
     "startup-junipeer-monitor-mcp-20261216",
     "startup-lab-of-future-andheri-centre-20261212",
+    "startup-medabsy-itwm-virtual-inspection-20261214",
     "startup-mothgo-helios-board-map-20261217",
     "startup-neptune-dnv-hull-efficiency-20261211",
     "startup-oval-adapt-nyc-trial-20261203",
@@ -882,7 +886,8 @@
     "classic-sapporo-howard-738-18810812",
     "intel-jinghu-nonstop-20261228",
     "intel-palghar-interlocking-20261227",
-    "startup-junipeer-monitor-mcp-20261216"
+    "startup-junipeer-monitor-mcp-20261216",
+    "startup-medabsy-itwm-virtual-inspection-20261214"
   ],
   "waitingIds": [
     "classic-wii-pointer-20061202",

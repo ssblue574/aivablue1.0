@@ -33886,6 +33886,51 @@
   ],
   "articles": [
     {
+      "id": "startup-medabsy-itwm-virtual-inspection-20261214",
+      "channel": "startup",
+      "occurredAt": "2026-12-14",
+      "displayDate": "2026-12-14",
+      "line": "资讯",
+      "source": "Fraunhofer ITWM",
+      "sourceUrl": "https://www.itwm.fraunhofer.de/en/press-publications/press-releases/2026/2026_12_14_inspection_systems_market-ready.html",
+      "locales": {
+        "zh": {
+          "title": "相机还没下单，先看能否拍清裂纹：德国 Medabsy 引入工业视觉仿真技术",
+          "lead": "12月14日，德国弗劳恩霍夫工业数学研究所（ITWM）披露，研究人员 Petra Gospodnetić 已带着团队开发的虚拟检测技术加入 Medabsy。工厂可以在采购设备前模拟缺陷在镜头下的样子。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "铸铁件表面有一个小孔，装在生产线上的相机能看清吗？工程师可以拿着零件转动角度寻找光线，固定在工位上的相机却只能从预设方向观察。如果光源的位置让孔洞和周围的纹理混在一起，后面的识别软件就很难从画面里找到差别。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "德国丁戈尔芬的 Medabsy 把这一步试验搬到了电脑上。工程师可以把自己的零件三维模型放进虚拟工位，搭配市售相机、镜头和照明部件，模拟系统能够拍到的图像。保持零件不动，改变照明方向或相机角度，就能比较不同方案对同一处缺陷的呈现效果，再决定哪些器材值得买回来实测。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月14日，弗劳恩霍夫工业数学研究所公布了这项技术的转移进展。Medabsy 早在2022年就已成立。此次加入公司的研究人员 Petra Gospodnetić 从博士研究阶段开始开发虚拟检测方法，随后组建团队继续改进，并在工业环境中做了测试。研究所将 Medabsy 列为其第十家衍生企业。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这套技术还能为训练缺陷识别模型制作带标注的图像。以细裂纹为例，开发人员可以分别调整位置、长度和深度，生成图像的同时标出裂纹占据的像素。对产线上很少出现的崩边、气孔等缺陷，团队也可以有针对性地补充样本。研究所没有公布采用这一方法后实际产线的漏检率，也没有给出付费客户数量。"
+            }
+          ],
+          "insight": "国内工厂可以把最容易漏检的一组实物样件留作验收，先让集成商用仿真选出两套光学方案，再在相同节拍下盲测。这样能分别看出选型节省了多少打样时间、真实缺陷还有多少没有拍清。"
+        }
+      },
+      "image": "/images/cards/startup-medabsy-itwm-virtual-inspection-20261214.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://nachrichten.idw-online.de/image/431363/screen",
+      "imageCredit": "© Medabsy，团队在展会现场，图片由 Fraunhofer ITWM 通过 idw 发布",
+      "imageLicenseUrl": "https://nachrichten.idw-online.de/2026/12/14/echnology-for-virtual-inspection-systems-developed-to-market-readiness-fraunhofer-itwm-spins-off-medabsy?groupcolor=5",
+      "founded": "2022年1月",
+      "location": "德国丁戈尔芬市（巴伐利亚州）",
+      "customerType": "制造企业的质量工程团队、机器视觉系统集成商及设备开发人员",
+      "stage": "已有仿真平台，研究所完成工业场景测试并披露技术转移",
+      "gap": "具体采购方、合同金额以及量产线误检率和漏检率均未披露。",
+      "admittedOn": "2026-12-28"
+    },
+    {
       "id": "intel-palghar-interlocking-20261227",
       "channel": "intel",
       "kind": "headline",
