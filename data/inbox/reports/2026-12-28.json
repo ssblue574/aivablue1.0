@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 13,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 41,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -189,7 +189,7 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 15,
+    "pending": 16,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -198,7 +198,7 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 62,
+  "uniqueAdmitted": 63,
   "totalAdmitted": 46,
   "lines": {
     "科技": {
@@ -545,9 +545,9 @@
     },
     "startup": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {
-          "JP": 1,
+          "JP": 2,
           "DE": 1,
           "SE": 1,
           "IL": 2,
@@ -562,11 +562,11 @@
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "JP": 1,
+          "JP": 2,
           "DE": 1
         },
         "exposed": {
-          "JP": 1,
+          "JP": 2,
           "DE": 1,
           "SE": 1,
           "IL": 2,
@@ -603,9 +603,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 94,
+        "total": 95,
         "subjects": {
-          "JP": 6,
+          "JP": 7,
           "DE": 8,
           "SE": 4,
           "IL": 3,
@@ -634,7 +634,7 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "JP": 3,
+          "JP": 4,
           "DE": 3,
           "CN": 1,
           "SE": 1,
@@ -646,7 +646,7 @@
           "AE": 1
         },
         "exposed": {
-          "JP": 6,
+          "JP": 7,
           "DE": 8,
           "SE": 4,
           "IL": 3,
@@ -759,7 +759,7 @@
   },
   "startup": {
     "since": "2026-12-28",
-    "admitted": 16,
+    "admitted": 17,
     "target": 10
   },
   "candidateIdsToday": 73,
@@ -831,6 +831,7 @@
     "startup-air-vev-suntrax-auburndale-20261208",
     "startup-aitomatic-pqpoc-block-b-20261213",
     "startup-chompshop-philly-classrooms-20261201",
+    "startup-gaussy-dhc-omnisorter-20261222",
     "startup-genopsys-800g-ovcs-delivery-20261216",
     "startup-inspatio-r2s2r-workcell-20261214",
     "startup-junipeer-monitor-mcp-20261216",
@@ -909,6 +910,7 @@
     "intel-palghar-interlocking-20261227",
     "intel-poland-s11-bobolice-20261222",
     "intel-yalong-zhalashan-wind-20261228",
+    "startup-gaussy-dhc-omnisorter-20261222",
     "startup-junipeer-monitor-mcp-20261216",
     "startup-medabsy-itwm-virtual-inspection-20261214",
     "startup-tokuiten-inochio-tahara-20261125"
