@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 15,
+      "admitted": 16,
       "gap": 0,
-      "waiting": 3,
-      "stalled": 3,
+      "waiting": 2,
+      "stalled": 2,
       "visible": 13,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 13,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 22,
+      "admitted": 23,
       "gap": 0,
       "waiting": 1,
       "stalled": 1,
       "visible": 19,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 7,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -180,7 +180,6 @@
       "classic-wii-pointer-20061202",
       "intel-east-anglia-three-hvdc-20261215",
       "intel-hornsea-three-first-power-20261217",
-      "intel-poland-s11-bobolice-20261222",
       "startup-sandbase-cloud-sandbox-seed-20261211",
       "startup-slip-robotics-heavy-loads-20261210"
     ]
@@ -188,8 +187,8 @@
   "publication": {
     "nextCheck": "2026-12-28T21:00:00+08:00",
     "threshold": 10,
-    "pending": 8,
-    "needed": 2,
+    "pending": 10,
+    "needed": 0,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -197,8 +196,8 @@
     },
     "targetDay": "2026-12-28"
   },
-  "uniqueAdmitted": 55,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 57,
+  "totalAdmitted": 41,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -216,12 +215,12 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 15,
+      "admitted": 16,
       "waiting": 0,
       "reference": 10
     },
     "精选": {
-      "admitted": 22,
+      "admitted": 23,
       "waiting": 0,
       "reference": 10
     }
@@ -385,11 +384,12 @@
     },
     "intel": {
       "today": {
-        "total": 15,
+        "total": 16,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "PL": 1,
           "CN": 6,
           "IN": 2,
           "TW": 1,
@@ -397,6 +397,7 @@
           "SG": 1
         },
         "exposed": {
+          "PL": 1,
           "CN": 6,
           "IN": 2,
           "TW": 1,
@@ -424,17 +425,18 @@
             1
           ],
           [
-            "huacheng.gz-cmc.com",
+            "gov.pl",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 111,
+        "total": 112,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "PL": 3,
           "CN": 21,
           "IN": 9,
           "TW": 1,
@@ -448,11 +450,11 @@
           "VN": 2,
           "GB": 3,
           "HK": 1,
-          "PL": 2,
           "CA": 1,
           "AU": 2
         },
         "exposed": {
+          "PL": 3,
           "CN": 21,
           "IN": 9,
           "TW": 1,
@@ -466,7 +468,6 @@
           "VN": 2,
           "GB": 3,
           "HK": 1,
-          "PL": 2,
           "CA": 1,
           "AU": 2
         },
@@ -800,6 +801,7 @@
     "classic-sapporo-howard-738-18810812",
     "classic-seattle-suspended-deck-20170914",
     "classic-songji-three-rod-pump-19590926",
+    "classic-tarmo-bow-1907",
     "classic-toyoda-shuttle-g-1924",
     "intel-chongqing-bess-rail-20261226",
     "intel-cosco-tianjin-yard-20261225",
@@ -810,6 +812,7 @@
     "intel-liuying-recovery-20261227",
     "intel-moscow-sofia-desna-20261226",
     "intel-palghar-interlocking-20261227",
+    "intel-poland-s11-bobolice-20261222",
     "intel-qena-sleeper-supply-20261226",
     "intel-sungei-bedok-interchange-20261226",
     "intel-taihang-xiyu-20261226",
@@ -888,8 +891,10 @@
     "classic-dawn-xenon-20150306",
     "classic-longzong-ice-vault-2016",
     "classic-sapporo-howard-738-18810812",
+    "classic-tarmo-bow-1907",
     "intel-jinghu-nonstop-20261228",
     "intel-palghar-interlocking-20261227",
+    "intel-poland-s11-bobolice-20261222",
     "startup-junipeer-monitor-mcp-20261216",
     "startup-medabsy-itwm-virtual-inspection-20261214",
     "startup-tokuiten-inochio-tahara-20261125"
@@ -898,7 +903,6 @@
     "classic-wii-pointer-20061202",
     "intel-east-anglia-three-hvdc-20261215",
     "intel-hornsea-three-first-power-20261217",
-    "intel-poland-s11-bobolice-20261222",
     "startup-sandbase-cloud-sandbox-seed-20261211",
     "startup-slip-robotics-heavy-loads-20261210"
   ],

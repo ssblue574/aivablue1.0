@@ -1,12 +1,13 @@
 {
-  "at": "2026-12-28T14:01:42.603+08:00",
-  "accepted": 1,
+  "at": "2026-12-28T15:25:22.849+08:00",
+  "accepted": 2,
   "cards": 0,
   "articles": 1,
   "rejected": 1,
   "skipped": 0,
   "acceptedIds": [
-    "startup-tokuiten-inochio-tahara-20261125"
+    "intel-poland-s11-bobolice-20261222",
+    "classic-tarmo-bow-1907"
   ],
   "storyPatches": 0,
   "classicPatches": 0,
@@ -30,34 +31,27 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1798439302635,
+      "retryAt": 1798444486223,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1798439303020,
+      "retryAt": 1798444486820,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
-    },
-    {
-      "file": "2026-12-24-intel-poland-s11-bobolice-20261222.json",
-      "id": "intel-poland-s11-bobolice-20261222",
-      "candidateSha256": "6153e8c0d7d498c9d3975627319d31f135ba578b9026f6af8361c1128366e84a",
-      "retryAt": 1798439329227,
-      "reason": "intel-poland-s11-bobolice-20261222 A 来源只有 1 条可读（需 2 条）；不合格：https://www.gov.pl/web/gddkia-szczecin/s11-bobolice---szczecinek-oddana-do-ruchu → timeout（The operation was aborted）；https://www.gov.pl/web/gddkia/s11-bobolice---szczecinek → timeout（The operation was aborted）"
     },
     {
       "file": "2026-12-28-startup-sandbase-cloud-sandbox-seed-20261211.json",
       "id": "startup-sandbase-cloud-sandbox-seed-20261211",
       "candidateSha256": "616453c2edba106db87dc28d893027a56b0279355d683e7cc575c00905156c3d",
-      "retryAt": 1798439331737,
+      "retryAt": 1798444497870,
       "reason": "startup-sandbase-cloud-sandbox-seed-20261211 A 来源只有 1 条可读（需 2 条）；不合格：https://pitchbook.com/profiles/company/1677970-09 → blocked（来源访问受限）；https://www.startupresearcher.com/news/sandbase-raises-several-million-us-dollars-in-seed-funding → blocked（来源访问受限）；https://www.sandbase.ai/ → too-short"
     }
   ],
   "totals": {
-    "cards": 340,
-    "articles": 568,
-    "classics": 279
+    "cards": 341,
+    "articles": 569,
+    "classics": 280
   }
 }
