@@ -14,26 +14,26 @@
     "withNamedFields": 1,
     "verify": 7,
     "other": 4,
-    "undated": 5,
+    "undated": 3,
     "index": 101,
-    "older": 107,
+    "older": 109,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 81,
     "issued": 8,
-    "pending": 65,
-    "restricted": 0,
-    "pages": 16,
-    "readable": 14,
+    "pending": 57,
+    "restricted": 1,
+    "pages": 24,
+    "readable": 21,
     "nativePrice": 4,
     "nativeCNY": 1,
-    "nativeImages": 7,
-    "imageChecked": 4,
-    "imageHeaders": 4,
+    "nativeImages": 9,
+    "imageChecked": 5,
+    "imageHeaders": 5,
     "salesReview": 0,
-    "nativeFeatures": 6,
-    "nativeSpecs": 4,
+    "nativeFeatures": 9,
+    "nativeSpecs": 5,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 51
@@ -420,26 +420,26 @@
         "withNamedFields": 1,
         "verify": 7,
         "other": 4,
-        "undated": 5,
+        "undated": 3,
         "index": 101,
-        "older": 107,
+        "older": 109,
         "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 81,
         "issued": 8,
-        "pending": 65,
-        "restricted": 0,
-        "pages": 16,
-        "readable": 14,
+        "pending": 57,
+        "restricted": 1,
+        "pages": 24,
+        "readable": 21,
         "nativePrice": 4,
         "nativeCNY": 1,
-        "nativeImages": 7,
-        "imageChecked": 4,
-        "imageHeaders": 4,
+        "nativeImages": 9,
+        "imageChecked": 5,
+        "imageHeaders": 5,
         "salesReview": 0,
-        "nativeFeatures": 6,
-        "nativeSpecs": 4,
+        "nativeFeatures": 9,
+        "nativeSpecs": 5,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 51
@@ -791,7 +791,8 @@
           "index": false,
           "firstSeen": "2026-12-27",
           "reportDate": "2026-12-27",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-27"
         }
       ],
       "targets": [
@@ -1001,20 +1002,21 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-10-28"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display"
       ],
       "indexOnly": false,
-      "latestReport": null,
+      "latestReport": "2026-10-28",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -1030,20 +1032,21 @@
           "index": false,
           "firstSeen": "2026-12-13",
           "reportDate": null,
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-11-10"
         }
       ],
       "targets": [
         "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot"
       ],
       "indexOnly": false,
-      "latestReport": null,
+      "latestReport": "2026-11-10",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
       ],
       "releaseDate": null,
-      "queue": "undated",
+      "queue": "older",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -3578,7 +3581,35 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ithome.com/1/040/128.htm",
+          "articleDate": "2026-12-10",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-10"
+          },
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8081,6 +8112,24 @@
         "specs": [],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/e911d357-67c5-44cd-8f44-9bb2093058b9.png?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 73468
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/048/206.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "川崎重工 CEO 桥本康彦:人形机器人难胜任工厂量产工作,非人形机器人更有潜力 - IT之家",
+        "articleDate": "2026-12-27",
+        "specs": [],
+        "features": [],
+        "image": null
       }
     },
     {
@@ -8416,6 +8465,129 @@
         },
         "documentDate": "2026-08-20"
       }
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Echo Show 16: smart display with Fire TV, night vision camera",
+        "articleDate": "2026-10-28",
+        "specs": [],
+        "features": [
+          "多传感器融合",
+          "无线连接"
+        ],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/devices/ring-drone-cam-rover-cam-security-robot",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ring announces Ring Robotics, ushering in a new era of security",
+        "articleDate": "2026-11-10",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi 智能音箱 2 Pro立即购买-小米商城",
+        "model": "Xiaomi 智能音箱 2 Pro",
+        "productId": "26029",
+        "specs": [],
+        "features": [],
+        "image": null,
+        "articleDate": null
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W",
+          "20W",
+          "10W",
+          "150W",
+          "800mAh"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/040/128.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W"
+        ],
+        "features": [
+          "语音控制",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-10"
+        }
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "http-403"
     }
   ],
   "worklist": [
