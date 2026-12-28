@@ -1,0 +1,95 @@
+{
+  "id": "classic-lick-lunar-return-19690801",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "月球上没有人按秒表，地球上的望远镜怎样量出月地距离？",
+  "gist": "阿波罗11号留在月面的方板上排着一百枚棱镜。一束光往返约两秒半，出发和回来的时刻都由地面记录。",
+  "source": "美国国家标准与技术研究院",
+  "sourceUrl": "https://www.nist.gov/history/moon-and-back-25-seconds",
+  "verifiedSources": [
+    "https://www.nist.gov/history/moon-and-back-25-seconds",
+    "https://news.ucsc.edu/2009/07/apollo-11-anniversary-lick-observatory-scientists-recall-landmark-experiment-40-years-ago/",
+    "https://tmurphy.physics.ucsd.edu/apollo/lrrr.html",
+    "https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/",
+    "https://pubmed.ncbi.nlm.nih.gov/17769756/"
+  ],
+  "occurredAt": "1969-08-01",
+  "category": "光学测量",
+  "risk": "地面望远镜无法直接分辨月面的小型反射阵列，光束还要两次穿过大气。",
+  "gap": "日期取利克天文台首次探测到该阵列回波的世界时日期，月面布设发生在此前的七月。",
+  "image": null,
+  "imageSourceUrl": "https://www.nist.gov/sites/default/files/images/2017/09/26/tranquility_base_showing_laser_retroreflector_on_moon_surface_nasa.jpg",
+  "coverArchiveUrl": "https://www.nist.gov/history/moon-and-back-25-seconds",
+  "imageCredit": "NASA 摄，阿波罗11号静海基地，画面中央为激光后向反射阵列，NIST 档案，依 NASA 媒体指南作事实报道",
+  "imageLicenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "阿波罗11号 · 月面激光反射阵列",
+    "opening": "要是把一面普通镜子放到月球上，镜面稍偏，地球上发出去的光就会被反到别处。宇航员离开以后，谁来替地面的望远镜调镜子？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "把镜子做成墙角",
+        "body": "想象房间里两面墙和地面相交的地方，三个平面两两垂直。角锥棱镜借用的就是这个形状。光线在三个面上依次反射，三个方向上的分量各反转一次，出来时便朝着来路。阿波罗十一号带去的方板上，十行十列排着一百枚这样的熔融石英棱镜，每枚直径约三点八厘米。",
+        "facts": [
+          {
+            "label": "阵列排布",
+            "value": "10行×10列"
+          },
+          {
+            "label": "棱镜材料",
+            "value": "熔融石英"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "三米望远镜找一块小方板",
+        "body": "一九六九年七月，宇航员把这块边长约四十六厘米的方板留在月球静海基地。加利福尼亚州利克天文台用口径一百二十英寸的望远镜发射激光。即便有这么大的镜子，地面也看不清那块方板。研究人员得先算准它在天空中的方向，再从返回的微弱光信号里找出自己发出的脉冲。",
+        "facts": [
+          {
+            "label": "地面站",
+            "value": "利克天文台"
+          },
+          {
+            "label": "望远镜口径",
+            "value": "约3.04米"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "把秒表留在地球上",
+        "body": "按世界时算，八月一日十时十五分至十二时五十分之间，利克天文台探测到了从这组棱镜返回的信号。月面装置只负责反光，地面给发射和接收各记一次时。光速乘以这段时间，算出来的是光走过的全程。去一趟再回来平均约两秒半，求单程距离还要除以二。",
+        "facts": [
+          {
+            "label": "首次收到回波",
+            "value": "1969年8月1日"
+          },
+          {
+            "label": "平均往返用时",
+            "value": "约2.5秒"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "一年只多出一枚棱镜的直径",
+        "body": "单次测量得到的是观测站到反射板的距离。地球在转，月球也在绕地球运行，不能把两次读数直接相减就说月球走远了多少。研究人员把多年激光测距结果放进轨道分析里，发现月球平均每年远离地球约三点八厘米。回头看看那块方板，这个长度恰好和一枚棱镜的直径差不多。",
+        "facts": [
+          {
+            "label": "长期变化",
+            "value": "平均每年远离约3.8厘米"
+          },
+          {
+            "label": "单枚棱镜直径",
+            "value": "约3.8厘米"
+          }
+        ]
+      }
+    ]
+  }
+}
