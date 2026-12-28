@@ -2,35 +2,35 @@
   "schema": 1,
   "day": "2026-12-28",
   "counts": {
-    "raw": 286,
-    "groups": 250,
+    "raw": 287,
+    "groups": 251,
     "merged": 36,
-    "firstSeen": 11,
-    "reportToday": 3,
+    "firstSeen": 12,
+    "reportToday": 4,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
     "verify": 7,
-    "other": 1,
+    "other": 2,
     "undated": 3,
     "index": 101,
     "older": 107,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 76,
-    "issued": 3,
-    "pending": 5,
+    "targets": 77,
+    "issued": 2,
+    "pending": 4,
     "restricted": 2,
-    "pages": 71,
-    "readable": 55,
+    "pages": 73,
+    "readable": 57,
     "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 39,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 41,
+    "imageChecked": 10,
+    "imageHeaders": 10,
     "salesReview": 0,
     "nativeFeatures": 24,
     "nativeSpecs": 23,
@@ -410,35 +410,35 @@
     {
       "day": "2026-12-28",
       "counts": {
-        "raw": 286,
-        "groups": 250,
+        "raw": 287,
+        "groups": 251,
         "merged": 36,
-        "firstSeen": 11,
-        "reportToday": 3,
+        "firstSeen": 12,
+        "reportToday": 4,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
         "verify": 7,
-        "other": 1,
+        "other": 2,
         "undated": 3,
         "index": 101,
         "older": 107,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 76,
-        "issued": 3,
-        "pending": 5,
+        "targets": 77,
+        "issued": 2,
+        "pending": 4,
         "restricted": 2,
-        "pages": 71,
-        "readable": 55,
+        "pages": 73,
+        "readable": 57,
         "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 39,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 41,
+        "imageChecked": 10,
+        "imageHeaders": 10,
         "salesReview": 0,
         "nativeFeatures": 24,
         "nativeSpecs": 23,
@@ -673,6 +673,36 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "b2f084269b5e5261774f",
+      "model": null,
+      "firstSeen": "2026-12-28",
+      "links": [
+        {
+          "title": "曾承诺“买断无订阅”：Rabbit R1 取消所有免费 AI 功能，年费超硬件原价",
+          "url": "https://www.ithome.com/1/048/713.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-28",
+          "reportDate": "2026-12-28",
+          "event": "reference",
+          "originalReportDate": "2026-12-28"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/048/713.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-28",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -6411,7 +6441,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -8057,6 +8088,24 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/048/713.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "曾承诺“买断无订阅”:Rabbit R1 取消所有免费 AI 功能,年费超硬件原价 - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e911d357-67c5-44cd-8f44-9bb2093058b9.png?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 286469
+      }
+    },
+    {
       "url": "https://www.ithome.com/1/048/206.htm",
       "day": "2026-12-28",
       "attempts": 1,
@@ -9063,6 +9112,19 @@
         ],
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/220.htm",
+      "day": "2026-12-28",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "印度公布军用人形机器人 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
       }
     },
     {
