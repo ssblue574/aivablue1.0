@@ -22,18 +22,18 @@
     "priceConflicts": 0,
     "targets": 88,
     "issued": 8,
-    "pending": 64,
+    "pending": 56,
     "restricted": 0,
-    "pages": 24,
-    "readable": 23,
+    "pages": 32,
+    "readable": 29,
     "nativePrice": 4,
     "nativeCNY": 1,
-    "nativeImages": 12,
-    "imageChecked": 7,
-    "imageHeaders": 7,
+    "nativeImages": 15,
+    "imageChecked": 8,
+    "imageHeaders": 8,
     "salesReview": 0,
-    "nativeFeatures": 9,
-    "nativeSpecs": 5,
+    "nativeFeatures": 12,
+    "nativeSpecs": 6,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 62
@@ -428,18 +428,18 @@
         "priceConflicts": 0,
         "targets": 88,
         "issued": 8,
-        "pending": 64,
+        "pending": 56,
         "restricted": 0,
-        "pages": 24,
-        "readable": 23,
+        "pages": 32,
+        "readable": 29,
         "nativePrice": 4,
         "nativeCNY": 1,
-        "nativeImages": 12,
-        "imageChecked": 7,
-        "imageHeaders": 7,
+        "nativeImages": 15,
+        "imageChecked": 8,
+        "imageHeaders": 8,
         "salesReview": 0,
-        "nativeFeatures": 9,
-        "nativeSpecs": 5,
+        "nativeFeatures": 12,
+        "nativeSpecs": 6,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 62
@@ -1353,14 +1353,15 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-29",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1176/1176546.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-29",
+      "latestReport": "2026-12-28",
       "headlineCNY": [],
       "eventHints": [
         "reference"
@@ -4361,7 +4362,35 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ithome.com/1/040/128.htm",
+          "articleDate": "2026-12-10",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-10"
+          },
+          "prices": [
+            {
+              "value": 599,
+              "currency": "CNY",
+              "basis": "到手价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -4472,7 +4501,20 @@
       ],
       "releaseDate": null,
       "queue": "index",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+          "articleDate": "2026-12-10",
+          "event": null,
+          "prices": [
+            {
+              "value": 2799,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8873,6 +8915,11 @@
         "specs": [],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 67056
       }
     },
     {
@@ -9029,6 +9076,19 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 44074
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176546.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "川崎重工CEO泼冷水!人形机器人量产价值被高估:样样都会可能样样不精--快科技--科技改变未来",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": null
       }
     },
     {
@@ -9406,6 +9466,131 @@
         "features": [],
         "image": null
       }
+    },
+    {
+      "url": "https://item.lenovo.com.cn/product/1059036.html",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "来酷外骨骼机器人 行者ONE_多少钱_参数_图片_价格_用户评价_联想商城",
+        "articleDate": null,
+        "specs": [],
+        "features": [],
+        "image": null,
+        "model": "来酷外骨骼机器人 行者ONE",
+        "sku": "QY21Y06862"
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi 智能音箱 2 Pro立即购买-小米商城",
+        "model": "Xiaomi 智能音箱 2 Pro",
+        "productId": "26029",
+        "specs": [],
+        "features": [],
+        "image": null,
+        "articleDate": null
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-smart-speaker-2-pro-launches-with-30w-sound-a-circular-display-and-smart-home-controls/",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi Smart Speaker 2 Pro launches with 30W sound, a circular display, and smart home controls",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W",
+          "20W",
+          "10W",
+          "150W",
+          "800mAh"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-speaker-2-pro-colors.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/040/128.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "到手价 599 元:小米 Xiaomi 智能音箱 2 Pro 开售,全新球形外观、支持小米妙播 / 苹果隔空播放 - IT之家",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "30W"
+        ],
+        "features": [
+          "语音控制",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e2db3cf3-c366-4fb3-9240-a0a518a80819.jpg",
+        "reportedPrices": [
+          {
+            "value": 599,
+            "currency": "CNY",
+            "basis": "到手价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-10"
+        }
+      }
+    },
+    {
+      "url": "https://www.mi.com/shop/buy/detail?product_id=25988",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "unconfirmed"
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi AI Glasses Pro launches with 4K recording and eye tracking",
+        "articleDate": "2026-12-10",
+        "specs": [
+          "120fps",
+          "16hours"
+        ],
+        "features": [
+          "眼动追踪"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/Xiaomi-AI-Glasses-Pro-Launch-Specs-Price.jpg",
+        "reportedPrices": [
+          {
+            "value": 2799,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000139291.html",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "unexpected-page"
     }
   ],
   "worklist": [
@@ -9427,7 +9612,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2026-12-29T17:03:09.806Z",
+      "checkedAt": "2026-12-29T23:23:46.108Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
