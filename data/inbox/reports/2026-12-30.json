@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 15,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -100,10 +100,16 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-hk-corpid-20261229",
+        "intel-ratlam-lithium-lines-20261229"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-hk-corpid-20261229",
+      "intel-ratlam-lithium-lines-20261229"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-mckay-stripper-bins-1885",
