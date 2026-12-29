@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 16,
+      "pendingRelease": 17,
       "openTopics": 13,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -190,7 +190,7 @@
   "publication": {
     "nextCheck": "2026-12-29T21:00:00+08:00",
     "threshold": 10,
-    "pending": 71,
+    "pending": 72,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -199,8 +199,8 @@
     },
     "targetDay": "2026-12-29"
   },
-  "uniqueAdmitted": 50,
-  "totalAdmitted": 35,
+  "uniqueAdmitted": 51,
+  "totalAdmitted": 36,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -218,7 +218,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 1,
       "reference": 10
     },
@@ -369,25 +369,27 @@
     },
     "intel": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "VN": 4,
           "IN": 2,
           "CN": 2,
-          "VN": 3,
           "EG": 1,
           "HK": 1
         },
         "exposed": {
+          "VN": 4,
           "IN": 2,
           "CN": 2,
-          "VN": 3,
           "EG": 1,
           "HK": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "VN"
+        ],
         "topSources": [
           [
             "nasa.gov",
@@ -406,20 +408,20 @@
             1
           ],
           [
-            "geespace.com",
+            "danang.gov.vn",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 119,
+        "total": 120,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "VN": 5,
           "IN": 11,
           "CN": 22,
-          "VN": 4,
           "EG": 2,
           "HK": 2,
           "KR": 4,
@@ -435,9 +437,9 @@
           "AU": 2
         },
         "exposed": {
+          "VN": 5,
           "IN": 11,
           "CN": 22,
-          "VN": 4,
           "EG": 2,
           "HK": 2,
           "KR": 4,
@@ -777,6 +779,7 @@
     "intel-artemis3-tanking-rollout-20261228",
     "intel-byd-city-navigation-20261227",
     "intel-changchun-line3-south-20261227",
+    "intel-danang-runway-35l-20261228",
     "intel-electron-105-mahia-20261227",
     "intel-geespace-iot-72-20261227",
     "intel-gia-bay-bridge-20261227",
@@ -830,6 +833,7 @@
     "intel-artemis3-tanking-rollout-20261228",
     "intel-byd-city-navigation-20261227",
     "intel-changchun-line3-south-20261227",
+    "intel-danang-runway-35l-20261228",
     "intel-electron-105-mahia-20261227",
     "intel-geespace-iot-72-20261227",
     "intel-gia-bay-bridge-20261227",
