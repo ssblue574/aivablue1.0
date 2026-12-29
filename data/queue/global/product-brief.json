@@ -2,18 +2,18 @@
   "schema": 1,
   "day": "2026-12-29",
   "counts": {
-    "raw": 291,
-    "groups": 256,
+    "raw": 292,
+    "groups": 257,
     "merged": 35,
-    "firstSeen": 4,
-    "reportToday": 0,
+    "firstSeen": 5,
+    "reportToday": 1,
     "catalogueToday": 0,
     "samePage": 1,
     "withFields": 1,
     "namedSpecPages": 5,
     "withNamedFields": 1,
     "verify": 7,
-    "other": 4,
+    "other": 5,
     "undated": 3,
     "index": 101,
     "older": 109,
@@ -22,18 +22,18 @@
     "priceConflicts": 0,
     "targets": 81,
     "issued": 8,
-    "pending": 49,
+    "pending": 41,
     "restricted": 1,
-    "pages": 32,
-    "readable": 27,
+    "pages": 40,
+    "readable": 33,
     "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 13,
+    "nativeImages": 17,
     "imageChecked": 5,
     "imageHeaders": 5,
     "salesReview": 0,
-    "nativeFeatures": 11,
-    "nativeSpecs": 8,
+    "nativeFeatures": 13,
+    "nativeSpecs": 10,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 51
@@ -408,18 +408,18 @@
     {
       "day": "2026-12-29",
       "counts": {
-        "raw": 291,
-        "groups": 256,
+        "raw": 292,
+        "groups": 257,
         "merged": 35,
-        "firstSeen": 4,
-        "reportToday": 0,
+        "firstSeen": 5,
+        "reportToday": 1,
         "catalogueToday": 0,
         "samePage": 1,
         "withFields": 1,
         "namedSpecPages": 5,
         "withNamedFields": 1,
         "verify": 7,
-        "other": 4,
+        "other": 5,
         "undated": 3,
         "index": 101,
         "older": 109,
@@ -428,18 +428,18 @@
         "priceConflicts": 0,
         "targets": 81,
         "issued": 8,
-        "pending": 49,
+        "pending": 41,
         "restricted": 1,
-        "pages": 32,
-        "readable": 27,
+        "pages": 40,
+        "readable": 33,
         "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 13,
+        "nativeImages": 17,
         "imageChecked": 5,
         "imageHeaders": 5,
         "salesReview": 0,
-        "nativeFeatures": 11,
-        "nativeSpecs": 8,
+        "nativeFeatures": 13,
+        "nativeSpecs": 10,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 51
@@ -686,6 +686,33 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "5ee96ec738e22b1924cb",
+      "model": null,
+      "firstSeen": "2026-12-29",
+      "links": [
+        {
+          "title": "Samsung ISOCELL HPU brings a nearly 1-inch format to its 200MP sensors",
+          "url": "https://www.gsmarena.com/samsung_isocell_hpu_brings_a_nearly_1inch_format_to_its_200mp_sensors-news-76087.php",
+          "source": "GSMArena",
+          "index": false,
+          "firstSeen": "2026-12-29",
+          "reportDate": "2026-12-29",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-29",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -4257,7 +4284,8 @@
           "index": false,
           "firstSeen": "2026-12-25",
           "reportDate": "2026-12-25",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-25"
         }
       ],
       "targets": [
@@ -4316,7 +4344,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -4489,7 +4518,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -4635,7 +4665,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         },
         {
           "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
@@ -5645,7 +5676,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -5786,14 +5818,15 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1174/1174653.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-20",
+      "latestReport": "2026-12-19",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -8694,6 +8727,25 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000117.000038478.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/047/428.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器狗不用加装机械臂:一条前腿搞定 10 项双臂操作任务,还能直接部署宇树 Go2 真机 - IT之家",
+        "articleDate": "2026-12-25",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d136acaa-940d-4f14-b08e-846d94140e42.png"
+      }
+    },
+    {
       "url": "https://news.mydrivers.com/1/1175/1175581.htm",
       "day": "2026-12-29",
       "attempts": 1,
@@ -8704,6 +8756,21 @@
         "specs": [],
         "features": [],
         "image": null
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/046/735.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "可供 400 台机器人一起学做家务!Figure AI 公布“同类规模最大”研究中心 - IT之家",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "5分钟"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/147ba24a-5fa1-41d3-8929-a663a93e92c9.png"
       }
     },
     {
@@ -8755,6 +8822,94 @@
           "basis": "日本店标价"
         }
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000052.000066814.html",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国超级人形机器人亮相!2.9米高、2吨重 双臂可举起600公斤重物--快科技--科技改变未来",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "2.9米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "143x136x140mm",
+          "2.4GHz",
+          "200mAh",
+          "48hours",
+          "25W",
+          "750Hz",
+          "680Hz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding) - CNX Software",
+        "articleDate": "2026-12-21",
+        "specs": [
+          "240MHz",
+          "8MB",
+          "16MB",
+          "2.4GHz",
+          "2.0GHz",
+          "845MHz",
+          "160MHz",
+          "2GB",
+          "4GB",
+          "32GB",
+          "8MP",
+          "200Hz"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人真要进厂打工了!北京人形发布天轶3.0:连续工作千小时级--快科技--科技改变未来",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": null
+      }
     }
   ],
   "worklist": [
@@ -8771,6 +8926,16 @@
     },
     {
       "hour": 9,
+      "family": "智能收音",
+      "title": "DJI Mic Mini 2（两发一收，含充电盒）",
+      "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
+      "listedCNY": 599,
+      "stock": true,
+      "checkedAt": "2026-12-29T00:51:11.214Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 10,
       "family": "骑行与户外装备",
       "title": "Edge Explore 3 Plus",
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
@@ -8780,27 +8945,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 10,
-      "family": "智能收音",
-      "title": "DJI Mic Mini 2（两发一收，含充电盒）",
-      "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
-      "listedCNY": 599,
-      "stock": true,
-      "checkedAt": "2026-12-28T16:08:41.414Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
       "hour": 11,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 12,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB-POE-ETH",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
@@ -8810,13 +8955,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 13,
+      "hour": 12,
       "family": "移动机器人",
       "title": "UGV Beast PT PI4B ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
       "listedCNY": 5152.01,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 13,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -8883,16 +9038,6 @@
     },
     {
       "hour": 21,
-      "family": "智能感知",
-      "title": "OAK-D-Lite",
-      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
-      "listedCNY": 2290,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 22,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -8902,13 +9047,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 23,
+      "hour": 22,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 23,
+      "family": "智能感知",
+      "title": "OAK-D-Lite",
+      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+      "listedCNY": 2290,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -9184,7 +9339,7 @@
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-20",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
