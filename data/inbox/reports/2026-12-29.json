@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 18,
+      "admitted": 19,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 18,
+      "pendingRelease": 19,
       "openTopics": 14,
       "nextDayDrafts": 13,
       "reserveGap": 0,
@@ -195,7 +195,7 @@
   "publication": {
     "nextCheck": "2026-12-29T21:00:00+08:00",
     "threshold": 10,
-    "pending": 74,
+    "pending": 75,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -204,8 +204,8 @@
     },
     "targetDay": "2026-12-29"
   },
-  "uniqueAdmitted": 53,
-  "totalAdmitted": 38,
+  "uniqueAdmitted": 54,
+  "totalAdmitted": 39,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -223,7 +223,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 18,
+      "admitted": 19,
       "waiting": 1,
       "reference": 10
     },
@@ -374,28 +374,32 @@
     },
     "intel": {
       "today": {
-        "total": 18,
+        "total": 19,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "HK": 2,
           "VN": 4,
           "IN": 2,
           "CN": 2,
-          "EG": 1,
-          "HK": 1
+          "EG": 1
         },
         "exposed": {
+          "HK": 2,
           "VN": 4,
           "IN": 2,
           "CN": 2,
-          "EG": 1,
-          "HK": 1
+          "EG": 1
         },
         "concentrated": [
           "VN"
         ],
         "topSources": [
+          [
+            "info.gov.hk",
+            2
+          ],
           [
             "nasa.gov",
             2
@@ -411,24 +415,20 @@
           [
             "bssnews.net",
             1
-          ],
-          [
-            "cqnews.net",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 121,
+        "total": 122,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "HK": 3,
           "VN": 5,
           "IN": 11,
           "CN": 22,
           "EG": 2,
-          "HK": 2,
           "KR": 4,
           "PL": 3,
           "TW": 1,
@@ -442,11 +442,11 @@
           "AU": 2
         },
         "exposed": {
+          "HK": 3,
           "VN": 5,
           "IN": 11,
           "CN": 22,
           "EG": 2,
-          "HK": 2,
           "KR": 4,
           "PL": 3,
           "TW": 1,
@@ -474,12 +474,12 @@
             3
           ],
           [
-            "news.cn",
+            "info.gov.hk",
             3
           ],
           [
-            "cqnews.net",
-            2
+            "news.cn",
+            3
           ]
         ]
       },
@@ -808,6 +808,7 @@
     "intel-hcmc-tidal-gates-20261227",
     "intel-heliopolis-cable-20261227",
     "intel-hk-ai-forms-20261227",
+    "intel-hk-autos-registration-20261228",
     "intel-huai-gushi-port-20261227",
     "intel-isro-g1-vibration-20261227",
     "intel-iss-spare-pump-20261227",
@@ -864,6 +865,7 @@
     "intel-hcmc-tidal-gates-20261227",
     "intel-heliopolis-cable-20261227",
     "intel-hk-ai-forms-20261227",
+    "intel-hk-autos-registration-20261228",
     "intel-huai-gushi-port-20261227",
     "intel-isro-g1-vibration-20261227",
     "intel-iss-spare-pump-20261227",
