@@ -1,0 +1,94 @@
+{
+  "id": "classic-stokes-sunshine-card-1879",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "一天晒了几小时太阳，气象员为什么要数纸卡上的焦痕？",
+  "gist": "玻璃球把直射阳光聚在纸上，太阳移动，焦点便替观测员画出一条时断时续的线。",
+  "source": "英国气象局",
+  "sourceUrl": "https://weather.metoffice.gov.uk/guides/observations/how-we-measure-sunshine",
+  "verifiedSources": [
+    "https://weather.metoffice.gov.uk/guides/observations/how-we-measure-sunshine",
+    "https://www.rmg.co.uk/collections/objects/rmgc-object-43028",
+    "https://my.weather.gov.hk/en/education/weather/sunshine-and-uv/00118-how-to-measure-sunshine-duration.html",
+    "https://collection.sciencemuseumgroup.org.uk/objects/co54782/campbell-stokes-type-burning-glass-sunshine-recorder-1899"
+  ],
+  "occurredAt": "1879",
+  "category": "气象观测",
+  "risk": "碎云频繁遮挡太阳时，烧痕法可能高估日照时数。",
+  "gap": "1879年指斯托克斯改进的纸卡式装置。照片是加拿大剑桥湾使用的配套夏季记录卡。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sunshine_card_closeup.JPG",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Sunshine_card_closeup.JPG",
+  "imageCredit": "CambridgeBayWeather 摄，Sunshine card closeup，2005年8月9日加拿大剑桥湾，Wikimedia Commons，作者释入公有领域",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Sunshine_card_closeup.JPG",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "坎贝尔－斯托克斯日照计 · 夏季记录卡",
+    "opening": "早上八点出太阳，傍晚五点才落下，中间云来云去。这一天究竟晒了几小时？在电子传感器普及前，气象站里有一只玻璃球，工作是把阳光烧进纸里。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先把木碗换成卡槽",
+        "body": "坎贝尔早期的装置把玻璃球安在木碗里，太阳晒过多久，要看碗上烧出的痕迹。一八七九年，物理学家乔治·斯托克斯改进了支架，用金属托架夹住可以更换的记录卡。每天放进一张新卡，昨天的记录就能抽出来单独保存，今天的阳光也有了新的落笔处。",
+        "facts": [
+          {
+            "label": "改进年份",
+            "value": "1879年"
+          },
+          {
+            "label": "记录载体",
+            "value": "可更换的纸卡"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "太阳自己推着光点走",
+        "body": "玻璃球把直射阳光聚到背后带刻度的卡片上。太阳在天空中的位置不断变化，焦点也沿着卡片移动。阳光够强时，纸上就会烧出一道痕迹。加拿大剑桥湾拍摄的这张夏季卡，以十分之一小时记时，换算过来就是六分钟。观测员顺着刻度量取各段焦痕，再把对应的时间加起来。",
+        "facts": [
+          {
+            "label": "照片拍摄地",
+            "value": "加拿大剑桥湾"
+          },
+          {
+            "label": "十分之一小时",
+            "value": "6分钟"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "碎云最考验这支光笔",
+        "body": "遮住太阳的云过去了，地面仍可能亮堂堂的。散射来的光却很难像直射光一样聚成一个能烧焦纸面的点。按理说，焦痕上的空白便是要扣掉的时段。实际读卡时，英国气象局发现，碰上云片频繁掠过太阳的日子，按焦痕量出的日照时间常常偏长。",
+        "facts": [
+          {
+            "label": "读数依据",
+            "value": "焦痕长度"
+          },
+          {
+            "label": "易高估的天气",
+            "value": "碎云频繁遮日"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "今天用遮光来分辨阳光",
+        "body": "香港天文台从二十世纪五十年代起在京士柏使用这种日照计，二〇〇五年开始用自动日照仪。三只传感器中，一只接收各方向辐射，另外两只靠遮挡避开直射光，测量散射辐射。仪器由此算出直射辐照度，把超过每平方米一百二十瓦的时间加起来，省去了每天换卡和人工量线的工夫。",
+        "facts": [
+          {
+            "label": "京士柏开始自动测量",
+            "value": "2005年"
+          },
+          {
+            "label": "日照计时条件",
+            "value": "直射辐照度大于120瓦/平方米"
+          }
+        ]
+      }
+    ]
+  }
+}
