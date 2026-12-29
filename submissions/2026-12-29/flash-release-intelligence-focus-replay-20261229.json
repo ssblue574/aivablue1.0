@@ -1,0 +1,29 @@
+{
+  "id": "flash-release-intelligence-focus-replay-20261229",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-29",
+  "sourceUrl": "https://github.com/kilicerdal/release-intelligence/releases/tag/v16.0.0",
+  "eventSourceUrl": "https://github.com/kilicerdal/release-intelligence/releases/tag/v16.0.0",
+  "verifiedSources": [
+    "https://github.com/kilicerdal/release-intelligence/releases/tag/v16.0.0",
+    "https://raw.githubusercontent.com/kilicerdal/release-intelligence/018caf5b34e63c319bed141c66123a1f1ba34038/README.md",
+    "https://raw.githubusercontent.com/kilicerdal/release-intelligence/018caf5b34e63c319bed141c66123a1f1ba34038/docs/V160.md",
+    "https://raw.githubusercontent.com/kilicerdal/release-intelligence/018caf5b34e63c319bed141c66123a1f1ba34038/docs/RELEASE_REVIEW.md",
+    "https://raw.githubusercontent.com/kilicerdal/release-intelligence/018caf5b34e63c319bed141c66123a1f1ba34038/demo/interactive/index.html",
+    "https://github.com/kilicerdal/release-intelligence/releases/download/v16.0.0/Release-Intelligence-v16.0.0.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/kilicerdal/release-intelligence/018caf5b34e63c319bed141c66123a1f1ba34038/showcase/social-v14.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/kilicerdal/release-intelligence/018caf5b34e63c319bed141c66123a1f1ba34038/LICENSE",
+  "imageCredit": "Release Intelligence 离线演示中的返利取整案例配图。Copyright (c) 2026 Erdal Kilic，MIT License。",
+  "source": "Release Intelligence 开发者 Erdal Kilic",
+  "eventName": "Release Intelligence 16.0.0 软件发布审核交互回放演示",
+  "title": "Release Intelligence 公开演示软件审核回放，切换焦点时机看首笔输入为何丢失",
+  "lead": "12 月 29 日，独立开发者 Erdal Kilic 在 Release Intelligence 16.0.0 中公开了第 9 号合并请求的审核回放。读者可以在浏览器中切换两种键盘焦点时序，对照六次试验里保留下来的首次编辑次数。",
+  "content": "当时，WebKit 测试一直等不到一条提示，直到超时。这条提示本应告诉审核人，有一项必做的测试缺失了。开发者暂停发布，并把调查过程做成了可以逐步查看的离线页面。\n\n打开单文件演示，选择「Review PR #9」，从故障记录切换到时序对照。在原来的时序下，输入框之外的面板拿走了键盘焦点，六次试验中没有一次保住首次编辑。切换到修正后的时序，六次编辑全部保留，预览也都显示了警告。这个对照能复现输入丢失，仍无法确定最初那次超时的原因。\n\n同一页面还可以选择第 6 号提案，对照两套审核规则。两份清单文件的改动影响了运行镜像，缺少容器启动和重启记录时，较严格的规则会拦下变更。下载 HTML 后无需账号即可查看，页面展示的是历史案例。",
+  "insight": "审核人还可以试试同一演示里的返利题。1.04 美元和 1.06 美元都测过了，偏偏漏掉了需要处理半美分的 1.05 美元。看完通过的测试，再找没测到的边界，才能判断手里的证据够不够。"
+}
