@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-30",
   "summary": {
-    "total": 1016,
-    "uniqueIds": 1016,
-    "withGaps": 162,
+    "total": 1017,
+    "uniqueIds": 1017,
+    "withGaps": 163,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 45,
+      "video": 46,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 69,
+      "withGaps": 51,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 46,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 323,
       "withGaps": 51,
@@ -118,17 +129,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "flash": {
-      "total": 68,
-      "withGaps": 50,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 45,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-sideview-open-day-20261230",
+      "channel": "flash",
+      "title": "Sideview 公开演示如何追查超订，30 个座位为何能约进第 31 人",
+      "missing": [
+        "video"
       ]
     },
     {
