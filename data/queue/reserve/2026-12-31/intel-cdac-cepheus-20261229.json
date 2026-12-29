@@ -1,0 +1,24 @@
+{
+  "kind": "headline",
+  "line": "资讯",
+  "channel": "intel",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-cdac-cepheus-20261229",
+  "occurredAt": "2026-12-29",
+  "source": "Rigetti Computing（美国证券交易委员会公告附件）",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/tm2632842d1_ex99-1.htm",
+  "verifiedSources": [
+    "https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/tm2632842d1_ex99-1.htm",
+    "https://www.marketreview.com/news/rigetti-india-quantum-computer/",
+    "https://www.investing.com/news/stock-market-news/why-is-rigetti-computing-stock-rallying-today-93CH-5106251",
+    "https://thequantuminsider.com/2026/01/20/rigetti-announces-order-for-108-qubit-quantum-computer-from-indias-centre-for-development-of-advanced-computing/"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/TechCrunch_Disrupt_2018_-_Day_3_-_023_%2830666700458%29.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_2018_-_Day_3_-_023_(30666700458).jpg",
+  "imageCredit": "Steve Jennings/Getty Images for TechCrunch，Wikimedia Commons，CC BY 2.0。Rigetti 创始人 Chad Rigetti 2018年演讲资料照。",
+  "title": "印度超算中心验收108量子比特超导计算机，12块芯片在客户机房协同工作",
+  "lead": "美国 Rigetti 披露，印度先进计算发展中心已在班加罗尔完成现场验收。客户拿到了本地运行的整机，具体任务能快多少仍缺测试数据。",
+  "content": "12月29日，美国量子计算设备商 Rigetti Computing 在提交给美国证券交易委员会的公告附件中披露，印度先进计算发展中心（C-DAC）已验收一套108量子比特的 Cepheus 系列超导量子计算机。设备安装在该中心位于班加罗尔的超级计算数据中心。整机及芯片架构由美国团队研发，印度方面是设备采购和现场验收方。\n\n这笔交易可以追溯到今年1月。Rigetti 的印度子公司当时取得一份金额为840万美元的订单，原定在下半年交付。研究机构通常可以通过网络提交量子计算任务，按需调用厂商远端的设备。印度中心选择把硬件放进自己的机房，因而具备了在本地安排实验、研究量子处理器如何与现有超算协作的条件。公告没有说明外部研究人员何时可以申请机时。\n\n这台设备把108个量子比特分布在12块相互连接的芯片上，每块各有9个。模块化方案允许制造方从较小的单元搭出更大的系统，但做一次跨芯片操作，需要不同单元配合。即便两台设备的量子比特总数相同，算法所需的操作有多少要跨越芯片边界，仍会影响实际执行效果。\n\n此前公司曾披露其108量子比特系统的双量子比特门保真度中位数为99.5%。这个指标描述一类基本操作的准确程度。一个完整任务可能要连续执行许多次操作，单步指标不能直接换算成整道题的成功率。此次公告确认设备已在客户环境安装并获验收，没有公布班加罗尔这台机器逐对量子比特的实测数据，也没有列出同一问题在当地传统超算和新设备上的耗时对照。",
+  "insight": "对国内评估混合计算设备的团队，值得追问的是实验能否稳定复现。可以让同一组任务分别在单块芯片内和跨芯片执行，连续多日记录有效结果比例、重新校准占用的时间以及端到端耗时。这样才能看出模块扩容给用户增加了多少可用算力。"
+}
