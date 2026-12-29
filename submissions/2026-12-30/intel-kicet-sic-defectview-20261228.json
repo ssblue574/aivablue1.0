@@ -1,0 +1,24 @@
+{
+  "id": "intel-kicet-sic-defectview-20261228",
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "occurredAt": "2026-12-28",
+  "source": "韩国陶瓷技术院",
+  "sourceUrl": "https://www.kicet.re.kr/00020/00118/00125.web?amode=view&gcode=1019&idx=12486",
+  "verifiedSources": [
+    "https://www.kicet.re.kr/00020/00118/00125.web?amode=view&gcode=1019&idx=12486",
+    "https://www.etnews.com/20261228000021",
+    "https://www.newsis.com/view/NISX20261228_0003925429",
+    "https://www.yna.co.kr/view/AKR20261228048700052?section=industry%2Ftechnology-science"
+  ],
+  "title": "韩国团队用AI比对碳化硅晶圆热处理前后缺陷，内部测试耗时缩至10分钟内",
+  "lead": "韩国陶瓷技术院12月28日公布晶圆分析软件KICETIC-DefectView。研究团队把缺陷分类、工序前后比对和密度计算合在一起，原本人工需要至少6小时的三项工作，在内部测试中用时不超过10分钟。",
+  "content": "一片碳化硅晶圆经过热处理，前后两次拍摄的图像里，有些缺陷看起来挪了位置。怎样分辨是晶体内部真的发生了变化，还是晶圆第二次摆放时偏了一点？韩国陶瓷技术院与韩国延岩工科大学的联合团队开发了一套分析程序，先自动校正两张图像的位置和角度，让同一区域重合，再标记缺陷，供分析人员逐处核对种类、数量和分布的变化。\n\n研究人员使用的是能够在不损伤晶圆的情况下观察晶体缺陷的X射线形貌图。他们用约9.6万条缺陷图像记录训练模型，让它识别基面位错、贯穿刃型位错和贯穿螺型位错。这三类缺陷的区别在于晶体中原子排列错开的方式。技术院公布的平均分类准确率在90%以上，但没有逐类列出漏检数量。训练记录的条数也不能当成参与测试的独立晶圆片数。\n\n软件会为每个疑似缺陷标出位置，并用百分比显示模型对分类结果的把握程度。分析人员可以调出原图，修改判断并留下最终记录，之后再用这些记录训练模型。对于分块拍摄的光学显微镜照片，程序还能拼接成整幅图，允许使用者局部放大，并自动计算单位面积内的缺陷数量。\n\n团队还给出了另一项速度指标。将160张断面图像叠成一幅三维图像，用时在一分钟以内，便于观察缺陷在晶圆内部怎样延伸。这项测试计量的是已有断面图像的重建时间。公布的十分钟则对应分类、热处理前后比较和密度计算三项分析工作，不能据此推算从装片、拍摄到质检放行的整线节拍。技术院仍把生产现场验证列为下一步工作。换成其他材料的晶圆，也可能需要补充训练数据或重新调整分析条件。",
+  "insight": "国内功率半导体厂评估这类工具时，可以先把不同批次的整片晶圆留作盲测，逐类记录漏检率和人工复核时间。若同一片晶圆的相邻图块同时出现在训练集和测试集中，平均准确率就很难回答换批次后还能省下多少工时。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/SiC_wafers_6inch.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:SiC_wafers_6inch.jpg",
+  "imageCredit": "FDominec / Wikimedia Commons，两片六英寸碳化硅晶圆资料照，非该研究样品。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+}
