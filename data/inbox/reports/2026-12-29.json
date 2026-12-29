@@ -33,7 +33,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 13,
+      "rehearsed": 15,
       "verifiedReserveGap": 0
     }
   },
@@ -98,6 +98,7 @@
     "day": "2026-12-30",
     "rehearsal": {
       "passed": [
+        "classic-badaling-escalators-20191230",
         "classic-baodai-towpath-1446",
         "classic-barton-swing-trough-1893",
         "classic-beijing-ecliptic-armilla-1673",
@@ -110,12 +111,15 @@
         "classic-pyrmont-tram-motors-1902",
         "classic-stokes-sunshine-card-1879",
         "classic-suffolk-victor-turbine-1897",
+        "classic-trt-1001-handle-19271230",
         "classic-usui-ed42-power-1934",
         "intel-akkuyu-unit1-startup-20261228",
         "intel-china-auto-standards-20261228",
         "intel-hk-labour-eportal-20261228",
         "intel-iride-nimbus-vv31-20261228",
+        "intel-kandla-tuna-tekra-20261228",
         "intel-kicet-sic-defectview-20261228",
+        "intel-maceio-br424-20261228",
         "intel-nio-cedar-nwm3-20261228",
         "intel-red-rock-lithium-dfs-20261228",
         "intel-tsaritsyno-d2-platform-20261228",
@@ -135,14 +139,10 @@
         "startup-shine-chrysalis-financing-20261215"
       ],
       "untested": [
-        "classic-badaling-escalators-20191230",
-        "classic-trt-1001-handle-19271230",
-        "intel-aadhaar-update-usage-20261228",
-        "intel-kandla-tuna-tekra-20261228",
-        "intel-maceio-br424-20261228"
+        "intel-aadhaar-update-usage-20261228"
       ]
     },
-    "checkedAt": "2026-12-29T04:59:27.914Z",
+    "checkedAt": "2026-12-29T09:03:57.517Z",
     "eligibleIds": [
       "classic-badaling-escalators-20191230",
       "classic-baodai-towpath-1446",
@@ -481,7 +481,7 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 12,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -489,14 +489,18 @@
           "CN": 2,
           "HK": 1,
           "FR": 1,
+          "IN": 1,
           "KR": 1,
+          "BR": 1,
           "AU": 1
         },
         "exposed": {
           "CN": 2,
           "HK": 1,
           "FR": 1,
+          "IN": 1,
           "KR": 1,
+          "BR": 1,
           "AU": 1
         },
         "concentrated": [],
@@ -510,15 +514,15 @@
             1
           ],
           [
+            "gov.br",
+            1
+          ],
+          [
             "info.gov.hk",
             1
           ],
           [
             "kicet.re.kr",
-            1
-          ],
-          [
-            "max.ru",
             1
           ]
         ]
