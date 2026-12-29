@@ -33,8 +33,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "startup": {
       "label": "初创雷达",
@@ -46,12 +46,12 @@
       "visible": 0,
       "pendingRelease": 11,
       "openTopics": 0,
-      "nextDayDrafts": 6,
-      "reserveGap": 4,
+      "nextDayDrafts": 5,
+      "reserveGap": 5,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "flash": {
       "label": "发布快讯",
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 18,
       "openTopics": 0,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     }
   },
   "priority": [
@@ -97,53 +97,55 @@
   "inventory": {
     "day": "2026-12-30",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-baodai-towpath-1446",
         "classic-beijing-ecliptic-armilla-1673",
         "classic-charlestown-caisson-18330624",
         "classic-laxey-rocker-18540927",
         "classic-lick-lunar-return-19690801",
-        "classic-mckay-stripper-bins-1885",
         "classic-philadelphia-bell-drilling-18460223",
         "classic-plover-cove-1968",
         "classic-pyrmont-tram-motors-1902",
         "classic-suffolk-victor-turbine-1897",
         "intel-akkuyu-unit1-startup-20261228",
-        "intel-china-auto-standards-20261228",
-        "intel-india-railways-hsr-bill-20261228",
         "intel-iride-nimbus-vv31-20261228",
-        "intel-mahipalpur-twin-bore-20261228",
         "intel-nio-cedar-nwm3-20261228",
         "intel-red-rock-lithium-dfs-20261228",
-        "intel-tsaritsyno-d2-platform-20261228",
-        "intel-wa-wind-build-20261228",
         "intel-yihe-naoer-grid-20261228",
         "startup-gausium-mira-tesco-express-20261221",
         "startup-mujin-warehouse-series-d-20261222",
         "startup-scale-photonics-preseed-20261216",
         "startup-scanbo-d8-india-delivery-20261202",
-        "startup-seobuk-photoism-exports-20261210",
+        "startup-seobuk-photoism-exports-20261210"
+      ],
+      "failed": [
+        "classic-mckay-stripper-bins-1885",
+        "intel-india-railways-hsr-bill-20261228",
         "startup-shine-chrysalis-financing-20261215"
+      ],
+      "untested": [
+        "intel-china-auto-standards-20261228",
+        "intel-kicet-sic-defectview-20261228",
+        "intel-mahipalpur-twin-bore-20261228",
+        "intel-tsaritsyno-d2-platform-20261228",
+        "intel-wa-wind-build-20261228"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-29T00:54:39.169Z",
     "eligibleIds": [
       "classic-baodai-towpath-1446",
       "classic-beijing-ecliptic-armilla-1673",
       "classic-charlestown-caisson-18330624",
       "classic-laxey-rocker-18540927",
       "classic-lick-lunar-return-19690801",
-      "classic-mckay-stripper-bins-1885",
       "classic-philadelphia-bell-drilling-18460223",
       "classic-plover-cove-1968",
       "classic-pyrmont-tram-motors-1902",
       "classic-suffolk-victor-turbine-1897",
       "intel-akkuyu-unit1-startup-20261228",
       "intel-china-auto-standards-20261228",
-      "intel-india-railways-hsr-bill-20261228",
       "intel-iride-nimbus-vv31-20261228",
+      "intel-kicet-sic-defectview-20261228",
       "intel-mahipalpur-twin-bore-20261228",
       "intel-nio-cedar-nwm3-20261228",
       "intel-red-rock-lithium-dfs-20261228",
@@ -154,8 +156,7 @@
       "startup-mujin-warehouse-series-d-20261222",
       "startup-scale-photonics-preseed-20261216",
       "startup-scanbo-d8-india-delivery-20261202",
-      "startup-seobuk-photoism-exports-20261210",
-      "startup-shine-chrysalis-financing-20261215"
+      "startup-seobuk-photoism-exports-20261210"
     ],
     "skipped": [],
     "stalledIds": [
@@ -457,14 +458,41 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 5,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "FR": 1,
+          "CN": 1
+        },
+        "exposed": {
+          "FR": 1,
+          "CN": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "atommedia.online",
+            1
+          ],
+          [
+            "cnes.fr",
+            1
+          ],
+          [
+            "prnewswire.com",
+            1
+          ],
+          [
+            "sina.cn",
+            1
+          ],
+          [
+            "xinhuanet.com",
+            1
+          ]
+        ]
       }
     },
     "startup": {
@@ -615,14 +643,45 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 5,
+        "subjects": {
+          "CN": 1,
+          "JP": 2,
+          "CA": 1,
+          "KR": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
+        "sources": {
+          "JP": 1
+        },
+        "exposed": {
+          "CN": 1,
+          "JP": 2,
+          "CA": 1,
+          "KR": 1
+        },
+        "concentrated": [
+          "JP"
+        ],
+        "topSources": [
+          [
+            "prnewswire.com",
+            2
+          ],
+          [
+            "gausium.com",
+            1
+          ],
+          [
+            "mujin.co.jp",
+            1
+          ],
+          [
+            "scalephotonics.com",
+            1
+          ]
+        ]
       }
     }
   },
