@@ -1,0 +1,28 @@
+{
+  "id": "flash-oppi-image-chat-20261229",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-29",
+  "sourceUrl": "https://github.com/RemindZ/oppi/releases/tag/v1.4.0",
+  "eventSourceUrl": "https://github.com/RemindZ/oppi/releases/tag/v1.4.0",
+  "verifiedSources": [
+    "https://github.com/RemindZ/oppi/releases/tag/v1.4.0",
+    "https://raw.githubusercontent.com/RemindZ/oppi/3ae005519e6621d01dcc16d954e7874edcebd9bb/README.md",
+    "https://raw.githubusercontent.com/RemindZ/oppi/3ae005519e6621d01dcc16d954e7874edcebd9bb/docs/cli-reference.md",
+    "https://raw.githubusercontent.com/RemindZ/oppi/3ae005519e6621d01dcc16d954e7874edcebd9bb/ATTRIBUTIONS.md",
+    "https://github.com/RemindZ/oppi/tree/v1.4.0#images-in-chat"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/RemindZ/oppi/3ae005519e6621d01dcc16d954e7874edcebd9bb/docs/images/oppi-image-settings.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/RemindZ/oppi/3ae005519e6621d01dcc16d954e7874edcebd9bb/LICENSE",
+  "imageCredit": "OPPi 图片设置界面，展示预览、缩放与上传选项。Copyright (c) 2026 OPPi contributors，MIT License。",
+  "source": "RemindZ 与 OPPi 项目贡献者",
+  "eventName": "OPPi 1.4.0 AI 编程终端图片收发公开演示",
+  "title": "OPPi 公开演示终端发图，已发送的两张图和下一条草稿同屏显示",
+  "lead": "12 月 29 日，开发者 RemindZ 在 OPPi 1.4.0 发布页用示例项目演示了如何在编程终端核对图片附件。两张图留在历史消息里，第三张还在输入区，界面中的模型回复为模拟内容。",
+  "content": "在 Windows 版中，复制截图后按 Alt+V，图片就会出现在输入区。也可以输入 /attach 并指定本地文件路径。等第一张预览出现后再加下一张，一条消息最多附四张图。发送前如果发现选错了第二张，输入 /detach 2 就能单独移除它，已写好的文字会保留。\n\n演示给出了同一段对话的两种显示方式。打开 /settings images，在 Image previews 上按空格键，历史消息和下一条草稿里的缩略图都会换成文件名。这个开关只改变界面，若要禁止上传，还需单独开启 Block images。\n\n发送图片需要选择支持图像输入的模型。重新打开保存的对话时，用户仍能查到缩略图、文件名和尺寸。要让模型重新检查原图，需要再次添加文件。Windows 便携包面向 x64 设备，发布方注明程序未经签名。",
+  "insight": "给模型连发几张相似的界面截图时，可以先核对图片在历史消息里还是在输入区。看到缩略图只能说明终端留有预览，不能据此判断模型这次拿到了哪张原图。"
+}
