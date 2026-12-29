@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-29",
   "summary": {
-    "total": 965,
-    "uniqueIds": 965,
-    "withGaps": 158,
+    "total": 966,
+    "uniqueIds": 966,
+    "withGaps": 159,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 41,
+      "video": 42,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 65,
+      "withGaps": 47,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 42,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 304,
       "withGaps": 51,
@@ -118,17 +129,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "flash": {
-      "total": 64,
-      "withGaps": 46,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 41,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-choir-lab-voice-parts-20261229",
+      "channel": "flash",
+      "title": "Choir Lab 公开演示合唱转谱，听着混音在三维轨迹里核对声部",
+      "missing": [
+        "video"
       ]
     },
     {

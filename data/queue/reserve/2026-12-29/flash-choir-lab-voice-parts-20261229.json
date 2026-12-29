@@ -1,0 +1,27 @@
+{
+  "id": "flash-choir-lab-voice-parts-20261229",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "eventName": "Choir Lab 4.4.1 合唱转谱软件离线编辑器公开演示",
+  "occurredAt": "2026-12-29",
+  "source": "reedzerric 与 Choir Lab 项目贡献者",
+  "sourceUrl": "https://github.com/reedzerric/choir-lab/releases/tag/v4.4.1",
+  "eventSourceUrl": "https://github.com/reedzerric/choir-lab/releases/tag/v4.4.1",
+  "verifiedSources": [
+    "https://github.com/reedzerric/choir-lab/releases/tag/v4.4.1",
+    "https://raw.githubusercontent.com/reedzerric/choir-lab/f30a4f174231563d061633b11d33bc86881f3c79/README.md",
+    "https://raw.githubusercontent.com/reedzerric/choir-lab/f30a4f174231563d061633b11d33bc86881f3c79/docs/guide.md",
+    "https://github.com/reedzerric/choir-lab/releases/download/v4.4.1/Choir-Lab-Demo.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/reedzerric/choir-lab/f30a4f174231563d061633b11d33bc86881f3c79/docs/images/paths.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/reedzerric/choir-lab/f30a4f174231563d061633b11d33bc86881f3c79/LICENSE",
+  "imageCredit": "Choir Lab 六组合成测试音的三维声部轨迹图。Copyright (c) 2026 reedzerric and Choir Lab contributors，MIT License。",
+  "title": "Choir Lab 公开演示合唱转谱，听着混音在三维轨迹里核对声部",
+  "lead": "12 月 29 日，reedzerric 与 Choir Lab 项目团队发布了合唱转谱软件 4.4.1 的离线演示。读者用桌面浏览器打开演示文件，就能试听六组合成测试音，修改音符并导出 MusicXML 乐谱。",
+  "content": "当两个声部唱到同一个音高，软件还能分清谁在唱吗？在演示里，先把音频分析结果选为 Previous，打开 Differences，按顺序听混音、转谱初稿和参考版本。再切到 Refined，重听同一段，就能对比第二轮分析改动了哪些音符。样例涵盖齐唱、八度音程和较轻的起音等情况。\n\n切到三维视图，拖动画面旋转视角，可以沿时间轴追踪不同颜色的声部，查看音高在哪里交叉。回到音高网格，拖动音符可以改变音高和起始时间，拖动右边缘则调整结束时间。改好后可导出乐谱，交给其他打谱软件继续编辑。\n\n离线演示不需要安装 Python。要处理自己的录音，需另行下载源码并在本机运行分析程序。按声部试听时，滤出的声音仍可能混入邻近人声和伴奏。",
+  "insight": "核对合唱谱时，听准音高只是第一步。两个声部交叉后，即使合在一起听仍然和谐，分谱也可能把下一句交给了错误的声部。沿着交叉点前后各听几秒，更容易发现这种错配。"
+}
