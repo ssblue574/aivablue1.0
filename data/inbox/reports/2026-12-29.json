@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 15,
       "openTopics": 0,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 5,
-      "verifiedReserveGap": 5
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -50,8 +50,8 @@
       "reserveGap": 4,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 5,
-      "verifiedReserveGap": 5
+      "rehearsed": 6,
+      "verifiedReserveGap": 4
     },
     "flash": {
       "label": "发布快讯",
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -105,13 +105,19 @@
         "classic-lick-lunar-return-19690801",
         "classic-philadelphia-bell-drilling-18460223",
         "classic-plover-cove-1968",
+        "classic-putian-mulan-sluice-1083",
         "classic-pyrmont-tram-motors-1902",
         "classic-suffolk-victor-turbine-1897",
         "intel-akkuyu-unit1-startup-20261228",
+        "intel-china-auto-standards-20261228",
         "intel-iride-nimbus-vv31-20261228",
+        "intel-kicet-sic-defectview-20261228",
         "intel-nio-cedar-nwm3-20261228",
         "intel-red-rock-lithium-dfs-20261228",
+        "intel-tsaritsyno-d2-platform-20261228",
+        "intel-wa-wind-build-20261228",
         "intel-yihe-naoer-grid-20261228",
+        "startup-d-orbit-rise-capture-ring-20261203",
         "startup-gausium-mira-tesco-express-20261221",
         "startup-mujin-warehouse-series-d-20261222",
         "startup-scale-photonics-preseed-20261216",
@@ -121,22 +127,16 @@
       "failed": [
         "classic-mckay-stripper-bins-1885",
         "intel-india-railways-hsr-bill-20261228",
+        "intel-mahipalpur-twin-bore-20261228",
         "startup-shine-chrysalis-financing-20261215"
       ],
       "untested": [
         "classic-barton-swing-trough-1893",
-        "classic-putian-mulan-sluice-1083",
         "classic-stokes-sunshine-card-1879",
-        "classic-usui-ed42-power-1934",
-        "intel-china-auto-standards-20261228",
-        "intel-kicet-sic-defectview-20261228",
-        "intel-mahipalpur-twin-bore-20261228",
-        "intel-tsaritsyno-d2-platform-20261228",
-        "intel-wa-wind-build-20261228",
-        "startup-d-orbit-rise-capture-ring-20261203"
+        "classic-usui-ed42-power-1934"
       ]
     },
-    "checkedAt": "2026-12-29T00:54:39.169Z",
+    "checkedAt": "2026-12-29T03:29:31.377Z",
     "eligibleIds": [
       "classic-baodai-towpath-1446",
       "classic-barton-swing-trough-1893",
@@ -155,7 +155,6 @@
       "intel-china-auto-standards-20261228",
       "intel-iride-nimbus-vv31-20261228",
       "intel-kicet-sic-defectview-20261228",
-      "intel-mahipalpur-twin-bore-20261228",
       "intel-nio-cedar-nwm3-20261228",
       "intel-red-rock-lithium-dfs-20261228",
       "intel-tsaritsyno-d2-platform-20261228",
@@ -468,19 +467,25 @@
         ]
       },
       "next": {
-        "total": 5,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 2,
           "FR": 1,
-          "CN": 1
+          "KR": 1,
+          "AU": 1
         },
         "exposed": {
+          "CN": 2,
           "FR": 1,
-          "CN": 1
+          "KR": 1,
+          "AU": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN"
+        ],
         "topSources": [
           [
             "atommedia.online",
@@ -491,15 +496,15 @@
             1
           ],
           [
-            "prnewswire.com",
+            "kicet.re.kr",
             1
           ],
           [
-            "sina.cn",
+            "max.ru",
             1
           ],
           [
-            "xinhuanet.com",
+            "miit.gov.cn",
             1
           ]
         ]
@@ -653,8 +658,9 @@
         ]
       },
       "next": {
-        "total": 5,
+        "total": 6,
         "subjects": {
+          "IT": 1,
           "CN": 1,
           "JP": 2,
           "CA": 1,
@@ -666,6 +672,7 @@
           "JP": 1
         },
         "exposed": {
+          "IT": 1,
           "CN": 1,
           "JP": 2,
           "CA": 1,
@@ -678,6 +685,10 @@
           [
             "prnewswire.com",
             2
+          ],
+          [
+            "esa.int",
+            1
           ],
           [
             "gausium.com",
