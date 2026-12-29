@@ -36022,6 +36022,53 @@
   ],
   "articles": [
     {
+      "id": "flash-turn-signal-session-replay-20261229",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-29",
+      "displayDate": "2026-12-29",
+      "line": "资讯",
+      "source": "Turn Signal 开发者 a842869143-source",
+      "sourceUrl": "https://github.com/a842869143-source/codex-turn-signal/releases/tag/v0.3.0",
+      "locales": {
+        "zh": {
+          "title": "Turn Signal 公开演示跨会话查找，两条输入记录里只有一个新回合",
+          "lead": "12 月 29 日，独立开发者 a842869143-source 发布了 Turn Signal 的跨会话查找演示。打开离线网页，就能在七个模拟的 Codex 会话里核对发送前后发生了什么，无需读取个人聊天记录。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "记得自己什么时候点了发送，却想不起发到了哪个窗口，可以先按 O 打开总览。每个会话都有一条时间线，标记了排队、连接变化和新回合开始等事件。点击标记，可以查看工具在那个时点观察到的状态。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按 F，页面会固定最近五分钟的记录，再把它分成每段三十秒的区间。在演示中选择「04:00–04:29」，两个会话都有输入记录，只有「断线后提示重试」开始了新回合。点击它的标题，页面跳到这段区间的最后一条记录「04:27」。按 M 可以略过常规活动，逐个查看关键事件。导出时一次只能选一个会话，文件保留完整回放，省略标题、消息原文和绝对时间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "单文件演示可以断网使用。要核对自己的会话，可另行下载 Windows x64 便携包，启动脚本未经签名。该工具由社区独立开发，只读本地记录，不能代发消息、批准操作或重试任务。"
+            }
+          ],
+          "insight": "判断要不要重发，关键在于分清输入记录和任务启动记录。即使两者时间接近，也不能证明某条消息已经送达。重试之前，仍需回到原会话查看任务进度。"
+        }
+      },
+      "image": "/images/cards/flash-turn-signal-session-replay-20261229.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/3e8f7f120a8c785eebbc8b7d6c3b4ffc090d0483/docs/showcase/overview.webp",
+      "imageCredit": "Turn Signal 七个模拟会话的状态与事件时间线。Copyright (c) 2026 a842869143-source，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/3e8f7f120a8c785eebbc8b7d6c3b4ffc090d0483/LICENSE",
+      "launch": true,
+      "eventName": "Turn Signal 0.3.0 软件跨会话查找与时间线回放演示",
+      "eventSourceUrl": "https://github.com/a842869143-source/codex-turn-signal/releases/tag/v0.3.0",
+      "verifiedSources": [
+        "https://github.com/a842869143-source/codex-turn-signal/releases/tag/v0.3.0",
+        "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/3e8f7f120a8c785eebbc8b7d6c3b4ffc090d0483/README.md",
+        "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/3e8f7f120a8c785eebbc8b7d6c3b4ffc090d0483/docs/guide.zh-CN.md",
+        "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/3e8f7f120a8c785eebbc8b7d6c3b4ffc090d0483/docs/guide.md",
+        "https://github.com/a842869143-source/codex-turn-signal/releases/download/v0.3.0/Turn-Signal-Demo.html"
+      ],
+      "admittedOn": "2026-12-29"
+    },
+    {
       "id": "flash-release-intelligence-focus-replay-20261229",
       "channel": "intel",
       "kind": "flash",
