@@ -28,12 +28,12 @@
       "stalled": 3,
       "visible": 0,
       "pendingRelease": 18,
-      "openTopics": 13,
+      "openTopics": 14,
       "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 12,
+      "rehearsed": 13,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -80,11 +80,11 @@
       "visible": 0,
       "pendingRelease": 20,
       "openTopics": 5,
-      "nextDayDrafts": 17,
+      "nextDayDrafts": 16,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 15,
+      "rehearsed": 14,
       "verifiedReserveGap": 0
     }
   },
@@ -100,7 +100,6 @@
       "passed": [
         "classic-badaling-escalators-20191230",
         "classic-baodai-towpath-1446",
-        "classic-barton-swing-trough-1893",
         "classic-beijing-ecliptic-armilla-1673",
         "classic-charlestown-caisson-18330624",
         "classic-laxey-rocker-18540927",
@@ -113,13 +112,14 @@
         "classic-suffolk-victor-turbine-1897",
         "classic-trt-1001-handle-19271230",
         "classic-usui-ed42-power-1934",
+        "intel-aadhaar-update-usage-20261228",
         "intel-akkuyu-unit1-startup-20261228",
         "intel-china-auto-standards-20261228",
         "intel-hk-labour-eportal-20261228",
         "intel-iride-nimbus-vv31-20261228",
-        "intel-kandla-tuna-tekra-20261228",
         "intel-kicet-sic-defectview-20261228",
         "intel-maceio-br424-20261228",
+        "intel-mahipalpur-twin-bore-20261228",
         "intel-nio-cedar-nwm3-20261228",
         "intel-red-rock-lithium-dfs-20261228",
         "intel-tsaritsyno-d2-platform-20261228",
@@ -133,22 +133,21 @@
         "startup-seobuk-photoism-exports-20261210"
       ],
       "failed": [
+        "classic-barton-swing-trough-1893",
         "classic-mckay-stripper-bins-1885",
         "intel-india-railways-hsr-bill-20261228",
-        "intel-mahipalpur-twin-bore-20261228",
+        "intel-kandla-tuna-tekra-20261228",
         "startup-shine-chrysalis-financing-20261215"
       ],
       "untested": [
         "classic-hooker-mirror-floats-1917",
-        "classic-seagull-4a-crank-1968",
-        "intel-aadhaar-update-usage-20261228"
+        "classic-seagull-4a-crank-1968"
       ]
     },
-    "checkedAt": "2026-12-29T09:03:57.517Z",
+    "checkedAt": "2026-12-29T11:25:45.516Z",
     "eligibleIds": [
       "classic-badaling-escalators-20191230",
       "classic-baodai-towpath-1446",
-      "classic-barton-swing-trough-1893",
       "classic-beijing-ecliptic-armilla-1673",
       "classic-charlestown-caisson-18330624",
       "classic-hooker-mirror-floats-1917",
@@ -168,9 +167,9 @@
       "intel-china-auto-standards-20261228",
       "intel-hk-labour-eportal-20261228",
       "intel-iride-nimbus-vv31-20261228",
-      "intel-kandla-tuna-tekra-20261228",
       "intel-kicet-sic-defectview-20261228",
       "intel-maceio-br424-20261228",
+      "intel-mahipalpur-twin-bore-20261228",
       "intel-nio-cedar-nwm3-20261228",
       "intel-red-rock-lithium-dfs-20261228",
       "intel-tsaritsyno-d2-platform-20261228",
@@ -485,24 +484,24 @@
         ]
       },
       "next": {
-        "total": 12,
+        "total": 13,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "IN": 1,
           "CN": 2,
           "HK": 1,
           "FR": 1,
-          "IN": 1,
           "KR": 1,
           "BR": 1,
           "AU": 1
         },
         "exposed": {
+          "IN": 1,
           "CN": 2,
           "HK": 1,
           "FR": 1,
-          "IN": 1,
           "KR": 1,
           "BR": 1,
           "AU": 1
@@ -522,11 +521,11 @@
             1
           ],
           [
-            "info.gov.hk",
+            "indianexpress.com",
             1
           ],
           [
-            "kicet.re.kr",
+            "info.gov.hk",
             1
           ]
         ]
@@ -741,13 +740,23 @@
     "admitted": 11,
     "target": 10
   },
-  "candidateIdsToday": 88,
-  "selectedIds": 55,
-  "assignedDistinct": 55,
+  "candidateIdsToday": 93,
+  "selectedIds": 56,
+  "assignedDistinct": 58,
   "batches": [
     {
-      "version": "current",
+      "version": "eb93474413062bd8507bb27a729938716912f103a9c8cf27c98bce24bf317197",
       "planned": 55,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 56,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
