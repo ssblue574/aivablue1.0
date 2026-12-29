@@ -7,8 +7,8 @@
       "target": 10,
       "admitted": 0,
       "gap": 10,
-      "waiting": 0,
-      "stalled": 0,
+      "waiting": 1,
+      "stalled": 1,
       "visible": 0,
       "pendingRelease": 0,
       "openTopics": 25,
@@ -29,11 +29,11 @@
       "visible": 0,
       "pendingRelease": 19,
       "openTopics": 14,
-      "nextDayDrafts": 16,
+      "nextDayDrafts": 17,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 13,
+      "rehearsed": 15,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 14,
+      "rehearsed": 16,
       "verifiedReserveGap": 0
     }
   },
@@ -102,21 +102,25 @@
         "classic-baodai-towpath-1446",
         "classic-beijing-ecliptic-armilla-1673",
         "classic-charlestown-caisson-18330624",
+        "classic-hooker-mirror-floats-1917",
         "classic-laxey-rocker-18540927",
         "classic-lick-lunar-return-19690801",
         "classic-philadelphia-bell-drilling-18460223",
         "classic-plover-cove-1968",
         "classic-putian-mulan-sluice-1083",
         "classic-pyrmont-tram-motors-1902",
+        "classic-seagull-4a-crank-1968",
         "classic-stokes-sunshine-card-1879",
         "classic-suffolk-victor-turbine-1897",
         "classic-trt-1001-handle-19271230",
         "classic-usui-ed42-power-1934",
         "intel-aadhaar-update-usage-20261228",
         "intel-akkuyu-unit1-startup-20261228",
+        "intel-birmingham-new-street-ole-20261229",
         "intel-china-auto-standards-20261228",
         "intel-hk-labour-eportal-20261228",
         "intel-iride-nimbus-vv31-20261228",
+        "intel-kandla-tuna-tekra-20261228",
         "intel-kicet-sic-defectview-20261228",
         "intel-maceio-br424-20261228",
         "intel-mahipalpur-twin-bore-20261228",
@@ -136,18 +140,14 @@
         "classic-barton-swing-trough-1893",
         "classic-mckay-stripper-bins-1885",
         "intel-india-railways-hsr-bill-20261228",
-        "intel-kandla-tuna-tekra-20261228",
         "startup-shine-chrysalis-financing-20261215"
       ],
       "untested": [
-        "classic-hooker-mirror-floats-1917",
-        "classic-seagull-4a-crank-1968",
-        "intel-birmingham-new-street-ole-20261229",
         "intel-india-census-mobile-20261229",
         "intel-nordex-spain-catalonia-20261229"
       ]
     },
-    "checkedAt": "2026-12-29T11:25:45.516Z",
+    "checkedAt": "2026-12-29T13:01:19.558Z",
     "eligibleIds": [
       "classic-badaling-escalators-20191230",
       "classic-baodai-towpath-1446",
@@ -172,6 +172,7 @@
       "intel-hk-labour-eportal-20261228",
       "intel-india-census-mobile-20261229",
       "intel-iride-nimbus-vv31-20261228",
+      "intel-kandla-tuna-tekra-20261228",
       "intel-kicet-sic-defectview-20261228",
       "intel-maceio-br424-20261228",
       "intel-mahipalpur-twin-bore-20261228",
@@ -194,12 +195,13 @@
       "intel-east-anglia-three-hvdc-20261215",
       "intel-hornsea-three-first-power-20261217",
       "intel-linux75-strix-20261227",
+      "samsung-galaxy-buds4-pro-us",
       "startup-sandbase-cloud-sandbox-seed-20261211",
       "startup-slip-robotics-heavy-loads-20261210"
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-29T21:00:00+08:00",
+    "nextCheck": "2026-12-30T09:00:00+08:00",
     "threshold": 10,
     "pending": 75,
     "needed": 0,
@@ -208,7 +210,7 @@
       "limit": 2,
       "left": 2
     },
-    "targetDay": "2026-12-29"
+    "targetDay": "2026-12-30"
   },
   "uniqueAdmitted": 54,
   "totalAdmitted": 39,
@@ -220,7 +222,7 @@
     },
     "海外品牌": {
       "admitted": 0,
-      "waiting": 0,
+      "waiting": 1,
       "reference": 18
     },
     "国货自有": {
@@ -490,12 +492,13 @@
         ]
       },
       "next": {
-        "total": 13,
+        "total": 15,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "IN": 1,
+          "IN": 2,
+          "GB": 1,
           "CN": 2,
           "HK": 1,
           "FR": 1,
@@ -504,7 +507,8 @@
           "AU": 1
         },
         "exposed": {
-          "IN": 1,
+          "IN": 2,
+          "GB": 1,
           "CN": 2,
           "HK": 1,
           "FR": 1,
@@ -514,6 +518,10 @@
         },
         "concentrated": [],
         "topSources": [
+          [
+            "pib.gov.in",
+            2
+          ],
           [
             "atommedia.online",
             1
@@ -528,10 +536,6 @@
           ],
           [
             "indianexpress.com",
-            1
-          ],
-          [
-            "info.gov.hk",
             1
           ]
         ]
@@ -895,6 +899,7 @@
     "intel-east-anglia-three-hvdc-20261215",
     "intel-hornsea-three-first-power-20261217",
     "intel-linux75-strix-20261227",
+    "samsung-galaxy-buds4-pro-us",
     "startup-sandbase-cloud-sandbox-seed-20261211",
     "startup-slip-robotics-heavy-loads-20261210"
   ],
