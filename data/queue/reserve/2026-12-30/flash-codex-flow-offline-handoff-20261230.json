@@ -1,0 +1,28 @@
+{
+  "id": "flash-codex-flow-offline-handoff-20261230",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-30",
+  "sourceUrl": "https://github.com/dominciyue/codex-flow/releases/tag/v1.4.0",
+  "eventSourceUrl": "https://github.com/dominciyue/codex-flow/releases/tag/v1.4.0",
+  "verifiedSources": [
+    "https://github.com/dominciyue/codex-flow/releases/tag/v1.4.0",
+    "https://raw.githubusercontent.com/dominciyue/codex-flow/79b609ba61036f11345f30a919b4e0b403a19094/README.md",
+    "https://raw.githubusercontent.com/dominciyue/codex-flow/79b609ba61036f11345f30a919b4e0b403a19094/docs/html-report.md",
+    "https://github.com/dominciyue/codex-flow/releases/download/v1.4.0/handoff.en.html",
+    "https://github.com/dominciyue/codex-flow/releases/download/v1.4.0/handoff.zh-CN.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/dominciyue/codex-flow/79b609ba61036f11345f30a919b4e0b403a19094/docs/images/handoff.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/dominciyue/codex-flow/79b609ba61036f11345f30a919b4e0b403a19094/LICENSE",
+  "imageCredit": "Codex Flow 离线项目交接报告界面。Copyright (c) 2026 Codex Flow contributors，MIT License。",
+  "source": "Codex Flow contributors",
+  "eventName": "Codex Flow 1.4.0 软件离线交接报告公开演示",
+  "title": "Codex Flow 公开演示离线交接，打开一个网页文件就能追查任务为何重做",
+  "lead": "12 月 30 日，独立开源项目 Codex Flow 发布了中英文交接报告样例。接手代码审查的人无需安装软件或联网，就能在浏览器里查看任务进度、验收条件和历次修改依据。",
+  "content": "打开中文 HTML 示例，先看页首的项目修订号、完成任务数和并行上限。在建议下一批处理的任务中点选一项，页面会跳至它的验收条件。如果一项工作迟迟没有开始，可以在待办部分查看原因，区分前置任务未完成、多人要修改同一文件和并行名额已满。\\n\\n要追查已经完成的工作为何又被打开，可展开历史记录，核对旧证据和受影响的后续任务，再点任务编号回到当前条目。用浏览器打印时应先展开历史，部分浏览器会略过折叠内容。\\n\\n制作报告需在 Python 3.11 或更高版本的环境中使用这款工具，在交接页选择「导出 HTML」。文件只记录导出时的状态，项目变化后需要重新导出。交给外部人员前，还应检查备注和历史记录中有无内部资料。",
+  "insight": "交接时，文件生成时间和项目修订号都值得保留。两份报告即使显示相同的完成数量，也可能有一项任务被重新打开，同时另一项刚刚完成。按编号回查历史才能看清差异。"
+}
