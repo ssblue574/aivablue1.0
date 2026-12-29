@@ -2,37 +2,37 @@
   "schema": 1,
   "day": "2026-12-29",
   "counts": {
-    "raw": 310,
-    "groups": 272,
+    "raw": 311,
+    "groups": 273,
     "merged": 38,
-    "firstSeen": 20,
-    "reportToday": 12,
+    "firstSeen": 21,
+    "reportToday": 13,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
     "verify": 14,
-    "other": 9,
+    "other": 10,
     "undated": 3,
     "index": 105,
     "older": 109,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 85,
-    "issued": 4,
-    "pending": 9,
+    "targets": 86,
+    "issued": 3,
+    "pending": 7,
     "restricted": 1,
-    "pages": 76,
-    "readable": 61,
+    "pages": 79,
+    "readable": 64,
     "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 41,
-    "imageChecked": 12,
-    "imageHeaders": 12,
+    "nativeImages": 44,
+    "imageChecked": 13,
+    "imageHeaders": 13,
     "salesReview": 0,
-    "nativeFeatures": 26,
+    "nativeFeatures": 27,
     "nativeSpecs": 25,
     "priceHints": 0,
     "specHints": 0,
@@ -408,37 +408,37 @@
     {
       "day": "2026-12-29",
       "counts": {
-        "raw": 310,
-        "groups": 272,
+        "raw": 311,
+        "groups": 273,
         "merged": 38,
-        "firstSeen": 20,
-        "reportToday": 12,
+        "firstSeen": 21,
+        "reportToday": 13,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
         "verify": 14,
-        "other": 9,
+        "other": 10,
         "undated": 3,
         "index": 105,
         "older": 109,
         "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 85,
-        "issued": 4,
-        "pending": 9,
+        "targets": 86,
+        "issued": 3,
+        "pending": 7,
         "restricted": 1,
-        "pages": 76,
-        "readable": 61,
+        "pages": 79,
+        "readable": 64,
         "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 41,
-        "imageChecked": 12,
-        "imageHeaders": 12,
+        "nativeImages": 44,
+        "imageChecked": 13,
+        "imageHeaders": 13,
         "salesReview": 0,
-        "nativeFeatures": 26,
+        "nativeFeatures": 27,
         "nativeSpecs": 25,
         "priceHints": 0,
         "specHints": 0,
@@ -907,6 +907,36 @@
       ],
       "releaseDate": null,
       "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "01f866ddb04a025ab1c2",
+      "model": null,
+      "firstSeen": "2026-12-29",
+      "links": [
+        {
+          "title": "Xiaomi opens reservations for Smart Socket 4 Pro with built-in power display",
+          "url": "https://www.gizmochina.com/2026/12/29/xiaomi-smart-socket-4-pro-wifi-6-display/",
+          "source": "Gizmochina",
+          "index": false,
+          "firstSeen": "2026-12-29",
+          "reportDate": "2026-12-29",
+          "event": "reference",
+          "originalReportDate": "2026-12-29"
+        }
+      ],
+      "targets": [
+        "https://www.gizmochina.com/2026/12/29/xiaomi-smart-socket-4-pro-wifi-6-display/"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-29",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -6432,7 +6462,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -6596,7 +6627,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -8785,6 +8817,30 @@
       "status": "http-404"
     },
     {
+      "url": "https://www.gizmochina.com/2026/12/29/xiaomi-smart-socket-4-pro-wifi-6-display/",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Xiaomi opens reservations for Smart Socket 4 Pro with built-in power display - Gizmochina",
+        "articleDate": "2026-12-29",
+        "specs": [
+          "2.4GHz",
+          "500W"
+        ],
+        "features": [
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-socket-4-pro-featured.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 12408
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/28/samsung-isocell-hpu-brings-bigger-pixels-to-a-1-1-1-inch-200mp-sensor/",
       "day": "2026-12-29",
       "attempts": 1,
@@ -9747,6 +9803,39 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/595.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "北京人形发布最新款轮式人形机器人天轶 3.0,平均无故障工作时间达千小时级 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "11kg",
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/525.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "1.73米",
+          "75kg",
+          "14000W"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2026-12-29",
       "attempts": 1,
@@ -10547,6 +10636,16 @@
     },
     {
       "hour": 9,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2026-12-29T12:57:01.685Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 10,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
@@ -10556,27 +10655,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 10,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-29T04:57:44.517Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
       "hour": 11,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 12,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB-POE-ETH",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
@@ -10586,13 +10665,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 13,
+      "hour": 12,
       "family": "移动机器人",
       "title": "UGV Beast PT PI4B ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
       "listedCNY": 5152.01,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 13,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -10659,16 +10748,6 @@
     },
     {
       "hour": 21,
-      "family": "智能感知",
-      "title": "OAK-D-Lite",
-      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
-      "listedCNY": 2290,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 22,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -10678,13 +10757,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 23,
+      "hour": 22,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 23,
+      "family": "智能感知",
+      "title": "OAK-D-Lite",
+      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+      "listedCNY": 2290,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
