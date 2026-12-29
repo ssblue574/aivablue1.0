@@ -1,0 +1,27 @@
+{
+  "id": "flash-sideview-open-day-20261230",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-30",
+  "sourceUrl": "https://github.com/maxihuang123-svg/sideview/releases/tag/v0.8.0",
+  "eventSourceUrl": "https://github.com/maxihuang123-svg/sideview/releases/tag/v0.8.0",
+  "verifiedSources": [
+    "https://github.com/maxihuang123-svg/sideview/releases/tag/v0.8.0",
+    "https://raw.githubusercontent.com/maxihuang123-svg/sideview/7378302e7d9d33b8c3067d2219ba95d127848522/README.md",
+    "https://raw.githubusercontent.com/maxihuang123-svg/sideview/7378302e7d9d33b8c3067d2219ba95d127848522/src/server/activityDemo.ts",
+    "https://github.com/maxihuang123-svg/sideview/releases/download/v0.8.0/sideview-open-day.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/maxihuang123-svg/sideview/7378302e7d9d33b8c3067d2219ba95d127848522/docs/media/activity.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/maxihuang123-svg/sideview/7378302e7d9d33b8c3067d2219ba95d127848522/LICENSE",
+  "imageCredit": "Sideview 开放日模拟项目的活动记录界面。Copyright (c) 2026 Sideview Contributors，MIT License。",
+  "source": "Sideview Contributors",
+  "eventName": "Sideview 0.8.0 软件开放日预约离线交互演示",
+  "title": "Sideview 公开演示如何追查超订，30 个座位为何能约进第 31 人",
+  "lead": "12 月 30 日，Sideview 团队随 0.8.0 版首次发布单文件离线交互演示。读者可在浏览器里逐步查看两个模拟 AI 助手如何修改开放日预约项目，找到满员后仍能订座的原因。",
+  "content": "打开演示文件，点击「Next update」逐步推进。先看访客指南，里面多了一句提前预约的提醒。再看房间容量表，工作室的名额从 24 个改成了 30 个。下一步，预约程序把已报名人数和座位数作比较。此时即使两者相等，程序仍允许继续预约，检查随即报错。\\n\\n再点一次，比较条件从“小于或等于”改为“小于”。已有 30 人报名时，系统不再接受下一笔预约，复查通过。读者可以展开较早的活动，对照容量表和程序各自的修改顺序。\\n\\n离线文件使用模拟数据，无需账号，只能查看内置案例。要观察自己的项目，需安装 Node.js 20 或更高版本和 npm。默认模式只读取项目文件，仅凭一次保存记录无法认定是谁改了文件。",
+  "insight": "测试名额限制时，最容易漏掉的是刚好满员的那一刻。分别用 29 人和 30 人的名单再试订一席，就能区分“最后一席可以订”和“满员后还能订”这两种结果。"
+}
