@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2026-12-29",
   "counts": {
-    "raw": 311,
-    "groups": 273,
+    "raw": 312,
+    "groups": 274,
     "merged": 38,
-    "firstSeen": 21,
-    "reportToday": 13,
+    "firstSeen": 22,
+    "reportToday": 14,
     "catalogueToday": 0,
     "samePage": 6,
     "withFields": 6,
     "namedSpecPages": 10,
     "withNamedFields": 6,
     "verify": 14,
-    "other": 10,
+    "other": 11,
     "undated": 3,
     "index": 105,
     "older": 109,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 86,
+    "targets": 87,
     "issued": 3,
-    "pending": 7,
+    "pending": 5,
     "restricted": 1,
-    "pages": 79,
-    "readable": 64,
+    "pages": 82,
+    "readable": 67,
     "nativePrice": 10,
     "nativeCNY": 1,
-    "nativeImages": 44,
-    "imageChecked": 13,
-    "imageHeaders": 13,
+    "nativeImages": 47,
+    "imageChecked": 14,
+    "imageHeaders": 14,
     "salesReview": 0,
-    "nativeFeatures": 27,
-    "nativeSpecs": 25,
+    "nativeFeatures": 28,
+    "nativeSpecs": 26,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 59
@@ -408,38 +408,38 @@
     {
       "day": "2026-12-29",
       "counts": {
-        "raw": 311,
-        "groups": 273,
+        "raw": 312,
+        "groups": 274,
         "merged": 38,
-        "firstSeen": 21,
-        "reportToday": 13,
+        "firstSeen": 22,
+        "reportToday": 14,
         "catalogueToday": 0,
         "samePage": 6,
         "withFields": 6,
         "namedSpecPages": 10,
         "withNamedFields": 6,
         "verify": 14,
-        "other": 10,
+        "other": 11,
         "undated": 3,
         "index": 105,
         "older": 109,
         "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 86,
+        "targets": 87,
         "issued": 3,
-        "pending": 7,
+        "pending": 5,
         "restricted": 1,
-        "pages": 79,
-        "readable": 64,
+        "pages": 82,
+        "readable": 67,
         "nativePrice": 10,
         "nativeCNY": 1,
-        "nativeImages": 44,
-        "imageChecked": 13,
-        "imageHeaders": 13,
+        "nativeImages": 47,
+        "imageChecked": 14,
+        "imageHeaders": 14,
         "salesReview": 0,
-        "nativeFeatures": 27,
-        "nativeSpecs": 25,
+        "nativeFeatures": 28,
+        "nativeSpecs": 26,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 59
@@ -456,7 +456,7 @@
       "editorial": {
         "admitted": 0,
         "visible": 0,
-        "waiting": 0,
+        "waiting": 1,
         "gap": 10,
         "balanceGap": {
           "china": 4,
@@ -1028,6 +1028,36 @@
         }
       ],
       "targets": [],
+      "indexOnly": false,
+      "latestReport": "2026-12-29",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "c83604c7b5184385e2b5",
+      "model": null,
+      "firstSeen": "2026-12-29",
+      "links": [
+        {
+          "title": "Hiwonder WonderDuck – A Rockchip RK3566-powered duck-like bipedal robot designed for reinforcement learning",
+          "url": "https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/",
+          "source": "CNX Software 嵌入式新品",
+          "index": false,
+          "firstSeen": "2026-12-29",
+          "reportDate": "2026-12-29",
+          "event": "reference",
+          "originalReportDate": "2026-12-29"
+        }
+      ],
+      "targets": [
+        "https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/"
+      ],
       "indexOnly": false,
       "latestReport": "2026-12-29",
       "headlineCNY": [],
@@ -6930,7 +6960,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -6959,7 +6990,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -8841,6 +8873,39 @@
       }
     },
     {
+      "url": "https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Hiwonder WonderDuck – A Rockchip RK3566-powered duck-like bipedal robot designed for reinforcement learning - CNX Software",
+        "articleDate": "2026-12-29",
+        "specs": [
+          "1GB",
+          "32GB",
+          "8MP",
+          "2.0GHz",
+          "0.8TOPS",
+          "7.4V",
+          "200mAh",
+          "8.4V",
+          "143.9mm",
+          "35mm",
+          "50Hz"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Hiwonder-WonderDuck-bipedal-robot-in-white-yellow-black-and-blue.jpg"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 144625
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/28/samsung-isocell-hpu-brings-bigger-pixels-to-a-1-1-1-inch-200mp-sensor/",
       "day": "2026-12-29",
       "attempts": 1,
@@ -9922,6 +9987,32 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/337.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/322.htm",
+      "day": "2026-12-29",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
       "day": "2026-12-29",
       "attempts": 1,
@@ -10636,22 +10727,22 @@
     },
     {
       "hour": 9,
+      "family": "智能收音",
+      "title": "DJI Mic Mini 2（两发一收，含充电盒）",
+      "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
+      "listedCNY": 599,
+      "stock": true,
+      "checkedAt": "2026-12-29T14:14:18.143Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 10,
       "family": "骑行与户外装备",
       "title": "Edge Explore 3 Plus",
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
       "checkedAt": "2026-12-29T12:57:01.685Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 10,
-      "family": "智能收音",
-      "title": "DJI Mic Mini 2（两发一收，含充电盒）",
-      "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
-      "listedCNY": 599,
-      "stock": true,
-      "checkedAt": "2026-12-29T09:02:12.817Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
