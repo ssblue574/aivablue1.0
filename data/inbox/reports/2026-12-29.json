@@ -11,7 +11,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 25,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -28,9 +28,9 @@
       "stalled": 3,
       "visible": 0,
       "pendingRelease": 15,
-      "openTopics": 0,
-      "nextDayDrafts": 9,
-      "reserveGap": 1,
+      "openTopics": 13,
+      "nextDayDrafts": 10,
+      "reserveGap": 0,
       "writeNow": 0,
       "met": true,
       "rehearsed": 9,
@@ -45,7 +45,7 @@
       "stalled": 2,
       "visible": 0,
       "pendingRelease": 11,
-      "openTopics": 0,
+      "openTopics": 41,
       "nextDayDrafts": 6,
       "reserveGap": 4,
       "writeNow": 0,
@@ -79,7 +79,7 @@
       "stalled": 1,
       "visible": 0,
       "pendingRelease": 18,
-      "openTopics": 0,
+      "openTopics": 5,
       "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
@@ -133,7 +133,8 @@
       "untested": [
         "classic-barton-swing-trough-1893",
         "classic-stokes-sunshine-card-1879",
-        "classic-usui-ed42-power-1934"
+        "classic-usui-ed42-power-1934",
+        "intel-hk-labour-eportal-20261228"
       ]
     },
     "checkedAt": "2026-12-29T03:29:31.377Z",
@@ -153,6 +154,7 @@
       "classic-usui-ed42-power-1934",
       "intel-akkuyu-unit1-startup-20261228",
       "intel-china-auto-standards-20261228",
+      "intel-hk-labour-eportal-20261228",
       "intel-iride-nimbus-vv31-20261228",
       "intel-kicet-sic-defectview-20261228",
       "intel-nio-cedar-nwm3-20261228",
@@ -719,16 +721,27 @@
     "admitted": 11,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 88,
+  "selectedIds": 55,
+  "assignedDistinct": 55,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 55,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 29,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "classic-chengyang-mortise-1983",
     "classic-crompton-carriage-1779",
