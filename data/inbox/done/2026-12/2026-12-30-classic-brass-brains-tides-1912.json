@@ -1,0 +1,95 @@
+{
+  "id": "classic-brass-brains-tides-1912",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "摇动一根手柄，怎么知道明年几点涨到最高潮？",
+  "gist": "美国二号潮汐预报机让三十七种周期变化各自转动，再用链条把它们加成一条潮位曲线。",
+  "source": "美国国家海洋和大气管理局、英国国家海洋学中心、美国国会图书馆",
+  "sourceUrl": "https://www.tidesandcurrents.noaa.gov/predma2.html",
+  "verifiedSources": [
+    "https://www.tidesandcurrents.noaa.gov/predma2.html",
+    "https://noaa.gov/education/resource-collections/ocean-coasts/tides",
+    "https://www.noc.ac.uk/who-we-are/our-history/tide-predicting-machines",
+    "https://oceanservice.noaa.gov/podcast/june20/nop36-dday-tides.html",
+    "https://blogs.loc.gov/picturethis/2022/05/mystery-gadgets-galore/"
+  ],
+  "occurredAt": "1912",
+  "category": "海洋测量",
+  "risk": "按历史观测推算的天文潮位无法预先算进某天的突发风暴。",
+  "gap": "取代费雷尔预报机的年份为一九一二年，机器在一九一〇年已经制成。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Tide_Predicting_Machine_No._2_%28%22Old_Brass_Brains%22%29.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Tide_Predicting_Machine_No._2_%28%22Old_Brass_Brains%22%29.jpg",
+  "imageCredit": "Steven Fine 摄，Tide Predicting Machine No. 2，Wikimedia Commons，CC0 1.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Tide_Predicting_Machine_No._2_%28%22Old_Brass_Brains%22%29.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "美国海岸与大地测量局 · 二号潮汐预报机",
+    "opening": "一艘吃水很深的货轮想趁高潮过浅滩，船长得知道两个数。水位最高能到哪儿？到了那一刻，船上的钟指向几点？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先把港口装进机器",
+        "body": "一九一〇年，美国海岸与大地测量局制成二号潮汐预报机。两年后，它接替了费雷尔预报机。操作员坐到摇柄前，先得备好这个港口的潮位记录。即便在同一条经线上，湾口形状和海底地形不同，水涨到最高点的时刻也可能差得很远。",
+        "facts": [
+          {
+            "label": "制成年份",
+            "value": "1910 年"
+          },
+          {
+            "label": "接替旧机",
+            "value": "1912 年"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "一处潮水，拆成许多次起落",
+        "body": "把很长一段潮位记录摊开，能从中分辨出许多周期不同的起伏，海洋学家把它们叫作分潮。二号机可以合成三十七项。齿轮传动让各组机构按各自的节奏转，操作员还要按港口的数据调好每一项起伏有多大、从周期的哪个位置开始。",
+        "facts": [
+          {
+            "label": "计算对象",
+            "value": "三十七项分潮"
+          },
+          {
+            "label": "本地设置",
+            "value": "振幅和相位"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "链条也会做加法",
+        "body": "摇柄转起来，曲柄把转动变成滑轮的上下往复。一根链条从一组滑轮上方绕过，又从另一组下方穿回。每只滑轮一动，都会改变这根链条在那一段占用的长度。有些变化相互抵消，有些叠在一起。把总变化传到绘图机构，纸上就留下了一条起伏的潮位曲线。",
+        "facts": [
+          {
+            "label": "合成部件",
+            "value": "链条与滑轮"
+          },
+          {
+            "label": "记录方式",
+            "value": "绘制曲线"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "潮汐表为什么还得配天气预报",
+        "body": "这台机器能同时算出潮高和高低潮出现的时刻，一直用到一九六五年。今天电子计算机接过了摇柄的工作，分潮仍是预报的基础。可要是大风一直把水往岸边推，现场水位就可能偏离表上的数字。年初印好的潮汐表能排出潮水的节奏，排不出哪一天会刮什么风。",
+        "facts": [
+          {
+            "label": "使用至",
+            "value": "1965 年"
+          },
+          {
+            "label": "额外影响",
+            "value": "当地风况"
+          }
+        ]
+      }
+    ]
+  }
+}
