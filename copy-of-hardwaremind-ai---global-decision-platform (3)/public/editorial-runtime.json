@@ -36022,6 +36022,52 @@
   ],
   "articles": [
     {
+      "id": "flash-isle-nas-route-20261229",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-29",
+      "displayDate": "2026-12-29",
+      "line": "资讯",
+      "source": "网屿开发者 Dylan997S 与 Isle 项目贡献者",
+      "sourceUrl": "https://github.com/Dylan997S/isle/releases/tag/v2.1.0",
+      "locales": {
+        "zh": {
+          "title": "两地 NAS 用了同一个内网地址，网屿公开演示如何选对设备",
+          "lead": "12 月 29 日，开发者 Dylan997S 发布了网屿 Isle 2.1.0 的离线演示。读者可以在电脑浏览器里切换所在地点，查看两台同地址的网络存储设备分别走哪条连接路径。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示清单里有八台虚构设备。打开 Tailscale 下的本地与远程地址列表，可以看到「港湾」和「山屋」两台 NAS 的局域网地址都是 192.0.2.4，但各有不同的 Tailscale 地址。把当前位置从外出改为山屋，山屋的设备切到局域网，港湾的设备仍走远程连接。目标不明确时，软件会暂停连接。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "点开山屋 NAS 的警告，超时的是 SSH 服务，管理界面 DSM 和文件共享服务 SMB 仍有响应。此时点击打开 DSM，演示只会预览目标地址，既不会连接真实设备，也不能导入个人清单。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "项目提供简体中文和英文界面。管理自己的设备需要另外部署本机网页控制台，或用源码构建 iPhone 客户端。网页端要求 Node.js 22 或更高版本，手机端面向 iOS 17 及以上系统，远程访问依赖用户已有的网络路径。"
+            }
+          ],
+          "insight": "排查远程访问故障时，可以先核对快捷入口指向哪台设备，再看具体服务的响应。这里的 SSH 超时并不代表整台 NAS 离线，文件共享仍然可用。"
+        }
+      },
+      "image": "/images/cards/flash-isle-nas-route-20261229.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/Dylan997S/isle/2187efca48048cf761c765fb916d23789718e103/docs/media/isle-en.jpg",
+      "imageCredit": "网屿 iPhone 客户端与网页控制台中的示例设备清单。Copyright (c) 2026 Isle contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/Dylan997S/isle/2187efca48048cf761c765fb916d23789718e103/LICENSE",
+      "launch": true,
+      "eventName": "网屿 Isle 2.1.0 设备管理软件离线交互演示",
+      "eventSourceUrl": "https://github.com/Dylan997S/isle/releases/tag/v2.1.0",
+      "verifiedSources": [
+        "https://github.com/Dylan997S/isle/releases/tag/v2.1.0",
+        "https://raw.githubusercontent.com/Dylan997S/isle/2187efca48048cf761c765fb916d23789718e103/README.md",
+        "https://raw.githubusercontent.com/Dylan997S/isle/2187efca48048cf761c765fb916d23789718e103/docs/zh-Hans.md",
+        "https://github.com/Dylan997S/isle/releases/download/v2.1.0/Isle-Showcase.html"
+      ],
+      "admittedOn": "2026-12-29"
+    },
+    {
       "id": "intel-isro-g1-vibration-20261227",
       "channel": "intel",
       "kind": "headline",

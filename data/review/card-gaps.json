@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-29",
   "summary": {
-    "total": 967,
-    "uniqueIds": 967,
-    "withGaps": 159,
+    "total": 968,
+    "uniqueIds": 968,
+    "withGaps": 160,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 42,
+      "video": 43,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 66,
+      "withGaps": 48,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 43,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 305,
       "withGaps": 51,
@@ -101,17 +112,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 65,
-      "withGaps": 47,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 42,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-isle-nas-route-20261229",
+      "channel": "flash",
+      "title": "两地 NAS 用了同一个内网地址，网屿公开演示如何选对设备",
+      "missing": [
+        "video"
       ]
     },
     {
