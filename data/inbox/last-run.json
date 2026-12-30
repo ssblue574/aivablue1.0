@@ -1,8 +1,15 @@
 {
-  "at": "2026-12-30T13:07:51.687+08:00",
-  "accepted": 0,
+  "at": "2026-12-30T14:12:14.221+08:00",
+  "accepted": 1,
+  "cards": 0,
+  "articles": 1,
   "rejected": 2,
   "skipped": 0,
+  "acceptedIds": [
+    "flash-showpiece-sling-replay-20261230"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -28,29 +35,34 @@
       "file": "2026-12-18-intel-east-anglia-three-hvdc-20261215.json",
       "id": "intel-east-anglia-three-hvdc-20261215",
       "candidateSha256": "301c9d5b3cab5839097b5bebed46d985708cd77680e4047f01a539b4a909543f",
-      "retryAt": 1798608192941,
+      "retryAt": 1798612880546,
       "reason": "intel-east-anglia-three-hvdc-20261215 A 来源只有 1 条可读（需 2 条）；不合格：https://www.scottishpower.com/w/scottishpower-renewables-and-masdar-s-east-anglia-three-offshore-windfarm-delivers-first-power-to-uk-grid → blocked（来源访问受限）；https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid → blocked（来源访问受限）；https://www.iberdrola.com/press-room/news/detail/iberdrola-begins-supplying-power-british-grid-east-anglia-three-offshore-wind-farm → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-20-intel-hornsea-three-first-power-20261217.json",
       "id": "intel-hornsea-three-first-power-20261217",
       "candidateSha256": "1ff6df03e9795b13abc2f00bc77e0eb423110f688bbd6b24c540f3a1b6a04aa3",
-      "retryAt": 1798608193407,
+      "retryAt": 1798612881149,
       "reason": "intel-hornsea-three-first-power-20261217 A 来源只有 1 条可读（需 2 条）；不合格：https://orsted.co.uk/media/newsroom/news/2026/12/first-power-generated-at-worlds-biggest-offshore-wind-farm-hornsea-3 → blocked（来源访问受限）；https://www.offshorewind.biz/2026/11/13/orsted-gearing-up-for-turbine-installation-at-29-gw-uk-offshore-wind-farm → blocked（来源访问受限）；https://orsted.co.uk/energy-solutions/offshore-wind/our-wind-farms/hornsea2 → blocked（来源访问受限）"
     },
     {
       "file": "2026-12-28-startup-sandbase-cloud-sandbox-seed-20261211.json",
       "id": "startup-sandbase-cloud-sandbox-seed-20261211",
       "candidateSha256": "616453c2edba106db87dc28d893027a56b0279355d683e7cc575c00905156c3d",
-      "retryAt": 1798608196510,
+      "retryAt": 1798612883430,
       "reason": "startup-sandbase-cloud-sandbox-seed-20261211 A 来源只有 1 条可读（需 2 条）；不合格：https://pitchbook.com/profiles/company/1677970-09 → blocked（来源访问受限）；https://www.startupresearcher.com/news/sandbase-raises-several-million-us-dollars-in-seed-funding → blocked（来源访问受限）；https://www.sandbase.ai/ → too-short"
     },
     {
       "file": "2026-12-29-intel-linux75-strix-20261227.json",
       "id": "intel-linux75-strix-20261227",
       "candidateSha256": "aa4714e6e2403d62d45ae8ba467cd8ae576ef650730d932e036f10b4aa353239",
-      "retryAt": 1798608221432,
+      "retryAt": 1798612908340,
       "reason": "intel-linux75-strix-20261227 A 来源只有 1 条可读（需 2 条）；不合格：https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks → blocked（来源访问受限）；https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-300-series/amd-ryzen-ai-max-plus-pro-395.html → timeout（The operation was aborted）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 389,
+    "articles": 636,
+    "classics": 328
+  }
 }

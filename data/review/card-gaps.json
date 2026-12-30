@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-30",
   "summary": {
-    "total": 1024,
-    "uniqueIds": 1024,
-    "withGaps": 165,
+    "total": 1025,
+    "uniqueIds": 1025,
+    "withGaps": 166,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 48,
+      "video": 49,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 72,
+      "withGaps": 54,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 49,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 325,
       "withGaps": 51,
@@ -101,17 +112,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 71,
-      "withGaps": 53,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 48,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-showpiece-sling-replay-20261230",
+      "channel": "flash",
+      "title": "Showpiece 演示网页交互回放，找出标着售罄却仍能点击的购买按钮",
+      "missing": [
+        "video"
       ]
     },
     {
