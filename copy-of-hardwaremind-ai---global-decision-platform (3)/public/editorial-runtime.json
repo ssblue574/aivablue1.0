@@ -1,6 +1,95 @@
 {
   "cards": [
     {
+      "id": "classic-greenwich-ball-1833",
+      "name": "格林尼治屋顶的红球，为什么升到一半要停三分钟？",
+      "gist": "泰晤士河上的船员要赶在出航前校准航海钟。屋顶那根桅杆把一次报时拆成了三个动作。",
+      "source": "格林尼治皇家博物馆、格林尼治天文台历史档案网站",
+      "sourceUrl": "https://www.rmg.co.uk/stories/time/greenwich-time-ball-one-time-all",
+      "occurredAt": "1833",
+      "image": "/images/cards/classic-greenwich-ball-1833.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航海计时",
+      "state": null,
+      "risk": "强风会迫使装置停用，远处观察者还得看得清桅杆。",
+      "gap": "按格林尼治报时球启用年记，升降时刻采用馆方公布的常规安排。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Greenwich_Time_Ball.jpg",
+      "imageCredit": "Andres Rueda 摄，Greenwich Time Ball，Wikimedia Commons，CC BY 2.0",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Greenwich_Time_Ball.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国 · 格林尼治皇家天文台",
+        "opening": "船停在河上，岸上有人握着准确的时刻。隔这么远，钟面上的分针根本看不清。要是只让船员盯住一次动作，又怕他刚好低头。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把钟面换成一根桅杆",
+            "body": "一八三三年，英国皇家天文学家约翰·庞德主持在格林尼治安装报时球。桅杆立在弗拉姆斯蒂德楼顶，大球沿杆升降。停泊在泰晤士河和伦敦码头的船员，出航前可以拿这个信号核对船上的航海钟。隔着一条河，辨别球动没动，比辨认指针指在哪儿容易。",
+            "facts": [
+              {
+                "label": "安装位置",
+                "value": "弗拉姆斯蒂德楼顶"
+              },
+              {
+                "label": "启用年份",
+                "value": "1833 年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "升到一半，先等人抬头",
+            "body": "按照博物馆公布的常规流程，中午十二点五十五分，红球升到桅杆的一半。三分钟后，它才升到顶端。对甲板上的人来说，这三分钟正好用来找准那根杆，叫同伴准备好航海钟。球已经到了顶，还要再等两分钟，真正的报时信号才来。",
+            "facts": [
+              {
+                "label": "升至半高",
+                "value": "十二点五十五分"
+              },
+              {
+                "label": "升到杆顶",
+                "value": "十二点五十八分"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "看不见球的人怎么办",
+            "body": "下午一点整，球落下。若是错过这一下，当天就没有第二次机会。风太大时，装置还得停用。一八三六年，天文台助理约翰·贝尔维尔给伦敦的精密钟表商等客户办起按周订阅的服务。他把校过时的怀表带出天文台，送到看不到报时球的人面前。",
+            "facts": [
+              {
+                "label": "落球时刻",
+                "value": "下午一点"
+              },
+              {
+                "label": "送时服务始于",
+                "value": "1836 年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "红球后来也接上了电线",
+            "body": "到一八五三年，天文台的主钟已经能控制大门口的公共钟和伦敦桥车站的钟，还能发出电信号让报时球落下。同一个时刻，铁路可以沿线传递，船员仍能抬头看球。今天再看这套装置，最容易忽略的恰恰是前两次上升。信号只有一瞬间，准备接收它却要留足五分钟。",
+            "facts": [
+              {
+                "label": "控制设备",
+                "value": "天文台主钟"
+              },
+              {
+                "label": "铁路接收点",
+                "value": "伦敦桥车站"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "classic-bbc-rooftop-chimes-19231231",
       "name": "跨年夜，BBC怎样把伦敦的钟声送进收音机？",
       "gist": "第一次转播大本钟，听众连街上的车声也听到了。后来工程师把话筒送到大钟正下方，还特意挑了灵敏度低的型号。",
@@ -40437,6 +40526,47 @@
   ],
   "articles": [
     {
+      "id": "intel-skt-pangyo-ran-20261230",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-30",
+      "displayDate": "2026-12-30",
+      "line": "资讯",
+      "source": "韩国电子新闻（ETNews）",
+      "sourceUrl": "https://www.etnews.com/20261230000364",
+      "locales": {
+        "zh": {
+          "title": "普通汽车在韩国板桥完成无人行驶和停车，路线由基站计算",
+          "lead": "韩国 SK 电讯披露了把驾驶决策交给场地通信设施的试验结果。车辆本身没有自动驾驶功能，仍需能接收并执行外部控制指令。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "12月30日，韩国 SK 电讯的技术人员在首尔举行的 AI 网络会议上公布了今年的验证结果。在京畿道板桥的试验场，集成人工智能计算能力的无线接入网（AI-RAN）负责规划车辆行驶路径，再通过无线连接遥控车辆，完成无人行驶和停车。公司同时披露，已完成对三星电子、HFR、爱立信和诺基亚四家厂商相关设备的性能验证。公开信息没有给出四套设备在同一条行驶路线上的对比成绩。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项试验把一部分通常装在车上的设备安到了场地里。按照牵头方 SK 电讯此前披露的技术方案，固定在现场的激光雷达扫描周围空间，将带有三维坐标的点传给基站。基站据此建立现场的数字模型，判断车辆位置和周围环境，算出接下来该怎么走。转向、加减速和换挡指令再经独立组网的第五代移动通信网络发给车辆。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这种分工解释了为什么没有自动驾驶功能的车也能参加试验。车上的执行机构仍然要响应指令，场地还得有传感器覆盖和稳定的无线连接。车主把一辆普通私家车开进任意停车楼，仅凭手机有信号，无法使用这套服务。此前合作中，HFR 提供专网基站设备，首尔机器人公司负责激光雷达空间感知和车辆控制，SK 电讯负责边缘计算和无线接入网技术。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "团队下一步想解决的是新车下线后到堆场之间的短途转运。车辆没有卖给用户之前，工厂就要反复调度不同配置的车。固定路线上的多辆车如果可以共用一套感知设备，工厂便有机会把设备费用分摊到每一次转运中。按披露的安排，韩国 KG Mobility 平泽工厂的实地验证计划放在2027年。板桥试验尚未给出工厂高峰时段每小时能转运多少辆车、多少次需要人员接管，以及通信中断后多久能恢复作业。"
+            }
+          ],
+          "insight": "国内整车厂评估这条路线时，可以先统计每百辆新车需要多少次人工干预。若不同车型的控制接口需要频繁适配，或无线覆盖盲区仍要安排司机接力，共用路侧设备节省的费用就可能被调度和维护成本抵消。"
+        }
+      },
+      "image": "/images/cards/intel-skt-pangyo-ran-20261230.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Pangyo_Techno_Valley.jpg",
+      "imageCredit": "Imtotallykorean / Wikimedia Commons，2018年韩国板桥科技谷北区资料照，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Pangyo_Techno_Valley.jpg",
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "intel-cantho-ct-digital-park-20261230",
       "channel": "intel",
       "kind": "headline",
@@ -69348,6 +69478,95 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-greenwich-ball-1833",
+      "name": "格林尼治屋顶的红球，为什么升到一半要停三分钟？",
+      "gist": "泰晤士河上的船员要赶在出航前校准航海钟。屋顶那根桅杆把一次报时拆成了三个动作。",
+      "source": "格林尼治皇家博物馆、格林尼治天文台历史档案网站",
+      "sourceUrl": "https://www.rmg.co.uk/stories/time/greenwich-time-ball-one-time-all",
+      "occurredAt": "1833",
+      "image": "/images/cards/classic-greenwich-ball-1833.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航海计时",
+      "state": null,
+      "risk": "强风会迫使装置停用，远处观察者还得看得清桅杆。",
+      "gap": "按格林尼治报时球启用年记，升降时刻采用馆方公布的常规安排。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Greenwich_Time_Ball.jpg",
+      "imageCredit": "Andres Rueda 摄，Greenwich Time Ball，Wikimedia Commons，CC BY 2.0",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Greenwich_Time_Ball.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国 · 格林尼治皇家天文台",
+        "opening": "船停在河上，岸上有人握着准确的时刻。隔这么远，钟面上的分针根本看不清。要是只让船员盯住一次动作，又怕他刚好低头。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把钟面换成一根桅杆",
+            "body": "一八三三年，英国皇家天文学家约翰·庞德主持在格林尼治安装报时球。桅杆立在弗拉姆斯蒂德楼顶，大球沿杆升降。停泊在泰晤士河和伦敦码头的船员，出航前可以拿这个信号核对船上的航海钟。隔着一条河，辨别球动没动，比辨认指针指在哪儿容易。",
+            "facts": [
+              {
+                "label": "安装位置",
+                "value": "弗拉姆斯蒂德楼顶"
+              },
+              {
+                "label": "启用年份",
+                "value": "1833 年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "升到一半，先等人抬头",
+            "body": "按照博物馆公布的常规流程，中午十二点五十五分，红球升到桅杆的一半。三分钟后，它才升到顶端。对甲板上的人来说，这三分钟正好用来找准那根杆，叫同伴准备好航海钟。球已经到了顶，还要再等两分钟，真正的报时信号才来。",
+            "facts": [
+              {
+                "label": "升至半高",
+                "value": "十二点五十五分"
+              },
+              {
+                "label": "升到杆顶",
+                "value": "十二点五十八分"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "看不见球的人怎么办",
+            "body": "下午一点整，球落下。若是错过这一下，当天就没有第二次机会。风太大时，装置还得停用。一八三六年，天文台助理约翰·贝尔维尔给伦敦的精密钟表商等客户办起按周订阅的服务。他把校过时的怀表带出天文台，送到看不到报时球的人面前。",
+            "facts": [
+              {
+                "label": "落球时刻",
+                "value": "下午一点"
+              },
+              {
+                "label": "送时服务始于",
+                "value": "1836 年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "红球后来也接上了电线",
+            "body": "到一八五三年，天文台的主钟已经能控制大门口的公共钟和伦敦桥车站的钟，还能发出电信号让报时球落下。同一个时刻，铁路可以沿线传递，船员仍能抬头看球。今天再看这套装置，最容易忽略的恰恰是前两次上升。信号只有一瞬间，准备接收它却要留足五分钟。",
+            "facts": [
+              {
+                "label": "控制设备",
+                "value": "天文台主钟"
+              },
+              {
+                "label": "铁路接收点",
+                "value": "伦敦桥车站"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
     {
       "id": "classic-bbc-rooftop-chimes-19231231",
       "name": "跨年夜，BBC怎样把伦敦的钟声送进收音机？",

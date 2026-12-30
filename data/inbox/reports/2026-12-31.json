@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
-      "waiting": 5,
-      "stalled": 5,
+      "waiting": 4,
+      "stalled": 4,
       "visible": 0,
-      "pendingRelease": 13,
+      "pendingRelease": 14,
       "openTopics": 0,
       "nextDayDrafts": 3,
       "reserveGap": 7,
@@ -73,15 +73,15 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
-      "waiting": 4,
-      "stalled": 4,
+      "waiting": 3,
+      "stalled": 3,
       "visible": 0,
-      "pendingRelease": 16,
+      "pendingRelease": 17,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -101,6 +101,7 @@
       "passed": [],
       "failed": [],
       "untested": [
+        "classic-bund-customs-hammer-19280101",
         "intel-amap-abot-sim-assets-20261230",
         "intel-badarpur-free-flow-20261230",
         "intel-tesla-shanghai-million-20261230"
@@ -108,13 +109,13 @@
     },
     "checkedAt": null,
     "eligibleIds": [
+      "classic-bund-customs-hammer-19280101",
       "intel-amap-abot-sim-assets-20261230",
       "intel-badarpur-free-flow-20261230",
       "intel-tesla-shanghai-million-20261230"
     ],
     "skipped": [],
     "stalledIds": [
-      "classic-greenwich-ball-1833",
       "classic-harrison-siebe-brine-1857",
       "classic-mckay-stripper-bins-1885",
       "classic-wii-pointer-20061202",
@@ -122,7 +123,6 @@
       "intel-hornsea-three-first-power-20261217",
       "intel-linux75-strix-20261227",
       "intel-seatrium-amigo-process-barges-20261229",
-      "intel-skt-pangyo-ran-20261230",
       "startup-sandbase-cloud-sandbox-seed-20261211",
       "startup-slip-robotics-heavy-loads-20261210"
     ]
@@ -130,7 +130,7 @@
   "publication": {
     "nextCheck": "2026-12-31T09:00:00+08:00",
     "threshold": 10,
-    "pending": 49,
+    "pending": 51,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -139,8 +139,8 @@
     },
     "targetDay": "2026-12-31"
   },
-  "uniqueAdmitted": 29,
-  "totalAdmitted": 29,
+  "uniqueAdmitted": 31,
+  "totalAdmitted": 31,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -158,13 +158,13 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 13,
-      "waiting": 2,
+      "admitted": 14,
+      "waiting": 1,
       "reference": 10
     },
     "精选": {
-      "admitted": 16,
-      "waiting": 1,
+      "admitted": 17,
+      "waiting": 0,
       "reference": 10
     }
   },
@@ -315,7 +315,7 @@
     },
     "intel": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -348,17 +348,17 @@
             1
           ],
           [
-            "gouvernement.gov.bf",
+            "etnews.com",
             1
           ],
           [
-            "koreazinc.co.kr",
+            "gouvernement.gov.bf",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 114,
+        "total": 115,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -577,6 +577,7 @@
     "classic-canonflex-rp-prism-1960",
     "classic-ellis-registry-tile-vault-1918",
     "classic-goettingen-barite-pendulum-1904",
+    "classic-greenwich-ball-1833",
     "classic-hikawa-silk-rooms-19300425",
     "classic-howe-baster-18460910",
     "classic-marmon-wasp-mirror-19110530",
@@ -599,6 +600,7 @@
     "intel-niri-global-shortcuts-20261229",
     "intel-ratlam-lithium-lines-20261229",
     "intel-sj100-flight-evidence-20261229",
+    "intel-skt-pangyo-ran-20261230",
     "intel-ulsan-hydrogen-siting-20261230",
     "intel-yinchuan-bayanhot-20261228"
   ],
@@ -609,6 +611,7 @@
     "classic-canonflex-rp-prism-1960",
     "classic-ellis-registry-tile-vault-1918",
     "classic-goettingen-barite-pendulum-1904",
+    "classic-greenwich-ball-1833",
     "classic-hikawa-silk-rooms-19300425",
     "classic-howe-baster-18460910",
     "classic-marmon-wasp-mirror-19110530",
@@ -631,11 +634,11 @@
     "intel-niri-global-shortcuts-20261229",
     "intel-ratlam-lithium-lines-20261229",
     "intel-sj100-flight-evidence-20261229",
+    "intel-skt-pangyo-ran-20261230",
     "intel-ulsan-hydrogen-siting-20261230",
     "intel-yinchuan-bayanhot-20261228"
   ],
   "waitingIds": [
-    "classic-greenwich-ball-1833",
     "classic-harrison-siebe-brine-1857",
     "classic-mckay-stripper-bins-1885",
     "classic-wii-pointer-20061202",
@@ -643,7 +646,6 @@
     "intel-hornsea-three-first-power-20261217",
     "intel-linux75-strix-20261227",
     "intel-seatrium-amigo-process-barges-20261229",
-    "intel-skt-pangyo-ran-20261230",
     "startup-sandbase-cloud-sandbox-seed-20261211",
     "startup-slip-robotics-heavy-loads-20261210"
   ],
