@@ -22,19 +22,19 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 18,
+      "admitted": 19,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 15,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 18,
       "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 12,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
@@ -115,11 +115,14 @@
         "intel-cadeler-monopile-pair-20261228",
         "intel-donsin-solar-storage-20261228",
         "intel-hami-chongqing-50twh-20261229",
+        "intel-hangzhou-deqing-through-20261230",
         "intel-hk-corpid-20261229",
         "intel-hk-easy-boundary-20261229",
         "intel-iss-loop-restart-20261229",
         "intel-niri-global-shortcuts-20261229",
         "intel-ratlam-lithium-lines-20261229",
+        "intel-skt-pangyo-ran-20261230",
+        "intel-ulsan-hydrogen-siting-20261230",
         "intel-yinchuan-bayanhot-20261228"
       ],
       "failed": [
@@ -129,13 +132,10 @@
         "intel-vestas-nordic-korea-358mw-20261229"
       ],
       "untested": [
-        "classic-ottawa-eight-locks-1831",
-        "intel-hangzhou-deqing-through-20261230",
-        "intel-skt-pangyo-ran-20261230",
-        "intel-ulsan-hydrogen-siting-20261230"
+        "classic-ottawa-eight-locks-1831"
       ]
     },
-    "checkedAt": "2026-12-30T08:45:36.121Z",
+    "checkedAt": "2026-12-30T11:31:21.144Z",
     "eligibleIds": [
       "classic-byron-prisms-19011201",
       "classic-canonflex-rp-prism-1960",
@@ -179,7 +179,7 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 15,
+    "pending": 16,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -188,8 +188,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 58,
-  "totalAdmitted": 47,
+  "uniqueAdmitted": 59,
+  "totalAdmitted": 48,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -207,7 +207,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 18,
+      "admitted": 19,
       "waiting": 0,
       "reference": 10
     },
@@ -369,11 +369,12 @@
     },
     "intel": {
       "today": {
-        "total": 18,
+        "total": 19,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "VN": 1,
           "BR": 2,
           "CN": 3,
           "IN": 2,
@@ -384,6 +385,7 @@
           "AU": 1
         },
         "exposed": {
+          "VN": 1,
           "BR": 2,
           "CN": 3,
           "IN": 2,
@@ -408,21 +410,22 @@
             1
           ],
           [
-            "cnes.fr",
+            "baolaocai.vn",
             1
           ],
           [
-            "etnews.com",
+            "cnes.fr",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 117,
+        "total": 118,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "VN": 6,
           "BR": 4,
           "CN": 24,
           "IN": 13,
@@ -431,7 +434,6 @@
           "FR": 1,
           "KR": 5,
           "AU": 1,
-          "VN": 5,
           "EG": 2,
           "PL": 1,
           "TW": 1,
@@ -441,6 +443,7 @@
           "JP": 1
         },
         "exposed": {
+          "VN": 6,
           "BR": 4,
           "CN": 24,
           "IN": 13,
@@ -449,7 +452,6 @@
           "FR": 1,
           "KR": 5,
           "AU": 1,
-          "VN": 5,
           "EG": 2,
           "PL": 1,
           "TW": 1,
@@ -485,26 +487,30 @@
         ]
       },
       "next": {
-        "total": 9,
+        "total": 12,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 1,
+          "CN": 2,
           "HK": 2,
-          "IN": 1
+          "IN": 1,
+          "KR": 1
         },
         "exposed": {
-          "CN": 1,
+          "CN": 2,
           "HK": 2,
-          "IN": 1
+          "IN": 1,
+          "KR": 1
         },
-        "concentrated": [
-          "HK"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "info.gov.hk",
+            2
+          ],
+          [
+            "news.cn",
             2
           ],
           [
@@ -512,15 +518,11 @@
             1
           ],
           [
+            "etnews.com",
+            1
+          ],
+          [
             "gouvernement.gov.bf",
-            1
-          ],
-          [
-            "nasa.gov",
-            1
-          ],
-          [
-            "news.cn",
             1
           ]
         ]
@@ -763,6 +765,7 @@
     "intel-birmingham-new-street-ole-20261229",
     "intel-brazil-mero-output-20261228",
     "intel-china-auto-standards-20261228",
+    "intel-hekou-basa-closure-20261228",
     "intel-hezuo-luqu-g1816-20261229",
     "intel-hk-labour-eportal-20261228",
     "intel-iride-nimbus-vv31-20261228",
@@ -842,6 +845,7 @@
     "flash-showpiece-sling-replay-20261230",
     "flash-tracefold-cache-comparison-20261230",
     "intel-brazil-mero-output-20261228",
+    "intel-hekou-basa-closure-20261228",
     "intel-hezuo-luqu-g1816-20261229",
     "intel-korea-zinc-drone-foil-20261229",
     "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn"
