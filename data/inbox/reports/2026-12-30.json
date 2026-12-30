@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 15,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 18,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -171,8 +171,8 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -180,8 +180,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 48,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 49,
+  "totalAdmitted": 40,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -199,7 +199,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 0,
       "reference": 10
     },
@@ -350,7 +350,7 @@
     },
     "intel": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -389,17 +389,17 @@
             1
           ],
           [
-            "gov.br",
+            "etnews.com",
             1
           ],
           [
-            "info.gov.hk",
+            "gov.br",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 115,
+        "total": 116,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -731,6 +731,7 @@
     "intel-iride-nimbus-vv31-20261228",
     "intel-kandla-tuna-tekra-20261228",
     "intel-kicet-sic-defectview-20261228",
+    "intel-korea-zinc-drone-foil-20261229",
     "intel-maceio-br424-20261228",
     "intel-nio-cedar-nwm3-20261228",
     "intel-nordex-spain-catalonia-20261229",
@@ -795,7 +796,8 @@
     "classic-yamasa-dial-1965",
     "classic-yanfang-wakeup-20171230",
     "flash-restock-lab-budget-20261230",
-    "intel-hezuo-luqu-g1816-20261229"
+    "intel-hezuo-luqu-g1816-20261229",
+    "intel-korea-zinc-drone-foil-20261229"
   ],
   "waitingIds": [
     "classic-mckay-stripper-bins-1885",
