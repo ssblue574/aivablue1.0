@@ -1,0 +1,23 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-niri-global-shortcuts-20261229",
+  "occurredAt": "2026-12-29",
+  "source": "niri 项目官方文档",
+  "sourceUrl": "https://niri-wm.github.io/niri/Global-Shortcuts.html",
+  "verifiedSources": [
+    "https://niri-wm.github.io/niri/Global-Shortcuts.html",
+    "https://linuxiac.com/niri-26-12-wayland-compositor-gets-global-shortcuts/",
+    "https://github.com/niri-wm/niri/releases/tag/v26.12"
+  ],
+  "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Dev_One_Super_Key.jpg/1280px-Dev_One_Super_Key.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Dev_One_Super_Key.jpg",
+  "imageCredit": "Yleventa2 / Wikimedia Commons，HP Dev One 键盘上的 Super 键资料照，非软件界面。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "title": "niri 26.12 支持应用注册全局快捷键，切换窗口后也能按键说话",
+  "lead": "在 Linux 桌面上，语音软件退到后台还能不能响应按键，取决于应用和桌面如何传递快捷键。niri 新版打通了两条路径，Flatpak 沙盒应用只能用其中一条。",
+  "content": "一边演示文档一边参加语音会议，想发言时按住一个键，松开就恢复静音。如果每次都要切回聊天窗口才能操作，演示过程就会被打断。12月29日，开源项目 niri 发布 26.12 版，允许应用向桌面注册全局快捷键。项目文档以 Discord 的按键说话为例，说明应用怎样在其他窗口占据键盘焦点时继续响应指定组合键。\n\nniri 是运行在 Linux 上的 Wayland 合成器，负责组织窗口、显示画面和分配输入。用户在它的配置文件里设一个键来启动程序，与程序主动向桌面申请一个键来控制自己的功能，涉及两套不同的操作。此次更新补上了后者。软件开发者仍需在应用中接入相应接口，用户也要检查自己安装的桌面组件是否齐全。\n\n第一条路径通过桌面的全局快捷键门户。系统要有正常运行的 xdg-desktop-portal-gnome，还要装有 GNOME 控制中心或至少 2.2 版的 Dux Modular Shell。后两者负责显示确认对话框、保存选择和修改按键。两者同时安装时，项目文档称后者通常优先。要修改以前同意的快捷键，可以先看最初弹窗来自哪套工具，再去对应设置页查找。\n\n另一条路径是直接使用 Wayland 的 xx-hotkey-v1 协议。它无需额外配置，但目前没有让用户逐项确认的对话框，因而 niri 没有把这个接口开放给沙盒中的程序。以 Flatpak 安装的应用需要走前一条路径。同一款软件换了打包方式，部署人员就要重新核对这项依赖。\n\n新版还允许把按下和松开同一个键分别对应到不同动作。例如，单独轻点 Super 键可以打开桌面概览，把它和其他键同时按下则保留原有组合键功能。上述变化适用于使用新版 niri 的会话，其他 Linux 桌面的支持情况还需分别核实。",
+  "insight": "验收语音工作站时，可以在通话中按住发言键，切到演示窗口再松手，让另一端确认声音是否及时停止。这个测试同时检验按下、跨窗口和松开三个环节，比只看设置页能否录入快捷键更能反映使用效果。"
+}
