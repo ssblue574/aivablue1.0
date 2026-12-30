@@ -34,6 +34,40 @@
         "classics": 325
       },
       "liveFp": "e7888781a329b9f5"
+    },
+    {
+      "at": "2026-12-31T04:05:38.899+08:00",
+      "slot": "BJ-21",
+      "runId": "52829757694",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 2,
+        "articles": 24,
+        "classics": 25
+      },
+      "products": {
+        "checked": [
+          "d-robotics-rdk-x5-8gb-dfr1239-cn",
+          "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 386,
+        "articles": 632,
+        "classics": 325
+      },
+      "liveFp": "e7888781a329b9f5"
     }
   ],
   "main": {
@@ -44,5 +78,5 @@
     },
     "fp": "9bbae1cc193d9df8"
   },
-  "mainSha": "250d5e81a226f5b54f8cc418df0bf8c2a64682b2"
+  "mainSha": "1a10ad3148bb34a19f1a6f1803a65a1464009d31"
 }
