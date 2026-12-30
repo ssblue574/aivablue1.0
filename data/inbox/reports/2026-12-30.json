@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 0,
       "stalled": 0,
       "visible": 2,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -165,8 +165,8 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 1,
+    "needed": 9,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -174,7 +174,7 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 43,
+  "uniqueAdmitted": 44,
   "totalAdmitted": 35,
   "lines": {
     "科技": {
@@ -289,7 +289,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 164,
+    "withGaps": 165,
     "core": 104,
     "applied": 30,
     "review": 163,
@@ -654,7 +654,7 @@
     }
   },
   "flash": {
-    "admitted": 2,
+    "admitted": 3,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -698,6 +698,7 @@
     "classic-trt-1001-handle-19271230",
     "classic-usui-ed42-power-1934",
     "flash-codex-flow-offline-handoff-20261230",
+    "flash-restock-lab-budget-20261230",
     "flash-sideview-open-day-20261230",
     "intel-aadhaar-update-usage-20261228",
     "intel-akkuyu-unit1-startup-20261228",
@@ -766,7 +767,9 @@
     "startup-scanbo-d8-india-delivery-20261202",
     "startup-seobuk-photoism-exports-20261210"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "flash-restock-lab-budget-20261230"
+  ],
   "waitingIds": [
     "classic-mckay-stripper-bins-1885",
     "classic-wii-pointer-20061202",
