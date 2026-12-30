@@ -6,8 +6,8 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 8,
-      "passed": 7
+      "eligible": 10,
+      "passed": 8
     },
     "startup": {
       "eligible": 0,
@@ -30,17 +30,19 @@
     "classic-goettingen-barite-pendulum-1904": "e1477a092e7fa6d620cb99b56fc9e5c55df59583734b0af9ecccf555cffe3111",
     "intel-donsin-solar-storage-20261228": "e8dc11b1282e9c8abd991f20c11022c5b572207aa06defc226e6ffad3d570987",
     "classic-greenwich-ball-1833": "61db846f095ca704c05be4324568624a705f85261f3aff99bfc37b90bc6882f4",
-    "intel-hk-corpid-20261229": "3b265d336f808b4705eff8c29961618f41847e2849559672bfbdb3997d25f648",
+    "intel-hami-chongqing-50twh-20261229": "09332e0c9accf89251b3b083b540398bc3be7af3fe0489325a6d76991549d975",
     "classic-howe-baster-18460910": "d9de95ea2d8579a92789c83abacce53dd383bc7ccd49455e87a41b9e9a3b4afe",
-    "intel-hk-easy-boundary-20261229": "a4d623bef95f4e9e260b42164f7cc42b9162d6dc3013066733f0dc15ab430cbd",
+    "intel-hk-corpid-20261229": "3b265d336f808b4705eff8c29961618f41847e2849559672bfbdb3997d25f648",
     "classic-marmon-wasp-mirror-19110530": "137d9b61dcbc3ec4adaa2b92aa389539712e925030658d4efc52e36ca6fd8201",
-    "intel-iss-loop-restart-20261229": "d8e722f835eafc1205e7b7c6bdf28ebc9911b914889aa4145c15bb2caba4ec06",
+    "intel-hk-easy-boundary-20261229": "a4d623bef95f4e9e260b42164f7cc42b9162d6dc3013066733f0dc15ab430cbd",
     "classic-pingtang-girder-turn-20191231": "fd063992243c1187fd5bef51362223df64b591d8c27b9eb645cf78014b2f2920",
-    "intel-ratlam-lithium-lines-20261229": "53683cfa74591d7095a484c87a8488e7ec5bfdfa8e661183cc953371fb97a0f9",
+    "intel-iss-loop-restart-20261229": "d8e722f835eafc1205e7b7c6bdf28ebc9911b914889aa4145c15bb2caba4ec06",
     "classic-rover-chain-1885": "add78ec55754dd7dc79239470d4469fd900ee1b0fe6f84697c588db966d391f5",
-    "intel-yinchuan-bayanhot-20261228": "dcd7be44aa7e0a17e6b6769124fba6cb2f99134c7d68707fcebf8c299a0b07c4",
+    "intel-ratlam-lithium-lines-20261229": "53683cfa74591d7095a484c87a8488e7ec5bfdfa8e661183cc953371fb97a0f9",
     "classic-stonecutters-tower-skin-20091220": "dab675b8a7e0e3fed804aea32b5770380a7da4782fffdf006754e245773e2713",
+    "intel-seatrium-amigo-process-barges-20261229": "e6024b7b113663abe87f7d6accc93c12dcae949375d31134a31b1c5a1f9566f2",
     "classic-tanaka-moving-dial-1851": "0f25d0b54de949da1b7493ee497648d03d8d287d9075cdd4fd395b1ae7f3cc06",
+    "intel-yinchuan-bayanhot-20261228": "dcd7be44aa7e0a17e6b6769124fba6cb2f99134c7d68707fcebf8c299a0b07c4",
     "classic-toronto-skycrane-19730206": "71e7cbf2866a787db43463ae00dcc4e8d4a4abd946c714311523ae28189f3a86",
     "classic-tuoshan-overflow-2015": "4f4d24f80b6a4e02283fae8870df21043a57300564852ab14a92f4566f9f7ec9"
   },
@@ -51,6 +53,13 @@
       "file": "2026-12-31-intel-cdac-cepheus-20261229.json",
       "passed": false,
       "reason": "intel-cdac-cepheus-20261229 A 来源只有 1 条可读（需 2 条）；不合格：https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/tm2632842d1_ex99-1.htm → blocked（来源访问受限）；https://www.investing.com/news/stock-market-news/why-is-rigetti-computing-stock-rallying-today-93CH-5106251 → blocked（来源访问受限）；https://thequantuminsider.com/2026/01/20/rigetti-announces-order-for-108-qubit-quantum-computer-from-indias-centre-for-development-of-advanced-computing/ → too-short"
+    },
+    {
+      "id": "intel-seatrium-amigo-process-barges-20261229",
+      "channel": "intel",
+      "file": "2026-12-31-intel-seatrium-amigo-process-barges-20261229.json",
+      "passed": false,
+      "reason": "intel-seatrium-amigo-process-barges-20261229 A 来源只有 1 条可读（需 2 条）；不合格：https://investors.seatrium.com/news.html/id/2640181 → http-error（未返回 HTTP 200）；https://www.reuters.com/markets/asia/singapores-seatrium-bags-over-23-billion-contract-mexico-lng-project-2026-12-29/ → http-error（未返回 HTTP 200）；https://www.offshore-energy.biz/2026/12/29/seatrium-awarded-dollar231-billion-epcic-contract-for-mexican-lng-project → blocked（来源访问受限）"
     },
     {
       "id": "classic-toronto-skycrane-19730206",
@@ -68,20 +77,21 @@
     "classic-goettingen-barite-pendulum-1904",
     "intel-donsin-solar-storage-20261228",
     "classic-greenwich-ball-1833",
-    "intel-hk-corpid-20261229",
+    "intel-hami-chongqing-50twh-20261229",
     "classic-howe-baster-18460910",
-    "intel-hk-easy-boundary-20261229",
+    "intel-hk-corpid-20261229",
     "classic-marmon-wasp-mirror-19110530",
-    "intel-iss-loop-restart-20261229",
+    "intel-hk-easy-boundary-20261229",
     "classic-pingtang-girder-turn-20191231",
-    "intel-ratlam-lithium-lines-20261229",
+    "intel-iss-loop-restart-20261229",
     "classic-rover-chain-1885",
-    "intel-yinchuan-bayanhot-20261228",
+    "intel-ratlam-lithium-lines-20261229",
     "classic-stonecutters-tower-skin-20091220",
     "classic-tanaka-moving-dial-1851",
+    "intel-yinchuan-bayanhot-20261228",
     "classic-tuoshan-overflow-2015"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-30T00:59:53.071Z",
-  "run": "52650172546"
+  "checkedAt": "2026-12-30T03:29:47.751Z",
+  "run": "52670895772"
 }
