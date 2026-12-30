@@ -7,11 +7,11 @@
       "target": 10,
       "admitted": 0,
       "gap": 10,
-      "waiting": 1,
-      "stalled": 1,
+      "waiting": 0,
+      "stalled": 0,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 25,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -28,7 +28,7 @@
       "stalled": 3,
       "visible": 15,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 18,
       "nextDayDrafts": 9,
       "reserveGap": 1,
       "writeNow": 0,
@@ -45,7 +45,7 @@
       "stalled": 2,
       "visible": 6,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 4,
@@ -62,7 +62,7 @@
       "stalled": 0,
       "visible": 2,
       "pendingRelease": 1,
-      "openTopics": 0,
+      "openTopics": 1,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 7,
@@ -73,13 +73,13 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 20,
+      "admitted": 21,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 20,
-      "pendingRelease": 0,
-      "openTopics": 0,
+      "pendingRelease": 1,
+      "openTopics": 1,
       "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
@@ -157,7 +157,6 @@
       "intel-east-anglia-three-hvdc-20261215",
       "intel-hornsea-three-first-power-20261217",
       "intel-linux75-strix-20261227",
-      "samsung-galaxy-buds4-pro-us",
       "startup-sandbase-cloud-sandbox-seed-20261211",
       "startup-slip-robotics-heavy-loads-20261210"
     ]
@@ -165,8 +164,8 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 1,
-    "needed": 9,
+    "pending": 2,
+    "needed": 8,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -174,8 +173,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 44,
-  "totalAdmitted": 35,
+  "uniqueAdmitted": 45,
+  "totalAdmitted": 36,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -198,7 +197,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 20,
+      "admitted": 21,
       "waiting": 1,
       "reference": 10
     }
@@ -666,16 +665,27 @@
     "admitted": 6,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 85,
+  "selectedIds": 57,
+  "assignedDistinct": 57,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 57,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 29,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "classic-badaling-escalators-20191230",
     "classic-baodai-towpath-1446",
@@ -697,6 +707,7 @@
     "classic-suffolk-victor-turbine-1897",
     "classic-trt-1001-handle-19271230",
     "classic-usui-ed42-power-1934",
+    "classic-yanfang-wakeup-20171230",
     "flash-codex-flow-offline-handoff-20261230",
     "flash-restock-lab-budget-20261230",
     "flash-sideview-open-day-20261230",
@@ -768,6 +779,7 @@
     "startup-seobuk-photoism-exports-20261210"
   ],
   "awaitingReleaseIds": [
+    "classic-yanfang-wakeup-20171230",
     "flash-restock-lab-budget-20261230"
   ],
   "waitingIds": [
@@ -776,7 +788,6 @@
     "intel-east-anglia-three-hvdc-20261215",
     "intel-hornsea-three-first-power-20261217",
     "intel-linux75-strix-20261227",
-    "samsung-galaxy-buds4-pro-us",
     "startup-sandbase-cloud-sandbox-seed-20261211",
     "startup-slip-robotics-heavy-loads-20261210"
   ],
