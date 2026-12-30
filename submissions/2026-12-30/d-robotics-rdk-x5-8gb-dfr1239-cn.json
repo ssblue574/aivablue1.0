@@ -1,0 +1,162 @@
+{
+  "id": "d-robotics-rdk-x5-8gb-dfr1239-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "地瓜机器人 RDK X5 8GB AI 开发板（DFR1239）",
+  "title": "RDK X5 新增离线看图问答，照片留在板上就能问画面里有什么",
+  "gist": "地瓜机器人在模型库 2.1.0 中加入离线看图问答示例。RDK X5 用板载加速器读图，再由处理器生成文字。8GB 版在大陆标价 1299 元，使用前需要安装模型并调整内存。",
+  "brand": "D-Robotics",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://en.d-robotics.cc/privacy-policy",
+  "model": "RDK X5",
+  "category": "机器人视觉推理开发板",
+  "price": {
+    "value": 1299,
+    "currency": "CNY",
+    "type": "DFRobot 创客商城 8GB 单板在售价"
+  },
+  "source": "地瓜机器人 RDK Model Zoo、DFRobot 创客商城与 Switch Science",
+  "sourceUrl": "https://www.dfrobot.com.cn/goods-4165.html",
+  "priceSourceUrl": "https://www.dfrobot.com.cn/goods-4165.html",
+  "occurredAt": "2026-12-29",
+  "occurredAtBasis": "地瓜机器人于北京时间 12 月 29 日发布 RDK Model Zoo 2.1.0，发行说明将 qwen3_5-0_8b 列为新增样本。同版文档提供 X5 看图提问的模型、运行程序与 12 月 14 日板端测试记录。此次报道的是样例随正式版本交付，开发板此前已在售。",
+  "smartFeature": "输入一幅图片和文字问题，板载 BPU 编码画面，八核 CPU 结合提问推理生成描述，开发者能在离线环境核看设备拍到的内容。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/D-Robotics/rdk_model_zoo/model-zoo-v2.1.0/samples/llm/qwen3_5-0_8b/README_cn.md",
+  "chinaPrice": {
+    "value": 1299,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-4165.html",
+    "checkedOn": "2026-12-30"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · DFR1239 8GB 单板现货",
+      "url": "https://www.dfrobot.com.cn/goods-4165.html",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Switch Science · DROBOTICS-RDK-X5-8GB-V10 现货，含税 34430 日元",
+      "url": "https://www.switch-science.com/products/10500",
+      "market": "日本"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.dfrobot.com.cn/goods-4165.html",
+    "https://en.d-robotics.cc/rdkx5",
+    "https://github.com/D-Robotics/rdk_model_zoo/releases/tag/model-zoo-v2.1.0",
+    "https://raw.githubusercontent.com/D-Robotics/rdk_model_zoo/model-zoo-v2.1.0/samples/llm/qwen3_5-0_8b/README_cn.md",
+    "https://en.d-robotics.cc/privacy-policy",
+    "https://en.d-robotics.cc/distributor",
+    "https://huggingface.co/ShockleyWong/Qwen3.5-0.8B-RDK-X5-GGUF",
+    "https://www.switch-science.com/products/10500",
+    "https://prtimes.com/main/html/rd/p/000000204.000064534.html"
+  ],
+  "risk": "模型可能误认画面细节。调整连续内存前应备份启动配置，重启后再验证加速器是否工作。",
+  "gap": "性能取自原厂示例，未独立复测中文问答准确率。不同渠道的退换与保修须向各自销售方确认。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/64534/204/64534-204-8ed095647e3d44124e25753b2dc3c476-2500x2348.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+  "imageCredit": "株式会社スイッチサイエンス（Switch Science）供图，RDK X5 8GB 商品编号 10500，来源 PR TIMES，依报道规约第 3 条仅用于新闻报道。",
+  "imageLicenseUrl": "https://prtimes.com/main/html/kiyaku",
+  "features": [
+    "给本地照片配上文字问题，离线生成画面描述",
+    "通过板载加速器提取图像特征，连续内存不足时可回退到处理器编码",
+    "让模型常驻内存，在局域网浏览器中打开聊天窗口"
+  ],
+  "specs": [
+    {
+      "label": "大陆货号",
+      "value": "DFR1239（8GB）"
+    },
+    {
+      "label": "处理器",
+      "value": "8 核 Cortex-A55，1.5 GHz"
+    },
+    {
+      "label": "内存",
+      "value": "8GB LPDDR4"
+    },
+    {
+      "label": "智能计算单元",
+      "value": "10 TOPS BPU"
+    },
+    {
+      "label": "主机接口",
+      "value": "4 个 USB 3.0 Type-A"
+    },
+    {
+      "label": "测试系统",
+      "value": "RDK OS 3.5.0，Ubuntu 22.04"
+    }
+  ],
+  "story": {
+    "brandLine": "地瓜机器人 · 离线视觉",
+    "opening": "巡检车带回一张现场照片，想知道树枝上停着什么鸟，周围又是什么景象。把图片留在开发板上，能等来怎样的回答？",
+    "chapters": [
+      {
+        "kicker": "01｜看图",
+        "title": "先用一张样片试问",
+        "body": "地瓜机器人在 12 月 29 日发布的模型库里，给 RDK X5 增加了一个看图对话示例。用随附的鸟类照片试跑时，开发者把图片文件和一句询问画面内容的英文问题交给程序。示例返回一段文字，描述了树枝上的白头海雕和蓝色小鸟，还提到了背景里多云的天空。对需要在没网的地方查看照片的人，这个演示有一个实用之处：提前装好程序和模型，现场就能在板上完成问答，照片也可以留在本地。要是用在野外记录中，物种名称仍要请人对照原图核实。",
+        "facts": [
+          {
+            "label": "发行版本",
+            "value": "RDK Model Zoo 2.1.0"
+          },
+          {
+            "label": "示例模型",
+            "value": "Qwen3.5-0.8B"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜计时",
+        "title": "读完图片和看到答案相隔多久",
+        "body": "一张照片交进来，先由板上的智能计算单元把画面转成模型能处理的特征，再由八个处理器核心根据这些特征和问题生成文字。原厂在 12 月 14 日用 8GB 内存的板子测试，编码一张宽高各 448 像素的图片，处理器方案用了 16.9 秒，切到加速单元后用了 0.91 秒。实际等待还包括装载模型和处理问题的时间。单独运行一次样片命令约需 18 秒。要接连查看多张照片，可以让模型常驻内存，测试中从发图到出现第一个字约需四秒多。",
+        "facts": [
+          {
+            "label": "图像编码",
+            "value": "448 × 448 像素，BPU 用时 0.91 秒"
+          },
+          {
+            "label": "常驻服务",
+            "value": "首字等待约 4.3 至 4.4 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜部署",
+        "title": "内存总量够了，还要留出连续空间",
+        "body": "跟着同版说明动手，先核对系统。原厂实测使用 X5M  8GB 版本，系统是基于 Ubuntu 22.04 的 RDK OS 3.5.0。下载脚本会校验五个模型文件，合计约占 1.2GB 磁盘空间。开发者可选预编译程序，省去在板上编译的步骤。这里容易遗漏的是视觉编码器要一次拿到约 450MB 的连续内存，默认分区中最大的一块只有 320MB 。按说明备份启动配置、调高连续内存档位并重启，再看运行日志。即使程序成功给出答案，也可能是处理器接手了图像编码。",
+        "facts": [
+          {
+            "label": "连续内存配置",
+            "value": "建议切到 1.6 GB 档后重启"
+          },
+          {
+            "label": "回退条件",
+            "value": "连续内存不足或缺少 libdnn.so"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "认准八吉字节单板，采图设备另配",
+        "body": "大陆创客商城把两种容量放在相邻的选项里。要按这次测试搭建，可对照 8GB 选项和货号 DFR1239，核价时页面显示有货，售价 1299 元。配送清单只列一块开发板，已有图片就能试用，若要让巡检车自行拍照，还得另配摄像头并接好采图程序。日本经销商销售的同容量单板使用另一套商品编号，页面标出的含税现价为 34430 日元。跨境下单前应向销售方确认配送和返修地点。已经有其他系列开发板的读者也要注意，这份视觉编码器只为 X5 编译。",
+        "facts": [
+          {
+            "label": "大陆版本",
+            "value": "DFR1239，8GB 单板一块"
+          },
+          {
+            "label": "日本商品编号",
+            "value": "10500，DROBOTICS-RDK-X5-8GB-V10"
+          }
+        ]
+      }
+    ]
+  }
+}
