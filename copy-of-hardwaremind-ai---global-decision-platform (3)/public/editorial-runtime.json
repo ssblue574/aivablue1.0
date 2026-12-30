@@ -40526,6 +40526,45 @@
   ],
   "articles": [
     {
+      "id": "flash-qrkiln-press-chapter-proof-20261231",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-31",
+      "displayDate": "2026-12-31",
+      "line": "资讯",
+      "source": "wkg1（QRKiln 项目）",
+      "sourceUrl": "https://github.com/wkg1/qrkiln/releases/tag/v1.5.0",
+      "locales": {
+        "zh": {
+          "title": "一本书有60个音频码，QRKiln Press 演示如何逐章核对印前文件",
+          "lead": "12月31日，QRKiln 项目在 v1.5.0 发布页公开演示独立工具 Press，用一本虚构的听力读物展示如何从章节链接生成二维码，并查出每张图对应的原始网址。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在浏览器中打开离线版 Press，粘贴一列网址或导入 CSV 表格，选择印刷宽度后，可先查看重复项和书页预览。点击“检查并打包”，工具会分别解码生成的 SVG 和 PNG 文件，把读回的网址与输入逐条比对。\\n\\n以第一章为例，编辑可在索引中按 chapter-001 找到以 /audio/001 结尾的地址，再用同一文件名查报告。样例中两种图的读回结果均为 MATCH，链接检查栏却写着 NOT_VISITED。工具没有访问目标网页，样书使用的示例地址也不能播放音频。\\n\\n单批最多处理100个码。压缩包另附带20毫米标尺的纸样和空白核对表，校对员可据此核对打印尺寸，记录纸面扫码及目标页面的检查结果。"
+            }
+          ],
+          "insight": "即使两种图都能读回正确网址，原始表格仍可能把章节配错。交印前按章节抽听音频，才能查出这类错误。"
+        }
+      },
+      "image": "/images/cards/flash-qrkiln-press-chapter-proof-20261231.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/wkg1/qrkiln/a2f26670e8daedb0e872640a44b919761014fecf/examples/press/cover.jpg",
+      "imageCredit": "QRKiln Press 样书首章二维码与原创插图。Copyright (c) 2026 QRKiln contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/wkg1/qrkiln/a2f26670e8daedb0e872640a44b919761014fecf/LICENSE",
+      "launch": true,
+      "eventName": "QRKiln Press 图书二维码排版软件公开演示",
+      "eventSourceUrl": "https://github.com/wkg1/qrkiln/releases/tag/v1.5.0",
+      "verifiedSources": [
+        "https://github.com/wkg1/qrkiln/releases/tag/v1.5.0",
+        "https://raw.githubusercontent.com/wkg1/qrkiln/a2f26670e8daedb0e872640a44b919761014fecf/README.md",
+        "https://github.com/wkg1/qrkiln/releases/download/v1.5.0/QRKiln-1.5.0-press.html",
+        "https://raw.githubusercontent.com/wkg1/qrkiln/a2f26670e8daedb0e872640a44b919761014fecf/examples/press/README.md",
+        "https://raw.githubusercontent.com/wkg1/qrkiln/a2f26670e8daedb0e872640a44b919761014fecf/examples/press/report.csv"
+      ],
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "intel-skt-pangyo-ran-20261230",
       "channel": "intel",
       "kind": "headline",

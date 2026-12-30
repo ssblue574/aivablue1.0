@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-31",
   "summary": {
-    "total": 1069,
-    "uniqueIds": 1069,
-    "withGaps": 170,
+    "total": 1070,
+    "uniqueIds": 1070,
+    "withGaps": 171,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 53,
+      "video": 54,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 77,
+      "withGaps": 59,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 54,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 341,
       "withGaps": 51,
@@ -101,17 +112,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 76,
-      "withGaps": 58,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 53,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-qrkiln-press-chapter-proof-20261231",
+      "channel": "flash",
+      "title": "一本书有60个音频码，QRKiln Press 演示如何逐章核对印前文件",
+      "missing": [
+        "video"
       ]
     },
     {
