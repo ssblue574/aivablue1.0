@@ -1,6 +1,173 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-s3-touch-lcd-43c-33799-cn",
+      "name": "微雪 ESP32-S3-Touch-LCD-4.3C",
+      "gist": "NicooRama 的 consus-esp32 把唤醒前的环境音量用作参照，配合人声检测自动结束录音，再把问题交给自建服务。国内无壳版标价 211.09 元，原项目按西班牙语转写。",
+      "source": "微雪电子、NicooRama 社区项目 consus-esp32",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3C.htm",
+      "occurredAt": "2026-12-20",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.net/help_center/about_us.htm",
+      "model": "ESP32-S3-Touch-LCD-4.3C",
+      "features": [
+        "本地识别 Jarvis，也可触屏开始录音",
+        "人声活动和相对音量共同决定是否继续录音",
+        "触屏显示后端回复，可取消请求或播放合成语音"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-touch-lcd-43c-33799-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 211.09,
+        "currency": "CNY",
+        "type": "微雪中国商城无壳常规版在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能硬件 · 语音交互",
+      "state": "在售",
+      "risk": "录音会送出设备，后端还会调用外部服务。默认转写语言为西班牙语，中文识别和字库均须另行适配。",
+      "gap": "作者记录了带壳设备录放音和电脑端接口测试，未给出无壳常规版的端到端测试数据或不同噪声下的误判率。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3C/d3ad4603483d41fe08b2227ba57ebb3cb6b1e027/assets/Product-1.webp",
+      "imageCredit": "Copyright 2026 Waveshare，ESP32-S3-Touch-LCD-4.3C 原厂说明页 Product-1.webp，Apache License 2.0，缩放作封面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3C/d3ad4603483d41fe08b2227ba57ebb3cb6b1e027/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 社区语音应用",
+        "opening": "桌旁风扇一直响，语音面板怎么知道人已经说完了？开发者 NicooRama 给微雪触控板写了一套固件，让它在听到唤醒词之前先记住房间有多响。",
+        "chapters": [
+          {
+            "kicker": "01｜收音",
+            "title": "先听房间，再听问题",
+            "body": "在书桌前腾不出手时，可以说出 Jarvis，也可以直接点屏幕上的 Hablar 按钮。微雪这块板原有的演示已经能识别唤醒词。12 月 20 日，NicooRama 提交的首版 consus-esp32 把这块屏接到了自己的问答服务上，还改了收音方式。面板待机时会跟踪周围声音的强弱，遇到突然响起的声音，参考值上升得较慢。等人开口唤醒它，程序就用先前的环境音量划出一道门槛，减少持续背景声被算进问话的机会。",
+            "facts": [
+              {
+                "label": "唤醒模型",
+                "value": "WakeNet9"
+              },
+              {
+                "label": "手动入口",
+                "value": "Hablar"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜断句",
+            "title": "停顿多久会把问题发出去",
+            "body": "开始收音后的前 250 毫秒，程序先避开面板自己的提示音。随后每一小段声音都要过两关。WebRTC 的人声检测要判定有人在说话，音量还得比先前测得的背景声高出 9 分贝以上。出现有效人声后，连续约 800 毫秒没有新的合格片段，面板便会结束录音。这样说完就能等回答，不必再按停止键。代价是说话轻、离得远，或在报一串数字时停顿太久，后半句都有可能被截掉。单次录音还有 12 秒的上限。",
+            "facts": [
+              {
+                "label": "相对音量门槛",
+                "value": "高于背景 9 分贝"
+              },
+              {
+                "label": "结束停顿",
+                "value": "约 800 毫秒"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜联网",
+            "title": "能在板上唤醒，回答还得靠服务器",
+            "body": "面板把录好的问题封装成单声道 WAV 文件，通过无线网络发给 consus-ai。后端负责转写并生成回答，屏幕显示文字，需要朗读时再请求合成音频。板上的扩展内存可以暂存一部分声音，给网络波动留出余量。准备复现的读者需要搭建后端，在 ESP-IDF 5.5 环境中填好网络、服务地址和密钥，编译后连同语音模型一起刷入。后端把转写语言指定为西班牙语，面板字库也以拉丁字符为主。想用普通话问答，还要改转写设置并补中文字库。",
+            "facts": [
+              {
+                "label": "录音采样率",
+                "value": "16 千赫兹"
+              },
+              {
+                "label": "网络要求",
+                "value": "2.4 GHz Wi-Fi"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购",
+            "title": "211.09 元买到哪一版",
+            "body": "微雪中国商城把 ESP32-S3-Touch-LCD-4.3C 的无壳常规版列为 211.09 元，货号 33799，可直接下单。包装清单列有开发板和接线端子，准备听语音回复时应先确认喇叭和接线。作者使用的是带壳设备，记录了在板上运行五秒录放音示例，也从电脑向后端发送过录音。这两项测试无法说明无壳版从开口到听见回答需要多久。购买前应把硬件售后和软件维护分开考虑，板卡问题向销售渠道确认，社区固件、接口费用和录音去向需要自行管理。",
+            "facts": [
+              {
+                "label": "大陆货号",
+                "value": "33799"
+              },
+              {
+                "label": "项目作者",
+                "value": "NicooRama"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "33799"
+        },
+        {
+          "label": "版本",
+          "value": "常规版，无外壳"
+        },
+        {
+          "label": "屏幕",
+          "value": "4.3 英寸，800 × 480"
+        },
+        {
+          "label": "闪存",
+          "value": "16 MB"
+        },
+        {
+          "label": "PSRAM",
+          "value": "8 MB"
+        },
+        {
+          "label": "无线网络",
+          "value": "2.4 GHz Wi-Fi"
+        },
+        {
+          "label": "音频器件",
+          "value": "ES7210、ES8311"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "板端识别 Jarvis 唤醒词，结合人声检测和唤醒前的环境音量判断停顿，自动截取问题送往后端转写并显示回答。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/NicooRama/consus-esp32/9125feadb58d00c9737e53e319adff9e71a74f00/README.md",
+      "chinaPrice": {
+        "value": 211.09,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "checkedOn": "2026-12-31"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城（33799 常规版，正常在售可直接下单）",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3C.htm",
+          "market": "中国大陆"
+        },
+        {
+          "name": "微雪国际商城（33799 无壳版，可加入购物车）",
+          "url": "https://www.waveshare.com/esp32-s3-touch-lcd-4.3c.htm",
+          "market": "国际"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3C.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3C/",
+        "https://www.waveshare.net/help_center/about_us.htm",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3C/d3ad4603483d41fe08b2227ba57ebb3cb6b1e027/README.md",
+        "https://raw.githubusercontent.com/NicooRama/consus-esp32/9125feadb58d00c9737e53e319adff9e71a74f00/README.md",
+        "https://raw.githubusercontent.com/NicooRama/consus-esp32/9125feadb58d00c9737e53e319adff9e71a74f00/main/voice.c",
+        "https://raw.githubusercontent.com/NicooRama/consus-esp32/9125feadb58d00c9737e53e319adff9e71a74f00/sdkconfig.defaults",
+        "https://raw.githubusercontent.com/NicooRama/consus-esp32/9125feadb58d00c9737e53e319adff9e71a74f00/docs/PLAN.md",
+        "https://raw.githubusercontent.com/NicooRama/consus-ai/39d4a7726d3c521b62e03e340f72df6d6a6485cb/src/api/routes.py",
+        "https://www.waveshare.com/esp32-s3-touch-lcd-4.3c.htm"
+      ],
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "classic-greenwich-ball-1833",
       "name": "格林尼治屋顶的红球，为什么升到一半要停三分钟？",
       "gist": "泰晤士河上的船员要赶在出航前校准航海钟。屋顶那根桅杆把一次报时拆成了三个动作。",
