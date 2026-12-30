@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 26,
+      "admitted": 27,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 20,
-      "pendingRelease": 6,
+      "pendingRelease": 7,
       "openTopics": 1,
       "nextDayDrafts": 13,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 13,
+    "pending": 14,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 56,
-  "totalAdmitted": 45,
+  "uniqueAdmitted": 57,
+  "totalAdmitted": 46,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -209,7 +209,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 26,
+      "admitted": 27,
       "waiting": 1,
       "reference": 10
     }
@@ -690,10 +690,20 @@
     "admitted": 6,
     "target": 10
   },
-  "candidateIdsToday": 85,
+  "candidateIdsToday": 102,
   "selectedIds": 57,
-  "assignedDistinct": 57,
+  "assignedDistinct": 63,
   "batches": [
+    {
+      "version": "5bbb71d9d49c176f3de112f0753c84c9ed0de29994db4d45b3aa0934de08b44d",
+      "planned": 57,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "current",
       "planned": 57,
@@ -724,6 +734,7 @@
     "classic-laxey-rocker-18540927",
     "classic-lick-lunar-return-19690801",
     "classic-lingqu-overflow-weirs-20180813",
+    "classic-nagaoka-road-sprinkler-1961",
     "classic-philadelphia-bell-drilling-18460223",
     "classic-plover-cove-1968",
     "classic-putian-mulan-sluice-1083",
@@ -816,6 +827,7 @@
   ],
   "awaitingReleaseIds": [
     "classic-hakukin-pocket-warmer-1923",
+    "classic-nagaoka-road-sprinkler-1961",
     "classic-ski-doo-wooden-ski-mould-1960",
     "classic-times-square-light-test-20121230",
     "classic-xihoumen-twin-box-20091225",
