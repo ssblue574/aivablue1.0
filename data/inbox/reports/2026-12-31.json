@@ -1,0 +1,663 @@
+{
+  "day": "2026-12-31",
+  "policy": "quality-first",
+  "channels": {
+    "product": {
+      "label": "产品",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 10,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "intel": {
+      "label": "前沿资讯",
+      "target": 10,
+      "admitted": 13,
+      "gap": 0,
+      "waiting": 5,
+      "stalled": 5,
+      "visible": 0,
+      "pendingRelease": 13,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 0,
+      "met": true,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "startup": {
+      "label": "初创雷达",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 2,
+      "stalled": 2,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 10,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "flash": {
+      "label": "发布快讯",
+      "target": 10,
+      "admitted": 0,
+      "gap": 10,
+      "waiting": 0,
+      "stalled": 0,
+      "visible": 0,
+      "pendingRelease": 0,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 10,
+      "met": false,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    },
+    "classic": {
+      "label": "精选",
+      "target": 10,
+      "admitted": 16,
+      "gap": 0,
+      "waiting": 4,
+      "stalled": 4,
+      "visible": 0,
+      "pendingRelease": 16,
+      "openTopics": 0,
+      "nextDayDrafts": 0,
+      "reserveGap": 10,
+      "writeNow": 0,
+      "met": true,
+      "rehearsed": 0,
+      "verifiedReserveGap": 10
+    }
+  },
+  "priority": [
+    "product",
+    "startup",
+    "flash"
+  ],
+  "coreMet": false,
+  "allMet": false,
+  "inventory": {
+    "day": "2027-01-01",
+    "rehearsal": {
+      "passed": [],
+      "failed": [],
+      "untested": []
+    },
+    "checkedAt": null,
+    "eligibleIds": [],
+    "skipped": [],
+    "stalledIds": [
+      "classic-greenwich-ball-1833",
+      "classic-harrison-siebe-brine-1857",
+      "classic-mckay-stripper-bins-1885",
+      "classic-wii-pointer-20061202",
+      "intel-east-anglia-three-hvdc-20261215",
+      "intel-hornsea-three-first-power-20261217",
+      "intel-linux75-strix-20261227",
+      "intel-seatrium-amigo-process-barges-20261229",
+      "intel-skt-pangyo-ran-20261230",
+      "startup-sandbase-cloud-sandbox-seed-20261211",
+      "startup-slip-robotics-heavy-loads-20261210"
+    ]
+  },
+  "publication": {
+    "nextCheck": "2026-12-31T09:00:00+08:00",
+    "threshold": 10,
+    "pending": 49,
+    "needed": 0,
+    "budget": {
+      "used": 0,
+      "limit": 2,
+      "left": 2
+    },
+    "targetDay": "2026-12-31"
+  },
+  "uniqueAdmitted": 29,
+  "totalAdmitted": 29,
+  "lines": {
+    "科技": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 10
+    },
+    "海外品牌": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 18
+    },
+    "国货自有": {
+      "admitted": 0,
+      "waiting": 0,
+      "reference": 12
+    },
+    "资讯": {
+      "admitted": 13,
+      "waiting": 2,
+      "reference": 10
+    },
+    "精选": {
+      "admitted": 16,
+      "waiting": 1,
+      "reference": 10
+    }
+  },
+  "productDiscovery": {
+    "since": "2026-12-25",
+    "through": "2026-12-31",
+    "today": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
+    "lastSevenDays": {
+      "china": 8,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": 1
+    },
+    "maxChinaShare": 0.4,
+    "prioritizeOverseas": true,
+    "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
+    "nextDay": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
+    "balanceToday": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 6
+      },
+      "met": false
+    },
+    "rehearsedNext": {
+      "china": 0,
+      "overseas": 0,
+      "unknown": 0,
+      "common": 0,
+      "shareKnown": null
+    },
+    "balanceNext": {
+      "target": {
+        "china": 4,
+        "overseas": 6
+      },
+      "gap": {
+        "china": 4,
+        "overseas": 6
+      },
+      "met": false
+    }
+  },
+  "ownerReview": {
+    "today": 0,
+    "waiting": [
+      {
+        "id": "garmin-edge-850-cn",
+        "day": "2026-12-15",
+        "sourceCommit": "09e079d7e88c81c6d000967719f176c3e30f5e06",
+        "archive": "data/inbox/done/2026-12/2026-12-15-garmin-edge-850-cn.json",
+        "version": "125585458ff37471efb9c7ee75b358d0cd17b8b183cbf6447d22d08768ff7c0b",
+        "country": "US",
+        "cny": 4290,
+        "links": 1,
+        "live": false
+      },
+      {
+        "id": "garmin-forerunner-170-music-cn",
+        "day": "2026-12-15",
+        "sourceCommit": "09e079d7e88c81c6d000967719f176c3e30f5e06",
+        "archive": "data/inbox/done/2026-12/2026-12-15-garmin-forerunner-170-music-cn.json",
+        "version": "54194feb9789366d3bf137b40c6a6f65e61f9616ea35a7ef7f098a441d73bdad",
+        "country": "US",
+        "cny": 2780,
+        "links": 1,
+        "live": false
+      }
+    ],
+    "check": []
+  },
+  "repairSummary": {
+    "withGaps": 170,
+    "core": 104,
+    "applied": 30,
+    "review": 163,
+    "blocked": 0,
+    "deferred": 0
+  },
+  "regions": {
+    "product": {
+      "today": {
+        "total": 0,
+        "subjects": {},
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {},
+        "exposed": {},
+        "concentrated": [],
+        "topSources": []
+      },
+      "lastSevenDays": {
+        "total": 8,
+        "subjects": {
+          "CN": 8
+        },
+        "subjectUnknown": 0,
+        "markets": {
+          "CN": 8
+        },
+        "sources": {
+          "CN": 1
+        },
+        "exposed": {
+          "CN": 8
+        },
+        "concentrated": [
+          "CN"
+        ],
+        "topSources": [
+          [
+            "waveshare.net",
+            7
+          ],
+          [
+            "dfrobot.com.cn",
+            1
+          ]
+        ]
+      },
+      "next": {
+        "total": 0,
+        "subjects": {},
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {},
+        "exposed": {},
+        "concentrated": [],
+        "topSources": []
+      }
+    },
+    "intel": {
+      "today": {
+        "total": 13,
+        "subjects": {},
+        "subjectUnknown": null,
+        "markets": {},
+        "sources": {
+          "VN": 1,
+          "CN": 2,
+          "HK": 2,
+          "IN": 1,
+          "KR": 1
+        },
+        "exposed": {
+          "VN": 1,
+          "CN": 2,
+          "HK": 2,
+          "IN": 1,
+          "KR": 1
+        },
+        "concentrated": [],
+        "topSources": [
+          [
+            "info.gov.hk",
+            2
+          ],
+          [
+            "news.cn",
+            2
+          ],
+          [
+            "baochinhphu.vn",
+            1
+          ],
+          [
+            "gouvernement.gov.bf",
+            1
+          ],
+          [
+            "koreazinc.co.kr",
+            1
+          ]
+        ]
+      },
+      "lastSevenDays": {
+        "total": 114,
+        "subjects": {},
+        "subjectUnknown": null,
+        "markets": {},
+        "sources": {
+          "VN": 6,
+          "CN": 24,
+          "HK": 5,
+          "IN": 13,
+          "KR": 5,
+          "BR": 4,
+          "GB": 1,
+          "FR": 1,
+          "AU": 1,
+          "EG": 2,
+          "PL": 1,
+          "TW": 1,
+          "SG": 2,
+          "NL": 1,
+          "NZ": 1,
+          "JP": 1
+        },
+        "exposed": {
+          "VN": 6,
+          "CN": 24,
+          "HK": 5,
+          "IN": 13,
+          "KR": 5,
+          "BR": 4,
+          "GB": 1,
+          "FR": 1,
+          "AU": 1,
+          "EG": 2,
+          "PL": 1,
+          "TW": 1,
+          "SG": 2,
+          "NL": 1,
+          "NZ": 1,
+          "JP": 1
+        },
+        "concentrated": [
+          "CN"
+        ],
+        "topSources": [
+          [
+            "pib.gov.in",
+            8
+          ],
+          [
+            "info.gov.hk",
+            5
+          ],
+          [
+            "nasa.gov",
+            5
+          ],
+          [
+            "news.cn",
+            5
+          ],
+          [
+            "gov.br",
+            3
+          ]
+        ]
+      },
+      "next": {
+        "total": 0,
+        "subjects": {},
+        "subjectUnknown": null,
+        "markets": {},
+        "sources": {},
+        "exposed": {},
+        "concentrated": [],
+        "topSources": []
+      }
+    },
+    "startup": {
+      "today": {
+        "total": 0,
+        "subjects": {},
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {},
+        "exposed": {},
+        "concentrated": [],
+        "topSources": []
+      },
+      "lastSevenDays": {
+        "total": 67,
+        "subjects": {
+          "IT": 1,
+          "CN": 10,
+          "JP": 9,
+          "CA": 2,
+          "KR": 3,
+          "US": 10,
+          "SE": 6,
+          "FR": 2,
+          "SG": 2,
+          "DE": 4,
+          "IL": 2,
+          "TW": 1,
+          "AE": 1,
+          "GB": 3,
+          "HK": 1,
+          "TH": 1,
+          "SA": 1,
+          "NZ": 1,
+          "CH": 1,
+          "NL": 1,
+          "FI": 1,
+          "IN": 1,
+          "DK": 1,
+          "ES": 1,
+          "AU": 1
+        },
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {
+          "JP": 5,
+          "SE": 3,
+          "DE": 2,
+          "CN": 1,
+          "DK": 1,
+          "CA": 1
+        },
+        "exposed": {
+          "IT": 1,
+          "CN": 10,
+          "JP": 9,
+          "CA": 2,
+          "KR": 3,
+          "US": 10,
+          "SE": 6,
+          "FR": 2,
+          "SG": 2,
+          "DE": 4,
+          "IL": 2,
+          "TW": 1,
+          "AE": 1,
+          "GB": 3,
+          "HK": 1,
+          "TH": 1,
+          "SA": 1,
+          "NZ": 1,
+          "CH": 1,
+          "NL": 1,
+          "FI": 1,
+          "IN": 1,
+          "DK": 1,
+          "ES": 1,
+          "AU": 1
+        },
+        "concentrated": [],
+        "topSources": [
+          [
+            "prnewswire.com",
+            14
+          ],
+          [
+            "mynewsdesk.com",
+            3
+          ],
+          [
+            "airev.aero",
+            1
+          ],
+          [
+            "aitomatic.com",
+            1
+          ],
+          [
+            "arlog.dk",
+            1
+          ]
+        ]
+      },
+      "next": {
+        "total": 0,
+        "subjects": {},
+        "subjectUnknown": 0,
+        "markets": {},
+        "sources": {},
+        "exposed": {},
+        "concentrated": [],
+        "topSources": []
+      }
+    }
+  },
+  "flash": {
+    "admitted": 0,
+    "target": 10,
+    "videoIds": [],
+    "withVideo": 0,
+    "liveVideoIds": [],
+    "videoGap": 1
+  },
+  "startup": {
+    "since": "2026-12-31",
+    "admitted": 0,
+    "target": 10
+  },
+  "candidateIdsToday": null,
+  "selectedIds": null,
+  "assignedDistinct": null,
+  "batches": [],
+  "alternates": {
+    "available": 0,
+    "admitted": 0
+  },
+  "plannedInLibrary": null,
+  "plannedExplicitA": null,
+  "admittedIds": [
+    "classic-bbc-rooftop-chimes-19231231",
+    "classic-byron-prisms-19011201",
+    "classic-canonflex-rp-prism-1960",
+    "classic-ellis-registry-tile-vault-1918",
+    "classic-goettingen-barite-pendulum-1904",
+    "classic-hikawa-silk-rooms-19300425",
+    "classic-howe-baster-18460910",
+    "classic-marmon-wasp-mirror-19110530",
+    "classic-ottawa-eight-locks-1831",
+    "classic-pingtang-girder-turn-20191231",
+    "classic-rover-chain-1885",
+    "classic-south-steyne-twin-1938",
+    "classic-stonecutters-tower-skin-20091220",
+    "classic-tanaka-moving-dial-1851",
+    "classic-tuoshan-overflow-2015",
+    "classic-waterloo-belt-1914",
+    "intel-cantho-ct-digital-park-20261230",
+    "intel-dixon-hkc-display-20261229",
+    "intel-donsin-solar-storage-20261228",
+    "intel-hami-chongqing-50twh-20261229",
+    "intel-hangzhou-deqing-through-20261230",
+    "intel-hk-corpid-20261229",
+    "intel-hk-easy-boundary-20261229",
+    "intel-iss-loop-restart-20261229",
+    "intel-niri-global-shortcuts-20261229",
+    "intel-ratlam-lithium-lines-20261229",
+    "intel-sj100-flight-evidence-20261229",
+    "intel-ulsan-hydrogen-siting-20261230",
+    "intel-yinchuan-bayanhot-20261228"
+  ],
+  "liveIds": [],
+  "awaitingReleaseIds": [
+    "classic-bbc-rooftop-chimes-19231231",
+    "classic-byron-prisms-19011201",
+    "classic-canonflex-rp-prism-1960",
+    "classic-ellis-registry-tile-vault-1918",
+    "classic-goettingen-barite-pendulum-1904",
+    "classic-hikawa-silk-rooms-19300425",
+    "classic-howe-baster-18460910",
+    "classic-marmon-wasp-mirror-19110530",
+    "classic-ottawa-eight-locks-1831",
+    "classic-pingtang-girder-turn-20191231",
+    "classic-rover-chain-1885",
+    "classic-south-steyne-twin-1938",
+    "classic-stonecutters-tower-skin-20091220",
+    "classic-tanaka-moving-dial-1851",
+    "classic-tuoshan-overflow-2015",
+    "classic-waterloo-belt-1914",
+    "intel-cantho-ct-digital-park-20261230",
+    "intel-dixon-hkc-display-20261229",
+    "intel-donsin-solar-storage-20261228",
+    "intel-hami-chongqing-50twh-20261229",
+    "intel-hangzhou-deqing-through-20261230",
+    "intel-hk-corpid-20261229",
+    "intel-hk-easy-boundary-20261229",
+    "intel-iss-loop-restart-20261229",
+    "intel-niri-global-shortcuts-20261229",
+    "intel-ratlam-lithium-lines-20261229",
+    "intel-sj100-flight-evidence-20261229",
+    "intel-ulsan-hydrogen-siting-20261230",
+    "intel-yinchuan-bayanhot-20261228"
+  ],
+  "waitingIds": [
+    "classic-greenwich-ball-1833",
+    "classic-harrison-siebe-brine-1857",
+    "classic-mckay-stripper-bins-1885",
+    "classic-wii-pointer-20061202",
+    "intel-east-anglia-three-hvdc-20261215",
+    "intel-hornsea-three-first-power-20261217",
+    "intel-linux75-strix-20261227",
+    "intel-seatrium-amigo-process-barges-20261229",
+    "intel-skt-pangyo-ran-20261230",
+    "startup-sandbase-cloud-sandbox-seed-20261211",
+    "startup-slip-robotics-heavy-loads-20261210"
+  ],
+  "heldProducts": [
+    "apple-airpods-max-2-silver-red-us",
+    "garmin-edge-850-cn",
+    "garmin-forerunner-170-music-cn",
+    "honor-600-pro-cn",
+    "honor-700-pro-cn",
+    "honor-magic-v6-cn",
+    "honor-magic8-pro-air-cn",
+    "honor-magic9-pro-max-cn",
+    "honor-magic9-super-power-cn",
+    "honor-power-cn",
+    "honor-robot-phone-cn",
+    "honor-win-rt2-cn",
+    "honor-win-turbo2-cn",
+    "honor-win2-depl-cn",
+    "honor-x70-pro-max-cn",
+    "honor-x80-pro-max-cn",
+    "seeed-wio-tracker-l2-100026809-us",
+    "seeed-xiao-robot-kit-global"
+  ],
+  "note": "channels 按北京日统计，产品三线合计，其余栏目互不抵数。gap 只扣实际入库，writeNow 另扣在途，待审超时须查原因并补替代稿。openTopics 是未占用的计划 ID，nextDayDrafts 是待审备稿数，均不等于合格成稿。历史 totalAdmitted 不含初创和快讯，uniqueAdmitted 才是全部去重数。线上读取失败显示 null。"
+}

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "summary": {
-    "total": 1038,
-    "uniqueIds": 1038,
+    "total": 1067,
+    "uniqueIds": 1067,
     "withGaps": 170,
     "withCoreGaps": 104,
     "missing": {
@@ -39,7 +39,7 @@
   },
   "byChannel": {
     "classic": {
-      "total": 333,
+      "total": 349,
       "withGaps": 15,
       "withCoreGaps": 15,
       "missing": {
@@ -89,19 +89,8 @@
         "purchaseLinks": 1
       }
     },
-    "flash": {
-      "total": 76,
-      "withGaps": 58,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 53,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
-      }
-    },
     "intel": {
-      "total": 327,
+      "total": 340,
       "withGaps": 51,
       "withCoreGaps": 51,
       "missing": {
@@ -112,6 +101,17 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
+      }
+    },
+    "flash": {
+      "total": 76,
+      "withGaps": 58,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 53,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
       }
     },
     "startup": {

@@ -1,0 +1,92 @@
+{
+  "id": "classic-goettingen-barite-pendulum-1904",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "为了让一根针划动，为什么要吊起十七吨重的摆？",
+  "gist": "哥廷根一台老地震仪把地面的微动放大两千多倍。摆做得格外重，竟有一部分原因出在笔尖。",
+  "source": "哥廷根维歇特地震台、哥廷根测量谷",
+  "sourceUrl": "https://www.erdbebenwarte.de/en/17-tonnen-pendel/",
+  "verifiedSources": [
+    "https://www.erdbebenwarte.de/en/17-tonnen-pendel/",
+    "https://www.measurement-valley.de/fileadmin/content/Leben_im_Measurement_Valley/Erdbebenwarte/w130813_folder-erdbebenwarte_en.compressed.pdf"
+  ],
+  "occurredAt": "1904",
+  "category": "地震观测",
+  "risk": "机械放大倍数很高，杠杆轴承和记录针的摩擦都会影响微弱信号。",
+  "gap": "按十七吨摆开始制造年份记录，区别于同台一九〇二年的倒摆式仪器。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Wiechert%E2%80%99sche_Erdbebenwarte_G%C3%B6ttingen_%E2%80%93_Horizontalseismograph_%2817-Tonnen-Pendel%29.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Wiechert%E2%80%99sche_Erdbebenwarte_G%C3%B6ttingen_%E2%80%93_Horizontalseismograph_%2817-Tonnen-Pendel%29.jpg",
+  "imageCredit": "Stefan Flöper 摄，哥廷根维歇特地震台十七吨水平摆，Wikimedia Commons，CC BY-SA 4.0",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Wiechert%E2%80%99sche_Erdbebenwarte_G%C3%B6ttingen_%E2%80%93_Horizontalseismograph_%2817-Tonnen-Pendel%29.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "德国哥廷根 · 维歇特地震台",
+    "opening": "用笔在纸上轻轻拖一道线，手指几乎感觉不到阻力。可要是让远方传来的地面微动去推这支笔，那点摩擦就不能忽略了。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "铁桶里装了什么",
+        "body": "一九〇四年，哥廷根的两家工场开始制造一台短周期水平地震仪。它的摆看着像只铁桶，直径约两米，高度也约两米。桶里装满重晶石，整套摆体重达十七吨。工匠用三处吊挂件把它悬在支架上，支架的脚则稳稳落在地面。",
+        "facts": [
+          {
+            "label": "填料",
+            "value": "重晶石"
+          },
+          {
+            "label": "悬挂点",
+            "value": "三处"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "地面先走，摆晚一步",
+        "body": "地震波传到台站，地面带着支架一起动。悬挂着的重物由于惯性，一时跟不上支架的动作，两者之间便有了可以测量的相对位移。仪器用空气阻尼抑制摆体自身的振荡，再靠杠杆把细小的位移传到记录针，机械放大倍数达到两千二百倍。",
+        "facts": [
+          {
+            "label": "测量方向",
+            "value": "水平"
+          },
+          {
+            "label": "机械放大",
+            "value": "二千二百倍"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "笔尖也会反过来拉住摆",
+        "body": "记录针在熏黑的纸上划出细线，纸每分钟走约六十毫米。杠杆的轴承有摩擦，针尖擦过纸面也有阻力。杠杆把笔尖的行程放大了，笔尖遇到的阻力也会经杠杆传回去。增大摆体质量，能让这些摩擦对短周期振动记录的影响相对小一些。",
+        "facts": [
+          {
+            "label": "记录介质",
+            "value": "烟熏纸"
+          },
+          {
+            "label": "走纸速度",
+            "value": "每秒约一毫米"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "一场来自四川的震动",
+        "body": "哥廷根测量谷的资料册里，收着这台十七吨摆记录的二〇〇八年五月十二日中国四川地震波形。把那张图和机房照片摆在一起，才容易明白台站为何还要交代走纸速度与放大倍数。横着一毫米代表多长时间，纵向的起伏经过多少放大，决定了今天的人能从旧纸上读出什么。",
+        "facts": [
+          {
+            "label": "记录实例",
+            "value": "四川汶川地震"
+          },
+          {
+            "label": "记录地点",
+            "value": "德国哥廷根"
+          }
+        ]
+      }
+    ]
+  }
+}
