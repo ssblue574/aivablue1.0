@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 15,
       "openTopics": 0,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "startup": {
       "label": "初创雷达",
@@ -80,12 +80,12 @@
       "visible": 0,
       "pendingRelease": 20,
       "openTopics": 0,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -98,9 +98,7 @@
   "inventory": {
     "day": "2026-12-31",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-byron-prisms-19011201",
         "classic-canonflex-rp-prism-1960",
         "classic-goettingen-barite-pendulum-1904",
@@ -111,21 +109,25 @@
         "classic-rover-chain-1885",
         "classic-stonecutters-tower-skin-20091220",
         "classic-tanaka-moving-dial-1851",
-        "classic-toronto-skycrane-19730206",
         "classic-tuoshan-overflow-2015",
         "intel-cadeler-monopile-pair-20261228",
-        "intel-cdac-cepheus-20261229",
         "intel-donsin-solar-storage-20261228",
-        "intel-hami-chongqing-50twh-20261229",
         "intel-hk-corpid-20261229",
         "intel-hk-easy-boundary-20261229",
         "intel-iss-loop-restart-20261229",
         "intel-ratlam-lithium-lines-20261229",
-        "intel-seatrium-amigo-process-barges-20261229",
         "intel-yinchuan-bayanhot-20261228"
+      ],
+      "failed": [
+        "classic-toronto-skycrane-19730206",
+        "intel-cdac-cepheus-20261229"
+      ],
+      "untested": [
+        "intel-hami-chongqing-50twh-20261229",
+        "intel-seatrium-amigo-process-barges-20261229"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-30T00:59:53.071Z",
     "eligibleIds": [
       "classic-byron-prisms-19011201",
       "classic-canonflex-rp-prism-1960",
@@ -137,10 +139,8 @@
       "classic-rover-chain-1885",
       "classic-stonecutters-tower-skin-20091220",
       "classic-tanaka-moving-dial-1851",
-      "classic-toronto-skycrane-19730206",
       "classic-tuoshan-overflow-2015",
       "intel-cadeler-monopile-pair-20261228",
-      "intel-cdac-cepheus-20261229",
       "intel-donsin-solar-storage-20261228",
       "intel-hami-chongqing-50twh-20261229",
       "intel-hk-corpid-20261229",
@@ -460,14 +460,43 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 7,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
+        "sources": {
+          "HK": 2,
+          "IN": 1
+        },
+        "exposed": {
+          "HK": 2,
+          "IN": 1
+        },
+        "concentrated": [
+          "HK"
+        ],
+        "topSources": [
+          [
+            "info.gov.hk",
+            2
+          ],
+          [
+            "cadeler.com",
+            1
+          ],
+          [
+            "gouvernement.gov.bf",
+            1
+          ],
+          [
+            "nasa.gov",
+            1
+          ],
+          [
+            "nsearchives.nseindia.in",
+            1
+          ]
+        ]
       }
     },
     "startup": {
