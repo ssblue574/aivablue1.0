@@ -2,41 +2,41 @@
   "schema": 1,
   "day": "2026-12-30",
   "counts": {
-    "raw": 324,
-    "groups": 286,
+    "raw": 327,
+    "groups": 289,
     "merged": 38,
-    "firstSeen": 13,
-    "reportToday": 7,
+    "firstSeen": 16,
+    "reportToday": 8,
     "catalogueToday": 0,
-    "samePage": 1,
-    "withFields": 1,
-    "namedSpecPages": 5,
-    "withNamedFields": 1,
-    "verify": 16,
+    "samePage": 2,
+    "withFields": 2,
+    "namedSpecPages": 6,
+    "withNamedFields": 2,
+    "verify": 17,
     "other": 16,
     "undated": 3,
-    "index": 108,
+    "index": 110,
     "older": 111,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 89,
+    "targets": 90,
     "issued": 8,
-    "pending": 49,
+    "pending": 42,
     "restricted": 0,
-    "pages": 40,
-    "readable": 34,
-    "nativePrice": 5,
+    "pages": 48,
+    "readable": 40,
+    "nativePrice": 6,
     "nativeCNY": 1,
-    "nativeImages": 18,
-    "imageChecked": 9,
-    "imageHeaders": 9,
+    "nativeImages": 21,
+    "imageChecked": 11,
+    "imageHeaders": 11,
     "salesReview": 0,
-    "nativeFeatures": 13,
-    "nativeSpecs": 8,
+    "nativeFeatures": 15,
+    "nativeSpecs": 11,
     "priceHints": 0,
     "specHints": 0,
-    "researchLeads": 61
+    "researchLeads": 62
   },
   "providers": {
     "firecrawl": "按需启用",
@@ -408,41 +408,41 @@
     {
       "day": "2026-12-30",
       "counts": {
-        "raw": 324,
-        "groups": 286,
+        "raw": 327,
+        "groups": 289,
         "merged": 38,
-        "firstSeen": 13,
-        "reportToday": 7,
+        "firstSeen": 16,
+        "reportToday": 8,
         "catalogueToday": 0,
-        "samePage": 1,
-        "withFields": 1,
-        "namedSpecPages": 5,
-        "withNamedFields": 1,
-        "verify": 16,
+        "samePage": 2,
+        "withFields": 2,
+        "namedSpecPages": 6,
+        "withNamedFields": 2,
+        "verify": 17,
         "other": 16,
         "undated": 3,
-        "index": 108,
+        "index": 110,
         "older": 111,
         "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 89,
+        "targets": 90,
         "issued": 8,
-        "pending": 49,
+        "pending": 42,
         "restricted": 0,
-        "pages": 40,
-        "readable": 34,
-        "nativePrice": 5,
+        "pages": 48,
+        "readable": 40,
+        "nativePrice": 6,
         "nativeCNY": 1,
-        "nativeImages": 18,
-        "imageChecked": 9,
-        "imageHeaders": 9,
+        "nativeImages": 21,
+        "imageChecked": 11,
+        "imageHeaders": 11,
         "salesReview": 0,
-        "nativeFeatures": 13,
-        "nativeSpecs": 8,
+        "nativeFeatures": 15,
+        "nativeSpecs": 11,
         "priceHints": 0,
         "specHints": 0,
-        "researchLeads": 61
+        "researchLeads": 62
       },
       "usage": {
         "firecrawl": 0,
@@ -484,6 +484,36 @@
       "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-29",
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "verify",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "9a557ff91738b4bffdee",
+      "model": null,
+      "firstSeen": "2026-12-30",
+      "links": [
+        {
+          "title": "懒人车主狂喜！加拿大推出长着“象鼻子”的家用充电机器人",
+          "url": "https://news.mydrivers.com/1/1176/1176934.htm",
+          "source": "快科技",
+          "index": false,
+          "firstSeen": "2026-12-30",
+          "reportDate": "2026-12-30",
+          "event": "announcement",
+          "originalReportDate": "2026-12-30"
+        }
+      ],
+      "targets": [
+        "https://news.mydrivers.com/1/1176/1176934.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-30",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -1781,6 +1811,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "93320c000b4dd28caa06",
+      "model": null,
+      "firstSeen": "2026-12-30",
+      "links": [
+        {
+          "title": "50厘米小型人形机器人订单火爆之后，量产交付成第一道坎 - 第一财经",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1saGVBYkNzVEpUbk1oUXpZcWkwNzFTNGMyeVlKdHZGSUFuRGItMm5IaldSRlhvQXdhNkw0enUzTzQyUDFLS0I2bC1UeFBtenpa?oc=5",
+          "source": "大陆在售学习与无障碍产品",
+          "index": true,
+          "firstSeen": "2026-12-30",
+          "reportDate": "2026-12-30",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "c35e6e3968c4da0e0bf9",
       "model": null,
       "firstSeen": "2026-12-30",
@@ -1801,6 +1858,33 @@
       "headlineCNY": [],
       "eventHints": [
         "sale"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "d9d264635ba5c240897d",
+      "model": null,
+      "firstSeen": "2026-12-30",
+      "links": [
+        {
+          "title": "JD.com plans AI agent, robotics hubs, eyes 1 million jobs - Tech in Asia",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZk81NUlfSEdNZXZodHZfMEtsWEFHdUtqMTUtN3JSZTFqcGt4U3VGR3RqMlRfZ3N0WFV3b2xqV1FCQUpXeGdYMXVNSE1vejhkbXBJcTRUTFMtWU5mUEtneWtFVWFvb2xjbThlS0JXbGkzOFduaUF1R3NVUC15cHhiVmlLMmN5cmJlQzRZQ01faw?oc=5",
+          "source": "Tech in Asia",
+          "index": true,
+          "firstSeen": "2026-12-30",
+          "reportDate": "2026-12-30",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -4898,7 +4982,8 @@
           "index": false,
           "firstSeen": "2026-12-27",
           "reportDate": "2026-12-27",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-27"
         }
       ],
       "targets": [
@@ -4983,7 +5068,8 @@
           "index": false,
           "firstSeen": "2026-12-26",
           "reportDate": "2026-12-26",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-26"
         }
       ],
       "targets": [
@@ -5410,7 +5496,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -6567,7 +6654,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -7173,7 +7261,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-18",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-18"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8869,6 +8967,19 @@
   ],
   "pages": [
     {
+      "url": "https://news.mydrivers.com/1/1176/1176934.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "懒人车主狂喜!加拿大推出长着“象鼻子”的家用充电机器人--快科技--科技改变未来",
+        "articleDate": "2026-12-30",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://www.ithome.com/1/049/105.htm",
       "day": "2026-12-30",
       "attempts": 1,
@@ -9098,6 +9209,11 @@
         ],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/11/f538c1a9-ec1e-4326-b03a-df7314dac49c.jpg?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 89780
       }
     },
     {
@@ -9706,10 +9822,46 @@
       "status": "http-404"
     },
     {
+      "url": "https://www.ithome.com/1/048/206.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "川崎重工 CEO 桥本康彦:人形机器人难胜任工厂量产工作,非人形机器人更有潜力 - IT之家",
+        "articleDate": "2026-12-27",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000204.000087924.html",
       "day": "2026-12-30",
       "attempts": 1,
       "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/047/975.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "天马宣布 AI 机器人智面屏 CES 2027 全球首发,适配头部曲面造型 - IT之家",
+        "articleDate": "2026-12-26",
+        "specs": [
+          "8英寸",
+          "13.2英寸",
+          "165Hz",
+          "14英寸",
+          "120Hz",
+          "18.5英寸",
+          "27英寸",
+          "144Hz",
+          "15.6英寸"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/f59f273d-e0ec-4c14-92b7-a7903a1d133d.png"
+      }
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000117.000038478.html",
@@ -9781,6 +9933,27 @@
       }
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000052.000066814.html",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国超级人形机器人亮相!2.9米高、2吨重 双臂可举起600公斤重物--快科技--科技改变未来",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "2.9米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
       "day": "2026-12-30",
       "attempts": 1,
@@ -9801,6 +9974,127 @@
           "无线连接"
         ],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding) - CNX Software",
+        "articleDate": "2026-12-21",
+        "specs": [
+          "240MHz",
+          "8MB",
+          "16MB",
+          "2.4GHz",
+          "2.0GHz",
+          "845MHz",
+          "160MHz",
+          "2GB",
+          "4GB",
+          "32GB",
+          "8MP",
+          "200Hz"
+        ],
+        "features": [
+          "触控交互",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "currency": "USD",
+        "value": 24,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14.webp?v=1797581177",
+        "observedOn": "2026-12-30"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-CAM-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-CAM-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-18"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 24,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2026-12-30"
+        },
+        "title": "AtomS3R-CAM AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "24.0x24.0x13.5mm",
+          "24.0x24.0x14.1mm",
+          "7.3g",
+          "6.5g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R-CAM: 24.0 x 24.0 x 13.5mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R-CAM: 7.3g Atomic Voice Base: 6.5g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14_1200x.webp?v=1797581177"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 40520
       }
     }
   ],
@@ -9897,9 +10191,9 @@
     {
       "hour": 18,
       "family": "机器人",
-      "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
-      "url": "https://www.qbitai.com/2026/12/518852.html",
-      "reportDate": "2026-12-22",
+      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
+      "url": "https://www.ithome.com/1/043/078.htm",
+      "reportDate": "2026-12-16",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -9989,9 +10283,9 @@
     {
       "hour": 4,
       "family": "机器人",
-      "title": "RoboScience机器科学发布Dodopod咚咚包：人人都能创造机器人新玩法，免费开放！",
-      "url": "https://www.qbitai.com/2026/12/519999.html",
-      "reportDate": "2026-12-29",
+      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -10045,9 +10339,9 @@
     {
       "hour": 10,
       "family": "机器人",
-      "title": "机器人亏本进厂，优艾智合上市前两天“踩刹车”",
-      "url": "https://www.tmtpost.com/8255984.html",
-      "reportDate": "2026-12-29",
+      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
+      "url": "https://www.ithome.com/1/044/790.htm",
+      "reportDate": "2026-12-20",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -10101,9 +10395,9 @@
     {
       "hour": 16,
       "family": "机器人",
-      "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
-      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-20",
+      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "reportDate": "2026-12-21",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -10119,9 +10413,9 @@
     {
       "hour": 18,
       "family": "机器人",
-      "title": "400台人形机器人同步迭代！Figure发布全球最大强化学习设施",
-      "url": "https://news.mydrivers.com/1/1175/1175678.htm",
-      "reportDate": "2026-12-24",
+      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "reportDate": "2026-12-22",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -10137,9 +10431,9 @@
     {
       "hour": 20,
       "family": "机器人",
-      "title": "韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物",
-      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
-      "reportDate": "2026-12-24",
+      "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
+      "url": "https://www.ithome.com/1/046/094.htm",
+      "reportDate": "2026-12-23",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
@@ -10155,157 +10449,13 @@
     {
       "hour": 22,
       "family": "机器人",
-      "title": "机器人也要出道了！智元首发超拟人NORA：号称全球首个具身偶像",
-      "url": "https://news.mydrivers.com/1/1176/1176366.htm",
-      "reportDate": "2026-12-27",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 23,
-      "family": "机器人",
-      "title": "能跳芭蕾舞、会下腰！智元NORA超拟人机器人发布：脸上有30多种微表情",
-      "url": "https://news.mydrivers.com/1/1176/1176777.htm",
-      "reportDate": "2026-12-29",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 0,
-      "family": "机器人",
-      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
-      "reportDate": "2026-12-19",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 1,
-      "family": "机器人",
-      "title": "HEBI Robotics launches modular actuators for underwater robots",
-      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
-      "reportDate": "2026-12-19",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 2,
-      "family": "机器人",
-      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
-      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
-      "reportDate": "2026-12-20",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 3,
-      "family": "机器人",
-      "title": "Anyware Robotics and Saddle Creek introduce multi-purpose warehouse robot fleet",
-      "url": "https://roboticsandautomationnews.com/2026/12/29/anyware-robotics-and-saddle-creek-introduce-multi-purpose-warehouse-robot-fleet/109495/",
-      "reportDate": "2026-12-30",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 4,
-      "family": "机器人",
-      "title": "AGIBOT and Chimelong Launch Daily Parade With a 101-Robot Finale",
-      "url": "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
-      "reportDate": "2026-12-25",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 5,
-      "family": "机器人",
-      "title": "AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid Robot Built to Perform and Interact with Audiences",
-      "url": "https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx",
-      "reportDate": "2026-12-29",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 6,
-      "family": "机器人",
-      "title": "Robot girlfriend era? AgiBot unveils hyper-realistic NORA humanoid",
-      "url": "https://www.digitimes.com/news/a20261230PD201/robot-commercial-retail-performance.html",
-      "reportDate": "2026-12-30",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 7,
-      "family": "机器人",
-      "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
-      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
-      "reportDate": "2026-12-22",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 8,
-      "family": "机器人",
-      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
-      "url": "https://www.ifanr.com/1703310",
-      "reportDate": "2026-12-22",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 9,
-      "family": "机器人",
-      "title": "极飞发布新一代农业无人机，推出 RaaS 计划，农户不用买机器人也能用上机器人",
-      "url": "https://www.ifanr.com/1705128",
-      "reportDate": "2026-12-29",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 10,
-      "family": "机器人",
-      "title": "全地形负载达 70kg、可翻越 1m 高台，云深处发布大型轮足机器人山猫 P50",
-      "url": "https://www.ithome.com/1/043/078.htm",
-      "reportDate": "2026-12-16",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 11,
-      "family": "机器人",
-      "title": "对 21 世纪一无所知，复古 AI 聊天机器人 ChatY2K 亮相",
-      "url": "https://www.ithome.com/1/044/638.htm",
-      "reportDate": "2026-12-20",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 12,
-      "family": "机器人",
-      "title": "优必选发布 Thinker-RSI 人形机器人自进化框架，抓放成功率从 6% 升至 44%",
-      "url": "https://www.ithome.com/1/044/790.htm",
-      "reportDate": "2026-12-20",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 13,
-      "family": "机器人",
-      "title": "OpenAI 推出 Voyager 项目：首款模型 GPT-Ada 定向开放，覆盖芯片设计、机器人等方向",
-      "url": "https://www.ithome.com/1/045/391.htm",
-      "reportDate": "2026-12-21",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 14,
-      "family": "机器人",
-      "title": "自变量发布新一代通用服务机器人“椰仔”：搭载旗舰具身模型，覆盖多元场景",
-      "url": "https://www.ithome.com/1/045/802.htm",
-      "reportDate": "2026-12-22",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 15,
-      "family": "机器人",
-      "title": "加速进化 BOOSTER 1 人形机器人亮相：身高 95cm，全身 23 个自由度",
-      "url": "https://www.ithome.com/1/046/094.htm",
-      "reportDate": "2026-12-23",
-      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
-    },
-    {
-      "hour": 16,
-      "family": "机器人",
       "title": "韩国“超级人形机器人”亮相：身高 2.9 米、重达 2 吨，双臂可举起 600 公斤重物",
       "url": "https://www.ithome.com/1/046/913.htm",
       "reportDate": "2026-12-24",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 17,
+      "hour": 23,
       "family": "机器人",
       "title": "天马宣布 AI 机器人智面屏 CES 2027 全球首发，适配头部曲面造型",
       "url": "https://www.ithome.com/1/047/975.htm",
@@ -10313,7 +10463,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 18,
+      "hour": 0,
       "family": "机器人",
       "title": "腾讯混元发布物理世界智能体 Hypa，让通用 AI 智能体也能操控机器人",
       "url": "https://www.ithome.com/1/048/787.htm",
@@ -10321,7 +10471,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 19,
+      "hour": 1,
       "family": "机器人",
       "title": "MTT E300 装入人形机器人，摩尔线程推出具身智能全栈平台 MT LambdaX",
       "url": "https://www.ithome.com/1/049/001.htm",
@@ -10329,7 +10479,7 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 20,
+      "hour": 2,
       "family": "机器人",
       "title": "韩国发布人形机器人安全指南：满足条件可不设围栏与工人同空间协作",
       "url": "https://www.ithome.com/1/049/105.htm",
@@ -10337,11 +10487,163 @@
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
-      "hour": 21,
+      "hour": 3,
       "family": "机器人",
       "title": "PUDU D9 升级款",
       "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
       "reportDate": "2026-12-11",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 4,
+      "family": "机器人",
+      "title": "厘清智能发布Litchi World，推动机器人训练环境随任务扩展",
+      "url": "https://www.qbitai.com/2026/12/518852.html",
+      "reportDate": "2026-12-22",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 5,
+      "family": "机器人",
+      "title": "RoboScience机器科学发布Dodopod咚咚包：人人都能创造机器人新玩法，免费开放！",
+      "url": "https://www.qbitai.com/2026/12/519999.html",
+      "reportDate": "2026-12-29",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 6,
+      "family": "机器人",
+      "title": "机器人亏本进厂，优艾智合上市前两天“踩刹车”",
+      "url": "https://www.tmtpost.com/8255984.html",
+      "reportDate": "2026-12-29",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 7,
+      "family": "机器人",
+      "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "reportDate": "2026-12-20",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 8,
+      "family": "机器人",
+      "title": "400台人形机器人同步迭代！Figure发布全球最大强化学习设施",
+      "url": "https://news.mydrivers.com/1/1175/1175678.htm",
+      "reportDate": "2026-12-24",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 9,
+      "family": "机器人",
+      "title": "韩国超级人形机器人亮相！2.9米高、2吨重 双臂可举起600公斤重物",
+      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+      "reportDate": "2026-12-24",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 10,
+      "family": "机器人",
+      "title": "机器人也要出道了！智元首发超拟人NORA：号称全球首个具身偶像",
+      "url": "https://news.mydrivers.com/1/1176/1176366.htm",
+      "reportDate": "2026-12-27",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 11,
+      "family": "机器人",
+      "title": "能跳芭蕾舞、会下腰！智元NORA超拟人机器人发布：脸上有30多种微表情",
+      "url": "https://news.mydrivers.com/1/1176/1176777.htm",
+      "reportDate": "2026-12-29",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 12,
+      "family": "机器人",
+      "title": "懒人车主狂喜！加拿大推出长着“象鼻子”的家用充电机器人",
+      "url": "https://news.mydrivers.com/1/1176/1176934.htm",
+      "reportDate": "2026-12-30",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 13,
+      "family": "机器人",
+      "title": "Deep Robotics launches heavy-duty wheeled-legged robot",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/deep-robotics-launches-heavy-duty-wheeled-legged-robot/108907/",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 14,
+      "family": "机器人",
+      "title": "HEBI Robotics launches modular actuators for underwater robots",
+      "url": "https://roboticsandautomationnews.com/2026/12/18/hebi-robotics-launches-modular-actuators-for-underwater-robots/108911/",
+      "reportDate": "2026-12-19",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 15,
+      "family": "机器人",
+      "title": "X-Humanoid unveils TianYi 3.0 wheeled humanoid robot in Beijing",
+      "url": "https://roboticsandautomationnews.com/2026/12/20/x-humanoid-unveils-tianyi-3-0-wheeled-humanoid-robot-in-beijing/109100/",
+      "reportDate": "2026-12-20",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 16,
+      "family": "机器人",
+      "title": "Anyware Robotics and Saddle Creek introduce multi-purpose warehouse robot fleet",
+      "url": "https://roboticsandautomationnews.com/2026/12/29/anyware-robotics-and-saddle-creek-introduce-multi-purpose-warehouse-robot-fleet/109495/",
+      "reportDate": "2026-12-30",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 17,
+      "family": "机器人",
+      "title": "AGIBOT and Chimelong Launch Daily Parade With a 101-Robot Finale",
+      "url": "https://www.agibot.com/news/newsroom/agibot-and-chimelong-launch-daily-parade-with-a-aifkbh",
+      "reportDate": "2026-12-25",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 18,
+      "family": "机器人",
+      "title": "AGIBOT Unveils NORA, an Advanced AI-Powered Hyper-Humanoid Robot Built to Perform and Interact with Audiences",
+      "url": "https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx",
+      "reportDate": "2026-12-29",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 19,
+      "family": "机器人",
+      "title": "Robot girlfriend era? AgiBot unveils hyper-realistic NORA humanoid",
+      "url": "https://www.digitimes.com/news/a20261230PD201/robot-commercial-retail-performance.html",
+      "reportDate": "2026-12-30",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 20,
+      "family": "机器人",
+      "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you",
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "reportDate": "2026-12-22",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 21,
+      "family": "机器人",
+      "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
+      "url": "https://www.ifanr.com/1703310",
+      "reportDate": "2026-12-22",
+      "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
+    },
+    {
+      "hour": 22,
+      "family": "机器人",
+      "title": "极飞发布新一代农业无人机，推出 RaaS 计划，农户不用买机器人也能用上机器人",
+      "url": "https://www.ifanr.com/1705128",
+      "reportDate": "2026-12-29",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     }
   ],
