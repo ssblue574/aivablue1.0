@@ -2,37 +2,37 @@
   "schema": 1,
   "day": "2026-12-30",
   "counts": {
-    "raw": 338,
-    "groups": 299,
+    "raw": 339,
+    "groups": 300,
     "merged": 39,
-    "firstSeen": 26,
-    "reportToday": 14,
+    "firstSeen": 27,
+    "reportToday": 15,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
     "namedSpecPages": 9,
     "withNamedFields": 5,
     "verify": 22,
-    "other": 17,
+    "other": 18,
     "undated": 3,
     "index": 114,
     "older": 111,
     "hold": 30,
     "covered": 2,
     "priceConflicts": 0,
-    "targets": 91,
+    "targets": 92,
     "issued": 2,
-    "pending": 10,
+    "pending": 9,
     "restricted": 0,
-    "pages": 81,
-    "readable": 66,
+    "pages": 83,
+    "readable": 68,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 43,
-    "imageChecked": 15,
-    "imageHeaders": 15,
+    "nativeImages": 45,
+    "imageChecked": 16,
+    "imageHeaders": 16,
     "salesReview": 0,
-    "nativeFeatures": 27,
+    "nativeFeatures": 28,
     "nativeSpecs": 26,
     "priceHints": 0,
     "specHints": 0,
@@ -408,37 +408,37 @@
     {
       "day": "2026-12-30",
       "counts": {
-        "raw": 338,
-        "groups": 299,
+        "raw": 339,
+        "groups": 300,
         "merged": 39,
-        "firstSeen": 26,
-        "reportToday": 14,
+        "firstSeen": 27,
+        "reportToday": 15,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
         "namedSpecPages": 9,
         "withNamedFields": 5,
         "verify": 22,
-        "other": 17,
+        "other": 18,
         "undated": 3,
         "index": 114,
         "older": 111,
         "hold": 30,
         "covered": 2,
         "priceConflicts": 0,
-        "targets": 91,
+        "targets": 92,
         "issued": 2,
-        "pending": 10,
+        "pending": 9,
         "restricted": 0,
-        "pages": 81,
-        "readable": 66,
+        "pages": 83,
+        "readable": 68,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 43,
-        "imageChecked": 15,
-        "imageHeaders": 15,
+        "nativeImages": 45,
+        "imageChecked": 16,
+        "imageHeaders": 16,
         "salesReview": 0,
-        "nativeFeatures": 27,
+        "nativeFeatures": 28,
         "nativeSpecs": 26,
         "priceHints": 0,
         "specHints": 0,
@@ -454,12 +454,12 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 1,
+        "admitted": 2,
         "visible": 0,
         "waiting": 0,
-        "gap": 9,
+        "gap": 8,
         "balanceGap": {
-          "china": 3,
+          "china": 2,
           "overseas": 6
         }
       }
@@ -1175,6 +1175,36 @@
       "targets": [],
       "indexOnly": false,
       "latestReport": "2026-12-29",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "3b51d09770828e413dde",
+      "model": null,
+      "firstSeen": "2026-12-30",
+      "links": [
+        {
+          "title": "OpenAI 押注的 1X NEO 机器人终于交付，但首批用户仅限团队亲友",
+          "url": "https://www.ithome.com/1/050/017.htm",
+          "source": "IT之家",
+          "index": false,
+          "firstSeen": "2026-12-30",
+          "reportDate": "2026-12-30",
+          "event": "reference",
+          "originalReportDate": "2026-12-30"
+        }
+      ],
+      "targets": [
+        "https://www.ithome.com/1/050/017.htm"
+      ],
+      "indexOnly": false,
+      "latestReport": "2026-12-30",
       "headlineCNY": [],
       "eventHints": [
         "reference"
@@ -7147,7 +7177,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -9580,6 +9611,28 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/050/017.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "OpenAI 押注的 1X NEO 机器人终于交付,但首批用户仅限团队亲友 - IT之家",
+        "articleDate": "2026-12-30",
+        "specs": [
+          "5分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3706b9a7-0152-46db-8c93-ae9fad90b592.png?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/png",
+        "bytes": 841485
+      }
+    },
+    {
       "url": "https://www.ithome.com/1/049/430.htm",
       "day": "2026-12-30",
       "attempts": 1,
@@ -10656,6 +10709,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "day": "2026-12-30",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "对 21 世纪一无所知,复古 AI 聊天机器人 ChatY2K 亮相 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/eb893f6f-b708-44ef-9472-2c92a0c57c05.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2026-12-30",
       "attempts": 1,
@@ -11379,21 +11445,11 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2026-12-30T06:15:12.287Z",
+      "checkedAt": "2026-12-30T14:16:45.579Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
       "hour": 11,
-      "family": "智能感知",
-      "title": "OAK-D-POE",
-      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
-      "listedCNY": 4030,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 12,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -11403,13 +11459,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 13,
+      "hour": 12,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 13,
+      "family": "智能感知",
+      "title": "OAK-D-POE",
+      "url": "https://www.waveshare.net/shop/OAK-D-POE.htm",
+      "listedCNY": 4030,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -11476,22 +11542,22 @@
     },
     {
       "hour": 21,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 22,
       "family": "移动机器人",
       "title": "UGV Rover PT Jetson Orin ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-PT-Jetson-Orin-ROS2-Kit.htm",
       "listedCNY": 7020.51,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 22,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
