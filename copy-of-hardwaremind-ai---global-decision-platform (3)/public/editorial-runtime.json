@@ -38674,6 +38674,49 @@
   ],
   "articles": [
     {
+      "id": "flash-tracefold-cache-comparison-20261230",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-30",
+      "displayDate": "2026-12-30",
+      "line": "资讯",
+      "source": "yuanshengyinli-collab（TraceFold 项目）",
+      "sourceUrl": "https://github.com/yuanshengyinli-collab/tracefold/releases/tag/v0.1.0",
+      "locales": {
+        "zh": {
+          "title": "TraceFold 演示如何对比 Claude Code 升级前后的缓存写入",
+          "lead": "12月30日，TraceFold 项目组公开演示了离线日志分析工具。通过两组合成会话，开发者可以把调用次数的变化和每次请求写入缓存的数据量分开看。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在桌面版 Chrome 或 Edge 中打开中文版网页文件，页面会直接载入两组示例。点击版本号之间的双向箭头，基准版本和对照版本互换，图表中的增减方向也随之反转。再把范围缩小到子代理，便能单独查看这部分请求的读写情况。打开“大额写入”列表，还能定位到对应的日志文件和行号。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "换成自己的数据时，可一次导入同一项目升级前后的会话日志。开启“匹配相似请求”后，工具会在同一项目、模型和角色中按上下文长度配对。配对数量太少时，平均值很难代表全部调用。导出的中英文报告保留筛选范围和汇总指标，文件名与行号只在本地显示。演示数据由程序合成，不能据此判断实际升级会增加多少开销。"
+            }
+          ],
+          "insight": "排查缓存写入突然增多的原因，可以先看总请求数，再比较相似请求的平均写入量。两者分开看，能减少把任务量上升误判为版本问题的机会。"
+        }
+      },
+      "image": "/images/cards/flash-tracefold-cache-comparison-20261230.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/yuanshengyinli-collab/tracefold/bdd6b033efdf6673494747c25e5cbfb2da08f219/docs/images/usage-en.png",
+      "imageCredit": "TraceFold 合成日志缓存写入对比界面。Copyright (c) 2026 yuanshengyinli-collab，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/yuanshengyinli-collab/tracefold/bdd6b033efdf6673494747c25e5cbfb2da08f219/LICENSE",
+      "launch": true,
+      "eventName": "TraceFold v0.1.0 离线日志分析软件公开演示",
+      "eventSourceUrl": "https://github.com/yuanshengyinli-collab/tracefold/releases/tag/v0.1.0",
+      "verifiedSources": [
+        "https://github.com/yuanshengyinli-collab/tracefold/releases/tag/v0.1.0",
+        "https://raw.githubusercontent.com/yuanshengyinli-collab/tracefold/bdd6b033efdf6673494747c25e5cbfb2da08f219/README.md",
+        "https://raw.githubusercontent.com/yuanshengyinli-collab/tracefold/bdd6b033efdf6673494747c25e5cbfb2da08f219/README.zh-CN.md",
+        "https://github.com/yuanshengyinli-collab/tracefold/releases/download/v0.1.0/TraceFold.en.html",
+        "https://github.com/yuanshengyinli-collab/tracefold/releases/download/v0.1.0/TraceFold.html"
+      ],
+      "admittedOn": "2026-12-30"
+    },
+    {
       "id": "intel-brazil-mero-output-20261228",
       "channel": "intel",
       "kind": "headline",

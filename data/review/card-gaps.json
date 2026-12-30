@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-30",
   "summary": {
-    "total": 1030,
-    "uniqueIds": 1030,
-    "withGaps": 166,
+    "total": 1031,
+    "uniqueIds": 1031,
+    "withGaps": 167,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 49,
+      "video": 50,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 73,
+      "withGaps": 55,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 50,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 326,
       "withGaps": 51,
@@ -101,17 +112,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 72,
-      "withGaps": 54,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 49,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-tracefold-cache-comparison-20261230",
+      "channel": "flash",
+      "title": "TraceFold 演示如何对比 Claude Code 升级前后的缓存写入",
+      "missing": [
+        "video"
       ]
     },
     {
