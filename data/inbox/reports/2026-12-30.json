@@ -73,14 +73,14 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 21,
+      "admitted": 23,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 20,
-      "pendingRelease": 1,
+      "pendingRelease": 3,
       "openTopics": 1,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -123,6 +123,8 @@
         "intel-cdac-cepheus-20261229"
       ],
       "untested": [
+        "classic-south-steyne-twin-1938",
+        "classic-waterloo-belt-1914",
         "intel-hami-chongqing-50twh-20261229",
         "intel-seatrium-amigo-process-barges-20261229"
       ]
@@ -137,9 +139,11 @@
       "classic-marmon-wasp-mirror-19110530",
       "classic-pingtang-girder-turn-20191231",
       "classic-rover-chain-1885",
+      "classic-south-steyne-twin-1938",
       "classic-stonecutters-tower-skin-20091220",
       "classic-tanaka-moving-dial-1851",
       "classic-tuoshan-overflow-2015",
+      "classic-waterloo-belt-1914",
       "intel-cadeler-monopile-pair-20261228",
       "intel-donsin-solar-storage-20261228",
       "intel-hami-chongqing-50twh-20261229",
@@ -164,8 +168,8 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 4,
+    "needed": 6,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -173,8 +177,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 45,
-  "totalAdmitted": 36,
+  "uniqueAdmitted": 47,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -197,7 +201,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 21,
+      "admitted": 23,
       "waiting": 1,
       "reference": 10
     }
@@ -705,8 +709,10 @@
     "classic-seagull-4a-crank-1968",
     "classic-stokes-sunshine-card-1879",
     "classic-suffolk-victor-turbine-1897",
+    "classic-times-square-light-test-20121230",
     "classic-trt-1001-handle-19271230",
     "classic-usui-ed42-power-1934",
+    "classic-yamasa-dial-1965",
     "classic-yanfang-wakeup-20171230",
     "flash-codex-flow-offline-handoff-20261230",
     "flash-restock-lab-budget-20261230",
@@ -779,6 +785,8 @@
     "startup-seobuk-photoism-exports-20261210"
   ],
   "awaitingReleaseIds": [
+    "classic-times-square-light-test-20121230",
+    "classic-yamasa-dial-1965",
     "classic-yanfang-wakeup-20171230",
     "flash-restock-lab-budget-20261230"
   ],
