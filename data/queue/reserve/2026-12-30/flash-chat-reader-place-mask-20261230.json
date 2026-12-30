@@ -1,0 +1,26 @@
+{
+  "id": "flash-chat-reader-place-mask-20261230",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-30",
+  "sourceUrl": "https://github.com/DamienHarry/chat-export-branch-reader/releases/tag/v1.3.0",
+  "eventSourceUrl": "https://github.com/DamienHarry/chat-export-branch-reader/releases/tag/v1.3.0",
+  "verifiedSources": [
+    "https://github.com/DamienHarry/chat-export-branch-reader/releases/tag/v1.3.0",
+    "https://raw.githubusercontent.com/DamienHarry/chat-export-branch-reader/4339d987d823398f8fad366d263d853c490e01fe/README.md",
+    "https://github.com/DamienHarry/chat-export-branch-reader/releases/download/v1.3.0/chat-export-branch-reader.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/DamienHarry/chat-export-branch-reader/4339d987d823398f8fad366d263d853c490e01fe/variants-zh.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/DamienHarry/chat-export-branch-reader/4339d987d823398f8fad366d263d853c490e01fe/LICENSE",
+  "imageCredit": "Chat Export Branch Reader 虚构对话地名遮盖演示中文版。Copyright (c) 2026 DamienHarry，MIT License。",
+  "source": "DamienHarry（Chat Export Branch Reader）",
+  "eventName": "Chat Export Branch Reader v1.3.0 聊天记录摘录软件公开演示",
+  "title": "同一地名写了四次，只遮住一处？聊天记录阅读器演示如何找出漏项",
+  "lead": "12月30日，开发者 DamienHarry 用一段虚构的取货对话演示了分享聊天摘录时容易忽略的问题。地名看起来一样，换行或看不见的空格都可能让精确匹配漏掉它。",
+  "content": "打开 Chat Export Branch Reader 的中文示例，在摘录区输入地名 Lantern Bay，提问中的地名随即被遮住。再看第二条消息，回复里还有三处能认出取货地点。招牌上用的是全角字母，票面把地名拆成两行，收据里则夹着一个零宽空格。\n\n用户可以按消息编号和原文行号逐处核对。选择“一并遮盖变体”后，对照两份预览可以看到，四处地名都已遮住，约定在 7 号门碰面的文字仍然可见。如果换了检索词或重新勾选消息，就要再次确认处理方式。\n\n这款独立工具的离线网页可以读取从 ChatGPT 和 Claude 导出的聊天记录。遮盖只对摘录生效，导出完整路径的文本或 Markdown 文件仍会包含原文。工具也可能误遮或漏掉其他信息。",
+  "insight": "要分享一段聊天记录，最后应通读实际准备发送的文件。即使地名已被遮住，门牌、时间和附近地标放在一起，仍可能让人推断出具体地点。"
+}
