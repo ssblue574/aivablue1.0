@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 25,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -29,12 +29,12 @@
       "visible": 15,
       "pendingRelease": 2,
       "openTopics": 18,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 8,
-      "verifiedReserveGap": 2
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -118,20 +118,19 @@
         "intel-hk-corpid-20261229",
         "intel-hk-easy-boundary-20261229",
         "intel-iss-loop-restart-20261229",
+        "intel-niri-global-shortcuts-20261229",
         "intel-ratlam-lithium-lines-20261229",
         "intel-yinchuan-bayanhot-20261228"
       ],
       "failed": [
         "classic-toronto-skycrane-19730206",
         "intel-cdac-cepheus-20261229",
-        "intel-seatrium-amigo-process-barges-20261229"
-      ],
-      "untested": [
-        "intel-niri-global-shortcuts-20261229",
+        "intel-seatrium-amigo-process-barges-20261229",
         "intel-vestas-nordic-korea-358mw-20261229"
-      ]
+      ],
+      "untested": []
     },
-    "checkedAt": "2026-12-30T04:57:57.792Z",
+    "checkedAt": "2026-12-30T07:24:55.083Z",
     "eligibleIds": [
       "classic-byron-prisms-19011201",
       "classic-canonflex-rp-prism-1960",
@@ -154,7 +153,6 @@
       "intel-iss-loop-restart-20261229",
       "intel-niri-global-shortcuts-20261229",
       "intel-ratlam-lithium-lines-20261229",
-      "intel-vestas-nordic-korea-358mw-20261229",
       "intel-yinchuan-bayanhot-20261228"
     ],
     "skipped": [],
@@ -171,7 +169,7 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 10,
+    "pending": 11,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -180,8 +178,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 53,
-  "totalAdmitted": 43,
+  "uniqueAdmitted": 54,
+  "totalAdmitted": 44,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -194,7 +192,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 12
     },
@@ -213,14 +211,14 @@
     "since": "2026-12-24",
     "through": "2026-12-30",
     "today": {
-      "china": 0,
+      "china": 1,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
-      "shareKnown": null
+      "shareKnown": 1
     },
     "lastSevenDays": {
-      "china": 7,
+      "china": 8,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
@@ -242,7 +240,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 4,
+        "china": 3,
         "overseas": 6
       },
       "met": false
@@ -305,27 +303,38 @@
   "regions": {
     "product": {
       "today": {
-        "total": 0,
-        "subjects": {},
-        "subjectUnknown": 0,
-        "markets": {},
-        "sources": {},
-        "exposed": {},
-        "concentrated": [],
-        "topSources": []
-      },
-      "lastSevenDays": {
-        "total": 7,
+        "total": 1,
         "subjects": {
-          "CN": 7
+          "CN": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 7
+          "CN": 1
         },
         "sources": {},
         "exposed": {
-          "CN": 7
+          "CN": 1
+        },
+        "concentrated": [],
+        "topSources": [
+          [
+            "waveshare.net",
+            1
+          ]
+        ]
+      },
+      "lastSevenDays": {
+        "total": 8,
+        "subjects": {
+          "CN": 8
+        },
+        "subjectUnknown": 0,
+        "markets": {
+          "CN": 8
+        },
+        "sources": {},
+        "exposed": {
+          "CN": 8
         },
         "concentrated": [
           "CN"
@@ -333,7 +342,7 @@
         "topSources": [
           [
             "waveshare.net",
-            7
+            8
           ]
         ]
       },
@@ -466,7 +475,7 @@
         ]
       },
       "next": {
-        "total": 8,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -748,7 +757,8 @@
     "startup-mujin-warehouse-series-d-20261222",
     "startup-scale-photonics-preseed-20261216",
     "startup-scanbo-d8-india-delivery-20261202",
-    "startup-seobuk-photoism-exports-20261210"
+    "startup-seobuk-photoism-exports-20261210",
+    "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn"
   ],
   "liveIds": [
     "classic-badaling-escalators-20191230",
@@ -805,7 +815,8 @@
     "flash-restock-lab-budget-20261230",
     "flash-showpiece-sling-replay-20261230",
     "intel-hezuo-luqu-g1816-20261229",
-    "intel-korea-zinc-drone-foil-20261229"
+    "intel-korea-zinc-drone-foil-20261229",
+    "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn"
   ],
   "waitingIds": [
     "classic-mckay-stripper-bins-1885",

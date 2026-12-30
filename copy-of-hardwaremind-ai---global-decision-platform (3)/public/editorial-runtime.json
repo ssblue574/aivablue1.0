@@ -1,6 +1,166 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn",
+      "name": "微雪 ESP32-P4-WIFI6-DB-POE-ETH 开发板（基础套餐）",
+      "gist": "微雪更新了联网语音终端的出厂演示程序。用户在播报中追问时，开发板用播放信号消除回声，再判断麦克风里是否有人说话。大陆基础套餐售 151.50 元，搭建触屏演示还要另配显示屏。",
+      "source": "微雪电子中国商城、产品手册及 Waveshare 原厂 ESP-Brookesia 固件与提交记录",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
+      "occurredAt": "2026-12-16",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/new.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.net/help_center/about_us.htm",
+      "model": "ESP32-P4-WIFI6-DB-POE-ETH",
+      "features": [
+        "在播报中检测人声并重新收音",
+        "用播放参考削弱扬声器回声",
+        "通过触屏结束当前对话",
+        "通过兼容的以太网线路同时供电和联网"
+      ],
+      "image": "/images/cards/waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 151.5,
+        "currency": "CNY",
+        "type": "微雪中国商城基础套餐在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能硬件 · 语音交互",
+      "state": "在售",
+      "risk": "唤醒和人声检测在设备端进行，对话需要联网及激活。近旁交谈可能干扰判断，接网线时应避开与以太网共用引脚的 BOOT 键。",
+      "gap": "未实测嘈杂场所的误触发率。基础套餐不含显示屏和摄像头，外接设备与小智服务的支持范围须分别确认。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/eed6f07d30953fd3c5b848ae6c1e171aa0bec4d5/docs/images/esp32-p4-wifi6-db-poe-eth.webp",
+      "imageCredit": "Copyright 2026 Waveshare，ESP32-P4-WIFI6-DB-POE-ETH 原厂文档开发板图，Apache License 2.0，缩放作封面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/eed6f07d30953fd3c5b848ae6c1e171aa0bec4d5/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 语音交互",
+        "opening": "问路时，语音终端刚开始介绍整栋楼，你可能只想知道电梯在哪边。能否直接插话，取决于机器一边发声时还能不能听清你。",
+        "chapters": [
+          {
+            "kicker": "追问",
+            "title": "说到一半，想换个问法怎么办",
+            "body": "假设展馆入口的导览屏正在逐层介绍展品，访客忽然想先问洗手间在哪一层。过去能用唤醒词开始对话，并不意味着机器开口以后还会听。12 月 16 日，微雪给这块带以太网供电功能的开发板更新了出厂演示程序。打开其中的 AIChats，待机时说“你好小智”便可提问。等到系统开始回答，访客可以直接开口改问，设备检测到人声后会恢复上传语音。若只是想让它安静下来，轻点对话画面就能结束这一轮，回到待机界面。",
+            "facts": [
+              {
+                "label": "更新日期",
+                "value": "2026 年 12 月 16 日"
+              },
+              {
+                "label": "默认唤醒词",
+                "value": "你好小智"
+              }
+            ]
+          },
+          {
+            "kicker": "收音",
+            "title": "先从麦克风里减掉自己的声音",
+            "body": "把麦克风和扬声器装进同一个小盒子，麦克风很容易收到机器自己的回答。如果只看音量，播报越响，设备就越可能打断自己。微雪的程序从 ES8311 取得播放参考，先抵消回声，再对剩下的声音做语音活动检测。为了减少敲击声带来的干扰，程序还把处理后的音频分成每段 32 毫秒的小块，检查连续几段有没有人声的周期性特征。这个判断能帮助筛掉短促的响动，却不能辨认说话人。两名访客同时开口，仍要在实际安装位置测试。",
+            "facts": [
+              {
+                "label": "声音输入",
+                "value": "板载 MIC1 麦克风"
+              },
+              {
+                "label": "分析分段",
+                "value": "每段 32 毫秒"
+              }
+            ]
+          },
+          {
+            "kicker": "部署",
+            "title": "一根网线接到墙上，按键用法也会变",
+            "body": "想把样机装在墙面上，可以把网口接到支持 IEEE 802.3af 的供电交换机，用同一根线给板子供电和传数据。普通网口未必能供电，施工前需要确认交换机端口的规格。网线还会影响操作方式。没插网线时，在对话应用前台短按 BOOT 键可以唤醒或打断。接上线后，这个键与以太网发送信号共用 GPIO35，原厂建议改用屏幕操作。设计面板时要给触控留出位置，避免把实体键做成唯一能手动结束对话的入口。",
+            "facts": [
+              {
+                "label": "有线速率",
+                "value": "10/100 Mbps"
+              },
+              {
+                "label": "共用引脚",
+                "value": "GPIO35"
+              }
+            ]
+          },
+          {
+            "kicker": "选购",
+            "title": "先确定屏幕，再选固件",
+            "body": "12 月 30 日，微雪中国商城的基础套餐标价为 151.50 元，可以下单，具体发货时间以订单为准。货号 36707 不含显示屏和摄像头。要复现对话界面，需另配兼容触摸屏并接好扬声器。原厂提供适配 5、7、8 和 10.1 英寸 DSI 触摸屏的四份镜像，烧录前要逐一核对屏幕型号。沿用旧工程的开发者还需选用 vadnet1 medium，一起更新语音模型和应用。首次联网打开程序后，要在小智控制台输入激活码。板卡售后可向微雪咨询，在线对话服务的可用性还取决于小智平台。",
+            "facts": [
+              {
+                "label": "大陆基础套餐",
+                "value": "151.50 元"
+              },
+              {
+                "label": "固件选择",
+                "value": "按四种 DSI 触屏型号匹配"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "36707"
+        },
+        {
+          "label": "主控",
+          "value": "ESP32-P4NRW32X"
+        },
+        {
+          "label": "存储",
+          "value": "32 MB PSRAM、32 MB Flash"
+        },
+        {
+          "label": "音频",
+          "value": "板载单路模拟麦克风、ES8311 编解码器"
+        },
+        {
+          "label": "网络",
+          "value": "10/100 Mbps 以太网、ESP32-C5 无线协处理器"
+        },
+        {
+          "label": "供电",
+          "value": "支持 IEEE 802.3af PoE"
+        },
+        {
+          "label": "显示接口",
+          "value": "MIPI-DSI，基础套餐不含屏幕"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "板载麦克风采集环境声音，结合 ES8311 播放参考消除回声，再检测持续人声，触发停止播报并恢复语音上传，方便用户直接追问。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/eed6f07d30953fd3c5b848ae6c1e171aa0bec4d5/examples/factory/README_ZH.md",
+      "chinaPrice": {
+        "value": 151.5,
+        "currency": "CNY",
+        "sourceUrl": "https://www.waveshare.net/left_column/new.htm",
+        "checkedOn": "2026-12-30"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城（基础套餐正常在售，可下单）",
+          "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
+          "market": "中国大陆"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB-POE-ETH.htm",
+        "https://www.waveshare.net/left_column/new.htm",
+        "https://docs.waveshare.net/ESP32-P4-WIFI6-DB-POE-ETH/",
+        "https://www.waveshare.net/help_center/about_us.htm",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/eed6f07d30953fd3c5b848ae6c1e171aa0bec4d5/README_ZH.md",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/eed6f07d30953fd3c5b848ae6c1e171aa0bec4d5/examples/factory/README_ZH.md",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/eed6f07d30953fd3c5b848ae6c1e171aa0bec4d5/firmware/README_ZH.md",
+        "https://github.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/commit/5da2bca73adff7cfddf6b12e5bfda4cfcce80f98",
+        "https://github.com/waveshareteam/ESP32-P4-WIFI6-DB-POE-ETH/commit/98b9821335bbf3ed42fc99b225058f8b5ad7fe08"
+      ],
+      "admittedOn": "2026-12-30"
+    },
+    {
       "id": "classic-ski-doo-wooden-ski-mould-1960",
       "name": "雪地车的两只木滑板，怎样弯出一样的弧度",
       "gist": "一副能并排容纳六块木板的模具，留下了早期 Ski-Doo 把雪上转向做成批量零件的办法。",
