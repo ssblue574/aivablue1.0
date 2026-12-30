@@ -1,0 +1,162 @@
+{
+  "id": "arduino-nicla-vision-abx00051-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino Nicla Vision（ABX00051）边缘视觉开发板",
+  "title": "看向左边，角色就往左走，Nicla Vision 有了社区眼控游戏方案",
+  "gist": "一块装在镜架上的开发板就能在本地找到虹膜，再由电脑把眼睛的移动变成方向键。社区作者公开了模型、程序和校准步骤，适合尝试免手操作的开发者。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "ABX00051",
+  "category": "辅助交互与边缘视觉开发板",
+  "price": {
+    "value": 89.8,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城含税标价"
+  },
+  "source": "Arduino 官方商城、Arduino Project Hub 与 Samuel Alexander",
+  "occurredAt": "2026-12-06",
+  "occurredAtBasis": "Samuel Alexander 于 2026 年 12 月 6 日在 Arduino Project Hub 公开 Nicla Vision 眼控游戏项目及复现入口。12 月 1 日提交 5e4aae0 已同时包含板端模型、主程序和电脑端控制工具，12 月 6 日版本 2b28e74 给出同版安装、实测和校准说明。开发板原已具备视觉推理能力，本次新增的是社区眼控应用，未单独发布版本标签。12 月 22 日 Arduino 博客介绍日期不计作首发。",
+  "priceSourceUrl": "https://store.arduino.cc/products/nicla-vision",
+  "sourceUrl": "https://store.arduino.cc/products/nicla-vision",
+  "smartFeature": "板载摄像头采集眼部画面，微控制器运行社区提供的视觉模型定位虹膜，电脑根据校准结果模拟方向键，让玩家免手控制移动。",
+  "smartSourceUrl": "https://store.arduino.cc/products/nicla-vision",
+  "chinaPrice": {
+    "value": 892.34,
+    "currency": "CNY",
+    "type": "在售价",
+    "checkedOn": "2026-12-30",
+    "sourceUrl": "https://www.mouser.cn/zh/ProductDetail/Arduino/ABX00051?qs=MyNHzdoqoQLLx6Gr86QaFQ%3D%3D"
+  },
+  "purchaseLinks": [
+    {
+      "name": "贸泽电子中国 · ABX00051 现货",
+      "url": "https://www.mouser.cn/zh/ProductDetail/Arduino/ABX00051?qs=MyNHzdoqoQLLx6Gr86QaFQ%3D%3D",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Arduino 欧洲官方商城 · ABX00051 在售",
+      "url": "https://store.arduino.cc/products/nicla-vision",
+      "market": "欧盟"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/nicla-vision",
+    "https://docs.arduino.cc/hardware/nicla-vision/",
+    "https://projecthub.arduino.cc/samy_alxndr/play-a-game-with-your-eyes-on-the-arduino-nicla-vision-5ea0ac",
+    "https://blog.arduino.cc/2026/12/22/edge-ai-enables-gaming-through-eyeball-movement/",
+    "https://github.com/SamuelAlexander/edge-impulse-fomo-eye-tracker",
+    "https://raw.githubusercontent.com/SamuelAlexander/edge-impulse-fomo-eye-tracker/2b28e7430595a233e1a9bd494212290019688b10/README.md",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/nicla/boards/nicla-vision/datasheet/datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://www.mouser.cn/zh/ProductDetail/Arduino/ABX00051?qs=MyNHzdoqoQLLx6Gr86QaFQ%3D%3D"
+  ],
+  "risk": "社区原型需要自行固定镜架和校准，视角、光线或佩戴位置改变均可能造成误操作。",
+  "gap": "作者在 macOS 测试，其他系统的按键权限、不同用户的识别表现及大陆维修周期待核实。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/nicla/boards/nicla-vision/datasheet/assets/featured.png",
+  "imageCredit": "© Arduino，Nicla Vision 原厂数据手册封面图，Ali Jahangiri、Julián Caro Linares。按 CC BY-SA 4.0 缩放并转为 WebP，图片沿用同一许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "利用板载摄像头和双核微控制器在本地运行微型视觉模型",
+    "通过社区程序定位虹膜并在眨眼时短暂保持追踪位置",
+    "通过 USB 串口发送坐标和状态，由电脑转换成方向键输入"
+  ],
+  "specs": [
+    {
+      "label": "原厂料号",
+      "value": "ABX00051"
+    },
+    {
+      "label": "微控制器",
+      "value": "STM32H747AII6"
+    },
+    {
+      "label": "摄像头",
+      "value": "GC2145，200 万像素"
+    },
+    {
+      "label": "惯性传感器",
+      "value": "LSM6DSOX，六轴"
+    },
+    {
+      "label": "测距传感器",
+      "value": "VL53L1CBV0FY/1"
+    },
+    {
+      "label": "无线连接",
+      "value": "Wi-Fi、蓝牙"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 免手交互",
+    "opening": "如果游戏只需要按四个方向键，能不能靠转动眼睛来走完一座迷宫？一块对准眼睛的视觉板和一次个人校准，让这个想法有了可复现的做法。",
+    "chapters": [
+      {
+        "kicker": "01｜操作",
+        "title": "把四个方向键戴到眼前",
+        "body": "手指不方便持续按键的玩家，往往连最简单的移动操作也需要别人帮忙。社区开发者 Samuel Alexander 把一块 Nicla Vision 固定在打印出来的镜架上，镜头朝向佩戴者的一只眼睛。玩家看向左边，电脑就按下左方向键，视线回到中间便松开。对于只要上下左右就能走动的小游戏，这套装置可以接替一部分手柄操作。它只能辨别几个方向，无法判断你正在读屏幕上的哪个字，也不能直接替你点击任意位置的按钮。",
+        "facts": [
+          {
+            "label": "输入",
+            "value": "单眼虹膜位置"
+          },
+          {
+            "label": "判定区域",
+            "value": "中央及上下左右"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜识别",
+        "title": "电脑收到的是一行坐标",
+        "body": "这块板原本就能在本地处理图像。作者为眼控任务准备了一个约 56 KB 的模型，由板上的程序从眼部画面截取一块正方形区域，缩成灰度小图，再逐格判断虹膜出现的可能性。程序把得分最高的格子和周围格子的结果合起来，估计虹膜中心，减少光标在格子交界处跳动。正常运行时，眼部图像留在开发板上。电脑通过串口读取坐标、置信度和追踪状态，还能区分短暂眨眼和已经丢失目标的情况。",
+        "facts": [
+          {
+            "label": "模型输入",
+            "value": "96 × 96 像素灰度图"
+          },
+          {
+            "label": "数据连接",
+            "value": "USB 串口"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜复现",
+        "title": "左右看得一样远，镜头里却未必对称",
+        "body": "12 月 6 日，作者在 Arduino 项目社区公开了这套玩法。动手时需要用 OpenMV IDE 安装固件，把主程序、模型和标签文件复制到开发板，再在电脑上准备 Python 环境。校准时依次看中央、左、右、上、下五个点。作者自己的虹膜在画面里向左能移动 49 个像素，向右只有 23 个像素。程序分别记录各方向的行程，让眼睛移动到一定幅度才触发按键，回到更靠近中心的位置才松开，减少边界附近反复按下和松开的情况。",
+        "facts": [
+          {
+            "label": "电脑环境",
+            "value": "Python 3.10 或更高版本"
+          },
+          {
+            "label": "作者实测",
+            "value": "OpenMV 5.0.1 下约每秒 17.6 次"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜购买",
+        "title": "先确认手头的电脑能接收模拟按键",
+        "body": "作者在 macOS 上测试，终端需要获得辅助功能权限，游戏窗口也要处于选中状态。国内用户动手前可以先确认能下载英文项目资料和所需软件，再考虑制作镜架。12 月 30 日核对时，贸泽中国显示同一料号有 8 件可立即发货，购买一件的含税总价为 892.34 元。欧洲官方商城含税价为 89.80 欧元。两处出售的都是开发板，镜架和连接线要自行准备。交期、退换与维修向下单渠道确认，社区眼控程序的安装和调试由使用者负责。",
+        "facts": [
+          {
+            "label": "大陆单件含税合计",
+            "value": "892.34 元"
+          },
+          {
+            "label": "欧洲商城",
+            "value": "89.80 欧元"
+          }
+        ]
+      }
+    ]
+  }
+}
