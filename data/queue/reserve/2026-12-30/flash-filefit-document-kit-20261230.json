@@ -1,0 +1,28 @@
+{
+  "id": "flash-filefit-document-kit-20261230",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-30",
+  "sourceUrl": "https://github.com/ciallocongyu-beep/FileFit/releases/tag/v0.2.0",
+  "eventSourceUrl": "https://github.com/ciallocongyu-beep/FileFit/releases/tag/v0.2.0",
+  "verifiedSources": [
+    "https://github.com/ciallocongyu-beep/FileFit/releases/tag/v0.2.0",
+    "https://raw.githubusercontent.com/ciallocongyu-beep/FileFit/f6da37878897d095ae44cdafb3c3da586ed07d17/README.md",
+    "https://raw.githubusercontent.com/ciallocongyu-beep/FileFit/f6da37878897d095ae44cdafb3c3da586ed07d17/docs/zh-CN.md",
+    "https://raw.githubusercontent.com/ciallocongyu-beep/FileFit/f6da37878897d095ae44cdafb3c3da586ed07d17/THIRD_PARTY.md",
+    "https://github.com/ciallocongyu-beep/FileFit/releases/download/v0.2.0/FileFit.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/ciallocongyu-beep/FileFit/f6da37878897d095ae44cdafb3c3da586ed07d17/docs/kit.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/ciallocongyu-beep/FileFit/f6da37878897d095ae44cdafb3c3da586ed07d17/LICENSE",
+  "imageCredit": "FileFit 整套材料核对界面，使用项目内置示例。Copyright (c) 2026 FileFit contributors，MIT License。",
+  "source": "FileFit 项目组",
+  "eventName": "FileFit v0.2.0 文件处理软件整套材料公开演示",
+  "title": "FileFit 演示如何一次检查四份材料，单个文件合格还要看总大小",
+  "lead": "12月30日，FileFit 项目组公开演示了报名材料打包流程。浏览器会逐项检查照片、证件正反面和 PDF 证明，再核对四份文件合起来是否超限。",
+  "content": "在离线网页里打开“整套材料”，点击“用示例填充空项”，就能用四份样本试跑，无需提供真实证件。展开每一项，可以分别指定文件类型、输出格式和大小上限，图片还能单独设置尺寸。选择“开始处理”后，工具会列出各项结果。只要缺少一份材料、某项处理失败，或合计大小超过限制，页面就会提示修改，所有条件通过后才能下载压缩包。\n\n一套模板可以包含一至八项要求。负责收材料的人可以通过链接或二维码分享规格，填写人各自在本机处理文件。这里有个容易忽略的差别，工具核算的是包内文件的大小总和，生成 ZIP 时还会多出少量封装信息。如果报名网站限制的是压缩包本身，提交前仍需核对最终文件的大小。",
+  "insight": "同一批报名者可以共用一套规格。收件方若把单张照片、整套材料和最终压缩包的限制分别写清楚，填写人就能更快找到超限的环节。"
+}
