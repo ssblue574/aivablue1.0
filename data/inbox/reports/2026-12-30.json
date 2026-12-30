@@ -22,19 +22,19 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 15,
+      "admitted": 16,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 15,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 18,
-      "nextDayDrafts": 9,
-      "reserveGap": 1,
+      "nextDayDrafts": 8,
+      "reserveGap": 2,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 7,
-      "verifiedReserveGap": 3
+      "rehearsed": 8,
+      "verifiedReserveGap": 2
     },
     "startup": {
       "label": "初创雷达",
@@ -112,6 +112,7 @@
         "classic-tuoshan-overflow-2015",
         "intel-cadeler-monopile-pair-20261228",
         "intel-donsin-solar-storage-20261228",
+        "intel-hami-chongqing-50twh-20261229",
         "intel-hk-corpid-20261229",
         "intel-hk-easy-boundary-20261229",
         "intel-iss-loop-restart-20261229",
@@ -120,16 +121,15 @@
       ],
       "failed": [
         "classic-toronto-skycrane-19730206",
-        "intel-cdac-cepheus-20261229"
+        "intel-cdac-cepheus-20261229",
+        "intel-seatrium-amigo-process-barges-20261229"
       ],
       "untested": [
         "classic-south-steyne-twin-1938",
-        "classic-waterloo-belt-1914",
-        "intel-hami-chongqing-50twh-20261229",
-        "intel-seatrium-amigo-process-barges-20261229"
+        "classic-waterloo-belt-1914"
       ]
     },
-    "checkedAt": "2026-12-30T00:59:53.071Z",
+    "checkedAt": "2026-12-30T03:29:47.751Z",
     "eligibleIds": [
       "classic-byron-prisms-19011201",
       "classic-canonflex-rp-prism-1960",
@@ -151,7 +151,6 @@
       "intel-hk-easy-boundary-20261229",
       "intel-iss-loop-restart-20261229",
       "intel-ratlam-lithium-lines-20261229",
-      "intel-seatrium-amigo-process-barges-20261229",
       "intel-yinchuan-bayanhot-20261228"
     ],
     "skipped": [],
@@ -168,8 +167,8 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 4,
-    "needed": 6,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -177,8 +176,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 47,
-  "totalAdmitted": 38,
+  "uniqueAdmitted": 48,
+  "totalAdmitted": 39,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -196,7 +195,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 15,
+      "admitted": 16,
       "waiting": 0,
       "reference": 10
     },
@@ -347,14 +346,14 @@
     },
     "intel": {
       "today": {
-        "total": 15,
+        "total": 16,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 3,
           "IN": 2,
           "GB": 1,
-          "CN": 2,
           "HK": 1,
           "FR": 1,
           "KR": 1,
@@ -362,9 +361,9 @@
           "AU": 1
         },
         "exposed": {
+          "CN": 3,
           "IN": 2,
           "GB": 1,
-          "CN": 2,
           "HK": 1,
           "FR": 1,
           "KR": 1,
@@ -396,14 +395,14 @@
         ]
       },
       "lastSevenDays": {
-        "total": 114,
+        "total": 115,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 24,
           "IN": 13,
           "GB": 3,
-          "CN": 23,
           "HK": 3,
           "FR": 1,
           "KR": 5,
@@ -419,9 +418,9 @@
           "JP": 1
         },
         "exposed": {
+          "CN": 24,
           "IN": 13,
           "GB": 3,
-          "CN": 23,
           "HK": 3,
           "FR": 1,
           "KR": 5,
@@ -463,15 +462,17 @@
         ]
       },
       "next": {
-        "total": 7,
+        "total": 8,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 1,
           "HK": 2,
           "IN": 1
         },
         "exposed": {
+          "CN": 1,
           "HK": 2,
           "IN": 1
         },
@@ -496,7 +497,7 @@
             1
           ],
           [
-            "nsearchives.nseindia.in",
+            "news.cn",
             1
           ]
         ]
@@ -721,6 +722,7 @@
     "intel-akkuyu-unit1-startup-20261228",
     "intel-birmingham-new-street-ole-20261229",
     "intel-china-auto-standards-20261228",
+    "intel-hezuo-luqu-g1816-20261229",
     "intel-hk-labour-eportal-20261228",
     "intel-iride-nimbus-vv31-20261228",
     "intel-kandla-tuna-tekra-20261228",
@@ -788,7 +790,8 @@
     "classic-times-square-light-test-20121230",
     "classic-yamasa-dial-1965",
     "classic-yanfang-wakeup-20171230",
-    "flash-restock-lab-budget-20261230"
+    "flash-restock-lab-budget-20261230",
+    "intel-hezuo-luqu-g1816-20261229"
   ],
   "waitingIds": [
     "classic-mckay-stripper-bins-1885",
