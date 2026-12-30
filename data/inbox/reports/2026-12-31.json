@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 13,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -100,10 +100,14 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-tesla-shanghai-million-20261230"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-tesla-shanghai-million-20261230"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-greenwich-ball-1833",

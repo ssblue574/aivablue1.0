@@ -1,43 +1,8 @@
 {
-  "at": "2026-12-31T00:43:48.091+08:00",
-  "accepted": 29,
-  "cards": 0,
-  "articles": 13,
+  "at": "2026-12-31T00:53:59.824+08:00",
+  "accepted": 0,
   "rejected": 3,
   "skipped": 0,
-  "acceptedIds": [
-    "classic-bbc-rooftop-chimes-19231231",
-    "classic-byron-prisms-19011201",
-    "classic-canonflex-rp-prism-1960",
-    "classic-ellis-registry-tile-vault-1918",
-    "classic-goettingen-barite-pendulum-1904",
-    "classic-hikawa-silk-rooms-19300425",
-    "classic-howe-baster-18460910",
-    "classic-marmon-wasp-mirror-19110530",
-    "classic-ottawa-eight-locks-1831",
-    "classic-pingtang-girder-turn-20191231",
-    "classic-rover-chain-1885",
-    "classic-south-steyne-twin-1938",
-    "classic-stonecutters-tower-skin-20091220",
-    "classic-tanaka-moving-dial-1851",
-    "classic-tuoshan-overflow-2015",
-    "classic-waterloo-belt-1914",
-    "intel-cantho-ct-digital-park-20261230",
-    "intel-dixon-hkc-display-20261229",
-    "intel-donsin-solar-storage-20261228",
-    "intel-hami-chongqing-50twh-20261229",
-    "intel-hangzhou-deqing-through-20261230",
-    "intel-hk-corpid-20261229",
-    "intel-hk-easy-boundary-20261229",
-    "intel-iss-loop-restart-20261229",
-    "intel-niri-global-shortcuts-20261229",
-    "intel-ratlam-lithium-lines-20261229",
-    "intel-sj100-flight-evidence-20261229",
-    "intel-ulsan-hydrogen-siting-20261230",
-    "intel-yinchuan-bayanhot-20261228"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -60,7 +25,7 @@
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "原图读取超时，保留原稿，2026-12-30T16:52:51.860Z 后重试"
+      "reason": "原图读取超时，保留原稿，2026-12-30T20:53:54.567Z 后重试"
     }
   ],
   "pendingSourceDetail": [
@@ -113,10 +78,5 @@
       "retryAt": 1798650666849,
       "reason": "intel-skt-pangyo-ran-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://www.etnews.com/20261230000364 → timeout（The operation was aborted）"
     }
-  ],
-  "totals": {
-    "cards": 412,
-    "articles": 655,
-    "classics": 349
-  }
+  ]
 }
