@@ -1,8 +1,15 @@
 {
-  "at": "2026-12-30T16:55:13.418+08:00",
-  "accepted": 0,
+  "at": "2026-12-30T16:56:52.281+08:00",
+  "accepted": 1,
+  "cards": 0,
+  "articles": 1,
   "rejected": 2,
   "skipped": 0,
+  "acceptedIds": [
+    "intel-brazil-mero-output-20261228"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -52,5 +59,10 @@
       "retryAt": 1798622429366,
       "reason": "intel-linux75-strix-20261227 A 来源只有 1 条可读（需 2 条）；不合格：https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks → blocked（来源访问受限）；https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-300-series/amd-ryzen-ai-max-plus-pro-395.html → timeout（The operation was aborted）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 393,
+    "articles": 637,
+    "classics": 331
+  }
 }

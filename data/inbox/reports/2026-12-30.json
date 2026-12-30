@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 15,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 18,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-30T21:00:00+08:00",
     "threshold": 10,
-    "pending": 11,
+    "pending": 12,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-30"
   },
-  "uniqueAdmitted": 54,
-  "totalAdmitted": 44,
+  "uniqueAdmitted": 55,
+  "totalAdmitted": 45,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -204,7 +204,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 17,
+      "admitted": 18,
       "waiting": 0,
       "reference": 10
     },
@@ -366,28 +366,28 @@
     },
     "intel": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "BR": 2,
           "CN": 3,
           "IN": 2,
           "GB": 1,
           "HK": 1,
           "FR": 1,
           "KR": 1,
-          "BR": 1,
           "AU": 1
         },
         "exposed": {
+          "BR": 2,
           "CN": 3,
           "IN": 2,
           "GB": 1,
           "HK": 1,
           "FR": 1,
           "KR": 1,
-          "BR": 1,
           "AU": 1
         },
         "concentrated": [],
@@ -395,6 +395,10 @@
           [
             "pib.gov.in",
             2
+          ],
+          [
+            "agencia.petrobras.com.br",
+            1
           ],
           [
             "atommedia.online",
@@ -407,26 +411,22 @@
           [
             "etnews.com",
             1
-          ],
-          [
-            "gov.br",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 116,
+        "total": 117,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "BR": 4,
           "CN": 24,
           "IN": 13,
           "GB": 3,
           "HK": 3,
           "FR": 1,
           "KR": 5,
-          "BR": 3,
           "AU": 1,
           "VN": 5,
           "EG": 2,
@@ -438,13 +438,13 @@
           "JP": 1
         },
         "exposed": {
+          "BR": 4,
           "CN": 24,
           "IN": 13,
           "GB": 3,
           "HK": 3,
           "FR": 1,
           "KR": 5,
-          "BR": 3,
           "AU": 1,
           "VN": 5,
           "EG": 2,
@@ -745,6 +745,7 @@
     "intel-aadhaar-update-usage-20261228",
     "intel-akkuyu-unit1-startup-20261228",
     "intel-birmingham-new-street-ole-20261229",
+    "intel-brazil-mero-output-20261228",
     "intel-china-auto-standards-20261228",
     "intel-hezuo-luqu-g1816-20261229",
     "intel-hk-labour-eportal-20261228",
@@ -821,6 +822,7 @@
     "classic-yanfang-wakeup-20171230",
     "flash-restock-lab-budget-20261230",
     "flash-showpiece-sling-replay-20261230",
+    "intel-brazil-mero-output-20261228",
     "intel-hezuo-luqu-g1816-20261229",
     "intel-korea-zinc-drone-foil-20261229",
     "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn"
