@@ -1,0 +1,27 @@
+{
+  "id": "flash-showpiece-sling-replay-20261230",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-30",
+  "sourceUrl": "https://github.com/sh5623/showpiece/releases/tag/v0.2.0",
+  "eventSourceUrl": "https://github.com/sh5623/showpiece/releases/tag/v0.2.0",
+  "verifiedSources": [
+    "https://github.com/sh5623/showpiece/releases/tag/v0.2.0",
+    "https://raw.githubusercontent.com/sh5623/showpiece/7831a69cc87857a1afd93be7c8282c8e58fc94ba/README.md",
+    "https://raw.githubusercontent.com/sh5623/showpiece/7831a69cc87857a1afd93be7c8282c8e58fc94ba/examples/sling/concepts/index.html",
+    "https://github.com/sh5623/showpiece/releases/download/v0.2.0/shop.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/sh5623/showpiece/7831a69cc87857a1afd93be7c8282c8e58fc94ba/docs/images/live-mix.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/sh5623/showpiece/7831a69cc87857a1afd93be7c8282c8e58fc94ba/LICENSE",
+  "imageCredit": "Showpiece 斜挎包交互样例混搭界面。Copyright (c) 2026 sh5623，MIT License。",
+  "source": "sh5623（Showpiece 项目）",
+  "eventName": "Showpiece v0.2.0 网页设计软件交互与行为回放公开演示",
+  "title": "Showpiece 演示网页交互回放，找出标着售罄却仍能点击的购买按钮",
+  "lead": "12月30日，开发者 sh5623 公开演示 Showpiece 如何用同一套选购步骤检查两版网页。两边都写着“售罄”，只有一版禁用了购买按钮。",
+  "content": "演示从一只斜挎包开始。用浏览器打开项目提供的离线样例，在方案 B 中点开拉链，选择能放下相机的 5 升款，再选湖蓝色。页面显示价格为 86 美元，这个组合已经售罄，用户可以改选陶土色。保留方案 B 的布局，换上方案 A 的字体和配色，再切到手机视图，原先选中的容量和颜色仍然保留。另存的网页重新打开时则会回到初始状态。\n\n项目作者还用同一份操作记录检查了正常样板和刻意留有错误的样板。在 1440 像素和 390 像素两种宽度下，回放都在第七步发现错误样板的购买按钮仍可点击。选包样例无需服务器，复现自动检查则需要安装 Node.js 20 或更高版本、Playwright 和 Chromium。检查只覆盖事先写明的操作，页面外观仍需人工核对。",
+  "insight": "验收缺货页面时，除了核对提示文字，还要检查购买按钮是否禁用、用户能否改选有货的款式。把这两步写进回放，才能发现截图看不出的错误。"
+}
