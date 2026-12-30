@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-30",
   "summary": {
-    "total": 1035,
-    "uniqueIds": 1035,
-    "withGaps": 167,
+    "total": 1036,
+    "uniqueIds": 1036,
+    "withGaps": 168,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 50,
+      "video": 51,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 74,
+      "withGaps": 56,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 51,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 327,
       "withGaps": 51,
@@ -101,17 +112,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 73,
-      "withGaps": 55,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 50,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-notebook-diff-desk-order-loop-20261230",
+      "channel": "flash",
+      "title": "两人改了不同的单元格，Notebook Diff Desk 演示合并时为何仍会冲突",
+      "missing": [
+        "video"
       ]
     },
     {

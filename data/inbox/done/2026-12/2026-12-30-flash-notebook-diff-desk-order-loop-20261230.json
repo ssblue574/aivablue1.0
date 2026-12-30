@@ -1,0 +1,27 @@
+{
+  "id": "flash-notebook-diff-desk-order-loop-20261230",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-30",
+  "sourceUrl": "https://github.com/DamienHarry/ipynb-diff-desk/releases/tag/v1.2.0",
+  "eventSourceUrl": "https://github.com/DamienHarry/ipynb-diff-desk/releases/tag/v1.2.0",
+  "verifiedSources": [
+    "https://github.com/DamienHarry/ipynb-diff-desk/releases/tag/v1.2.0",
+    "https://raw.githubusercontent.com/DamienHarry/ipynb-diff-desk/bb84307e797c2ffa3c530221503a769f02b7bc29/README.md",
+    "https://raw.githubusercontent.com/DamienHarry/ipynb-diff-desk/bb84307e797c2ffa3c530221503a769f02b7bc29/docs/Merge.md",
+    "https://github.com/DamienHarry/ipynb-diff-desk/releases/download/v1.2.0/merge.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/DamienHarry/ipynb-diff-desk/bb84307e797c2ffa3c530221503a769f02b7bc29/docs/merge-en.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/DamienHarry/ipynb-diff-desk/bb84307e797c2ffa3c530221503a769f02b7bc29/LICENSE",
+  "imageCredit": "Notebook Diff Desk 三份笔记本的单元格顺序冲突演示。Copyright (c) 2026 DamienHarry，MIT License。",
+  "source": "DamienHarry（Notebook Diff Desk）",
+  "eventName": "Notebook Diff Desk v1.2.0 笔记本合并软件公开演示",
+  "title": "两人改了不同的单元格，Notebook Diff Desk 演示合并时为何仍会冲突",
+  "lead": "12月30日，开发者 DamienHarry 公开演示了如何合并两份从同一原稿改出来的 Jupyter 笔记本。示例中，用户可以采用一方的排列顺序，同时保留另一方补录的数据。",
+  "content": "打开离线网页里的“顺序循环”示例，原稿依次放着标题、计算和说明。甲把计算挪到标题之前，乙把说明挪到计算之前。两人又都保留了标题在说明之前的顺序。把三条要求连起来，计算就得排在自己前面。页面用箭头标出了这个循环。\n\n选择“B 优先”后，页面按乙的顺序排列，先显示标题和说明，最后才是计算。甲对顺序的调整被撤销，但甲新增的观测值 8 仍留在计算中。切换到自定义排序，还能查看哪条要求被逆转。\n\n导入自己的文件时，三个版本都要采用 nbformat 4.5 格式，单元格需有稳定且唯一的标识。合并会清除旧输出和执行编号，工具不会运行代码，也不会判断计算步骤之间的依赖关系。",
+  "insight": "两个人都可能排出一份读得通的报告，合在一起却前后矛盾。把内容和顺序分开检查，可以避免为了调整段落位置而丢掉新数据。"
+}
