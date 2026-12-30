@@ -6,8 +6,8 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 12,
-      "passed": 9
+      "eligible": 15,
+      "passed": 12
     },
     "startup": {
       "eligible": 0,
@@ -32,23 +32,26 @@
     "classic-greenwich-ball-1833": "61db846f095ca704c05be4324568624a705f85261f3aff99bfc37b90bc6882f4",
     "intel-hami-chongqing-50twh-20261229": "09332e0c9accf89251b3b083b540398bc3be7af3fe0489325a6d76991549d975",
     "classic-howe-baster-18460910": "d9de95ea2d8579a92789c83abacce53dd383bc7ccd49455e87a41b9e9a3b4afe",
-    "intel-hk-corpid-20261229": "3b265d336f808b4705eff8c29961618f41847e2849559672bfbdb3997d25f648",
+    "intel-hangzhou-deqing-through-20261230": "4eab4604a8ce09c0de3ffead3d0477dae5a74592b8f3bf24fec213f2a131257e",
     "classic-marmon-wasp-mirror-19110530": "137d9b61dcbc3ec4adaa2b92aa389539712e925030658d4efc52e36ca6fd8201",
-    "intel-hk-easy-boundary-20261229": "a4d623bef95f4e9e260b42164f7cc42b9162d6dc3013066733f0dc15ab430cbd",
+    "intel-hk-corpid-20261229": "3b265d336f808b4705eff8c29961618f41847e2849559672bfbdb3997d25f648",
     "classic-pingtang-girder-turn-20191231": "fd063992243c1187fd5bef51362223df64b591d8c27b9eb645cf78014b2f2920",
-    "intel-iss-loop-restart-20261229": "d8e722f835eafc1205e7b7c6bdf28ebc9911b914889aa4145c15bb2caba4ec06",
+    "intel-hk-easy-boundary-20261229": "a4d623bef95f4e9e260b42164f7cc42b9162d6dc3013066733f0dc15ab430cbd",
     "classic-rover-chain-1885": "add78ec55754dd7dc79239470d4469fd900ee1b0fe6f84697c588db966d391f5",
-    "intel-niri-global-shortcuts-20261229": "eb17ee6f9a5e2484c6992dd5e3c83a9d4a8d8f1e3b57c82f078e08d4a0524df5",
+    "intel-iss-loop-restart-20261229": "d8e722f835eafc1205e7b7c6bdf28ebc9911b914889aa4145c15bb2caba4ec06",
     "classic-south-steyne-twin-1938": "2aff4440eb372c1c6ae26b542edb436be931b1cbcc115d036ed06985c599537e",
-    "intel-ratlam-lithium-lines-20261229": "53683cfa74591d7095a484c87a8488e7ec5bfdfa8e661183cc953371fb97a0f9",
+    "intel-niri-global-shortcuts-20261229": "eb17ee6f9a5e2484c6992dd5e3c83a9d4a8d8f1e3b57c82f078e08d4a0524df5",
     "classic-stonecutters-tower-skin-20091220": "dab675b8a7e0e3fed804aea32b5770380a7da4782fffdf006754e245773e2713",
-    "intel-seatrium-amigo-process-barges-20261229": "e6024b7b113663abe87f7d6accc93c12dcae949375d31134a31b1c5a1f9566f2",
+    "intel-ratlam-lithium-lines-20261229": "53683cfa74591d7095a484c87a8488e7ec5bfdfa8e661183cc953371fb97a0f9",
     "classic-tanaka-moving-dial-1851": "0f25d0b54de949da1b7493ee497648d03d8d287d9075cdd4fd395b1ae7f3cc06",
-    "intel-vestas-nordic-korea-358mw-20261229": "9e8a1a35b5355d0c75bbbe20a9e6b3780c32f8f32c93190c227584c007272833",
+    "intel-seatrium-amigo-process-barges-20261229": "e6024b7b113663abe87f7d6accc93c12dcae949375d31134a31b1c5a1f9566f2",
     "classic-toronto-skycrane-19730206": "71e7cbf2866a787db43463ae00dcc4e8d4a4abd946c714311523ae28189f3a86",
-    "intel-yinchuan-bayanhot-20261228": "dcd7be44aa7e0a17e6b6769124fba6cb2f99134c7d68707fcebf8c299a0b07c4",
+    "intel-skt-pangyo-ran-20261230": "ccb463e0e12385c09ce142b1dfefa765ccbebbb71b724b660554f2df552f8b47",
     "classic-tuoshan-overflow-2015": "4f4d24f80b6a4e02283fae8870df21043a57300564852ab14a92f4566f9f7ec9",
-    "classic-waterloo-belt-1914": "a403c64faab2dfcc5739d7c044b6229d83db198a14be66ac94069f0891ddf3ba"
+    "intel-ulsan-hydrogen-siting-20261230": "1208d952fb5d8785eedacf5d2b5d5316c30b597d0f5842796fe7237323c8e53d",
+    "classic-waterloo-belt-1914": "a403c64faab2dfcc5739d7c044b6229d83db198a14be66ac94069f0891ddf3ba",
+    "intel-vestas-nordic-korea-358mw-20261229": "9e8a1a35b5355d0c75bbbe20a9e6b3780c32f8f32c93190c227584c007272833",
+    "intel-yinchuan-bayanhot-20261228": "dcd7be44aa7e0a17e6b6769124fba6cb2f99134c7d68707fcebf8c299a0b07c4"
   },
   "failed": [
     {
@@ -66,18 +69,18 @@
       "reason": "intel-seatrium-amigo-process-barges-20261229 A 来源只有 1 条可读（需 2 条）；不合格：https://investors.seatrium.com/news.html/id/2640181 → http-error（未返回 HTTP 200）；https://www.reuters.com/markets/asia/singapores-seatrium-bags-over-23-billion-contract-mexico-lng-project-2026-12-29/ → http-error（未返回 HTTP 200）；https://www.offshore-energy.biz/2026/12/29/seatrium-awarded-dollar231-billion-epcic-contract-for-mexican-lng-project → blocked（来源访问受限）"
     },
     {
-      "id": "intel-vestas-nordic-korea-358mw-20261229",
-      "channel": "intel",
-      "file": "2026-12-31-intel-vestas-nordic-korea-358mw-20261229.json",
-      "passed": false,
-      "reason": "intel-vestas-nordic-korea-358mw-20261229 A 来源只有 0 条可读（需 2 条）；不合格：https://hk.marketscreener.com/news/vestas-receives-orders-totaling-358-megawatts-ce7959d8db8df520 → blocked（来源访问受限）；https://www.vestas.com/en/investor/announcements/wind-turbines-orders → too-short；https://www.placera.se/telegram/norden-rederier-steg-bryggerier-ned-vinx-30-0-2-20261229 → too-short；https://www.vestas.com/en/media/company-news?publicationId=9ed86d85-4267-4da0-8034-6462dc0107f7 → too-short"
-    },
-    {
       "id": "classic-toronto-skycrane-19730206",
       "channel": "classic",
       "file": "2026-12-31-classic-toronto-skycrane-19730206.json",
       "passed": false,
       "reason": "classic-toronto-skycrane-19730206 A 来源只有 0 条可读（需 1 条）；不合格：https://www.cntower.ca/history → too-short；https://eic-ici.ca/honours_award/cit12/CN.pdf → unreadable（PDF 需单独核阅许可条款）；https://ewh.ieee.org/reg/7/millennium/cntower/CN_Tower.pdf → unreadable（PDF 需单独核阅许可条款）"
+    },
+    {
+      "id": "intel-vestas-nordic-korea-358mw-20261229",
+      "channel": "intel",
+      "file": "2026-12-31-intel-vestas-nordic-korea-358mw-20261229.json",
+      "passed": false,
+      "reason": "intel-vestas-nordic-korea-358mw-20261229 A 来源只有 0 条可读（需 2 条）；不合格：https://hk.marketscreener.com/news/vestas-receives-orders-totaling-358-megawatts-ce7959d8db8df520 → blocked（来源访问受限）；https://www.vestas.com/en/investor/announcements/wind-turbines-orders → too-short；https://www.placera.se/telegram/norden-rederier-steg-bryggerier-ned-vinx-30-0-2-20261229 → too-short；https://www.vestas.com/en/media/company-news?publicationId=9ed86d85-4267-4da0-8034-6462dc0107f7 → too-short"
     }
   ],
   "skipped": [],
@@ -90,22 +93,25 @@
     "classic-greenwich-ball-1833",
     "intel-hami-chongqing-50twh-20261229",
     "classic-howe-baster-18460910",
-    "intel-hk-corpid-20261229",
+    "intel-hangzhou-deqing-through-20261230",
     "classic-marmon-wasp-mirror-19110530",
-    "intel-hk-easy-boundary-20261229",
+    "intel-hk-corpid-20261229",
     "classic-pingtang-girder-turn-20191231",
-    "intel-iss-loop-restart-20261229",
+    "intel-hk-easy-boundary-20261229",
     "classic-rover-chain-1885",
-    "intel-niri-global-shortcuts-20261229",
+    "intel-iss-loop-restart-20261229",
     "classic-south-steyne-twin-1938",
-    "intel-ratlam-lithium-lines-20261229",
+    "intel-niri-global-shortcuts-20261229",
     "classic-stonecutters-tower-skin-20091220",
+    "intel-ratlam-lithium-lines-20261229",
     "classic-tanaka-moving-dial-1851",
-    "intel-yinchuan-bayanhot-20261228",
+    "intel-skt-pangyo-ran-20261230",
     "classic-tuoshan-overflow-2015",
-    "classic-waterloo-belt-1914"
+    "intel-ulsan-hydrogen-siting-20261230",
+    "classic-waterloo-belt-1914",
+    "intel-yinchuan-bayanhot-20261228"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-30T08:45:36.121Z",
-  "run": "52713982667"
+  "checkedAt": "2026-12-30T11:31:21.144Z",
+  "run": "52740320417"
 }
