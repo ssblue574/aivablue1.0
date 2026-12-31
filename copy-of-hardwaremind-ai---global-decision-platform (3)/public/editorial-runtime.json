@@ -41731,6 +41731,128 @@
   ],
   "articles": [
     {
+      "id": "flash-spyrm-ferry-source-check-20261231",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-31",
+      "displayDate": "2026-12-31",
+      "line": "资讯",
+      "source": "SpyrmLab（Spyrm 项目）",
+      "sourceUrl": "https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0",
+      "locales": {
+        "zh": {
+          "title": "能查到渡轮班次，为什么查不到票价？Spyrm 用三页 PDF 演示如何核对出处",
+          "lead": "12月31日，SpyrmLab 在 Spyrm 公开演示中给出了一份虚构的渡轮时刻表。用同一份文件先查周日备用船的出发时间，再问票价，读者可以直接看到检索结果能回答哪些问题。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在本地实验室打开 Echo Library，切到“来源检索”，添加演示提供的三页 PDF。用英文询问周日备用渡轮几点出发，再点开第一条带编号的引用，界面会定位到第二页，并在原文中标出相关段落。对照星期和船只名称，可以确认发船时间为上午十点四十分。第一页也有一个时间，指的却是南码头。\\n\\n接着把问题改成一张票多少钱。检索仍可能找到提及渡轮的段落，但时刻表没有列出票价。用户可以直接打开引文检查，不能据此报出一个金额。\\n\\n这项来源检索无需下载语言模型，可在本地用 Node.js 22 或 24 运行源码版实验室。桌面安装包仍属预览版。发布页另附单文件浏览器练习，供用户用内置消息训练分类器并导出，查阅 PDF 则要进入实验室。"
+            }
+          ],
+          "insight": "核查带引用的答案时，可以故意追问一个文件里没写的细节。如果系统仍返回相关段落，关键就看原文有没有给出所问的数字和适用条件。"
+        }
+      },
+      "image": "/images/cards/flash-spyrm-ferry-source-check-20261231.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/docs/media/ferry.png",
+      "imageCredit": "Spyrm 项目自制的虚构渡轮班次检索演示画面。Copyright (c) 2026 Spyrm contributors，Copyright (c) 2026 Local training lab contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/LICENSE",
+      "launch": true,
+      "eventName": "Spyrm v0.29.0 本地文档检索与分类软件公开演示",
+      "eventSourceUrl": "https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0",
+      "verifiedSources": [
+        "https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0",
+        "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/README.md",
+        "https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html",
+        "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/examples/README.md",
+        "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/THIRD_PARTY.md",
+        "https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-source.zip"
+      ],
+      "admittedOn": "2026-12-31"
+    },
+    {
+      "id": "flash-tap-postcard-family-plan-20261231",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-31",
+      "displayDate": "2026-12-31",
+      "line": "资讯",
+      "source": "放心点 TapPostcard 开发者 a842869143-source",
+      "sourceUrl": "https://github.com/a842869143-source/tap-postcard/releases/tag/v1.4.0",
+      "locales": {
+        "zh": {
+          "title": "家里只有一部手机怎么扫码练习？放心点演示从相册直接打开课单",
+          "lead": "12月31日，开发者 a842869143-source 公开演示了“放心点”家庭课单。家人把拍照、收藏和发送照片排成三节练习，收图的人可以在同一部手机上读图开练。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示从一张邀请图开始。先把家人发来的 PNG 原图存进相册，再在“放心点”里选择“打开练习图”，选中刚保存的图片，应用就会列出整份课单。收到一页印有四个二维码的练习单，也可以用同样的方法打开，无需借另一台设备展示二维码。\\n\\n在模拟界面中，学员可以跟着圆圈找按钮，也能关掉提示自己试。做完后勾选还没掌握的项目，就能只重练这几项。编排课单的人一次可选一到四项，自行调整顺序。分享链接不包含答题记录和截图，关闭或刷新标签页会清空本次进度。\\n\\n离线版支持断网读图和内置练习。应用不会代替用户操作手机，示例里的按钮位置也可能与自己的机型不同。浏览器和文件管理器能否直接打开本地网页，还要看设备支持情况。"
+            }
+          ],
+          "insight": "一部手机既能收图又能练习，家人可以远程布置步骤。练完再回到真实相册试一次，才能确认换了界面后还能找到同一个按钮。"
+        }
+      },
+      "image": "/images/cards/flash-tap-postcard-family-plan-20261231.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/a842869143-source/tap-postcard/a8c89e089527b9fb383b9059edcdc6a119bddf7c/media/post/plan-zh.webp",
+      "imageCredit": "放心点 TapPostcard 家庭课单中文演示图。Copyright (c) 2026 a842869143-source，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/a842869143-source/tap-postcard/a8c89e089527b9fb383b9059edcdc6a119bddf7c/LICENSE",
+      "launch": true,
+      "eventName": "放心点 TapPostcard v1.4.0 家庭课单教学软件公开演示",
+      "eventSourceUrl": "https://github.com/a842869143-source/tap-postcard/releases/tag/v1.4.0",
+      "verifiedSources": [
+        "https://github.com/a842869143-source/tap-postcard/releases/tag/v1.4.0",
+        "https://raw.githubusercontent.com/a842869143-source/tap-postcard/a8c89e089527b9fb383b9059edcdc6a119bddf7c/README.md",
+        "https://github.com/a842869143-source/tap-postcard/releases/download/v1.4.0/TapPostcard.html"
+      ],
+      "admittedOn": "2026-12-31"
+    },
+    {
+      "id": "intel-tianjin-port-mixed-fleet-20261230",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-30",
+      "displayDate": "2026-12-30",
+      "line": "资讯",
+      "source": "交通运输部、天津港集团",
+      "sourceUrl": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261231_4230770.html",
+      "locales": {
+        "zh": {
+          "title": "天津港年吞吐量首破6亿吨，传统码头开始实船验证无人车与集卡混行",
+          "lead": "天津港在年末跨过两个不同的门槛。全港货物年吞吐量首次超过6亿吨，欧亚国际集装箱码头则在一艘班轮的装卸作业中，验证了如何让无人运输车与司机驾驶的集卡共用道路。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "截至12月30日早上8时，天津港2026年累计货物吞吐量首次突破6亿吨。交通运输部披露的另一组数字更能说明集装箱如何进出港区。天津港的集装箱航线已达152条，海铁联运通道达50条，其中采用“一箱制”的海铁联运业务完成24.5万标准箱，同比增长16.1%。前一项纪录按货物重量统计，后面的联运业务按标准箱计算，两者不能直接折算。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "从内陆到海边，朔州和榆林两座无水港枢纽投入运营后，天津港的无水港数量增加到21个。经阿拉山口、霍尔果斯和二连浩特等口岸的班列已按固定运行图常态化开行。集装箱抵港以后，还要在堆场与船边之间移动。对于已经有大量外来车辆的老码头，这段路给自动化改造带来一个具体问题，调度系统怎样才能看见没有加装统一车载设备的卡车？"
+            },
+            {
+              "kind": "paragraph",
+              "text": "天津港集团12月30日披露，前一天在欧亚国际集装箱码头，团队用长荣台湾线的“长达轮”完成了新一代智能水平运输方案的首次实船作业验证。无人驾驶运输机器人和有人驾驶的集装箱卡车全程参与了测试。此前，天津港与华为已在6月联合发布这套方案。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "按港方说明，系统将雷达和视频融合设备采集的信息与北斗定位、高精度地图结合，跟踪外来集卡的位置。云端调度据此安排车辆路径，处理多辆车可能同时占用一段道路的冲突。到了交叉路口，系统还要依据车流方向、流量和作业任务改变通行安排，司机可通过配套应用获取作业信息。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次验证把混行方案带到了真实船舶作业中。港方尚未给出测试期间的车辆数量、路口平均等待时间和人工接管次数。全港的年度货量在测试前已经积累了近一年，现有数据无法把吞吐量增长归因于这套新系统。"
+            }
+          ],
+          "insight": "老码头改造的收益取决于最拥堵时段能省下多少等待时间。可以选靠泊船型、装卸箱量和外来集卡占比相近的班次，对比车辆周转时间最慢的那一成，再看岸桥等车时间有没有同步下降。否则，路口放行更快也可能只是把队伍移到了堆场。"
+        }
+      },
+      "image": "/images/cards/intel-tianjin-port-mixed-fleet-20261230.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Tianjin_port.jpg",
+      "imageCredit": "Francis Domiano / Wikimedia Commons，2021年天津港资料照，非本次实船测试现场，CC0 1.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Tianjin_port.jpg",
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "flash-turn-signal-review-queue-20261231",
       "channel": "intel",
       "kind": "flash",

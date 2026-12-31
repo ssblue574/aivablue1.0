@@ -22,13 +22,13 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 4,
       "stalled": 4,
       "visible": 0,
-      "pendingRelease": 17,
-      "openTopics": 19,
+      "pendingRelease": 18,
+      "openTopics": 20,
       "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
-      "waiting": 2,
-      "stalled": 2,
+      "admitted": 5,
+      "gap": 5,
+      "waiting": 0,
+      "stalled": 0,
       "visible": 0,
-      "pendingRelease": 3,
+      "pendingRelease": 5,
       "openTopics": 1,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 7,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -90,8 +90,8 @@
   },
   "priority": [
     "startup",
-    "flash",
-    "product"
+    "product",
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -176,8 +176,6 @@
       "classic-harrison-siebe-brine-1857",
       "classic-mckay-stripper-bins-1885",
       "classic-wii-pointer-20061202",
-      "flash-spyrm-ferry-source-check-20261231",
-      "flash-tap-postcard-family-plan-20261231",
       "intel-east-anglia-three-hvdc-20261215",
       "intel-hornsea-three-first-power-20261217",
       "intel-linux75-strix-20261227",
@@ -189,7 +187,7 @@
   "publication": {
     "nextCheck": "2026-12-31T21:00:00+08:00",
     "threshold": 10,
-    "pending": 67,
+    "pending": 70,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -198,8 +196,8 @@
     },
     "targetDay": "2026-12-31"
   },
-  "uniqueAdmitted": 47,
-  "totalAdmitted": 44,
+  "uniqueAdmitted": 50,
+  "totalAdmitted": 45,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -217,7 +215,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 17,
+      "admitted": 18,
       "waiting": 1,
       "reference": 10
     },
@@ -313,7 +311,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 173,
+    "withGaps": 175,
     "core": 104,
     "applied": 30,
     "review": 163,
@@ -387,25 +385,27 @@
     },
     "intel": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 3,
+          "CN": 4,
           "VN": 2,
           "HK": 3,
           "IN": 1,
           "KR": 1
         },
         "exposed": {
-          "CN": 3,
+          "CN": 4,
           "VN": 2,
           "HK": 3,
           "IN": 1,
           "KR": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN"
+        ],
         "topSources": [
           [
             "info.gov.hk",
@@ -430,12 +430,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 118,
+        "total": 119,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 25,
+          "CN": 26,
           "VN": 7,
           "HK": 6,
           "IN": 13,
@@ -453,7 +453,7 @@
           "JP": 1
         },
         "exposed": {
-          "CN": 25,
+          "CN": 26,
           "VN": 7,
           "HK": 6,
           "IN": 13,
@@ -650,7 +650,7 @@
     }
   },
   "flash": {
-    "admitted": 3,
+    "admitted": 5,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -662,13 +662,23 @@
     "admitted": 0,
     "target": 10
   },
-  "candidateIdsToday": 93,
-  "selectedIds": 64,
-  "assignedDistinct": 64,
+  "candidateIdsToday": 105,
+  "selectedIds": 65,
+  "assignedDistinct": 71,
   "batches": [
     {
-      "version": "current",
+      "version": "8e6972878301ebbd634c6dc07141de70744e25f302f9c1539b0021436c98ba54",
       "planned": 64,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
+    {
+      "version": "current",
+      "planned": 65,
       "inLibrary": 0,
       "explicitA": 0,
       "admitted": 0,
@@ -709,6 +719,8 @@
     "classic-waterloo-belt-1914",
     "flash-laxwall-local-wallpaper-20261231",
     "flash-qrkiln-press-chapter-proof-20261231",
+    "flash-spyrm-ferry-source-check-20261231",
+    "flash-tap-postcard-family-plan-20261231",
     "flash-turn-signal-review-queue-20261231",
     "intel-cantho-ct-digital-park-20261230",
     "intel-cn-special-equipment-pmi-20261231",
@@ -725,6 +737,7 @@
     "intel-ratlam-lithium-lines-20261229",
     "intel-sj100-flight-evidence-20261229",
     "intel-skt-pangyo-ran-20261230",
+    "intel-tianjin-port-mixed-fleet-20261230",
     "intel-ulsan-hydrogen-siting-20261230",
     "intel-yinchuan-bayanhot-20261228",
     "waveshare-esp32-c6-touch-amoled-206-32769-cn",
@@ -759,6 +772,8 @@
     "classic-waterloo-belt-1914",
     "flash-laxwall-local-wallpaper-20261231",
     "flash-qrkiln-press-chapter-proof-20261231",
+    "flash-spyrm-ferry-source-check-20261231",
+    "flash-tap-postcard-family-plan-20261231",
     "flash-turn-signal-review-queue-20261231",
     "intel-cantho-ct-digital-park-20261230",
     "intel-cn-special-equipment-pmi-20261231",
@@ -775,6 +790,7 @@
     "intel-ratlam-lithium-lines-20261229",
     "intel-sj100-flight-evidence-20261229",
     "intel-skt-pangyo-ran-20261230",
+    "intel-tianjin-port-mixed-fleet-20261230",
     "intel-ulsan-hydrogen-siting-20261230",
     "intel-yinchuan-bayanhot-20261228",
     "waveshare-esp32-c6-touch-amoled-206-32769-cn",
@@ -786,8 +802,6 @@
     "classic-harrison-siebe-brine-1857",
     "classic-mckay-stripper-bins-1885",
     "classic-wii-pointer-20061202",
-    "flash-spyrm-ferry-source-check-20261231",
-    "flash-tap-postcard-family-plan-20261231",
     "intel-east-anglia-three-hvdc-20261215",
     "intel-hornsea-three-first-power-20261217",
     "intel-linux75-strix-20261227",
