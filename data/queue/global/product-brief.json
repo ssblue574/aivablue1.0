@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2026-12-31",
   "counts": {
-    "raw": 337,
-    "groups": 298,
+    "raw": 338,
+    "groups": 299,
     "merged": 39,
-    "firstSeen": 2,
+    "firstSeen": 3,
     "reportToday": 1,
     "catalogueToday": 0,
     "samePage": 1,
@@ -15,25 +15,25 @@
     "verify": 16,
     "other": 17,
     "undated": 3,
-    "index": 112,
+    "index": 113,
     "older": 119,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 92,
     "issued": 8,
-    "pending": 60,
+    "pending": 52,
     "restricted": 1,
-    "pages": 32,
-    "readable": 30,
-    "nativePrice": 4,
+    "pages": 40,
+    "readable": 36,
+    "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 15,
-    "imageChecked": 7,
-    "imageHeaders": 7,
+    "nativeImages": 19,
+    "imageChecked": 8,
+    "imageHeaders": 8,
     "salesReview": 0,
-    "nativeFeatures": 13,
-    "nativeSpecs": 7,
+    "nativeFeatures": 14,
+    "nativeSpecs": 9,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 65
@@ -408,10 +408,10 @@
     {
       "day": "2026-12-31",
       "counts": {
-        "raw": 337,
-        "groups": 298,
+        "raw": 338,
+        "groups": 299,
         "merged": 39,
-        "firstSeen": 2,
+        "firstSeen": 3,
         "reportToday": 1,
         "catalogueToday": 0,
         "samePage": 1,
@@ -421,25 +421,25 @@
         "verify": 16,
         "other": 17,
         "undated": 3,
-        "index": 112,
+        "index": 113,
         "older": 119,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 92,
         "issued": 8,
-        "pending": 60,
+        "pending": 52,
         "restricted": 1,
-        "pages": 32,
-        "readable": 30,
-        "nativePrice": 4,
+        "pages": 40,
+        "readable": 36,
+        "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 15,
-        "imageChecked": 7,
-        "imageHeaders": 7,
+        "nativeImages": 19,
+        "imageChecked": 8,
+        "imageHeaders": 8,
         "salesReview": 0,
-        "nativeFeatures": 13,
-        "nativeSpecs": 7,
+        "nativeFeatures": 14,
+        "nativeSpecs": 9,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 65
@@ -456,12 +456,12 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 0,
+        "admitted": 1,
         "visible": 0,
         "waiting": 0,
-        "gap": 10,
+        "gap": 9,
         "balanceGap": {
-          "china": 4,
+          "china": 3,
           "overseas": 6
         }
       }
@@ -1768,6 +1768,33 @@
       ],
       "releaseDate": null,
       "queue": "older",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "04cfae0fd034f764bb7a",
+      "model": null,
+      "firstSeen": "2026-12-31",
+      "links": [
+        {
+          "title": "Zilo发布两款智能戒指 单充续航21天厚度2毫米 CES亮相 - www.itsdw.cn",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8zTDFFZmI4blBPSVl6UjRnQWpMUUtZZ3hXRXFNZkJLRXFBS3gzRWl1QzZoSnBSU1dEeXpheS16UlpoelhacjRCQmpKN3g?oc=5",
+          "source": "中国大陆创作与智能乐器",
+          "index": true,
+          "firstSeen": "2026-12-31",
+          "reportDate": "2026-12-31",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -5076,7 +5103,8 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
@@ -5164,14 +5192,15 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-27"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1176/1176366.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-28",
+      "latestReport": "2026-12-27",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -5193,7 +5222,8 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
@@ -5589,14 +5619,15 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1175/1175581.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-24",
+      "latestReport": "2026-12-23",
       "headlineCNY": [],
       "eventHints": [
         "reference"
@@ -5936,7 +5967,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         },
         {
           "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
@@ -9436,6 +9468,11 @@
         ],
         "features": [],
         "image": "https://img.ithome.com/newsuploadfiles/2026/11/f538c1a9-ec1e-4326-b03a-df7314dac49c.jpg?x-bce-process=image/format,f_auto"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/jpeg",
+        "bytes": 89780
       }
     },
     {
@@ -10048,6 +10085,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/048/332.htm",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "新版家用清洁机器人性能测试国家标准发布:不光看“能不能扫”,还要看“扫得准不准、覆盖全不全” - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000014.000139291.html",
       "day": "2026-12-31",
       "attempts": 1,
@@ -10064,6 +10114,114 @@
         "specs": [],
         "features": [],
         "image": null
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176366.htm",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人也要出道了!智元首发超拟人NORA:号称全球首个具身偶像--快科技--科技改变未来",
+        "articleDate": "2026-12-27",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/048/713.htm",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "曾承诺“买断无订阅”:Rabbit R1 取消所有免费 AI 功能,年费超硬件原价 - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e911d357-67c5-44cd-8f44-9bb2093058b9.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000127494.html",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000204.000087924.html",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1175/1175581.htm",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "索尼曝光手柄按键预判专利!磁传感器搭配内置AI提前触发 未公布量产计划--快科技--科技改变未来",
+        "articleDate": "2026-12-23",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/11544",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "PONO PN32-60m 3D LiDAR — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "80°C",
+          "10Hz",
+          "20mm",
+          "30mm",
+          "30V",
+          "4.5W",
+          "63mm",
+          "60mm",
+          "55°C",
+          "4g",
+          "1KHz"
+        ],
+        "features": [],
+        "image": "https://www.switch-science.com/cdn/shop/files/802b8707-83a3-4949-b00d-96665c8eb3a1_1024x1024.png?v=1796622319",
+        "model": "PONO PN32-60m 3D LiDAR",
+        "sku": "11544",
+        "supplierSku": "PONO-PN32",
+        "availability": "in-stock",
+        "price": {
+          "value": 113960,
+          "currency": "JPY",
+          "basis": "日本店标价"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "143x136x140mm",
+          "2.4GHz",
+          "200mAh",
+          "48hours",
+          "25W",
+          "750Hz",
+          "680Hz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
       }
     }
   ],
@@ -10091,16 +10249,6 @@
     },
     {
       "hour": 12,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 13,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -10110,13 +10258,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 14,
+      "hour": 13,
       "family": "移动机器人",
       "title": "UGV Rover PT PI4B ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-PT-PI4B-ROS2-Kit.htm",
       "listedCNY": 5020.71,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 14,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -10191,20 +10349,20 @@
     },
     {
       "hour": 23,
-      "family": "智能感知",
-      "title": "OAK-D-Pro",
-      "url": "https://www.waveshare.net/shop/OAK-D-Pro.htm",
-      "listedCNY": 3630,
+      "family": "移动机器人",
+      "title": "WAVE ROVER",
+      "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
+      "listedCNY": 494.9,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
       "hour": 0,
-      "family": "移动机器人",
-      "title": "WAVE ROVER",
-      "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
-      "listedCNY": 494.9,
+      "family": "智能感知",
+      "title": "OAK-D-Pro",
+      "url": "https://www.waveshare.net/shop/OAK-D-Pro.htm",
+      "listedCNY": 3630,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
@@ -10586,7 +10744,7 @@
       "family": "机器人",
       "title": "机器人也要出道了！智元首发超拟人NORA：号称全球首个具身偶像",
       "url": "https://news.mydrivers.com/1/1176/1176366.htm",
-      "reportDate": "2026-12-28",
+      "reportDate": "2026-12-27",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
