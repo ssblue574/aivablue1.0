@@ -1,0 +1,95 @@
+{
+  "id": "classic-manhattan-bridge-torsion-19091231",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "地铁从一侧开过，曼哈顿大桥为什么会拧起来？",
+  "gist": "列车靠桥边跑，桥面两侧就可能一高一低。纽约的工程师在车道下加了钢撑，又用两套仪器核对它的效果。",
+  "source": "纽约市地标保护委员会、美国土木工程师学会、《道路与桥梁》、曼哈顿大桥实测研究团队",
+  "sourceUrl": "https://s-media.nyc.gov/agencies/lpc/lp/0899.pdf",
+  "verifiedSources": [
+    "https://s-media.nyc.gov/agencies/lpc/lp/0899.pdf",
+    "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/manhattan-bridge",
+    "https://www.roadsbridges.com/bridges/article/10582730/not-just-a-pretty-face-lift",
+    "https://olsoninstruments.com/wp-content/uploads/TRB_Manhattan_Bridge_2010_PM-2-Final-Mayer-Final-TRB.pdf",
+    "https://www.bklynlibrary.org/blog/2019/12/11/manhattan-bridge"
+  ],
+  "occurredAt": "1909-12-31",
+  "category": "桥梁工程",
+  "risk": "轨道偏离桥面中心，列车单侧通行引起的扭转会让部分构件反复受力。",
+  "gap": "日期是大桥正式通车日。地铁过桥的实拍照片拍于2015年。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Manhattan_Bridge_D_train_vc.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_D_train_vc.jpg",
+  "imageCredit": "jqpubliq 摄，D Train on Manhattan Bridge，2015年4月23日，Flickr / Wikimedia Commons，CC BY-SA 2.0，转码沿用相同许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_D_train_vc.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "美国 · 纽约东河 · 1909年12月31日",
+    "opening": "想象两列同样重的地铁列车，分别从一座桥的两边迎面开来。要是其中一列晚了几分钟，桥上明明轻了，某些钢构件反倒更吃力。这是怎么回事？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先看铁轨铺在哪儿",
+        "body": "1909年12月31日，曼哈顿大桥正式通车。它是纽约跨越东河的第三座悬索桥，两座主塔之间相隔约448米。今天坐地铁从布鲁克林过河，往车窗外看就能发现，列车贴着桥的外侧走，两组轨道中间还隔着一层公路。",
+        "facts": [
+          {
+            "label": "通车日",
+            "value": "1909年12月31日"
+          },
+          {
+            "label": "主跨",
+            "value": "1470英尺，约448米"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "同样一列车，离中线越远越费劲",
+        "body": "把桥面横着切一刀，列车落在断面的边缘。它的重量既把桥面往下压，又绕着桥的纵轴产生扭矩。两边同时来车，方向相反的扭矩能抵消一部分。只有一侧过车时，两边的高差就会变大。工程师很早就在桥上发现了疲劳裂纹。",
+        "facts": [
+          {
+            "label": "载荷位置",
+            "value": "桥面外侧"
+          },
+          {
+            "label": "反复受力的痕迹",
+            "value": "疲劳裂纹"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "不挪轨道，改桥底",
+        "body": "上世纪八十年代，纽约市开始了一项持续多年的整修。施工队在车道下方加设横向钢撑，还补强了桁架里的斜杆。把原来分散的杆件连起来，桥面下方就形成了像管子一样抵抗扭转的结构。地铁依然靠边走，承受扭转的钢构件却多了。",
+        "facts": [
+          {
+            "label": "新增构件",
+            "value": "车道下方的钢撑"
+          },
+          {
+            "label": "补强位置",
+            "value": "桁架斜杆"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "量一量两边差多少",
+        "body": "要看加固有没有用，只量桥中央往下沉了多少还不够。研究人员在主跨中间记录两侧路面的高度随时间怎样变化，又用干涉雷达和卫星定位两种方法观测。把同一时刻两边的数值相减，就能从日常车流引起的起伏里辨出桥面扭动的幅度。",
+        "facts": [
+          {
+            "label": "观测位置",
+            "value": "主跨跨中两侧"
+          },
+          {
+            "label": "测量手段",
+            "value": "干涉雷达与GPS"
+          }
+        ]
+      }
+    ]
+  }
+}
