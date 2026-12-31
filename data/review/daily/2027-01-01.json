@@ -39,6 +39,45 @@
         "classics": 325
       },
       "liveFp": "e7888781a329b9f5"
+    },
+    {
+      "at": "2027-01-01T04:26:06.462+08:00",
+      "slot": "BJ-21",
+      "runId": "53033056918",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 7,
+        "articles": 47,
+        "classics": 52
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-s3-touch-lcd-43-25948-cn",
+          "waveshare-esp32-s3-touch-lcd-43b-27848-cn",
+          "waveshare-esp32-c6-touch-amoled-206-32769-cn",
+          "waveshare-esp32-c6-touch-amoled-216-34202-cn",
+          "waveshare-esp32-s3-touch-lcd-43c-33799-cn",
+          "d-robotics-rdk-x5-8gb-dfr1239-cn",
+          "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 386,
+        "articles": 632,
+        "classics": 325
+      },
+      "liveFp": "e7888781a329b9f5"
     }
   ],
   "main": {
@@ -49,5 +88,5 @@
     },
     "fp": "a90b2533895afd0f"
   },
-  "mainSha": "18e72c855ecbe1eaa9d0004c1e102eec7666972f"
+  "mainSha": "b6c7f3316e78ed49703a7ac3f34832a925300772"
 }
