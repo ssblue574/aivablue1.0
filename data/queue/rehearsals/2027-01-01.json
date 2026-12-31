@@ -1,0 +1,95 @@
+{
+  "day": "2027-01-01",
+  "counts": {
+    "product": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "intel": {
+      "eligible": 7,
+      "passed": 5
+    },
+    "startup": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "flash": {
+      "eligible": 0,
+      "passed": 0
+    },
+    "classic": {
+      "eligible": 14,
+      "passed": 13
+    }
+  },
+  "hashes": {
+    "classic-afsluitdijk-vlieter-19320528": "52503bb8097ee1c68957b1b70f81ce1df87599e2af14001849ceed762ecc366b",
+    "intel-amap-abot-sim-assets-20261230": "f3093ce6cd74459d38ea59cd52b5a9485d60de5a37e4b19ad1da2a634f7dad50",
+    "classic-benoist-bay-flight-19140101": "46e72b127b095714c5d7f7c3251a329b3d9307dae1513bf1ad44ec0a19be1d79",
+    "intel-ather-konarc-auric-20261230": "acf0a6893a76bc3dbb8ade99603b643be4b8d9bc79c8fafa9dee02091eae9c74",
+    "classic-bristol-screw-and-sail-18430719": "f715419ac5d1b5ea7fb64803a63bc770dacdc6137a18ab25552fa5546cc11617",
+    "intel-badarpur-free-flow-20261230": "7e97e457181eaa7f70b40c9e6171deead8f57260a221cd2a2912ca5089164b2e",
+    "classic-bund-customs-hammer-19280101": "77fa4e52c9e237ab54a8e6d206e83226818ff9d695ea1dfca2819eb58b6f25e7",
+    "intel-bukulsan-yangsan-rail-20261230": "89148687b3554491979af98a6035487240168ce543b17b8150dce5614793c523",
+    "classic-canonet-trapped-needle-1961": "1228f2d8b7a2a699e6ad59777bf415fbaebc3c26b3deb83e2ea50979f03e3efd",
+    "intel-godhna-kpcl-jsw-20261230": "a1fc955547e8eef0ff67e94a5565c81cfb0e9f063e70c85c30e821d7ab3d7a9c",
+    "classic-cape-brett-optic-19100221": "a76e53a6d49b925d1fd6a8fd94bb2ecaf7feaaff5072c21722bdbc9f7f418e3b",
+    "intel-guangzhou-metro-through-20261230": "958f50f8594070a96905f56a30ccea1d9a1c4d18f0d069da7bf3241cee548fa9",
+    "classic-cavenagh-tide-clearance-1869": "e48b1bd55411afd42d832ca4a7b63b3e8e73194f9ab04551662fdb98d2228963",
+    "intel-tesla-shanghai-million-20261230": "76119c61e5c15793615b248c583ded7b2f467e3d6db445a78af2e982de8926f6",
+    "classic-fives-lille-tower-lifts-1899": "441d1a604ca227cd76be28f26cfd2256e1da734ea9bb1562508a1932485e4561",
+    "classic-guthega-munyang-waterway-1955": "96e1b8f01a210e59e81a22b928a6e25594c8c9b5fa386319c2d7e5a1c003190e",
+    "classic-laochanggou-centering-1966": "a19933e04b48da30bc1b39a37432cdca3c7d94d6a7e1d74b1b3ee6ae17f83680",
+    "classic-palermo-ramsden-circle-18010101": "ed05d07a87de4c1a270f0a6795e8446e29c5268ea2dbea436d5eb1036b326a25",
+    "classic-vasa-open-ports-16280810": "1d3307480c434ebf3b3fef1e14a0028f1af7b905c8b2915b48aa5e3cb25cc983",
+    "classic-whitney-wire-gin-17940314": "ccac34382ad22682cb0b9df92582d9a3022947cd8758b87c9e6772bf86a22c69",
+    "classic-yoho-spiral-tunnels-1909": "a2dbab1e5e681f22c38a840f8cc02ae1afe1b696876fb3b3ad238b546117d273"
+  },
+  "failed": [
+    {
+      "id": "intel-ather-konarc-auric-20261230",
+      "channel": "intel",
+      "file": "2027-01-01-intel-ather-konarc-auric-20261230.json",
+      "passed": false,
+      "reason": "intel-ather-konarc-auric-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://nsearchives.nseindia.in/corporate/ATHERENERGY_30122026170713_PressReleasesigned.pdf → timeout（The operation was aborted）"
+    },
+    {
+      "id": "intel-godhna-kpcl-jsw-20261230",
+      "channel": "intel",
+      "file": "2027-01-01-intel-godhna-kpcl-jsw-20261230.json",
+      "passed": false,
+      "reason": "intel-godhna-kpcl-jsw-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://nsearchives.nseindia.in/corporate/AJAYJSWEL_30122026185513_Lettertobsense_JSWEL_KCPL_JV_Signingsd.pdf → timeout（The operation was aborted）；https://timesofindia.indiatimes.com/city/bengaluru/karnataka-jsw-energy-sign-19200-cr-joint-venture-to-set-up-thermal-power-plant-in-chhattisgarh/articleshow/137176062.cms → blocked（来源访问受限）"
+    },
+    {
+      "id": "classic-cavenagh-tide-clearance-1869",
+      "channel": "classic",
+      "file": "2027-01-01-classic-cavenagh-tide-clearance-1869.json",
+      "passed": false,
+      "reason": "classic-cavenagh-tide-clearance-1869 A 来源只有 0 条可读（需 1 条）；不合格：https://www.roots.gov.sg/-/media/Roots/Files/singapore-river-walk/nhb_singpaore-river-walk_2018.pdf → http-error（未返回 HTTP 200）；https://www.straitstimes.com/singapore/whats-so-special-about-the-padang-cavenagh-bridge-anderson-bridge-and-elgin-bridge → http-error（未返回 HTTP 200）；https://www.roots.gov.sg/-/media/Roots/Images/resources/muse/issues/muse-vol-8-issue-3.pdf → http-error（未返回 HTTP 200）"
+    }
+  ],
+  "skipped": [],
+  "passed": [
+    "classic-afsluitdijk-vlieter-19320528",
+    "intel-amap-abot-sim-assets-20261230",
+    "classic-benoist-bay-flight-19140101",
+    "classic-bristol-screw-and-sail-18430719",
+    "intel-badarpur-free-flow-20261230",
+    "classic-bund-customs-hammer-19280101",
+    "intel-bukulsan-yangsan-rail-20261230",
+    "classic-canonet-trapped-needle-1961",
+    "classic-cape-brett-optic-19100221",
+    "intel-guangzhou-metro-through-20261230",
+    "intel-tesla-shanghai-million-20261230",
+    "classic-fives-lille-tower-lifts-1899",
+    "classic-guthega-munyang-waterway-1955",
+    "classic-laochanggou-centering-1966",
+    "classic-palermo-ramsden-circle-18010101",
+    "classic-vasa-open-ports-16280810",
+    "classic-whitney-wire-gin-17940314",
+    "classic-yoho-spiral-tunnels-1909"
+  ],
+  "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
+  "checkedAt": "2026-12-31T01:01:49.655Z",
+  "run": "52874742709"
+}
