@@ -18,8 +18,8 @@
       "passed": 0
     },
     "classic": {
-      "eligible": 15,
-      "passed": 14
+      "eligible": 17,
+      "passed": 16
     }
   },
   "hashes": {
@@ -45,10 +45,12 @@
     "intel-sharonai-gpu-recontract-20261230": "286c6587dc0d54f4c9afbb11091035651c0eecbac9c392cf9c2739b97935314c",
     "classic-laochanggou-centering-1966": "a19933e04b48da30bc1b39a37432cdca3c7d94d6a7e1d74b1b3ee6ae17f83680",
     "intel-sunpeak-safra-drill-20261230": "5c49a3aa427c5cec5cad7694e62da0b2e9a0d41afd848b4f60f88ac7da3af08a",
-    "classic-palermo-ramsden-circle-18010101": "ed05d07a87de4c1a270f0a6795e8446e29c5268ea2dbea436d5eb1036b326a25",
+    "classic-overland-telegraph-relay-18720822": "21527764ec19c5b170a5e85297689eee6d7fb0430bc56a2c59d86aba1727c6a5",
     "intel-tesla-shanghai-million-20261230": "76119c61e5c15793615b248c583ded7b2f467e3d6db445a78af2e982de8926f6",
-    "classic-vasa-open-ports-16280810": "1d3307480c434ebf3b3fef1e14a0028f1af7b905c8b2915b48aa5e3cb25cc983",
+    "classic-palermo-ramsden-circle-18010101": "ed05d07a87de4c1a270f0a6795e8446e29c5268ea2dbea436d5eb1036b326a25",
     "intel-tgs-obn-latam-20261230": "40e35a43216fbd653d0d863324c150d5543b070f9fff72eb4f64050c36a9ca65",
+    "classic-roland-step-keys-1980": "9c4f33e03cd7cf63a350597631d29fa23883c3567c5becb1ef2c9fad0452b199",
+    "classic-vasa-open-ports-16280810": "1d3307480c434ebf3b3fef1e14a0028f1af7b905c8b2915b48aa5e3cb25cc983",
     "classic-whitney-wire-gin-17940314": "ccac34382ad22682cb0b9df92582d9a3022947cd8758b87c9e6772bf86a22c69",
     "classic-yoho-spiral-tunnels-1909": "a2dbab1e5e681f22c38a840f8cc02ae1afe1b696876fb3b3ad238b546117d273"
   },
@@ -86,7 +88,7 @@
       "channel": "intel",
       "file": "2027-01-01-intel-sunpeak-safra-drill-20261230.json",
       "passed": false,
-      "reason": "intel-sunpeak-safra-drill-20261230 A 来源只有 0 条可读（需 2 条）；不合格：https://www.globenewswire.com/news-release/2026/12/30/3428465/0/en/sun-peak-completes-drill-program-at-safra-vms-project-and-mobilizes-to-al-miyah-saudi-arabia.html → blocked（来源访问受限）；https://www.marketscreener.com/news/sun-peak-metals-corp-completes-second-phase-diamond-drill-program-at-safra-vms-project-and-mobilize-ce7959d8d08df62d → blocked（来源访问受限）；https://www.usgs.gov/publications/volcanogenic-massive-sulfide-occurrence-model → timeout（The operation was aborted）"
+      "reason": "intel-sunpeak-safra-drill-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://www.globenewswire.com/news-release/2026/12/30/3428465/0/en/sun-peak-completes-drill-program-at-safra-vms-project-and-mobilizes-to-al-miyah-saudi-arabia.html → blocked（来源访问受限）；https://www.marketscreener.com/news/sun-peak-metals-corp-completes-second-phase-diamond-drill-program-at-safra-vms-project-and-mobilize-ce7959d8d08df62d → blocked（来源访问受限）"
     }
   ],
   "skipped": [],
@@ -108,14 +110,16 @@
     "intel-jinwei-tianjin-rail-laying-20261230",
     "classic-guthega-munyang-waterway-1955",
     "classic-laochanggou-centering-1966",
-    "classic-palermo-ramsden-circle-18010101",
+    "classic-overland-telegraph-relay-18720822",
     "intel-tesla-shanghai-million-20261230",
-    "classic-vasa-open-ports-16280810",
+    "classic-palermo-ramsden-circle-18010101",
     "intel-tgs-obn-latam-20261230",
+    "classic-roland-step-keys-1980",
+    "classic-vasa-open-ports-16280810",
     "classic-whitney-wire-gin-17940314",
     "classic-yoho-spiral-tunnels-1909"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-31T07:25:06.418Z",
-  "run": "52922460736"
+  "checkedAt": "2026-12-31T09:00:52.090Z",
+  "run": "52935045758"
 }
