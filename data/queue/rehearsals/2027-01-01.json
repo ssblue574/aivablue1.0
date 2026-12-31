@@ -6,8 +6,8 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 15,
-      "passed": 11
+      "eligible": 16,
+      "passed": 12
     },
     "startup": {
       "eligible": 0,
@@ -18,8 +18,8 @@
       "passed": 0
     },
     "classic": {
-      "eligible": 19,
-      "passed": 18
+      "eligible": 20,
+      "passed": 19
     }
   },
   "hashes": {
@@ -32,14 +32,16 @@
     "classic-bristol-screw-and-sail-18430719": "f715419ac5d1b5ea7fb64803a63bc770dacdc6137a18ab25552fa5546cc11617",
     "intel-badarpur-free-flow-20261230": "7e97e457181eaa7f70b40c9e6171deead8f57260a221cd2a2912ca5089164b2e",
     "classic-bund-customs-hammer-19280101": "77fa4e52c9e237ab54a8e6d206e83226818ff9d695ea1dfca2819eb58b6f25e7",
-    "intel-bukulsan-yangsan-rail-20261230": "89148687b3554491979af98a6035487240168ce543b17b8150dce5614793c523",
+    "intel-brindisi-lfp-incentive-20261230": "f220d64f26ae4eb03881ce6071025c7574726fc1d13fc0132934d8d0615fc259",
     "classic-canonet-trapped-needle-1961": "1228f2d8b7a2a699e6ad59777bf415fbaebc3c26b3deb83e2ea50979f03e3efd",
-    "intel-endeavouros-triton-live-20261230": "b4617c35c2b9d5b32050f0104c4eeebeba49e9dced71adb9f99372c0e4d831bd",
+    "intel-bukulsan-yangsan-rail-20261230": "89148687b3554491979af98a6035487240168ce543b17b8150dce5614793c523",
     "classic-cape-brett-optic-19100221": "a76e53a6d49b925d1fd6a8fd94bb2ecaf7feaaff5072c21722bdbc9f7f418e3b",
-    "intel-godhna-kpcl-jsw-20261230": "a1fc955547e8eef0ff67e94a5565c81cfb0e9f063e70c85c30e821d7ab3d7a9c",
+    "intel-endeavouros-triton-live-20261230": "b4617c35c2b9d5b32050f0104c4eeebeba49e9dced71adb9f99372c0e4d831bd",
     "classic-cavenagh-tide-clearance-1869": "e48b1bd55411afd42d832ca4a7b63b3e8e73194f9ab04551662fdb98d2228963",
-    "intel-goheung-bess-six-hour-20261231": "f020d8d705b2fdece58b92e1698636f6178d30343afddf87de92a61c53e7dc04",
+    "intel-godhna-kpcl-jsw-20261230": "a1fc955547e8eef0ff67e94a5565c81cfb0e9f063e70c85c30e821d7ab3d7a9c",
     "classic-clydebank-titan-boiler-19070424": "7bf6706e44e49c098243d27b173a83f52dfffe87fe9799afb191b6f93c12e283",
+    "intel-goheung-bess-six-hour-20261231": "f020d8d705b2fdece58b92e1698636f6178d30343afddf87de92a61c53e7dc04",
+    "classic-eisinga-ceiling-orbits-1781": "e38ccaa346218ec6978b1b95faed748db094555d95d20eed7d78485b19a40ca4",
     "intel-guangzhou-metro-through-20261230": "958f50f8594070a96905f56a30ccea1d9a1c4d18f0d069da7bf3241cee548fa9",
     "classic-fives-lille-tower-lifts-1899": "441d1a604ca227cd76be28f26cfd2256e1da734ea9bb1562508a1932485e4561",
     "intel-jinwei-tianjin-rail-laying-20261230": "d9d821f2302c3a9eb99ed070040dfd74e648f4c77c1b7a08e3c5fc18798fe61a",
@@ -67,18 +69,18 @@
       "reason": "intel-ather-konarc-auric-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://nsearchives.nseindia.in/corporate/ATHERENERGY_30122026170713_PressReleasesigned.pdf → timeout（The operation was aborted）"
     },
     {
-      "id": "intel-godhna-kpcl-jsw-20261230",
-      "channel": "intel",
-      "file": "2027-01-01-intel-godhna-kpcl-jsw-20261230.json",
-      "passed": false,
-      "reason": "intel-godhna-kpcl-jsw-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://nsearchives.nseindia.in/corporate/AJAYJSWEL_30122026185513_Lettertobsense_JSWEL_KCPL_JV_Signingsd.pdf → timeout（The operation was aborted）；https://timesofindia.indiatimes.com/city/bengaluru/karnataka-jsw-energy-sign-19200-cr-joint-venture-to-set-up-thermal-power-plant-in-chhattisgarh/articleshow/137176062.cms → blocked（来源访问受限）"
-    },
-    {
       "id": "classic-cavenagh-tide-clearance-1869",
       "channel": "classic",
       "file": "2027-01-01-classic-cavenagh-tide-clearance-1869.json",
       "passed": false,
       "reason": "classic-cavenagh-tide-clearance-1869 A 来源只有 0 条可读（需 1 条）；不合格：https://www.roots.gov.sg/-/media/Roots/Files/singapore-river-walk/nhb_singpaore-river-walk_2018.pdf → http-error（未返回 HTTP 200）；https://www.straitstimes.com/singapore/whats-so-special-about-the-padang-cavenagh-bridge-anderson-bridge-and-elgin-bridge → http-error（未返回 HTTP 200）；https://www.roots.gov.sg/-/media/Roots/Images/resources/muse/issues/muse-vol-8-issue-3.pdf → http-error（未返回 HTTP 200）"
+    },
+    {
+      "id": "intel-godhna-kpcl-jsw-20261230",
+      "channel": "intel",
+      "file": "2027-01-01-intel-godhna-kpcl-jsw-20261230.json",
+      "passed": false,
+      "reason": "intel-godhna-kpcl-jsw-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://nsearchives.nseindia.in/corporate/AJAYJSWEL_30122026185513_Lettertobsense_JSWEL_KCPL_JV_Signingsd.pdf → timeout（The operation was aborted）；https://timesofindia.indiatimes.com/city/bengaluru/karnataka-jsw-energy-sign-19200-cr-joint-venture-to-set-up-thermal-power-plant-in-chhattisgarh/articleshow/137176062.cms → blocked（来源访问受限）"
     },
     {
       "id": "intel-sharonai-gpu-recontract-20261230",
@@ -105,12 +107,14 @@
     "classic-bristol-screw-and-sail-18430719",
     "intel-badarpur-free-flow-20261230",
     "classic-bund-customs-hammer-19280101",
-    "intel-bukulsan-yangsan-rail-20261230",
+    "intel-brindisi-lfp-incentive-20261230",
     "classic-canonet-trapped-needle-1961",
-    "intel-endeavouros-triton-live-20261230",
+    "intel-bukulsan-yangsan-rail-20261230",
     "classic-cape-brett-optic-19100221",
-    "intel-goheung-bess-six-hour-20261231",
+    "intel-endeavouros-triton-live-20261230",
     "classic-clydebank-titan-boiler-19070424",
+    "intel-goheung-bess-six-hour-20261231",
+    "classic-eisinga-ceiling-orbits-1781",
     "intel-guangzhou-metro-through-20261230",
     "classic-fives-lille-tower-lifts-1899",
     "intel-jinwei-tianjin-rail-laying-20261230",
@@ -128,6 +132,6 @@
     "classic-yoho-spiral-tunnels-1909"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-31T13:01:36.604Z",
-  "run": "52968503781"
+  "checkedAt": "2026-12-31T15:28:34.358Z",
+  "run": "52989824298"
 }
