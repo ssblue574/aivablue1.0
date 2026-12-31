@@ -11,7 +11,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 1,
-      "openTopics": 0,
+      "openTopics": 25,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 9,
@@ -28,13 +28,13 @@
       "stalled": 4,
       "visible": 0,
       "pendingRelease": 14,
-      "openTopics": 0,
-      "nextDayDrafts": 9,
-      "reserveGap": 1,
+      "openTopics": 19,
+      "nextDayDrafts": 7,
+      "reserveGap": 3,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 5,
+      "verifiedReserveGap": 5
     },
     "startup": {
       "label": "初创雷达",
@@ -45,7 +45,7 @@
       "stalled": 2,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
-      "openTopics": 0,
+      "pendingRelease": 2,
+      "openTopics": 1,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -79,13 +79,13 @@
       "stalled": 3,
       "visible": 0,
       "pendingRelease": 17,
-      "openTopics": 0,
-      "nextDayDrafts": 14,
+      "openTopics": 7,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 13,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -98,16 +98,13 @@
   "inventory": {
     "day": "2027-01-01",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-afsluitdijk-vlieter-19320528",
         "classic-benoist-bay-flight-19140101",
         "classic-bristol-screw-and-sail-18430719",
         "classic-bund-customs-hammer-19280101",
         "classic-canonet-trapped-needle-1961",
         "classic-cape-brett-optic-19100221",
-        "classic-cavenagh-tide-clearance-1869",
         "classic-fives-lille-tower-lifts-1899",
         "classic-guthega-munyang-waterway-1955",
         "classic-laochanggou-centering-1966",
@@ -116,17 +113,22 @@
         "classic-whitney-wire-gin-17940314",
         "classic-yoho-spiral-tunnels-1909",
         "intel-amap-abot-sim-assets-20261230",
-        "intel-ather-konarc-auric-20261230",
         "intel-badarpur-free-flow-20261230",
         "intel-bukulsan-yangsan-rail-20261230",
-        "intel-godhna-kpcl-jsw-20261230",
         "intel-guangzhou-metro-through-20261230",
+        "intel-tesla-shanghai-million-20261230"
+      ],
+      "failed": [
+        "classic-cavenagh-tide-clearance-1869",
+        "intel-ather-konarc-auric-20261230",
+        "intel-godhna-kpcl-jsw-20261230"
+      ],
+      "untested": [
         "intel-sunpeak-safra-drill-20261230",
-        "intel-tesla-shanghai-million-20261230",
         "intel-tgs-obn-latam-20261230"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2026-12-31T01:01:49.655Z",
     "eligibleIds": [
       "classic-afsluitdijk-vlieter-19320528",
       "classic-benoist-bay-flight-19140101",
@@ -134,7 +136,6 @@
       "classic-bund-customs-hammer-19280101",
       "classic-canonet-trapped-needle-1961",
       "classic-cape-brett-optic-19100221",
-      "classic-cavenagh-tide-clearance-1869",
       "classic-fives-lille-tower-lifts-1899",
       "classic-guthega-munyang-waterway-1955",
       "classic-laochanggou-centering-1966",
@@ -143,10 +144,8 @@
       "classic-whitney-wire-gin-17940314",
       "classic-yoho-spiral-tunnels-1909",
       "intel-amap-abot-sim-assets-20261230",
-      "intel-ather-konarc-auric-20261230",
       "intel-badarpur-free-flow-20261230",
       "intel-bukulsan-yangsan-rail-20261230",
-      "intel-godhna-kpcl-jsw-20261230",
       "intel-guangzhou-metro-through-20261230",
       "intel-sunpeak-safra-drill-20261230",
       "intel-tesla-shanghai-million-20261230",
@@ -166,9 +165,9 @@
     ]
   },
   "publication": {
-    "nextCheck": "2026-12-31T09:00:00+08:00",
+    "nextCheck": "2026-12-31T21:00:00+08:00",
     "threshold": 10,
-    "pending": 53,
+    "pending": 54,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -177,7 +176,7 @@
     },
     "targetDay": "2026-12-31"
   },
-  "uniqueAdmitted": 33,
+  "uniqueAdmitted": 34,
   "totalAdmitted": 32,
   "lines": {
     "科技": {
@@ -292,7 +291,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 171,
+    "withGaps": 172,
     "core": 104,
     "applied": 30,
     "review": 163,
@@ -474,14 +473,43 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 5,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "IN": 1,
+          "KR": 1,
+          "CN": 1
+        },
+        "exposed": {
+          "IN": 1,
+          "KR": 1,
+          "CN": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "autocarpro.in",
+            1
+          ],
+          [
+            "english.news.cn",
+            1
+          ],
+          [
+            "news.dayoo.com",
+            1
+          ],
+          [
+            "prnewswire.com",
+            1
+          ],
+          [
+            "ulsan.go.kr",
+            1
+          ]
+        ]
       }
     },
     "startup": {
@@ -598,7 +626,7 @@
     }
   },
   "flash": {
-    "admitted": 1,
+    "admitted": 2,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -610,16 +638,27 @@
     "admitted": 0,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 93,
+  "selectedIds": 64,
+  "assignedDistinct": 64,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 64,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 30,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "classic-bbc-rooftop-chimes-19231231",
     "classic-byron-prisms-19011201",
@@ -638,6 +677,7 @@
     "classic-tanaka-moving-dial-1851",
     "classic-tuoshan-overflow-2015",
     "classic-waterloo-belt-1914",
+    "flash-laxwall-local-wallpaper-20261231",
     "flash-qrkiln-press-chapter-proof-20261231",
     "intel-cantho-ct-digital-park-20261230",
     "intel-dixon-hkc-display-20261229",
@@ -674,6 +714,7 @@
     "classic-tanaka-moving-dial-1851",
     "classic-tuoshan-overflow-2015",
     "classic-waterloo-belt-1914",
+    "flash-laxwall-local-wallpaper-20261231",
     "flash-qrkiln-press-chapter-proof-20261231",
     "intel-cantho-ct-digital-park-20261230",
     "intel-dixon-hkc-display-20261229",
