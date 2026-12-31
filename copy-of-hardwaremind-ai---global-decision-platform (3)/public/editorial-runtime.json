@@ -1,6 +1,175 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-s3-touch-lcd-43b-27848-cn",
+      "name": "微雪 ESP32-S3-Touch-LCD-4.3B",
+      "gist": "Shipboard SA 首次公开船载触屏固件和测试程序。它比较主机、路由器和船上总线的状态，区分单台设备失联与通信中断，减少误报。",
+      "source": "微雪电子、Shipboard SA 船载自动化项目",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3B.htm",
+      "occurredAt": "2026-12-16",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.net/help_center/about_us.htm",
+      "model": "ESP32-S3-Touch-LCD-4.3B",
+      "features": [
+        "结合路由器应答区分主机异常和局域网中断",
+        "被动监听船载总线，比较目标设备与其他节点的报文",
+        "设备持续恢复正常后再解除提示，避免灯光反复闪动"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-touch-lcd-43b-27848-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 199.98,
+        "currency": "CNY",
+        "type": "微雪中国商城无外壳常规版单件在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能硬件 · 船载监测",
+      "state": "在售",
+      "risk": "项目仅供辅助监测，断电时无法提示。公开版没有走锚监测功能，不能替代独立报警设备。",
+      "gap": "作者在船上用模拟故障输入验证了指示灯，尚无不同船型和混合设备网络中的长期误报率数据。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3B/9e1e8e301af49825c53a3e31cdd446d66467d1eb/assets/Product-1.webp",
+      "imageCredit": "Copyright 2026 Waveshare，ESP32-S3-Touch-LCD-4.3B 原厂说明页 Product-1.webp，Apache License 2.0，缩放作封面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3B/9e1e8e301af49825c53a3e31cdd446d66467d1eb/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 社区船载监测应用",
+        "opening": "船上负责汇总仪表数据的树莓派突然没有回应，重启主机之前，先看看路由器是否还在线。Shipboard SA 把这一步排查交给了导航台旁的一块触屏。",
+        "chapters": [
+          {
+            "kicker": "01｜失联",
+            "title": "一盏灯背后的两次判断",
+            "body": "微雪这块开发板既能连无线网络，也能读取船上的通信总线。船载自动化项目 Shipboard SA 在十二月首次公开了针对这块板的固件源码和配套测试。按项目默认设置，面板每十秒向树莓派上的 Signal K 服务查询一次健康状态。即使服务返回了数据，程序还会检查状态值和最近一次更新的时间。异常持续一分钟后，程序再看路由器能否应答。路由器仍然在线，才会点亮主机故障提示灯。若路由器也没反应，状态页会指出网络中断，方便值班人员先排查通信链路。",
+            "facts": [
+              {
+                "label": "查询间隔",
+                "value": "10 秒"
+              },
+              {
+                "label": "主机异常确认",
+                "value": "60 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜总线",
+            "title": "其他仪表还在发消息吗",
+            "body": "对接入船载网络的 Victron Cerbo，程序换了一种判断方法。面板通过 CAN 接口监听 NMEA 2000 总线上的消息，从设备声明中学习地址，不主动往这条总线上发送查询。如果连续三分钟听不到目标设备，但其他节点仍在发消息，程序便会提示检查这台设备。若整条总线已经安静了十秒，面板会单列总线静默状态，不凭这段空白新触发单机故障灯。这套判断有个前提，项目把厂商代码相同的相关节点归在一起，船上装有多套同品牌设备时要先核对地址归属。",
+            "facts": [
+              {
+                "label": "目标静默时间",
+                "value": "180 秒"
+              },
+              {
+                "label": "总线静默时间",
+                "value": "10 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜复核",
+            "title": "通信刚恢复，指示灯为什么还亮着",
+            "body": "偶尔收到一个正常回答，并不能说明连接已经稳定。触发提示后，原先异常的设备要连续恢复正常三十秒，程序才会解除对应状态。中间再次出现异常，恢复时间就重新计算。两台主机共用一路提示输出，所以另一台仍有问题时，灯还会亮。作者记录了在船上用测试固件模拟主机失联、路由器失联等情形，核对实际面板的亮灯和熄灯过程。公开包还提供了电脑端测试和参考模型，可以先用模拟数据检查判断顺序。开发板自身断电时灯不会提供可靠提示，仍要保留独立报警手段。",
+            "facts": [
+              {
+                "label": "恢复观察",
+                "value": "连续 30 秒"
+              },
+              {
+                "label": "面板输出",
+                "value": "DO1"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜复现",
+            "title": "买到开发板，还需要哪些条件",
+            "body": "微雪中国商城的 ESP32-S3-Touch-LCD-4.3B 无外壳常规版货号为 27848，单件标价 199.98 元。国际商城对应不带外壳的标准版。这个价格只覆盖开发板，复现完整场景还需要提供健康数据的主机、兼容的船载网络和外接提示装置。开发者需使用 ESP-IDF 6.0.x 编译，按自己的网络配置主机地址和无线连接，并准备自己的固件签名密钥。公开版本保留了走锚监测接口，却没有交付判断船只是否走锚的算法。板卡硬件问题可凭订单联系微雪，社区固件的适配和维护由使用者自行评估。",
+            "facts": [
+              {
+                "label": "大陆货号",
+                "value": "27848"
+              },
+              {
+                "label": "编译环境",
+                "value": "ESP-IDF 6.0.x"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "27848"
+        },
+        {
+          "label": "版本",
+          "value": "常规版，无外壳"
+        },
+        {
+          "label": "显示屏",
+          "value": "4.3 英寸，800 × 480"
+        },
+        {
+          "label": "闪存",
+          "value": "16 MB"
+        },
+        {
+          "label": "PSRAM",
+          "value": "8 MB"
+        },
+        {
+          "label": "无线连接",
+          "value": "2.4 GHz Wi-Fi、蓝牙 LE 5"
+        },
+        {
+          "label": "通信接口",
+          "value": "CAN、RS485、I²C、USB"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "触屏板监测树莓派的健康数据及船载总线报文，结合路由器应答和其他设备流量判断故障范围，按持续时间控制外接提示灯。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/wiki/Hardware.md",
+      "chinaPrice": {
+        "value": 199.98,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "checkedOn": "2026-12-31"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城（27848 无外壳常规版，正常在售可直接下单）",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3B.htm",
+          "market": "中国大陆"
+        },
+        {
+          "name": "微雪国际商城（27848 无外壳标准版，可加入购物车）",
+          "url": "https://www.waveshare.com/esp32-s3-touch-lcd-4.3b.htm",
+          "market": "国际"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3B.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/",
+        "https://www.waveshare.net/help_center/about_us.htm",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3B/9e1e8e301af49825c53a3e31cdd446d66467d1eb/README.md",
+        "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/README.md",
+        "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/wiki/Hardware.md",
+        "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/wiki/Monitoring-Hosts.md",
+        "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/main/hostwatch.c",
+        "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/wiki/Build-Flash-Test.md",
+        "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/test_host/test_hostwatch.c",
+        "https://raw.githubusercontent.com/shipboard-sa/anchor_alarm_public/fb03cf9be702d8f893cf0e3880b2720f47c28269/main/hostwatch_ctl.c",
+        "https://www.waveshare.com/esp32-s3-touch-lcd-4.3b.htm"
+      ],
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "waveshare-esp32-c6-touch-amoled-206-32769-cn",
       "name": "微雪 ESP32-C6-Touch-AMOLED-2.06",
       "gist": "社区固件 RippleOS 2.8 利用板载加速度计区分看表、摆臂和快速甩腕。用户能单手唤醒屏幕，也可以关闭动作传感器。",
