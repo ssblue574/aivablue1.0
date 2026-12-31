@@ -1,6 +1,95 @@
 {
   "cards": [
     {
+      "id": "classic-grail-lunar-ranging-20111231",
+      "name": "两颗探测器一前一后，怎么量出月壳深处的变化？",
+      "gist": "同一条轨道上，前后两颗探测器有时拉开距离，有时又靠近。美国的月球重力测绘任务把这点变化记录下来，再借另一台仪器扣掉山峰的影响。",
+      "source": "美国国家航空航天局、麻省理工学院",
+      "sourceUrl": "https://science.nasa.gov/mission/grail/",
+      "occurredAt": "2011-12-31",
+      "image": "/images/cards/classic-grail-lunar-ranging-20111231.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航天测量",
+      "state": null,
+      "risk": "地形和地下岩层都会影响引力，单凭星间距离不能分辨两者。",
+      "gap": "按美国太平洋时间记首颗探测器入轨。照片为2011年9月10日德尔塔二号重型火箭发射双星的实况。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/GRAIL_Heads_to_the_Moon.jpg",
+      "imageCredit": "NASA/Darrell McCall 摄，GRAIL Heads to the Moon，Wikimedia Commons，美国公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:GRAIL_Heads_to_the_Moon.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · GRAIL 月球重力测绘双星",
+        "opening": "月面上隆起一座山，照片里看得见。若把同样多的额外质量藏到地下，照片里可能什么都没有。怎样才能从轨道上找出它？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "跨年夜先到了一颗",
+            "body": "美国太平洋时间2011年12月31日下午两点，GRAIL任务的第一颗探测器完成主发动机制动。一个小时后，它所在的椭圆轨道近处距月面约90公里，远处却有8363公里。绕完一圈要约十一小时半。它还得等另一颗探测器也进入环月轨道，才能和搭档一起测量。",
+            "facts": [
+              {
+                "label": "首颗入轨",
+                "value": "2011年12月31日（美国太平洋时间）"
+              },
+              {
+                "label": "初始周期",
+                "value": "约11.5小时"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把两颗星之间的空隙当尺子",
+            "body": "两颗探测器沿轨道一前一后飞行，靠无线电信号量出彼此的间距。前面那颗先接近一大片致密岩石，受到额外的引力牵引，稍稍加速，把后面的同伴甩远一点。等后面那颗也飞近岩石，间距又会改变。两星相隔可超过两百公里，仪器要连续读出这些细微变化。",
+            "facts": [
+              {
+                "label": "测量手段",
+                "value": "星间无线电测距"
+              },
+              {
+                "label": "编队间距",
+                "value": "可超过200公里"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "先算一遍山有多重",
+            "body": "2012年3月7日，双星开始主要科学观测。第一幅重力图里，地下岩层和地面环形山的作用混在一起。研究人员借来月球勘测轨道飞行器上激光高度计测得的地形数据，计算仅由地形造成的引力，再从双星的实测结果里减去这一份。",
+            "facts": [
+              {
+                "label": "主要观测开始",
+                "value": "2012年3月7日"
+              },
+              {
+                "label": "地形数据",
+                "value": "轨道激光测高"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "地图上留下几道长线",
+            "body": "扣掉地形的影响，许多显眼的起伏消失了，图上却留下了一些细长的高密度区域。麻省理工学院团队提出，一种解释是岩浆曾沿着月壳裂缝上涌，冷却后留下了墙一样的岩脉。今天研究月球早期怎样膨胀，还能借这些埋在地下的线条追踪当时裂缝的走向。",
+            "facts": [
+              {
+                "label": "观测特征",
+                "value": "线状高密度区域"
+              },
+              {
+                "label": "研究解释",
+                "value": "可能是地下岩脉"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "waveshare-esp32-s3-touch-lcd-43b-27848-cn",
       "name": "微雪 ESP32-S3-Touch-LCD-4.3B",
       "gist": "Shipboard SA 首次公开船载触屏固件和测试程序。它比较主机、路由器和船上总线的状态，区分单台设备失联与通信中断，减少误报。",
@@ -70756,6 +70845,95 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-grail-lunar-ranging-20111231",
+      "name": "两颗探测器一前一后，怎么量出月壳深处的变化？",
+      "gist": "同一条轨道上，前后两颗探测器有时拉开距离，有时又靠近。美国的月球重力测绘任务把这点变化记录下来，再借另一台仪器扣掉山峰的影响。",
+      "source": "美国国家航空航天局、麻省理工学院",
+      "sourceUrl": "https://science.nasa.gov/mission/grail/",
+      "occurredAt": "2011-12-31",
+      "image": "/images/cards/classic-grail-lunar-ranging-20111231.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航天测量",
+      "state": null,
+      "risk": "地形和地下岩层都会影响引力，单凭星间距离不能分辨两者。",
+      "gap": "按美国太平洋时间记首颗探测器入轨。照片为2011年9月10日德尔塔二号重型火箭发射双星的实况。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/GRAIL_Heads_to_the_Moon.jpg",
+      "imageCredit": "NASA/Darrell McCall 摄，GRAIL Heads to the Moon，Wikimedia Commons，美国公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:GRAIL_Heads_to_the_Moon.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · GRAIL 月球重力测绘双星",
+        "opening": "月面上隆起一座山，照片里看得见。若把同样多的额外质量藏到地下，照片里可能什么都没有。怎样才能从轨道上找出它？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "跨年夜先到了一颗",
+            "body": "美国太平洋时间2011年12月31日下午两点，GRAIL任务的第一颗探测器完成主发动机制动。一个小时后，它所在的椭圆轨道近处距月面约90公里，远处却有8363公里。绕完一圈要约十一小时半。它还得等另一颗探测器也进入环月轨道，才能和搭档一起测量。",
+            "facts": [
+              {
+                "label": "首颗入轨",
+                "value": "2011年12月31日（美国太平洋时间）"
+              },
+              {
+                "label": "初始周期",
+                "value": "约11.5小时"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把两颗星之间的空隙当尺子",
+            "body": "两颗探测器沿轨道一前一后飞行，靠无线电信号量出彼此的间距。前面那颗先接近一大片致密岩石，受到额外的引力牵引，稍稍加速，把后面的同伴甩远一点。等后面那颗也飞近岩石，间距又会改变。两星相隔可超过两百公里，仪器要连续读出这些细微变化。",
+            "facts": [
+              {
+                "label": "测量手段",
+                "value": "星间无线电测距"
+              },
+              {
+                "label": "编队间距",
+                "value": "可超过200公里"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "先算一遍山有多重",
+            "body": "2012年3月7日，双星开始主要科学观测。第一幅重力图里，地下岩层和地面环形山的作用混在一起。研究人员借来月球勘测轨道飞行器上激光高度计测得的地形数据，计算仅由地形造成的引力，再从双星的实测结果里减去这一份。",
+            "facts": [
+              {
+                "label": "主要观测开始",
+                "value": "2012年3月7日"
+              },
+              {
+                "label": "地形数据",
+                "value": "轨道激光测高"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "地图上留下几道长线",
+            "body": "扣掉地形的影响，许多显眼的起伏消失了，图上却留下了一些细长的高密度区域。麻省理工学院团队提出，一种解释是岩浆曾沿着月壳裂缝上涌，冷却后留下了墙一样的岩脉。今天研究月球早期怎样膨胀，还能借这些埋在地下的线条追踪当时裂缝的走向。",
+            "facts": [
+              {
+                "label": "观测特征",
+                "value": "线状高密度区域"
+              },
+              {
+                "label": "研究解释",
+                "value": "可能是地下岩脉"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
     {
       "id": "classic-stardust-coma-aerogel-20031231",
       "name": "星尘号飞进彗发，怎样接住一粒高速飞来的尘埃",
