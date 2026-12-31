@@ -1,0 +1,155 @@
+{
+  "id": "raspberry-pi-ai-camera-imx500-sen0651-global",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "全球",
+  "state": "在售",
+  "name": "Raspberry Pi AI Camera 智能视觉模块（IMX500）",
+  "title": "手伸进工作区再开始记录，树莓派 AI Camera 有了双机联动示例",
+  "gist": "社区开发者 marekvasko 让树莓派 AI Camera 在传感器上识别手部，再触发另一台工业相机分段采集。大陆单个视觉模块售价 565 元，复现实测组合还要另配树莓派 5 和工业相机。",
+  "brand": "Raspberry Pi",
+  "brandCountry": "GB",
+  "brandOriginUrl": "https://www.raspberrypi.com/terms-and-conditions/",
+  "model": "Raspberry Pi AI Camera",
+  "category": "端侧智能视觉传感器",
+  "price": {
+    "value": 70,
+    "currency": "USD",
+    "type": "原厂全球产品页美元标价"
+  },
+  "source": "Raspberry Pi、社区开发者 marekvasko 与 DFRobot 创客商城",
+  "sourceUrl": "https://www.raspberrypi.com/products/ai-camera/",
+  "priceSourceUrl": "https://www.raspberrypi.com/products/ai-camera/",
+  "occurredAt": "2026-12-04",
+  "occurredAtBasis": "北京时间 2026 年 12 月 4 日 04:36，marekvasko 的首次提交 39a7d0d 同时交付 IMX500 手部检测模型 network.rpk、树莓派端触发程序和 Basler 采集程序。同版记录实测硬件与预览速度。原厂已提供传感器推理能力，本次新增的是社区双机联动应用，未单独发布版本标签。",
+  "smartFeature": "IMX500 读取工作区画面，在传感器上推理左右手的位置，树莓派按置信度、目标面积和连续命中次数控制另一台相机分段记录，减少等待时产生的空画面。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/marekvasko/RaspberryPiAICameraBaslerCapture/39a7d0dee777d5e849e24f46cc4882e6ab6346b6/README.md",
+  "chinaPrice": {
+    "value": 565,
+    "currency": "CNY",
+    "type": "大陆现货价",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-4053.html",
+    "checkedOn": "2026-12-31"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · SEN0651 现货",
+      "url": "https://www.dfrobot.com.cn/goods-4053.html",
+      "market": "中国大陆"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.raspberrypi.com/products/ai-camera/",
+    "https://www.raspberrypi.com/documentation/accessories/ai-camera.html",
+    "https://github.com/marekvasko/RaspberryPiAICameraBaslerCapture/commit/39a7d0dee777d5e849e24f46cc4882e6ab6346b6",
+    "https://raw.githubusercontent.com/marekvasko/RaspberryPiAICameraBaslerCapture/39a7d0dee777d5e849e24f46cc4882e6ab6346b6/README.md",
+    "https://raw.githubusercontent.com/marekvasko/RaspberryPiAICameraBaslerCapture/39a7d0dee777d5e849e24f46cc4882e6ab6346b6/docs/SETUP.md",
+    "https://www.dfrobot.com.cn/goods-4053.html",
+    "https://www.raspberrypi.com/terms-and-conditions/"
+  ],
+  "risk": "遮挡和安装角度会影响手部检测，不能作为设备安全联锁。启用上传前应取得被摄者同意并限制归档访问。",
+  "gap": "采集速度来自社区作者的测试，未独立复测。其他工业相机和不同内存配置需另行验证。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/raspberrypi/documentation/691dd2728542b8fe9942d92e195616a04547ee27/documentation/asciidoc/accessories/camera/images/ai-camera.jpg",
+  "imageCredit": "Raspberry Pi 官方文档《AI Camera》配图 ai-camera.jpg（691dd27），CC BY-SA 4.0，按版面缩放并转为 WebP，改编图沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/raspberrypi/documentation/691dd2728542b8fe9942d92e195616a04547ee27/LICENSE.md",
+  "features": [
+    "在 IMX500 上区分人脸、左手和右手，由手部检测结果触发采集",
+    "按固定帧数记录，或在手离开后自动结束",
+    "按次保存触发画面、逐帧时间和检测框，便于复核误触发"
+  ],
+  "specs": [
+    {
+      "label": "大陆货号",
+      "value": "SEN0651"
+    },
+    {
+      "label": "图像传感器",
+      "value": "Sony IMX500，1230 万像素"
+    },
+    {
+      "label": "全分辨率模式",
+      "value": "4056 × 3040，10 帧/秒"
+    },
+    {
+      "label": "合并像素模式",
+      "value": "2028 × 1520，30 帧/秒"
+    },
+    {
+      "label": "模块尺寸",
+      "value": "25 × 24 × 11.9 毫米"
+    },
+    {
+      "label": "社区实测主机",
+      "value": "Raspberry Pi 5，8 GB"
+    }
+  ],
+  "story": {
+    "brandLine": "树莓派 · 工作台视觉",
+    "opening": "记录一次装配动作，往往得从一段很长的录像里找出手伸进画面的几秒钟。如果让工作台先看见手，再通知另一台相机开始记录呢？",
+    "chapters": [
+      {
+        "kicker": "01｜分工",
+        "title": "一台看手，一台记细节",
+        "body": "12 月 4 日，社区开发者 marekvasko 公开了一套用两台相机记录手部操作的程序。树莓派 AI Camera 原本就能在传感器里运行神经网络，这次作者把训练好的检测模型和控制另一台相机的程序放在一起，接通了从发现手到保存一组画面的流程。以记录工作台上的装配动作为例，等零件送来时，第一台设备持续观察桌面。手进入视野并满足触发条件后，树莓派才让接在另一条线上的工业相机采集细节。回看的人可以按次打开记录，少翻许多空桌面的画面。",
+        "facts": [
+          {
+            "label": "社区作者",
+            "value": "marekvasko"
+          },
+          {
+            "label": "采集设备",
+            "value": "Basler dart daA2448-70uc"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜判断",
+        "title": "路过的手要不要算一次",
+        "body": "作者把能区分人脸、左手和右手的 YOLO11n 模型放进索尼 IMX500，实测每秒约做七八次推理。树莓派拿到检测框后，还要看手在画面中占多大面积、模型有多大把握，以及连续多少次看到了手。比如工位旁有人路过，远处的手只占很小一块，提高最小面积门槛就能过滤一部分干扰。代价是手刚从边缘伸进来时也可能被忽略。调试时可以先看网页预览里的框，再用实际动作试出合适的起点。这一版还不能判断每根手指的位置。",
+        "facts": [
+          {
+            "label": "模型",
+            "value": "YOLO11n"
+          },
+          {
+            "label": "推理速度",
+            "value": "约 7.5 次/秒"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜记录",
+        "title": "短动作和长动作分开设",
+        "body": "每次取件只想留下相同数量的画面，可以选固定帧数。要观察一段时长不定的操作，则可以让程序持续记录，直到接连几次检测都没再看到手。两种方式都能限制单次时长，也能在结束后留出一段冷却时间，避免刚停下来又生成一组记录。每组文件里除了工业相机的画面，还能查到触发时的图像、各帧时间和检测结果。遇到一段记录开头缺了几步，可以对照这些信息检查触发时机。若要把文件传到自建服务器，还需先安排好访问权限和保留期限。",
+        "facts": [
+          {
+            "label": "停止条件",
+            "value": "固定帧数或手部离场"
+          },
+          {
+            "label": "归档方式",
+            "value": "本地分组，可续传至自建服务器"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜搭建",
+        "title": "565 元买到的是哪一部分",
+        "body": "英国品牌树莓派给这块视觉模块标价 70 美元。12 月 31 日核对大陆 DFRobot 创客商城，货号 SEN0651 有现货，售价 565 元。预算还要另算主机、工业相机、存储和供电。作者实测用的是 8 GB 树莓派 5，运行 64 位树莓派系统，视觉模块接相机接口，工业相机走 USB 3。两台设备要朝向同一区域并保持正立。安装传感器固件后，把随项目提供的模型包放到主机，再启动设备端容器。购买前应向各销售方分别确认硬件保修，社区程序的安装和调参要自行处理。",
+        "facts": [
+          {
+            "label": "系统",
+            "value": "Raspberry Pi OS 13 64 位"
+          },
+          {
+            "label": "大陆单件价",
+            "value": "565 元"
+          }
+        ]
+      }
+    ]
+  }
+}
