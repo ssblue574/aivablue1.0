@@ -1,15 +1,8 @@
 {
-  "at": "2026-12-31T18:08:50.105+08:00",
-  "accepted": 1,
-  "cards": 0,
-  "articles": 1,
+  "at": "2026-12-31T18:10:06.662+08:00",
+  "accepted": 0,
   "rejected": 3,
   "skipped": 0,
-  "acceptedIds": [
-    "flash-turn-signal-review-queue-20261231"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -65,16 +58,25 @@
       "reason": "intel-linux75-strix-20261227 A 来源只有 1 条可读（需 2 条）；不合格：https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks → blocked（来源访问受限）；https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-300-series/amd-ryzen-ai-max-plus-pro-395.html → timeout（The operation was aborted）"
     },
     {
+      "file": "2026-12-31-flash-spyrm-ferry-source-check-20261231.json",
+      "id": "flash-spyrm-ferry-source-check-20261231",
+      "candidateSha256": "86ad80c8fb228a0c44fe1ed63b252eafff6f98261538b7c6dd27ea4234d0bf68",
+      "retryAt": 1798713591681,
+      "reason": "flash-spyrm-ferry-source-check-20261231 api.github.com DNS 指向非公网地址，已停止访问，待后续完整复核"
+    },
+    {
+      "file": "2026-12-31-flash-tap-postcard-family-plan-20261231.json",
+      "id": "flash-tap-postcard-family-plan-20261231",
+      "candidateSha256": "3fd07267bcf4bc5f2b6afc619158bfb3907450965b0bd206363a43396d16898e",
+      "retryAt": 1798713592270,
+      "reason": "flash-tap-postcard-family-plan-20261231 api.github.com DNS 指向非公网地址，已停止访问，待后续完整复核"
+    },
+    {
       "file": "2026-12-31-intel-seatrium-amigo-process-barges-20261229.json",
       "id": "intel-seatrium-amigo-process-barges-20261229",
       "candidateSha256": "e6024b7b113663abe87f7d6accc93c12dcae949375d31134a31b1c5a1f9566f2",
       "retryAt": 1798713516183,
       "reason": "intel-seatrium-amigo-process-barges-20261229 A 来源只有 1 条可读（需 2 条）；不合格：https://investors.seatrium.com/news.html/id/2640181 → http-error（未返回 HTTP 200）；https://www.reuters.com/markets/asia/singapores-seatrium-bags-over-23-billion-contract-mexico-lng-project-2026-12-29/ → http-error（未返回 HTTP 200）；https://www.offshore-energy.biz/2026/12/29/seatrium-awarded-dollar231-billion-epcic-contract-for-mexican-lng-project → blocked（来源访问受限）"
     }
-  ],
-  "totals": {
-    "cards": 420,
-    "articles": 662,
-    "classics": 354
-  }
+  ]
 }
