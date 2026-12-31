@@ -1,0 +1,29 @@
+{
+  "id": "flash-spyrm-ferry-source-check-20261231",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-31",
+  "sourceUrl": "https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0",
+  "eventSourceUrl": "https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0",
+  "verifiedSources": [
+    "https://github.com/SpyrmLab/spyrm/releases/tag/v0.29.0",
+    "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/README.md",
+    "https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-offline.html",
+    "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/examples/README.md",
+    "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/THIRD_PARTY.md",
+    "https://github.com/SpyrmLab/spyrm/releases/download/v0.29.0/spyrm-source.zip"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/docs/media/ferry.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/SpyrmLab/spyrm/a33e07ebb9ae2e02f00a617d58cdd8dbe688033f/LICENSE",
+  "imageCredit": "Spyrm 项目自制的虚构渡轮班次检索演示画面。Copyright (c) 2026 Spyrm contributors，Copyright (c) 2026 Local training lab contributors，MIT License。",
+  "source": "SpyrmLab（Spyrm 项目）",
+  "eventName": "Spyrm v0.29.0 本地文档检索与分类软件公开演示",
+  "title": "能查到渡轮班次，为什么查不到票价？Spyrm 用三页 PDF 演示如何核对出处",
+  "lead": "12月31日，SpyrmLab 在 Spyrm 公开演示中给出了一份虚构的渡轮时刻表。用同一份文件先查周日备用船的出发时间，再问票价，读者可以直接看到检索结果能回答哪些问题。",
+  "content": "在本地实验室打开 Echo Library，切到“来源检索”，添加演示提供的三页 PDF。用英文询问周日备用渡轮几点出发，再点开第一条带编号的引用，界面会定位到第二页，并在原文中标出相关段落。对照星期和船只名称，可以确认发船时间为上午十点四十分。第一页也有一个时间，指的却是南码头。\\n\\n接着把问题改成一张票多少钱。检索仍可能找到提及渡轮的段落，但时刻表没有列出票价。用户可以直接打开引文检查，不能据此报出一个金额。\\n\\n这项来源检索无需下载语言模型，可在本地用 Node.js 22 或 24 运行源码版实验室。桌面安装包仍属预览版。发布页另附单文件浏览器练习，供用户用内置消息训练分类器并导出，查阅 PDF 则要进入实验室。",
+  "insight": "核查带引用的答案时，可以故意追问一个文件里没写的细节。如果系统仍返回相关段落，关键就看原文有没有给出所问的数字和适用条件。"
+}
