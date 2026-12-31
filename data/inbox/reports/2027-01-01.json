@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 13,
       "openTopics": 0,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 2,
+      "reserveGap": 8,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -100,10 +100,16 @@
     "rehearsal": {
       "passed": [],
       "failed": [],
-      "untested": []
+      "untested": [
+        "intel-mataian-bridge-north-20261231",
+        "intel-vanki-wind-sixth-20261231"
+      ]
     },
     "checkedAt": null,
-    "eligibleIds": [],
+    "eligibleIds": [
+      "intel-mataian-bridge-north-20261231",
+      "intel-vanki-wind-sixth-20261231"
+    ],
     "skipped": [],
     "stalledIds": [
       "classic-harrison-siebe-brine-1857",
