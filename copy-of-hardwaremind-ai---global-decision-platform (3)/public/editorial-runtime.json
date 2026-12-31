@@ -1,6 +1,184 @@
 {
   "cards": [
     {
+      "id": "classic-manhattan-bridge-torsion-19091231",
+      "name": "地铁从一侧开过，曼哈顿大桥为什么会拧起来？",
+      "gist": "列车靠桥边跑，桥面两侧就可能一高一低。纽约的工程师在车道下加了钢撑，又用两套仪器核对它的效果。",
+      "source": "纽约市地标保护委员会、美国土木工程师学会、《道路与桥梁》、曼哈顿大桥实测研究团队",
+      "sourceUrl": "https://s-media.nyc.gov/agencies/lpc/lp/0899.pdf",
+      "occurredAt": "1909-12-31",
+      "image": "/images/cards/classic-manhattan-bridge-torsion-19091231.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "桥梁工程",
+      "state": null,
+      "risk": "轨道偏离桥面中心，列车单侧通行引起的扭转会让部分构件反复受力。",
+      "gap": "日期是大桥正式通车日。地铁过桥的实拍照片拍于2015年。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Manhattan_Bridge_D_train_vc.jpg",
+      "imageCredit": "jqpubliq 摄，D Train on Manhattan Bridge，2015年4月23日，Flickr / Wikimedia Commons，CC BY-SA 2.0，转码沿用相同许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_D_train_vc.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · 纽约东河 · 1909年12月31日",
+        "opening": "想象两列同样重的地铁列车，分别从一座桥的两边迎面开来。要是其中一列晚了几分钟，桥上明明轻了，某些钢构件反倒更吃力。这是怎么回事？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先看铁轨铺在哪儿",
+            "body": "1909年12月31日，曼哈顿大桥正式通车。它是纽约跨越东河的第三座悬索桥，两座主塔之间相隔约448米。今天坐地铁从布鲁克林过河，往车窗外看就能发现，列车贴着桥的外侧走，两组轨道中间还隔着一层公路。",
+            "facts": [
+              {
+                "label": "通车日",
+                "value": "1909年12月31日"
+              },
+              {
+                "label": "主跨",
+                "value": "1470英尺，约448米"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "同样一列车，离中线越远越费劲",
+            "body": "把桥面横着切一刀，列车落在断面的边缘。它的重量既把桥面往下压，又绕着桥的纵轴产生扭矩。两边同时来车，方向相反的扭矩能抵消一部分。只有一侧过车时，两边的高差就会变大。工程师很早就在桥上发现了疲劳裂纹。",
+            "facts": [
+              {
+                "label": "载荷位置",
+                "value": "桥面外侧"
+              },
+              {
+                "label": "反复受力的痕迹",
+                "value": "疲劳裂纹"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "不挪轨道，改桥底",
+            "body": "上世纪八十年代，纽约市开始了一项持续多年的整修。施工队在车道下方加设横向钢撑，还补强了桁架里的斜杆。把原来分散的杆件连起来，桥面下方就形成了像管子一样抵抗扭转的结构。地铁依然靠边走，承受扭转的钢构件却多了。",
+            "facts": [
+              {
+                "label": "新增构件",
+                "value": "车道下方的钢撑"
+              },
+              {
+                "label": "补强位置",
+                "value": "桁架斜杆"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "量一量两边差多少",
+            "body": "要看加固有没有用，只量桥中央往下沉了多少还不够。研究人员在主跨中间记录两侧路面的高度随时间怎样变化，又用干涉雷达和卫星定位两种方法观测。把同一时刻两边的数值相减，就能从日常车流引起的起伏里辨出桥面扭动的幅度。",
+            "facts": [
+              {
+                "label": "观测位置",
+                "value": "主跨跨中两侧"
+              },
+              {
+                "label": "测量手段",
+                "value": "干涉雷达与GPS"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
+    {
+      "id": "classic-menlo-park-parallel-lamps-18791231",
+      "name": "爱迪生跨年夜点亮一条街，怎样让每户人家各关各的灯？",
+      "gist": "1879年的门洛帕克，车间里一台发电机带着实验室、民宅和路灯。能单独熄掉其中一盏，是这套照明系统的关键。",
+      "source": "罗格斯大学爱迪生档案、亨利·福特博物馆、史密森尼美国国家历史博物馆",
+      "sourceUrl": "https://edison.rutgers.edu/life-of-edison/biographical-essays/lighting/demonstrating-the-new-light",
+      "occurredAt": "1879-12-31",
+      "image": "/images/cards/classic-menlo-park-parallel-lamps-18791231.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "电气照明",
+      "state": null,
+      "risk": "炭丝接触空气容易燃烧，灯泡需要抽气，早期纸质灯丝的耐用性仍有限。",
+      "gap": "日期对应新年前夜的公开演示，早于这场演示的灯丝实验另有记录。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3624&max_w=800",
+      "imageCredit": "史密森尼美国国家历史博物馆，Edison “New Year’s Eve” Lamp，EM.181797，通用电气公司捐赠，Smithsonian Open Access，CC0。",
+      "imageLicenseUrl": "https://www.si.edu/object/edison-new-years-eve-lamp%3Anmah_704361",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · 新泽西州门洛帕克 · 1879年12月31日",
+        "opening": "睡前伸手关掉卧室的灯，街上的路灯自然还亮着。假如卧室、路边和隔壁的车间共用一台发电机，这个理所当然的小动作，得在铺电线时就安排好。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从火车站一路看过去",
+            "body": "1879年12月31日晚，铁路为赶到门洛帕克看灯的人加开了列车。当时报纸把灯数得很细，实验室里二十五盏，办公室和账房八盏，通往车站的街道和附近几户人家另有二十盏。沿着导线往回找，它们都接到机加工车间里的发电机。",
+            "facts": [
+              {
+                "label": "实验室",
+                "value": "25盏灯"
+              },
+              {
+                "label": "街道及附近住宅",
+                "value": "20盏灯"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "给每盏灯留一条支路",
+            "body": "要是把一串灯首尾接起来，中间断开一处，整串就没了电流。爱迪生采用并联接法，每盏灯各走一条支路。一户人家断开自己的开关，电流还能沿其他支路通过。今天家里几间屋子的灯能分头开关，靠的也是这个道理。",
+            "facts": [
+              {
+                "label": "接线方式",
+                "value": "并联"
+              },
+              {
+                "label": "开关作用",
+                "value": "单独切断一条支路"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "灯丝还牵着一笔铜线账",
+            "body": "灯接得越多，干线承担的电流就越大。爱迪生希望把单灯电阻做到约一百欧姆，在相同电压下把每盏灯需要的电流降下来，省下铺线的铜材。早期试过的铂丝价格高，电阻又偏低。换成炭丝，首先得把玻璃泡里的空气抽走，免得灯丝烧掉。",
+            "facts": [
+              {
+                "label": "目标电阻",
+                "value": "每盏约100欧姆"
+              },
+              {
+                "label": "灯泡内部",
+                "value": "抽气保护炭丝"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "那晚发光的是纸",
+            "body": "亨利·福特博物馆保存着当晚用过的一盏灯，里面的灯丝呈马蹄形。罗格斯大学的档案说明，演示用的材料是经过炭化的布里斯托尔纸板。为让灯丝更结实、更耐用，团队又试了多种长纤维材料，后来才为商品灯选中了竹子。",
+            "facts": [
+              {
+                "label": "演示灯丝",
+                "value": "炭化纸板"
+              },
+              {
+                "label": "后续商品灯",
+                "value": "采用竹纤维"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
+    {
       "id": "waveshare-esp32-s3-touch-lcd-43c-33799-cn",
       "name": "微雪 ESP32-S3-Touch-LCD-4.3C",
       "gist": "NicooRama 的 consus-esp32 把唤醒前的环境音量用作参照，配合人声检测自动结束录音，再把问题交给自建服务。国内无壳版标价 211.09 元，原项目按西班牙语转写。",
@@ -69723,6 +69901,184 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-manhattan-bridge-torsion-19091231",
+      "name": "地铁从一侧开过，曼哈顿大桥为什么会拧起来？",
+      "gist": "列车靠桥边跑，桥面两侧就可能一高一低。纽约的工程师在车道下加了钢撑，又用两套仪器核对它的效果。",
+      "source": "纽约市地标保护委员会、美国土木工程师学会、《道路与桥梁》、曼哈顿大桥实测研究团队",
+      "sourceUrl": "https://s-media.nyc.gov/agencies/lpc/lp/0899.pdf",
+      "occurredAt": "1909-12-31",
+      "image": "/images/cards/classic-manhattan-bridge-torsion-19091231.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "桥梁工程",
+      "state": null,
+      "risk": "轨道偏离桥面中心，列车单侧通行引起的扭转会让部分构件反复受力。",
+      "gap": "日期是大桥正式通车日。地铁过桥的实拍照片拍于2015年。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Manhattan_Bridge_D_train_vc.jpg",
+      "imageCredit": "jqpubliq 摄，D Train on Manhattan Bridge，2015年4月23日，Flickr / Wikimedia Commons，CC BY-SA 2.0，转码沿用相同许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_D_train_vc.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · 纽约东河 · 1909年12月31日",
+        "opening": "想象两列同样重的地铁列车，分别从一座桥的两边迎面开来。要是其中一列晚了几分钟，桥上明明轻了，某些钢构件反倒更吃力。这是怎么回事？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先看铁轨铺在哪儿",
+            "body": "1909年12月31日，曼哈顿大桥正式通车。它是纽约跨越东河的第三座悬索桥，两座主塔之间相隔约448米。今天坐地铁从布鲁克林过河，往车窗外看就能发现，列车贴着桥的外侧走，两组轨道中间还隔着一层公路。",
+            "facts": [
+              {
+                "label": "通车日",
+                "value": "1909年12月31日"
+              },
+              {
+                "label": "主跨",
+                "value": "1470英尺，约448米"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "同样一列车，离中线越远越费劲",
+            "body": "把桥面横着切一刀，列车落在断面的边缘。它的重量既把桥面往下压，又绕着桥的纵轴产生扭矩。两边同时来车，方向相反的扭矩能抵消一部分。只有一侧过车时，两边的高差就会变大。工程师很早就在桥上发现了疲劳裂纹。",
+            "facts": [
+              {
+                "label": "载荷位置",
+                "value": "桥面外侧"
+              },
+              {
+                "label": "反复受力的痕迹",
+                "value": "疲劳裂纹"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "不挪轨道，改桥底",
+            "body": "上世纪八十年代，纽约市开始了一项持续多年的整修。施工队在车道下方加设横向钢撑，还补强了桁架里的斜杆。把原来分散的杆件连起来，桥面下方就形成了像管子一样抵抗扭转的结构。地铁依然靠边走，承受扭转的钢构件却多了。",
+            "facts": [
+              {
+                "label": "新增构件",
+                "value": "车道下方的钢撑"
+              },
+              {
+                "label": "补强位置",
+                "value": "桁架斜杆"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "量一量两边差多少",
+            "body": "要看加固有没有用，只量桥中央往下沉了多少还不够。研究人员在主跨中间记录两侧路面的高度随时间怎样变化，又用干涉雷达和卫星定位两种方法观测。把同一时刻两边的数值相减，就能从日常车流引起的起伏里辨出桥面扭动的幅度。",
+            "facts": [
+              {
+                "label": "观测位置",
+                "value": "主跨跨中两侧"
+              },
+              {
+                "label": "测量手段",
+                "value": "干涉雷达与GPS"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
+    {
+      "id": "classic-menlo-park-parallel-lamps-18791231",
+      "name": "爱迪生跨年夜点亮一条街，怎样让每户人家各关各的灯？",
+      "gist": "1879年的门洛帕克，车间里一台发电机带着实验室、民宅和路灯。能单独熄掉其中一盏，是这套照明系统的关键。",
+      "source": "罗格斯大学爱迪生档案、亨利·福特博物馆、史密森尼美国国家历史博物馆",
+      "sourceUrl": "https://edison.rutgers.edu/life-of-edison/biographical-essays/lighting/demonstrating-the-new-light",
+      "occurredAt": "1879-12-31",
+      "image": "/images/cards/classic-menlo-park-parallel-lamps-18791231.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "电气照明",
+      "state": null,
+      "risk": "炭丝接触空气容易燃烧，灯泡需要抽气，早期纸质灯丝的耐用性仍有限。",
+      "gap": "日期对应新年前夜的公开演示，早于这场演示的灯丝实验另有记录。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2014-3624&max_w=800",
+      "imageCredit": "史密森尼美国国家历史博物馆，Edison “New Year’s Eve” Lamp，EM.181797，通用电气公司捐赠，Smithsonian Open Access，CC0。",
+      "imageLicenseUrl": "https://www.si.edu/object/edison-new-years-eve-lamp%3Anmah_704361",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国 · 新泽西州门洛帕克 · 1879年12月31日",
+        "opening": "睡前伸手关掉卧室的灯，街上的路灯自然还亮着。假如卧室、路边和隔壁的车间共用一台发电机，这个理所当然的小动作，得在铺电线时就安排好。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "从火车站一路看过去",
+            "body": "1879年12月31日晚，铁路为赶到门洛帕克看灯的人加开了列车。当时报纸把灯数得很细，实验室里二十五盏，办公室和账房八盏，通往车站的街道和附近几户人家另有二十盏。沿着导线往回找，它们都接到机加工车间里的发电机。",
+            "facts": [
+              {
+                "label": "实验室",
+                "value": "25盏灯"
+              },
+              {
+                "label": "街道及附近住宅",
+                "value": "20盏灯"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "给每盏灯留一条支路",
+            "body": "要是把一串灯首尾接起来，中间断开一处，整串就没了电流。爱迪生采用并联接法，每盏灯各走一条支路。一户人家断开自己的开关，电流还能沿其他支路通过。今天家里几间屋子的灯能分头开关，靠的也是这个道理。",
+            "facts": [
+              {
+                "label": "接线方式",
+                "value": "并联"
+              },
+              {
+                "label": "开关作用",
+                "value": "单独切断一条支路"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "灯丝还牵着一笔铜线账",
+            "body": "灯接得越多，干线承担的电流就越大。爱迪生希望把单灯电阻做到约一百欧姆，在相同电压下把每盏灯需要的电流降下来，省下铺线的铜材。早期试过的铂丝价格高，电阻又偏低。换成炭丝，首先得把玻璃泡里的空气抽走，免得灯丝烧掉。",
+            "facts": [
+              {
+                "label": "目标电阻",
+                "value": "每盏约100欧姆"
+              },
+              {
+                "label": "灯泡内部",
+                "value": "抽气保护炭丝"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "那晚发光的是纸",
+            "body": "亨利·福特博物馆保存着当晚用过的一盏灯，里面的灯丝呈马蹄形。罗格斯大学的档案说明，演示用的材料是经过炭化的布里斯托尔纸板。为让灯丝更结实、更耐用，团队又试了多种长纤维材料，后来才为商品灯选中了竹子。",
+            "facts": [
+              {
+                "label": "演示灯丝",
+                "value": "炭化纸板"
+              },
+              {
+                "label": "后续商品灯",
+                "value": "采用竹纤维"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2026-12-31"
+    },
     {
       "id": "classic-greenwich-ball-1833",
       "name": "格林尼治屋顶的红球，为什么升到一半要停三分钟？",
