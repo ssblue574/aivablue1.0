@@ -1,6 +1,175 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-s3-touch-lcd-43-25948-cn",
+      "name": "微雪 ESP32-S3-Touch-LCD-4.3",
+      "gist": "社区项目 ReefPing 为微雪 4.3 英寸触控板提供水族监测固件。它读取 Neptune Apex 的探头和开关数据，按各自的正常范围在本地报警。大陆触控版售价 179.78 元，需另配控制器。",
+      "source": "ReefPing 社区项目与微雪电子",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3.htm",
+      "occurredAt": "2026-12-21",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.net/help_center/about_us.htm",
+      "model": "ESP32-S3-Touch-LCD-4.3",
+      "features": [
+        "为每个开关分别定义正常的开闭状态，在本地识别偏离",
+        "用探头读数和设定范围判断异常，显示支持项目的全天变化",
+        "将已有换水程序设为维护入口，运行期间全屏提醒"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-touch-lcd-43-25948-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 179.78,
+        "currency": "CNY",
+        "type": "微雪大陆商城带触控版本单件在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "水族监测触控开发板",
+      "state": "在售",
+      "risk": "面板只作辅助提醒。配置网页使用明文 HTTP，设备未加密保存网络及控制器口令，应限于可信局域网使用。",
+      "gap": "作者只在一台实体 Apex 上试用过，未验证 COR 水泵和 Trident NP。社区固件兼容性与售后需分别核实。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3/a15f116bd50d2ddd22d30c256780596679fcf788/assets/Product-1.webp",
+      "imageCredit": "Copyright 2026 Waveshare，ESP32-S3-Touch-LCD-4.3 原厂说明页 Product-1.webp，Apache License 2.0，缩放转码作封面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3/a15f116bd50d2ddd22d30c256780596679fcf788/LICENSE",
+      "story": {
+        "brandLine": "微雪 · 鱼缸监测",
+        "opening": "同样是开关闭合，放在底滤缸里可能表示水位正常，放在地板上却可能意味着漏水。想让家人看一眼屏幕就知道该不该去检查，得先告诉屏幕每个开关平时是什么状态。",
+        "chapters": [
+          {
+            "kicker": "01｜读数",
+            "title": "让屏幕认得每个开关",
+            "body": "12 月 21 日，社区开发者 SteveW25561 公开了 ReefPing 水族面板固件。给微雪的 4.3 英寸触控板装上它，就能通过家里的网络读取 Neptune Apex 水族控制器接到的信号。以底滤缸和地板上的两只开关为例，先在设置页给它们分别取名，再按实际接线把一只设为常闭，另一只设为常开。面板每十秒刷新一次数据，发现某只开关偏离自己的正常状态，就把异常标出来。名字和判断规则留在面板上，原来控制器里的程序和设备名称都可以保留。",
+            "facts": [
+              {
+                "label": "社区项目",
+                "value": "ReefPing"
+              },
+              {
+                "label": "刷新间隔",
+                "value": "10 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜提醒",
+            "title": "从一条警告回看一天的变化",
+            "body": "如果水温越界，先看看读数是刚刚跳了一下，还是已经连续几小时向上走。对提供历史记录的测量项目，面板能在仪表旁画出过去二十四小时的走势。探头的警告范围可以沿用控制器里的设置，也可以在面板网页上单独填写。屏幕拿实时数值自行比较，无法直接读出 Apex 发过哪些报警。想在经过鱼缸时听见提示，4.3 英寸版本还要接一个无源蜂鸣器。人不在家时，仍要靠原有的远程通知和保护程序。",
+            "facts": [
+              {
+                "label": "趋势时长",
+                "value": "24 小时"
+              },
+              {
+                "label": "声音提示",
+                "value": "需另接无源蜂鸣器"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜换水",
+            "title": "给维护操作留一个醒目的提醒",
+            "body": "给鱼缸换水前，如果已经在 Apex 上安排好一套操作，可以把相应的喂食模式或虚拟插座指定为维护入口。启动之后，屏幕会用整页提示告诉人们维护还在进行，收拾水管时也容易看见。选择入口时，程序还会查看能读到的插座规则，尽量避开那些会被其他条件自动开启的插座。作者提醒，这个检查覆盖不了所有编程方式。第一次使用前要核对每个名称对应的实际设备，换水结束后也要亲自确认水泵等设备恢复工作。",
+            "facts": [
+              {
+                "label": "可选入口",
+                "value": "喂食模式或虚拟插座"
+              },
+              {
+                "label": "运行提示",
+                "value": "全屏维护提醒"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜安装",
+            "title": "4.3 英寸板要找标着 7in 的文件",
+            "body": "1 月 1 日核对微雪中国商城，货号 25948 的带触控版在售，单价 179.78 元。国际商城同货号要选带触控的选项。这个价格只包含开发板，水族控制器和探头需另备，购买前应分别向销售方确认保修范围。首批 RC61 文件已撤下，可按作者实机运行过的 RC72 安装说明操作。4.3 英寸和 7 英寸两款老款宽屏分辨率相同，共用标着 7in 的固件和启动文件。标着 7b 的文件供另一款主控使用。首次开机要接入与控制器相通的 2.4 GHz 网络。社区作者只用一台实体控制器测试过，动手前还得核对自家模块。",
+            "facts": [
+              {
+                "label": "大陆货号",
+                "value": "25948"
+              },
+              {
+                "label": "固件文件",
+                "value": "Reefping-7in-RC72.bin"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "25948"
+        },
+        {
+          "label": "版本",
+          "value": "带触控版本"
+        },
+        {
+          "label": "显示屏",
+          "value": "4.3 英寸，800 × 480"
+        },
+        {
+          "label": "触控",
+          "value": "五点电容触控"
+        },
+        {
+          "label": "闪存",
+          "value": "16 MB"
+        },
+        {
+          "label": "PSRAM",
+          "value": "8 MB"
+        },
+        {
+          "label": "无线连接",
+          "value": "2.4 GHz Wi-Fi、蓝牙 LE 5"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "触控板每十秒读取 Apex 探头数值和开关状态，将水位、漏水等输入分别与用户设定的正常状态比较，判断异常后在缸旁显示警告，避免把常闭开关误当成故障。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/SteveW25561/reefping/v0.9.15-rc72/README.md",
+      "chinaPrice": {
+        "value": 179.78,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "checkedOn": "2027-01-01"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城（25948 带触控版，正常在售可下单）",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3.htm",
+          "market": "中国大陆"
+        },
+        {
+          "name": "微雪国际商城（25948，选 With Touch Function，可加入购物车）",
+          "url": "https://www.waveshare.com/esp32-s3-touch-lcd-4.3.htm",
+          "market": "国际"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-4.3.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3/",
+        "https://www.waveshare.net/help_center/about_us.htm",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-4.3/a15f116bd50d2ddd22d30c256780596679fcf788/README.md",
+        "https://github.com/SteveW25561/reefping/releases/tag/v0.9.15-rc61",
+        "https://raw.githubusercontent.com/SteveW25561/reefping/v0.9.15-rc61/README.md",
+        "https://github.com/SteveW25561/reefping/releases/tag/v0.9.15-rc72",
+        "https://raw.githubusercontent.com/SteveW25561/reefping/v0.9.15-rc72/README.md",
+        "https://raw.githubusercontent.com/SteveW25561/reefping/v0.9.15-rc72/docs/flashing.md",
+        "https://raw.githubusercontent.com/SteveW25561/reefping/v0.9.15-rc72/docs/wiring.md",
+        "https://raw.githubusercontent.com/SteveW25561/reefping/v0.9.15-rc72/bom/BOM.md",
+        "https://www.waveshare.com/esp32-s3-touch-lcd-4.3.htm"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "classic-afsluitdijk-vlieter-19320528",
       "name": "荷兰人堵住最后一道海口，为什么还要给大坝装泵",
       "gist": "32公里长的拦海大坝把潮水隔在外面，也让湖水出海和鱼群洄游有了新的难题。",
