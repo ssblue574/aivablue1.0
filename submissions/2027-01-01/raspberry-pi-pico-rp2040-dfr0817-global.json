@@ -1,0 +1,165 @@
+{
+  "id": "raspberry-pi-pico-rp2040-dfr0817-global",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "全球",
+  "state": "在售",
+  "name": "树莓派 Raspberry Pi Pico（RP2040，DFR0817）",
+  "title": "院里有动静，树莓派 Pico 先核对地面振动再提醒",
+  "gist": "社区项目 Vigil 把红外、雷达和振动信号交给初代 Pico 在现场判断，再把事件传回室内。大陆无排针单板现价 36.90 元，传感器、无线模块和接收端需另配。",
+  "brand": "Raspberry Pi",
+  "brandCountry": "GB",
+  "brandOriginUrl": "https://www.raspberrypi.com/terms-and-conditions/",
+  "model": "Raspberry Pi Pico",
+  "category": "户外传感控制板",
+  "price": {
+    "value": 4,
+    "currency": "USD",
+    "type": "原厂初代 Pico 单板首发标价"
+  },
+  "source": "Raspberry Pi、Manu Sharma 的 Vigil 项目与 DFRobot 创客商城",
+  "sourceUrl": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
+  "priceSourceUrl": "https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/",
+  "occurredAt": "2026-12-22",
+  "occurredAtBasis": "北京时间 2026 年 12 月 22 日，Manu Sharma 在 Vigil 首次提交 9a5c21d 中同时公开初代 Pico 节点程序、树莓派 4B 接收程序、原型照片和现场测试记录。后续提交 705dd31 补充文档和电路资料，本文据此版核对两端程序。日期对应社区应用公开交付，初代 Pico 此前已上市。",
+  "smartFeature": "初代 Raspberry Pi Pico 在本地比对被动红外、微波雷达与压电振动读数，按阈值判断是否发出有人活动的提示，减少单路移动信号引起的打扰。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/ClusterClassifier/Vigil/705dd319ce223da3d7399342f5e077f15bc59c8a/README.md",
+  "chinaPrice": {
+    "value": 36.9,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-3004.html",
+    "checkedOn": "2027-01-01"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城（DFR0817 初代无排针版，现货）",
+      "url": "https://www.dfrobot.com.cn/goods-3004.html",
+      "market": "中国大陆"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.raspberrypi.com/products/raspberry-pi-pico/",
+    "https://www.raspberrypi.com/news/raspberry-pi-silicon-pico-now-on-sale/",
+    "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+    "https://www.raspberrypi.com/terms-and-conditions/",
+    "https://www.dfrobot.com.cn/goods-3004.html",
+    "https://github.com/ClusterClassifier/Vigil/commit/9a5c21d94198fbd00f8e87aa5d8e7c3b774dcace",
+    "https://raw.githubusercontent.com/ClusterClassifier/Vigil/705dd319ce223da3d7399342f5e077f15bc59c8a/README.md",
+    "https://raw.githubusercontent.com/ClusterClassifier/Vigil/705dd319ce223da3d7399342f5e077f15bc59c8a/docs/results.md",
+    "https://raw.githubusercontent.com/ClusterClassifier/Vigil/705dd319ce223da3d7399342f5e077f15bc59c8a/docs/methodology.md",
+    "https://raw.githubusercontent.com/ClusterClassifier/Vigil/705dd319ce223da3d7399342f5e077f15bc59c8a/node/main.py",
+    "https://raw.githubusercontent.com/ClusterClassifier/Vigil/705dd319ce223da3d7399342f5e077f15bc59c8a/controller/main.py",
+    "https://raw.githubusercontent.com/ClusterClassifier/Vigil/705dd319ce223da3d7399342f5e077f15bc59c8a/docs/future_work.md",
+    "https://prtimes.com/main/html/rd/p/000000020.000064534.html"
+  ],
+  "risk": "原型使用 435 MHz 无线模块，国内使用前需核实当地可用频段和设备要求。事件标签仅供人工复核，不宜承担安全保障。",
+  "gap": "测试来自项目作者，缺少跨场地的误报率和漏报率数据。社区程序与单板售后分开。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prtimes.com/i/64534/20/resize/d64534-20-612054-1.jpg",
+  "imageCredit": "株式会社スイッチサイエンス（Switch Science）供图，Raspberry Pi Pico（RPI-PICO），来源 PR TIMES，依使用规约第 3 条仅用于新闻报道。",
+  "imageLicenseUrl": "https://prtimes.com/main/html/kiyaku",
+  "features": [
+    "结合移动和振动信号，在板端判断是否提醒",
+    "接收远端开关指令，停用时切断传感器供电",
+    "通过外接 LoRa 模块传回事件，由网关显示并记录时间"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "DFR0817"
+    },
+    {
+      "label": "版本",
+      "value": "初代 Pico，无预焊排针，无板载无线连接"
+    },
+    {
+      "label": "主控",
+      "value": "RP2040，双核 Arm Cortex-M0+"
+    },
+    {
+      "label": "主频",
+      "value": "最高 133 MHz"
+    },
+    {
+      "label": "静态内存",
+      "value": "264 KB"
+    },
+    {
+      "label": "板载闪存",
+      "value": "2 MB"
+    },
+    {
+      "label": "通用引脚",
+      "value": "26 个，其中 3 个支持模拟输入"
+    }
+  ],
+  "story": {
+    "brandLine": "树莓派 · 户外感知",
+    "opening": "一阵风吹过院里的灌木，移动探头有了反应，屋里的人要不要出去看看？Vigil 给初代 Pico 加了一道判断，让它同时听听地面的动静。",
+    "chapters": [
+      {
+        "kicker": "01｜判断",
+        "title": "移动信号还要有振动相伴",
+        "body": "2026 年 12 月 22 日，社区开发者 Manu Sharma 公开了 Vigil 的两端程序。装在院里的初代树莓派 Pico 接收三路信号。被动红外探头对视野内的热量变化作出反应，微波雷达感知移动，压电元件把地面振动变成电信号。程序先算出振动读数偏离基准值多少。在普通振动范围内，红外和雷达只要有一路报告移动，同时振动超过设定门槛，才会发出疑似有人活动的提示。这样一来，只有枝叶晃动触发移动探头时，屋里就能少收到一次提醒。",
+        "facts": [
+          {
+            "label": "现场主板",
+            "value": "初代 Raspberry Pi Pico"
+          },
+          {
+            "label": "判断方式",
+            "value": "移动信号与振动阈值联合判断"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜接收",
+        "title": "屋里留下一份带时间的记录",
+        "body": "Pico 在现场完成判断，借外接的 LoRa 无线模块发回事件名称。屋里另有一台树莓派 4B，配有接收模块、开关和一块小屏幕。用开关就能让室外节点开始或暂停感知。暂停期间，节点关掉传感器供电，让无线模块休眠约 1.8 秒，再用约 0.2 秒监听指令。重新开启时需要等它醒来，传感器也需要时间稳定。接收端会把事件显示在屏幕上，并将接收时间和事件名称写进 CSV 文件。即使当时没看屏幕，回来也能查到哪一刻有动静。",
+        "facts": [
+          {
+            "label": "接收端",
+            "value": "Raspberry Pi 4B"
+          },
+          {
+            "label": "记录格式",
+            "value": "带时间的 CSV 文件"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜实测",
+        "title": "能看到事件，无法确认来者身份",
+        "body": "作者在户外试验中记录到，灌木和木质遮挡物挡住红外探头视线时，微波雷达仍能感知移动。接收端还做了连续 24 小时的写入测试，作者报告期间记录文件没有损坏。这两项结果分别说明了原型在特定条件下的感知和记录能力，无法据此推算自家庭院的误报率。地面材质和安装位置会影响振动读数，强振动还会进入另一套分类规则。屏幕上的文字只能提示何时值得检查，无法辨认具体的人。作者将机器学习分类列入后续计划，当前程序用的是固定规则。",
+        "facts": [
+          {
+            "label": "测试来源",
+            "value": "Manu Sharma 的原型实测"
+          },
+          {
+            "label": "连续写入测试",
+            "value": "24 小时"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "36.90 元买到的是哪块板",
+        "body": "树莓派给初代 Pico 的首发标价为 4 美元。2027 年 1 月 1 日，DFRobot 创客商城货号 DFR0817 显示有货，单板售价 36.90 元。这款板采用 RP2040，没有预焊排针，也没有板载无线连接。搭建原型还要另备传感器、两端的无线模块、供电设备、树莓派 4B 和显示屏。Pico 端要安装 MicroPython 和无线通信库，接收端运行 Python 3，需启用 SPI 和 I²C 接口。购买前还应核实当地无线使用条件。单板售后向销售渠道确认，程序兼容问题需另查社区项目说明。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "DFR0817"
+          },
+          {
+            "label": "大陆单板现价",
+            "value": "36.90 元"
+          }
+        ]
+      }
+    ]
+  }
+}
