@@ -6,8 +6,8 @@
       "passed": 0
     },
     "intel": {
-      "eligible": 7,
-      "passed": 5
+      "eligible": 9,
+      "passed": 6
     },
     "startup": {
       "eligible": 0,
@@ -36,9 +36,11 @@
     "classic-cape-brett-optic-19100221": "a76e53a6d49b925d1fd6a8fd94bb2ecaf7feaaff5072c21722bdbc9f7f418e3b",
     "intel-guangzhou-metro-through-20261230": "958f50f8594070a96905f56a30ccea1d9a1c4d18f0d069da7bf3241cee548fa9",
     "classic-cavenagh-tide-clearance-1869": "e48b1bd55411afd42d832ca4a7b63b3e8e73194f9ab04551662fdb98d2228963",
-    "intel-tesla-shanghai-million-20261230": "76119c61e5c15793615b248c583ded7b2f467e3d6db445a78af2e982de8926f6",
+    "intel-sunpeak-safra-drill-20261230": "5c49a3aa427c5cec5cad7694e62da0b2e9a0d41afd848b4f60f88ac7da3af08a",
     "classic-fives-lille-tower-lifts-1899": "441d1a604ca227cd76be28f26cfd2256e1da734ea9bb1562508a1932485e4561",
+    "intel-tesla-shanghai-million-20261230": "76119c61e5c15793615b248c583ded7b2f467e3d6db445a78af2e982de8926f6",
     "classic-guthega-munyang-waterway-1955": "96e1b8f01a210e59e81a22b928a6e25594c8c9b5fa386319c2d7e5a1c003190e",
+    "intel-tgs-obn-latam-20261230": "40e35a43216fbd653d0d863324c150d5543b070f9fff72eb4f64050c36a9ca65",
     "classic-laochanggou-centering-1966": "a19933e04b48da30bc1b39a37432cdca3c7d94d6a7e1d74b1b3ee6ae17f83680",
     "classic-palermo-ramsden-circle-18010101": "ed05d07a87de4c1a270f0a6795e8446e29c5268ea2dbea436d5eb1036b326a25",
     "classic-vasa-open-ports-16280810": "1d3307480c434ebf3b3fef1e14a0028f1af7b905c8b2915b48aa5e3cb25cc983",
@@ -66,6 +68,13 @@
       "file": "2027-01-01-classic-cavenagh-tide-clearance-1869.json",
       "passed": false,
       "reason": "classic-cavenagh-tide-clearance-1869 A 来源只有 0 条可读（需 1 条）；不合格：https://www.roots.gov.sg/-/media/Roots/Files/singapore-river-walk/nhb_singpaore-river-walk_2018.pdf → http-error（未返回 HTTP 200）；https://www.straitstimes.com/singapore/whats-so-special-about-the-padang-cavenagh-bridge-anderson-bridge-and-elgin-bridge → http-error（未返回 HTTP 200）；https://www.roots.gov.sg/-/media/Roots/Images/resources/muse/issues/muse-vol-8-issue-3.pdf → http-error（未返回 HTTP 200）"
+    },
+    {
+      "id": "intel-sunpeak-safra-drill-20261230",
+      "channel": "intel",
+      "file": "2027-01-01-intel-sunpeak-safra-drill-20261230.json",
+      "passed": false,
+      "reason": "intel-sunpeak-safra-drill-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://www.globenewswire.com/news-release/2026/12/30/3428465/0/en/sun-peak-completes-drill-program-at-safra-vms-project-and-mobilizes-to-al-miyah-saudi-arabia.html → blocked（来源访问受限）；https://www.marketscreener.com/news/sun-peak-metals-corp-completes-second-phase-diamond-drill-program-at-safra-vms-project-and-mobilize-ce7959d8d08df62d → blocked（来源访问受限）"
     }
   ],
   "skipped": [],
@@ -80,9 +89,10 @@
     "classic-canonet-trapped-needle-1961",
     "classic-cape-brett-optic-19100221",
     "intel-guangzhou-metro-through-20261230",
-    "intel-tesla-shanghai-million-20261230",
     "classic-fives-lille-tower-lifts-1899",
+    "intel-tesla-shanghai-million-20261230",
     "classic-guthega-munyang-waterway-1955",
+    "intel-tgs-obn-latam-20261230",
     "classic-laochanggou-centering-1966",
     "classic-palermo-ramsden-circle-18010101",
     "classic-vasa-open-ports-16280810",
@@ -90,6 +100,6 @@
     "classic-yoho-spiral-tunnels-1909"
   ],
   "evidenceVersion": "219d6f6fb217cec2239a69b2b24d85a0c897d134e65bd8a3023ead46adcffd7e",
-  "checkedAt": "2026-12-31T01:01:49.655Z",
-  "run": "52874742709"
+  "checkedAt": "2026-12-31T03:12:26.028Z",
+  "run": "52891483299"
 }
