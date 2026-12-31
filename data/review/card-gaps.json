@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2026-12-31",
   "summary": {
-    "total": 1081,
-    "uniqueIds": 1081,
-    "withGaps": 172,
+    "total": 1082,
+    "uniqueIds": 1082,
+    "withGaps": 173,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 55,
+      "video": 56,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 79,
+      "withGaps": 61,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 56,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 344,
       "withGaps": 51,
@@ -101,17 +112,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 78,
-      "withGaps": 60,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 55,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-turn-signal-review-queue-20261231",
+      "channel": "flash",
+      "title": "七个会话里有五个需要处理，Turn Signal 公开演示如何逐项核对",
+      "missing": [
+        "video"
       ]
     },
     {

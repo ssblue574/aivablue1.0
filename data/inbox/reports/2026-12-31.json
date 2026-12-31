@@ -56,16 +56,16 @@
     "flash": {
       "label": "发布快讯",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 1,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -84,14 +84,14 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 14,
+      "rehearsed": 16,
       "verifiedReserveGap": 0
     }
   },
   "priority": [
     "startup",
-    "flash",
-    "product"
+    "product",
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -109,7 +109,9 @@
         "classic-fives-lille-tower-lifts-1899",
         "classic-guthega-munyang-waterway-1955",
         "classic-laochanggou-centering-1966",
+        "classic-overland-telegraph-relay-18720822",
         "classic-palermo-ramsden-circle-18010101",
+        "classic-roland-step-keys-1980",
         "classic-vasa-open-ports-16280810",
         "classic-whitney-wire-gin-17940314",
         "classic-yoho-spiral-tunnels-1909",
@@ -131,13 +133,11 @@
         "intel-sunpeak-safra-drill-20261230"
       ],
       "untested": [
-        "classic-overland-telegraph-relay-18720822",
-        "classic-roland-step-keys-1980",
         "intel-endeavouros-triton-live-20261230",
         "intel-xing41-flash-open-weights-20261230"
       ]
     },
-    "checkedAt": "2026-12-31T07:25:06.418Z",
+    "checkedAt": "2026-12-31T09:00:52.090Z",
     "eligibleIds": [
       "classic-afsluitdijk-vlieter-19320528",
       "classic-arrokoth-lorri-sequence-20190101",
@@ -183,7 +183,7 @@
   "publication": {
     "nextCheck": "2026-12-31T21:00:00+08:00",
     "threshold": 10,
-    "pending": 63,
+    "pending": 64,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -192,7 +192,7 @@
     },
     "targetDay": "2026-12-31"
   },
-  "uniqueAdmitted": 43,
+  "uniqueAdmitted": 44,
   "totalAdmitted": 41,
   "lines": {
     "科技": {
@@ -307,7 +307,7 @@
     "check": []
   },
   "repairSummary": {
-    "withGaps": 172,
+    "withGaps": 173,
     "core": 104,
     "applied": 30,
     "review": 163,
@@ -642,7 +642,7 @@
     }
   },
   "flash": {
-    "admitted": 2,
+    "admitted": 3,
     "target": 10,
     "videoIds": [],
     "withVideo": 0,
@@ -699,6 +699,7 @@
     "classic-waterloo-belt-1914",
     "flash-laxwall-local-wallpaper-20261231",
     "flash-qrkiln-press-chapter-proof-20261231",
+    "flash-turn-signal-review-queue-20261231",
     "intel-cantho-ct-digital-park-20261230",
     "intel-cn-special-equipment-pmi-20261231",
     "intel-cuchi-grid-900mva-20261229",
@@ -745,6 +746,7 @@
     "classic-waterloo-belt-1914",
     "flash-laxwall-local-wallpaper-20261231",
     "flash-qrkiln-press-chapter-proof-20261231",
+    "flash-turn-signal-review-queue-20261231",
     "intel-cantho-ct-digital-park-20261230",
     "intel-cn-special-equipment-pmi-20261231",
     "intel-cuchi-grid-900mva-20261229",
