@@ -1,8 +1,15 @@
 {
-  "at": "2027-01-01T04:53:42.530+08:00",
-  "accepted": 0,
+  "at": "2027-01-01T04:55:08.971+08:00",
+  "accepted": 1,
+  "cards": 0,
+  "articles": 1,
   "rejected": 3,
   "skipped": 0,
+  "acceptedIds": [
+    "intel-cosco-6000-huangpu-20261230"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -78,5 +85,10 @@
       "retryAt": 1798752199996,
       "reason": "intel-godhna-kpcl-jsw-20261230 A 来源只有 1 条可读（需 2 条）；不合格：https://nsearchives.nseindia.in/corporate/AJAYJSWEL_30122026185513_Lettertobsense_JSWEL_KCPL_JV_Signingsd.pdf → timeout（The operation was aborted）；https://timesofindia.indiatimes.com/city/bengaluru/karnataka-jsw-energy-sign-19200-cr-joint-venture-to-set-up-thermal-power-plant-in-chhattisgarh/articleshow/137176062.cms → blocked（来源访问受限）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 445,
+    "articles": 680,
+    "classics": 377
+  }
 }

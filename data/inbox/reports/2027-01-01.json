@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 13,
+      "admitted": 14,
       "gap": 0,
       "waiting": 6,
       "stalled": 6,
       "visible": 0,
-      "pendingRelease": 13,
+      "pendingRelease": 14,
       "openTopics": 0,
       "nextDayDrafts": 3,
       "reserveGap": 7,
@@ -140,7 +140,7 @@
   "publication": {
     "nextCheck": "2027-01-01T09:00:00+08:00",
     "threshold": 10,
-    "pending": 106,
+    "pending": 107,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -149,8 +149,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 35,
-  "totalAdmitted": 35,
+  "uniqueAdmitted": 36,
+  "totalAdmitted": 36,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -168,7 +168,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 13,
+      "admitted": 14,
       "waiting": 2,
       "reference": 10
     },
@@ -336,21 +336,21 @@
     },
     "intel": {
       "today": {
-        "total": 13,
+        "total": 14,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 2,
           "IN": 1,
           "KR": 1,
-          "HK": 1,
-          "CN": 1
+          "HK": 1
         },
         "exposed": {
+          "CN": 2,
           "IN": 1,
           "KR": 1,
-          "HK": 1,
-          "CN": 1
+          "HK": 1
         },
         "concentrated": [],
         "topSources": [
@@ -363,29 +363,29 @@
             1
           ],
           [
+            "cfi.net.cn",
+            1
+          ],
+          [
             "endeavouros.com",
             1
           ],
           [
             "english.news.cn",
             1
-          ],
-          [
-            "eni.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 120,
+        "total": 121,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "CN": 26,
           "IN": 14,
           "KR": 5,
           "HK": 7,
-          "CN": 25,
           "VN": 7,
           "BR": 3,
           "GB": 1,
@@ -399,10 +399,10 @@
           "NZ": 1
         },
         "exposed": {
+          "CN": 26,
           "IN": 14,
           "KR": 5,
           "HK": 7,
-          "CN": 25,
           "VN": 7,
           "BR": 3,
           "GB": 1,
@@ -607,6 +607,7 @@
     "intel-badarpur-free-flow-20261230",
     "intel-brindisi-lfp-incentive-20261230",
     "intel-bukulsan-yangsan-rail-20261230",
+    "intel-cosco-6000-huangpu-20261230",
     "intel-endeavouros-triton-live-20261230",
     "intel-goheung-bess-six-hour-20261231",
     "intel-guangzhou-metro-through-20261230",
@@ -645,6 +646,7 @@
     "intel-badarpur-free-flow-20261230",
     "intel-brindisi-lfp-incentive-20261230",
     "intel-bukulsan-yangsan-rail-20261230",
+    "intel-cosco-6000-huangpu-20261230",
     "intel-endeavouros-triton-live-20261230",
     "intel-goheung-bess-six-hour-20261231",
     "intel-guangzhou-metro-through-20261230",
