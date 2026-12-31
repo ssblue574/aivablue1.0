@@ -1,15 +1,8 @@
 {
-  "at": "2026-12-31T12:56:53.406+08:00",
-  "accepted": 1,
-  "cards": 0,
-  "articles": 1,
+  "at": "2026-12-31T12:58:52.723+08:00",
+  "accepted": 0,
   "rejected": 3,
   "skipped": 0,
-  "acceptedIds": [
-    "intel-hk-santin-hydrogen-site-20261229"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -32,7 +25,7 @@
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
-      "reason": "原图读取超时，保留原稿，2026-12-31T04:57:43.183Z 后重试"
+      "reason": "原图读取超时，保留原稿，2026-12-31T08:58:47.531Z 后重试"
     }
   ],
   "pendingSourceDetail": [
@@ -71,10 +64,5 @@
       "retryAt": 1798694623800,
       "reason": "intel-seatrium-amigo-process-barges-20261229 A 来源只有 1 条可读（需 2 条）；不合格：https://investors.seatrium.com/news.html/id/2640181 → http-error（未返回 HTTP 200）；https://www.reuters.com/markets/asia/singapores-seatrium-bags-over-23-billion-contract-mexico-lng-project-2026-12-29/ → http-error（未返回 HTTP 200）；https://www.offshore-energy.biz/2026/12/29/seatrium-awarded-dollar231-billion-epcic-contract-for-mexican-lng-project → blocked（来源访问受限）"
     }
-  ],
-  "totals": {
-    "cards": 416,
-    "articles": 659,
-    "classics": 352
-  }
+  ]
 }
