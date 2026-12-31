@@ -1,0 +1,28 @@
+{
+  "id": "flash-renderslip-batch-median-20261231",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-31",
+  "sourceUrl": "https://github.com/a842869143-source/ComfyUI-RenderSlip/releases/tag/v1.2.0",
+  "eventSourceUrl": "https://github.com/a842869143-source/ComfyUI-RenderSlip/releases/tag/v1.2.0",
+  "verifiedSources": [
+    "https://github.com/a842869143-source/ComfyUI-RenderSlip/releases/tag/v1.2.0",
+    "https://raw.githubusercontent.com/a842869143-source/ComfyUI-RenderSlip/7e38a2cfa91456d776b6864d6389bb9de69b4c18/README.md",
+    "https://github.com/a842869143-source/ComfyUI-RenderSlip/releases/download/v1.2.0/RenderSlip-Viewer.html",
+    "https://raw.githubusercontent.com/a842869143-source/ComfyUI-RenderSlip/7e38a2cfa91456d776b6864d6389bb9de69b4c18/README.zh-CN.md",
+    "https://raw.githubusercontent.com/a842869143-source/ComfyUI-RenderSlip/7e38a2cfa91456d776b6864d6389bb9de69b4c18/NOTICE"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/a842869143-source/ComfyUI-RenderSlip/7e38a2cfa91456d776b6864d6389bb9de69b4c18/docs/media/compare-en.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/a842869143-source/ComfyUI-RenderSlip/7e38a2cfa91456d776b6864d6389bb9de69b4c18/LICENSE",
+  "imageCredit": "RenderSlip 两组模拟任务的用时与中位数对比图。Copyright (c) 2026 RenderSlip contributors，MIT License。",
+  "source": "RenderSlip 开发者 a842869143-source",
+  "eventName": "ComfyUI 插件 RenderSlip v1.2.0 组间对比软件公开演示",
+  "title": "RenderSlip 演示计时对比，交换基准后增幅和降幅差在哪？",
+  "lead": "12月31日，开发者 a842869143-source 公开演示了 RenderSlip 的组间对比工具。打开两组模拟的 ComfyUI 图像生成记录，交换一次基准，就能看到同一段时间差对应的百分比如何变化。",
+  "content": "在“组间对比”中，采样步数为二十步和三十步的两组任务各有五次记录。圆点和菱形标出每次用时，两条竖线分别标出中位数。以二十步为基准，中位用时从 264.5 秒增至 388.23 秒，多出约 46.8%。\n\n点击“交换两组”，这次以较长的 388.23 秒作分母。省下的仍是 123.73 秒，降幅却变成约 31.9%。读者可以展开记录核对参数差异，再导出对比图，或复制带原始秒数的 Markdown 报告。\n\n这组数字来自模拟样本，不能据此预测某张显卡的出图速度。用户也可用 Chrome 打开离线查看器，载入自己的记录。图像和视频混在一起对比时，工具不计算百分比。分享复测链接会带上硬件信息，需要隐去设备详情时应改用脱敏图片或报告。",
+  "insight": "比较两套出图流程时，把基准组和原始秒数一起写进报告，接手的人就能复算增幅，也能从散点看出每次耗时是否稳定。"
+}
