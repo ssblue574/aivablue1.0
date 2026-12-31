@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 25,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -176,7 +176,7 @@
   "publication": {
     "nextCheck": "2026-12-31T21:00:00+08:00",
     "threshold": 10,
-    "pending": 57,
+    "pending": 58,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -185,8 +185,8 @@
     },
     "targetDay": "2026-12-31"
   },
-  "uniqueAdmitted": 37,
-  "totalAdmitted": 35,
+  "uniqueAdmitted": 38,
+  "totalAdmitted": 36,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -199,7 +199,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 12
     },
@@ -218,14 +218,14 @@
     "since": "2026-12-25",
     "through": "2026-12-31",
     "today": {
-      "china": 1,
+      "china": 2,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
       "shareKnown": 1
     },
     "lastSevenDays": {
-      "china": 9,
+      "china": 10,
       "overseas": 0,
       "unknown": 0,
       "common": 0,
@@ -247,7 +247,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 3,
+        "china": 2,
         "overseas": 6
       },
       "met": false
@@ -310,40 +310,40 @@
   "regions": {
     "product": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {
-          "CN": 1
+          "CN": 2
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 1
+          "CN": 2
         },
         "sources": {},
         "exposed": {
-          "CN": 1
+          "CN": 2
         },
         "concentrated": [],
         "topSources": [
           [
             "waveshare.net",
-            1
+            2
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 9,
+        "total": 10,
         "subjects": {
-          "CN": 9
+          "CN": 10
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 9
+          "CN": 10
         },
         "sources": {
           "CN": 1
         },
         "exposed": {
-          "CN": 9
+          "CN": 10
         },
         "concentrated": [
           "CN"
@@ -351,7 +351,7 @@
         "topSources": [
           [
             "waveshare.net",
-            8
+            9
           ],
           [
             "dfrobot.com.cn",
@@ -705,6 +705,7 @@
     "intel-skt-pangyo-ran-20261230",
     "intel-ulsan-hydrogen-siting-20261230",
     "intel-yinchuan-bayanhot-20261228",
+    "waveshare-esp32-c6-touch-amoled-216-34202-cn",
     "waveshare-esp32-s3-touch-lcd-43c-33799-cn"
   ],
   "liveIds": [],
@@ -745,6 +746,7 @@
     "intel-skt-pangyo-ran-20261230",
     "intel-ulsan-hydrogen-siting-20261230",
     "intel-yinchuan-bayanhot-20261228",
+    "waveshare-esp32-c6-touch-amoled-216-34202-cn",
     "waveshare-esp32-s3-touch-lcd-43c-33799-cn"
   ],
   "waitingIds": [

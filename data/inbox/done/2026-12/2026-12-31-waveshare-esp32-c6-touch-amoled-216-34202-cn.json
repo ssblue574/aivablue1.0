@@ -1,0 +1,169 @@
+{
+  "id": "waveshare-esp32-c6-touch-amoled-216-34202-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.net/help_center/about_us.htm",
+  "model": "ESP32-C6-Touch-AMOLED-2.16",
+  "price": {
+    "value": 175.74,
+    "currency": "CNY",
+    "type": "微雪中国商城带锂电池版单件在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-C6-Touch-AMOLED-2.16.htm",
+  "chinaPrice": {
+    "value": 175.74,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-31"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城（34202 带锂电池版，正常在售可直接下单）",
+      "url": "https://www.waveshare.net/shop/ESP32-C6-Touch-AMOLED-2.16.htm",
+      "market": "中国大陆"
+    },
+    {
+      "name": "微雪国际商城（34202，选锂电池 Included，可加入购物车）",
+      "url": "https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm",
+      "market": "国际"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-C6-Touch-AMOLED-2.16.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-C6-Touch-AMOLED-2.16/",
+    "https://www.waveshare.net/help_center/about_us.htm",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.16/955fffd9c1c352094706761b416807d871d6a7ba/README.md",
+    "https://raw.githubusercontent.com/Vancete/HOM32/bf0adef0ebf70ddae46d01a18802420d3c7fac16/README.md",
+    "https://raw.githubusercontent.com/Vancete/HOM32/bf0adef0ebf70ddae46d01a18802420d3c7fac16/docs/getting-started.md",
+    "https://raw.githubusercontent.com/Vancete/HOM32/bf0adef0ebf70ddae46d01a18802420d3c7fac16/docs/known-issues.md",
+    "https://raw.githubusercontent.com/Vancete/HOM32/bf0adef0ebf70ddae46d01a18802420d3c7fac16/components/figos/hub/energy.c",
+    "https://raw.githubusercontent.com/Vancete/HOM32/bf0adef0ebf70ddae46d01a18802420d3c7fac16/design/os/hub.md",
+    "https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.16/955fffd9c1c352094706761b416807d871d6a7ba/docs/images/ESP32-C6-Touch-AMOLED-2.16.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.16/955fffd9c1c352094706761b416807d871d6a7ba/LICENSE",
+  "imageCredit": "Copyright 2026 Waveshare，ESP32-C6-Touch-AMOLED-2.16 原厂说明页同名开发板照片，Apache License 2.0，缩放作封面。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/Vancete/HOM32/bf0adef0ebf70ddae46d01a18802420d3c7fac16/README.md",
+  "name": "微雪 ESP32-C6-Touch-AMOLED-2.16",
+  "title": "插座今天用了几度电？微雪 C6 触屏板用 HOM32 读出日用量",
+  "gist": "社区固件 HOM32 0.3.1 让微雪 2.16 英寸 C6 触屏板读取 Zigbee 插座的累计电量，区分偶发零值与计数器重置，在桌面上查看当天用电。",
+  "category": "智能硬件 · 智能家居",
+  "source": "微雪电子、Vancete 社区项目 HOM32",
+  "occurredAt": "2026-12-31",
+  "occurredAtBasis": "北京时间 12 月 31 日 02:33，Vancete 的 HOM32 提交 e9fd0179b02c83b972fa0d080df170a45d752330 同时加入 energy.c、Zigbee 计量读取及插座页面。02:50 的 c386f4e249eb9c7390f678c0333f8e95d89ec74d 标记 0.3.1。此前已有配对和功率显示，本次交付的是累计电量异常判断及按日统计的社区源码。",
+  "smartFeature": "开发板通过 Zigbee 监测插座累计电量，判断读数回落是否持续，识别计数重置并衔接旧值，按日计算用量。",
+  "risk": "首次刷写会覆盖出厂固件。网页控制涉及第三方服务和设备控制权，使用本地面板无需绑定。",
+  "gap": "作者记录了两种型号的真机配对，未公布跨月计量误差、各品牌倍率兼容性及带电池版本的续航测试。",
+  "features": [
+    "通过 Zigbee 直接配对并在触屏上控制插座开关",
+    "按计量单位和倍率换算读数，延迟确认计数器重置",
+    "保留每日末次累计值，在插座页分列今日和累计用电",
+    "根据电量和失联时间在时钟边缘提示异常"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "34202"
+    },
+    {
+      "label": "版本",
+      "value": "带锂电池版"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-C6"
+    },
+    {
+      "label": "屏幕",
+      "value": "2.16 英寸 AMOLED，480 × 480"
+    },
+    {
+      "label": "闪存",
+      "value": "16 MB"
+    },
+    {
+      "label": "触控",
+      "value": "I²C，CST9217"
+    },
+    {
+      "label": "无线连接",
+      "value": "Wi-Fi 6、蓝牙 LE、Zigbee"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 社区智能家居应用",
+    "opening": "想知道除湿机从早到晚用了几度电，只看压缩机启动时的瓦数很难回答。用一只会累计电量的 Zigbee 插座配合微雪触屏板，可以把这笔账留在桌面上。",
+    "chapters": [
+      {
+        "kicker": "01｜读数",
+        "title": "用插座自己的电表记账",
+        "body": "除湿机达到目标湿度就会停机，隔一会儿又重新启动。每隔几分钟看一次瞬时功率，恰好可能错过一轮运转。Vancete 在社区固件 HOM32 0.3.1 里换了取数方法。微雪触屏板先询问插座采用的单位、乘数和除数，随后每五分钟读取一次插座自己保存的累计电量。长按设备打开详情页时，面板还会主动再问一次。只要插座一直在计量，面板短暂关机期间消耗的电也能计入总量。只有开关功能、没有电量计数器的插座无法提供这组数据。",
+        "facts": [
+          {
+            "label": "读取周期",
+            "value": "5 分钟"
+          },
+          {
+            "label": "额外读取",
+            "value": "打开插座详情页时"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜判断",
+        "title": "突然归零，先等十一分钟",
+        "body": "部分插座偶尔会报一个零。要是面板当场认定电表清零，下一次恢复正常的读数就可能把旧用量再算一遍。程序发现累计值比之前低时，先保留原记录，启动十一分钟的观察期。读数恢复就取消这次怀疑，过了观察期仍然偏低才按重置处理，把原来的计数接到新值之前。面板还会保存每天结束时的表底，用相邻两天的差值算出一天的用量。如果关机跨过午夜，缺掉的日界读数会标为未知，当天的用量从恢复记录时算起。",
+        "facts": [
+          {
+            "label": "回落观察期",
+            "value": "660 秒"
+          },
+          {
+            "label": "日末记录",
+            "value": "可保留一年"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜安装",
+        "title": "从一只计量插座开始试",
+        "body": "准备好 USB 数据线，在电脑上安装 ESP-IDF 5.5.2，先备份出厂固件，再从项目目录用 bin/hom32-board flash 编译并写入。首次刷写会替换板上原有程序。打开屏幕上的添加设备入口，有三分钟时间让插座进入配对状态。加入后可以按房间命名，轻点开关，长按查看今日用量和累计值。如果只看到总数，先检查历史记录是否开启，以及这只插座是否在保存范围内。作者记录了涂鸦 TS011F 插座和 Sonoff SNZB-02DR2 温湿度计的真机配对，窗帘和灯具等仍只做过模拟测试。",
+        "facts": [
+          {
+            "label": "开发环境",
+            "value": "ESP-IDF 5.5.2"
+          },
+          {
+            "label": "配对窗口",
+            "value": "3 分钟"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "先核对板号，再决定是否联网",
+        "body": "微雪中国商城的 ESP32-C6-Touch-AMOLED-2.16 带锂电池版料号是 34202，单件标价 175.74 元。国际商城同一料号对应电池选项 Included。这个价格只覆盖开发板商品，试用前还要准备兼容的计量插座。屏幕界面目前可选英语或西班牙语，本地开关和读数不需要手机账户。若绑定 HOM32.link，房间名称、设备读数和历史会传到第三方服务，开启网页控制还会扩大能操作插座的人员范围。只在家中看电量可以跳过绑定。板卡订单和硬件售后找销售渠道，固件兼容问题需向社区作者反馈。",
+        "facts": [
+          {
+            "label": "大陆料号",
+            "value": "34202"
+          },
+          {
+            "label": "界面语言",
+            "value": "英语、西班牙语"
+          }
+        ]
+      }
+    ]
+  }
+}
