@@ -1,0 +1,168 @@
+{
+  "id": "waveshare-esp32-c6-touch-amoled-206-32769-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.net/help_center/about_us.htm",
+  "model": "ESP32-C6-Touch-AMOLED-2.06",
+  "price": {
+    "value": 169.68,
+    "currency": "CNY",
+    "type": "微雪中国商城带锂电池版单件在售价"
+  },
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-C6-Touch-AMOLED-2.06.htm",
+  "chinaPrice": {
+    "value": 169.68,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "checkedOn": "2026-12-31"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城（32769 带锂电池版，正常在售可直接下单）",
+      "url": "https://www.waveshare.net/shop/ESP32-C6-Touch-AMOLED-2.06.htm",
+      "market": "中国大陆"
+    },
+    {
+      "name": "微雪国际商城（32769 电池选 Included，可加入购物车）",
+      "url": "https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm",
+      "market": "国际"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-C6-Touch-AMOLED-2.06.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-C6-Touch-AMOLED-2.06/",
+    "https://www.waveshare.net/help_center/about_us.htm",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/a73a429581ce423bc2c39cb736dddfa23c1ebbb2/README.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/a73a429581ce423bc2c39cb736dddfa23c1ebbb2/docs/hardware.md",
+    "https://raw.githubusercontent.com/Te-Dua/RippleOS/21086f57b669e190ac4abe8bbe98372e204ed43f/docs/esp32c3-changelog.md",
+    "https://raw.githubusercontent.com/Te-Dua/RippleOS/21086f57b669e190ac4abe8bbe98372e204ed43f/boards/esp32c6_amoled/esp32c6_amoled.c",
+    "https://raw.githubusercontent.com/Te-Dua/RippleOS/21086f57b669e190ac4abe8bbe98372e204ed43f/drivers/imu/qmi8658/qmi8658.c",
+    "https://github.com/Te-Dua/RippleOS/releases/tag/v4.47.0-r2.8",
+    "https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/a73a429581ce423bc2c39cb736dddfa23c1ebbb2/docs/images/esp32-c6-touch-amoled-2.06.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/a73a429581ce423bc2c39cb736dddfa23c1ebbb2/LICENSE",
+  "imageCredit": "Copyright 2026 Waveshare，ESP32-C6-Touch-AMOLED-2.06 原厂说明页同型号开发板原图，Apache License 2.0，缩放作封面。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/Te-Dua/RippleOS/21086f57b669e190ac4abe8bbe98372e204ed43f/docs/esp32c3-changelog.md",
+  "name": "微雪 ESP32-C6-Touch-AMOLED-2.06",
+  "title": "坐着抬腕也能亮屏，RippleOS 给微雪 C6 腕表开发板加了动作识别",
+  "gist": "社区固件 RippleOS 2.8 利用板载加速度计区分看表、摆臂和快速甩腕。用户能单手唤醒屏幕，也可以关闭动作传感器。",
+  "category": "智能硬件 · 可穿戴设备",
+  "source": "微雪电子、Te-Dua 的 RippleOS 社区项目",
+  "occurredAt": "2026-12-12",
+  "occurredAtBasis": "北京时间 12 月 12 日 06:17，Te-Dua 发布 v4.47.0-r2.8 的 ESP32-C6 完整固件。2.7 已能计步，12 月 2 日提交 369812060eba469c2a418951305586e3b3dc198f 新增两种亮屏手势，随后 db32be7e 和 d99b98aa 调整步行与坐姿判断。同版更新记录列出上腕实测，本次按可安装固件交付日计。",
+  "smartFeature": "板载 QMI8658 采集三轴加速度，固件判断前臂姿态、翻转方向与停稳时间，识别抬腕或快速甩腕并唤醒屏幕。",
+  "risk": "社区固件需自行刷写。作者报告长时间连接后蓝牙可能断开，需要重启。原厂板卡售后与第三方固件维护分开。",
+  "gap": "项目未公布不同佩戴角度下的误触率，也未单独量出动作传感器开关对续航的影响。",
+  "features": [
+    "根据前臂倾斜和屏幕朝向变化识别抬腕看表",
+    "检测相邻采样的加速度突变，支持甩腕唤醒",
+    "在显示设置中关闭动作传感器，停止加速度计采样"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "32769"
+    },
+    {
+      "label": "版本",
+      "value": "带锂电池版"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-C6，最高 160 MHz"
+    },
+    {
+      "label": "屏幕",
+      "value": "2.06 英寸 AMOLED，410 × 502"
+    },
+    {
+      "label": "运动传感器",
+      "value": "QMI8658 六轴惯性测量单元"
+    },
+    {
+      "label": "闪存",
+      "value": "16 MB"
+    },
+    {
+      "label": "电源管理",
+      "value": "AXP2101"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 社区腕表固件",
+    "opening": "站着看表，手臂通常从身侧抬起。坐在桌前，肘部已经有了支点，手腕只转一小段。两种动作都需要点亮屏幕，走路时来回摆手却最好让屏幕保持熄灭。",
+    "chapters": [
+      {
+        "kicker": "01｜看表",
+        "title": "同一颗传感器，计步之后又学会看手势",
+        "body": "另一只手提着东西时，想看一眼时间还得找按键。微雪这块手表开发板本来就有运动传感器，原厂示例能把三轴加速度画成曲线。社区作者 Te-Dua 在上一版固件中已经用它计步，但当时抬手还不能触发亮屏。十二月交付的 RippleOS 2.8 给这块板增加了两条唤醒路径。手臂抬起、表面转向自己并略微停住，是一条路径。另一条是快速甩腕，程序检查相邻两次采样间有没有某个方向的加速度突然变化。两种判断都在板上完成。",
+        "facts": [
+          {
+            "label": "旧版能力",
+            "value": "2.7 支持计步"
+          },
+          {
+            "label": "新增动作",
+            "value": "抬腕、甩腕"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜判断",
+        "title": "两秒内转向自己，还得停稳",
+        "body": "怎样让走路时的自然摆臂少点亮几次屏幕？固件先看表面是否背向佩戴者，同时检查沿前臂方向的加速度分量，记下符合起始姿势的时刻。随后两秒内，表面要转向佩戴者，连续六个采样点还要足够稳定，程序才会发出抬腕信号。作者试戴后发现，人坐着把肘部支在桌面上时，前臂也可能指向上方，而且看表常常是斜着看。新版取前臂方向分量的绝对值，并放宽对表面朝向的要求，让手腕不必刻意转到水平。",
+        "facts": [
+          {
+            "label": "判断窗口",
+            "value": "2 秒"
+          },
+          {
+            "label": "稳定条件",
+            "value": "连续 6 个采样点"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜实测",
+        "title": "走路和坐着都试过，续航仍要自己量",
+        "body": "项目的同版记录写明，作者在走路和坐着时都试过抬腕与甩腕。另一次夜间佩戴持续七个半小时，动作传感器开启，设备连接着一部苹果手机，期间没有重启，电量平均每小时下降约二点七个百分点。这次测试没有在相同条件下再关掉传感器跑一遍，因此无法据此算出手势亮屏单独消耗多少电。希望只用按键唤醒的人，可以进入显示设置，关闭 Motion Sensor。这个开关会停掉加速度计，依赖它的计步功能也会受到影响。",
+        "facts": [
+          {
+            "label": "夜间试戴",
+            "value": "7.5 小时"
+          },
+          {
+            "label": "测试范围",
+            "value": "ESP32-C6 真机"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜安装",
+        "title": "认准带电池的 C6 版，首次刷写选完整镜像",
+        "body": "微雪中国商城的 ESP32-C6-Touch-AMOLED-2.06 带锂电池版单件标价 169.68 元，货号 32769，国际商城同款要选电池 Included。购买前要看清主控，尺寸相近的 S3 板不能照搬这份固件。首次安装先备份原有内容，通过 USB 连接电脑，在发行页选择文件名以 rippleos 开头的 C6 完整镜像，从地址 0x0 写入。以 pebbleos 开头的文件只含固件，需要板上已有同版系统资源。长时间使用后蓝牙若反复断连，作者记录的恢复办法是重启设备。板卡交付问题联系商家，刷写和手势兼容问题向社区项目反馈。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "32769"
+          },
+          {
+            "label": "完整镜像",
+            "value": "rippleos-esp32c6-v4.47.0-r2.8.bin"
+          }
+        ]
+      }
+    ]
+  }
+}
