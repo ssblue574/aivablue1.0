@@ -21,19 +21,19 @@
     "covered": 2,
     "priceConflicts": 0,
     "targets": 94,
-    "issued": 8,
-    "pending": 14,
+    "issued": 2,
+    "pending": 12,
     "restricted": 1,
-    "pages": 80,
-    "readable": 65,
+    "pages": 82,
+    "readable": 67,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 41,
+    "nativeImages": 43,
     "imageChecked": 13,
     "imageHeaders": 13,
     "salesReview": 0,
     "nativeFeatures": 30,
-    "nativeSpecs": 24,
+    "nativeSpecs": 25,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -427,19 +427,19 @@
         "covered": 2,
         "priceConflicts": 0,
         "targets": 94,
-        "issued": 8,
-        "pending": 14,
+        "issued": 2,
+        "pending": 12,
         "restricted": 1,
-        "pages": 80,
-        "readable": 65,
+        "pages": 82,
+        "readable": 67,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 41,
+        "nativeImages": 43,
         "imageChecked": 13,
         "imageHeaders": 13,
         "salesReview": 0,
         "nativeFeatures": 30,
-        "nativeSpecs": 24,
+        "nativeSpecs": 25,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -456,12 +456,12 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 3,
+        "admitted": 4,
         "visible": 0,
         "waiting": 0,
-        "gap": 7,
+        "gap": 6,
         "balanceGap": {
-          "china": 1,
+          "china": 0,
           "overseas": 6
         }
       }
@@ -6826,7 +6826,8 @@
           "index": false,
           "firstSeen": "2026-12-22",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         }
       ],
       "targets": [
@@ -7240,7 +7241,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -10783,6 +10785,24 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "自变量发布新一代通用服务机器人“椰仔”:搭载旗舰具身模型,覆盖多元场景 - IT之家",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "60厘米",
+          "4厘米",
+          "1.8米",
+          "4小时"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/4f9e1ba1-4c1b-4325-9d60-2abfb9576c90.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
       "day": "2026-12-31",
       "attempts": 1,
@@ -10822,6 +10842,19 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "day": "2026-12-31",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "OpenAI 推出 Voyager 项目:向少数企业开放前沿 AI 能力,首款模型 GPT-Ada 覆盖芯片设计、机器人等方向 - IT之家",
+        "articleDate": "2026-12-21",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d91f9699-a294-423a-9f16-df47e0c40108.png"
       }
     },
     {
