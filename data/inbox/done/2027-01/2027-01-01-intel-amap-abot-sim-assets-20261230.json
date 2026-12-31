@@ -1,0 +1,23 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-amap-abot-sim-assets-20261230",
+  "occurredAt": "2026-12-30",
+  "source": "高德（美通社发布原文）",
+  "sourceUrl": "https://www.prnewswire.com/news-releases/alibabas-amap-unveils-abot-sim-0-embodied-simulation-platform-for-training-robots-to-tackle-real-world-tasks-302976359.html",
+  "verifiedSources": [
+    "https://www.prnewswire.com/news-releases/alibabas-amap-unveils-abot-sim-0-embodied-simulation-platform-for-training-robots-to-tackle-real-world-tasks-302976359.html",
+    "https://arxiv.org/abs/2612.45318",
+    "https://robotics.hellobike.com/news/2026-12-30-abot-sim-0-90"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Supermarket_full_of_goods.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Supermarket_full_of_goods.jpg",
+  "imageCredit": "Lars Frantzen / Wikimedia Commons，超市货架场景资料照，非高德试验现场，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "title": "高德公布机器人仿真平台测试结果，真机拣货成功率达91.67%",
+  "lead": "高德宣布开放3500多个可交互的三维物体模型。用虚拟货架练习抓取后，机器人在真实货架前完成了取货入篮测试，试验期间移动底盘保持静止。",
+  "content": "12月30日，高德对外发布具身仿真平台 ABot-Sim 0 的测试结果，并宣布在魔搭和 Hugging Face 开放一批三维物体模型。按高德披露的数据，这批资产覆盖零售、家庭和办公等14个类别，共有3500多个模型。开发者可以把物体放进虚拟场景，生成机械臂操作示范，再用这些数据调整机器人的动作模型。\n\n现实中，门店一换陈列，工作人员可能就要重新布置货架，让机器人反复练习。高德的方案先从照片或视频还原物体的形状、表面纹理和可动部件，再用三维高斯泼溅技术重建室内空间。研究人员可以在同一个场景里移动货架、改换商品位置和调整照明，观察这些变化对抓取动作的影响。\n\n团队此前提交的预印本把补货和拣货拆成了两项测试。补货使用 Gento Skye 机器人，任务是依次拿起两件商品，把它们放在后排同款商品正前方的空位。仅用合成示范微调时，示范数量从600条增加到1000条，真机补货成功率从71.67%升到91.67%，提高了20个百分点。\n\n拣货换用了另一台双臂机器人 Galaxea R1 Pro。它要从货架上取下指定商品，松开夹爪后，商品还得留在购物篮里才算成功。论文记录的纯合成示范微调组成功率为91.67%，只使用真实示范的对照组为82.50%。两组使用的示范数量不同，不能据此推断同等数量的合成数据一定更有效。\n\n在这两项试验中，机器人的移动底盘都停在原地。测试验证了机器人在货架前识别和摆放商品的能力，尚未覆盖穿过拥挤过道、寻找货位和重新停靠等环节。只用仿真数据也是针对特定任务的微调而言，团队使用的是已有的 OpenWAM-α 模型。",
+  "insight": "国内零售企业试用这类平台时，可以把最常更换包装、最容易滑落的商品留作盲测。对照每次换品需要补录多少真机示范，以及每百次抓取需要多少次人工复位，才能判断仿真带来的采集成本节省能否延续到日常运营。"
+}

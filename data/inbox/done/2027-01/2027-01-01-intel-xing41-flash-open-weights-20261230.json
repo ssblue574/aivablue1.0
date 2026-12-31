@@ -1,0 +1,24 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-xing41-flash-open-weights-20261230",
+  "occurredAt": "2026-12-30",
+  "source": "中国电信人工智能公司星辰团队",
+  "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+  "verifiedSources": [
+    "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    "https://artificialanalysis.ai/models/xing4-1-flash",
+    "https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release",
+    "https://m.ithome.com/html/1050221.htm"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/%E4%B8%AD%E5%9B%BD%E7%94%B5%E4%BF%A1_China_Telecom_-_panoramio.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E7%94%B5%E4%BF%A1_China_Telecom_-_panoramio.jpg",
+  "imageCredit": "zhuxujin / Panoramio / Wikimedia Commons，中国电信资料照（2009年），非训练机房，裁切转码沿用 CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+  "title": "中国电信开放星辰Xing4.1-Flash权重，单次激活170亿参数为何还要多卡部署",
+  "lead": "星辰团队把用昇腾和MindSpore训练的模型转换成了常用推理框架可读的权重。开发者可以下载测试，但按团队给出的配置，仅存放原精度权重就要准备约八张80GB加速卡的显存。",
+  "content": "12月30日，中国电信人工智能公司星辰团队在Hugging Face开放Xing4.1-Flash模型权重。开发者可以直接取得分片保存的safetensors文件，测试编程、长文档理解以及需要多轮调用工具的任务。对已有推理集群的团队，最直接的变化是可以用熟悉的软件环境验证这套国产训练方案的输出。\n\n据团队披露，模型在8192张昇腾910C上使用MindSpore框架训练。训练时的原生权重经过转换，公开仓库提供的是适配PyTorch生态的版本。团队列出了不同框架的接入路径，其中vLLM需要配套插件，SGLang给出的办法是基于指定代码变更从源码构建。企业如果固定使用某个稳定版本，仍需先确认能否加载和正确生成。\n\n这套模型有两组容易混淆的数字。它采用稀疏混合专家架构，总参数约2850亿，每生成一个词元只激活约170亿参数。每一步计算可以只选一部分专家，但不同输入可能选中不同专家。按团队列出的BF16常驻方案，仅权重就需约八张各有80GB显存的加速卡。按激活参数量来估算整套设备容量，会漏掉大量仍需保存的权重。\n\n长文档又增加了一项开销。团队标注的原生上下文长度为百万词元，并采用压缩键值缓存、动态选取相关位置和跨层复用索引等办法，分别减少存储、注意力计算和重复查找。上下文越长，需要为缓存留出的空间也越多。能把模型装入显存，只是开始测试长输入的第一步。\n\n独立评测机构Artificial Analysis给这款模型的综合智能指数打出33分。该机构还记录了完成评测任务消耗的输出词元。对于打算用它维护大型代码库的团队，综合分数方便初筛，实际一次修改能否通过测试、需要几轮返工、并发时首个词元要等多久，仍要在自己的项目上测量。",
+  "insight": "部署预算应按完成一次合格任务的总成本来算。可把同一组代码修改任务分别放进短上下文和长上下文环境，记录通过率、显存峰值和占卡时间。如果多读入的文件没有减少返工，百万词元窗口反而可能挤掉并发请求。"
+}
