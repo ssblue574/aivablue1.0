@@ -1,0 +1,94 @@
+{
+  "id": "classic-overland-telegraph-relay-18720822",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "一根铁线穿过澳大利亚，电报为何要在途中重发",
+  "gist": "沿着内陆电报线，隔上约两百公里就有一座中继站。远方传来的电流已经很弱，到了站里，却还能让响器敲得清清楚楚。",
+  "source": "澳大利亚国家博物馆、爱丽斯泉市政府、加拿大图书档案馆收录的电报技术资料、澳大利亚北领地政府",
+  "sourceUrl": "https://www.nma.gov.au/defining-moments/resources/overland-telegraph",
+  "verifiedSources": [
+    "https://www.nma.gov.au/defining-moments/resources/overland-telegraph",
+    "https://www.alicesprings.nt.gov.au/residents/community/arts/alice-springs-public-art-map/history.aspx",
+    "https://epe.lac-bac.gc.ca/100/205/301/ic/cdc/cable/scientec.htm?nodisclaimer=1",
+    "https://nt.gov.au/parks/find-a-park/alice-springs-telegraph-station-historical-reserve"
+  ],
+  "occurredAt": "1872-08-22",
+  "category": "通信工程",
+  "risk": "架空裸线容易受潮湿树枝影响，人工中继还需要逐站收发。",
+  "gap": "日期为陆线接通日，海缆接入在后。照片是爱丽斯泉电报站的单线木杆。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Alice_Springs_Telegraph_Station_5.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Alice_Springs_Telegraph_Station_5.jpg",
+  "imageCredit": "Reinhard Dietrich 摄，Alice Springs Telegraph Station 5，Wikimedia Commons，作者已将照片置于公有领域。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Alice_Springs_Telegraph_Station_5.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "澳大利亚 · 内陆电报线",
+    "opening": "在爱丽斯泉电报站，一根木杆顶端只托着一条线。要让这条线把消息从南方送到北方，得有人守在沿途，把刚收到的话再敲一遍。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "为什么铁线要离树枝远一点",
+        "body": "从阿德莱德到达尔文，沿途竖起了约三万六千根电报杆。用大地作回路，杆上只需架一根铁线，靠瓷绝缘子把它和木杆隔开，省去了给整条线包绝缘层的费用。代价在雨天尤其明显，一根湿树枝搭到裸线上，就可能让电流提前入地，线路两边得清出空地。",
+        "facts": [
+          {
+            "label": "线杆",
+            "value": "约3.6万根"
+          },
+          {
+            "label": "绝缘材料",
+            "value": "瓷"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "微弱的来电只管拨开关",
+        "body": "发报员按住电键的时间有长有短，送出去的电脉冲也就有长有短。传得越远，脉冲越弱，还可能变形。到了中继站，微弱的电流先让继电器里的电磁铁吸动衔铁。这一动接通了另一条电路，驱动站内响器的电力由本地电池供给。",
+        "facts": [
+          {
+            "label": "线路输入",
+            "value": "长短电脉冲"
+          },
+          {
+            "label": "站内供电",
+            "value": "独立电池组"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "听完一遍，再敲一遍",
+        "body": "响器的衔铁吸下和弹回时各响一下。值班员听出点和划，逐个记下字母，再用电键把抄好的消息发往下一站。这样，下一段线路又从足够强的信号起步。澳大利亚国家博物馆记载，这条线上设有十一座中继站，间隔约两百公里。",
+        "facts": [
+          {
+            "label": "中继站",
+            "value": "11座"
+          },
+          {
+            "label": "站间距离",
+            "value": "约200公里"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "电报站留下了一座城的起点",
+        "body": "1872年8月22日，南北两段线路接通。几个月后，陆线接上通往爪哇的海缆，去欧洲的消息从要走几个月缩短到几小时。沿线的站点也改变了内陆聚落的分布。爱丽斯泉从一处中继站发展成澳大利亚中部的行政中心，老站如今仍保存在历史保护区里。",
+        "facts": [
+          {
+            "label": "陆线接通",
+            "value": "1872年8月22日"
+          },
+          {
+            "label": "遗址",
+            "value": "爱丽斯泉电报站"
+          }
+        ]
+      }
+    ]
+  }
+}
