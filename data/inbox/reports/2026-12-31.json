@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 15,
       "openTopics": 19,
-      "nextDayDrafts": 9,
-      "reserveGap": 1,
+      "nextDayDrafts": 10,
+      "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 6,
-      "verifiedReserveGap": 4
+      "rehearsed": 7,
+      "verifiedReserveGap": 3
     },
     "startup": {
       "label": "初创雷达",
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 13,
+      "rehearsed": 14,
       "verifiedReserveGap": 0
     }
   },
@@ -100,6 +100,7 @@
     "rehearsal": {
       "passed": [
         "classic-afsluitdijk-vlieter-19320528",
+        "classic-arrokoth-lorri-sequence-20190101",
         "classic-benoist-bay-flight-19140101",
         "classic-bristol-screw-and-sail-18430719",
         "classic-bund-customs-hammer-19280101",
@@ -113,6 +114,7 @@
         "classic-whitney-wire-gin-17940314",
         "classic-yoho-spiral-tunnels-1909",
         "intel-amap-abot-sim-assets-20261230",
+        "intel-aws-hyperpod-inference-20261230",
         "intel-badarpur-free-flow-20261230",
         "intel-bukulsan-yangsan-rail-20261230",
         "intel-guangzhou-metro-through-20261230",
@@ -126,13 +128,12 @@
         "intel-sunpeak-safra-drill-20261230"
       ],
       "untested": [
-        "classic-arrokoth-lorri-sequence-20190101",
-        "intel-aws-hyperpod-inference-20261230",
         "intel-goheung-bess-six-hour-20261231",
+        "intel-jinwei-tianjin-rail-laying-20261230",
         "intel-sharonai-gpu-recontract-20261230"
       ]
     },
-    "checkedAt": "2026-12-31T03:12:26.028Z",
+    "checkedAt": "2026-12-31T04:59:02.215Z",
     "eligibleIds": [
       "classic-afsluitdijk-vlieter-19320528",
       "classic-arrokoth-lorri-sequence-20190101",
@@ -154,6 +155,7 @@
       "intel-bukulsan-yangsan-rail-20261230",
       "intel-goheung-bess-six-hour-20261231",
       "intel-guangzhou-metro-through-20261230",
+      "intel-jinwei-tianjin-rail-laying-20261230",
       "intel-sharonai-gpu-recontract-20261230",
       "intel-tesla-shanghai-million-20261230",
       "intel-tgs-obn-latam-20261230"
@@ -480,7 +482,7 @@
         ]
       },
       "next": {
-        "total": 6,
+        "total": 7,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -501,6 +503,10 @@
             1
           ],
           [
+            "aws.amazon.com",
+            1
+          ],
+          [
             "english.news.cn",
             1
           ],
@@ -510,10 +516,6 @@
           ],
           [
             "prnewswire.com",
-            1
-          ],
-          [
-            "tgs.com",
             1
           ]
         ]
