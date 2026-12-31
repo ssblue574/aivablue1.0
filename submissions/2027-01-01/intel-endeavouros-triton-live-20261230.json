@@ -1,0 +1,23 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-endeavouros-triton-live-20261230",
+  "occurredAt": "2026-12-30",
+  "source": "EndeavourOS 项目组",
+  "sourceUrl": "https://endeavouros.com/news/new-de-and-wm-options-and-live-environment-running-wayland-this-is-triton/",
+  "verifiedSources": [
+    "https://endeavouros.com/news/new-de-and-wm-options-and-live-environment-running-wayland-this-is-triton/",
+    "https://www.phoronix.com/news/EndeavourOS-Triton",
+    "https://forum.endeavouros.com/t/new-de-and-wm-options-and-live-enviroment-running-wayland-this-is-triton/83528"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
+  "imageCredit": "Qurren / Wikimedia Commons，索泰 GeForce RTX 3060 12GB LHR 显卡资料照，非项目组测试设备，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "title": "EndeavourOS 新安装镜像改用 Wayland，启动选项也决定英伟达显卡装哪套驱动",
+  "lead": "Triton 把试用桌面和安装后的显卡驱动选择连在一起。用虚拟机试装时，高分屏缩放得到改善，但跨系统复制和拖放仍有限制。",
+  "content": "12月30日，基于Arch Linux的发行版EndeavourOS发布代号为Triton的安装镜像。项目组明确划出了这次改动的范围，包括从镜像启动的临时桌面、在线和离线安装流程以及新装系统。已经在用这个发行版并定期更新的用户，无需为了换到Triton重新安装系统。\n\n对使用英伟达显卡的人，第一处需要留心的选择出现在启动菜单。选默认项时，镜像会用开源驱动启动，随后也会把这套驱动装到硬盘上的系统。项目组希望借此减少较新显卡在启动安装介质时遇到的问题。另一个英伟达专用选项只面向图灵架构及更新的显卡，试用和正式安装两个阶段都会采用英伟达驱动。\n\n这意味着同一台工作站用不同选项试装，进入桌面后看到的硬件相同，实际加载的软件可能不同。准备在新系统上跑图形应用的用户，可以先确认试用时选了哪一项，再比较安装前后的表现。仅凭安装画面正常显示，还无法判断正式使用时的渲染性能。\n\n临时桌面现在由KDE Plasma运行在Wayland上，项目组称虚拟机和高像素密度屏幕能够自动调整缩放。新装Plasma时不再默认安装旧的X11会话。其他桌面仍有不同选择，Xfce、Cinnamon和LXQt默认继续使用X11，并自行引入所需组件。安装菜单新增COSMIC，还用预先配置好的Sway接替了原来的i3选项。\n\n在虚拟机里试用，最容易影响日常操作的限制出现在文件和文字传递上。项目组列出的已知问题包括，使用QEMU配合SPICE时，文字无法从客体复制回宿主机，VMware的剪贴板同步不稳定，VirtualBox则没有剪贴板同步。三种环境都不能直接拖放。这份问题清单针对镜像启动的Wayland临时会话，安装到硬盘后的情况还要单独验证。",
+  "insight": "企业制作统一工作站镜像时，值得把启动菜单选项和安装后的驱动版本一并记入验收记录。两台同型号机器即使用同一份镜像，也可能在启动时走了不同的驱动安装路径。先排除这个差异，再追查应用兼容问题，能减少重复装机。"
+}
