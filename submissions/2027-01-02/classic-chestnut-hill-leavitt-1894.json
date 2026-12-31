@@ -1,0 +1,93 @@
+{
+  "id": "classic-chestnut-hill-leavitt-1894",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "波士顿栗树山泵站的三号机，为什么从主力退到备用席？",
+  "gist": "为了给高处送水，工程师想办法让水泵跑得更快。决定哪台机器长期当班的，还有它多久得停下来检修一次。",
+  "source": "美国机械工程师学会、波士顿大都会水务博物馆",
+  "sourceUrl": "https://www.asme.org/about-asme/engineering-history/landmarks/2-leavitt-riedler-pumping-engine",
+  "verifiedSources": [
+    "https://www.asme.org/about-asme/engineering-history/landmarks/2-leavitt-riedler-pumping-engine",
+    "https://waterworksmuseum.org/history/",
+    "https://waterworksmuseum.org/great-engines-hall/"
+  ],
+  "occurredAt": "1894",
+  "category": "供水工程",
+  "risk": "特殊结构需要频繁维护，后来转为辅助泵。",
+  "gap": "按三号机组安装年份记载。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Leavitt-Riedler_Pumping_Engine.JPG",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Leavitt-Riedler_Pumping_Engine.JPG",
+  "imageCredit": "Marcbela 摄，Leavitt-Riedler Pumping Engine，Wikimedia Commons，CC0。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Leavitt-Riedler_Pumping_Engine.JPG",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "美国波士顿 · 栗树山泵站",
+    "opening": "住在坡上的人拧开龙头，水得先爬上坡。波士顿曾把这件事交给一台连汽缸外壁都要用蒸汽保温的大机器。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "水库旁为什么还要建泵站",
+        "body": "水能顺坡往下流，送到高处却得另找动力。波士顿在布赖顿的栗树山水库南侧建了高区供水泵站。1887年开站时，站里已经装了两台霍利－加斯基尔抽水机，每台一天能抽八百万美制加仑。七年后，工程师利维特设计的三号机进了站，接过主力供水的任务。",
+        "facts": [
+          {
+            "label": "泵站启用",
+            "value": "1887年"
+          },
+          {
+            "label": "三号机安装",
+            "value": "1894年"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "让一股蒸汽接连做三次功",
+        "body": "三号机用三级膨胀的蒸汽机带动水泵。蒸汽在一个汽缸里膨胀做功，压力和温度随之下降，接下来还得推动下一级活塞。利维特在汽缸之间装了管式再热器，又给各缸的缸盖和缸筒套上蒸汽夹套。锅炉送来的高压蒸汽分出一路，给这些部件供热。",
+        "facts": [
+          {
+            "label": "动力形式",
+            "value": "三级膨胀"
+          },
+          {
+            "label": "级间加热",
+            "value": "管式再热器"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "抽得越快，阀门越要跟得上",
+        "body": "把视线从汽缸移到水泵，会发现两套各有分工的阀门。蒸汽机的每个汽缸装有四个格栅阀，各靠自己的凸轮控制开合。水泵那一端，活塞往复得越快，留给进出水阀动作的时间就越短。利维特采用了奥地利教授里德勒设计的泵阀机构，让水泵能以更高的速度运转。",
+        "facts": [
+          {
+            "label": "汽缸配汽",
+            "value": "每缸四个格栅阀"
+          },
+          {
+            "label": "泵阀设计来源",
+            "value": "里德勒教授"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "值班表给出的答案",
+        "body": "三号机运转时效率不错，特殊的设计却需要频繁检修。更可靠的阿利斯机组装好后，三号机改做辅助泵，到1928年退役。今天在大都会水务博物馆的大厅里，还能把它和阿利斯、沃辛顿两台原机放在一起看。给城市选泵，除了算开机一天能送多少水，还得算检修那天谁能接班。",
+        "facts": [
+          {
+            "label": "停用年份",
+            "value": "1928年"
+          },
+          {
+            "label": "馆内保存",
+            "value": "三台原装蒸汽抽水机"
+          }
+        ]
+      }
+    ]
+  }
+}
