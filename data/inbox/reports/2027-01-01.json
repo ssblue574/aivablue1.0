@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -24,8 +24,8 @@
       "target": 10,
       "admitted": 14,
       "gap": 0,
-      "waiting": 6,
-      "stalled": 6,
+      "waiting": 4,
+      "stalled": 4,
       "visible": 0,
       "pendingRelease": 14,
       "openTopics": 0,
@@ -129,9 +129,7 @@
       "classic-harrison-siebe-brine-1857",
       "classic-mckay-stripper-bins-1885",
       "classic-wii-pointer-20061202",
-      "intel-ather-konarc-auric-20261230",
       "intel-east-anglia-three-hvdc-20261215",
-      "intel-godhna-kpcl-jsw-20261230",
       "intel-hornsea-three-first-power-20261217",
       "intel-linux75-strix-20261227",
       "intel-seatrium-amigo-process-barges-20261229",
@@ -142,7 +140,7 @@
   "publication": {
     "nextCheck": "2027-01-01T09:00:00+08:00",
     "threshold": 10,
-    "pending": 107,
+    "pending": 108,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -151,8 +149,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 36,
-  "totalAdmitted": 36,
+  "uniqueAdmitted": 37,
+  "totalAdmitted": 37,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -160,7 +158,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "reference": 18
     },
@@ -171,7 +169,7 @@
     },
     "资讯": {
       "admitted": 14,
-      "waiting": 2,
+      "waiting": 0,
       "reference": 10
     },
     "精选": {
@@ -185,17 +183,17 @@
     "through": "2027-01-01",
     "today": {
       "china": 1,
-      "overseas": 0,
+      "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 1
+      "shareKnown": 0.5
     },
     "lastSevenDays": {
       "china": 13,
-      "overseas": 0,
+      "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 1
+      "shareKnown": 0.9285714285714286
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -214,7 +212,7 @@
       },
       "gap": {
         "china": 3,
-        "overseas": 6
+        "overseas": 5
       },
       "met": false
     },
@@ -276,8 +274,9 @@
   "regions": {
     "product": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {
+          "IT": 1,
           "CN": 1
         },
         "subjectUnknown": 0,
@@ -286,10 +285,15 @@
         },
         "sources": {},
         "exposed": {
+          "IT": 1,
           "CN": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "kiwi-electronics.com",
+            1
+          ],
           [
             "waveshare.net",
             1
@@ -297,8 +301,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 13,
+        "total": 14,
         "subjects": {
+          "IT": 1,
           "CN": 13
         },
         "subjectUnknown": 0,
@@ -309,6 +314,7 @@
           "CN": 1
         },
         "exposed": {
+          "IT": 1,
           "CN": 13
         },
         "concentrated": [
@@ -321,6 +327,10 @@
           ],
           [
             "dfrobot.com.cn",
+            1
+          ],
+          [
+            "kiwi-electronics.com",
             1
           ]
         ]
@@ -583,6 +593,7 @@
   "plannedInLibrary": null,
   "plannedExplicitA": null,
   "admittedIds": [
+    "arduino-nano-33-ble-sense-rev2-abx00069-eu",
     "classic-afsluitdijk-vlieter-19320528",
     "classic-arrokoth-lorri-sequence-20190101",
     "classic-benoist-bay-flight-19140101",
@@ -622,6 +633,7 @@
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
+    "arduino-nano-33-ble-sense-rev2-abx00069-eu",
     "classic-afsluitdijk-vlieter-19320528",
     "classic-arrokoth-lorri-sequence-20190101",
     "classic-benoist-bay-flight-19140101",
@@ -663,9 +675,7 @@
     "classic-harrison-siebe-brine-1857",
     "classic-mckay-stripper-bins-1885",
     "classic-wii-pointer-20061202",
-    "intel-ather-konarc-auric-20261230",
     "intel-east-anglia-three-hvdc-20261215",
-    "intel-godhna-kpcl-jsw-20261230",
     "intel-hornsea-three-first-power-20261217",
     "intel-linux75-strix-20261227",
     "intel-seatrium-amigo-process-barges-20261229",

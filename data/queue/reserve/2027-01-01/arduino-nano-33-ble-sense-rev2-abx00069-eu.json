@@ -1,0 +1,174 @@
+{
+  "id": "arduino-nano-33-ble-sense-rev2-abx00069-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino Nano 33 BLE Sense Rev2 无排针版（ABX00069）",
+  "title": "让 Arduino 分辨五种果味饮料，先用一杯清水校准",
+  "gist": "社区开发者给 Nano 33 BLE Sense Rev2 接上多光谱传感器，用透过样品的光识别饮料、估算稀释比例。大陆无排针单板可订，标价 392 元，光学组件另配。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "ABX00069",
+  "category": "智能传感开发板",
+  "price": {
+    "value": 35.49,
+    "currency": "EUR",
+    "type": "荷兰授权经销商 Kiwi Electronics 单件未税在售价"
+  },
+  "source": "Arduino、授权经销商 Kiwi Electronics 与社区作者 ka671-Sensor",
+  "sourceUrl": "https://www.kiwi-electronics.com/en/arduino-nano-33-ble-sense-rev2-11235",
+  "priceSourceUrl": "https://www.kiwi-electronics.com/en/arduino-nano-33-ble-sense-rev2-11235",
+  "occurredAt": "2026-12-22",
+  "occurredAtBasis": "北京时间 2026 年 12 月 22 日 10:54，ka671-Sensor 在提交 17db0a8c 中首次一并公开 JuiceSpectrophotometer.ino、JuicePrediction.h、复现手册和实机显示对照照片。手册列明 ABX00069。随后 604b6c7a 更新许可说明，本文按该版核对固件。日期指社区应用公开交付，开发板此前已上市。",
+  "smartFeature": "开发板对外接 AS7343 采集的九个波段吸光度求平均并与标定样本比对，识别五类饮料，信号过弱时停止给出分类，帮助学生发现实验偏差。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/ka671-Sensor/AS7343-Juice-Spectrophotometer/604b6c7ad437e72cfe4767f2ae9696a53d0a22be/documentation/REPLICATION_GUIDE.md",
+  "chinaPrice": {
+    "value": 392,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.zave.xin/kaifaban/5577",
+    "checkedOn": "2027-01-01"
+  },
+  "purchaseLinks": [
+    {
+      "name": "欣薇商城（ABX00069 可订货，发货时间待确认）",
+      "url": "https://www.zave.xin/kaifaban/5577",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Kiwi Electronics（荷兰，ABX00069 现货）",
+      "url": "https://www.kiwi-electronics.com/en/arduino-nano-33-ble-sense-rev2-11235",
+      "market": "欧盟"
+    },
+    {
+      "name": "ProtoCentral（ABX00069 现货）",
+      "url": "https://protocentral.com/product/arduino-nano-33-ble-sense-rev2/",
+      "market": "印度"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.kiwi-electronics.com/en/arduino-nano-33-ble-sense-rev2-11235",
+    "https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/nano/boards/nano-33-ble-sense-rev2/datasheet/datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://www.zave.xin/kaifaban/5577",
+    "https://protocentral.com/product/arduino-nano-33-ble-sense-rev2/",
+    "https://github.com/ka671-Sensor/AS7343-Juice-Spectrophotometer/commit/17db0a8c2048bac193673ebfe13ce243812f7d19",
+    "https://raw.githubusercontent.com/ka671-Sensor/AS7343-Juice-Spectrophotometer/604b6c7ad437e72cfe4767f2ae9696a53d0a22be/documentation/REPLICATION_GUIDE.md",
+    "https://raw.githubusercontent.com/ka671-Sensor/AS7343-Juice-Spectrophotometer/604b6c7ad437e72cfe4767f2ae9696a53d0a22be/README.md",
+    "https://raw.githubusercontent.com/ka671-Sensor/AS7343-Juice-Spectrophotometer/604b6c7ad437e72cfe4767f2ae9696a53d0a22be/documentation/RESULTS_GUIDE.md",
+    "https://raw.githubusercontent.com/ka671-Sensor/AS7343-Juice-Spectrophotometer/604b6c7ad437e72cfe4767f2ae9696a53d0a22be/firmware/JuiceSpectrophotometer/JuiceSpectrophotometer.ino",
+    "https://raw.githubusercontent.com/ka671-Sensor/AS7343-Juice-Spectrophotometer/604b6c7ad437e72cfe4767f2ae9696a53d0a22be/firmware/JuiceSpectrophotometer/JuicePrediction.h"
+  ],
+  "risk": "教学原型只覆盖五种标定饮料，不能用于食品安全、新鲜度或掺假判定。板上接口限 3.3 V。",
+  "gap": "历史配液体积未完整留存，门槛变化的效果来自旧数据复算。大陆页面未显示现货数量，境外保修需向卖方确认。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/nano/boards/nano-33-ble-sense-rev2/datasheet/assets/featured.jpg",
+  "imageCredit": "© Arduino，Arduino Documentation，Nano 33 BLE Sense Rev2 数据手册 featured.jpg。按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "用清水建立透射光基线，比较样品对不同波段的吸收",
+    "在板上匹配五种饮料的光谱，估算标称稀释比例",
+    "信号过弱时拒绝分类，估算超出标定范围时发出提示"
+  ],
+  "specs": [
+    {
+      "label": "货号",
+      "value": "ABX00069，无预焊排针"
+    },
+    {
+      "label": "处理器",
+      "value": "Arm Cortex-M4F，最高 64 MHz"
+    },
+    {
+      "label": "闪存",
+      "value": "1 MB"
+    },
+    {
+      "label": "运行内存",
+      "value": "256 KB"
+    },
+    {
+      "label": "引脚电平",
+      "value": "3.3 V，不耐受 5 V"
+    },
+    {
+      "label": "外接光谱模块",
+      "value": "Pimoroni PIM707，AS7343，另购"
+    },
+    {
+      "label": "原型显示屏",
+      "value": "128 × 64 像素，兼容 SSD1306，另配"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 光谱实验",
+    "opening": "两杯饮料看起来颜色相近，透过杯子的光也一样吗？把样品换进同一个小槽，学生就能看到开发板依据哪些读数作出判断，又会在哪些情况下认错。",
+    "chapters": [
+      {
+        "kicker": "01｜取样",
+        "title": "先给光路留一份清水读数",
+        "body": "2026 年 12 月 22 日，社区作者 ka671-Sensor 公开了一套在 Arduino Nano 33 BLE Sense Rev2 上运行的饮料识别程序。作者把白光灯和多光谱传感器装在遮光仓两边，中间放盛样品的比色皿。实验开始时，先装入清水，盖好仓盖，从电脑串口发出校准指令。换成饮料后再测，开发板就能比较各个波段透过清水和饮料时的光强。换样时要保持比色皿朝向一致，擦净透明面，否则指纹和光路变化也会影响读数。",
+        "facts": [
+          {
+            "label": "光源",
+            "value": "白光 LED"
+          },
+          {
+            "label": "光谱传感器",
+            "value": "外接 AS7343"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜识别",
+        "title": "用九个波段找最相近的样本",
+        "body": "一次测量连续采集 25 组光谱。程序取其中九个波段的平均吸光度，先检查信号强度，再把光谱的形状与板上保存的 20 组标定特征逐一比较。距离最近的一组决定屏幕上显示哪类饮料。样本来自苹果、橙、菠萝、蔓越莓和黑加仑五种饮料，每种设四档稀释比例。确定类别后，程序再用该类饮料的参数和 450 纳米波段的吸光度估算比例。这个数字对应实验配液时的标称值，不能直接拿来核对包装上的果汁含量。",
+        "facts": [
+          {
+            "label": "每次采集",
+            "value": "25 组光谱"
+          },
+          {
+            "label": "标称稀释范围",
+            "value": "2.5% 至 10%"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜误差",
+        "title": "少把清水认成果汁，也会漏掉淡苹果汁",
+        "body": "如果样品和清水差别很小，仪器会提示信号太弱。作者用原来的记录复算，把判断门槛从 0.02 提高到 0.05 后，九组清水数据中被正确拒绝的由五组增至八组。代价也很直观，标称比例为 4% 的苹果饮料有三组读数，全部被新门槛挡下。这三组来自同一份样品的重复测量。课堂上可以用它讨论怎样权衡误判和漏判。作者没有完整的历史配液记录，储存实验也只有两个时间点，无法据此判断饮料是否新鲜。",
+        "facts": [
+          {
+            "label": "现版门槛",
+            "value": "0.05 吸光度单位"
+          },
+          {
+            "label": "验证方式",
+            "value": "用既有数据复算"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜搭建",
+        "title": "订购前先看清板号和配件",
+        "body": "1 月 1 日核价时，欣薇商城的 ABX00069 单板标价 392 元，可下单，交期需另问。荷兰 Kiwi Electronics 显示还有一件，未税价 35.49 欧元。印度 ProtoCentral 现货价为 4495 卢比。三处报价均不含光谱模块、屏幕和遮光仓。复现手册指定无预焊排针版，接入面包板前需准备排针。电脑端需在 Arduino IDE 安装 Mbed OS Nano 板卡包及传感器、显示屏驱动库，把模型头文件和主程序放在同一目录。单板保修向各卖方确认，社区程序另查作者文档。",
+        "facts": [
+          {
+            "label": "无排针版",
+            "value": "ABX00069"
+          },
+          {
+            "label": "预焊排针版",
+            "value": "ABX00070"
+          }
+        ]
+      }
+    ]
+  }
+}
