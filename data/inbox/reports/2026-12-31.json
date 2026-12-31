@@ -22,15 +22,15 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 4,
       "stalled": 4,
       "visible": 0,
-      "pendingRelease": 14,
+      "pendingRelease": 15,
       "openTopics": 19,
-      "nextDayDrafts": 8,
-      "reserveGap": 2,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
       "rehearsed": 6,
@@ -128,6 +128,7 @@
       "untested": [
         "classic-arrokoth-lorri-sequence-20190101",
         "intel-aws-hyperpod-inference-20261230",
+        "intel-goheung-bess-six-hour-20261231",
         "intel-sharonai-gpu-recontract-20261230"
       ]
     },
@@ -151,6 +152,7 @@
       "intel-aws-hyperpod-inference-20261230",
       "intel-badarpur-free-flow-20261230",
       "intel-bukulsan-yangsan-rail-20261230",
+      "intel-goheung-bess-six-hour-20261231",
       "intel-guangzhou-metro-through-20261230",
       "intel-sharonai-gpu-recontract-20261230",
       "intel-tesla-shanghai-million-20261230",
@@ -172,7 +174,7 @@
   "publication": {
     "nextCheck": "2026-12-31T21:00:00+08:00",
     "threshold": 10,
-    "pending": 56,
+    "pending": 57,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -181,8 +183,8 @@
     },
     "targetDay": "2026-12-31"
   },
-  "uniqueAdmitted": 36,
-  "totalAdmitted": 34,
+  "uniqueAdmitted": 37,
+  "totalAdmitted": 35,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -200,7 +202,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 14,
+      "admitted": 15,
       "waiting": 1,
       "reference": 10
     },
@@ -368,21 +370,21 @@
     },
     "intel": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "HK": 3,
           "VN": 1,
           "CN": 2,
-          "HK": 2,
           "IN": 1,
           "KR": 1
         },
         "exposed": {
+          "HK": 3,
           "VN": 1,
           "CN": 2,
-          "HK": 2,
           "IN": 1,
           "KR": 1
         },
@@ -390,7 +392,7 @@
         "topSources": [
           [
             "info.gov.hk",
-            2
+            3
           ],
           [
             "news.cn",
@@ -411,14 +413,14 @@
         ]
       },
       "lastSevenDays": {
-        "total": 115,
+        "total": 116,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "HK": 6,
           "VN": 6,
           "CN": 24,
-          "HK": 5,
           "IN": 13,
           "KR": 5,
           "BR": 4,
@@ -434,9 +436,9 @@
           "JP": 1
         },
         "exposed": {
+          "HK": 6,
           "VN": 6,
           "CN": 24,
-          "HK": 5,
           "IN": 13,
           "KR": 5,
           "BR": 4,
@@ -461,7 +463,7 @@
           ],
           [
             "info.gov.hk",
-            5
+            6
           ],
           [
             "nasa.gov",
@@ -693,6 +695,7 @@
     "intel-hangzhou-deqing-through-20261230",
     "intel-hk-corpid-20261229",
     "intel-hk-easy-boundary-20261229",
+    "intel-hk-santin-hydrogen-site-20261229",
     "intel-iss-loop-restart-20261229",
     "intel-niri-global-shortcuts-20261229",
     "intel-ratlam-lithium-lines-20261229",
@@ -732,6 +735,7 @@
     "intel-hangzhou-deqing-through-20261230",
     "intel-hk-corpid-20261229",
     "intel-hk-easy-boundary-20261229",
+    "intel-hk-santin-hydrogen-site-20261229",
     "intel-iss-loop-restart-20261229",
     "intel-niri-global-shortcuts-20261229",
     "intel-ratlam-lithium-lines-20261229",
