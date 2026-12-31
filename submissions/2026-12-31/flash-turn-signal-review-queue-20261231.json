@@ -1,0 +1,27 @@
+{
+  "id": "flash-turn-signal-review-queue-20261231",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-31",
+  "sourceUrl": "https://github.com/a842869143-source/codex-turn-signal/releases/tag/v0.5.0",
+  "eventSourceUrl": "https://github.com/a842869143-source/codex-turn-signal/releases/tag/v0.5.0",
+  "verifiedSources": [
+    "https://github.com/a842869143-source/codex-turn-signal/releases/tag/v0.5.0",
+    "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/7156af94fe987fc684fd099c9fefd1812ab2b536/README.md",
+    "https://github.com/a842869143-source/codex-turn-signal/releases/download/v0.5.0/Turn-Signal-Demo.html",
+    "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/7156af94fe987fc684fd099c9fefd1812ab2b536/docs/guide.zh-CN.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/7156af94fe987fc684fd099c9fefd1812ab2b536/docs/showcase/queue.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/a842869143-source/codex-turn-signal/7156af94fe987fc684fd099c9fefd1812ab2b536/LICENSE",
+  "imageCredit": "Turn Signal 核对清单中的五个模拟会话。Copyright (c) 2026 a842869143-source，MIT License。",
+  "source": "Turn Signal 开发者 a842869143-source",
+  "eventName": "Turn Signal v0.5.0 会话核对清单软件公开演示",
+  "title": "七个会话里有五个需要处理，Turn Signal 公开演示如何逐项核对",
+  "lead": "12月31日，独立开发者 a842869143-source 用七个模拟的 Codex 会话演示了 Turn Signal 的新核对清单。用户能先看异常记录，再决定哪些事项留到稍后处理，全程无需登录 Codex。",
+  "content": "在浏览器打开离线演示文件，按 I 键，七个会话中有五个进入待核对清单。以排队卡住的会话为例，按 J 或 K 可以前后切换，预览最近的事件和处理建议。浏览这些记录时，未读提示仍然保留。\\n\\n按 E 键，当前项会移到“已核对”。这一操作只改变清单里的分类，不会批准请求，也不会让原来的任务重新运行。遇到暂时难以判断的情况，可以选推迟五分钟、十五分钟或半小时。期间如果有新的输入或状态变化，这一项可能提前回到清单。\\n\\n需要换人接手时，可以把待核对原因、数量和建议保存为 Markdown 文件。摘要省略会话标题、文件名和逐条事件。核对记录只在当前标签页内有效，刷新页面就会清空。",
+  "insight": "交接摘要可以说明还剩哪几类异常，却无法指出具体是哪一个任务。接手人仍要对照原会话确认请求，避免把清单上的完成标记误当成任务执行结果。"
+}
