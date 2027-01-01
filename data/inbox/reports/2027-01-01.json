@@ -29,12 +29,12 @@
       "visible": 0,
       "pendingRelease": 14,
       "openTopics": 20,
-      "nextDayDrafts": 8,
-      "reserveGap": 2,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 3,
-      "verifiedReserveGap": 7
+      "rehearsed": 8,
+      "verifiedReserveGap": 2
     },
     "startup": {
       "label": "初创雷达",
@@ -80,7 +80,7 @@
       "visible": 0,
       "pendingRelease": 21,
       "openTopics": 1,
-      "nextDayDrafts": 14,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -105,30 +105,31 @@
         "classic-gargamelle-eight-views-19730719",
         "classic-hulett-riding-grab-1899",
         "classic-iwakuni-timber-renewal-1674",
-        "classic-jodrell-tilt-bearings-19570802",
         "classic-loschwitz-haul-rope-19010506",
+        "classic-luna-sodium-cloud-19590102",
         "classic-prague-unequal-hours-1410",
         "classic-tehachapi-overlap-1876",
+        "intel-au-stc-home-battery-20270101",
+        "intel-gb48001-mechanical-release-20270101",
         "intel-mataian-bridge-north-20261231",
+        "intel-sg-erp2-obu-20270101",
+        "intel-uk-eu-ev-cell-origin-20270101",
         "intel-vanki-wind-sixth-20261231",
-        "intel-wpd-293-germany-20261231"
+        "intel-wpd-293-germany-20261231",
+        "intel-wuhu-rail-headway-20270101"
       ],
       "failed": [
+        "classic-jodrell-tilt-bearings-19570802",
         "intel-sakarya-irm-mukavemet-20261231"
       ],
       "untested": [
-        "classic-luna-sodium-cloud-19590102",
         "classic-nikon-f3-mirror-meter-1980",
         "classic-sax-conical-family-1846",
         "classic-sheffield-converter-air-1856",
-        "intel-au-stc-home-battery-20270101",
-        "intel-gb48001-mechanical-release-20270101",
-        "intel-sg-erp2-obu-20270101",
-        "intel-uk-eu-ev-cell-origin-20270101",
-        "intel-wuhu-rail-headway-20270101"
+        "intel-eu-ecall-packet-20270101"
       ]
     },
-    "checkedAt": "2027-01-01T00:38:26.066Z",
+    "checkedAt": "2027-01-01T03:27:39.212Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-chestnut-hill-leavitt-1894",
@@ -136,7 +137,6 @@
       "classic-gargamelle-eight-views-19730719",
       "classic-hulett-riding-grab-1899",
       "classic-iwakuni-timber-renewal-1674",
-      "classic-jodrell-tilt-bearings-19570802",
       "classic-loschwitz-haul-rope-19010506",
       "classic-luna-sodium-cloud-19590102",
       "classic-nikon-f3-mirror-meter-1980",
@@ -145,6 +145,7 @@
       "classic-sheffield-converter-air-1856",
       "classic-tehachapi-overlap-1876",
       "intel-au-stc-home-battery-20270101",
+      "intel-eu-ecall-packet-20270101",
       "intel-gb48001-mechanical-release-20270101",
       "intel-mataian-bridge-north-20261231",
       "intel-sg-erp2-obu-20270101",
@@ -491,32 +492,48 @@
         ]
       },
       "next": {
-        "total": 3,
+        "total": 8,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "AU": 1,
+          "CN": 1,
           "TW": 1,
+          "SG": 1,
+          "GB": 1,
           "IN": 1,
           "SE": 1
         },
         "exposed": {
+          "AU": 1,
+          "CN": 1,
           "TW": 1,
+          "SG": 1,
+          "GB": 1,
           "IN": 1,
           "SE": 1
         },
         "concentrated": [],
         "topSources": [
           [
+            "cer.gov.au",
+            1
+          ],
+          [
+            "gov.uk",
+            1
+          ],
+          [
+            "miit-eidc.org.cn",
+            1
+          ],
+          [
             "ntpc.co.in",
             1
           ],
           [
-            "placera.se",
-            1
-          ],
-          [
-            "thbu4.thb.gov.tw",
+            "onemotoring.lta.gov.sg",
             1
           ]
         ]
