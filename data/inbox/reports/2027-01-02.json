@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 0,
-      "gap": 10,
+      "admitted": 1,
+      "gap": 9,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 10,
+      "writeNow": 9,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -89,9 +89,9 @@
     }
   },
   "priority": [
-    "startup",
     "flash",
-    "product"
+    "product",
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -134,7 +134,7 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 40,
+    "pending": 41,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -143,7 +143,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 34,
+  "uniqueAdmitted": 35,
   "totalAdmitted": 34,
   "lines": {
     "科技": {
@@ -476,19 +476,28 @@
     },
     "startup": {
       "today": {
-        "total": 0,
-        "subjects": {},
+        "total": 1,
+        "subjects": {
+          "US": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
-        "exposed": {},
+        "exposed": {
+          "US": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "zipline.com",
+            1
+          ]
+        ]
       },
       "lastSevenDays": {
-        "total": 57,
+        "total": 58,
         "subjects": {
-          "US": 11,
+          "US": 12,
           "JP": 8,
           "CN": 10,
           "DE": 3,
@@ -518,7 +527,7 @@
           "CN": 1
         },
         "exposed": {
-          "US": 11,
+          "US": 12,
           "JP": 8,
           "CN": 10,
           "DE": 3,
@@ -538,7 +547,9 @@
           "NZ": 1,
           "CH": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "US"
+        ],
         "topSources": [
           [
             "prnewswire.com",
@@ -584,7 +595,7 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 0,
+    "admitted": 1,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -631,7 +642,8 @@
     "intel-uk-eu-ev-cell-origin-20270101",
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
-    "intel-wuhu-rail-headway-20270101"
+    "intel-wuhu-rail-headway-20270101",
+    "startup-zipline-amazon-now-20261218"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -668,7 +680,8 @@
     "intel-uk-eu-ev-cell-origin-20270101",
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
-    "intel-wuhu-rail-headway-20270101"
+    "intel-wuhu-rail-headway-20270101",
+    "startup-zipline-amazon-now-20261218"
   ],
   "waitingIds": [
     "classic-harrison-siebe-brine-1857",
