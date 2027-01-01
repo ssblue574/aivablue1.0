@@ -1,10 +1,23 @@
 {
   "date": "2027-01-01",
-  "mailboxCommit": "760a307e9b587ef6b251592f162c21c2189d13a8",
-  "mailboxFiles": 0,
-  "processed": 0,
+  "mailboxCommit": "e022032fad4adfde4729ad2e0a43bd0c5a3312a9",
+  "mailboxFiles": 1,
+  "processed": 1,
   "deferred": 0,
-  "imported": 0,
-  "records": [],
-  "planGeneratedAt": "2027-01-01T10:15:35.578+08:00"
+  "imported": 1,
+  "records": [
+    {
+      "file": "rss-handoff/2027-01-01/ksb-ai-omatic-full-ownership-20261221.json",
+      "blob": "a28f06f797bd363caf4db620811bb4fa48fa0968",
+      "mailboxCommit": "e022032fad4adfde4729ad2e0a43bd0c5a3312a9",
+      "status": "imported",
+      "packetSha256": "70eab60f0ef41fff972a1a958a9031cf83c66a60ea463a1d25dea9cb64ead8ce",
+      "eventKey": "ksb-ai-omatic-full-ownership-20261221",
+      "requestedId": "startup-ksb-ai-omatic-full-ownership-20261221",
+      "candidateId": "startup-ksb-ai-omatic-full-ownership-20261221",
+      "origin": "rss-handoff",
+      "planStatus": "selected"
+    }
+  ],
+  "planGeneratedAt": "2027-01-01T17:10:02.650+08:00"
 }
