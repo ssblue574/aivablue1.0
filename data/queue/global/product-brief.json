@@ -22,13 +22,13 @@
     "priceConflicts": 0,
     "targets": 94,
     "issued": 2,
-    "pending": 6,
+    "pending": 4,
     "restricted": 2,
-    "pages": 88,
-    "readable": 71,
+    "pages": 90,
+    "readable": 73,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 48,
+    "nativeImages": 50,
     "imageChecked": 8,
     "imageHeaders": 8,
     "salesReview": 0,
@@ -430,13 +430,13 @@
         "priceConflicts": 0,
         "targets": 94,
         "issued": 2,
-        "pending": 6,
+        "pending": 4,
         "restricted": 2,
-        "pages": 88,
-        "readable": 71,
+        "pages": 90,
+        "readable": 73,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 48,
+        "nativeImages": 50,
         "imageChecked": 8,
         "imageHeaders": 8,
         "salesReview": 0,
@@ -8280,7 +8280,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -8402,7 +8403,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -11341,6 +11343,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/043/322.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人将有数字身份,《机器人产品标识码》国标正式发布 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/71aa13fb-5364-4019-883d-1ea954d87b15.jpg"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
       "day": "2027-01-01",
       "attempts": 1,
@@ -11364,6 +11379,19 @@
         ],
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/220.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "印度公布军用人形机器人 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/1ad55582-310c-47cc-9bbf-bccb14398c5c.jpg"
       }
     },
     {
@@ -11952,22 +11980,22 @@
     },
     {
       "hour": 12,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2027-01-01T15:17:12.425Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 13,
       "family": "智能收音",
       "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
       "checkedAt": "2027-01-01T12:43:36.001Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 13,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2027-01-01T11:31:43.362Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
