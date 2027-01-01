@@ -1,0 +1,173 @@
+{
+  "id": "arduino-uno-r3-a000066-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino UNO R3 开发板（Rev3，A000066）",
+  "title": "循迹车在弯道丢了黑线，UNO R3 如何记住往哪边找？",
+  "gist": "越南学生团队公开三探头循迹车程序。Arduino UNO R3 根据红外读数调整两侧轮速，短暂丢线后沿上一次纠偏方向找回路线，遇到整条黑色停车标记则等待确认。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "UNO",
+  "category": "智能机器人 · 循迹控制开发板",
+  "price": {
+    "value": 29.3,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城 Rev3 单板含税在售价"
+  },
+  "source": "Arduino、Phạm Anh Tuấn 等三人的 PTIT 胡志明市校区课程项目",
+  "sourceUrl": "https://store.arduino.cc/products/arduino-uno-rev3",
+  "priceSourceUrl": "https://store.arduino.cc/products/arduino-uno-rev3",
+  "occurredAt": "2026-12-09",
+  "occurredAtBasis": "北京时间 2026 年 12 月 9 日，phtun206 在提交 36b9709 中首次公开 UNO R3 循迹车的基础版和状态机版固件、接线图、实物照片及室内测试说明。日期对应社区项目交付，开发板此前已上市。",
+  "smartFeature": "三枚红外传感器检测路面黑线，UNO R3 判断偏移方向并控制左右轮速，丢线后根据先前转向搜索路线，减少弯道上需要人工扶正的情况。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/phtun206/arduino-line-follower-robot/36b97098b699170ec9d0bba7e09dd9c9a47d3946/README.md",
+  "chinaPrice": {
+    "value": 169,
+    "currency": "CNY",
+    "checkedOn": "2027-01-02",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-51.html"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · DFR0181 原装 UNO R3 现货",
+      "market": "中国大陆",
+      "url": "https://www.dfrobot.com.cn/goods-51.html"
+    },
+    {
+      "name": "Arduino 欧洲官方商城 · A000066 Rev3 可下单",
+      "market": "欧盟",
+      "url": "https://store.arduino.cc/products/arduino-uno-rev3"
+    },
+    {
+      "name": "Arduino 美国官方商城 · A000066 Rev3 可下单",
+      "market": "美国",
+      "url": "https://store-usa.arduino.cc/products/arduino-uno-rev3"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/arduino-uno-rev3",
+    "https://www.dfrobot.com.cn/goods-51.html",
+    "https://docs.arduino.cc/hardware/uno-rev3/",
+    "https://github.com/phtun206/arduino-line-follower-robot/commit/36b97098b699170ec9d0bba7e09dd9c9a47d3946",
+    "https://raw.githubusercontent.com/phtun206/arduino-line-follower-robot/36b97098b699170ec9d0bba7e09dd9c9a47d3946/README.md",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/uno/boards/uno-rev3/datasheet/en-datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://store-usa.arduino.cc/products/arduino-uno-rev3",
+    "https://raw.githubusercontent.com/phtun206/arduino-line-follower-robot/36b97098b699170ec9d0bba7e09dd9c9a47d3946/firmware/line_follower_fsm/line_follower_fsm.ino",
+    "https://raw.githubusercontent.com/phtun206/arduino-line-follower-robot/36b97098b699170ec9d0bba7e09dd9c9a47d3946/docs/CONTROL_ALGORITHM_FSM.md",
+    "https://raw.githubusercontent.com/phtun206/arduino-line-follower-robot/36b97098b699170ec9d0bba7e09dd9c9a47d3946/docs/HARDWARE_AND_WIRING.md",
+    "https://raw.githubusercontent.com/phtun206/arduino-line-follower-robot/36b97098b699170ec9d0bba7e09dd9c9a47d3946/platformio.ini"
+  ],
+  "risk": "丢线后程序可能继续驱动车轮，调试要留出安全空间并能随时断电。底盘、探头和电机驱动需另备。",
+  "gap": "测试结果来自项目团队，尚未核实阳光直射、反光路面和不同底盘条件下的表现。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/uno/boards/uno-rev3/datasheet/assets/featured.jpg",
+  "imageCredit": "© Arduino，Arduino Documentation，UNO R3 数据手册 A000066 主图 featured.jpg，按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "三路红外信号组合识别居中、偏移、丢线和停车标记",
+    "根据偏移程度调整内外轮速度，丢线时参考上一次转向",
+    "三路持续检测到黑色满 80 毫秒后停车，串口同步报告状态"
+  ],
+  "specs": [
+    {
+      "label": "原厂货号",
+      "value": "A000066"
+    },
+    {
+      "label": "型号版本",
+      "value": "Arduino UNO R3（Uno Rev3）"
+    },
+    {
+      "label": "大陆渠道货号",
+      "value": "DFR0181"
+    },
+    {
+      "label": "主控",
+      "value": "ATmega328P"
+    },
+    {
+      "label": "主频",
+      "value": "16 MHz"
+    },
+    {
+      "label": "数字输入输出",
+      "value": "14 路，其中 6 路可输出 PWM"
+    },
+    {
+      "label": "模拟输入",
+      "value": "6 路"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 循迹机器人",
+    "opening": "把一段黑胶带贴成弯道，小车一冲出线就得靠人捡回来。越南 PTIT 胡志明市校区的三名学生给车加了一条规则，让它在看不见线时也能参考上一次转向。",
+    "chapters": [
+      {
+        "kicker": "01｜感知",
+        "title": "三个探头怎样读一条线",
+        "body": "团队在车头横排了三枚 TCRT5000 红外传感器，分别接到 UNO R3 的 A0、A1 和 A2。程序把它们当作数字输入，约定探头读到黑线时输出高电平。只有中间一路读到黑色，车就向前走。左边和中间同时读到黑色时，小车减慢左轮，向左缓缓纠偏。若只剩最左边的探头还压在线上，程序会把左右轮的速度差进一步拉大。复现前可以先移动一张带黑线的白纸，检查三路信号的顺序和极性。",
+        "facts": [
+          {
+            "label": "测试路线",
+            "value": "白底，黑线宽 2 厘米"
+          },
+          {
+            "label": "传感器组合",
+            "value": "三路共八种读数"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜找线",
+        "title": "看不见路线时，上一弯提供线索",
+        "body": "三个探头都没有读到黑色，程序会切换到找线状态。如果之前向左修正，它就让左轮停下、右轮继续转，车身朝左搜索。上次向右则反过来。只要有探头重新发现黑色，程序就回到循迹状态。这个办法依赖一个前提，最近一次转向仍然指向路线。车被人挪过位置，记下来的方向就可能失效。若还没有转向记录，小车会继续前行。因此调试要在地面上留出足够空间，避免让车沿桌边行驶。",
+        "facts": [
+          {
+            "label": "找线依据",
+            "value": "最近一次纠偏方向"
+          },
+          {
+            "label": "驱动模块",
+            "value": "L298N 双路电机驱动"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜停车",
+        "title": "经过黑色横条，先等八十毫秒",
+        "body": "如果三个探头一起读到黑色，车可能碰上了停车标记，也可能只是瞬间受到干扰。程序要等全黑读数持续八十毫秒才进入停车状态。停下后，重新让中间探头单独对准黑线，车又会开始循迹。需要拿起车检查轮组时，应先断电。想知道为什么没停，可以用电脑打开串口监视器，观察每两百毫秒输出一次的运行状态、三路读数和转向记录。日志的间隔比停车确认时间长，短暂信号可能没有出现在记录里。",
+        "facts": [
+          {
+            "label": "串口波特率",
+            "value": "9600"
+          },
+          {
+            "label": "启动等待",
+            "value": "2 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜复现",
+        "title": "先选对程序，再调自己的底盘",
+        "body": "项目提供基础版和状态机版，使用 PlatformIO 时默认构建后者。团队报告，在室内实验照明下，小车能通过半径至少十五厘米的弯道，中心线偏差在一厘米以内。换用其他电机后，直行参数也要重调，作者给左右轮的初始控制值分别是七十和八十。DFRobot 创客商城的意大利原装 UNO R3 单板现货为 169 元，欧洲原厂同款含税价为 29.30 欧元。车架、电机和传感器另购，课程程序的问题需要查项目文档，板卡售后请向购买渠道确认。",
+        "facts": [
+          {
+            "label": "原厂版本",
+            "value": "Uno Rev3，A000066"
+          },
+          {
+            "label": "美国商城",
+            "value": "单板 27.60 美元"
+          }
+        ]
+      }
+    ]
+  }
+}

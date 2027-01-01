@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -144,7 +144,7 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 45,
+    "pending": 46,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -153,8 +153,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 39,
-  "totalAdmitted": 35,
+  "uniqueAdmitted": 40,
+  "totalAdmitted": 36,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -162,7 +162,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 2,
+      "admitted": 3,
       "waiting": 0,
       "reference": 18
     },
@@ -187,17 +187,17 @@
     "through": "2027-01-02",
     "today": {
       "china": 0,
-      "overseas": 2,
+      "overseas": 3,
       "unknown": 0,
       "common": 0,
       "shareKnown": 0
     },
     "lastSevenDays": {
       "china": 16,
-      "overseas": 8,
+      "overseas": 9,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.6666666666666666
+      "shareKnown": 0.64
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -216,7 +216,7 @@
       },
       "gap": {
         "china": 4,
-        "overseas": 4
+        "overseas": 3
       },
       "met": false
     },
@@ -278,28 +278,28 @@
   "regions": {
     "product": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {
-          "IT": 2
+          "IT": 3
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
         "exposed": {
-          "IT": 2
+          "IT": 3
         },
         "concentrated": [],
         "topSources": [
           [
             "store.arduino.cc",
-            2
+            3
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 24,
+        "total": 25,
         "subjects": {
-          "IT": 7,
+          "IT": 8,
           "CN": 16,
           "GB": 1
         },
@@ -312,7 +312,7 @@
           "CN": 1
         },
         "exposed": {
-          "IT": 7,
+          "IT": 8,
           "CN": 16,
           "GB": 1
         },
@@ -327,7 +327,7 @@
           ],
           [
             "store.arduino.cc",
-            6
+            7
           ],
           [
             "dfrobot.com.cn",
@@ -633,6 +633,7 @@
   "admittedIds": [
     "arduino-due-a000062-eu",
     "arduino-portenta-h7-abx00042-eu",
+    "arduino-uno-r3-a000066-eu",
     "classic-canon-f1-film-back-1971",
     "classic-cape-henry-daymark-1881",
     "classic-chestnut-hill-leavitt-1894",
@@ -675,6 +676,7 @@
   "awaitingReleaseIds": [
     "arduino-due-a000062-eu",
     "arduino-portenta-h7-abx00042-eu",
+    "arduino-uno-r3-a000066-eu",
     "classic-canon-f1-film-back-1971",
     "classic-cape-henry-daymark-1881",
     "classic-chestnut-hill-leavitt-1894",
