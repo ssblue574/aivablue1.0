@@ -11,7 +11,7 @@
       "stalled": 0,
       "visible": 0,
       "pendingRelease": 3,
-      "openTopics": 0,
+      "openTopics": 23,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 7,
@@ -28,7 +28,7 @@
       "stalled": 4,
       "visible": 0,
       "pendingRelease": 14,
-      "openTopics": 0,
+      "openTopics": 20,
       "nextDayDrafts": 8,
       "reserveGap": 2,
       "writeNow": 0,
@@ -45,7 +45,7 @@
       "stalled": 2,
       "visible": 0,
       "pendingRelease": 0,
-      "openTopics": 0,
+      "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 10,
@@ -79,8 +79,8 @@
       "stalled": 3,
       "visible": 0,
       "pendingRelease": 21,
-      "openTopics": 0,
-      "nextDayDrafts": 10,
+      "openTopics": 1,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -117,6 +117,7 @@
         "intel-sakarya-irm-mukavemet-20261231"
       ],
       "untested": [
+        "classic-luna-sodium-cloud-19590102",
         "intel-au-stc-home-battery-20270101",
         "intel-gb48001-mechanical-release-20270101",
         "intel-sg-erp2-obu-20270101",
@@ -134,6 +135,7 @@
       "classic-iwakuni-timber-renewal-1674",
       "classic-jodrell-tilt-bearings-19570802",
       "classic-loschwitz-haul-rope-19010506",
+      "classic-luna-sodium-cloud-19590102",
       "classic-prague-unequal-hours-1410",
       "classic-tehachapi-overlap-1876",
       "intel-au-stc-home-battery-20270101",
@@ -632,16 +634,27 @@
     "admitted": 0,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 88,
+  "selectedIds": 56,
+  "assignedDistinct": 56,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 56,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 30,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "arduino-nano-33-ble-sense-rev2-abx00069-eu",
     "arduino-uno-r4-wifi-abx00087-eu",
