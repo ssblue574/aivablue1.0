@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 6,
-      "gap": 4,
+      "admitted": 7,
+      "gap": 3,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 6,
+      "pendingRelease": 7,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 4,
+      "writeNow": 3,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -154,7 +154,7 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 49,
+    "pending": 50,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -163,7 +163,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 43,
+  "uniqueAdmitted": 44,
   "totalAdmitted": 36,
   "lines": {
     "科技": {
@@ -496,33 +496,38 @@
     },
     "startup": {
       "today": {
-        "total": 6,
+        "total": 7,
         "subjects": {
+          "JP": 2,
           "KR": 1,
           "CN": 1,
           "US": 2,
-          "JP": 1,
           "NZ": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "JP": 1
+          "JP": 2
         },
         "exposed": {
+          "JP": 2,
           "KR": 1,
           "CN": 1,
           "US": 2,
-          "JP": 1,
           "NZ": 1
         },
         "concentrated": [
+          "JP",
           "US"
         ],
         "topSources": [
           [
             "prnewswire.com",
             3
+          ],
+          [
+            "aillis.jp",
+            1
           ],
           [
             "aquafortus.net",
@@ -539,12 +544,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 63,
+        "total": 64,
         "subjects": {
+          "JP": 10,
           "KR": 5,
           "CN": 11,
           "US": 13,
-          "JP": 9,
           "NZ": 2,
           "DE": 3,
           "IT": 1,
@@ -564,17 +569,17 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "JP": 5,
+          "JP": 6,
           "KR": 1,
           "SE": 2,
           "DE": 1,
           "CN": 1
         },
         "exposed": {
+          "JP": 10,
           "KR": 5,
           "CN": 11,
           "US": 13,
-          "JP": 9,
           "NZ": 2,
           "DE": 3,
           "IT": 1,
@@ -612,7 +617,7 @@
             1
           ],
           [
-            "airev.aero",
+            "aillis.jp",
             1
           ]
         ]
@@ -639,7 +644,7 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 6,
+    "admitted": 7,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -690,6 +695,7 @@
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
     "intel-wuhu-rail-headway-20270101",
+    "startup-aillis-murata-nodoca-20261204",
     "startup-aquafortus-abx-permian-20261214",
     "startup-bak-cobak-requirements-20261208",
     "startup-hyperaccel-thailand-bertha500-20261228",
@@ -736,6 +742,7 @@
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
     "intel-wuhu-rail-headway-20270101",
+    "startup-aillis-murata-nodoca-20261204",
     "startup-aquafortus-abx-permian-20261214",
     "startup-bak-cobak-requirements-20261208",
     "startup-hyperaccel-thailand-bertha500-20261228",
