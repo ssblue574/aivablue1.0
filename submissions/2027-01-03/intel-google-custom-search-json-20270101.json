@@ -1,0 +1,24 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-google-custom-search-json-20270101",
+  "occurredAt": "2027-01-01",
+  "source": "Google 开发者文档",
+  "sourceUrl": "https://developers.google.com/custom-search/v1/overview",
+  "verifiedSources": [
+    "https://developers.google.com/custom-search/v1/overview",
+    "https://hasdata.com/blog/google-custom-search-json-api-migration",
+    "https://developers.google.com/custom-search/v1/using_rest",
+    "https://www.searchenginejournal.com/google-documents-partner-only-api-for-full-web-search-results/589194/"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Google_1300_Charleston_building.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Google_1300_Charleston_building.jpg",
+  "imageCredit": "Coolcaesar / English Wikipedia，经 Wikimedia Commons 发布。美国山景城 Charleston Road 1300 号谷歌办公楼资料照，非服务机房。裁切转码沿用 CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+  "title": "Google 自定义搜索 JSON 接口到达停服日，站内搜索框和后台取数要分开检查",
+  "lead": "Google 将2027年1月1日列为 Custom Search JSON API 停服日。网页上的搜索框仍能显示结果，不能据此判断后台依赖的链接、标题和摘要也能正常返回。",
+  "content": "有些网站把搜索框放在帮助中心首页，还会在用户提交问题时，自动从资料库里找出几篇相关文章。用户看见的都是一排链接，背后却可能走两条不同的路径。前者可以由嵌入网页的搜索组件直接呈现，后者往往要由程序先取得结构化结果，再按业务规则筛选和排序。\n\n2027年1月1日，Google 为自定义搜索 JSON 接口设定的老客户迁移期结束。开发者文档明确把这一天列为服务停止日期。此前这项接口已经停止接收新客户。做接口迁移分析的 HasData 也将网页组件与程序调用分开列出，原有的可编程搜索网页组件仍有自己的适用条件。这次终止的是通过特定接口获取结果的服务，不能据此判断所有使用谷歌搜索框的网站都会同时失去搜索功能。\n\n从 Google 的开发文档可以看出，旧接口把搜索引擎标识和查询词作为请求参数，返回结果中的 items 数组列出网址、标题和文本摘要，另有信息指向上一页或下一页。把这份数据交给帮助中心后，程序可以先剔除过期文档，再把标题和链接放进客服界面。只在页面上嵌入一个能显示搜索结果的组件，原来的筛选程序仍然拿不到所需字段。\n\n接下来的选择取决于要查哪些网站。Google 在迁移说明里把不超过50个域名的检索场景列为可以考虑 Vertex AI Search 的用途。需要搜索整个互联网的客户则被引向单独的联系表单。行业媒体 Search Engine Journal 查阅另一项网络搜索服务的公开文档后也指出，合作方调用时需要与协议关联的客户标识。能读到文档并不意味着原有账户已经获得调用资格。\n\n中国出海团队排查多语种帮助中心时，可以挑选一组曾经有结果的中文、英文和当地语言问题，逐项对照新旧系统返回的目标网址、摘要和翻页情况。还应把服务报错与确实没有匹配文档分开记录。官方给出了统一的停服节点，具体网站有没有中断、换用其他服务后能找回多少原有文档，仍需以各自的调用日志和检索测试为准。",
+  "insight": "最容易漏掉的是没有搜索框的调用点，例如客服录入问题后自动出现的推荐文章。验收时同时记录请求成功率和正确文档进入前三条的比例，能把接口故障与排序退化分开，也能发现程序把异常当成空结果吞掉的情况。"
+}
