@@ -182,11 +182,23 @@ const flashFields = ['launch','eventName','eventSourceUrl','video'];
 const recordedDemo = /(?:已|正式|首次|对外)?公开(?:了|发布了?)?[^。！？\n]{0,36}(?:软件|产品|功能|操作|实机|技术|系统)演示(?:视频|录像|实录)?|(?:演示视频|操作演示|实机演示)(?:已|正式)?(?:上线|公开|发布)/;
 // “公开了某某的离线交互演示” is a completed event. A product name,
 // an eventName field or the mere presence of a demo link is not one.
-export function releasedInteractiveDemo(x) {
+export function releasedInteractiveDemo(x,previousVersion=0) {
   const headline=[x.title,x.lead].join(' ');
-  return x.channel==='flash' && x.launch===true &&
-    /(?:公开了|发布了|已公开|已发布|上线了)[^。！？\n]{0,48}(?:离线|在线)?交互(?:式)?演示(?:[，。！？、：；\s]|$)/.test(headline) &&
-    !/(?:尚未|并未|未曾|没有|计划|将要|预告|预览图|仅公布|报名|下周|明日|即将)/.test(headline);
+  if(x.channel!=='flash'||x.launch!==true||
+    /(?:尚未|并未|未曾|没有|未发布|未演示|计划|将要|预告|预览图|仅公布|报名|下周|明日|即将|拟发布|尚待|取消演示)/.test(headline))return false;
+  if(previousVersion<3 &&
+    /(?:公开了|发布了|已公开|已发布|上线了)[^。！？\n]{0,48}(?:离线|在线)?交互(?:式)?演示(?:[，。！？、：；\s]|$)/.test(headline))return true;
+  // “发布 X v1.2，用两段模拟记录演示如何…” describes a release and a
+  // concrete demonstration separately. Require the same published version
+  // in the event, lead and source. checkOpenDemo still verifies the artifact.
+  const release=/^https:\/\/github\.com\/([a-z0-9-]+\/[\w.-]+)\/releases\/tag\/(v?\d+(?:\.\d+){1,3})$/i.exec(x.sourceUrl);
+  if(!release||x.eventSourceUrl!==x.sourceUrl||!Array.isArray(x.verifiedSources))return false;
+  const root='https://raw.githubusercontent.com/'+release[1]+'/';
+  if(!x.verifiedSources.some(u=>typeof u==='string'&&u.startsWith(root)&&
+     /^[a-f0-9]{40}\/README(?:\.[\w-]+)?\.md$/.test(u.slice(root.length))))return false;
+  const lead=/发布了?\s*[^。！？\n，,]{1,80}?\s+(v?\d+(?:\.\d+){1,3})[，,]\s*(?:用|通过|以)[^。！？\n，,]{2,48}演示如何[^。！？\n，,]{4,80}/i.exec(x.lead);
+  return lead?.[1]===release[2] && String(x.eventName).split(/\s+/).includes(release[2]) &&
+    /(?:软件|系统|工具|应用|技术)公开演示/.test(x.eventName);
 }
 export const publishedDemo = /(?:デモ動画|実演動画|操作デモ)[^。！？\n]{0,90}を(?:一般)?公開(?:しました|いたしました|した[。！\s]|したことを)|(?:released|published|premiered) (?:a |an |its |the |our )?(?:[a-z0-9-]+ ){0,5}(?:demo video|video demonstration|product walkthrough)\b/i;
 const preview = /将(?:在|于|会|要|公开|举行|举办|发布|演示)|即将|计划公开|预计公开|拟公开|公开预告|尚未公开|将于|公開予定|公開します|実施予定|開催予告|近日公開|予告編|will (?:launch|present|release|premiere)|upcoming (?:keynote|launch event)/i;

@@ -138,11 +138,11 @@ export async function receive({root=home,day=today(),required=false}={}){
     const headlineOnly=!parentBlob&&prior&&old.blob===blob&&originals.get(file)===blob&&
       old.reason==='快讯仅限已发生的技术发布会或演示';
     let interactive=false;
-    if(headlineOnly&&old.preflightVersion===2){
+    if(headlineOnly&&[2,3].includes(old.preflightVersion)){
       const bytes=await git(root,'cat-file','blob',blob);
       try {
         const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-        interactive=digest(bytes)===blob&&x?.id===id&&releasedInteractiveDemo(x);
+        interactive=digest(bytes)===blob&&x?.id===id&&releasedInteractiveDemo(x,old.preflightVersion);
       } catch { /* Invalid originals are never eligible for another intake. */ }
     }
     const retry=media||store||(headlineOnly&&(!old.preflightVersion||interactive));
@@ -161,7 +161,7 @@ export async function receive({root=home,day=today(),required=false}={}){
         check(!['__proto__','prototype','constructor'].includes(k),'非法字段');
         return v;
       });
-      if(draft?.channel==='flash')row.preflightVersion=3;
+      if(draft?.channel==='flash')row.preflightVersion=4;
       check(draft?.id===id&&!Array.isArray(draft),'文件名与 ID 不一致');
       check(!seenIds.has(id)&&(!claims.has(id)||retry),'ID 已登记、已退件或暂缓');
       if(media){
