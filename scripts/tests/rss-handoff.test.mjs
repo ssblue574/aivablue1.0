@@ -103,3 +103,18 @@ test('all five channels accept only their evidence shape; shared secondary URL i
   assert.equal(r.imported,6,r.records.map(x=>x.reason).join('\n'));const c=await read(root,candidatePath);assert.equal(new Set(c.map(x=>x.channel)).size,5);
   assert.ok(c.some(x=>x.channel==='product'&&x.chinaPrice.currency==='CNY'&&!x.official));
 });
+
+test('reject license reused as primary, secondary or price evidence before selection',async t=>{
+  const root=await setup(t);
+  const primary=packet('license-primary'), secondary=packet('license-secondary');
+  const price=packet('license-price',{channel:'product',line:'科技'});
+  const valid=packet('independent-license');
+  primary.evidence.image.licenseUrl=primary.candidate.imageLicenseUrl=primary.candidate.sourceUrl;
+  secondary.evidence.image.licenseUrl=secondary.candidate.imageLicenseUrl=secondary.candidate.sources[1]+'?utm_source=test#credit';
+  price.candidate.priceSourceUrl=price.candidate.imageLicenseUrl;
+  const ref=await mailbox(root,[primary,secondary,price,valid]);
+  const r=await importRssHandoff({root,day:DAY,ref});
+  assert.equal(r.imported,1);
+  assert.deepEqual((await read(root,candidatePath)).map(c=>c.id),[valid.candidate.id]);
+  assert.equal(r.records.filter(x=>x.status==='blocked'&&x.reason.includes('image license must be independent')).length,3);
+});
