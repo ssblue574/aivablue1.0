@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 5,
-      "gap": 5,
+      "admitted": 6,
+      "gap": 4,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 5,
+      "writeNow": 4,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -90,8 +90,8 @@
   },
   "priority": [
     "flash",
-    "startup",
-    "product"
+    "product",
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -183,7 +183,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 120,
+    "pending": 121,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -192,7 +192,7 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 49,
+  "uniqueAdmitted": 50,
   "totalAdmitted": 44,
   "lines": {
     "科技": {
@@ -571,14 +571,14 @@
     },
     "startup": {
       "today": {
-        "total": 5,
+        "total": 6,
         "subjects": {
           "CN": 2,
           "DE": 1,
           "US": 1,
           "KR": 1
         },
-        "subjectUnknown": 0,
+        "subjectUnknown": 1,
         "markets": {},
         "sources": {
           "KR": 1
@@ -602,6 +602,10 @@
             1
           ],
           [
+            "letsverne.com",
+            1
+          ],
+          [
             "newswire.co.kr",
             1
           ],
@@ -612,7 +616,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 62,
+        "total": 63,
         "subjects": {
           "CN": 10,
           "DE": 4,
@@ -637,7 +641,7 @@
           "FI": 1,
           "IN": 1
         },
-        "subjectUnknown": 0,
+        "subjectUnknown": 1,
         "markets": {},
         "sources": {
           "KR": 1,
@@ -716,7 +720,7 @@
   },
   "startup": {
     "since": "2027-01-01",
-    "admitted": 5,
+    "admitted": 6,
     "target": 10
   },
   "candidateIdsToday": 90,
@@ -799,6 +803,7 @@
     "startup-noematrix-oceanbase-20261228",
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
+    "startup-verne-berlin-mapping-20261223",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
   ],
   "liveIds": [],
@@ -851,6 +856,7 @@
     "startup-noematrix-oceanbase-20261228",
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
+    "startup-verne-berlin-mapping-20261223",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
   ],
   "waitingIds": [
