@@ -314,6 +314,7 @@ export function networkHold(rows,needed=1){
   // This only schedules an independent future gate. probeWithRetry must
   // never make a second attempt following a refusal in this job.
   const later=rows.filter(p=>temporarySource(p)||(p.result==='blocked'&&p.status===429)||
+    (p.result==='rate-limited'&&p.status===403&&p.provider==='api.github.com'&&Number.isSafeInteger(p.retryAt)&&p.retryAt>Date.now())||
     (p.result==='dns-refused'&&['api.github.com','raw.githubusercontent.com'].includes(p.provider)));
   if(needed<1||later.length<needed)return {};
   return {temporary:true,retryAt:Math.max(Date.now()+30*60000,...later.map(p=>p.retryAt||0))};

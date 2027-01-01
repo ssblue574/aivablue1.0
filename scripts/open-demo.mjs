@@ -384,6 +384,18 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
       if(!temporary)throw e;
       throw Object.assign(Error('演示证据请求暂时中断，待完整复核'),{demoProbe:{result:'timeout'}});
     }
+    // GitHub also reports exhausted API quota as 403. Only a first-party
+    // response with an explicit reset is temporary. Never retry on this run.
+    if(response.status===403 && response.url===args[0] && args[1]==='json' &&
+       new URL(args[0]).origin==='https://api.github.com' &&
+       response.headers?.['x-ratelimit-remaining']==='0'){
+      const reset=response.headers['x-ratelimit-reset'];
+      const retryAt=Number(reset)*1000;
+      if(/^\d{10}$/.test(reset)&&retryAt>Date.now()&&retryAt<=Date.now()+86400000){
+        throw Object.assign(Error('发布记录接口额度已用尽，等待恢复后完整复核'),
+          {demoProbe:{result:'rate-limited',provider:'api.github.com',status:403,retryAt}});
+      }
+    }
     if([429,502,503,504].includes(response.status)){
       const status=response.status,delay=response.headers?.['retry-after'];
       const retryAt=typeof delay==='string'&&/^\d+$/.test(delay)?Date.now()+Number(delay)*1000:Date.parse(delay);

@@ -180,6 +180,14 @@ const flashFields = ['launch','eventName','eventSourceUrl','video'];
 // A demo on a product page is evidence only when the publisher explicitly
 // reports it as a completed public release, not a program or an invitation.
 const recordedDemo = /(?:已|正式|首次|对外)?公开(?:了|发布了?)?[^。！？\n]{0,36}(?:软件|产品|功能|操作|实机|技术|系统)演示(?:视频|录像|实录)?|(?:演示视频|操作演示|实机演示)(?:已|正式)?(?:上线|公开|发布)/;
+// “公开了某某的离线交互演示” is a completed event. A product name,
+// an eventName field or the mere presence of a demo link is not one.
+export function releasedInteractiveDemo(x) {
+  const headline=[x.title,x.lead].join(' ');
+  return x.channel==='flash' && x.launch===true &&
+    /(?:公开了|发布了|已公开|已发布|上线了)[^。！？\n]{0,48}(?:离线|在线)?交互(?:式)?演示(?:[，。！？、：；\s]|$)/.test(headline) &&
+    !/(?:尚未|并未|未曾|没有|计划|将要|预告|预览图|仅公布|报名|下周|明日|即将)/.test(headline);
+}
 export const publishedDemo = /(?:デモ動画|実演動画|操作デモ)[^。！？\n]{0,90}を(?:一般)?公開(?:しました|いたしました|した[。！\s]|したことを)|(?:released|published|premiered) (?:a |an |its |the |our )?(?:[a-z0-9-]+ ){0,5}(?:demo video|video demonstration|product walkthrough)\b/i;
 const preview = /将(?:在|于|会|要|公开|举行|举办|发布|演示)|即将|计划公开|预计公开|拟公开|公开预告|尚未公开|将于|公開予定|公開します|実施予定|開催予告|近日公開|予告編|will (?:launch|present|release|premiere)|upcoming (?:keynote|launch event)/i;
 
@@ -220,7 +228,7 @@ export function assertEditorial(x, day, cfg = defaults) {
     ensure(evidence.size >= 3, '产品至少需三条来源');
   } else {
     const headline = [x.title,x.lead].join(' ');
-    ensure(x.launch === true && clean(x.eventName,4) && (event.test(headline)||recordedDemo.test(headline)) &&
+    ensure(x.launch === true && clean(x.eventName,4) && (event.test(headline)||recordedDemo.test(headline)||releasedInteractiveDemo(x)) &&
       tech.test(x.eventName+' '+headline) && !future.test(headline+' '+x.eventName) &&
       !preview.test(headline+' '+x.eventName), '快讯仅限已发生的技术发布会或演示');
     cited(x.eventSourceUrl);

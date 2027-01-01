@@ -30,6 +30,14 @@ const flash = () => ({
   sourceUrl:event, verifiedSources:[event,watch], video:{url:watch,title:'光谱仪操作演示',source:'研发团队',occurredAt:old},
 });
 const validate = draft => assertEditorial(draft,day,cfg);
+test('交互演示须明确已经发布，有活动名、链接或未来安排均不足',()=>{
+  const x={...flash(),title:'逐项选择表格变更',eventName:'表格软件公开演示',video:undefined};
+  for(const lead of ['发布者公开了这一版的离线交互演示。','开发者已发布软件的交互式演示，附有样例。'])
+    validate({...x,lead});
+  for(const lead of ['下周将发布交互演示。','尚未公开离线交互演示。','报名参加演示。','公开了交互演示预告。',
+    '公布了开发计划，包含交互演示。','宣传稿称已公开交互演示，实际是预告。'])
+    assert.throws(()=>validate({...x,lead}),/快讯/);
+});
 const probe = (draft,overrides={}) => sources(draft,{policyDay:day,policyConfig:cfg,newProduct:draft.channel==='product',
   probeSource:async u=>{
     if(overrides[u.href]?.result)return {...overrides[u.href],finalUrl:u.href};
