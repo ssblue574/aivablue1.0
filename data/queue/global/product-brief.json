@@ -2,38 +2,38 @@
   "schema": 1,
   "day": "2027-01-01",
   "counts": {
-    "raw": 351,
-    "groups": 312,
+    "raw": 352,
+    "groups": 313,
     "merged": 39,
-    "firstSeen": 11,
+    "firstSeen": 12,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 2,
-    "withFields": 2,
-    "namedSpecPages": 6,
-    "withNamedFields": 2,
+    "samePage": 3,
+    "withFields": 3,
+    "namedSpecPages": 7,
+    "withNamedFields": 3,
     "verify": 11,
     "other": 10,
     "undated": 3,
-    "index": 121,
+    "index": 122,
     "older": 136,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 94,
     "issued": 8,
-    "pending": 46,
+    "pending": 38,
     "restricted": 2,
-    "pages": 48,
-    "readable": 40,
-    "nativePrice": 6,
+    "pages": 56,
+    "readable": 46,
+    "nativePrice": 7,
     "nativeCNY": 1,
-    "nativeImages": 22,
-    "imageChecked": 5,
-    "imageHeaders": 5,
+    "nativeImages": 25,
+    "imageChecked": 6,
+    "imageHeaders": 6,
     "salesReview": 0,
-    "nativeFeatures": 18,
-    "nativeSpecs": 11,
+    "nativeFeatures": 19,
+    "nativeSpecs": 14,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -410,38 +410,38 @@
     {
       "day": "2027-01-01",
       "counts": {
-        "raw": 351,
-        "groups": 312,
+        "raw": 352,
+        "groups": 313,
         "merged": 39,
-        "firstSeen": 11,
+        "firstSeen": 12,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 2,
-        "withFields": 2,
-        "namedSpecPages": 6,
-        "withNamedFields": 2,
+        "samePage": 3,
+        "withFields": 3,
+        "namedSpecPages": 7,
+        "withNamedFields": 3,
         "verify": 11,
         "other": 10,
         "undated": 3,
-        "index": 121,
+        "index": 122,
         "older": 136,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 94,
         "issued": 8,
-        "pending": 46,
+        "pending": 38,
         "restricted": 2,
-        "pages": 48,
-        "readable": 40,
-        "nativePrice": 6,
+        "pages": 56,
+        "readable": 46,
+        "nativePrice": 7,
         "nativeCNY": 1,
-        "nativeImages": 22,
-        "imageChecked": 5,
-        "imageHeaders": 5,
+        "nativeImages": 25,
+        "imageChecked": 6,
+        "imageHeaders": 6,
         "salesReview": 0,
-        "nativeFeatures": 18,
-        "nativeSpecs": 11,
+        "nativeFeatures": 19,
+        "nativeSpecs": 14,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -1520,6 +1520,33 @@
       "headlineCNY": [],
       "eventHints": [
         "reference"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e31038a344d74190a301",
+      "model": null,
+      "firstSeen": "2027-01-01",
+      "links": [
+        {
+          "title": "テスラ、第3世代「オプティマス」ロボットを発表：サッカー、ソファ運搬、商品仕分けを実演 - Moomoo",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5PZDNtcGpodm9wTjIxLUlDRVhleEtHdFl3UDAwVjhEekZiVEJzNDlOeU8xZkJ1d0duN2luX2ptalM0REd6a2ZqeXBlU3dnazNtT1dZeDhtZFY4dw?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2027-01-01",
+          "reportDate": "2027-01-01",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -5653,7 +5680,8 @@
           "index": false,
           "firstSeen": "2026-12-27",
           "reportDate": "2026-12-27",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-27"
         }
       ],
       "targets": [
@@ -5738,7 +5766,8 @@
           "index": false,
           "firstSeen": "2026-12-26",
           "reportDate": "2026-12-26",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-26"
         }
       ],
       "targets": [
@@ -6165,7 +6194,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -7464,14 +7494,15 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1174/1174653.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-20",
+      "latestReport": "2026-12-19",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -8129,7 +8160,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         },
         {
           "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
@@ -8349,7 +8381,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -10499,10 +10541,46 @@
       "status": "http-404"
     },
     {
+      "url": "https://www.ithome.com/1/048/206.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "川崎重工 CEO 桥本康彦:人形机器人难胜任工厂量产工作,非人形机器人更有潜力 - IT之家",
+        "articleDate": "2026-12-27",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000204.000087924.html",
       "day": "2027-01-01",
       "attempts": 1,
       "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/047/975.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "天马宣布 AI 机器人智面屏 CES 2027 全球首发,适配头部曲面造型 - IT之家",
+        "articleDate": "2026-12-26",
+        "specs": [
+          "8英寸",
+          "13.2英寸",
+          "165Hz",
+          "14英寸",
+          "120Hz",
+          "18.5英寸",
+          "27英寸",
+          "144Hz",
+          "15.6英寸"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/f59f273d-e0ec-4c14-92b7-a7903a1d133d.png"
+      }
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000117.000038478.html",
@@ -10580,6 +10658,21 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://news.mydrivers.com/1/1175/1175801.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国超级人形机器人亮相!2.9米高、2吨重 双臂可举起600公斤重物--快科技--科技改变未来",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "2.9米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
       "day": "2027-01-01",
       "attempts": 1,
@@ -10601,6 +10694,18 @@
         ],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
     },
     {
       "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
@@ -10630,6 +10735,21 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人真要进厂打工了!北京人形发布天轶3.0:连续工作千小时级--快科技--科技改变未来",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": null
       }
     },
     {
@@ -10716,6 +10836,123 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 40520
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
+        "articleDate": "2026-12-17",
+        "specs": [
+          "000mAh",
+          "165W",
+          "200W",
+          "25000mAh",
+          "140W",
+          "100W",
+          "65W",
+          "34cm",
+          "14.5cm",
+          "22.5W",
+          "90W",
+          "2.2hours"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2027-01-01"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2027-01-01"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 38736
       }
     }
   ],
@@ -11120,7 +11357,7 @@
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-20",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
