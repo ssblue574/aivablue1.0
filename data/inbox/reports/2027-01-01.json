@@ -16,8 +16,8 @@
       "reserveGap": 9,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 1,
+      "verifiedReserveGap": 9
     },
     "intel": {
       "label": "前沿资讯",
@@ -33,7 +33,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -80,7 +80,7 @@
       "visible": 24,
       "pendingRelease": 0,
       "openTopics": 1,
-      "nextDayDrafts": 20,
+      "nextDayDrafts": 21,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -97,6 +97,7 @@
     "day": "2027-01-02",
     "rehearsal": {
       "passed": [
+        "arduino-portenta-h7-abx00042-eu",
         "classic-canon-f1-film-back-1971",
         "classic-cape-henry-daymark-1881",
         "classic-chestnut-hill-leavitt-1894",
@@ -117,9 +118,11 @@
         "classic-thomas-point-ice-fender-1875",
         "intel-au-stc-home-battery-20270101",
         "intel-canada-gsl-led-label-20270101",
+        "intel-de-structured-invoice-20270101",
         "intel-eu-heat-pump-duct-20270101",
         "intel-gb48001-mechanical-release-20270101",
         "intel-mataian-bridge-north-20261231",
+        "intel-php82-upstream-20261231",
         "intel-sg-erp2-obu-20270101",
         "intel-uk-eu-ev-cell-origin-20270101",
         "intel-vanki-wind-sixth-20261231",
@@ -133,14 +136,12 @@
         "intel-sakarya-irm-mukavemet-20261231"
       ],
       "untested": [
-        "arduino-portenta-h7-abx00042-eu",
         "classic-fairbairn-curved-jib-1878",
-        "classic-m2f1-lakebed-tow-19630816",
-        "intel-de-structured-invoice-20270101",
-        "intel-php82-upstream-20261231"
+        "classic-klemzig-guidewheel-1986",
+        "classic-m2f1-lakebed-tow-19630816"
       ]
     },
-    "checkedAt": "2027-01-01T12:59:36.350Z",
+    "checkedAt": "2027-01-01T15:24:47.024Z",
     "eligibleIds": [
       "arduino-portenta-h7-abx00042-eu",
       "classic-canon-f1-film-back-1971",
@@ -153,6 +154,7 @@
       "classic-hulett-riding-grab-1899",
       "classic-iwakuni-timber-renewal-1674",
       "classic-jodrell-tilt-bearings-19570802",
+      "classic-klemzig-guidewheel-1986",
       "classic-loschwitz-haul-rope-19010506",
       "classic-luna-sodium-cloud-19590102",
       "classic-m2f1-lakebed-tow-19630816",
@@ -270,10 +272,10 @@
     },
     "rehearsedNext": {
       "china": 0,
-      "overseas": 0,
+      "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": null
+      "shareKnown": 0
     },
     "balanceNext": {
       "target": {
@@ -282,7 +284,7 @@
       },
       "gap": {
         "china": 4,
-        "overseas": 6
+        "overseas": 5
       },
       "met": false
     }
@@ -413,14 +415,23 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 1,
+        "subjects": {
+          "IT": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
-        "exposed": {},
+        "exposed": {
+          "IT": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "store.arduino.cc",
+            1
+          ]
+        ]
       }
     },
     "intel": {
@@ -533,13 +544,14 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 12,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
           "AU": 1,
           "CA": 1,
+          "DE": 1,
           "CN": 1,
           "TW": 1,
           "SG": 1,
@@ -550,6 +562,7 @@
         "exposed": {
           "AU": 1,
           "CA": 1,
+          "DE": 1,
           "CN": 1,
           "TW": 1,
           "SG": 1,
@@ -572,11 +585,11 @@
             1
           ],
           [
-            "gov.uk",
+            "gesetze-im-internet.de",
             1
           ],
           [
-            "miit-eidc.org.cn",
+            "gov.uk",
             1
           ]
         ]
