@@ -8,10 +8,10 @@
     "firstSeen": 12,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 3,
-    "withFields": 3,
-    "namedSpecPages": 7,
-    "withNamedFields": 3,
+    "samePage": 5,
+    "withFields": 5,
+    "namedSpecPages": 9,
+    "withNamedFields": 5,
     "verify": 11,
     "other": 10,
     "undated": 3,
@@ -22,18 +22,18 @@
     "priceConflicts": 0,
     "targets": 94,
     "issued": 8,
-    "pending": 38,
+    "pending": 30,
     "restricted": 2,
-    "pages": 56,
-    "readable": 46,
-    "nativePrice": 7,
+    "pages": 64,
+    "readable": 52,
+    "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 25,
-    "imageChecked": 6,
-    "imageHeaders": 6,
+    "nativeImages": 30,
+    "imageChecked": 7,
+    "imageHeaders": 7,
     "salesReview": 0,
-    "nativeFeatures": 19,
-    "nativeSpecs": 14,
+    "nativeFeatures": 23,
+    "nativeSpecs": 18,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -416,10 +416,10 @@
         "firstSeen": 12,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 3,
-        "withFields": 3,
-        "namedSpecPages": 7,
-        "withNamedFields": 3,
+        "samePage": 5,
+        "withFields": 5,
+        "namedSpecPages": 9,
+        "withNamedFields": 5,
         "verify": 11,
         "other": 10,
         "undated": 3,
@@ -430,18 +430,18 @@
         "priceConflicts": 0,
         "targets": 94,
         "issued": 8,
-        "pending": 38,
+        "pending": 30,
         "restricted": 2,
-        "pages": 56,
-        "readable": 46,
-        "nativePrice": 7,
+        "pages": 64,
+        "readable": 52,
+        "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 25,
-        "imageChecked": 6,
-        "imageHeaders": 6,
+        "nativeImages": 30,
+        "imageChecked": 7,
+        "imageHeaders": 7,
         "salesReview": 0,
-        "nativeFeatures": 19,
-        "nativeSpecs": 14,
+        "nativeFeatures": 23,
+        "nativeSpecs": 18,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -456,13 +456,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 3,
+        "admitted": 4,
         "visible": 0,
         "waiting": 0,
-        "gap": 7,
+        "gap": 6,
         "balanceGap": {
           "china": 3,
-          "overseas": 4
+          "overseas": 3
         }
       }
     }
@@ -5796,7 +5796,8 @@
           "index": false,
           "firstSeen": "2026-12-26",
           "reportDate": "2026-12-26",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-26"
         }
       ],
       "targets": [
@@ -5962,7 +5963,8 @@
           "index": false,
           "firstSeen": "2026-12-25",
           "reportDate": "2026-12-25",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-25"
         }
       ],
       "targets": [
@@ -8338,7 +8340,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -8449,7 +8452,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+          "articleDate": "2026-12-14",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-11"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8493,7 +8506,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-05",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-05"
         },
         {
           "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
@@ -10583,10 +10597,50 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/047/896.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "华为海思发布智能穿戴 RISC-V 芯片 Hi3322V:自研仿 3D GPU、支持星闪 2.0 - IT之家",
+        "articleDate": "2026-12-26",
+        "specs": [
+          "266MHz",
+          "64MHz",
+          "200MHz",
+          "300MHz",
+          "5.9mm",
+          "7.4mm",
+          "-30°C",
+          "85°C",
+          "1.1ms",
+          "2.91ms",
+          "60fps"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/81fa929d-0f4d-423d-9f34-f3d0c832fea1.png"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000117.000038478.html",
       "day": "2027-01-01",
       "attempts": 1,
       "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/047/428.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器狗不用加装机械臂:一条前腿搞定 10 项双臂操作任务,还能直接部署宇树 Go2 真机 - IT之家",
+        "articleDate": "2026-12-25",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d136acaa-940d-4f14-b08e-846d94140e42.png"
+      }
     },
     {
       "url": "https://news.mydrivers.com/1/1175/1175581.htm",
@@ -10703,6 +10757,18 @@
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000007947.000005875.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000058.000178657.html",
       "day": "2027-01-01",
       "attempts": 1,
       "status": "unexpected-page"
@@ -10865,6 +10931,22 @@
       }
     },
     {
+      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "10分钟",
+          "500米"
+        ],
+        "features": [],
+        "image": null
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2027-01-01",
       "attempts": 1,
@@ -10954,6 +11036,212 @@
         "mime": "image/webp",
         "bytes": 38736
       }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-cores3-lite-esp32s3-iot-dev-kit-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "currency": "USD",
+        "value": 44,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1.webp?v=1797230765",
+        "observedOn": "2027-01-01"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B",
+        "sku": "K128-LITE-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K128-LITE-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-11"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 44,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2027-01-01"
+        },
+        "title": "M5Stack CoreS3 Lite ESP32S3 IoT Dev Kit V1B | M5Stack-Store",
+        "features": [
+          "人脸识别",
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "16MB",
+          "8MB",
+          "2.4GHz",
+          "0.3MP",
+          "1W",
+          "200mAh",
+          "54.0x54.0x16.5mm",
+          "54.0g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "LCD Screen",
+            "value": "2.0\" @ 320 x 240 ILI9342C / ILI9342E"
+          },
+          {
+            "label": "6-Axis IMU",
+            "value": "BMI270"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "16-bit I2S amplifier chip AW88298@1W"
+          },
+          {
+            "label": "Product Size",
+            "value": "54.0 x 54.0 x 16.5mm"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/K128-LITE-V1B_M5Stack_CoreS3_Lite_ESP32S3_IoT_Dev_Kit_V1B_1_1200x.webp?v=1797230765"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 36214
+      }
+    },
+    {
+      "url": "https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "M5Stack CoreP4X – An ESP32-P4X IoT controller with a 2.64-inch touchscreen, Ethernet, and optional WiFi 6 - CNX Software",
+        "articleDate": "2026-12-05",
+        "specs": [
+          "16MB",
+          "32MB",
+          "2.4GHz",
+          "1W",
+          "400MHz",
+          "40MHz",
+          "5V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/M5Stack-CoreP4X-ESP32-P4-IoT-controller.png"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "currency": "USD",
+        "value": 59,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1.webp?v=1796353473",
+        "observedOn": "2027-01-01"
+      },
+      "status": "ok",
+      "native": {
+        "model": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4)",
+        "sku": "C157",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/C157",
+        "availability": "in-stock",
+        "price": {
+          "value": 59,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2027-01-01"
+        },
+        "title": "M5Stack CoreP4X Dev Kit with 2.64 inch Display (ESP32-P4) | M5Stack-Store",
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "specs": [
+          "400MHz",
+          "40MHz",
+          "16MB",
+          "32MB",
+          "1W",
+          "5V",
+          "0.4V",
+          "3.7V",
+          "4.2V",
+          "54.0x54.0x23.5mm",
+          "51.7g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-P4NRW32X @ 32-bit dual-core RISC-V processor at 400MHz and low-power single-core processor at 40MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "16MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "32MB"
+          },
+          {
+            "label": "Display",
+            "value": "2.64\" LCD touchscreen, 480 x 480 resolution, ST7102 driver, MIPI DSI (2-lane) interface"
+          },
+          {
+            "label": "Ethernet",
+            "value": "10/100 Mbps Ethernet, IP101GRI"
+          },
+          {
+            "label": "IMU",
+            "value": "LSM6DS3TR-C 6-axis motion sensor"
+          },
+          {
+            "label": "Speaker",
+            "value": "AW8737A amplifier, 1W @ 8Ω speaker"
+          },
+          {
+            "label": "Microphone",
+            "value": "ES7210 audio ADC, dual MEMS microphones, AEC support"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/M5Stack_CoreP4X_Dev_Kit_with_2.64_inch_Display_1_1600x.webp?v=1796353473"
+      }
     }
   ],
   "worklist": [
@@ -10970,6 +11258,16 @@
     },
     {
       "hour": 12,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2027-01-01T06:07:39.605Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 13,
       "family": "智能收音",
       "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
@@ -10979,17 +11277,17 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 13,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2027-01-01T00:38:25.668Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+      "hour": 14,
+      "family": "智能感知",
+      "title": "OAK-D-S2",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
+      "listedCNY": 2810,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 14,
+      "hour": 15,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -10999,21 +11297,11 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 15,
+      "hour": 16,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
       "listedCNY": 494.9,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 16,
-      "family": "智能感知",
-      "title": "OAK-D-S2",
-      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
-      "listedCNY": 2810,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
@@ -11082,22 +11370,22 @@
     },
     {
       "hour": 0,
-      "family": "移动机器人",
-      "title": "UGV Beast PT PI4B ROS2 Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
-      "listedCNY": 5152.01,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 1,
       "family": "智能感知",
       "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
       "url": "https://www.dfrobot.com.cn/goods-4393.html",
       "listedCNY": 1799,
       "stock": false,
       "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 1,
+      "family": "移动机器人",
+      "title": "UGV Beast PT PI4B ROS2 Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
+      "listedCNY": 5152.01,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
