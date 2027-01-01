@@ -1,6 +1,176 @@
 {
   "cards": [
     {
+      "id": "bbc-microbit-v2-mbt0039-uk",
+      "name": "BBC micro:bit V2 单板（MBT0039）",
+      "gist": "ARTHONG1 发布的 AI Lab 扩展让学生按键采集样本，在板上完成分类。用同一盏台灯，可以对比训练样本如何改变判断。大陆单板现货 135 元。",
+      "source": "Micro:bit 教育基金会、社区作者 ARTHONG1、The Pi Hut 与 DFRobot 创客商城",
+      "sourceUrl": "https://thepihut.com/products/micro-bit-v2",
+      "occurredAt": "2026-12-19",
+      "priceSourceUrl": "https://thepihut.com/products/micro-bit-v2",
+      "brand": "BBC micro:bit",
+      "brandCountry": "GB",
+      "brandOriginUrl": "https://microbit.org/accessibility-survey-prize-draw-terms/",
+      "model": "micro:bit V2",
+      "features": [
+        "按键记录明亮和昏暗环境的样本",
+        "在板端按近邻距离对光照进行分类",
+        "用点阵图标区分两种类别和异常输入",
+        "支持以动作或声音等其他传感数据开展分类实验"
+      ],
+      "image": "/images/cards/bbc-microbit-v2-mbt0039-uk.webp",
+      "market": "英国",
+      "price": {
+        "value": 15.6,
+        "currency": "GBP",
+        "type": "基金会所列英国经销商 The Pi Hut 的 V2.2 单板含税现价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能传感教学开发板",
+      "state": "在售",
+      "risk": "板载点阵反映相对光照，示例的异常距离不能当作照度计读数。",
+      "gap": "大陆页面只承诺 V2 单板，未锁定具体硬件小版本。英国渠道单独标明 V2.2。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/72899/12/72899-12-aaf67ec58eba7b0cc5387aa632774cf9-2645x2700.jpg",
+      "imageCredit": "Iftiny Inc. 经 PR TIMES 发布的 micro:bit V2 正反面标注照片，依报道规约第 3 条用于新闻报道。",
+      "imageLicenseUrl": "https://prtimes.com/main/html/kiyaku",
+      "story": {
+        "brandLine": "BBC micro:bit · 板端分类实验",
+        "opening": "把台灯调到一半亮度，开发板会显示笑脸还是睡脸？先别动台灯，试着换一组用来教学的样本。同样的光线，判定结果也可能跟着改变。",
+        "chapters": [
+          {
+            "kicker": "01｜采样",
+            "title": "用两个按键给光线起名字",
+            "body": "2026 年 12 月 19 日，社区作者 ARTHONG1 发布了面向 BBC micro:bit V2 的 AI Lab 扩展首版。板子原本就能感光，正面的发光二极管点阵既能显示图案，也能短暂切换到输入状态，估计周围有多亮。扩展给这组读数增加了学习和分类的步骤。在作者的光照示例中，学生把板子放在灯下，按 A 键记录第一类样本，接着遮住光线，按 B 键记录第二类。每次采集约一秒，点阵随后显示对应的类别编号。",
+            "facts": [
+              {
+                "label": "采样时长",
+                "value": "每次约一秒"
+              },
+              {
+                "label": "示例类别",
+                "value": "亮、暗两类"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜判断",
+            "title": "陌生的光线还有第三种表情",
+            "body": "示例在记录至少两个样本后开始反复分类。程序比较新读数与已存样本之间的距离，用近邻分类法判断它更像哪一组。接近第一类就显示笑脸，接近第二类则显示睡脸。如果与最近样本的距离也达到示例设定的 40，程序会先显示惊讶的表情。这里的 40 衡量的是输入和样本有多不一样，不能当作房间的照度。想观察区别，可以只换一组训练样本，再把板子放回桌面同一个位置。",
+            "facts": [
+              {
+                "label": "判断位置",
+                "value": "开发板本地"
+              },
+              {
+                "label": "异常距离阈值",
+                "value": "示例设为 40"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜复现",
+            "title": "从灯下换到窗边再试一次",
+            "body": "在微软 MakeCode 的 micro:bit 编辑器中新建项目，从扩展菜单导入 ARTHONG1 的 pxt-microbit-ai-lab 项目，按首版说明搭好按键采样和循环判断两部分，再把程序下载到 V2 板上。这个实验用板载点阵采光，运行分类时可以脱离电脑，也用不到摄像头。首版程序最多容纳六类样本，每类上限十二个。可以在灯下和窗边各采几次明亮样本，记录背光时的判断有没有改变，再与只教过一次的结果比较。",
+            "facts": [
+              {
+                "label": "类别上限",
+                "value": "六类"
+              },
+              {
+                "label": "每类样本上限",
+                "value": "十二个"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜渠道",
+            "title": "买单板时分清版本和配件",
+            "body": "2027 年 1 月 1 日，基金会列出的中国渠道伙伴 DFRobot 创客商城显示，货号 MBT0039 的 V2 单板现货为 135 元，配送清单只有一块板。另售的带线组合有独立货号，已有数据线的读者可以先确认接口。英国经销商 The Pi Hut 的 103378 单板标明 V2.2，含税现价 15.60 英镑。大陆页面没有承诺具体小版本，学校批量采购前可向商家确认。硬件售后按购买渠道处理，AI Lab 由社区作者维护，本文示例以 1.0.0 版为准。",
+            "facts": [
+              {
+                "label": "大陆单板",
+                "value": "135 元"
+              },
+              {
+                "label": "英国单板",
+                "value": "15.60 英镑"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "大陆单板货号",
+          "value": "MBT0039"
+        },
+        {
+          "label": "英国单板货号",
+          "value": "103378（V2.2）"
+        },
+        {
+          "label": "主控",
+          "value": "Nordic nRF52833"
+        },
+        {
+          "label": "主频",
+          "value": "64 MHz"
+        },
+        {
+          "label": "闪存",
+          "value": "512 KB"
+        },
+        {
+          "label": "运行内存",
+          "value": "128 KB"
+        },
+        {
+          "label": "显示",
+          "value": "5 × 5 LED 点阵"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "利用板载点阵采集光照样本，按类别比较新读数和训练样本之间的距离，在板端判断明暗并用表情提示异常，让学生直观看到训练数据怎样影响结果。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/ARTHONG1/pxt-microbit-ai-lab/v1.0.0/README.md",
+      "chinaPrice": {
+        "value": 135,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.dfrobot.com.cn/goods-2921.html",
+        "checkedOn": "2027-01-01"
+      },
+      "purchaseLinks": [
+        {
+          "name": "DFRobot 创客商城（MBT0039 单板现货）",
+          "url": "https://www.dfrobot.com.cn/goods-2921.html",
+          "market": "中国大陆"
+        },
+        {
+          "name": "The Pi Hut（103378，V2.2 单板现货）",
+          "url": "https://thepihut.com/products/micro-bit-v2",
+          "market": "英国"
+        }
+      ],
+      "verifiedSources": [
+        "https://thepihut.com/products/micro-bit-v2",
+        "https://microbit.org/about/mission/",
+        "https://microbit.org/buy/where/",
+        "https://www.dfrobot.com.cn/goods-2921.html",
+        "https://github.com/ARTHONG1/pxt-microbit-ai-lab/releases/tag/v1.0.0",
+        "https://raw.githubusercontent.com/ARTHONG1/pxt-microbit-ai-lab/v1.0.0/README.md",
+        "https://raw.githubusercontent.com/ARTHONG1/pxt-microbit-ai-lab/v1.0.0/sensor.ts",
+        "https://microbit.org/get-started/features/sensors/",
+        "https://microbit.org/accessibility-survey-prize-draw-terms/",
+        "https://tech.microbit.org/hardware/2-0-revision/",
+        "https://tech.microbit.org/hardware/2-2-revision/",
+        "https://github.com/ARTHONG1/pxt-microbit-ai-lab/commit/c15ec033369d447ab4c021c2c4d3a83d7fa13cd6",
+        "https://prtimes.com/main/html/rd/p/000000012.000072899.html"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "arduino-nano-esp32-abx00083-eu",
       "name": "Arduino Nano ESP32 带排针版（ABX00083）",
       "gist": "社区项目 Garage Light 把感应开灯和主动关灯分开处理。走动时灯光自动续时，语音关灯后暂停感应两分钟。带排针版单板大陆现货 152 元，传感器和继电器另配。",
