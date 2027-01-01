@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2027-01-02",
   "summary": {
-    "total": 1194,
-    "uniqueIds": 1194,
-    "withGaps": 181,
+    "total": 1195,
+    "uniqueIds": 1195,
+    "withGaps": 182,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 64,
+      "video": 65,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 90,
+      "withGaps": 70,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 65,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "startup": {
       "total": 250,
       "withGaps": 13,
@@ -118,17 +129,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 89,
-      "withGaps": 69,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 64,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-truth-citation-chain-20270101",
+      "channel": "flash",
+      "title": "七篇报道有几条独立信源？In Search of Truth 公开演示如何追溯引文",
+      "missing": [
+        "video"
       ]
     },
     {
