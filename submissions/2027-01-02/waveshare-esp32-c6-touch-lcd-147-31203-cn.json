@@ -1,0 +1,169 @@
+{
+  "id": "waveshare-esp32-c6-touch-lcd-147-31203-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-C6-Touch-LCD-1.47 开发板（未焊接排针版）",
+  "title": "微雪 1.47 英寸触摸板有了灯光时间轴，能替 Philips Skylight 安排日出和日落",
+  "gist": "社区项目 Skylight for Apple Home 0.5 新增时间轴编辑器。触摸板根据起床时间和白天长度分配各段灯光，手机关机后仍能控制一盏已配对的 Philips Skylight。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-C6-Touch-LCD-1.47",
+  "category": "智能家居 · 灯光控制开发板",
+  "price": {
+    "value": 82.82,
+    "currency": "CNY",
+    "type": "微雪中国商城未焊接排针版在售价"
+  },
+  "source": "微雪电子 Waveshare、silvesda 社区项目 Skylight for Apple Home",
+  "occurredAt": "2026-12-26",
+  "occurredAtBasis": "北京时间 2026 年 12 月 26 日，社区作者 silvesda 发布 Skylight for Apple Home v0.5，向指定的微雪 ESP32-C6-Touch-LCD-1.47 触摸板交付时间轴编辑器，允许改变白天总长并联动分配各灯光阶段。同版提供英德文固件、板端操作说明和离线模拟演示，早先版本已有灯具控制功能。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-C6-Touch-LCD-1.47.htm",
+  "smartFeature": "触摸板读取用户设置的日照时长与当前时间，自动调整相邻灯光阶段，按计划通过蓝牙让灯具渐亮、换场景再渐暗，减少手动切换。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/silvesda/skylight_Apple_Home/v0.5/README.md",
+  "chinaPrice": {
+    "value": 82.82,
+    "currency": "CNY",
+    "checkedOn": "2027-01-01",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城 · 未焊接排针版 31203 可下单",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-C6-Touch-LCD-1.47.htm"
+    },
+    {
+      "name": "Waveshare 国际商城 · 31203（14.99 美元）",
+      "market": "国际",
+      "url": "https://www.waveshare.com/esp32-c6-touch-lcd-1.47.htm?sku=31203"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-C6-Touch-LCD-1.47.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-C6-Touch-LCD-1.47/",
+    "https://github.com/silvesda/skylight_Apple_Home/releases/tag/v0.5",
+    "https://raw.githubusercontent.com/silvesda/skylight_Apple_Home/v0.5/README.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-LCD-1.47/643e6d1a0673190658bfc149c97ff8218daf2973/README_ZH.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-c6-touch-lcd-1.47.htm?sku=31203",
+    "https://raw.githubusercontent.com/silvesda/skylight_Apple_Home/v0.5/docs/EN.md"
+  ],
+  "risk": "需自行刷写社区固件并核对灯具型号。局域网控制页没有登录验证，只宜在可信家庭网络内使用。配对可能挤掉原有遥控器。",
+  "gap": "项目离线演示采用模拟数据，缺少大陆在售各版本灯具的兼容测试。灯具仅确认开关状态，实际亮度和色彩未获反馈。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-LCD-1.47/643e6d1a0673190658bfc149c97ff8218daf2973/docs/images/ESP32-C6-Touch-LCD-1.47.webp",
+  "imageCredit": "Copyright 2026 Waveshare 微雪电子，ESP32-C6-Touch-LCD-1.47 原厂文档图，Apache License 2.0，缩放转码用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-C6-Touch-LCD-1.47/643e6d1a0673190658bfc149c97ff8218daf2973/LICENSE",
+  "features": [
+    "用触摸屏或本地网页设定日照总长，自动重新分配各场景的持续时间",
+    "开发板通过蓝牙控制一盏 Philips Skylight，手机关闭后继续执行计划",
+    "保留临时选灯光场景的入口，可在下一阶段恢复自动控制"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "31203"
+    },
+    {
+      "label": "版本",
+      "value": "未焊接排针版"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-C6FH8，最高 160 MHz"
+    },
+    {
+      "label": "存储",
+      "value": "8 MB Flash，无 PSRAM"
+    },
+    {
+      "label": "显示",
+      "value": "1.47 英寸 IPS LCD，172 × 320"
+    },
+    {
+      "label": "触摸",
+      "value": "AXS5106L 电容触摸控制器"
+    },
+    {
+      "label": "无线",
+      "value": "2.4 GHz Wi-Fi 6、BLE 5"
+    },
+    {
+      "label": "接口",
+      "value": "USB Type-C、Micro SD 卡槽"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 家庭灯光控制",
+    "opening": "冬天想让卧室的灯晚一点亮，又想保留傍晚那半小时的柔光。如果每段灯光都靠单独的定时器触发，改一次作息就得挨个核对时间。",
+    "chapters": [
+      {
+        "kicker": "01｜计划",
+        "title": "把一天的灯光排在一条时间轴上",
+        "body": "社区开发者 silvesda 在 12 月 26 日发布了 Skylight for Apple Home 0.5 版。原有的开关和调光功能之外，这次多了一条可以直接在微雪小屏上编辑的时间轴。进入日程页面，打开时间轴编辑器，就能用小时和分钟修改各段时长，确认后再保存。家里如果已经装了一盏 Philips Skylight，可以把这块板配成第二个遥控器。它自己记住计划，到点用蓝牙给灯发指令，手机关机后照样能接着运行。",
+        "facts": [
+          {
+            "label": "控制对象",
+            "value": "一盏 Philips Skylight"
+          },
+          {
+            "label": "编辑入口",
+            "value": "触摸屏或本地网页"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜分配",
+        "title": "少留一小时白天，哪段灯光会缩短",
+        "body": "用户可以在两小时到二十二小时之间设定白天长度，每次增减半小时。程序在白天两端各加半小时，分别模拟日出和日落。中间以专注场景为中心，早上的三个场景到了傍晚按相反顺序出现。缩短白天时，程序优先调整专注阶段，必要时再动最长的一对场景。作者给的例子里，白天从十二小时改到十一小时，专注时间从五小时缩到四小时，晚上六点半就能熄灯。",
+        "facts": [
+          {
+            "label": "白天调整步长",
+            "value": "30 分钟"
+          },
+          {
+            "label": "晨昏过渡",
+            "value": "各 30 分钟"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜临时改动",
+        "title": "今晚提前睡，不必改明天的作息",
+        "body": "平时保存的新计划会在下一轮启动时生效。今晚如果想提早休息，可以在灯亮着的时候点睡前按钮，灯光会用半小时慢慢变暗，最后关闭。临时手选一种场景则只保持到下一阶段。要注意，小屏上的场景名称来自计划和上一次发送的指令，灯具能确认的是开关状态。家人用原遥控器改了灯光，屏幕显示的亮度就可能和房间里实际看到的不同。作者提供的离线演示使用模拟数据，适合先熟悉操作。",
+        "facts": [
+          {
+            "label": "临时场景",
+            "value": "保持到下一阶段"
+          },
+          {
+            "label": "灯具反馈",
+            "value": "可确认电源开关状态"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜安装",
+        "title": "买板前先看灯具和时区",
+        "body": "微雪中国商城货号 31203 对应未焊接排针的触摸版，目录标价 82.82 元，灯具需要另备。作者指定了带 8 MB 闪存的触摸板，未验证无触摸版及其他灯具。新板安装指南使用 Windows 电脑和 USB 数据线，已有配置的板子要走更新流程，以免覆盖原有数据。固件提供英语和德语，首次启动采用中欧当地时间。国内用户应先核对时钟与北京时间的差异，再启用每日计划。本地控制页没有密码，宜限制在可信家庭网络内。商城负责硬件售后，社区固件的兼容问题需查项目说明。",
+        "facts": [
+          {
+            "label": "硬件要求",
+            "value": "8 MB 闪存触摸版"
+          },
+          {
+            "label": "首次启动",
+            "value": "采用中欧当地时间"
+          }
+        ]
+      }
+    ]
+  }
+}
