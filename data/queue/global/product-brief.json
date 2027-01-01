@@ -2,18 +2,18 @@
   "schema": 1,
   "day": "2027-01-01",
   "counts": {
-    "raw": 356,
-    "groups": 317,
+    "raw": 357,
+    "groups": 318,
     "merged": 39,
-    "firstSeen": 16,
-    "reportToday": 1,
+    "firstSeen": 17,
+    "reportToday": 2,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
     "namedSpecPages": 9,
     "withNamedFields": 5,
     "verify": 11,
-    "other": 11,
+    "other": 12,
     "undated": 3,
     "index": 125,
     "older": 136,
@@ -22,13 +22,13 @@
     "priceConflicts": 0,
     "targets": 94,
     "issued": 2,
-    "pending": 10,
+    "pending": 8,
     "restricted": 2,
-    "pages": 84,
-    "readable": 67,
+    "pages": 86,
+    "readable": 69,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 44,
+    "nativeImages": 46,
     "imageChecked": 8,
     "imageHeaders": 8,
     "salesReview": 0,
@@ -410,18 +410,18 @@
     {
       "day": "2027-01-01",
       "counts": {
-        "raw": 356,
-        "groups": 317,
+        "raw": 357,
+        "groups": 318,
         "merged": 39,
-        "firstSeen": 16,
-        "reportToday": 1,
+        "firstSeen": 17,
+        "reportToday": 2,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
         "namedSpecPages": 9,
         "withNamedFields": 5,
         "verify": 11,
-        "other": 11,
+        "other": 12,
         "undated": 3,
         "index": 125,
         "older": 136,
@@ -430,13 +430,13 @@
         "priceConflicts": 0,
         "targets": 94,
         "issued": 2,
-        "pending": 10,
+        "pending": 8,
         "restricted": 2,
-        "pages": 84,
-        "readable": 67,
+        "pages": 86,
+        "readable": 69,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 44,
+        "nativeImages": 46,
         "imageChecked": 8,
         "imageHeaders": 8,
         "salesReview": 0,
@@ -786,6 +786,33 @@
           "title": "CAT HEAVEN: Two Cat Sisters Take on Robots in a Hilarious New Animated Adventure Premiering January 1",
           "url": "https://www.prnewswire.com/news-releases/cat-heaven-two-cat-sisters-take-on-robots-in-a-hilarious-new-animated-adventure-premiering-january-1-302977203.html",
           "source": "PR Newswire",
+          "index": false,
+          "firstSeen": "2027-01-01",
+          "reportDate": "2027-01-01",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": "2027-01-01",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "97f61afaa9bdf9a70452",
+      "model": null,
+      "firstSeen": "2027-01-01",
+      "links": [
+        {
+          "title": "Tesla showcases its Optimus Gen 3 robots, including a soccer game demo",
+          "url": "https://www.techradar.com/science/robotics/every-week-they-get-faster-they-get-smarter-tesla-showcases-its-optimus-gen-3-robots-for-the-first-time-as-they-play-soccer-carry-sofas-and-pick-up-apples",
+          "source": "TechRadar",
           "index": false,
           "firstSeen": "2027-01-01",
           "reportDate": "2027-01-01",
@@ -7671,7 +7698,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -7754,7 +7782,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -11165,6 +11194,35 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/638.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "对 21 世纪一无所知,复古 AI 聊天机器人 ChatY2K 亮相 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/eb893f6f-b708-44ef-9472-2c92a0c57c05.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/595.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "北京人形发布最新款轮式人形机器人天轶 3.0,平均无故障工作时间达千小时级 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "11kg",
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/3ed76473-a7ac-44b3-9b57-b1c10bfc665c.jpg"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2027-01-01",
       "attempts": 1,
@@ -11867,7 +11925,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2027-01-01T10:08:40.221Z",
+      "checkedAt": "2027-01-01T12:43:36.001Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
