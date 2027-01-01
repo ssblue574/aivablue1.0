@@ -1,0 +1,23 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-php82-upstream-20261231",
+  "occurredAt": "2026-12-31",
+  "source": "PHP 项目组",
+  "sourceUrl": "https://www.php.net/supported-versions.php",
+  "verifiedSources": [
+    "https://www.php.net/supported-versions.php",
+    "https://docs.pantheon.io/release-notes/2026/12/php-82-end-of-sale",
+    "https://www.php.net/releases/8_2_27.php"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Custom-software-developement-php-net.JPG",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Custom-software-developement-php-net.JPG",
+  "imageCredit": "PHP 代码资料照，非特定版本界面。Ron23545 / Wikimedia Commons，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "title": "PHP 8.2 结束官方安全支持，8.4 转入仅修复关键安全问题阶段",
+  "lead": "PHP 项目组公布的受支持分支现从 8.3 起步。仍在使用 8.2 的网站可以继续运行，维护团队需要查清后续补丁由谁提供。",
+  "content": "2026年12月31日，PHP 8.2 的官方安全维护期结束。跨年后，PHP 项目组的受支持版本表列出 8.3、8.4、8.5 和 8.6 四个分支。对于还在用 8.2 处理订单、生成网页或执行定时任务的团队，这次变化首先影响的是下一次需要修复软件问题时，能从哪里取得更新。\n\n8.2 的常规缺陷修复早就结束了。项目组在发布 8.2.27 时，已将其列为该系列最后一个常规修错版本，并把后续安全修复的截止日定在2026年最后一天。按照项目组的维护方式，一个分支先接受常规缺陷和安全问题修复，之后两年只处理关键安全问题。这一阶段按需发布，可能连续出现几个小版本，也可能没有更新。\n\n同一天跨过维护节点的还有 8.4。它刚结束常规维护，仍可获得关键安全修复至2028年12月31日。相比之下，8.3 的安全支持只剩到2027年底。若一套老系统受插件兼容性限制，只能从 8.2 升至 8.3，团队在安排本次改造时就得为下一次迁移预留时间。能兼容 8.5 的应用则还有到2027年底的常规维护期，之后安全支持延续到2029年底。\n\n托管平台的时间表还要单独看。以 Pantheon 为例，该平台将2027年3月14日设为 8.2 的停售节点，此后新建站点不能再选择这个版本。已在运行的站点可以继续使用，平台表示在停售期间会应用能够获得的安全补丁，尚未确定移除日期，并承诺移除前至少提前90天告知用户。这项安排只适用于该平台，也没有保证每个新问题都会有对应补丁。\n\n国内团队交接网站时，可以把网页服务、命令行任务和新站部署模板分开验收。老站能够打开，只能说明当前环境还在运行。如果复制站点时仍由旧模板指定 8.2，新环境可能已不再提供这个选项。用一份备份在目标版本上恢复站点，逐项跑通登录、下单和后台任务，才能同时检查应用兼容性与重建能力。",
+  "insight": "判断迁移优先级时，应先核对补丁来源，再看环境能否重建。托管商可能继续维持老站，却先关闭新建入口。对依赖快速恢复的业务，这个时间差会让一次普通的扩容或灾备切换提前变成版本升级。"
+}
