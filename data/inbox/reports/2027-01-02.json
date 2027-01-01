@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
+      "admitted": 6,
+      "gap": 4,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 4,
+      "pendingRelease": 6,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 4,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -154,7 +154,7 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 47,
+    "pending": 49,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -163,7 +163,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 41,
+  "uniqueAdmitted": 43,
   "totalAdmitted": 36,
   "lines": {
     "科技": {
@@ -496,8 +496,10 @@
     },
     "startup": {
       "today": {
-        "total": 4,
+        "total": 6,
         "subjects": {
+          "KR": 1,
+          "CN": 1,
           "US": 2,
           "JP": 1,
           "NZ": 1
@@ -508,16 +510,20 @@
           "JP": 1
         },
         "exposed": {
+          "KR": 1,
+          "CN": 1,
           "US": 2,
           "JP": 1,
           "NZ": 1
         },
         "concentrated": [
-          "JP",
-          "NZ",
           "US"
         ],
         "topSources": [
+          [
+            "prnewswire.com",
+            3
+          ],
           [
             "aquafortus.net",
             1
@@ -527,24 +533,20 @@
             1
           ],
           [
-            "prnewswire.com",
-            1
-          ],
-          [
             "zipline.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 61,
+        "total": 63,
         "subjects": {
+          "KR": 5,
+          "CN": 11,
           "US": 13,
           "JP": 9,
           "NZ": 2,
-          "CN": 10,
           "DE": 3,
-          "KR": 4,
           "IT": 1,
           "CA": 1,
           "SE": 4,
@@ -569,12 +571,12 @@
           "CN": 1
         },
         "exposed": {
+          "KR": 5,
+          "CN": 11,
           "US": 13,
           "JP": 9,
           "NZ": 2,
-          "CN": 10,
           "DE": 3,
-          "KR": 4,
           "IT": 1,
           "CA": 1,
           "SE": 4,
@@ -595,7 +597,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            16
+            18
           ],
           [
             "mynewsdesk.com",
@@ -637,7 +639,7 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 4,
+    "admitted": 6,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -690,6 +692,8 @@
     "intel-wuhu-rail-headway-20270101",
     "startup-aquafortus-abx-permian-20261214",
     "startup-bak-cobak-requirements-20261208",
+    "startup-hyperaccel-thailand-bertha500-20261228",
+    "startup-hyperhands-f1-dubai-20261209",
     "startup-wunder-cleargen-rooftops-20261207",
     "startup-zipline-amazon-now-20261218"
   ],
@@ -734,6 +738,8 @@
     "intel-wuhu-rail-headway-20270101",
     "startup-aquafortus-abx-permian-20261214",
     "startup-bak-cobak-requirements-20261208",
+    "startup-hyperaccel-thailand-bertha500-20261228",
+    "startup-hyperhands-f1-dubai-20261209",
     "startup-wunder-cleargen-rooftops-20261207",
     "startup-zipline-amazon-now-20261218"
   ],

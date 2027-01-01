@@ -1,0 +1,36 @@
+{
+  "id": "startup-hyperaccel-thailand-bertha500-20261228",
+  "source": "HyperAccel、韩国 MoneyToday、beSUCCESS",
+  "occurredAt": "2026-12-28",
+  "founded": "2023年",
+  "location": "韩国首尔市",
+  "customerType": "物流中心等工业场所运营方，合作伙伴为视频分析企业 PIASPACE",
+  "stage": "首个海外工业现场验证，已启动首批芯片生产",
+  "title": "韩国 HyperAccel 在泰国物流中心试用推理芯片，接入50路监控视频",
+  "lead": "一家泰国物流中心保留了原有摄像头，把视频分析放到现场服务器上。韩国芯片公司 HyperAccel 与 PIASPACE 合作，用这套系统识别烟火、人员跌倒和闯入事件。",
+  "content": "2026年12月28日，韩国芯片创业公司 HyperAccel 披露了首个海外工业试点的运行情况。泰国一座物流中心把现有监控系统的50路视频接入本地服务器。按企业披露，系统在运行中识别到一起发生在场外的火情，并向设施管理人员发出提醒。公司没有公布这次告警比人工发现提前了多久。\n\n这次试点把两家韩国企业的产品装在了一起。HyperAccel 提供搭载 Bertha 500 推理加速卡的计算平台，PIASPACE 提供名为 MACS 的视频分析软件。后者借助视觉语言模型判断画面里发生了什么，现场人员收到提示后可以进一步查看相应位置。视频数据在物流中心内处理，无需把50路画面持续送到远端计算。\n\n物流中心里，叉车和人员经过通道、货物临时挡住镜头，都可能改变摄像头看到的场景。对于试点中要识别的跌倒和闯入行为，判断效果还与摄像头位置、观察时长和区域划分有关。公开资料列出了接入规模和一次告警案例，尚未给出各类事件的漏报率，也没有说明每张加速卡同时处理多少路视频。\n\nHyperAccel 于2023年成立，总部位于首尔。Bertha 500 采用三星晶圆代工的4纳米工艺，芯片面积超过500平方毫米。公司在2026年9月与芯片设计服务商 SEMIFIVE 启动首批生产，合作覆盖设计验证、封装和测试等环节。按12月披露的进度，大规模量产目标定在2027年第三季度，泰国现场目前仍处于技术验证阶段。",
+  "insight": "物流园区采购本地视频分析设备，可以让不同供应商用相同分辨率和帧率回放同一班次的录像，比较每路视频的耗电、告警延迟和需要人工复核的次数。三项数据合起来，才看得出换卡能否降低值班成本。",
+  "gap": "12月28日为试点运行结果披露日。物流中心名称、试点启动日、采购金额和服务器数量均未披露。",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2058341/20261223190621EST_image_1.jpg?id=OA3143626",
+  "imageCredit": "HyperAccel / PR Newswire，Bertha 500 推理加速卡及外壳产品照片",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "sourceUrl": "https://www.prnewswire.com/news-releases/hyperaccel-to-showcase-samsung-4nm-lpu-bertha-500-at-ces-2027-advancing-toward-full-scale-production-in-2027-302974627.html",
+  "verifiedSources": [
+    "https://www.prnewswire.com/news-releases/hyperaccel-to-showcase-samsung-4nm-lpu-bertha-500-at-ces-2027-advancing-toward-full-scale-production-in-2027-302974627.html",
+    "https://www.mt.co.kr/future/2026/12/29/2026122911284636884",
+    "https://www.venturesquare.net/en/1140658/",
+    "https://www.emis.com/php/company-profile/KR/Hyperaccel_Co_Ltd_en_22519555.html",
+    "https://hyperaccel.ai/"
+  ],
+  "referenceUrls": [
+    "https://www.mt.co.kr/future/2026/12/29/2026122911284636884",
+    "https://www.venturesquare.net/en/1140658/",
+    "https://www.emis.com/php/company-profile/KR/Hyperaccel_Co_Ltd_en_22519555.html",
+    "https://hyperaccel.ai/"
+  ]
+}
