@@ -22,13 +22,13 @@
     "priceConflicts": 0,
     "targets": 94,
     "issued": 2,
-    "pending": 8,
+    "pending": 6,
     "restricted": 2,
-    "pages": 86,
-    "readable": 69,
+    "pages": 88,
+    "readable": 71,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 46,
+    "nativeImages": 48,
     "imageChecked": 8,
     "imageHeaders": 8,
     "salesReview": 0,
@@ -430,13 +430,13 @@
         "priceConflicts": 0,
         "targets": 94,
         "issued": 2,
-        "pending": 8,
+        "pending": 6,
         "restricted": 2,
-        "pages": 86,
-        "readable": 69,
+        "pages": 88,
+        "readable": 71,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 46,
+        "nativeImages": 48,
         "imageChecked": 8,
         "imageHeaders": 8,
         "salesReview": 0,
@@ -456,12 +456,12 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 9,
-        "visible": 0,
-        "waiting": 1,
-        "gap": 1,
+        "admitted": 10,
+        "visible": 10,
+        "waiting": 0,
+        "gap": 0,
         "balanceGap": {
-          "china": 1,
+          "china": 0,
           "overseas": 0
         }
       }
@@ -7947,7 +7947,8 @@
           "index": false,
           "firstSeen": "2026-12-19",
           "reportDate": "2026-12-19",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
@@ -8249,7 +8250,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         }
       ],
       "targets": [
@@ -11223,6 +11225,23 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/044/525.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "全球首例!众擎量产版人形机器人 T800 完成三周空翻特技 - IT之家",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "1.73米",
+          "75kg",
+          "14000W"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/5bea7fd1-e612-48de-8de3-bf04d7d6f38e.jpg"
+      }
+    },
+    {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
       "day": "2027-01-01",
       "attempts": 1,
@@ -11306,6 +11325,19 @@
         "status": "headers-ok",
         "mime": "image/webp",
         "bytes": 40520
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/043/337.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ultrahuman 推出《沙丘 3》电影联名款智能戒指,定制沙漠金配色 - IT之家",
+        "articleDate": "2026-12-17",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d5c18cc8-ac24-41c2-9833-2ae010029a22.png?x-bce-process=image/format,f_auto"
       }
     },
     {
