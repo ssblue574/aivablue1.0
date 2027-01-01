@@ -1,11 +1,11 @@
 {
   "day": "2027-01-02",
-  "searched": 120,
-  "examined": 21,
-  "apiCalls": 16,
-  "readme": 21,
+  "searched": 96,
+  "examined": 1,
+  "apiCalls": 3,
+  "readme": 1,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [
     {
       "project": "iISLAMi/in-search-of-truth",
@@ -746,12 +746,6 @@
       "name": "Opokhvalenko/addtell-parser",
       "updated": "2026-12-31T16:49:21Z",
       "day": "2027-01-01"
-    },
-    {
-      "name": "jasonkneen/chadcn",
-      "updated": "2026-12-31T17:08:46Z",
-      "day": "2027-01-01",
-      "retryAt": 1798764518522
     },
     {
       "name": "latenors/techline",
@@ -2393,23 +2387,29 @@
       "updated": "2027-01-01T16:02:58Z",
       "day": "2027-01-02",
       "retryAt": 1798841532641
+    },
+    {
+      "name": "jasonkneen/chadcn",
+      "updated": "2026-12-31T17:08:46Z",
+      "day": "2027-01-02",
+      "retryAt": 1798848359570
     }
   ],
   "searches": [
     {
-      "date": "pushed",
-      "term": "\"try the demo\" in:readme",
+      "date": "created",
+      "term": "\"live demo\" in:readme",
       "returned": 60,
-      "eligible": 60
+      "eligible": 56
     },
     {
       "date": "created",
-      "term": "\"离线演示\" in:readme",
-      "returned": 60,
-      "eligible": 57
+      "term": "\"interactive example\" in:readme",
+      "returned": 36,
+      "eligible": 31
     }
   ],
-  "releases": 3,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
