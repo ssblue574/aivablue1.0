@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -159,9 +159,9 @@
     ]
   },
   "publication": {
-    "nextCheck": "2027-01-01T09:00:00+08:00",
+    "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 108,
+    "pending": 109,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -170,8 +170,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 37,
-  "totalAdmitted": 37,
+  "uniqueAdmitted": 38,
+  "totalAdmitted": 38,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -179,7 +179,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 18
     },
@@ -204,17 +204,17 @@
     "through": "2027-01-01",
     "today": {
       "china": 1,
-      "overseas": 1,
+      "overseas": 2,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.5
+      "shareKnown": 0.3333333333333333
     },
     "lastSevenDays": {
       "china": 13,
-      "overseas": 1,
+      "overseas": 2,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.9285714285714286
+      "shareKnown": 0.8666666666666667
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -233,7 +233,7 @@
       },
       "gap": {
         "china": 3,
-        "overseas": 5
+        "overseas": 4
       },
       "met": false
     },
@@ -295,9 +295,9 @@
   "regions": {
     "product": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {
-          "IT": 1,
+          "IT": 2,
           "CN": 1
         },
         "subjectUnknown": 0,
@@ -306,7 +306,7 @@
         },
         "sources": {},
         "exposed": {
-          "IT": 1,
+          "IT": 2,
           "CN": 1
         },
         "concentrated": [],
@@ -316,15 +316,19 @@
             1
           ],
           [
+            "store.arduino.cc",
+            1
+          ],
+          [
             "waveshare.net",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 14,
+        "total": 15,
         "subjects": {
-          "IT": 1,
+          "IT": 2,
           "CN": 13
         },
         "subjectUnknown": 0,
@@ -335,7 +339,7 @@
           "CN": 1
         },
         "exposed": {
-          "IT": 1,
+          "IT": 2,
           "CN": 13
         },
         "concentrated": [
@@ -352,6 +356,10 @@
           ],
           [
             "kiwi-electronics.com",
+            1
+          ],
+          [
+            "store.arduino.cc",
             1
           ]
         ]
@@ -636,6 +644,7 @@
   "plannedExplicitA": null,
   "admittedIds": [
     "arduino-nano-33-ble-sense-rev2-abx00069-eu",
+    "arduino-uno-r4-wifi-abx00087-eu",
     "classic-afsluitdijk-vlieter-19320528",
     "classic-arrokoth-lorri-sequence-20190101",
     "classic-benoist-bay-flight-19140101",
@@ -676,6 +685,7 @@
   "liveIds": [],
   "awaitingReleaseIds": [
     "arduino-nano-33-ble-sense-rev2-abx00069-eu",
+    "arduino-uno-r4-wifi-abx00087-eu",
     "classic-afsluitdijk-vlieter-19320528",
     "classic-arrokoth-lorri-sequence-20190101",
     "classic-benoist-bay-flight-19140101",

@@ -1,6 +1,182 @@
 {
   "cards": [
     {
+      "id": "arduino-uno-r4-wifi-abx00087-eu",
+      "name": "Arduino UNO R4 WiFi（ABX00087）",
+      "gist": "利兹大学学生公开了桌面温室的双板控制程序。土壤偏干时短时开阀，水箱水位过低时连手动浇水也会暂停。大陆单板售价 219 元，传感器与执行器另配。",
+      "source": "Arduino、社区作者 heyuxuan489-hash 与 DFRobot 创客商城",
+      "sourceUrl": "https://store.arduino.cc/products/uno-r4-wifi",
+      "occurredAt": "2026-12-22",
+      "priceSourceUrl": "https://store.arduino.cc/products/uno-r4-wifi",
+      "brand": "Arduino",
+      "brandCountry": "IT",
+      "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+      "model": "UNO R4 WiFi",
+      "features": [
+        "根据土壤湿度选择关阀、间歇供水或全开",
+        "水位过低时优先关阀，手动模式也受限制",
+        "根据温度控制风扇，利用指示灯显示状态",
+        "第二块板根据红外移动信号触发点阵欢迎动画"
+      ],
+      "image": "/images/cards/arduino-uno-r4-wifi-abx00087-eu.webp",
+      "market": "欧盟",
+      "price": {
+        "value": 30.5,
+        "currency": "EUR",
+        "type": "Arduino 欧洲官方商城单板含税在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能温室控制开发板",
+      "state": "在售",
+      "risk": "原型用于课堂展示。液位和湿度阈值需按传感器重新标定，不能据此承诺无人值守灌溉效果。",
+      "gap": "原作者只分别测试了单板整合版的原生引脚功能，依赖扩展器的部分尚未完成验证。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/uno/boards/uno-r4-wifi/datasheet/assets/featured.png",
+      "imageCredit": "© Arduino，Arduino Documentation，UNO R4 WiFi 数据手册 featured.png。按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+      "story": {
+        "brandLine": "Arduino · 温室控制实验",
+        "opening": "土壤探头要求浇水，水箱却快空了。把旋钮拧到底，水阀会听谁的？一套公开的桌面温室程序把这场冲突变成了能亲手验证的实验。",
+        "chapters": [
+          {
+            "kicker": "01｜浇水",
+            "title": "手动开阀也要先看水位",
+            "body": "2026 年 12 月 22 日，社区作者 heyuxuan489-hash 公开了利兹大学小组项目的温室控制程序。实机演示用了两块开发板，第一块负责照料植物。切到自动模式，土壤偏干时，舵机每隔 2.5 秒把水阀打开半秒，余下时间关阀。再干一些，程序会请求全开。切换成手动模式后，人可以用旋钮决定开度。两种模式共用一道检查，水箱液位一旦降到临界状态，程序就会忽略开阀请求。观察舵机的位置，学生能看出为什么相同的湿度读数会得到不同的结果。",
+            "facts": [
+              {
+                "label": "间歇供水周期",
+                "value": "2.5 秒"
+              },
+              {
+                "label": "每周期打开时长",
+                "value": "0.5 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜反馈",
+            "title": "加水后为什么还要等一等",
+            "body": "演示程序用液位探头的原始读数判断水量。读数降至 300 或以下就会进入临界状态，回升到 350 才能退出这一状态。中间留出的差值让液面在边界附近晃动时，水阀不至于随每次波动反复开关。这两个数字没有升或毫升的含义，换了水箱或探头要重新测量。第一块板还会按温度控制风扇。旁边的模型植物由步进电机带动，综合湿度、水位、温度和光照变化展示生长、受压或萎蔫，表现的是预设规则，无法预测真实植株的长势。",
+            "facts": [
+              {
+                "label": "临界读数",
+                "value": "不高于 300"
+              },
+              {
+                "label": "退出临界状态",
+                "value": "回升到 350 或以上"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜复现",
+            "title": "先把两块板分开运行",
+            "body": "第二块板用红外探头感知有人经过，触发 UNO R4 WiFi 板载点阵的欢迎动画。两块板各自运行，部分引脚编号重复。复现时要在 Arduino IDE 安装 UNO R4 板卡包，把演示目录里的两份程序分别上传，第一块板还要用到 Servo 库。小组最初尝试用扩展器增加可接入的设备，因运行不稳定才改用双板演示。后来合并的程序需要 MCP23X17 扩展器，作者只单独测试过主板原生引脚上的功能。想看整套装置如何配合，双板版有更完整的实机依据。",
+            "facts": [
+              {
+                "label": "实机演示",
+                "value": "两份程序分别运行"
+              },
+              {
+                "label": "迎宾显示",
+                "value": "12 × 8 LED 点阵"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购",
+            "title": "219 元只够买一块控制板",
+            "body": "2027 年 1 月 1 日，DFRobot 创客商城把 UNO R4 WiFi 列为有货，货号 DFR1084，单价 219 元。Arduino 原厂货号为 ABX00087，欧洲官方商城含税价 30.50 欧元，美国官方商城标价 27.50 美元。选购时要认准 WiFi 版，第二块板的程序用到了这款板上的点阵。照原型搭建还需另备湿度和液位探头、舵机、风扇及供电设备。单板售后向购买渠道确认，温室程序由学生团队提供，传感器标定和装置调试需自行完成。",
+            "facts": [
+              {
+                "label": "大陆单板",
+                "value": "219 元"
+              },
+              {
+                "label": "原厂型号",
+                "value": "UNO R4 WiFi"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "原厂货号",
+          "value": "ABX00087"
+        },
+        {
+          "label": "大陆渠道货号",
+          "value": "DFR1084"
+        },
+        {
+          "label": "主控",
+          "value": "Renesas RA4M1，Arm Cortex-M4"
+        },
+        {
+          "label": "主频",
+          "value": "48 MHz"
+        },
+        {
+          "label": "闪存",
+          "value": "256 KB"
+        },
+        {
+          "label": "静态内存",
+          "value": "32 KB"
+        },
+        {
+          "label": "板载点阵",
+          "value": "12 × 8 LED"
+        },
+        {
+          "label": "无线模块",
+          "value": "ESP32-S3"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "程序根据土壤湿度判断开阀幅度和时长，优先检查水箱液位，缺水时关闭阀门，同时按温度控制风扇，让使用者看清不同传感器读数如何共同决定动作。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/heyuxuan489-hash/arduino-greenhouse-control/2b2ff7ecccc2d03838a7db9475a2c280e0311758/README.md",
+      "chinaPrice": {
+        "value": 219,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.dfrobot.com.cn/goods-3709.html",
+        "checkedOn": "2027-01-01"
+      },
+      "purchaseLinks": [
+        {
+          "name": "DFRobot 创客商城（DFR1084，WiFi 版现货）",
+          "url": "https://www.dfrobot.com.cn/goods-3709.html",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Arduino 欧洲官方商城（ABX00087，可下单）",
+          "url": "https://store.arduino.cc/products/uno-r4-wifi",
+          "market": "欧盟"
+        },
+        {
+          "name": "Arduino 美国官方商城（ABX00087，可下单）",
+          "url": "https://store-usa.arduino.cc/products/uno-r4-wifi",
+          "market": "美国"
+        }
+      ],
+      "verifiedSources": [
+        "https://store.arduino.cc/products/uno-r4-wifi",
+        "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+        "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/uno/boards/uno-r4-wifi/datasheet/en-datasheet.md",
+        "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+        "https://www.dfrobot.com.cn/goods-3709.html",
+        "https://store-usa.arduino.cc/products/uno-r4-wifi",
+        "https://github.com/heyuxuan489-hash/arduino-greenhouse-control/commit/2b2ff7ecccc2d03838a7db9475a2c280e0311758",
+        "https://raw.githubusercontent.com/heyuxuan489-hash/arduino-greenhouse-control/2b2ff7ecccc2d03838a7db9475a2c280e0311758/README.md",
+        "https://raw.githubusercontent.com/heyuxuan489-hash/arduino-greenhouse-control/2b2ff7ecccc2d03838a7db9475a2c280e0311758/01-two-board-demo/board-a-plant-care/Greenhouse1/Greenhouse.cpp",
+        "https://raw.githubusercontent.com/heyuxuan489-hash/arduino-greenhouse-control/2b2ff7ecccc2d03838a7db9475a2c280e0311758/01-two-board-demo/board-b-entry-and-sensors/Greenhouse2/functions.cpp"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "arduino-nano-33-ble-sense-rev2-abx00069-eu",
       "name": "Arduino Nano 33 BLE Sense Rev2 无排针版（ABX00069）",
       "gist": "社区开发者给 Nano 33 BLE Sense Rev2 接上多光谱传感器，用透过样品的光识别饮料、估算稀释比例。大陆无排针单板可订，标价 392 元，光学组件另配。",
