@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "eventKey": "ladybird-windows-alpha-20261230",
+  "candidate": {
+    "id": "intel-ladybird-windows-alpha-20261230",
+    "channel": "intel",
+    "line": "资讯",
+    "title": "Ladybird 独立浏览器引擎首次登陆 Windows，x64 Alpha 已开放下载",
+    "occurredAt": "2026-12-30",
+    "occurredAtBasis": "Ladybird 官方公告原文署名 Andreas Kling，日期 2026 年 12 月 30 日；独立试用在 12 月 31 日，不改事件日。",
+    "sourceUrl": "https://ladybird.org/posts/windows-alpha/",
+    "sources": [
+      "https://ladybird.org/posts/windows-alpha/",
+      "https://gigazine.net/gsc_news/en/20261231-ladybird-windows",
+      "https://siliconangle.com/2026/12/30/ladybird-brings-its-from-scratch-browser-engine-to-windows-in-first-alpha/",
+      "https://www.ithome.com/1/050/234.htm"
+    ],
+    "imageSourceUrl": "https://raw.githubusercontent.com/LadybirdBrowser/ladybird/master/UI/Icons/ladybird.png",
+    "imageCredit": "Ladybird Browser Initiative，项目官方应用图标（非运行截图），依品牌公开政策用于编辑报道，不暗示背书",
+    "imageLicenseUrl": "https://ladybird.org/trademark/",
+    "excerpt": "版本 2026.53.0 带来原生 Windows 支持。它使用独立引擎和 GPU 视频解码，但仍处于公开测试期，项目不保证 Alpha 的安全性。"
+  },
+  "evidence": {
+    "sources": [
+      {
+        "url": "https://ladybird.org/posts/windows-alpha/",
+        "role": "official",
+        "httpStatus": 200,
+        "readable": true,
+        "checkedAt": "2027-01-01T10:20:06.430Z"
+      },
+      {
+        "url": "https://gigazine.net/gsc_news/en/20261231-ladybird-windows",
+        "role": "independent",
+        "httpStatus": 200,
+        "readable": true,
+        "checkedAt": "2027-01-01T10:20:06.430Z"
+      },
+      {
+        "url": "https://siliconangle.com/2026/12/30/ladybird-brings-its-from-scratch-browser-engine-to-windows-in-first-alpha/",
+        "role": "independent",
+        "httpStatus": 200,
+        "readable": true,
+        "checkedAt": "2027-01-01T10:20:06.430Z"
+      },
+      {
+        "url": "https://www.ithome.com/1/050/234.htm",
+        "role": "independent",
+        "httpStatus": 200,
+        "readable": true,
+        "checkedAt": "2027-01-01T10:20:06.430Z"
+      }
+    ],
+    "image": {
+      "url": "https://raw.githubusercontent.com/LadybirdBrowser/ladybird/master/UI/Icons/ladybird.png",
+      "licenseUrl": "https://ladybird.org/trademark/",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "checkedAt": "2027-01-01T10:20:06.430Z",
+      "licenseReviewed": true,
+      "licenseHttpStatus": 200,
+      "licenseCheckedAt": "2027-01-01T10:20:06.430Z",
+      "permissionSummary": "官方品牌政策明确允许用 Ladybird 名称和标识讨论、评论或记录项目，条件是不暗示赞助或背书；官方仓库提供该应用图标。非运行截图，不用于商业代言。",
+      "exactMatch": true,
+      "rightsScope": "editorial"
+    }
+  }
+}
