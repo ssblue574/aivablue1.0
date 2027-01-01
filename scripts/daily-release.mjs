@@ -32,28 +32,30 @@ export function beijingNow(now = Date.now()) {
 
 // A completed main inbox run is only a clock signal. Never use its checkout,
 // artifacts, actor-supplied fields or code. Stale deliveries cannot change slots.
-function inboxSignal(env, date, now, payload) {
+function upstreamSignal(env, date, now, payload) {
   if (env.GITHUB_EVENT_NAME !== 'workflow_run' || env.GITHUB_REF !== 'refs/heads/main' ||
       !env.GITHUB_REPOSITORY || env.RELEASE_SCHEDULE) return null;
   let event;
   try { event = payload ?? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')); }
   catch { return null; }
   const w = event?.workflow_run;
-  if (event?.action !== 'completed' || w?.name !== 'merge-inbox' ||
-      w.path !== '.github/workflows/merge-inbox.yml' || w.head_branch !== 'main' ||
+  const inbox = w?.name === 'merge-inbox' && w.path === '.github/workflows/merge-inbox.yml';
+  const scheduledPlan = w?.event === 'schedule' && ['plan-daily','queue-tick'].includes(w.name) &&
+      w.path === '.github/workflows/' + w.name + '.yml';
+  if (event?.action !== 'completed' || !(inbox || scheduledPlan) || w.head_branch !== 'main' ||
       w.head_repository?.full_name !== env.GITHUB_REPOSITORY ||
       event.repository?.full_name !== env.GITHUB_REPOSITORY ||
       (w.repository && w.repository.full_name !== env.GITHUB_REPOSITORY) || w.run_attempt !== 1 ||
       !['workflow_run','schedule'].includes(w.event) || w.status !== 'completed' ||
       w.conclusion !== 'success' || !Number.isSafeInteger(w.id) || w.id < 1 ||
-      !/^\d{4}-\d\d-\d\dT(?:(?:01|13):[0-5]|(?:00|12):[45])\d:[0-5]\dZ$/.test(w.updated_at)) return null;
+      !/^\d{4}-\d\d-\d\dT(?:(?:01|13):[0-5]|(?:00|12):[2-5])\d:[0-5]\dZ$/.test(w.updated_at)) return null;
   const time = Date.parse(w.updated_at);
   if (!Number.isFinite(time) || time > now ||
       new Date(time).toISOString().replace('.000Z','Z') !== w.updated_at ||
       beijingNow(time).slice(0,10) !== date) return null;
-  // Map only the 20 minutes immediately preceding each slot to that slot.
+  // Map only the 40 minutes immediately preceding each slot to that slot.
   // The original event fixes the date and slot. inWindow still gates the actual clock.
-  const target = ['00', '12'].includes(w.updated_at.slice(11,13)) ? time + 20 * 60000 : time;
+  const target = ['00', '12'].includes(w.updated_at.slice(11,13)) ? time + 40 * 60000 : time;
   return { slot: 'BJ-' + beijingNow(target).slice(11,13), upstreamId: w.id };
 }
 
@@ -63,7 +65,7 @@ export function runContext(env = process.env, now = Date.now(), payload) {
       new Date(date).toISOString().slice(0, 10) !== date) throw new Error('非法的北京时间日期');
   const schedule = (env.RELEASE_SCHEDULE || '').trim().replace(/\s+/g, ' ');
   const valid = Object.hasOwn(SLOTS, schedule) && env.GITHUB_EVENT_NAME === 'schedule';
-  const signal = inboxSignal(env, date, now, payload);
+  const signal = upstreamSignal(env, date, now, payload);
   return {
     date, slot: signal?.slot ?? (valid ? SLOTS[schedule] : (schedule ? 'expired' : 'manual')),
     ...(signal && { upstreamId: signal.upstreamId }),
@@ -74,11 +76,11 @@ export function runContext(env = process.env, now = Date.now(), payload) {
   };
 }
 
-/** Only a verified inbox signal or an early scheduled run may wait for its own slot. */
+/** Only a verified main workflow signal or an early scheduled run may wait for its own slot. */
 export function queueDelay(ctx, now = Date.now()) {
   if (ctx.verifyOnly || !['BJ-09','BJ-21'].includes(ctx.slot)) return 0;
   const until = Date.parse(ctx.date + 'T' + ctx.slot.slice(3) + ':00:00+08:00') - now;
-  const limit = (ctx.upstreamId ? 20 : 7) * 60000;
+  const limit = (ctx.upstreamId ? 40 : 7) * 60000;
   return until > 0 && until <= limit ? until : 0;
 }
 

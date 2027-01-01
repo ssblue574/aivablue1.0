@@ -81,8 +81,8 @@ test('临近整点的收稿只提前排队，按原窗口去重，越过窗口�
     const start = morning + offset;
     const make = (at, now = at, env = signalEnv) => runContext(env, now, { ...signal,
       workflow_run: { ...signal.workflow_run, updated_at: new Date(at).toISOString().replace('.000Z','Z') } });
-    assert.equal(make(start-1201000, start).verifyOnly, true);
-    for (const lead of [1200000, 679000, 361000, 60000, 1000]) {
+    assert.equal(make(start-2401000, start).verifyOnly, true);
+    for (const lead of [2400000, 1800000, 1200000, 679000, 361000, 60000, 1000]) {
       const time = start - lead;
       const early = make(time);
       assert.equal(early.slot, offset ? 'BJ-21' : 'BJ-09');
@@ -106,7 +106,7 @@ test('临近整点的收稿只提前排队，按原窗口去重，越过窗口�
   assert.equal(queueDelay(baseContext, morning-420000), 420000);
   assert.equal(queueDelay(baseContext, morning-420001), 0);
   assert.equal(queueDelay({...baseContext,verifyOnly:true}, morning-100), 0);
-  for (const prefix of ['T00:4','T00:5','T12:4','T12:5']) {
+  for (const prefix of ['T00:2','T00:3','T12:2','T12:3','T00:4','T00:5','T12:4','T12:5']) {
     assert.ok(yaml.includes("contains(github.event.workflow_run.updated_at, '" + prefix + "')"));
   }
   assert.match(yaml, /--queue-until-slot[\s\S]*git pull --ff-only origin main[\s\S]*--slot-state[\s\S]*--plan/);
@@ -228,7 +228,7 @@ test('工作流无 push 触发，先入库触发回执，末尾 always 缺失检
   assert.match(yaml, /push_main_with_retry[\s\S]*--confirm-trigger[\s\S]*curl --silent/);
   assert.match(yaml, /commit_release_receipt "chore: 日批触发回执 [^\n]+\n\s*push_main_with_retry[\s\S]*curl --silent/);
   assert.match(yaml, /id: receipt_after\n\s+if: always\(\) && steps.slot.outputs.skip != 'true'\n\s+run: node scripts\/daily-release.mjs --check-receipt/);
-  assert.match(triggers,/workflow_run:\s+workflows: \[merge-inbox\]\s+branches: \[main\]\s+types: \[completed\]/);
+  assert.match(triggers,/workflow_run:\s+workflows: \[merge-inbox, plan-daily, queue-tick\]\s+branches: \[main\]\s+types: \[completed\]/);
   assert.match(yaml,/github.event.workflow_run.head_repository.full_name == github.repository/);
   assert.match(yaml,/--slot-state[\s\S]*github.event_name == 'workflow_run' && github.run_attempt == 1 && steps.slot.outputs.skip == 'false'[\s\S]*steps.plan.outputs.action == 'trigger'/);
   assert.doesNotMatch(yaml,/ref:.*workflow_run/);
@@ -435,4 +435,25 @@ test('提前执行共用原时段预留，正常及迟到的原时段任务不�
   assert.equal(await check('22', { slot: 'BJ-09' }), false);
   assert.equal(await check('22', {}, { ...entry, action: 'hold-window' }), false);
   assert.equal(await check('22', {}, { ...entry, rescheduledFrom: undefined }), false);
+});
+
+test('定时计划仅提供同一窗口的时钟，迟到的晚班不得转为次日晨班', async () => {
+  for (const name of ['queue-tick','plan-daily']) {
+    const at = morning - 35 * 60000;
+    const make = (now, overrides={}) => runContext(signalEnv,now,{...signal,workflow_run:{
+      ...signal.workflow_run, name, path:'.github/workflows/'+name+'.yml', event:'schedule',
+      updated_at:new Date(at).toISOString().replace('.000Z','Z'), ...overrides
+    }});
+    const ctx = make(at);
+    assert.equal(queueDelay(ctx,at),35*60000);
+    assert.equal(inWindow(ctx,at),false);
+    assert.equal(inWindow(ctx,morning),true);
+    assert.equal(inWindow(ctx,morning+3600000),false);
+    for (const bad of [{event:'workflow_run'},{path:signal.workflow_run.path},{run_attempt:2},
+      {event:'workflow_dispatch'},{conclusion:'failure'},{head_branch:'test'}])
+      assert.ok(make(at,bad).verifyOnly);
+    assert.ok(make(morning,{updated_at:'2026-12-08T13:05:00Z'}).verifyOnly);
+    const receipt=(await runPlan({ctx,clock:morning,items:11})).receipt;
+    assert.ok((await slotState({ctx:baseContext,now:()=>morning+1000,getReceipt:async()=>receipt})).skip);
+  }
 });

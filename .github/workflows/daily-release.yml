@@ -9,9 +9,9 @@ on:
     - cron: '0 1 * * *'
     - cron: '0 13 * * *'
   workflow_dispatch: {} # 仅核对
-  # 定时队列可能整小时延误。主库自动收稿可提前 20 分钟排队，整点后才检查。
+  # 定时队列可能整小时延误。主库收稿及定时计划成功后可提前 40 分钟排队，整点后才检查。
   workflow_run:
-    workflows: [merge-inbox]
+    workflows: [merge-inbox, plan-daily, queue-tick]
     branches: [main]
     types: [completed]
 
@@ -29,15 +29,20 @@ jobs:
       (github.event_name != 'workflow_run' ||
         (github.run_attempt == 1 && github.event.workflow_run.run_attempt == 1 &&
          github.event.workflow_run.conclusion == 'success' &&
-         github.event.workflow_run.path == '.github/workflows/merge-inbox.yml' &&
+         (github.event.workflow_run.path == '.github/workflows/merge-inbox.yml' ||
+          (github.event.workflow_run.event == 'schedule' &&
+           (github.event.workflow_run.path == '.github/workflows/plan-daily.yml' ||
+            github.event.workflow_run.path == '.github/workflows/queue-tick.yml'))) &&
          github.event.workflow_run.head_repository.full_name == github.repository &&
          github.event.workflow_run.head_branch == 'main' &&
          (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_run') &&
          (contains(github.event.workflow_run.updated_at, 'T01:') || contains(github.event.workflow_run.updated_at, 'T13:') ||
+          contains(github.event.workflow_run.updated_at, 'T00:2') || contains(github.event.workflow_run.updated_at, 'T00:3') ||
+          contains(github.event.workflow_run.updated_at, 'T12:2') || contains(github.event.workflow_run.updated_at, 'T12:3') ||
           contains(github.event.workflow_run.updated_at, 'T00:4') || contains(github.event.workflow_run.updated_at, 'T00:5') ||
           contains(github.event.workflow_run.updated_at, 'T12:4') || contains(github.event.workflow_run.updated_at, 'T12:5'))))
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 70
     permissions:
       contents: write
     env:
@@ -62,7 +67,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 定时及自动收稿信号只等到对应的北京时间整点
+      - name: 定时及主干任务完成信号只等到对应的北京时间整点
         if: github.run_attempt == 1 && (github.event_name == 'schedule' || github.event_name == 'workflow_run')
         run: node scripts/daily-release.mjs --queue-until-slot
 
