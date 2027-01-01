@@ -38,6 +38,19 @@ test('交互演示须明确已经发布，有活动名、链接或未来安排�
     '公布了开发计划，包含交互演示。','宣传稿称已公开交互演示，实际是预告。'])
     assert.throws(()=>validate({...x,lead}),/快讯/);
 });
+test('正式发布版本加实例操作须匹配演示名称、版本号与固定说明',()=>{
+  const sourceUrl='https://github.com/example/test/releases/tag/v0.4.0';
+  const doc='https://raw.githubusercontent.com/example/test/'+'a'.repeat(40)+'/README.md';
+  const x={...flash(),title:'开发者演示跨会话用量核对',video:undefined,sourceUrl,
+    lead:'开发者发布 Example v0.4.0，用两段模拟的会话演示如何继续统计用量。',
+    eventName:'Example v0.4.0 用量核对软件公开演示',eventSourceUrl:sourceUrl,verifiedSources:[sourceUrl,doc]};
+  validate(x);
+  for(const change of [{eventName:'Example v0.4.01 软件公开演示'},{verifiedSources:[sourceUrl]},
+    {verifiedSources:[sourceUrl,doc.replace('/test/','/other/')]},{lead:x.lead.replace('v0.4.0','v0.3.9')},
+    {lead:x.lead.replace('发布','尚未发布')},{lead:x.lead.replace('用','下周用')},
+    {lead:'开发者发布 Example v0.4.0，有一份使用说明。'},{lead:'一份计划用两段会话演示如何统计用量。'}])
+    assert.throws(()=>validate({...x,...change}),/快讯/);
+});
 const probe = (draft,overrides={}) => sources(draft,{policyDay:day,policyConfig:cfg,newProduct:draft.channel==='product',
   probeSource:async u=>{
     if(overrides[u.href]?.result)return {...overrides[u.href],finalUrl:u.href};

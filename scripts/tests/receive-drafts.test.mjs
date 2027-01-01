@@ -151,6 +151,30 @@ test('演示预检修复仅复核原字节一次，保留原回执，正式退�
   assert.equal((await run()).queued.length,0);
   for(const id of ids.slice(1))await assert.rejects(reserve(id),{code:'ENOENT'});
 });
+test('带版本的实例演示只重检一次，不能以不同版本或重复申请代替',async t=>{
+  const {submit,commit,write,run,reserve,receipt}=await fixture(t);
+  await write('data/config/capacity.json',{editorialPolicy:{activeFrom:day},limits:{maxAgeDays:{flash:2}}});
+  const original=new Map();
+  for(const id of ['proof-v2','proof-v3','proof-v4','proof-mismatch']){
+    const url='https://github.com/example/'+id+'/releases/tag/v0.4.0';
+    const doc='https://raw.githubusercontent.com/example/'+id+'/'+'b'.repeat(40)+'/README.md';
+    original.set(id,await submit(draft(id,{channel:'flash',kind:'flash',launch:true,coverMode:'runner',
+      title:'开发者演示跨会话用量核对 '+id,sourceUrl:url,eventSourceUrl:url,verifiedSources:[url,doc],
+      lead:'开发者发布 Example v0.4.0，用两段模拟的会话演示如何继续统计用量。',
+      eventName:'Example '+(id==='proof-mismatch'?'v0.4.1':'v0.4.0')+' 核对软件公开演示'})));
+  }
+  const ref=commit();
+  for(const [id,raw] of original)await write('data/queue/receipts/'+day+'/'+id+'.json',
+    {id,status:'blocked',requested:day,date:day,ref,reason:'快讯仅限已发生的技术发布会或演示',
+     preflightVersion:Number(id.at(-1))||2,blob:createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')});
+  const result=await run();
+  assert.deepEqual(result.queued,['proof-v2','proof-v3'],JSON.stringify(result));
+  for(const id of result.queued){
+    assert.deepEqual(await reserve(id),original.get(id));
+    assert.equal((await receipt('rechecks/'+id)).preflightVersion,4);
+  }
+  assert.deepEqual((await run()).queued,[]);
+});
 test('只复核旧标题规则误拦的同字节交互演示，原退件、暂缓及已改动的稿件不动', async t=>{
   const {submit,commit,write,run,reserve,receipt}=await fixture(t);
   const ids=['proof-ready','proof-rejected','proof-edited','proof-preview','proof-current','proof-other'];
@@ -177,7 +201,7 @@ test('只复核旧标题规则误拦的同字节交互演示，原退件、暂�
   const old=await receipt('proof-ready',yesterday),fresh=await receipt('rechecks/proof-ready',yesterday);
   assert.equal(old.status,'blocked');
   assert.equal(fresh.blob,old.blob);
-  assert.equal(fresh.preflightVersion,3);
+  assert.equal(fresh.preflightVersion,4);
   assert.equal(fresh.date,day);
   for(const id of ids.slice(1))await assert.rejects(receipt('rechecks/'+id,yesterday),{code:'ENOENT'});
   assert.deepEqual((await run()).queued,[]);
