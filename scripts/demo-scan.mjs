@@ -115,9 +115,10 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
   // establish authenticity or rule out a first public demonstration.
   const keyword=['demo in:readme stars:>=5','"demo.mp4" in:readme','"interactive demo" in:readme',
     'walkthrough in:readme','"演示视频" in:readme','"recorded demo" in:readme',
-    '"watch the demo" in:readme','"demo.gif" in:readme','"try the demo" in:readme',
+    '"watch the demo" in:readme','"真机演示" "字幕" in:readme','"try the demo" in:readme',
     '"live demo" in:readme','"scripted" "tour" in:readme','"デモ動画" in:readme'][slice%12];
-  const dateKey=slice%3===2?'pushed':'created';
+  // A captioned recording often arrives well after the project was created.
+  const dateKey=slice%3===2||slice%12===7?'pushed':'created';
   const companion=['"offline demo"','"demo.html"','"交互演示"','"sample report"','"离线" "样例"',
     '"demo data" "releases"','"一键演示"','"offline example"','"离线演示"','"interactive example"',
     '"self-contained demo"','"デモ" "ダウンロード"'][slice%12]+' in:readme';

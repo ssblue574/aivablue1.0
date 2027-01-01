@@ -9,7 +9,7 @@ export type Screening = { video: StandaloneVideo; article?: RuntimeArticle };
 export const filmPath = '/videos/launch/';
 
 const titles: Record<string, [string, string]> = {
-    'tracecoach': ['TraceCoach 在电路板上标出走线错误', 'Spotting PCB routing errors with TraceCoach'],
+    'tracecoach': ['TraceCoach 检查电路板走线', 'Checking PCB traces with TraceCoach'],
     'product-lens-zh': ['Product Lens 把修改意见变成示例', 'Showing a coding agent what to change'],
     'releaselens-demo-zh': ['ReleaseLens 对比两个版本的发布文件', 'Comparing releases with ReleaseLens'],
     'opendive-2048': ['OpenDive 用语音操作 Mac', 'Controlling a Mac by voice with OpenDive'],

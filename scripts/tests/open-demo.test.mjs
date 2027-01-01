@@ -230,6 +230,19 @@ test('发布附件需有完整分段、固定直链、同场封面和本站可�
   assert.equal((await run()).url,src);
   for(const c of [{name:'other.mp4'},{target:'https://files.example.org/demo'},{entry:{...x,verifiedSources:[src]}},
     {p:{...proof,chapters:[0,1,10]}}])await assert.rejects(run(c));
+
+  const scan=async link=>scanDemos('2026-12-15',{},async(u,kind)=>{
+    const readme=md+'\n'+img+'![设置](docs/edit.png)\n![历史](docs/log.png)\n[![演示](docs/cover.jpg)]('+link+')';
+    const data=kind==='json'?JSON.stringify(u.includes('/search/')?{items:[item]}:
+      u.endsWith('/releases/latest')?rel:{object:{type:'commit',sha}}):
+      u.endsWith('/README.md')?readme:license;
+    const mime=kind==='json'?'application/json':kind==='image'?'image/jpeg':'text/plain';
+    return {url:u,status:200,headers:{'content-type':mime,'content-length':'4000'},bytes:Buffer.from(data)};
+  },7200000*7);
+  const [lead]=(await scan(url)).candidates;
+  assert.deepEqual(lead.art.map(a=>a.url),[raw+'docs/cover.jpg']);
+  assert.deepEqual(lead.recordingsToCheck,[{url:src,subtitles:srt,digest:film.digest}]);
+  assert.equal((await scan(url.replace('/v1','/v2'))).candidates.length,0);
 });
 
 test('离线操作原件、示例文件和输出相互印证，中文一键演示可被扫描',async()=>{
@@ -623,6 +636,7 @@ test('discovery alternates freshly created projects and recent updates without e
   assert.ok(queries.some(q=>q.includes('pushed:>=')));
   assert.ok(queries.some(q=>q.includes('created:>=')&&!q.includes('stars:')));
   assert.ok(queries.some(q=>q.includes('演示视频')));
+  assert.ok(queries.some(q=>q.includes('pushed:>=')&&q.includes('真机演示')&&q.includes('字幕')));
   assert.ok(queries.every(q=>q.includes('license:mit')&&q.includes('is:public')));
 });
 test('rotate two searches fairly under the public budget and recheck late releases without a push',async()=>{
