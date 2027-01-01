@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { plan, runContext, checkReceipt, summarize, observedProductionDeploys, confirmTrigger, pendingDelta, inWindow, slotState } from '../daily-release.mjs';
+import { plan, runContext, checkReceipt, summarize, observedProductionDeploys, confirmTrigger, pendingDelta, inWindow, slotState, queueDelay } from '../daily-release.mjs';
 
 const day = '2026-12-09';
 const baseContext = { date: day, slot: 'BJ-09', runId: '100', attempt: '1' };
@@ -76,6 +76,42 @@ test('收稿首轮成功只提供北京时间同日同一窗口信号，沿用�
     assert.equal((await runPlan({ctx,clock,items:15,runs:receipt.runs})).decision.action,'slot-used');
   }
 });
+test('临近整点的收稿只提前排队，按原窗口去重，越过窗口也不得补发', async () => {
+  for (const offset of [0, 12 * 3600000]) {
+    const start = morning + offset;
+    const make = (at, now = at, env = signalEnv) => runContext(env, now, { ...signal,
+      workflow_run: { ...signal.workflow_run, updated_at: new Date(at).toISOString().replace('.000Z','Z') } });
+    assert.equal(make(start-1201000, start).verifyOnly, true);
+    for (const lead of [1200000, 679000, 361000, 60000, 1000]) {
+      const time = start - lead;
+      const early = make(time);
+      assert.equal(early.slot, offset ? 'BJ-21' : 'BJ-09');
+      assert.equal(early.upstreamId, 45);
+      assert.equal(queueDelay(early, time), lead);
+      assert.equal(queueDelay(early, start-5), 5);
+      assert.equal(queueDelay(early, start), 0);
+      assert.equal((await runPlan({ctx:early, clock:start-1, items:11})).decision.action, 'hold-window');
+      const ctx = make(time, start);
+      const { receipt, decision } = await runPlan({ctx, clock:start, items:11});
+      assert.equal(decision.action, 'trigger');
+      const next = make(time, start+30000);
+      assert.ok((await slotState({ctx:next, now:()=>start+30000, event:'workflow_run',
+        getReceipt:async()=>receipt})).skip);
+      assert.equal((await runPlan({ctx, clock:start, items:10})).decision.action, 'hold-thin');
+      assert.equal((await runPlan({ctx, clock:start+3600000, items:11})).decision.action, 'hold-window');
+      assert.equal(queueDelay(make(time,time,{...signalEnv,GITHUB_RUN_ATTEMPT:'2'}), time),0);
+      assert.ok(make(time, start+86400000).verifyOnly);
+    }
+  }
+  assert.equal(queueDelay(baseContext, morning-420000), 420000);
+  assert.equal(queueDelay(baseContext, morning-420001), 0);
+  assert.equal(queueDelay({...baseContext,verifyOnly:true}, morning-100), 0);
+  for (const prefix of ['T00:4','T00:5','T12:4','T12:5']) {
+    assert.ok(yaml.includes("contains(github.event.workflow_run.updated_at, '" + prefix + "')"));
+  }
+  assert.match(yaml, /--queue-until-slot[\s\S]*git pull --ff-only origin main[\s\S]*--slot-state[\s\S]*--plan/);
+});
+
 test('外仓、手动、重跑、未来、跨日与错误时段信号不可作为时钟', async () => {
   const now=morning+120000;
   for(const info of [{event:'push'},{event:'workflow_dispatch'},{run_attempt:2},{name:'merge'},

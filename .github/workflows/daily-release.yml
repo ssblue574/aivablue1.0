@@ -1,7 +1,7 @@
 name: daily-release
 
 # 北京时间 08:53/20:53 提前排队，到 09:00/21:00 才开始发布检查。
-# 整点 cron 和同小时收稿成功是备用入口，所有入口共用同一发布槽位。
+# 整点 cron 和临近整点或同小时收稿成功是备用入口，所有入口共用同一发布槽位。
 on:
   schedule:
     - cron: '53 0 * * *'
@@ -9,7 +9,7 @@ on:
     - cron: '0 1 * * *'
     - cron: '0 13 * * *'
   workflow_dispatch: {} # 仅核对
-  # 定时队列可能整小时延误。主库自动收稿成功只提供同一时段的时钟信号。
+  # 定时队列可能整小时延误。主库自动收稿可提前 20 分钟排队，整点后才检查。
   workflow_run:
     workflows: [merge-inbox]
     branches: [main]
@@ -33,9 +33,11 @@ jobs:
          github.event.workflow_run.head_repository.full_name == github.repository &&
          github.event.workflow_run.head_branch == 'main' &&
          (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_run') &&
-         (contains(github.event.workflow_run.updated_at, 'T01:') || contains(github.event.workflow_run.updated_at, 'T13:'))))
+         (contains(github.event.workflow_run.updated_at, 'T01:') || contains(github.event.workflow_run.updated_at, 'T13:') ||
+          contains(github.event.workflow_run.updated_at, 'T00:4') || contains(github.event.workflow_run.updated_at, 'T00:5') ||
+          contains(github.event.workflow_run.updated_at, 'T12:4') || contains(github.event.workflow_run.updated_at, 'T12:5'))))
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: write
     env:
@@ -60,24 +62,9 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 提前启动的任务等到北京时间整点
-        if: github.event_name == 'schedule' && github.run_attempt == 1 && (github.event.schedule == '53 0 * * *' || github.event.schedule == '53 12 * * *')
-        env:
-          QUEUE_SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          set -euo pipefail
-          current=$(date -u +%s)
-          utc_day=$(date -u -d "@$current" +%F)
-          case "$QUEUE_SCHEDULE" in
-            '53 0 * * *') target_hour=01 ;;
-            '53 12 * * *') target_hour=13 ;;
-            *) exit 1 ;;
-          esac
-          target=$(date -u -d "$utc_day $target_hour:00:00" +%s)
-          wait_seconds=$((target - current))
-          if (( wait_seconds > 0 && wait_seconds <= 420 )); then
-            sleep "$wait_seconds"
-          fi
+      - name: 定时及自动收稿信号只等到对应的北京时间整点
+        if: github.run_attempt == 1 && (github.event_name == 'schedule' || github.event_name == 'workflow_run')
+        run: node scripts/daily-release.mjs --queue-until-slot
 
       - name: 固定北京时间日期及最新主库
         id: pin

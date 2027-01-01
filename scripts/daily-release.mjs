@@ -46,12 +46,15 @@ function inboxSignal(env, date, now, payload) {
       (w.repository && w.repository.full_name !== env.GITHUB_REPOSITORY) || w.run_attempt !== 1 ||
       !['workflow_run','schedule'].includes(w.event) || w.status !== 'completed' ||
       w.conclusion !== 'success' || !Number.isSafeInteger(w.id) || w.id < 1 ||
-      !/^\d{4}-\d\d-\d\dT(01|13):[0-5]\d:[0-5]\dZ$/.test(w.updated_at)) return null;
+      !/^\d{4}-\d\d-\d\dT(?:(?:01|13):[0-5]|(?:00|12):[45])\d:[0-5]\dZ$/.test(w.updated_at)) return null;
   const time = Date.parse(w.updated_at);
   if (!Number.isFinite(time) || time > now ||
       new Date(time).toISOString().replace('.000Z','Z') !== w.updated_at ||
       beijingNow(time).slice(0,10) !== date) return null;
-  return { slot: 'BJ-' + beijingNow(time).slice(11,13), upstreamId: w.id };
+  // Map only the 20 minutes immediately preceding each slot to that slot.
+  // The original event fixes the date and slot. inWindow still gates the actual clock.
+  const target = ['00', '12'].includes(w.updated_at.slice(11,13)) ? time + 20 * 60000 : time;
+  return { slot: 'BJ-' + beijingNow(target).slice(11,13), upstreamId: w.id };
 }
 
 export function runContext(env = process.env, now = Date.now(), payload) {
@@ -69,6 +72,14 @@ export function runContext(env = process.env, now = Date.now(), payload) {
     verifyOnly: (!valid && !signal) || env.GITHUB_RUN_ATTEMPT !== '1' ||
       !env.GITHUB_RUN_ID || env.RELEASE_VERIFY_ONLY === 'true' || env.RELEASE_FORCE_PUBLISH === 'true',
   };
+}
+
+/** Only a verified inbox signal or an early scheduled run may wait for its own slot. */
+export function queueDelay(ctx, now = Date.now()) {
+  if (ctx.verifyOnly || !['BJ-09','BJ-21'].includes(ctx.slot)) return 0;
+  const until = Date.parse(ctx.date + 'T' + ctx.slot.slice(3) + ':00:00+08:00') - now;
+  const limit = (ctx.upstreamId ? 20 : 7) * 60000;
+  return until > 0 && until <= limit ? until : 0;
 }
 
 /** Sort object keys only; array order can change what readers see. */
@@ -374,6 +385,15 @@ async function waitForLive() {
 
 async function main() {
   const mode = process.argv[2] || '--plan';
+  if (mode === '--queue-until-slot') {
+    const ctx = runContext();
+    const delay = queueDelay(ctx);
+    if (delay) {
+      console.log('等待本次时段', ctx.date, ctx.slot, Math.ceil(delay / 1000), '秒');
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+    return;
+  }
   if (mode === '--slot-state') return emit(await slotState());
   if (mode === '--plan') return plan();
   if (mode === '--isolate-owner-holds') {
@@ -393,7 +413,7 @@ async function main() {
   if (mode === '--check-receipt') return checkReceipt();
   if (mode === '--check-existing') return checkReceipt({ baseOnly: true });
   if (mode === '--record-fire') return recordFire(process.argv[3]);
-  console.error('用法：node scripts/daily-release.mjs --plan | --isolate-owner-holds | --check-products | --confirm-trigger | --wait | --check-receipt | --check-existing | --record-fire');
+  console.error('用法：node scripts/daily-release.mjs --queue-until-slot | --slot-state | --plan | --isolate-owner-holds | --check-products | --confirm-trigger | --wait | --check-receipt | --check-existing | --record-fire');
   process.exitCode = 2;
 }
 
