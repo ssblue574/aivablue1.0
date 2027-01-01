@@ -1,0 +1,28 @@
+{
+  "id": "flash-truth-citation-chain-20270101",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2027-01-01",
+  "sourceUrl": "https://github.com/iISLAMi/in-search-of-truth/releases/tag/v0.8.1",
+  "eventSourceUrl": "https://github.com/iISLAMi/in-search-of-truth/releases/tag/v0.8.1",
+  "verifiedSources": [
+    "https://github.com/iISLAMi/in-search-of-truth/releases/tag/v0.8.1",
+    "https://raw.githubusercontent.com/iISLAMi/in-search-of-truth/e498950e32df910ba0f6acea87d588c3a90819fe/README.md",
+    "https://github.com/iISLAMi/in-search-of-truth/releases/download/v0.8.1/demo-en.html",
+    "https://raw.githubusercontent.com/iISLAMi/in-search-of-truth/e498950e32df910ba0f6acea87d588c3a90819fe/examples/demo-en.html",
+    "https://raw.githubusercontent.com/iISLAMi/in-search-of-truth/e498950e32df910ba0f6acea87d588c3a90819fe/examples/rail-en.json"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/iISLAMi/in-search-of-truth/e498950e32df910ba0f6acea87d588c3a90819fe/docs/preview.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/iISLAMi/in-search-of-truth/e498950e32df910ba0f6acea87d588c3a90819fe/LICENSE",
+  "imageCredit": "In Search of Truth 离线报告中的虚构铁路报道引用链。Copyright (c) 2027 In Search of Truth contributors，MIT License。",
+  "source": "In Search of Truth 项目组（iISLAMi）",
+  "eventName": "In Search of Truth v0.8.1 新闻来源追踪软件公开演示",
+  "title": "七篇报道有几条独立信源？In Search of Truth 公开演示如何追溯引文",
+  "lead": "1月1日，In Search of Truth 项目组发布了 v0.8.1 的离线交互演示。七篇虚构报道讲述同一座桥恢复通车的经过，读者可以逐段核对哪些话来自转述，哪些来自现场观察。",
+  "content": "在浏览器中打开英文演示文件，选中 Beacon 报道的第一段。文中说首班列车在早上八点十五分过桥。顺着标注往回查，Beacon 引述了 Ridge Wire，后者又引述了 Valley Radio，电台引用的发言人是 Mira Lane。三家媒体提到的过桥时间，都能追溯到同一句话。\n\n选择「Likely reprint」，可以看到 Harbor Press 和 Beacon 在引语之外也有整段文字重合。换到「Pairs with quotes」，Beacon 和 Lake Post 的共同内容则是同一人对西侧步道封闭情况的说明。\n\n再点「Check independence」，报告列出两份目击记录，一人站在北岸，一人在渔船上。两人观察的位置不同，是否独立采集仍需核实。英文和俄文样例都能离线查看。要分析自己的材料，需另装 Python 3.10 或更高版本。",
+  "insight": "核对消息时，先把具体说法和出处对应起来。同一篇稿件可以转述列车通行时间，也可以包含独立采访。按整篇文章统计来源，容易把一次采访算成多次印证。"
+}
