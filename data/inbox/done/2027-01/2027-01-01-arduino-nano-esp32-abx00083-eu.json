@@ -1,0 +1,173 @@
+{
+  "id": "arduino-nano-esp32-abx00083-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino Nano ESP32 带排针版（ABX00083）",
+  "title": "车库灯刚关又被脚步点亮？Nano ESP32 新程序留出两分钟离场时间",
+  "gist": "社区项目 Garage Light 把感应开灯和主动关灯分开处理。走动时灯光自动续时，语音关灯后暂停感应两分钟。带排针版单板大陆现货 152 元，传感器和继电器另配。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "Nano ESP32",
+  "category": "智能照明控制开发板",
+  "price": {
+    "value": 21.6,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城带排针单板含税在售价"
+  },
+  "source": "Arduino、社区作者 parttimehacker 与 DFRobot 创客商城",
+  "sourceUrl": "https://store.arduino.cc/products/nano-esp32-with-headers",
+  "priceSourceUrl": "https://store.arduino.cc/products/nano-esp32-with-headers",
+  "occurredAt": "2026-12-11",
+  "occurredAtBasis": "北京时间 2026 年 12 月 11 日 02:32，parttimehacker 在初始提交 cc403a9 同时交付 Garage Light 主程序、Nano ESP32 引脚配置、局域网控制库和台架复现步骤。在已有开发板上新增感应续时、手动常亮和关灯后延迟恢复感应的社区应用。日期按程序公开提交计算，不作为硬件首发日期。",
+  "smartFeature": "控制板检测红外探头的移动信号，按最后一次触发时间自动控制灯光，并根据语音命令切换常亮或暂停感应，避免离开时又触发开灯。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/parttimehacker/garage-light/cc403a9961408a97c323a2cf0275b9766a8cfdfc/README.md",
+  "chinaPrice": {
+    "value": 152,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-3742.html",
+    "checkedOn": "2027-01-01"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城（DFR1096，带排针版现货）",
+      "url": "https://www.dfrobot.com.cn/goods-3742.html",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Arduino 欧洲官方商城（ABX00083，可下单）",
+      "url": "https://store.arduino.cc/products/nano-esp32-with-headers",
+      "market": "欧盟"
+    },
+    {
+      "name": "Arduino 美国官方商城（ABX00083，可下单）",
+      "url": "https://store-usa.arduino.cc/products/nano-esp32-with-headers",
+      "market": "美国"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/nano-esp32-with-headers",
+    "https://docs.arduino.cc/hardware/nano-esp32/",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/nano/boards/nano-esp32/datasheet/en-datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://www.dfrobot.com.cn/goods-3742.html",
+    "https://store-usa.arduino.cc/products/nano-esp32-with-headers",
+    "https://github.com/parttimehacker/garage-light/commit/cc403a9961408a97c323a2cf0275b9766a8cfdfc",
+    "https://raw.githubusercontent.com/parttimehacker/garage-light/cc403a9961408a97c323a2cf0275b9766a8cfdfc/README.md",
+    "https://raw.githubusercontent.com/parttimehacker/garage-light/cc403a9961408a97c323a2cf0275b9766a8cfdfc/GarageLight/GarageLight.ino",
+    "https://raw.githubusercontent.com/parttimehacker/garage-light/cc403a9961408a97c323a2cf0275b9766a8cfdfc/GarageLight/config.h"
+  ],
+  "risk": "语音发现依赖 Echo 型号、固件和局域网设置。原项目使用的插座式继电器不能默认适配大陆供电及插头规格。",
+  "gap": "作者提供串口模拟方法，未提供中国大陆语音服务兼容性或长期误触发率数据。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/nano/boards/nano-esp32/datasheet/assets/featured.png",
+  "imageCredit": "© Arduino，Arduino Documentation，Nano ESP32 数据手册 featured.png。按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "移动信号触发开灯并重置五分钟倒计时",
+    "语音开灯后保持常亮",
+    "语音关灯后暂停感应两分钟",
+    "通过串口模拟移动和开关指令"
+  ],
+  "specs": [
+    {
+      "label": "原厂货号",
+      "value": "ABX00083，带排针版"
+    },
+    {
+      "label": "大陆渠道货号",
+      "value": "DFR1096"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3"
+    },
+    {
+      "label": "无线模块",
+      "value": "u-blox NORA-W106"
+    },
+    {
+      "label": "闪存",
+      "value": "16 MB"
+    },
+    {
+      "label": "外部内存",
+      "value": "8 MB PSRAM"
+    },
+    {
+      "label": "接口",
+      "value": "USB-C"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 车库照明",
+    "opening": "在车库里找工具，走来走去时希望灯一直亮着。收好工具说了关灯，走向门口的几步却又让灯亮了。怎么让同一个感应探头知道，人这次是要离开？",
+    "chapters": [
+      {
+        "kicker": "01｜离场",
+        "title": "关灯后，给脚步留两分钟",
+        "body": "北京时间 2026 年 12 月 11 日，社区作者 parttimehacker 公开了 Garage Light 程序，给已有的 Arduino Nano ESP32 加上了一套照明控制逻辑。平时，HC-SR501 红外探头检测到移动，控制板就会让继电器接通灯具。只要探头继续报告移动，五分钟倒计时就会重新开始。收到语音关灯指令后，程序会取消倒计时，立即关灯，接下来两分钟忽略移动信号。等这段时间过去，下一次有人进来，感应照明又能照常工作。",
+        "facts": [
+          {
+            "label": "感应续时",
+            "value": "5 分钟"
+          },
+          {
+            "label": "关灯后暂停",
+            "value": "2 分钟"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜常亮",
+        "title": "趴在工作台前不动，灯也能一直亮",
+        "body": "如果坐着修东西，手上动作太小，红外探头未必察觉得到。这时候可以让 Alexa 打开车库灯。程序会切到常亮模式，默认没有自动关闭时限。作者还把感应开关单独做成了一个可控制的设备。想暂时停用感应，可以只关这个开关，已经运行的倒计时仍会走完。两种操作的区别在于，前者决定灯现在要不要一直亮，后者决定下一次走动能不能触发开灯。断网时，本地感应和计时仍然可以工作。",
+        "facts": [
+          {
+            "label": "常亮模式",
+            "value": "默认不限时"
+          },
+          {
+            "label": "感应开关",
+            "value": "可独立停用"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜试用",
+        "title": "只用一块板就能试出两种关灯逻辑",
+        "body": "用 Arduino IDE 安装 Arduino ESP32 Boards，选中 Nano ESP32，按项目说明复制网络配置模板并填写自己的无线网络信息。作者已把用到的 Espalexa 库放进项目。在不接继电器的情况下，也可以用串口监视器做实验。把速率设为 115200 波特，行尾选择换行，等开机预热一分钟后输入 m 模拟移动，再输入 s 查看剩余时间。输入 off 模拟主动关灯，马上再发一次 m，观察板载指示灯。两分钟后重试，就能比较暂停期内外的区别。",
+        "facts": [
+          {
+            "label": "预热时间",
+            "value": "60 秒"
+          },
+          {
+            "label": "串口速率",
+            "value": "115200 波特"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜购买",
+        "title": "先确认排针和语音设备是否合用",
+        "body": "2027 年 1 月 1 日，DFRobot 创客商城显示带排针版 DFR1096 有货，单板 152 元。原厂对应货号 ABX00083，欧洲商城含税价 21.60 欧元，美国商城标价 19.30 美元。实际接灯还要另购探头和适配当地供电、插头及灯具负载的控制设备。语音部分通过局域网模拟 Hue 设备，Echo 要与开发板处于同一子网，部分新固件可能搜不到设备。大陆用户应先确认已有设备和服务是否可用。单板保修向购买渠道确认，社区程序的兼容问题需另行排查。",
+        "facts": [
+          {
+            "label": "大陆现货",
+            "value": "152 元"
+          },
+          {
+            "label": "原厂货号",
+            "value": "ABX00083"
+          }
+        ]
+      }
+    ]
+  }
+}
