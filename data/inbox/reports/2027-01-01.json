@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 4,
-      "gap": 6,
+      "admitted": 5,
+      "gap": 5,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 4,
+      "pendingRelease": 5,
       "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 6,
+      "writeNow": 5,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -183,7 +183,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 119,
+    "pending": 120,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -192,7 +192,7 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 48,
+  "uniqueAdmitted": 49,
   "totalAdmitted": 44,
   "lines": {
     "科技": {
@@ -571,12 +571,12 @@
     },
     "startup": {
       "today": {
-        "total": 4,
+        "total": 5,
         "subjects": {
+          "CN": 2,
           "DE": 1,
           "US": 1,
-          "KR": 1,
-          "CN": 1
+          "KR": 1
         },
         "subjectUnknown": 0,
         "markets": {},
@@ -584,18 +584,19 @@
           "KR": 1
         },
         "exposed": {
+          "CN": 2,
           "DE": 1,
           "US": 1,
-          "KR": 1,
-          "CN": 1
+          "KR": 1
         },
         "concentrated": [
-          "CN",
-          "DE",
-          "KR",
-          "US"
+          "CN"
         ],
         "topSources": [
+          [
+            "prnewswire.com",
+            2
+          ],
           [
             "ksb.com",
             1
@@ -605,22 +606,18 @@
             1
           ],
           [
-            "prnewswire.com",
-            1
-          ],
-          [
             "ubiqd.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 61,
+        "total": 62,
         "subjects": {
+          "CN": 10,
           "DE": 4,
           "US": 11,
           "KR": 4,
-          "CN": 9,
           "IT": 1,
           "JP": 8,
           "CA": 1,
@@ -650,10 +647,10 @@
           "CN": 1
         },
         "exposed": {
+          "CN": 10,
           "DE": 4,
           "US": 11,
           "KR": 4,
-          "CN": 9,
           "IT": 1,
           "JP": 8,
           "CA": 1,
@@ -677,7 +674,7 @@
         "topSources": [
           [
             "prnewswire.com",
-            14
+            15
           ],
           [
             "mynewsdesk.com",
@@ -719,7 +716,7 @@
   },
   "startup": {
     "since": "2027-01-01",
-    "admitted": 4,
+    "admitted": 5,
     "target": 10
   },
   "candidateIdsToday": 90,
@@ -799,6 +796,7 @@
     "intel-xing41-flash-open-weights-20261230",
     "startup-agmo-seamos-20261229",
     "startup-ksb-ai-omatic-full-ownership-20261221",
+    "startup-noematrix-oceanbase-20261228",
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
@@ -850,6 +848,7 @@
     "intel-xing41-flash-open-weights-20261230",
     "startup-agmo-seamos-20261229",
     "startup-ksb-ai-omatic-full-ownership-20261221",
+    "startup-noematrix-oceanbase-20261228",
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
