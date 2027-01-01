@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -90,8 +90,8 @@
   },
   "priority": [
     "product",
-    "startup",
-    "flash"
+    "flash",
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -134,7 +134,7 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 42,
+    "pending": 43,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -143,7 +143,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 36,
+  "uniqueAdmitted": 37,
   "totalAdmitted": 34,
   "lines": {
     "科技": {
@@ -476,18 +476,24 @@
     },
     "startup": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {
+          "NZ": 1,
           "US": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
         "exposed": {
+          "NZ": 1,
           "US": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "aquafortus.net",
+            1
+          ],
           [
             "zipline.com",
             1
@@ -495,8 +501,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 58,
+        "total": 59,
         "subjects": {
+          "NZ": 2,
           "US": 12,
           "JP": 8,
           "CN": 10,
@@ -514,7 +521,6 @@
           "HK": 1,
           "TH": 1,
           "SA": 1,
-          "NZ": 1,
           "CH": 1
         },
         "subjectUnknown": 1,
@@ -527,6 +533,7 @@
           "CN": 1
         },
         "exposed": {
+          "NZ": 2,
           "US": 12,
           "JP": 8,
           "CN": 10,
@@ -544,7 +551,6 @@
           "HK": 1,
           "TH": 1,
           "SA": 1,
-          "NZ": 1,
           "CH": 1
         },
         "concentrated": [
@@ -595,7 +601,7 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 1,
+    "admitted": 2,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -644,6 +650,7 @@
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
     "intel-wuhu-rail-headway-20270101",
+    "startup-aquafortus-abx-permian-20261214",
     "startup-zipline-amazon-now-20261218"
   ],
   "liveIds": [],
@@ -683,6 +690,7 @@
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
     "intel-wuhu-rail-headway-20270101",
+    "startup-aquafortus-abx-permian-20261214",
     "startup-zipline-amazon-now-20261218"
   ],
   "waitingIds": [
