@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 4,
       "stalled": 4,
       "visible": 0,
-      "pendingRelease": 17,
+      "pendingRelease": 18,
       "openTopics": 20,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -136,7 +136,7 @@
       ],
       "untested": []
     },
-    "checkedAt": "2027-01-01T12:26:52.817Z",
+    "checkedAt": "2027-01-01T12:45:45.573Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-cape-henry-daymark-1881",
@@ -185,7 +185,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 133,
+    "pending": 134,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -194,8 +194,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 62,
-  "totalAdmitted": 50,
+  "uniqueAdmitted": 63,
+  "totalAdmitted": 51,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -213,7 +213,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 17,
+      "admitted": 18,
       "waiting": 0,
       "reference": 10
     },
@@ -418,23 +418,25 @@
     },
     "intel": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 3,
+          "CN": 4,
           "IN": 1,
           "KR": 1,
           "HK": 1
         },
         "exposed": {
-          "CN": 3,
+          "CN": 4,
           "IN": 1,
           "KR": 1,
           "HK": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN"
+        ],
         "topSources": [
           [
             "autocarpro.in",
@@ -459,12 +461,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 124,
+        "total": 125,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 27,
+          "CN": 28,
           "IN": 14,
           "KR": 5,
           "HK": 7,
@@ -481,7 +483,7 @@
           "NZ": 1
         },
         "exposed": {
-          "CN": 27,
+          "CN": 28,
           "IN": 14,
           "KR": 5,
           "HK": 7,
@@ -814,6 +816,7 @@
     "intel-badarpur-free-flow-20261230",
     "intel-brindisi-lfp-incentive-20261230",
     "intel-bukulsan-yangsan-rail-20261230",
+    "intel-cn-watch-gb46859-20270101",
     "intel-cosco-6000-huangpu-20261230",
     "intel-endeavouros-triton-live-20261230",
     "intel-goheung-bess-six-hour-20261231",
@@ -879,6 +882,7 @@
     "intel-badarpur-free-flow-20261230",
     "intel-brindisi-lfp-incentive-20261230",
     "intel-bukulsan-yangsan-rail-20261230",
+    "intel-cn-watch-gb46859-20270101",
     "intel-cosco-6000-huangpu-20261230",
     "intel-endeavouros-triton-live-20261230",
     "intel-goheung-bess-six-hour-20261231",
