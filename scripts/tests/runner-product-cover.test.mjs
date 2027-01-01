@@ -106,6 +106,39 @@ test('same-version Arduino docs JPEG is decoded and re-encoded only after exact 
   await assert.rejects(prepareRunnerProductCover(pinned,new Map(),{request:mock({},pinned.imageSourceUrl)}),/MIME/);
 });
 
+test('Waveshare JPEG under a WebP filename needs exact model, manual, license, Git blob and matching responses',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'wave-mime-'));t.after(()=>rm(root,{recursive:true,force:true}));
+  const fixture=join(root,'sample.jpg');
+  imageFixture(fixture);
+  const bytes=await readFile(fixture);
+  const sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  const ref='b'.repeat(40), model='ESP32-S3-Touch-LCD-5';
+  const docs='https://raw.githubusercontent.com/waveshareteam/'+model+'/'+ref;
+  const asset=docs+'/assets/Product-1.webp';
+  const item={...card('sample-cn'),brand:'Waveshare',model,imageStatus:'real',coverMode:'runner',
+    sourceUrl:'https://www.waveshare.net/shop/'+model+'.htm',
+    imageCredit:'Waveshare Apache License 2.0',imageSourceUrl:asset,imageLicenseUrl:docs+'/LICENSE',
+    verifiedSources:['https://docs.waveshare.net/'+model+'/',docs+'/README_ZH.md']};
+  const manual='Waveshare '+model+' 产品工程示例程序\n![主图](./assets/Product-1.webp)\n本仓库遵循 Apache License 许可。';
+  const mock=({text=manual,hash=sha,type='image/webp'}={})=>async(url,kind,opt)=>{
+    if (kind==='image') return {status:200,url,bytes,headers:{'content-type':opt.method==='HEAD'?type:'image/webp'}};
+    if (kind==='text') {
+      assert.equal(url,docs+'/README_ZH.md');
+      return {status:200,url,bytes:Buffer.from(text),headers:{'content-type':'text/plain'}};
+    }
+    assert.equal(url,'https://api.github.com/repos/waveshareteam/'+model+'/contents/assets?ref='+ref);
+    const file={type:'file',path:'assets/Product-1.webp',size:bytes.length,sha:hash,download_url:asset};
+    return {status:200,url,headers:{'content-type':'application/json'},bytes:Buffer.from(JSON.stringify([file]))};
+  };
+  const run=(data={},options={})=>prepareRunnerProductCover({...item,...data},new Map(),{request:mock(options)});
+  assert.equal(dimensions((await run()).bytes).format,'webp');
+  for(const args of [{hash:'a'.repeat(40)},{type:'image/png'},{text:manual.replace('主图','附图')},
+    {text:manual+' 图片除外'},{text:manual.replace('Apache','Other')}])await assert.rejects(run({},args),/MIME/);
+  for(const change of [{model:model+'B'},{sourceUrl:item.sourceUrl+'?fake'},{imageLicenseUrl:item.sourceUrl},
+    {imageCredit:'Waveshare'},{verifiedSources:[]},{imageSourceUrl:asset.replace('/waveshareteam/','/other/')}])
+    await assert.rejects(run(change),/MIME/);
+});
+
 test('real merge job: byte-matched current gate draft downloads and stores WebP without editing archived JSON; failures remain isolated',async t=>{
   const root=await mkdtemp(join(tmpdir(),'cover-merge-'));t.after(()=>rm(root,{recursive:true,force:true}));
   const put=async(p,v)=>{ const f=join(root,p);await mkdir(dirname(f),{recursive:true});await writeFile(f,v); };

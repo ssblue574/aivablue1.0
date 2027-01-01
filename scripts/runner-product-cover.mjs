@@ -91,10 +91,11 @@ export function fullFirstFrame(source,d){
   throw Error('发布演示的动画封装不完整');
 }
 
-// Some Arduino datasheets store a JPEG under a .png filename. Only reinterpret
+// Some board manuals store a JPEG under a .png or .webp filename. Only reinterpret
 // an immutable manufacturer asset, never a redirect, renamed upload or an
 // arbitrary MIME mismatch. These are Git object IDs, not admission approvals.
 const checkedBoardFiles = new Map([
+  ['https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-5/77252e5ebd2f1ff9b06e22d8693903c960652669/assets/Product-1.webp', { size:112139, sha:'c221210123eae2d5aabceeb162046d79ca16478d' }],
   ['https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/mega-2560/datasheet/assets/ArduinoFeatureImage.png', { size:118345, sha:'84ae5b1816a80c90ba047be3c255db5a9e19b8e9' }],
 ]);
 
@@ -104,27 +105,47 @@ function mime(response) {
 
 async function verifiedBoardJpeg(entry, head, response, request, signal) {
   const asset = entry.imageSourceUrl;
-  const match = /^https:\/\/raw\.githubusercontent\.com\/arduino\/docs-content\/([a-f0-9]{40})\/(content\/hardware\/[a-z0-9_-]+\/boards\/([a-z0-9_-]+)\/datasheet\/assets)\/ArduinoFeatureImage\.png$/.exec(asset);
-  if (!match || entry.channel !== 'product' || entry.brand !== 'Arduino' || entry.imageStatus !== 'real' ||
-      entry.coverMode !== 'runner' || head.url !== asset || response.url !== asset ||
-      mime(head) !== 'image/png' || mime(response) !== 'image/png' ||
-      !/Arduino/.test(entry.imageCredit) || !/CC BY-SA 4\.0\b/.test(entry.imageCredit) ||
+  if (entry.channel !== 'product' || entry.imageStatus !== 'real' || entry.coverMode !== 'runner' ||
+      head.url !== asset || response.url !== asset || mime(head) !== mime(response) ||
       !Array.isArray(entry.verifiedSources)) return false;
-  const [,ref,dir,board] = match;
-  const root = 'https://raw.githubusercontent.com/arduino/docs-content/' + ref;
-  if (entry.imageLicenseUrl !== root + '/LICENSE.md' ||
-      String(entry.model).toLowerCase().replace(/[-_ ]/g,'') !== board.replace(/[-_]/g,'') ||
-      !entry.verifiedSources.includes(root + '/' + dir.slice(0,-7) + '/en-datasheet.md') ||
-      !entry.verifiedSources.includes('https://docs.arduino.cc/hardware/' + board + '/')) return false;
+  const arduino = /^https:\/\/raw\.githubusercontent\.com\/(arduino\/docs-content)\/([a-f0-9]{40})\/(content\/hardware\/[a-z0-9_-]+\/boards\/([a-z0-9_-]+)\/datasheet\/assets)\/(ArduinoFeatureImage\.png)$/.exec(asset);
+  const waveshare = /^https:\/\/raw\.githubusercontent\.com\/(waveshareteam\/([A-Za-z0-9.-]+))\/([a-f0-9]{40})\/(assets)\/(Product-1\.webp)$/.exec(asset);
+  let repo, ref, dir, board, name;
+  if (arduino) {
+    [,repo,ref,dir,board,name] = arduino;
+    const root = 'https://raw.githubusercontent.com/' + repo + '/' + ref;
+    if (entry.brand !== 'Arduino' || mime(response) !== 'image/png' ||
+        !/Arduino/.test(entry.imageCredit) || !/CC BY-SA 4\.0\b/.test(entry.imageCredit) ||
+        entry.imageLicenseUrl !== root + '/LICENSE.md' ||
+        String(entry.model).toLowerCase().replace(/[-_ ]/g,'') !== board.replace(/[-_]/g,'') ||
+        !entry.verifiedSources.includes(root + '/' + dir.slice(0,-7) + '/en-datasheet.md') ||
+        !entry.verifiedSources.includes('https://docs.arduino.cc/hardware/' + board + '/')) return false;
+  } else if (waveshare) {
+    [,repo,board,ref,dir,name] = waveshare;
+    const root = 'https://raw.githubusercontent.com/' + repo + '/' + ref;
+    if (entry.brand !== 'Waveshare' || board !== entry.model || !/^[A-Za-z0-9]/.test(board) ||
+        mime(response) !== 'image/webp' || !/Waveshare/.test(entry.imageCredit) ||
+        !/Apache (?:License )?2\.0\b/.test(entry.imageCredit) || entry.imageLicenseUrl !== root + '/LICENSE' ||
+        entry.sourceUrl !== 'https://www.waveshare.net/shop/' + board + '.htm' ||
+        !entry.verifiedSources.includes('https://docs.waveshare.net/' + board + '/') ||
+        !entry.verifiedSources.includes(root + '/README_ZH.md')) return false;
+    const doc = await request(root + '/README_ZH.md', 'text', { signal });
+    if (doc.status !== 200 || doc.url !== root + '/README_ZH.md' || mime(doc) !== 'text/plain') return false;
+    const description = doc.bytes.toString('utf8');
+    if (!description.includes('Waveshare ' + board + ' ') ||
+        !/!\[主图\]\(\.\/assets\/Product-1\.webp\)/.test(description) ||
+        !/本仓库遵循 Apache License 许可/.test(description) ||
+        /图片.{0,28}(?:另行|保留|禁止|除外)/.test(description)) return false;
+  } else return false;
   let file = checkedBoardFiles.get(asset);
   if (!file) {
     // Use directory metadata only. Never accept a manifest URL from a draft.
-    const url = 'https://api.github.com/repos/arduino/docs-content/contents/' + dir + '?ref=' + ref;
+    const url = 'https://api.github.com/repos/' + repo + '/contents/' + dir + '?ref=' + ref;
     const result = await request(url, 'json', { signal });
     if (result.status !== 200 || result.url !== url || mime(result) !== 'application/json') return false;
     const files = JSON.parse(result.bytes.toString('utf8'));
     const rows = Array.isArray(files) && files.filter(f => f?.type === 'file' &&
-      f.path === dir + '/ArduinoFeatureImage.png' && f.download_url === asset);
+      f.path === dir + '/' + name && f.download_url === asset);
     if (!rows || rows.length !== 1) return false;
     file = rows[0];
   }
@@ -174,7 +195,7 @@ export async function prepareRunnerProductCover(entry, index, { request = reques
       (d ? d.format+' '+d.width+'×'+d.height : '无法识别完整文件') + '，'+source.length+'B）');
   }
   if (!['image/'+d.format,'application/octet-stream'].includes(media) &&
-      !(d.format === 'jpeg' && media === 'image/png' && await verifiedBoardJpeg(entry, head, response, request, signal))) {
+      !(d.format === 'jpeg' && ['image/png','image/webp'].includes(media) && await verifiedBoardJpeg(entry, head, response, request, signal))) {
     throw new Error('图源实际响应不是合规静态照片（MIME 与 '+d.format+' 不符，未能确认同版原图）');
   }
   const work = await mkdtemp(path.join(os.tmpdir(), 'aiva-product-cover-'));
