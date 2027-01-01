@@ -1,0 +1,170 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-7-27078-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-LCD-7 开发板（板载天线触控版）",
+  "title": "哪个房间夜里降温快？用微雪七英寸屏读懂分区供暖记录",
+  "gist": "DaveStoneHub 的社区固件让微雪七英寸开发板按房间统计温度，断联时在曲线上留空，还能追查温控器回传异常。适用于已有指定 Heatmiser 有线温控器、愿意自行刷机的家庭。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-7",
+  "category": "智能家居 · 分区温控开发板",
+  "price": {
+    "value": 199.98,
+    "currency": "CNY",
+    "type": "微雪中国商城板载天线带触控版在售价"
+  },
+  "source": "微雪电子 Waveshare、DaveStoneHub 社区项目 Heatmiser",
+  "occurredAt": "2026-12-14",
+  "occurredAtBasis": "北京时间 2026 年 12 月 14 日 06 时 01 分，DaveStoneHub 发布适用于 ESP32-S3-Touch-LCD-7 的 Heatmiser Matter Bridge v0.7.0，新增逐区室温历史统计、防冻温度批量设置及异常应答记录。日期取社区固件交付时间，硬件已在售。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-7.htm",
+  "smartFeature": "社区固件通过 RS485 监测各区温控器的应答，统计室温变化，识别失联时段并留空，帮助用户区分房间降温和采集故障。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/DaveStoneHub/Heatmiser/v0.7.0/README.md",
+  "chinaPrice": {
+    "value": 199.98,
+    "currency": "CNY",
+    "checkedOn": "2027-01-02",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪电子中国商城 · 板载天线带触控版 27078（可下单，限购）",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-7.htm"
+    },
+    {
+      "name": "Waveshare 国际商城 · 27078（36.99 美元）",
+      "market": "国际",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-7.htm?sku=27078"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-7.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-7/",
+    "https://github.com/DaveStoneHub/Heatmiser/releases/tag/v0.7.0",
+    "https://raw.githubusercontent.com/DaveStoneHub/Heatmiser/v0.7.0/README.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-7/067da21f8a7f0db5855fb433a385e29b7de16edd/README_ZH.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-lcd-7.htm?sku=27078",
+    "https://raw.githubusercontent.com/DaveStoneHub/Heatmiser/v0.7.0/docs/architecture.md",
+    "https://github.com/DaveStoneHub/Heatmiser/issues/52",
+    "https://raw.githubusercontent.com/DaveStoneHub/Heatmiser/v0.7.0/docs/bad-replies.md",
+    "https://github.com/DaveStoneHub/Heatmiser/releases/tag/v0.7.4",
+    "https://raw.githubusercontent.com/DaveStoneHub/Heatmiser/v0.7.4/README.md",
+    "https://github.com/DaveStoneHub/Heatmiser/issues/64"
+  ],
+  "risk": "需自行刷写固件并确认总线只有一个主站。网页控制台未设密码，仅限可信局域网。完整镜像会覆盖原有设置。",
+  "gap": "温度统计核心通过主机测试，作者未在该版说明中确认全部历史曲线的长期实机精度。微雪提供开发板，第三方程序的兼容性需另行核实。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-7/067da21f8a7f0db5855fb433a385e29b7de16edd/assets/Product-1.webp",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-7 原厂工程文档主图 Product-1.webp，Apache License 2.0，缩放转码用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-7/067da21f8a7f0db5855fb433a385e29b7de16edd/LICENSE",
+  "features": [
+    "按房间统计五分钟平均室温，保留三十天的逐小时高低温和均值",
+    "识别温控器未应答的时间段，在历史曲线上留出缺口",
+    "支持单区或批量设置防冻温度，记录异常应答的长度和时序"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "27078"
+    },
+    {
+      "label": "版本",
+      "value": "板载天线 + 带触控"
+    },
+    {
+      "label": "显示",
+      "value": "7 英寸电容触控 LCD，800 × 480 像素"
+    },
+    {
+      "label": "处理器",
+      "value": "ESP32-S3，双核 LX7，最高 240 MHz"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash、8 MB PSRAM"
+    },
+    {
+      "label": "接口",
+      "value": "RS485、CAN、I2C"
+    },
+    {
+      "label": "无线",
+      "value": "2.4 GHz Wi-Fi、蓝牙低功耗 5"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 分区供暖监测",
+    "opening": "早上看到卧室温度偏低，昨晚是慢慢变冷，还是温控器中途掉线？家里若装了兼容的有线温控器，一块七英寸开发板就能把两种情况分开显示。",
+    "chapters": [
+      {
+        "kicker": "01｜房间",
+        "title": "先看看夜里哪一段变冷了",
+        "body": "想知道关掉供暖以后哪个房间降温快，可以在睡前记下停暖时间，第二天调出各区同一时段的曲线。社区开发者 DaveStoneHub 给微雪这块屏写的桥接固件，在 v0.7.0 里增加了室温历史。开发板从各个温控器轮流读取数据，每五分钟算一次平均值，同时记下目标温度和这段时间里温控器请求供暖的比例。把卧室与客厅放在相同的时间范围内比较，就能找出值得检查的房间。请求供暖的时间占比无法直接换算成燃气费。",
+        "facts": [
+          {
+            "label": "短期记录",
+            "value": "每五分钟一组，保留一天"
+          },
+          {
+            "label": "分区数据",
+            "value": "室温、目标温度和供暖请求占比"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜统计",
+        "title": "空白处要先查连接",
+        "body": "往前翻一周或一个月，屏幕上的数据粒度也会变化。程序把每小时的十二组记录汇总成最低、平均和最高温度，保留三十天。某个温控器一直没有应答时，程序会结束对应的采样时段，曲线在这里留空。家人看到记录中断，可以先查该区的连接，避免把缺失读数当成室温骤降。每个区域的历史文件每小时保存一次，各区错开写入。作者说明统计核心通过了电脑端测试，界面做过预览，这一版尚未完成整套历史功能的实机验证。",
+        "facts": [
+          {
+            "label": "长时记录",
+            "value": "逐小时汇总，保留三十天"
+          },
+          {
+            "label": "失联处理",
+            "value": "缺测时段留空"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜实测",
+        "title": "厨房温控器的回复少了一个字节",
+        "body": "这次更新还给每一次异常回复留下了记录，包括收到了多少字节、用了多长时间，以及有没有迟到的数据。作者在实际安装环境里追查厨房温控器偶发的通信问题，发现本应收到一百零八字节，有时只收到一百零七字节。对照原始数据，少的是开头的地址。后续版本增加了修复处理。十二月二十一日贴出的 v0.7.4 运行记录里，十二个分区都在线，约十六小时内轮询了七万多次。这组记录可以用来了解排障过程，其他住宅的布线和设备未必相同。",
+        "facts": [
+          {
+            "label": "异常设备",
+            "value": "厨房 PRT/HW-N"
+          },
+          {
+            "label": "后续实测",
+            "value": "十二个分区，70190 次轮询"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "先核对墙上的温控器型号",
+        "body": "这套程序面向 Heatmiser V3 的 PRT-N 和 PRT/HW-N，开发板需要独占 RS485 主站位置。家里已有主站时，先让安装方核对接线方案。刷好固件后，可以在屏上分别调整防冻温度，也能一次设置多个区域。新板安装 v0.7.0 要用标有 UART 的接口写入完整镜像，再通过串口配置无线网络。网页控制台没有密码，只宜在可信局域网使用。微雪中国商城标价 199.98 元的是板载天线、带触控的开发板，限购五十件，不含温控器。购买前应把板卡售后和社区程序的维护分开考虑。",
+        "facts": [
+          {
+            "label": "国内货号",
+            "value": "27078，板载天线带触控"
+          },
+          {
+            "label": "国际商城",
+            "value": "同货号 36.99 美元"
+          }
+        ]
+      }
+    ]
+  }
+}
