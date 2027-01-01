@@ -7,8 +7,8 @@
       "target": 10,
       "admitted": 3,
       "gap": 7,
-      "waiting": 0,
-      "stalled": 0,
+      "waiting": 1,
+      "stalled": 1,
       "visible": 0,
       "pendingRelease": 3,
       "openTopics": 23,
@@ -33,8 +33,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 8,
-      "verifiedReserveGap": 2
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -80,11 +80,11 @@
       "visible": 0,
       "pendingRelease": 21,
       "openTopics": 1,
-      "nextDayDrafts": 13,
+      "nextDayDrafts": 14,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 14,
       "verifiedReserveGap": 0
     }
   },
@@ -105,11 +105,16 @@
         "classic-gargamelle-eight-views-19730719",
         "classic-hulett-riding-grab-1899",
         "classic-iwakuni-timber-renewal-1674",
+        "classic-jodrell-tilt-bearings-19570802",
         "classic-loschwitz-haul-rope-19010506",
         "classic-luna-sodium-cloud-19590102",
+        "classic-nikon-f3-mirror-meter-1980",
         "classic-prague-unequal-hours-1410",
+        "classic-sax-conical-family-1846",
+        "classic-sheffield-converter-air-1856",
         "classic-tehachapi-overlap-1876",
         "intel-au-stc-home-battery-20270101",
+        "intel-eu-ecall-packet-20270101",
         "intel-gb48001-mechanical-release-20270101",
         "intel-mataian-bridge-north-20261231",
         "intel-sg-erp2-obu-20270101",
@@ -119,18 +124,13 @@
         "intel-wuhu-rail-headway-20270101"
       ],
       "failed": [
-        "classic-jodrell-tilt-bearings-19570802",
         "intel-sakarya-irm-mukavemet-20261231"
       ],
       "untested": [
-        "classic-nikon-f3-mirror-meter-1980",
-        "classic-sax-conical-family-1846",
-        "classic-sheffield-converter-air-1856",
-        "intel-eu-ecall-packet-20270101",
         "intel-india-almm-cell-metering-20270101"
       ]
     },
-    "checkedAt": "2027-01-01T03:27:39.212Z",
+    "checkedAt": "2027-01-01T05:04:18.398Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-chestnut-hill-leavitt-1894",
@@ -138,6 +138,7 @@
       "classic-gargamelle-eight-views-19730719",
       "classic-hulett-riding-grab-1899",
       "classic-iwakuni-timber-renewal-1674",
+      "classic-jodrell-tilt-bearings-19570802",
       "classic-loschwitz-haul-rope-19010506",
       "classic-luna-sodium-cloud-19590102",
       "classic-nikon-f3-mirror-meter-1980",
@@ -158,6 +159,7 @@
     ],
     "skipped": [],
     "stalledIds": [
+      "arduino-mega-2560-a000067-eu",
       "classic-harrison-siebe-brine-1857",
       "classic-mckay-stripper-bins-1885",
       "classic-wii-pointer-20061202",
@@ -191,7 +193,7 @@
     },
     "海外品牌": {
       "admitted": 2,
-      "waiting": 0,
+      "waiting": 1,
       "reference": 18
     },
     "国货自有": {
@@ -494,7 +496,7 @@
         ]
       },
       "next": {
-        "total": 8,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -523,6 +525,10 @@
             1
           ],
           [
+            "eur-lex.europa.eu",
+            1
+          ],
+          [
             "gov.uk",
             1
           ],
@@ -532,10 +538,6 @@
           ],
           [
             "ntpc.co.in",
-            1
-          ],
-          [
-            "onemotoring.lta.gov.sg",
             1
           ]
         ]
@@ -764,6 +766,7 @@
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
   ],
   "waitingIds": [
+    "arduino-mega-2560-a000067-eu",
     "classic-harrison-siebe-brine-1857",
     "classic-mckay-stripper-bins-1885",
     "classic-wii-pointer-20061202",
