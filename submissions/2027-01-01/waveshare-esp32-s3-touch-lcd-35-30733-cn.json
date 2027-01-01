@@ -1,0 +1,169 @@
+{
+  "id": "waveshare-esp32-s3-touch-lcd-35-30733-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "微雪 ESP32-S3-Touch-LCD-3.5 触摸开发板（不带外壳版）",
+  "title": "微雪 3.5 英寸触摸板用上 EhiBro 1.1，能估算飞机何时飞近",
+  "gist": "社区桌面钟 EhiBro 新增航班页面，利用联网获取的位置、航向和地速，估算飞机何时靠近所选城市。意大利以外不显示地名和海岸线，适合动手做观景小屏。",
+  "brand": "Waveshare",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://www.waveshare.com/about_us",
+  "model": "ESP32-S3-Touch-LCD-3.5",
+  "category": "智能家居 · 桌面信息屏开发板",
+  "price": {
+    "value": 149.48,
+    "currency": "CNY",
+    "type": "微雪中国商城不带外壳版在售价"
+  },
+  "source": "微雪电子 Waveshare、alan0ford 的 EhiBro 1.1 发布记录",
+  "occurredAt": "2026-12-31",
+  "occurredAtBasis": "北京时间 2026 年 12 月 31 日，社区开发者 alan0ford 发布 EhiBro 1.1 固件及语音包，新增航班页面和接近倒计时。同版说明列明唯一试用板型 ESP32-S3-Touch-LCD-3.5，源文件 aerei.cpp 给出接近判断条件。此次交付来自第三方社区。",
+  "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+  "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-3.5.htm",
+  "smartFeature": "社区固件依据航班位置、航向和地速预测航迹与所选城市中心的最近距离，筛出即将靠近的飞机并显示倒计时，方便观景时选择抬头的时机。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/alan0ford/EhiBro/1.1/README.md",
+  "chinaPrice": {
+    "value": 149.48,
+    "currency": "CNY",
+    "checkedOn": "2027-01-01",
+    "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+  },
+  "purchaseLinks": [
+    {
+      "name": "微雪中国商城 · 不带外壳版 30733 可下单",
+      "market": "中国大陆",
+      "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-3.5.htm"
+    },
+    {
+      "name": "Waveshare 国际商城 · 30733（25.99 美元）",
+      "market": "国际",
+      "url": "https://www.waveshare.com/esp32-s3-touch-lcd-3.5.htm?sku=30733"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-3.5.htm",
+    "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+    "https://docs.waveshare.net/ESP32-S3-Touch-LCD-3.5/",
+    "https://github.com/alan0ford/EhiBro/releases/tag/1.1",
+    "https://raw.githubusercontent.com/alan0ford/EhiBro/1.1/README.md",
+    "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-3.5/c7dc9f7877ae7533a2a2d71d1ad37fb1d87d01e6/README_ZH.md",
+    "https://www.waveshare.com/about_us",
+    "https://www.waveshare.com/esp32-s3-touch-lcd-3.5.htm?sku=30733",
+    "https://raw.githubusercontent.com/alan0ford/EhiBro/1.1/src/aerei.cpp"
+  ],
+  "risk": "仅供桌面观景娱乐，不能用于飞行或导航。刷写会覆盖原程序和设置，依赖外部数据服务。",
+  "gap": "中国大陆各城市的航迹覆盖与访问稳定性尚未实测。作者用虚构航班演示倒计时，没有公布实测误差。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-3.5/c7dc9f7877ae7533a2a2d71d1ad37fb1d87d01e6/docs/images/esp32-s3-touch-lcd-3.5-board.png",
+  "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-3.5 不带外壳版背面原厂文档图，Apache License 2.0，缩放转码用作封面。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-3.5/c7dc9f7877ae7533a2a2d71d1ad37fb1d87d01e6/LICENSE",
+  "features": [
+    "在航班页自动更新附近飞机的位置，并在两次更新之间估算移动距离",
+    "结合航向与地速判断飞机是否可能经过所选地点附近，显示倒计时",
+    "点按飞机查看高度、速度和距离，航线信息与位置不符时可隐藏起降地"
+  ],
+  "specs": [
+    {
+      "label": "SKU",
+      "value": "30733"
+    },
+    {
+      "label": "版本",
+      "value": "不带外壳版本"
+    },
+    {
+      "label": "主控",
+      "value": "ESP32-S3 双核，最高 240 MHz"
+    },
+    {
+      "label": "显示",
+      "value": "3.5 英寸 IPS LCD，320 × 480"
+    },
+    {
+      "label": "触控",
+      "value": "FT6336 电容触摸"
+    },
+    {
+      "label": "存储",
+      "value": "16 MB Flash、8 MB PSRAM"
+    },
+    {
+      "label": "无线",
+      "value": "2.4 GHz Wi-Fi、低功耗蓝牙"
+    },
+    {
+      "label": "扩展",
+      "value": "microSD 卡槽"
+    }
+  ],
+  "story": {
+    "brandLine": "微雪电子 · 桌面航班观察屏",
+    "opening": "住在航路附近，听见引擎声才走到窗边，常常只能看到机尾。意大利语桌面钟 EhiBro 新增了一个页面，能提前算一算哪架飞机可能飞近。",
+    "chapters": [
+      {
+        "kicker": "01｜观察",
+        "title": "从时钟翻到第四页",
+        "body": "12 月 31 日，社区开发者 alan0ford 给 EhiBro 1.1 加入了航班页。在微雪的 3.5 英寸触摸屏上横向滑到第四页，就能查看所选城市周围 45 公里内的飞机。点一下感兴趣的图标，屏幕会保留这架飞机的资料一分钟，方便对照高度、速度和距离。起降地还要从志愿者维护的资料库中按航班号查找。如果航线和当前的位置、飞行方向对不上，程序会把起降地略去。",
+        "facts": [
+          {
+            "label": "查看范围",
+            "value": "所选城市周围 45 公里"
+          },
+          {
+            "label": "点选详情",
+            "value": "保留 1 分钟"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜预测",
+        "title": "朝这边飞，还要看会偏出多远",
+        "body": "两架飞机离城市一样远，一架正飞近，另一架已经飞过。小屏怎样分辨？程序根据航向把飞机到参考点的距离分成沿航线的距离和侧向偏差。以当前航向直飞，如果最近点还在前方，侧向偏差不超过 3 公里，程序才会继续用地速估算还要多久。对尚未进入这一区域的飞机，预计用时不足五分钟才会返回倒计时。飞机一旦转弯或改变速度，原先的估计也会跟着变。",
+        "facts": [
+          {
+            "label": "侧向范围",
+            "value": "最近点距参考点不超过 3 公里"
+          },
+          {
+            "label": "时间条件",
+            "value": "预计不足 300 秒"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜覆盖",
+        "title": "在中国使用，先看当地有没有数据",
+        "body": "小板通过无线网络向 adsb.fi 请求位置数据，只有航班页停留在屏幕上时才每十秒取一次。两次更新之间移动的图标是程序推算的结果，低空飞行的飞机尤其容易漏掉。意大利城市可以看到地名和海岸线，其他地区只保留距离圈和飞机图标。国内读者动手前，宜先核对所在城市的数据覆盖和网络连通性。作者在说明中标明，演示倒计时的航班是虚构的，画面只供娱乐，不能用于飞行导航。",
+        "facts": [
+          {
+            "label": "位置来源",
+            "value": "adsb.fi 联网数据"
+          },
+          {
+            "label": "更新间隔",
+            "value": "航班页可见时每 10 秒一次"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜安装",
+        "title": "不需要给这块板另配摄像头",
+        "body": "微雪中国商城货号 30733 是不带外壳的版本，目录标价 149.48 元。板上预留了摄像头接口，查看航班用不到摄像头。作者只在 ESP32-S3-Touch-LCD-3.5 上试过这套程序，选购时要核对完整后缀。安装需要电脑和能传数据的 USB 线，刷写会清除原有设置，从旧版升级也得重新选择城市、配置 2.4 GHz 无线网络。只看航班可以省去存储卡，想听意大利语报时再用 FAT32 格式的卡装语音包。硬件问题可找商城，社区固件问题需另查项目说明。",
+        "facts": [
+          {
+            "label": "大陆货号",
+            "value": "30733，不带外壳"
+          },
+          {
+            "label": "语音包",
+            "value": "可选，需 FAT32 格式 microSD 卡"
+          }
+        ]
+      }
+    ]
+  }
+}
