@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2027-01-02",
   "counts": {
-    "raw": 359,
-    "groups": 320,
+    "raw": 360,
+    "groups": 321,
     "merged": 39,
-    "firstSeen": 4,
+    "firstSeen": 5,
     "reportToday": 0,
     "catalogueToday": 0,
     "samePage": 1,
@@ -14,7 +14,7 @@
     "withNamedFields": 1,
     "verify": 3,
     "other": 5,
-    "undated": 3,
+    "undated": 4,
     "index": 127,
     "older": 150,
     "hold": 30,
@@ -22,18 +22,18 @@
     "priceConflicts": 0,
     "targets": 93,
     "issued": 8,
-    "pending": 69,
+    "pending": 61,
     "restricted": 0,
-    "pages": 24,
-    "readable": 21,
-    "nativePrice": 4,
+    "pages": 32,
+    "readable": 27,
+    "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 11,
+    "nativeImages": 15,
     "imageChecked": 2,
     "imageHeaders": 2,
     "salesReview": 0,
-    "nativeFeatures": 14,
-    "nativeSpecs": 6,
+    "nativeFeatures": 15,
+    "nativeSpecs": 8,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 69
@@ -406,10 +406,10 @@
     {
       "day": "2027-01-02",
       "counts": {
-        "raw": 359,
-        "groups": 320,
+        "raw": 360,
+        "groups": 321,
         "merged": 39,
-        "firstSeen": 4,
+        "firstSeen": 5,
         "reportToday": 0,
         "catalogueToday": 0,
         "samePage": 1,
@@ -418,7 +418,7 @@
         "withNamedFields": 1,
         "verify": 3,
         "other": 5,
-        "undated": 3,
+        "undated": 4,
         "index": 127,
         "older": 150,
         "hold": 30,
@@ -426,18 +426,18 @@
         "priceConflicts": 0,
         "targets": 93,
         "issued": 8,
-        "pending": 69,
+        "pending": 61,
         "restricted": 0,
-        "pages": 24,
-        "readable": 21,
-        "nativePrice": 4,
+        "pages": 32,
+        "readable": 27,
+        "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 11,
+        "nativeImages": 15,
         "imageChecked": 2,
         "imageHeaders": 2,
         "salesReview": 0,
-        "nativeFeatures": 14,
-        "nativeSpecs": 6,
+        "nativeFeatures": 15,
+        "nativeSpecs": 8,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 69
@@ -454,13 +454,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 2,
+        "admitted": 3,
         "visible": 0,
         "waiting": 0,
-        "gap": 8,
+        "gap": 7,
         "balanceGap": {
           "china": 4,
-          "overseas": 4
+          "overseas": 3
         }
       }
     }
@@ -685,6 +685,33 @@
       ],
       "releaseDate": null,
       "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "e0736423bc5517a7cc4a",
+      "model": null,
+      "firstSeen": "2027-01-02",
+      "links": [
+        {
+          "title": "Smart Lock VE027T",
+          "url": "https://csa-iot.org/csa_product/smart-lock-ve027t/",
+          "source": "Matter 智能家居认证",
+          "index": false,
+          "firstSeen": "2027-01-02",
+          "reportDate": null,
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": false,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "undated",
       "evidence": [],
       "unverifiedPrices": []
     },
@@ -4878,7 +4905,8 @@
           "index": false,
           "firstSeen": "2026-12-30",
           "reportDate": "2026-12-30",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-30"
         }
       ],
       "targets": [
@@ -5042,7 +5070,8 @@
           "index": false,
           "firstSeen": "2026-12-30",
           "reportDate": "2026-12-30",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-30"
         }
       ],
       "targets": [
@@ -5137,7 +5166,8 @@
           "index": false,
           "firstSeen": "2026-12-29",
           "reportDate": "2026-12-29",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-29"
         }
       ],
       "targets": [
@@ -5265,7 +5295,8 @@
           "index": false,
           "firstSeen": "2026-12-29",
           "reportDate": "2026-12-29",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-29"
         }
       ],
       "targets": [
@@ -5281,7 +5312,25 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1176/1176762.htm",
+          "articleDate": "2026-12-29",
+          "event": null,
+          "prices": [
+            {
+              "value": 1799,
+              "currency": "CNY",
+              "basis": "售价"
+            },
+            {
+              "value": 2199,
+              "currency": "CNY",
+              "basis": "售价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -6478,7 +6527,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         },
         {
           "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
@@ -10370,6 +10420,34 @@
       }
     },
     {
+      "url": "https://news.mydrivers.com/1/1176/1176934.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "懒人车主狂喜!加拿大推出长着“象鼻子”的家用充电机器人--快科技--科技改变未来",
+        "articleDate": "2026-12-30",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/049/457.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "5 分钟即可完成检测,三星 Galaxy Buds3 Pro/4 Pro 助听器功能在美上线 - IT之家",
+        "articleDate": "2026-12-30",
+        "specs": [
+          "5分钟"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/11/f538c1a9-ec1e-4326-b03a-df7314dac49c.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://www.gizmochina.com/2026/12/29/xiaomi-smart-socket-4-pro-wifi-6-display/",
       "day": "2027-01-02",
       "attempts": 1,
@@ -10386,6 +10464,44 @@
           "无线连接"
         ],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-socket-4-pro-featured.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/049/105.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国发布人形机器人安全指南:满足条件可不设围栏与工人同空间协作 - IT之家",
+        "articleDate": "2026-12-29",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2025/9/b470da62-5eff-478c-aa9c-ac61c5563388.jpg"
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176762.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "王腾不怕小米推出399元智能戒指:期待小米、华为入局!帮忙教育市场--快科技--科技改变未来",
+        "articleDate": "2026-12-29",
+        "specs": [],
+        "features": [],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 1799,
+            "currency": "CNY",
+            "basis": "售价"
+          },
+          {
+            "value": 2199,
+            "currency": "CNY",
+            "basis": "售价"
+          }
+        ]
       }
     },
     {
@@ -10422,6 +10538,75 @@
       "day": "2027-01-02",
       "attempts": 1,
       "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000127494.html",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000204.000087924.html",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.switch-science.com/products/11544",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "PONO PN32-60m 3D LiDAR — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "80°C",
+          "10Hz",
+          "20mm",
+          "30mm",
+          "30V",
+          "4.5W",
+          "63mm",
+          "60mm",
+          "55°C",
+          "4g",
+          "1KHz"
+        ],
+        "features": [],
+        "image": "https://www.switch-science.com/cdn/shop/files/802b8707-83a3-4949-b00d-96665c8eb3a1_1024x1024.png?v=1796622319",
+        "model": "PONO PN32-60m 3D LiDAR",
+        "sku": "11544",
+        "supplierSku": "PONO-PN32",
+        "availability": "in-stock",
+        "price": {
+          "value": 113960,
+          "currency": "JPY",
+          "basis": "日本店标价"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "143x136x140mm",
+          "2.4GHz",
+          "200mAh",
+          "48hours",
+          "25W",
+          "750Hz",
+          "680Hz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
+      }
     }
   ],
   "worklist": [
@@ -10453,7 +10638,7 @@
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
-      "checkedAt": "2027-01-01T16:14:09.128Z",
+      "checkedAt": "2027-01-01T22:06:01.047Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
