@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AIVA · 每日产品采集台</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f6f8;--ink:#191c22;--muted:#666e78;--line:#dfe3e9;--blue:#134fcb;--pale:#eef4ff;--orange:#a04b16;--warm:#fff4e8}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+button,input,select,textarea{color:inherit;font:inherit}
+button,input,select,textarea,details{border:1px solid var(--line);border-radius:9px;background:white}
+button,select,summary,.import{cursor:pointer}
+button,.import{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;font-weight:550;line-height:1.5}
+button:hover,summary:hover{color:var(--blue);background:var(--pale)}
+button.primary{color:white;background:var(--ink);border-color:var(--ink)}
+button.primary:hover{background:var(--blue)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #f57b37;outline-offset:3px}
+input,select,textarea{padding:9px 10px;max-width:100%;min-width:0}
+input:not([type=checkbox]),textarea{width:100%}
+input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:var(--blue);margin:3px 0}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);font-weight:650;letter-spacing:-.035em}
+h2{font-size:22px;line-height:1.35;overflow-wrap:anywhere;letter-spacing:-.015em}
+h3{font-size:15px}small,.sub{font-size:12px;color:var(--muted)}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1410px,93%);margin:auto}
+.bar,.line,.cluster,.between,.row-top,.grid-top,.brand,.tabs,.metric-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar,.between,.row-top,.grid-top,.metric-top{justify-content:space-between}
+.bar{min-height:68px;padding:12px 0}.brand b{font-size:21px;letter-spacing:.1em}
+.brand i{display:block;width:1px;height:19px;background:var(--line);margin:0 4px}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;padding:3px 8px;font-weight:500;line-height:1.65;border-radius:6px;background:#f0f2f5;color:#505763}
+.blue,.chosen{background:var(--pale);color:var(--blue)}
+.amber{background:var(--warm);color:var(--orange)}
+.green{background:#edf9f3;color:#157455}
+.intro{padding:25px 0 20px;align-items:flex-end}
+.intro .sub{font-size:13px;margin-top:3px}
+#notice:not(:empty){margin:0 0 15px;background:var(--warm);color:var(--orange);padding:10px 14px;border-radius:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.metric,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #262b321f,0 0 0 .25px #fff}
+.metric{padding:16px 19px;box-shadow:none}
+.metric b{font:600 31px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.metric .metric-top{font-size:13px;color:var(--muted)}
+.metric .explain{display:block;font-size:12px;color:var(--muted)}
+.metric strong{color:var(--ink);font-weight:550}
+.metric.wait b{font-size:24px;line-height:1.87;color:var(--orange)}
+#recent{margin:13px 0 18px;background:white}
+summary{padding:12px 16px;font-weight:550;list-style:none;border-radius:9px}
+summary::-webkit-details-marker{display:none}summary:before{content:'＋';display:inline-block;width:22px;color:var(--muted)}
+details[open]>summary:before{content:'−'}
+summary .sub{font-weight:400;margin-left:10px}
+.history{overflow-x:auto;padding:0 16px 15px}
+table{min-width:700px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:13px;white-space:nowrap}
+th{font-weight:500;color:var(--muted);background:#f8f9fa}th:first-child,td:first-child{text-align:left}
+.tabs{gap:22px;flex-wrap:nowrap;overflow:auto}
+.tabs button{border:none;background:none;padding:10px 1px;border-radius:0;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-bottom-color:var(--ink);color:var(--ink)}
+.tabs span{background:#e7eaef;color:#565e6a;border-radius:6px;padding:0 7px;font-size:12px}
+.grid-top{margin:0 0 12px}
+#queueNote{max-width:480px}
+.grid{display:grid;grid-template-columns:minmax(345px,36fr) minmax(0,64fr);gap:16px;align-items:start}
+.panel{min-width:0;box-shadow:none}
+#picker{overflow:hidden}
+.tools{display:grid;grid-template-columns:minmax(110px,1fr) auto;gap:7px;padding:15px;border-bottom:1px solid var(--line)}
+.tools input,.tools select{font-size:13px}
+#list{max-height:870px;overflow:auto;scrollbar-width:thin}
+.item{display:block;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:15px 17px;width:100%;border-left:3px solid transparent}
+.item[aria-current=true]{background:var(--pale);border-left-color:var(--blue);color:var(--ink)}
+.item .row-top{margin-bottom:7px;flex-wrap:nowrap;gap:6px}
+.item strong{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;overflow-wrap:anywhere}
+.item small{display:block;font-weight:400;margin-top:5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#detail{padding:22px 24px 25px}
+#detail h2{margin:9px 0 6px}
+#detail .sub{overflow-wrap:anywhere}
+#detail .cluster{gap:6px}
+#detail .linklist{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.linklist a{border:1px solid var(--line);padding:6px 10px;text-decoration:none;font-size:12px;border-radius:8px;overflow-wrap:anywhere;background:white}
+.linklist a:hover{background:var(--pale)}
+.outcome{margin:17px 0;border:1px solid #e1eafa;background:#f4f8fe;padding:17px 18px;border-radius:12px}
+.outcome .routes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}
+.outcome .routes div{border-radius:9px;background:white;padding:12px}
+.routes strong{display:block;font-size:17px;font-weight:600}
+.outcome p{font-size:13px;color:#364661}
+#detail details{margin-top:13px}
+#detail summary{font-size:14px;background:#fafbfc}
+.inside{padding:13px 16px 16px}
+.checks,.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:12px 0}
+.checks div{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;border-bottom:1px solid #edf0f3;padding-bottom:6px}
+.checks .badge{font-size:11px;white-space:nowrap}
+.fields label{display:grid;gap:5px;font-size:13px;color:#444d58;min-width:0}
+.fields .wide{grid-column:1/-1}
+.fields .tick{display:flex;align-items:flex-start;gap:8px}
+.axis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.proof canvas{display:block;width:100%;max-width:530px;margin:10px auto;box-sizing:border-box;border-radius:12px;aspect-ratio:4/3}
+.proof input[type=range]{width:150px;padding:0;accent-color:var(--blue)}
+.proof .between{justify-content:center;margin-bottom:10px}
+.proof canvas[hidden]{display:none}
+#detail .footer{margin-top:15px;border-top:1px solid var(--line);padding-top:15px}
+#detail .factsText{margin:10px 0;font-size:13px;color:#485161}
+.empty{padding:36px 22px;text-align:center;color:var(--muted)}
+footer{padding:18px 0 30px}
+[hidden]{display:none!important}
+@media(max-width:930px){.grid{grid-template-columns:340px minmax(0,1fr)}.checks,.fields{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}#detail{padding:16px}.grid-top{align-items:flex-start;gap:4px}}
+@media(max-width:750px){.wrap{width:94%}.bar{gap:8px}.brand{width:100%}.grid{grid-template-columns:minmax(0,1fr)}#list{max-height:305px}.intro{padding:16px 0 13px}.metric{padding:12px}.metric .explain{font-size:11px}.metrics{gap:8px}.tabs{gap:15px}.tabs button{gap:4px}.tabs span{padding:0 4px}.metric b{font-size:26px}.metric.wait b{font-size:20px}#detail{padding:15px 13px}.inside{padding:10px}.outcome{padding:12px}.routes strong{font-size:15px}.item{padding:11px 13px}.tools{padding:10px}.intro .sub{font-size:12px}.axis{gap:5px}.cluster{gap:6px}summary .sub{display:block;margin:4px 0 0 21px}input,select{min-height:40px}.brand b{font-size:18px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><b>AIVA</b><i></i><strong>产品采编</strong><span class="badge blue">七日并行试算</span></div>
+<div class="cluster">
+<span class="sub" id="dirty" role="status">仅在本页处理</span>
+<input type="file" accept=".json,application/json" id="file" hidden>
+<button id="open" type="button">导入底稿</button><button id="save" class="primary" type="button">导出复核底稿 ↓</button>
+</div></div></header>
+<main class="wrap">
+<div class="between intro">
+<div><h1>每日产品采集台</h1><p class="sub">先核对产品事实，再决定卡片和详情怎么展示。图片链接只作线索。</p></div>
+<div id="day"></div>
+</div>
+<div id="notice" role="alert"></div>
+<section class="metrics" id="metrics" aria-label="计划统计"></section>
+<details id="recent"><summary>近七日回放 <span id="weekInfo" class="sub"></span></summary>
+<div class="history">
+<table><thead><tr><th>北京日期</th><th>计划</th><th>无图链</th><th>已核事实</th><th>仅缺图权或编辑权</th><th>实际入库</th><th>线上可见</th></tr></thead><tbody id="history"></tbody></table>
+<p class="sub">计划含优先与备选，同日去重。跨日按候选 ID 保留最新记录。入库和可见数取当日报告，覆盖整个产品栏，不能当作试算转化数。空白数据以“—”标记。</p>
+</div></details>
+<section aria-label="工作清单">
+<div class="grid-top"><div class="tabs" id="tabs"></div><p class="sub" id="queueNote"></p></div>
+<div class="grid">
+<div class="panel" id="picker">
+<div class="tools"><input id="find" type="search" placeholder="搜品牌、型号、名称" aria-label="搜索产品">
+<select id="filter" aria-label="筛选补证状态">
+<option value="all">全部状态</option><option value="facts-gap">待核事实</option><option value="none">无图片链接</option><option value="source-gap">缺来源或署名</option><option value="rights-gap">缺图权</option><option value="edit-gap">缺编辑权</option><option value="cutout-review">可送抠图复核</option><option value="model">有 3D 路径</option>
+</select></div>
+<div id="list"></div>
+</div>
+<article class="panel" id="detail" tabindex="-1"></article>
+</div></section>
+</main>
+<footer class="wrap sub">这是离线工作副本。刷新前请导出底稿。页面不读取照片、不上传文件，也不改动稿件或审批。只有主动打开资料链接才会离开本页。</footer>
+<script type="module">
+/* ROUTING */
+/* DRAFT */
+const boot=/* BOOT_DATA */;
+
+const $=id=>document.getElementById(id);
+const tag=(name,content,cls)=>{
+  const node=document.createElement(name);
+  if(content!==undefined)node.textContent=content;
+  if(cls)node.className=cls;
+  return node;
+};
+const sub=s=>tag('span',s,'sub');
+const badge=(s,cls='')=>tag('span',s,'badge '+cls);
+const action=(label,fn,cls)=>{
+  const b=tag('button',label,cls);b.type='button';b.onclick=fn;return b;
+};
+const labels={
+  'facts-gap':'待核事实','source-gap':'缺来源或署名','rights-gap':'缺图权',
+  'edit-gap':'缺编辑权','cutout-review':'可送抠图复核',
+  hold:'暂停制图',cutout:'授权抠图待复核','parameter-diagram':'原创尺寸示意',
+  infographic:'原创参数卡',static:'保留静态图','parameter-3d':'三轴尺寸示意','licensed-3d':'授权模型待复核'
+};
+const topics=boot.context;
+const primary=topics.filter(c=>c.priority).length;
+const history=boot.history;
+let rows=boot.input, queue='plan',current=0,dirty=false;
+const isGlobal=()=>queue==='global';
+const routes=()=>triageBatch(rows,boot.day);
+$('day').append(badge(boot.day+' · 北京时间'));
+if(boot.revision)$('day').append(sub('　主库 '+boot.revision.slice(0,8)));
+$('notice').textContent=boot.warning;
+$('weekInfo').textContent=history.days.filter(d=>!d.missing).length+' 天有记录 · '+history.assignments+' 次排期 · '+history.unique+' 个候选 ID';
+for(const day of history.days){
+  const tr=tag('tr');
+  for(const x of [day.day,day.total,day.withoutLink,day.factsVerified,day.onlyPhotoRights,day.admitted,day.visible]){
+    tr.append(tag('td',x??'—'));
+  }
+  $('history').append(tr);
+}
+function metric(title,value,note) {
+  const box=tag('div',undefined,'metric'+(typeof value==='string'?' wait':''));
+  box.append(tag('div',title,'metric-top'),tag('b',value),tag('span',note,'explain'));return box;
+}
+function stats(){
+  const {counts:c}=routes();
+  const done=rows.length-c['facts-gap'],missing=boot.templates.filter(r=>!r.photo).length;
+  const noLicense=boot.templates.filter(r=>!https(r.photo?.imageLicenseUrl)).length;
+  $('metrics').replaceChildren(
+    metric('今日计划',rows.length,'优先 '+primary+' · 备选 '+(rows.length-primary)),
+    metric('计划未附许可链接',noLicense,'其中无图片链接 '+missing+' 条'),
+    metric('底稿已核事实',done,'待核 '+c['facts-gap']+' · 不等于入库'),
+    metric('仅缺图权或编辑权',done?c['rights-gap']+c['edit-gap']:'待核',done?'仅统计已核事实且图源、署名齐全的条目':'需先完成独立事实复核'));
+  const tabs=$('tabs');tabs.replaceChildren();
+  for(const [key,name,n] of [['plan','计划',rows.length],['priority','优先',primary],['other','备选',rows.length-primary],['global','全球查证',boot.global.length]]){
+    const b=action(name,()=>{queue=key;$('filter').value='all';$('find').value='';current=0;stats();refresh();$('list').scrollTop=0});
+    b.setAttribute('aria-pressed',String(key===queue));b.append(tag('span',n));tabs.append(b);
+  }
+  $('filter').hidden=isGlobal();
+  $('filter').disabled=isGlobal();
+  $('queueNote').textContent=isGlobal()?'全球清单单独查证，不计入今日计划或复核数。':'更改仅保留在本页。交接时导出底稿，七日回放读取已归档记录。';
+}
+function matching(){
+  const f=$('filter').value,q=$('find').value.trim().toLowerCase();
+  const r=routes().items;
+  const source=isGlobal()?boot.global:rows;
+  return source.map((item,i)=>i).filter(i=>{
+    if(isGlobal()){
+      const x=boot.global[i];
+      return [x.title,x.sku,x.family,x.url].join(' ').toLowerCase().includes(q);
+    }
+    const x=rows[i],c=topics[i];
+    if(queue==='priority'&&!c.priority || queue==='other'&&c.priority)return false;
+    if(f==='none'?!!boot.templates[i].photo : f==='model'?!r[i].detail.endsWith('-3d') : f!=='all'&&r[i].queue!==f)return false;
+    return [x.title,x.id,c.model,c.brand,c.market].join(' ').toLowerCase().includes(q);
+  });
+}
+function list(ids){
+  const box=$('list'),scroll=box.scrollTop;box.replaceChildren();
+  if(!ids.length)box.append(tag('p','没有符合条件的条目。','empty'));
+  for(const i of ids){
+    const g=isGlobal(),x=g?boot.global[i]:rows[i],c=topics[i];
+    const b=action('',()=>{current=i;render();list(ids);if(matchMedia('(max-width:750px)').matches)$('detail').scrollIntoView({block:'start'})},'item');
+    b.setAttribute('aria-current',String(i===current));
+    const top=tag('div',undefined,'row-top');
+    if(g)top.append(badge(x.family,'blue'),sub(x.hour==null?'待查':x.hour+' 时首查'));
+    else{
+      const t=triage(x,boot.day);
+      top.append(badge(c.priority?'优先':'备选',c.priority?'blue':''),badge(labels[t.queue],t.queue==='facts-gap'?'amber':'green'));
+    }
+    const meta=g?[x.sku,x.price,'查证线索']:[c.brand||c.line,c.market,c.sources.length+' 条来源线索',boot.templates[i].photo?'有图链':'无图链'];
+    b.append(top,tag('strong',x.title),tag('small',meta.filter(Boolean).join(' · ')));box.append(b);
+  }
+  box.scrollTop=scroll;
+}
+function refresh(){
+  const ids=matching();if(!ids.includes(current))current=ids[0]??-1;
+  list(ids);render();
+}
+function links(entries){
+  const box=tag('div',undefined,'linklist'),seen=new Set();
+  for(const [value,name] of entries){
+    const raw=https(value);
+    if(!raw||seen.has(raw))continue;
+    const u=new URL(raw);
+    if(/\.(?:jpg|jpeg|png|svg|gif|webp|avif|glb|gltf)$/i.test(u.pathname)||/^(127\.|0\.|10\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/.test(u.hostname))continue;
+    seen.add(raw);
+    const link=tag('a',name+' · '+u.hostname.replace(/^www\./,'')+' ↗');
+    link.href=String(value);link.target='_blank';link.rel='noreferrer noopener';box.append(link);
+  }
+  return box;
+}
+function dirtyState(value){
+  dirty=value;$('dirty').textContent=dirty?'有改动，记得导出':'底稿已载入';
+}
+function update(){
+  dirtyState(true);stats();list(matching());outcome();renderProof();
+}
+function renderProof(){
+  const canvas=$('proof'),controls=$('proofTools'),note=$('proofNote');
+  const data=originalDraft(rows[current],boot.day);
+  canvas.hidden=controls.hidden=!data;
+  if(!data){
+    canvas.getContext('2d').clearRect(0,0,1200,900);
+    note.textContent='先完成独立事实复核，再核实三轴尺寸或单项参数及来源。';
+    return;
+  }
+  $('angleLabel').hidden=!data.dimensions;
+  note.textContent='1200 × 900 · 本机生成。样稿含待复核标记，只供设计审看。';
+  drawAivaDraft(canvas.getContext('2d'),data,Number($('yaw').value));
+}
+function saveProof(){
+  const item=rows[current];
+  if(!item||!originalDraft(item,boot.day))return;
+  const name='AIVA-'+item.id.replace(/[^a-z0-9_-]/ig,'-').slice(0,80)+'-'+item.revision.slice(0,10)+'-draft.png';
+  renderProof();
+  const link=tag('a');
+  link.href=$('proof').toDataURL('image/png');
+  if(!link.href.startsWith('data:image/png;')){$('notice').textContent='浏览器无法生成样稿。';return}
+  link.download=name;document.body.append(link);link.click();link.remove();
+}
+function outcome(){
+  const t=triage(rows[current],boot.day),box=$('outcome');
+  const info=tag('div',undefined,'between');
+  info.append(tag('h3','建议分工'),badge(labels[t.queue],t.queue==='facts-gap'?'amber':'green'));
+  const mobile=tag('div',undefined,'routes');
+  for(const [label,key] of [['卡片',t.card],['详情页',t.detail]]){
+    const part=tag('div');part.append(sub(label),tag('strong',labels[key]));mobile.append(part);
+  }
+  box.replaceChildren(info,mobile,tag('p',t.next));
+  if(t.factGaps.length || t.photoGaps.length)box.append(sub((t.factGaps.length?t.factGaps:t.photoGaps).join(' · ')));
+  if(rows[current].model&&t.modelGaps.length)box.append(tag('p',t.modelGaps.join(' · ')));
+}
+function section(label,note='',open=false){
+  const section=tag('details'),title=tag('summary',label),inside=tag('div',undefined,'inside');
+  if(note)title.append(sub(note));
+  section.open=open;section.append(title,inside);$('detail').append(section);return inside;
+}
+function field(parent,key,label,value,apply,options={}){
+  const type=options.type||'text',tick=type==='checkbox';
+  const el=tag('input');
+  el.id=key;el.type=type;el.autocomplete='off';
+  if(tick)el.checked=value===true;
+  else{
+    el.value=value??'';el.maxLength=options.limit||500;
+    el.placeholder=options.placeholder||'';
+    if(type==='number'){el.step='any';el.min='.1';el.max='20000'}
+  }
+  const holder=tag('label',undefined,(tick?'tick ':'')+(options.wide?'wide':''));
+  if(tick)holder.append(el,tag('span',label));else holder.append(tag('span',label),el);
+  parent.append(holder);
+  el.oninput=()=>{apply(tick?el.checked:el.value.trim());update()};
+  return el;
+}
+function render(){
+  const i=current,box=$('detail');box.replaceChildren();
+  if(i<0){box.append(tag('p','切换清单或调整筛选条件。','empty'));return}
+  if(isGlobal()){
+    const item=boot.global[i];
+    box.append(badge('全球查证 · '+item.family,'blue'),tag('h2',item.title),
+      sub([item.sku,item.hour==null?'':item.hour+' 时首查',item.price?'清单报价 '+item.price:''].filter(Boolean).join(' · ')),
+      links([[item.url,'原始页面'],...item.links.map(l=>[l,'交叉核对'])]));
+    const info=tag('div',undefined,'outcome');
+    info.append(tag('h3','采编先查'),tag('p',item.firstCheck||'先核对同款和发布时间。'),
+      tag('p','再核实智能功能、原市场报价、同款大陆价和购买渠道，保留独立来源。图片许可分开记录。'));
+    box.append(info,tag('p','此处是独立线索。只有进入计划并取得候选 ID 后，才能填写对应版本的复核底稿。','sub'));
+    return;
+  }
+  const x=rows[i],c=topics[i],caption=tag('div',undefined,'cluster');
+  caption.append(badge(c.priority?'优先':'备选','blue'),badge(c.line||'产品'),sub(x.id));
+  const out=tag('div',undefined,'outcome');out.id='outcome';
+  box.append(caption,tag('h2',x.title),sub([c.brand,c.model,c.market].filter(Boolean).join(' · ')),
+    links([[x.sourceUrl,'主来源'],...c.sources.map(u=>[u,'来源']),...c.more.map(u=>[u,'补充'])]),out);
+  outcome();
+  const facts=section('01　采编核实产品事实','先核实，再填写独立复核记录',true);
+  facts.append(sub('下列状态仅表示计划带了哪些线索。来源是否独立、同款与时效仍须逐项核对。'));
+  const checks=tag('div',undefined,'checks');
+  for(const [key,has] of c.checks){
+    const pair=tag('div');pair.append(tag('span',key),badge(has?'有线索':'待补',has?'blue':'amber'));checks.append(pair);
+  }
+  facts.append(checks);
+  const status=[c.occurredAt,c.basis,c.price,c.chinaPrice,c.feature].filter(Boolean);
+  if(status.length)facts.append(tag('p',status.join(' · '),'factsText'));
+  const form=tag('div',undefined,'fields');facts.append(form);
+  const reviewed=x.facts;
+  const resetFacts=()=>{reviewed.verified=false;$('verified').checked=false};
+  field(form,'record','复核记录编号或内部索引',reviewed.reviewRef,v=>{reviewed.reviewRef=v;resetFacts()},
+    {wide:true,placeholder:'填写独立核验记录。不要粘贴凭证或个人资料。'});
+  field(form,'gaps','还缺哪些证据',reviewed.gaps?.join('、'),v=>{reviewed.gaps=v.split(/[、，,\n]/).map(s=>s.trim()).filter(Boolean);resetFacts()},
+    {wide:true,placeholder:'例如首发日期、同款大陆购买页'});
+  field(form,'verified','我已核对以上六项和产品限制，独立记录中有对应依据',reviewed.verified,v=>reviewed.verified=v,{type:'checkbox',wide:true});
+  const geom=section('02　设计核对三轴尺寸','只根据同款直接证据绘制');
+  geom.append(sub('机身、包装、支架和不同版本不能混用。统一换算为毫米，缺任一轴时只做参数卡。'));
+  const spec=tag('div',undefined,'fields');geom.append(spec);
+  const getGeo=()=>x.geometry??={verified:false,dimensionsMm:[null,null,null],sourceUrl:''};
+  const resetGeo=()=>{getGeo().verified=false;$('dimensionsOk').checked=false};
+  field(spec,'spec','规格来源页',x.geometry?.sourceUrl,v=>{getGeo().sourceUrl=v;resetGeo()},{wide:true,type:'url',placeholder:'https://'});
+  const axis=tag('div',undefined,'axis wide');spec.append(axis);
+  for(const [j,label] of ['横向 mm','纵向 mm','纵深 mm'].entries()){
+    field(axis,'axis'+j,label,x.geometry?.dimensionsMm?.[j],v=>{getGeo().dimensionsMm[j]=v?Number(v):null;resetGeo()},{type:'number'});
+  }
+  field(spec,'dimensionsOk','三轴均已核实，单位、顺序和部件范围一致',x.geometry?.verified,v=>getGeo().verified=v,{type:'checkbox',wide:true});
+  const photo=section('03　视觉编辑核对图权','没有授权就跳过，继续做原创方案');
+  photo.append(sub('图源只以文字记录。须核实图与许可适用同一资产、用途、地区和期限。授权抠图仅送复核，不会自动发布。'));
+  const media=tag('div',undefined,'fields');photo.append(media);
+  const getPhoto=()=>x.photo??={grants:[],assetMatched:false,verified:false};
+  const resetPhoto=()=>{getPhoto().verified=false;$('permission').checked=false};
+  for(const [k,title,type] of [['imageSourceUrl','同款图片来源地址','url'],['imageCredit','署名','text'],['imageLicenseUrl','独立许可出处','url'],['validFrom','生效日','date'],['validThrough','到期日（含当日）','date']]){
+    field(media,k,title,x.photo?.[k],v=>{
+      const p=getPhoto();if(v)p[k]=v;else delete p[k];
+      if(k==='imageSourceUrl'){p.assetMatched=false;$('matched').checked=false}
+      if(k==='validThrough'&&v){p.perpetual=false;$('forever').checked=false}
+      resetPhoto();
+    },{type,wide:type!=='date',placeholder:type==='url'?'https://':''});
+  }
+  field(media,'forever','原件明确长期有效',x.photo?.perpetual,v=>{
+    getPhoto().perpetual=v;if(v){delete x.photo.validThrough;$('validThrough').value=''}resetPhoto();
+  },{type:'checkbox'});
+  field(media,'matched','确认为同款同图',x.photo?.assetMatched,v=>{getPhoto().assetMatched=v;resetPhoto()},{type:'checkbox'});
+  for(const [grant,name] of [['product-card','许可用于产品卡片'],['online-display','许可网络展示'],['edit','许可抠图和再编辑']]){
+    field(media,grant,name,x.photo?.grants?.includes(grant),v=>{
+      const p=getPhoto(),scope=new Set(p.grants??[]);
+      if(v)scope.add(grant);else scope.delete(grant);
+      p.grants=[...scope];resetPhoto();
+    },{type:'checkbox'});
+  }
+  field(media,'revoked','授权已撤销',x.photo?.revoked,v=>{getPhoto().revoked=v;resetPhoto()},{type:'checkbox'});
+  field(media,'permission','已核对授权原件、范围及有效状态',x.photo?.verified,v=>getPhoto().verified=v,{type:'checkbox',wide:true});
+  const proof=section('04　制作 AIVA 原创样稿','不读取原图');
+  proof.classList.add('proof');
+  proof.append(sub('已核三轴优先生成比例体。没有完整尺寸时，另填一项已核实的规格或功能。'));
+  const fields=tag('div',undefined,'fields');proof.append(fields);
+  const metric=()=>x.metric??={verified:false};
+  for(const [key,label,limit] of [['label','参数名',12],['value','参数值（带单位）',32],['sourceUrl','直接依据页',500]]){
+    field(fields,'metric-'+key,label,x.metric?.[key],v=>{
+      metric()[key]=v;metric().verified=false;$('metricOk').checked=false
+    },{wide:key==='sourceUrl',limit,type:key==='sourceUrl'?'url':'text'});
+  }
+  field(fields,'metricOk','已核实参数、单位、适用条件和同款来源',x.metric?.verified,v=>metric().verified=v,{type:'checkbox',wide:true});
+  const canvas=tag('canvas');canvas.id='proof';canvas.width=1200;canvas.height=900;
+  const note=tag('p','','sub');note.id='proofNote';
+  const tools=tag('div',undefined,'between');tools.id='proofTools';
+  const rotate=tag('label','调整角度','line');rotate.id='angleLabel';
+  const yaw=tag('input');yaw.id='yaw';yaw.type='range';yaw.min='-180';yaw.max='180';yaw.value='30';yaw.oninput=renderProof;
+  rotate.append(yaw);tools.append(rotate,action('导出 PNG 样稿 ↓',saveProof,'primary'));
+  proof.append(canvas,tools,note);renderProof();
+  const foot=tag('div',undefined,'between footer');
+  const next=action('下一条 →',()=>{
+    const ids=matching(),j=ids.indexOf(current);
+    if(!ids.length){refresh();return}
+    current=ids[(j+1)%ids.length];list(ids);render();
+    $('detail').scrollIntoView({block:'start'});
+  });
+  foot.append(sub('三维模型另核分发许可，图片编辑权不能替代。'),next);box.append(foot);
+}
+
+$('find').oninput=refresh;
+$('filter').onchange=refresh;
+$('open').onclick=()=>$('file').click();
+$('save').onclick=()=>{
+  const body=JSON.stringify(rows,null,2)+'\n';
+  const url=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+  const a=tag('a');a.href=url;a.download='AIVA-'+boot.day+'-visual-review.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  dirtyState(false);$('dirty').textContent='已请求浏览器保存，请确认文件';
+};
+function checkImport(value){
+  if(!Array.isArray(value)||value.length>1000)throw Error('请使用本工作台导出的 JSON 数组。');
+  const seen=new Set(), known=new Map(boot.templates.map((r,i)=>[r.id,[r,i]]));
+  const result=rows.slice();
+  let n=0;
+  for(const r of value){
+    if(!r||typeof r.id!=='string'||!r.id||seen.has(r.id))throw Error('缺少候选 ID 或存在重复 ID，未导入。');
+    seen.add(r.id);
+    const entry=known.get(r.id);
+    if(!entry)continue;
+    const [base,index]=entry;
+    if(r.day!==boot.day || r.revision!==base.revision || r.title!==base.title || r.sourceUrl!==base.sourceUrl)continue;
+    if(!validReviewFields(r))throw Error('底稿字段格式错误，原数据已保留。');
+    const clean={...base,facts:r.facts};
+    for(const key of ['photo','geometry','model','metric'])if(r[key]!=null)clean[key]=r[key];
+    if(clean.photo)delete clean.photo.localEditApproved;
+    result[index]=clean;n++;
+  }
+  triageBatch(result,boot.day);
+  return {n,result};
+}
+$('file').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>4000000)throw Error('文件超过 4 MB，未导入。');
+    let value;
+    try{value=JSON.parse((await file.text()).replace(/^\uFEFF/,''))}catch{throw Error('无法读取 JSON 底稿。')}
+    const {n,result}=checkImport(value);
+    if(!n)throw Error('没有同日、同款、同版本的记录，未更改现有底稿。');
+    if(dirty&&!window.confirm('导入会替换 '+n+' 条匹配记录中的未导出修改。继续导入？'))return;
+    rows=result;stats();refresh();dirtyState(false);
+    $('notice').textContent='已载入 '+n+' 条，跳过 '+(value.length-n)+' 条不匹配记录。仅供本地复核。';
+  }catch(err){$('notice').textContent=err.message}
+};
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true}});
+stats();refresh();
+</script>
+</body></html>

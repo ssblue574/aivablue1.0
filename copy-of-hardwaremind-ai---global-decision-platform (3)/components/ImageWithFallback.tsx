@@ -1,4 +1,6 @@
 import { OfficialRenderBadge } from './OfficialRenderImage';
+import { ProductPlate, ViewHint } from './ProductVisual';
+import type { ProductVisual } from '../data/productVisual';
 import { useState } from 'react';
 import { Aperture, Bot, Camera, Car, Gamepad2, Headphones, House, Monitor, Package, Router, Smartphone, Telescope, Watch } from 'lucide-react';
 import { clsx } from 'clsx';
@@ -7,6 +9,7 @@ import type { CardImageStatus } from '../data/editorialRuntime';
 interface ImageWithFallbackProps {
     src?: string;
     imageStatus?: CardImageStatus;
+    visual?: ProductVisual;
     alt: string;
     className?: string;
     imageClassName?: string;
@@ -31,7 +34,7 @@ function getFallbackIcon(category: string | undefined, name: string) {
     return Package;
 }
 
-export function ImageWithFallback({ src, alt, className, imageClassName, category, imageStatus, loading = 'lazy' }: ImageWithFallbackProps) {
+export function ImageWithFallback({ src, alt, className, imageClassName, category, imageStatus, visual, loading = 'lazy' }: ImageWithFallbackProps) {
     const [failedSrc, setFailedSrc] = useState<string>();
     const image = src?.trim();
     if (imageStatus) {
@@ -40,7 +43,7 @@ export function ImageWithFallback({ src, alt, className, imageClassName, categor
         const Icon = getFallbackIcon(category, alt);
         return (
             <div data-image-status={illustrated ? 'fallback' : validLocalImage ? imageStatus : undefined} className={clsx(className, 'bg-[#f1f2f5] dark:bg-[#202126]')}>
-                {validLocalImage ? (
+                {illustrated && visual ? <ProductPlate visual={visual}/> : validLocalImage ? (
                     <img src={image} alt={illustrated ? '' : alt} loading={loading} decoding="async"
                         className="absolute inset-0 h-full w-full object-contain" onError={() => setFailedSrc(image)} />
                 ) : imageStatus === 'official-render' ? (
@@ -49,6 +52,7 @@ export function ImageWithFallback({ src, alt, className, imageClassName, categor
                     <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-zinc-500"><Icon size={48} strokeWidth={1.25} /></div>
                 )}
                 {validLocalImage && imageStatus === 'official-render' && <OfficialRenderBadge />}
+                {visual?.model && <ViewHint />}
                 {illustrated && <span data-illustration-note="" style={{ fontSize: 10, color: '#6b7280', backgroundColor: '#f1f2f5' }}
                     className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded px-1.5 py-0.5">示意图</span>}
             </div>

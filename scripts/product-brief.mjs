@@ -226,8 +226,8 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
     ...pages.filter(p=>p[k]&&!/^(?:paused-|request-failed|api-error)/.test(p[k].status)).map(p=>p.url)])]));
   const current=groups.filter(g=>!['hold','index','covered'].includes(g.queue));
   const hasPairs=p=>p.status==='ok'&&p.native?.sku&&!p.native.conflict&&p.native.specPairs?.length>=4;
-  const fields=(g,detailOnly,named=false)=>pages.some(p=>g.targets.includes(p.url)&&p.status==='ok'&&p.native?.price&&
-    !p.native.conflict&&p.native.image&&p.native.features?.length&&(named?hasPairs(p):p.native.specs?.length>=4)&&
+  const fields=(g,detailOnly,named=false,requireImage=true)=>pages.some(p=>g.targets.includes(p.url)&&p.status==='ok'&&p.native?.price&&
+    !p.native.conflict&&(!requireImage||p.native.image)&&p.native.features?.length&&(named?hasPairs(p):p.native.specs?.length>=4)&&
     (!detailOnly||p.native.imageOrigin!=='catalogue'));
   const counts={raw:rows.length,groups:groups.length,merged:rows.length-groups.length,
     firstSeen:groups.filter(g=>g.firstSeen===day).length,
@@ -236,6 +236,7 @@ export async function productBrief({day,rows,offers=[],previous={},report={},cov
     catalogueToday:current.filter(g=>g.links.some(x=>!x.index&&x.event==='catalogue'&&x.reportDate===day)).length,
     samePage:current.filter(g=>fields(g,true)).length,
     withFields:current.filter(g=>fields(g,false)).length,
+    withoutImageLead:current.filter(g=>fields(g,false,false,false)&&!fields(g,false)).length,
     namedSpecPages:pages.filter(hasPairs).length,
     withNamedFields:current.filter(g=>fields(g,false,true)).length,
     ...Object.fromEntries(Object.keys(categories).map(k=>[k,groups.filter(g=>g.queue===k).length])),
@@ -518,6 +519,7 @@ export function briefMarkdown(b){
     for(const h of leads)out.push('- ['+escape(h.model)+'](<'+h.url+'>) · [目录 ¥'+h.listedCNY+'](<'+h.listing+'>) · ['+h.issuer+'更新](<'+h.eventUrl+'>) · '+h.match+' · 更新于 '+h.updated);
     out.push('');
   }
+  if (c.withoutImageLead!=null) out.push('另有 '+c.withoutImageLead+' 组有价格、功能和至少四项数值线索，但没有匹配图片链接。保留查证，优先查可引用的尺寸或功能依据，不计作仅缺授权或已入库。','');
   if(b.worklist?.length){
     out.push('## 本日优先查证','','按北京时间分配首查，先看本小时，再看未查的其它组。目录价需先查能否下单，报道日期不等于发布日期。原图许可和实际新功能均须独立核实。本表不计入库。','');
     for(const r of b.worklist){

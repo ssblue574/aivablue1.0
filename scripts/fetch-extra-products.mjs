@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { randomUUID } from 'node:crypto';
-import { discover } from './product-discovery.mjs';
+import { discover, productKey } from './product-discovery.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const app = 'copy-of-hardwaremind-ai---global-decision-platform (3)';
@@ -33,8 +33,8 @@ const key = x => {
     return u.hostname.replace(/^www\./,'') + u.pathname.replace(/\/+$/, '');
   } catch { return ''; }
 };
-const keys = x => [x.id, key(x.sourceUrl), key(x.primaryUrl), key(x.imageSourceUrl),
-  tidy(x.name).normalize('NFKC').toLowerCase()].filter(Boolean);
+const keys = x => [x.id, key(x.sourceUrl), key(x.primaryUrl),
+  productKey(x) || tidy(x.name).normalize('NFKC').toLowerCase()].filter(Boolean);
 const imageURL = (feed, input) => {
   try {
     const url = new URL(String(input).replace(/^\/\//, 'https://'));
@@ -122,7 +122,7 @@ function candidate(feed, row, day) {
   const imageSourceUrl = imageURL(feed, row.image);
   const name = tidy(row.name);
   const slug = row.slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  if (!imageSourceUrl || !name || !slug || slug === 'undefined') return;
+  if (!name || !slug || slug === 'undefined') return;
   if (row.catalogDay && (!isDay(row.catalogDay) || row.catalogDay > day ||
     Date.parse(day) - Date.parse(row.catalogDay) > 30 * 86400000)) return;
   const [market, suffix] = feed.name === 'DJI' ? ['中国大陆','cn'] : feed.us ? ['美国','us'] : ['未核实','unknown'];
@@ -130,7 +130,7 @@ function candidate(feed, row, day) {
     id: [feed.name.toLowerCase(), slug, suffix].join('-'), channel: 'product', kind: 'product',
     line: feed.line, name, category: feed.category, market, state: '未核实',
     source: feed.name, sourceUrl: row.url, sources: [row.url], official: true,
-    imageSourceUrl, price: null,
+    ...(imageSourceUrl ? {imageSourceUrl} : {}), price: null,
     occurredAt: row.catalogDay || day,
     occurredAtBasis: row.catalogDay ? '官方商店目录 published_at，非产品上市日期' : '候选排期日，官网目录未标明上市日期',
     evidence: { catalogUrl: feed.url, collectedAt: new Date().toISOString(), ...row.evidence },
@@ -159,7 +159,7 @@ async function collect(feed, day, known, request, report) {
       } catch (err) { report('跳过 ' + url + ' ' + err.message); }
     }
   }));
-  if (pending.length && !results.some(Boolean)) throw new Error('未获得有效详情或产品图链接');
+  if (pending.length && !results.some(Boolean)) throw new Error('未获得有效商品详情');
   return results.filter(Boolean);
 }
 

@@ -27,7 +27,7 @@ async function setup(t){
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'aiva-rss-bridge-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
   git(root,['init','-q']);
   await fs.mkdir(path.join(root,'scripts'),{recursive:true});
-  for(const f of ['plan-queue.mjs','product-discovery.mjs'])await fs.copyFile(path.join(sourceRoot,'scripts',f),path.join(root,'scripts',f));
+  for(const f of ['plan-queue.mjs','product-discovery.mjs','product-visual-trial.mjs','product-visual-routing.mjs'])await fs.copyFile(path.join(sourceRoot,'scripts',f),path.join(root,'scripts',f));
   await fs.mkdir(path.join(root,'data/config'),{recursive:true});
   await fs.copyFile(path.join(sourceRoot,'data/config/capacity.json'),path.join(root,'data/config/capacity.json'));
   await put(root,'public/editorial-runtime.json',{cards:[],articles:[],classics:[]});
@@ -103,6 +103,25 @@ test('all five channels accept only their evidence shape; shared secondary URL i
   const ref=await mailbox(root,[product,startup,flash,classic,a,b]);const r=await importRssHandoff({root,day:DAY,ref});
   assert.equal(r.imported,6,r.records.map(x=>x.reason).join('\n'));const c=await read(root,candidatePath);assert.equal(new Set(c.map(x=>x.channel)).size,5);
   assert.ok(c.some(x=>x.channel==='product'&&x.chinaPrice.currency==='CNY'&&!x.official));
+  // The separate research path never converts a rejected/partial ready packet.
+  const lead=structuredClone(product);
+  lead.status='visual-research';
+  lead.candidate.id=lead.eventKey='distinct-hardware';
+  lead.candidate.title='Distinct hardware trial candidate';
+  lead.candidate.sourceUrl=lead.candidate.sources[0]=lead.evidence.sources[0].url='https://vendor.example.com/news/distinct';
+  for(const k of ['imageSourceUrl','imageLicenseUrl','imageCredit'])delete lead.candidate[k];
+  delete lead.evidence.image;
+  const bad=(id)=>{const p=structuredClone(lead);p.candidate.id=p.eventKey=id;return p};
+  const partial=bad('partial'), unverified=bad('unverified'), ready=bad('ready'), wrong=bad('wrong-channel');
+  partial.candidate.imageCredit='unreviewed';
+  unverified.evidence.product.available=false;
+  ready.status='ready';
+  wrong.candidate.channel='intel';wrong.candidate.line='资讯';
+  const trial=await importRssHandoff({root,day:DAY,ref:await mailbox(root,[lead,partial,unverified,ready,wrong])});
+  assert.equal(trial.imported,1,JSON.stringify(trial.records));
+  assert.equal(trial.records.filter(x=>x.status==='blocked').length,4);
+  const row=(await read(root,candidatePath)).find(c=>c.id==='distinct-hardware');
+  assert.ok(row.visualResearch && !row.imageSourceUrl && !row.imageCredit && !row.imageLicenseUrl);
 });
 
 test('reject license reused as primary, secondary or price evidence before selection',async t=>{

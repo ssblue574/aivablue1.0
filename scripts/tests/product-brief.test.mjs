@@ -96,6 +96,7 @@ test('商城、货号和单个销售规格都吻合才能记美元价，版本�
   const photo='https://cdn.shopify.com/s/files/1/0056/7689/2250/files/edition.webp?v=1234567';
   const noImage=async u=>response(u,200,html({...p,image:null}));
   const cached=await productBrief({day,rows,offers:[quote],get:noImage});
+  assert.equal(cached.counts.withoutImageLead,1);
   const improved=await productBrief({day,rows,offers:[{...quote,image:photo}],previous:cached,
     get:async()=>{throw Error('not needed')}});
   assert.equal(improved.pages[0].attempts,1);
@@ -104,6 +105,8 @@ test('商城、货号和单个销售规格都吻合才能记美元价，版本�
   assert.match(briefMarkdown(improved),/目录图 · 查源/);
   const mismatched=await productBrief({day,rows,offers:[{...quote,sku:'K147',image:photo}],previous:cached});
   assert.equal(mismatched.counts.withFields,0);
+  assert.equal(mismatched.counts.withoutImageLead,0);
+  assert.equal(improved.counts.withoutImageLead,0);
   const original=await productBrief({day,rows,offers:[{...quote,image:photo}],get});
   assert.equal(original.pages[0].native.image,p.image);
   const fresh=await productBrief({day,rows,offers:[{...quote,image:photo}],get:noImage});

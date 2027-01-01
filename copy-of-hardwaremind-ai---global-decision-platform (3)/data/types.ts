@@ -1,4 +1,5 @@
 import type { CardImageStatus, MarketDate, RuntimeCard } from './editorialRuntime';
+import type { ProductVisual } from './productVisual';
 
 export interface ProductSpec {
     label: string;
@@ -86,6 +87,7 @@ export interface Product {
     priceEstimate: string;
     imageUrl: string;
     imageStatus?: CardImageStatus;
+    visual?: ProductVisual;
     description: string;
     launchDate: string;
     buyingChannel: string;

@@ -94,13 +94,24 @@ test('reject stale, future, invalid dates, model mismatch, inaccessible shops an
   await assert.rejects(collect({day:'2025-02-29'}));
   await assert.rejects(collect({limit:0}));
 });
-test('exclude phones, general accessories, impostor image hosts and inconsistent press dates',()=>{
+test('exclude phones, general accessories and inconsistent dates, discard impostor image links',()=>{
   for(const title of ['スマートフォン','iPhone用KVM切替器','Type-Cケーブル','USBメモリ']){
     assert.deepEqual(listings(thanko,thankoRow('000000004957',title),day),[]);
   }
-  assert.deepEqual(listings(thanko,thankoRow('000000004957',lamp).replace('.net/','.net.example/'),day),[]);
+  const [lead]=listings(thanko,thankoRow('000000004957',lamp).replace('.net/','.net.example/'),day);
+  assert.equal(lead.url,lampURL);
+  assert.equal(lead.image,undefined);
   assert.deepEqual(listings(sanwa,sanwaRow.replace('3月','2月'),day),[]);
   assert.deepEqual(listings(elecom,elecomRow.replace('03-12','03-11'),day),[]);
+});
+test('text-only leads keep date, exact model and manufacturer checks without fetching a photo',async t=>{
+  const {catalog,collect}=await setup(t);
+  catalog.set(thanko.url,'<a href="/view/item/000000004957">'+lamp+'</a>');
+  catalog.set(sanwa.url,sanwaRow.replace(/<img[^>]+>/,'ワイヤレスガイドシステムを発売'));
+  catalog.set(elecom.url,elecomRow.replace(/<img[^>]+>/,''));
+  const leads=await collect({dry:true});
+  assert.equal(leads.length,3);
+  assert.ok(leads.every(x=>x.model && !x.imageSourceUrl && !x.imageLicenseUrl));
 });
 test('an invalid existing file or complete network failure never clobbers history',async t=>{
   const {collect,file,catalog}=await setup(t);

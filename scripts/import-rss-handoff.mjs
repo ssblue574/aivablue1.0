@@ -43,7 +43,9 @@ const same=(a,b)=>url(a)&&url(a)===url(b);
 const normalizedTitle=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]+/gu,'');
 function fail(reason){return {ok:false,reason};}
 function validate(packet,day,capacity){
-  if(packet?.schemaVersion!==1||packet?.status!=='ready')return fail('not-ready: only schemaVersion=1/status=ready');
+  // Opt-in, research-only product packets must not carry a partial or rejected image.
+  const research=packet?.status==='visual-research' && packet.candidate?.channel==='product';
+  if(packet?.schemaVersion!==1||(!research&&packet?.status!=='ready'))return fail('not-ready: only schemaVersion=1/status=ready or product visual-research');
   const c=packet.candidate??{}, e=packet.evidence??{}, ch=c.channel;
   if(!idOk(c.id)||!idOk(packet.eventKey)||!CHANNELS.has(ch)||!text(c.title,6)||!dayOk(c.occurredAt)||!text(c.occurredAtBasis,6))return fail('invalid event identity or date basis');
   if(ch==='product'?!LINES.has(c.line):c.line!==(ch==='classic'?'精选':'资讯'))return fail('invalid channel/line');
@@ -61,17 +63,22 @@ function validate(packet,day,capacity){
   if(!officialDoc)return fail('missing official/archival primary evidence');
   if(['intel','startup','product'].includes(ch)&&!docs.some(s=>s.role==='independent'&&domain(url(s.url))!==domain(url(c.sourceUrl))&&sourceUrls.includes(url(s.url))))return fail('missing independent source evidence');
   const im=e.image??{};
-  if(!url(c.imageSourceUrl)||!url(c.imageLicenseUrl)||!text(c.imageCredit,3)||same(c.imageSourceUrl,c.imageLicenseUrl)||sourceUrls.includes(url(c.imageSourceUrl)))return fail('missing exact image/credit/license trio');
-  // AGENTS.md: permission is separate evidence, never a factual or price source.
-  // Check before adding to the plan, not only after a writer submits a draft.
-  const license=url(c.imageLicenseUrl);
-  if(sourceUrls.includes(license)||(ch==='product'&&[c.priceSourceUrl,c.chinaPrice?.sourceUrl].some(u=>same(u,license))))
-    return fail('image license must be independent of factual and price sources');
-  if(im.url!==c.imageSourceUrl||im.licenseUrl!==c.imageLicenseUrl||im.httpStatus!==200||!/^image\/(?:jpeg|png|webp|gif|avif|tiff)$/i.test(im.contentType??'')||!checkedAt(im.checkedAt,day)||im.licenseReviewed!==true||im.licenseHttpStatus!==200||!checkedAt(im.licenseCheckedAt,day)||!text(im.permissionSummary,8)||im.exactMatch!==true||im.rightsScope!==(ch==='product'?'product-card':'editorial'))return fail('image evidence or usage scope not confirmed');
+  if(research){
+    if(Object.hasOwn(e,'image')||Object.keys(c).some(k=>/^(image|cover|visual|model3d)/i.test(k)))
+      return fail('visual-research must have no media or permission claims');
+  }else{
+    if(!url(c.imageSourceUrl)||!url(c.imageLicenseUrl)||!text(c.imageCredit,3)||same(c.imageSourceUrl,c.imageLicenseUrl)||sourceUrls.includes(url(c.imageSourceUrl)))return fail('missing exact image/credit/license trio');
+    // AGENTS.md: permission is separate evidence, never a factual or price source.
+    // Check before adding to the plan, not only after a writer submits a draft.
+    const license=url(c.imageLicenseUrl);
+    if(sourceUrls.includes(license)||(ch==='product'&&[c.priceSourceUrl,c.chinaPrice?.sourceUrl].some(u=>same(u,license))))
+      return fail('image license must be independent of factual and price sources');
+    if(im.url!==c.imageSourceUrl||im.licenseUrl!==c.imageLicenseUrl||im.httpStatus!==200||!/^image\/(?:jpeg|png|webp|gif|avif|tiff)$/i.test(im.contentType??'')||!checkedAt(im.checkedAt,day)||im.licenseReviewed!==true||im.licenseHttpStatus!==200||!checkedAt(im.licenseCheckedAt,day)||!text(im.permissionSummary,8)||im.exactMatch!==true||im.rightsScope!==(ch==='product'?'product-card':'editorial'))return fail('image evidence or usage scope not confirmed');
+  }
   // Never trust or propagate flags that let the planner bypass its own source checks.
   const clean={id:c.id,channel:ch,line:c.line,title:c.title.trim(),occurredAt:c.occurredAt,
     occurredAtBasis:c.occurredAtBasis.trim(),sourceUrl:c.sourceUrl,sources:[...new Map(c.sources.map(s=>[url(s),s])).values()],
-    imageSourceUrl:c.imageSourceUrl,imageLicenseUrl:c.imageLicenseUrl,imageCredit:c.imageCredit.trim(),
+    ...(research?{visualResearch:true}:{imageSourceUrl:c.imageSourceUrl,imageLicenseUrl:c.imageLicenseUrl,imageCredit:c.imageCredit.trim()}),
     official:false,singleSourceOk:false,rssEventKey:packet.eventKey,
     market:text(c.market)?c.market.trim():'',...(text(c.excerpt)?{excerpt:c.excerpt.trim().slice(0,500)}:{})};
   if(ch==='startup'){
@@ -88,7 +95,7 @@ function validate(packet,day,capacity){
   if(ch==='product'){
     let p=c.price, cp=c.chinaPrice, links=c.purchaseLinks;
     const priceOk=p=>p&&typeof p.value==='number'&&Number.isFinite(p.value)&&p.value>0&&/^[A-Z]{3}$/.test(p.currency??'');
-    if(!text(c.brand)||!/^[A-Z]{2}$/.test(c.brandCountry??'')||!url(c.brandOriginUrl)||!text(c.model)||!text(c.category)||!text(c.market)||!text(c.smartFeature,12)||!url(c.smartSourceUrl)||!priceOk(p)||!url(c.priceSourceUrl)||!priceOk(cp)||cp.currency!=='CNY'||!url(cp.sourceUrl)||!dayOk(cp.checkedOn)||age(cp.checkedOn,day)<0||age(cp.checkedOn,day)>2||!Array.isArray(links)||links.length>20||!links.some(l=>l?.market==='中国大陆'&&url(l.url)&&text(l.name))||e.product?.sameModel!==true||e.product?.available!==true||im.officialImage!==true)return fail('product exact model/official image/price/smart feature/Mainland availability evidence missing');
+    if(!text(c.brand)||!/^[A-Z]{2}$/.test(c.brandCountry??'')||!url(c.brandOriginUrl)||!text(c.model)||!text(c.category)||!text(c.market)||!text(c.smartFeature,12)||!url(c.smartSourceUrl)||!priceOk(p)||!url(c.priceSourceUrl)||!priceOk(cp)||cp.currency!=='CNY'||!url(cp.sourceUrl)||!dayOk(cp.checkedOn)||age(cp.checkedOn,day)<0||age(cp.checkedOn,day)>2||!Array.isArray(links)||links.length>20||!links.some(l=>l?.market==='中国大陆'&&url(l.url)&&text(l.name))||e.product?.sameModel!==true||e.product?.available!==true||(!research&&im.officialImage!==true))return fail('product exact model/official image/price/smart feature/Mainland availability evidence missing');
     if(![c.brandOriginUrl,c.smartSourceUrl,c.priceSourceUrl,cp.sourceUrl,...links.filter(l=>url(l?.url)).map(l=>l.url)].every(u=>docs.some(s=>same(s.url,u))))return fail('product commercial evidence URL unchecked');
     Object.assign(clean,{brand:c.brand,brandCountry:c.brandCountry,brandOriginUrl:c.brandOriginUrl,model:c.model,category:c.category,
       useCase:text(c.useCase)?c.useCase:c.category,smartFeature:c.smartFeature,smartSourceUrl:c.smartSourceUrl,

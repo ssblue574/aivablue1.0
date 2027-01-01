@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { parseArgs } from 'node:util';
+import { productKey } from './product-discovery.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -61,22 +62,29 @@ export function listings(feed,html,day) {
     const category = classify(plain(title));
     if (!category || (date !== null && !recent(date,day))) return;
     const url = new URL(href,feed.url).href;
-    const image = new URL(imagePath,feed.url);
-    if (!/\.(?:jpg|jpeg|webp|png)$/i.test(image.pathname) || /placeholder|default|logo\./i.test(image.pathname)) return;
-    if (feed.slug === 'thanko') {
-      if (image.origin !== 'https://makeshop-multi-images.akamaized.net' || image.username || image.password ||
-          !image.pathname.startsWith('/thankothanko/itemimages/'+code+'_')) return;
-    } else if (image.origin !== new URL(feed.url).origin || !image.pathname.startsWith(
-      feed.slug === 'elecom' ? href+'img/' : '/static/images'+href.slice(0,-'index.html'.length))) return;
-    found.set(url,{url,title:plain(title),category,date,image:image.href,code});
+    let image;
+    if (imagePath) {
+      const asset = new URL(imagePath,feed.url);
+      const local = feed.slug === 'thanko' ? asset.origin === 'https://makeshop-multi-images.akamaized.net' &&
+        asset.pathname.startsWith('/thankothanko/itemimages/'+code+'_') :
+        asset.origin === new URL(feed.url).origin && asset.pathname.startsWith(
+          feed.slug === 'elecom' ? href+'img/' : '/static/images'+href.slice(0,-'index.html'.length));
+      if (local && !asset.username && !asset.password && /\.(?:jpg|jpeg|webp|png)$/i.test(asset.pathname)
+        && !/placeholder|default|logo\./i.test(asset.pathname)) image = asset.href;
+    }
+    found.set(url,{url,title:plain(title),category,date,...(image?{image}:{}),code});
   }
   if (feed.slug==='thanko') {
-    for (const [,href,id,img,title] of html.matchAll(/href="(\/view\/item\/(\d{12}))(?:\?category_page_id=ct112)?"[^>]*>\s*<img\s+src="(https:\/\/makeshop-multi-images\.akamaized\.net\/thankothanko\/itemimages\/[\w.-]+)"[^>]*\balt="([^"]+)"/gi)) {
-      add(href,title,null,img,id);
+    for (const [,href,id,body] of html.matchAll(/href="(\/view\/item\/(\d{12}))(?:\?category_page_id=ct112)?"[^>]*>\s*([\s\S]{1,800}?)<\/a>/gi)) {
+      const title=body.match(/<img\b[^>]*\balt="([^"]+)"/i)?.[1] || plain(body);
+      const img=body.match(/<img\b[^>]*\ssrc="(https:\/\/makeshop-multi-images\.akamaized\.net\/thankothanko\/itemimages\/[\w.-]+)"/i)?.[1];
+      if (title) add(href,title,null,img,id);
     }
   } else if (feed.slug==='sanwa-supply') {
-    for (const [,href,year,month,sku,img,title,mm,dd] of html.matchAll(/href="(\/info\/news\/(\d{4})(\d\d)\/([a-z0-9-]+)\/index\.html)"[^>]*>\s*<img\s+src="(\/static\/images\/info\/news\/[^"]+)"[^>]*\balt="([^"]+)"[^>]*>[\s\S]{0,400}?class="kokai">(\d{1,2})月(\d{1,2})日/gi)) {
-      if (month===pad(mm)) add(href,title,year+'-'+month+'-'+pad(dd),img,sku.toUpperCase());
+    for (const [,href,year,month,sku,body,mm,dd] of html.matchAll(/href="(\/info\/news\/(\d{4})(\d\d)\/([a-z0-9-]+)\/index\.html)"[^>]*>\s*((?:(?!<a\b)[\s\S]){1,800}?)class="kokai">(\d{1,2})月(\d{1,2})日/gi)) {
+      const title=body.match(/<img\b[^>]*\balt="([^"]+)"/i)?.[1] || plain(body.split('</a>')[0]);
+      const img=body.match(/<img\b[^>]*\ssrc="(\/static\/images\/info\/news\/[^"]+)"/i)?.[1];
+      if (title && month===pad(mm)) add(href,title,year+'-'+month+'-'+pad(dd),img,sku.toUpperCase());
     }
   } else if (feed.slug==='elecom') {
     for (const [,item] of html.matchAll(/<li class="c-topics-item">([\s\S]*?)<\/li>/gi)) {
@@ -84,7 +92,7 @@ export function listings(feed,html,day) {
       const img=item.match(/<img\s+src="(\/news\/new\/[^"]+)"/)?.[1];
       const date=item.match(/datetime="(\d{4}-\d\d-\d\d)"/)?.[1];
       const title=item.match(/class="c-topics-item__content">([\s\S]*?)<\/div>/)?.[1];
-      if (a && img && title && date?.replaceAll('-','')===a[2]) add(a[1],title,date,img);
+      if (a && title && date?.replaceAll('-','')===a[2]) add(a[1],title,date,img);
     }
   }
   return [...found.values()];
@@ -108,7 +116,7 @@ function product(feed,row,html,day) {
     code=model;
     basis='THANKO 日本官方商品规格表「発売日」，仅适用日本市场';
   } else {
-    if (!html.includes(date.replaceAll('-','.')) || !html.includes(row.image)) return;
+    if (!html.includes(date.replaceAll('-','.'))) return;
     if (feed.slug==='sanwa-supply') {
       // The global navigation also contains unrelated product links.
       const p='/product/syohin?code='+code;
@@ -126,7 +134,8 @@ function product(feed,row,html,day) {
     brand:feed.brand,brandCountry:'JP',brandOriginUrl:feed.brandOriginUrl,model:code,
     name:feed.brand+' '+code+' · '+row.category,category:row.category,
     market:'日本',state:'未核实',price:null,source:feed.brand,sourceUrl:row.url,
-    sources:detail?[row.url,detail]:[row.url],official:true,imageSourceUrl:row.image,
+    sources:detail?[row.url,detail]:[row.url],official:true,
+    ...(row.image && (feed.slug==='thanko'||html.includes(row.image))?{imageSourceUrl:row.image}:{}),
     occurredAt:date,occurredAtBasis:basis,
     evidence:{catalogUrl:feed.url,originalTitle:row.title,sku:code,...(detail?{productUrl:detail}:{})},
   };
@@ -155,8 +164,8 @@ function key(raw) {
       (u.searchParams.has('code')?'?code='+u.searchParams.get('code'):'');
   } catch { return ''; }
 }
-const keys = x => [x.id,key(x.sourceUrl),key(x.primaryUrl),key(x.imageSourceUrl),key(x.evidence?.productUrl),
-  x.name?.normalize?.('NFKC').trim().toLowerCase()].filter(Boolean);
+const keys = x => [x.id,key(x.sourceUrl),key(x.primaryUrl),key(x.evidence?.productUrl),
+  productKey(x) || x.name?.normalize?.('NFKC').trim().toLowerCase()].filter(Boolean);
 async function read(file) {
   try { return JSON.parse(await fs.readFile(file,'utf8')); }
   catch(e) { if(e.code!=='ENOENT') throw e; }
@@ -184,7 +193,7 @@ export async function run({day=today(),limit=30,dry=false,cwd=root,request=fetch
   const budget=AbortSignal.timeout(55000);
   const batches=await Promise.allSettled(feeds.map(async feed=>{
     const html=await getPage(feed.url,request,budget);
-    const rows=listings(feed,html,day).filter(r=>!known.has(key(r.url)) && !known.has(key(r.image))).slice(0,16);
+    const rows=listings(feed,html,day).filter(r=>!known.has(key(r.url))).slice(0,16);
     const items=[];
     for(const row of rows){
       if(items.length>=limit || budget.aborted) break;

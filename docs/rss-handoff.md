@@ -1,10 +1,16 @@
 # RSS 与现有采编的事实交接（v1）
 
-这是原 plan-daily 的新增数据入口，不是第二个采集器，不是正式稿件入库入口。
+这是原 plan-daily 的数据入口，只供选题和查证。正式内容仍走投稿与审核流程。
+
+## 产品无图查证
+
+产品 RSS 可明确使用 `status: "visual-research"`。仅限 `candidate.channel: "product"`。沿用下方 v1 包中的所有事实、同款、时效、价格、智能功能、大陆可购和来源证据。完整去掉 `candidate.imageSourceUrl`、`candidate.imageCredit`、`candidate.imageLicenseUrl` 和整个 `evidence.image`，也不要附其他图片、封面或模型字段。不得用空字符串占位。
+
+导入只标 `visualResearch: true` 并参加原有排期，不写入库记录。缺图的 `ready` 或带部分图证的查证包会被阻止，不自动切换路径。其他频道继续使用 `ready`。同一事件补证沿用原 ID，在[独立复核工作台](product-visuals.md)核实，不能另造事件重复导入。完成的正式稿仍需通过现有图权和内容审核。
 
 ## 权责与文件
 
-- Dot 公开订阅监测、GUID/规范化 URL/公司-型号-事件-日期去重、检查实际发生时间、独立原文与精确图权。只有证据齐全的记录才标 ready；其他留在 RSS 工作台中，不能计作正式稿。
+- Dot 公开订阅监测、GUID/规范化 URL/公司-型号-事件-日期去重、检查实际发生时间、独立原文与精确图权。只有证据齐全的记录才标 ready。满足上方无图查证条件的产品可进入研究队列，其余留在 RSS 工作台中。
 - 用户审阅并合并本 PR 之前，不启用生产接口。合并后，使用既有数据邮箱分支 `codex/aiva-drafts`，仅追加 `rss-handoff/YYYY-MM-DD/<eventKey>.json`。日期为北京时间交接日，每事件一个文件，文件名必须与 eventKey 一致；同一事件的补证保留同一个 eventKey，不覆盖别人或原候选。提交末尾 `[skip netlify]`，禁止 `[skip ci]`。邮箱内任何代码均不执行。
 - 原 plan-daily 的三个既有时段从主干代码读取刚刚 checkout 时固定的邮箱 commit，只读当日及前两日的普通 JSON 文件。验证成功仅追加到独立文件 `data/queue/candidates/YYYY-MM-DD-rss-handoff.json`，不改现有采集器生成的原候选文件。原 plan-queue.mjs 按既有规则选题，保留当前分频道、配比、配额等。输出 `data/queue/rss-receipts/YYYY-MM-DD.json`，记录原件 SHA-256、邮箱 commit、实际候选 ID、拒绝原因及计划 selected / alternate / not-selected / not-in-plan。候选不等于计划选中、稿件、入库或上线。
 - 不改 `queue-sources.json`、`fetch-candidates.mjs`、`plan-queue.mjs`；不改产品审批、合库、Netlify、发布窗口。已有计划未选中不绕行投稿。

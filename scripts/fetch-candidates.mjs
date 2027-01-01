@@ -10,7 +10,7 @@
  * 关键规则（和 plan-queue 对齐）：
  *   - 每条候选必须有 >= minSources[channel] 个不同域名来源，否则不写（写了也会被打回）
  *   - occurredAt 用条目发布日期换算成北京日期，超出 maxAgeDays 的丢弃
- *   - 图片只取官方源图片、且 host 必须是该源白名单域名；取不到就留空，等 fallback 示意图
+ *   - 产品只保留同一厂商白名单内的可选图片线索，无图不降分，不下载图片
  */
 
 import fsp from 'node:fs/promises';
@@ -346,7 +346,21 @@ async function main() {
     const needBase = Number.isFinite(minSources[channel]) ? minSources[channel] : 2;
 
     // 官方图：只认官方源里、图片来源域名属于该源白名单主域的图（含 img./cdn. 子域）
-    const official = members.find((i) => i.source.role === 'official' && i.img && /^https:\/\//.test(i.img) && hostIn(hostOf(i.img), i.source.hosts));
+    const officialImage = members.find((i) => i.source.role === 'official' && i.img && /^https:\/\//.test(i.img) && hostIn(hostOf(i.img), i.source.hosts));
+    // A manufacturer's article can be a lead without an image. Check its own
+    // origin, not an image host or the publisher of another member's article.
+    const manufacturerLink = (raw, hosts) => {
+      try {
+        const u=new URL(raw);
+        return u.protocol==='https:' && !u.username && !u.password && !u.port &&
+          (hosts??[]).some(s=>{
+            const h=s.toLowerCase().replace(/^www\./,'');
+            return h && (u.hostname===h || u.hostname.endsWith('.'+h));
+          });
+      } catch { return false; }
+    };
+    const official = channel !== 'product' ? officialImage :
+      members.find(i => i.source.role==='official' && manufacturerLink(i.link,i.source.hosts));
     // 官方新闻稿单源放行：厂商自己发的就是一手来源，不必等第二家媒体转
     const officialSingle = !!official && channel !== 'classic';
     // 专业站单源放行：TechPowerUp/DigiTimes/Ars 这类跑一线的专业站，一家就够；聚合号、门户号不算
@@ -362,10 +376,10 @@ async function main() {
     if (channel === 'product' && NOISE.test(repTitle)) { rejected.push({ title: repTitle, reason: '交易/传闻/教程类噪声' }); continue; }
     if (channel === 'intel' && INTEL_NOISE.test(repTitle)) { rejected.push({ title: repTitle, reason: '财报/人事/游戏类噪声' }); continue; }
     if (channel === 'intel' && INTEL_NOISE2.test(repTitle)) { rejected.push({ title: repTitle, reason: '促销/预测/传闻类噪声' }); continue; }
-    if (channel === 'product' && !official) { rejected.push({ title: repTitle, reason: '无厂商官方图（产品卡必须带官方图）' }); continue; }
-
     const anyImg = members.find((i) => i.img && /^https:\/\//.test(i.img));
-    const img = channel === 'product' ? official.img : (official?.img ?? anyImg?.img ?? '');
+    const img = channel === 'product'
+      ? (official && manufacturerLink(official.img,official.source.hosts) ? official.img : '')
+      : (official?.img ?? anyImg?.img ?? '');
     const slug = slugify([...cluster.rep].slice(0, 4)) || 'story';
     const id = `${channel}-${slug}-${occurredAt.replace(/-/g, '')}`;
 
@@ -381,8 +395,8 @@ async function main() {
       line,
       title: official ? official.title.trim() : repTitle,
       occurredAt,
-      sourceUrl: members[0]?.link ?? '',
-      sources: [...new Set(members.map((i) => i.link))].slice(0, 4),
+      sourceUrl: (channel==='product' && official ? official : members[0])?.link ?? '',
+      sources: [...new Set((channel==='product' && official ? [official,...members] : members).map(i=>i.link))].slice(0, 4),
       imageSourceUrl: img,
       imageHost: img ? hostOf(img) : '',
       official: officialSingle,
@@ -395,9 +409,10 @@ async function main() {
     });
   }
 
-  // 图片可达性校验：图打不开的候选直接打回，不留给发稿时才发现 404/403。
+  // 产品线索只读页面。图片地址不授权下载，也不影响产品是否进入核验。
   const checked = [];
   await Promise.all(candidates.map(async (c) => {
+    if (c.channel==='product') { checked.push(c); return; }
     if (!c.imageSourceUrl) { rejected.push({ title: c.title, reason: '无图' }); return; }
     const err = await checkImage(c.imageSourceUrl);
     if (err) { rejected.push({ title: c.title, reason: `图片不可取（${err}）` }); return; }

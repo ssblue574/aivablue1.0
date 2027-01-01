@@ -17,7 +17,8 @@
 
 import fsp from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { discover, discoveryOf, productMix, productCap } from './product-discovery.mjs';
+import { planTrial } from './product-visual-trial.mjs';
+import { discover, discoveryOf, productMix, productCap, productKey } from './product-discovery.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -73,7 +74,7 @@ const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400
 function judge(item, { config, known, today, seen }) {
   const channel = CHANNELS.includes(item.channel) ? item.channel : null;
   if (item.bad) return { ok: false, reason: item.bad };
-  if (!item.id || typeof item.id !== 'string') return { ok: false, reason: '缺 id' };
+  if (!item.id || typeof item.id !== 'string' || item.id!==item.id.trim()) return { ok: false, reason: '缺 id 或含首尾空白' };
   if (!channel) return { ok: false, reason: `channel 不认识：${item.channel}` };
   const primary = item.sourceUrl || item.primaryUrl || item.sources?.[0];
   if (typeof primary !== 'string' || !keyOf(primary)) return { ok: false, reason: '无效主来源' };
@@ -111,7 +112,7 @@ function judge(item, { config, known, today, seen }) {
     /候选排期|首次发现|初次发现|采集日期|非产品上市|未标明上市|目录.{0,20}(?:上架|published_at)|未确认发布|first.?seen/i.test(item.occurredAtBasis));
   const freshness = discoveryOnly ? 0 : channel === 'classic' ? 1 : Math.max(0, 2 - age);
   const launch = !discoveryOnly && /\b(?:launch|introduc|unveil|announc|debut|now available|releas)/i.test(String(item.title ?? '')) ? 1 : 0;
-  const score = uniq.length * 2 + (hasImage ? 1 : 0) + freshness + launch;
+  const score = uniq.length * 2 + (channel !== 'product' && hasImage ? 1 : 0) + freshness + launch;
   const timing = discoveryOnly ? '发现或目录记录，首发日期待核' : age + ' 天前';
   const why = `${uniq.length} 条候选链接${hasImage ? '、有图链' : '、无图' }、${timing}`;
   return { ok: true, channel, score, why, sources: uniq.length, hasImage, china: CHINA.test(String(item.market ?? '')) };
@@ -169,13 +170,17 @@ async function main() {
 
   const pool = await loadCandidates();
   const seen = new Set();
+  const models = new Set(runtime.cards?.filter(x=>x.kind==='product').map(productKey).filter(Boolean));
   const pass = [];
   const rejected = [];
   for (const item of pool) {
     // 旧经典条目的 sources 可能只有共用索引；新档案用事件原页去重。
     const legacyIndex = item.channel==='classic' && !item.eventType;
     const primary = keyOf(item.sourceUrl || item.primaryUrl || (legacyIndex ? '' : item.sources?.[0]));
-    const verdict = primary && urls.has(primary)
+    const sku = item.channel==='product' && productKey(item);
+    const verdict = sku && models.has(sku)
+      ? {ok:false,reason:'品牌、型号及版本已在库或本批重复'}
+      : primary && urls.has(primary)
       ? {ok:false,reason:'主来源已在库或已交稿'}
       : judge(item, { config, known, today, seen });
     if (verdict.ok) {
@@ -208,6 +213,13 @@ async function main() {
     return discover(rows,policy,reject);
   }
   function assign(x, group) {
+    // Only claim identity after the priority sort. An older weak lead in a
+    // different export must not hide a better sourced version of the same SKU.
+    const sku=x.channel==='product' && productKey(x);
+    if (sku && models.has(sku)) {
+      reject(x, '品牌、型号及版本已在库或本批重复');
+      return false;
+    }
     if (x.primary && assigned.has(x.primary)) {
       reject(x, '本批主来源已使用');
       return false;
@@ -226,6 +238,7 @@ async function main() {
       perHost.set(key, count + 1);
     }
     if (x.primary) assigned.add(x.primary);
+    if (sku) models.add(sku);
     group.push(x);
     return true;
   }
@@ -300,7 +313,13 @@ async function main() {
         independentConfirmation:x.independentConfirmation===true}:{}),
       imageSourceUrl:x.imageSourceUrl ?? null, imageCredit:x.imageCredit ?? null,
       imageLicenseUrl:x.imageLicenseUrl ?? null,
-      ...(x.channel==='product'?{price:x.price ?? null,priceSourceUrl:x.priceSourceUrl ?? null}:{}),
+      ...(x.channel==='product'?{price:x.price ?? null,priceSourceUrl:x.priceSourceUrl ?? null,
+        ...(x.smartFeature?{smartFeature:x.smartFeature,smartSourceUrl:x.smartSourceUrl}:{}),
+        ...(!d?{brand:x.brand??null,model:x.model??x.evidence?.sku??null}:{}),
+        ...(x.visualResearch===true?{visualResearch:true}:{}),
+        ...(x.releaseVersion?{releaseVersion:x.releaseVersion}:{}),
+        ...(x.chinaPrice?{chinaPrice:x.chinaPrice,purchaseLinks:x.purchaseLinks}:{}),
+      }:{}),
       ...(d?{
         brand:d.brand,brandCountry:d.brandCountry,
         brandOriginUrl:d.brandOriginUrl,category:x.category??null,
@@ -329,6 +348,22 @@ async function main() {
     ])),
     rejected,
   };
+  // The existing planning job persists this shadow summary alongside the plan.
+  // It is never an admission, an upload permission or a review receipt.
+  plan.productVisuals=await planTrial(plan);
+  const visual=plan.productVisuals;
+  console.log('产品视觉试算：'+visual.total+' 条，缺图链 '+visual.withoutLink+
+    ' 条，事实已复核 '+visual.factsVerified+' 条，仅缺图权或编辑权 '+(visual.onlyPhotoRights??'待核'));
+  if(visual.reviewError)console.warn('复核记录无法使用，已退回事实待核。');
+  if(!dry && process.env.GITHUB_STEP_SUMMARY) {
+    const status = visual.reviewError ? '复核文件格式有误，全部回到事实待核。' :
+      '过期或不匹配的复核 '+(visual.stale.length+visual.unmatched.length)+' 条。';
+    await fsp.appendFile(process.env.GITHUB_STEP_SUMMARY,
+      '### 产品视觉试算 · '+today+'\n\n'+
+      '优先和备选共 '+visual.total+' 条，其中无图片链接 '+visual.withoutLink+' 条。'+
+      '事实已核 '+visual.factsVerified+' 条，仅缺图权或编辑权 '+(visual.onlyPhotoRights??'待核')+'。'+status+'\n\n'+
+      '仅供选题。生成本地复核工作台可运行 `node scripts/product-visual-desk.mjs --date '+today+'`。\n');
+  }
 
   if (!dry) {
     await fsp.mkdir(PLANS, { recursive: true });

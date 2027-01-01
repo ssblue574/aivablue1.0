@@ -29,7 +29,7 @@ async function fixture(t) {
   return { cwd, file, logs, collect: args => run({day,cwd,report:m=>logs.push(m),...args}) };
 }
 
-test('deduplicates across runtime, inbox, other dates, reruns and image URLs, without refreshing old items', async t => {
+test('deduplicates across runtime, inbox and reruns, preserves distinct SKUs even with shared or unusable images', async t => {
   const {cwd, file, collect} = await fixture(t);
   await fs.mkdir(path.join(cwd,'data/inbox'));
   await fs.writeFile(path.join(cwd,'data/inbox/other.json'), '{"id":"dji-staged-cn"}');
@@ -39,12 +39,15 @@ test('deduplicates across runtime, inbox, other dates, reruns and image URLs, wi
   const opts = {sources:[dji], request:async()=>page(...['old','known','previous','staged','existing','fresh','fresh'].map(variant),
     {...variant('another'), image:variant('fresh').image+'?v=2'},
     {...variant('invalid'), image:'https://unrelated.invalid/m.jpg'},
+    {...variant('no-image'), image:null},
     {...variant('outside'), url:'https://unrelated.invalid/product/outside'})};
   const result = await collect(opts);
-  assert.deepEqual(result.map(o=>o.id),['dji-fresh-cn']);
+  assert.deepEqual(result.map(o=>o.id),['dji-fresh-cn','dji-another-cn','dji-invalid-cn','dji-no-image-cn']);
+  assert.equal(result[2].imageSourceUrl,undefined);
+  assert.equal(result[3].imageSourceUrl,undefined);
   const before = await fs.readFile(file,'utf8');
   assert.deepEqual(JSON.parse(before)[0],old);
-  assert.equal(JSON.parse(before).length,2);
+  assert.equal(JSON.parse(before).length,5);
   assert.deepEqual(await collect(opts),[]);
   assert.equal(await fs.readFile(file,'utf8'),before);
   const [row] = result;
