@@ -29,7 +29,7 @@
       "visible": 0,
       "pendingRelease": 16,
       "openTopics": 20,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 3,
-      "gap": 7,
+      "admitted": 4,
+      "gap": 6,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 7,
+      "writeNow": 6,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -84,7 +84,7 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 14,
+      "rehearsed": 17,
       "verifiedReserveGap": 0
     }
   },
@@ -100,9 +100,11 @@
     "rehearsal": {
       "passed": [
         "classic-canon-f1-film-back-1971",
+        "classic-cape-henry-daymark-1881",
         "classic-chestnut-hill-leavitt-1894",
         "classic-franklin-spinning-bowls-1761",
         "classic-gargamelle-eight-views-19730719",
+        "classic-glenunga-turning-line-1945",
         "classic-hulett-riding-grab-1899",
         "classic-iwakuni-timber-renewal-1674",
         "classic-jodrell-tilt-bearings-19570802",
@@ -111,6 +113,7 @@
         "classic-nikon-f3-mirror-meter-1980",
         "classic-prague-unequal-hours-1410",
         "classic-sax-conical-family-1846",
+        "classic-seto-sliding-rail-19880410",
         "classic-sheffield-converter-air-1856",
         "classic-tehachapi-overlap-1876",
         "intel-au-stc-home-battery-20270101",
@@ -124,19 +127,16 @@
         "intel-wuhu-rail-headway-20270101"
       ],
       "failed": [
+        "intel-au-nves-fleet-20270101",
         "intel-india-almm-cell-metering-20270101",
         "intel-sakarya-irm-mukavemet-20261231"
       ],
       "untested": [
-        "classic-cape-henry-daymark-1881",
-        "classic-glenunga-turning-line-1945",
-        "classic-seto-sliding-rail-19880410",
-        "intel-au-nves-fleet-20270101",
         "intel-canada-gsl-led-label-20270101",
         "intel-eu-heat-pump-duct-20270101"
       ]
     },
-    "checkedAt": "2027-01-01T06:08:14.630Z",
+    "checkedAt": "2027-01-01T08:56:57.363Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-cape-henry-daymark-1881",
@@ -155,7 +155,6 @@
       "classic-seto-sliding-rail-19880410",
       "classic-sheffield-converter-air-1856",
       "classic-tehachapi-overlap-1876",
-      "intel-au-nves-fleet-20270101",
       "intel-au-stc-home-battery-20270101",
       "intel-canada-gsl-led-label-20270101",
       "intel-eu-ecall-packet-20270101",
@@ -184,7 +183,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 118,
+    "pending": 119,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -193,7 +192,7 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 47,
+  "uniqueAdmitted": 48,
   "totalAdmitted": 44,
   "lines": {
     "科技": {
@@ -572,8 +571,9 @@
     },
     "startup": {
       "today": {
-        "total": 3,
+        "total": 4,
         "subjects": {
+          "DE": 1,
           "US": 1,
           "KR": 1,
           "CN": 1
@@ -584,12 +584,22 @@
           "KR": 1
         },
         "exposed": {
+          "DE": 1,
           "US": 1,
           "KR": 1,
           "CN": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN",
+          "DE",
+          "KR",
+          "US"
+        ],
         "topSources": [
+          [
+            "ksb.com",
+            1
+          ],
           [
             "newswire.co.kr",
             1
@@ -605,8 +615,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 60,
+        "total": 61,
         "subjects": {
+          "DE": 4,
           "US": 11,
           "KR": 4,
           "CN": 9,
@@ -616,7 +627,6 @@
           "SE": 6,
           "FR": 1,
           "SG": 2,
-          "DE": 3,
           "IL": 2,
           "TW": 1,
           "AE": 1,
@@ -640,6 +650,7 @@
           "CN": 1
         },
         "exposed": {
+          "DE": 4,
           "US": 11,
           "KR": 4,
           "CN": 9,
@@ -649,7 +660,6 @@
           "SE": 6,
           "FR": 1,
           "SG": 2,
-          "DE": 3,
           "IL": 2,
           "TW": 1,
           "AE": 1,
@@ -709,19 +719,29 @@
   },
   "startup": {
     "since": "2027-01-01",
-    "admitted": 3,
+    "admitted": 4,
     "target": 10
   },
-  "candidateIdsToday": 88,
+  "candidateIdsToday": 90,
   "selectedIds": 56,
-  "assignedDistinct": 56,
+  "assignedDistinct": 58,
   "batches": [
+    {
+      "version": "ff19cbab482ef9acfd243b64e1c46477dbbbb78ef13ae59b611b3042df1a24b4",
+      "planned": 56,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "current",
       "planned": 56,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -778,6 +798,7 @@
     "intel-xiaomi-robotics-two-tote-20261230",
     "intel-xing41-flash-open-weights-20261230",
     "startup-agmo-seamos-20261229",
+    "startup-ksb-ai-omatic-full-ownership-20261221",
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
@@ -828,6 +849,7 @@
     "intel-xiaomi-robotics-two-tote-20261230",
     "intel-xing41-flash-open-weights-20261230",
     "startup-agmo-seamos-20261229",
+    "startup-ksb-ai-omatic-full-ownership-20261221",
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
