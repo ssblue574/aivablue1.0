@@ -47534,6 +47534,51 @@
   ],
   "articles": [
     {
+      "id": "startup-bak-cobak-requirements-20261208",
+      "channel": "startup",
+      "occurredAt": "2026-12-08",
+      "displayDate": "2026-12-08",
+      "line": "资讯",
+      "source": "Bak、DNX Capital、STARTUP LOG",
+      "sourceUrl": "https://bak.co.jp/news/pre-series-a-funding",
+      "locales": {
+        "zh": {
+          "title": "横滨创业公司 Bak 获1亿日元融资，用 AI 帮软件商判断哪些需求要另报价",
+          "lead": "客户提出的功能，现成软件能否满足？Bak 开发的 Cobak 会查找产品手册，给出初步判断和出处。在 NEC 旗下公司的试验中，约一半需求可以由系统作出判断。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "企业采购一套管理软件时，报价单里有一项很难提前算准的费用，即为了适应现有业务流程，需要另外开发多少功能。日本横滨公司 Bak 把这道判断题放到了销售与工程团队交接的环节。2026年12月8日，公司宣布完成1亿日元的 Pre-A 轮融资，认购方包括 DNX Capital、PKSHA Algorithm Fund 和两名个人投资者。计入此前贷款，公司创立以来累计筹资1.5亿日元。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家成立于2020年的公司开发了一款名为 Cobak 的工具。销售人员把商谈记录和客户的需求文件交给系统，系统再从产品手册、规格书等材料中寻找依据，区分标准功能能覆盖的需求、需要追加开发的部分，以及仍需向客户确认的问题。工程师可以回到手册对应段落复核，也可以补充信息，更新先前的判断。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "NEC Solution Innovators 从2026年7月起，用约三个月时间测试了这套做法。团队选择的是向客户推荐 EXPLANNER/J 系列软件时的一项具体工作，即逐条对照客户需求与标准功能。根据双方公开的案例，系统可以对约一半需求作出判断，其中九成以上判断正确。其余尚未判定的需求仍需团队处理。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "试点团队据此估算，原先需要900分钟的分析工作有望缩短至373分钟。这个数字只涉及功能匹配分析，不能用来推算整个项目可以提前多少天交付。Bak 计划用新资金改进产品，并招聘能参与客户需求梳理的工程师和负责效果验证的质量分析人员。"
+            }
+          ],
+          "insight": "软件商复测这类工具时，可以先把历史项目里追加过预算的需求单独挑出来，检查系统是否把定制工作误判成标准功能。漏掉一项昂贵的接口改造，就可能抵消多次节省的售前工时。"
+        }
+      },
+      "image": "/images/cards/startup-bak-cobak-requirements-20261208.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/181649/4/181649-4-070dee2eb401762212b5fc819e371a1c-408x512.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85&width=1950",
+      "imageCredit": "株式会社バク / PR TIMES，代表董事兼首席执行官小路真矢，融资公告人物照片",
+      "imageLicenseUrl": "https://prtimes.com/main/html/kiyaku",
+      "founded": "2020年12月1日",
+      "location": "日本横滨市",
+      "customerType": "系统集成商和企业软件厂商，NEC Solution Innovators 已进行概念验证",
+      "stage": "Pre-A轮融资，已完成企业客户试点",
+      "gap": "客户案例中的工时为试算值，未披露付费合同金额及大规模部署后的节省幅度。",
+      "admittedOn": "2027-01-02"
+    },
+    {
       "id": "startup-aquafortus-abx-permian-20261214",
       "channel": "startup",
       "occurredAt": "2026-12-14",

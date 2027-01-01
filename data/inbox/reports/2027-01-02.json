@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 2,
-      "gap": 8,
+      "admitted": 3,
+      "gap": 7,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 8,
+      "writeNow": 7,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -134,7 +134,7 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 43,
+    "pending": 44,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -143,7 +143,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 37,
+  "uniqueAdmitted": 38,
   "totalAdmitted": 34,
   "lines": {
     "科技": {
@@ -476,15 +476,19 @@
     },
     "startup": {
       "today": {
-        "total": 2,
+        "total": 3,
         "subjects": {
+          "JP": 1,
           "NZ": 1,
           "US": 1
         },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
+        "sources": {
+          "JP": 1
+        },
         "exposed": {
+          "JP": 1,
           "NZ": 1,
           "US": 1
         },
@@ -495,17 +499,21 @@
             1
           ],
           [
+            "bak.co.jp",
+            1
+          ],
+          [
             "zipline.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 59,
+        "total": 60,
         "subjects": {
+          "JP": 9,
           "NZ": 2,
           "US": 12,
-          "JP": 8,
           "CN": 10,
           "DE": 3,
           "KR": 4,
@@ -526,16 +534,16 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "JP": 4,
+          "JP": 5,
           "KR": 1,
           "SE": 2,
           "DE": 1,
           "CN": 1
         },
         "exposed": {
+          "JP": 9,
           "NZ": 2,
           "US": 12,
-          "JP": 8,
           "CN": 10,
           "DE": 3,
           "KR": 4,
@@ -553,9 +561,7 @@
           "SA": 1,
           "CH": 1
         },
-        "concentrated": [
-          "US"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "prnewswire.com",
@@ -601,7 +607,7 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 2,
+    "admitted": 3,
     "target": 10
   },
   "candidateIdsToday": null,
@@ -651,6 +657,7 @@
     "intel-wpd-293-germany-20261231",
     "intel-wuhu-rail-headway-20270101",
     "startup-aquafortus-abx-permian-20261214",
+    "startup-bak-cobak-requirements-20261208",
     "startup-zipline-amazon-now-20261218"
   ],
   "liveIds": [],
@@ -691,6 +698,7 @@
     "intel-wpd-293-germany-20261231",
     "intel-wuhu-rail-headway-20270101",
     "startup-aquafortus-abx-permian-20261214",
+    "startup-bak-cobak-requirements-20261208",
     "startup-zipline-amazon-now-20261218"
   ],
   "waitingIds": [
