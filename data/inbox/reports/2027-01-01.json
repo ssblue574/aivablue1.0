@@ -29,8 +29,8 @@
       "visible": 0,
       "pendingRelease": 15,
       "openTopics": 20,
-      "nextDayDrafts": 10,
-      "reserveGap": 0,
+      "nextDayDrafts": 9,
+      "reserveGap": 1,
       "writeNow": 0,
       "met": true,
       "rehearsed": 9,
@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 21,
+      "admitted": 22,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 0,
-      "pendingRelease": 21,
+      "pendingRelease": 22,
       "openTopics": 1,
       "nextDayDrafts": 14,
       "reserveGap": 0,
@@ -124,13 +124,12 @@
         "intel-wuhu-rail-headway-20270101"
       ],
       "failed": [
+        "intel-india-almm-cell-metering-20270101",
         "intel-sakarya-irm-mukavemet-20261231"
       ],
-      "untested": [
-        "intel-india-almm-cell-metering-20270101"
-      ]
+      "untested": []
     },
-    "checkedAt": "2027-01-01T05:04:18.398Z",
+    "checkedAt": "2027-01-01T06:08:14.630Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-chestnut-hill-leavitt-1894",
@@ -149,7 +148,6 @@
       "intel-au-stc-home-battery-20270101",
       "intel-eu-ecall-packet-20270101",
       "intel-gb48001-mechanical-release-20270101",
-      "intel-india-almm-cell-metering-20270101",
       "intel-mataian-bridge-north-20261231",
       "intel-sg-erp2-obu-20270101",
       "intel-uk-eu-ev-cell-origin-20270101",
@@ -173,7 +171,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 114,
+    "pending": 115,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -182,8 +180,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 43,
-  "totalAdmitted": 40,
+  "uniqueAdmitted": 44,
+  "totalAdmitted": 41,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -206,7 +204,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 21,
+      "admitted": 22,
       "waiting": 0,
       "reference": 10
     }
@@ -729,6 +727,7 @@
     "classic-point-bonita-fog-line-1877",
     "classic-roland-step-keys-1980",
     "classic-vasa-open-ports-16280810",
+    "classic-waibaidu-barge-lift-20080406",
     "classic-whitney-wire-gin-17940314",
     "classic-yamaha-dx7-voice-memory-1983",
     "classic-yoho-spiral-tunnels-1909",
@@ -775,6 +774,7 @@
     "classic-point-bonita-fog-line-1877",
     "classic-roland-step-keys-1980",
     "classic-vasa-open-ports-16280810",
+    "classic-waibaidu-barge-lift-20080406",
     "classic-whitney-wire-gin-17940314",
     "classic-yamaha-dx7-voice-memory-1983",
     "classic-yoho-spiral-tunnels-1909",
