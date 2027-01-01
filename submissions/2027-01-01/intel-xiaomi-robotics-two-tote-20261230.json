@@ -1,0 +1,24 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-xiaomi-robotics-two-tote-20261230",
+  "occurredAt": "2026-12-30",
+  "source": "小米机器人团队",
+  "sourceUrl": "https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html",
+  "verifiedSources": [
+    "https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html",
+    "https://robotics.xiaomi.com/zh/index.html",
+    "https://www.ithome.com/1/049/685.htm",
+    "https://i.gasgoo.com/news/70482572.html"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Xiaomi_Headquarters.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_Headquarters.jpg",
+  "imageCredit": "北京小米科技园资料照，非机器人试验工位。Justin Sijbolts / Wikimedia Commons，裁切转码，CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "title": "小米两台机器人20小时折叠3294个料箱，换个任务还要看成功率",
+  "lead": "小米公布新一代机器人基座模型测试。汽车工厂的连续作业给出了工位吞吐量，另六项微调测试则显示，机器人盛米和给衣服翻面的表现相差超过70个百分点。",
+  "content": "2026年12月30日，小米发布通用机器人基座模型 Xiaomi-Robotics-2，并披露了汽车工厂拆料箱工位的一次长时间测试。两台机器人连续自主作业20小时，合计折叠3294个料箱。按整个工位计算，平均每小时完成约165个，相当于每22秒产出一个折好的箱子。两台设备可能并行工作，用这个间隔推算单台机器人的动作耗时会高估它的速度。\n\n料箱重复折叠考验的是相同动作能否长时间稳定执行。工厂更换产品、工装或包装方式后，机器人能多快学会新动作，则要看另一组数据。小米把工具箱装箱、纸盒关闭、手机装盒、衣服翻面、电饭锅盛米和垃圾清理放在一起，比较新旧模型在有限示范数据下的表现。\n\n在使用两成微调数据的测试中，新模型六项任务的平均成功率为48.92%，上一代为17.28%。逐项看，电饭锅盛米达到89.81%，垃圾清理为83.33%，手机装盒降到59.26%，工具箱装箱和纸盒关闭都只有22.22%，衣服翻面为16.67%。同一模型面对不同物体时的表现差异很大，平均值很难代表一家工厂实际要上的那道工序。\n\n团队还展示了另一种使用方式。在训练时没有见过的环境里，机器人按自然语言指令操作工具、开合带铰链的物件或处理柔软物体。小米称，同一套权重无需针对每项任务再训练，能完成超过200项开放任务。这个数字统计任务种类，无法据此推算随机下达一条指令后一次成功的概率。\n\n目前披露的结果来自小米自己的测试。对于准备改造包装工位的企业，还需知道送进来多少个箱子、其中多少需要重试、换一批有磨损的箱子后是否仍能跑满一个班次。没有这些记录，单次连续作业的产量还不足以计算每个合格件能节约多少人工成本。",
+  "insight": "试点时可以把新箱、旧箱和轻微变形的箱子混排，逐个记录首次成功、自动重试和人工接管。若平均产量相近，最值得比较的是接管是否集中发生在同一批物料上，这决定了一名操作员能否同时照看多个工位。"
+}
