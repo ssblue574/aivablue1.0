@@ -162,15 +162,64 @@
         "classics": 325
       },
       "liveFp": "e7888781a329b9f5"
+    },
+    {
+      "at": "2027-01-01T21:00:02.663+08:00",
+      "slot": "BJ-21",
+      "runId": "53137797016",
+      "attempt": "1",
+      "upstreamId": 53137512432,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 135 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 16,
+        "articles": 64,
+        "classics": 55
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-s3-touch-lcd-5-28117-cn",
+          "waveshare-esp32-s3-touch-lcd-35-30733-cn",
+          "waveshare-esp32-s3-touch-lcd-183-32790-cn",
+          "arduino-uno-r4-minima-abx00080-eu",
+          "bbc-microbit-v2-mbt0039-uk",
+          "arduino-nano-esp32-abx00083-eu",
+          "arduino-mega-2560-a000067-eu",
+          "arduino-uno-r4-wifi-abx00087-eu",
+          "arduino-nano-33-ble-sense-rev2-abx00069-eu",
+          "waveshare-esp32-s3-touch-lcd-43-25948-cn",
+          "waveshare-esp32-s3-touch-lcd-43b-27848-cn",
+          "waveshare-esp32-c6-touch-amoled-206-32769-cn",
+          "waveshare-esp32-c6-touch-amoled-216-34202-cn",
+          "waveshare-esp32-s3-touch-lcd-43c-33799-cn",
+          "d-robotics-rdk-x5-8gb-dfr1239-cn",
+          "waveshare-esp32-p4-wifi6-db-poe-eth-36707-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 386,
+        "articles": 632,
+        "classics": 325
+      },
+      "liveFp": "e7888781a329b9f5"
     }
   ],
   "main": {
     "counts": {
-      "cards": 449,
-      "articles": 684,
-      "classics": 378
+      "cards": 457,
+      "articles": 696,
+      "classics": 380
     },
-    "fp": "e04b31384d32760a"
+    "fp": "a8da2e5a11c5d164"
   },
-  "mainSha": "a388819c0f7361a7e0c104280ce2c143996a5c16"
+  "mainSha": "96c44ba7756f20f809396a6de697456ad362c122"
 }
