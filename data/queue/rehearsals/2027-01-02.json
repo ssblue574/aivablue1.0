@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 14,
-      "passed": 11
+      "passed": 10
     },
     "startup": {
       "eligible": 0,
@@ -18,8 +18,8 @@
       "passed": 0
     },
     "classic": {
-      "eligible": 17,
-      "passed": 17
+      "eligible": 18,
+      "passed": 18
     }
   },
   "hashes": {
@@ -53,7 +53,8 @@
     "intel-wuhu-rail-headway-20270101": "fd27af1bcf272a4f96238057cd5dcd7c48b023088d45f1932b5ec38286989fe0",
     "classic-seto-sliding-rail-19880410": "5f69c57eed7a0d650506d73e55a2e0e920f3e7abac84a245005e56472d65f240",
     "classic-sheffield-converter-air-1856": "e8b5b3d751116a20de5dc47d955f00662c3373ac570a2350c39a4c831a0eef8a",
-    "classic-tehachapi-overlap-1876": "17a85beea477c67cc892799b472eb4166735b35a6651296de3d0182c7e30815d"
+    "classic-tehachapi-overlap-1876": "17a85beea477c67cc892799b472eb4166735b35a6651296de3d0182c7e30815d",
+    "classic-thomas-point-ice-fender-1875": "3c69f1fd2d6bf0583cbddbfc0b5d9b178dd9a666baf25ea7bfcd8b6ec365bab4"
   },
   "failed": [
     {
@@ -62,6 +63,13 @@
       "file": "2027-01-02-intel-au-nves-fleet-20270101.json",
       "passed": false,
       "reason": "intel-au-nves-fleet-20270101 A 来源只有 1 条可读（需 2 条）；不合格：https://www.nvesregulator.gov.au/news-events/latest-news/2027-performance-period-starts-1-january → timeout（The operation was aborted）；https://www.nvesregulator.gov.au/complying-nves/your-obligations?page=1%2C%2C1 → timeout（The operation was aborted）；https://www.aada.asn.au/wp-content/uploads/2024/12/2024.12.19-AADA-NVES-factsheet.pdf → unreadable（PDF 需单独核阅许可条款）"
+    },
+    {
+      "id": "intel-eu-ecall-packet-20270101",
+      "channel": "intel",
+      "file": "2027-01-02-intel-eu-ecall-packet-20270101.json",
+      "passed": false,
+      "reason": "intel-eu-ecall-packet-20270101 A 来源只有 1 条可读（需 2 条）；不合格：https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32025R1871 → http-error（未返回 HTTP 200）；https://eur-lex.europa.eu/legal-content/EN/TXT/?qid=1715094751748&uri=CELEX%3A32024R1180 → http-error（未返回 HTTP 200）；https://www.ietl.net/news-details/ecall-from-1-january-2027-exemptions-for-unsold-cars.html → timeout（The operation was aborted）"
     },
     {
       "id": "intel-india-almm-cell-metering-20270101",
@@ -75,7 +83,7 @@
       "channel": "intel",
       "file": "2027-01-02-intel-sakarya-irm-mukavemet-20261231.json",
       "passed": false,
-      "reason": "intel-sakarya-irm-mukavemet-20261231 A 来源只有 0 条可读（需 2 条）；不合格：https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye_Dec_2026.html → blocked（来源访问受限）；https://www.offshore-energy.biz/2026/12/31/subsea7-to-keep-providing-irm-services-offshore-turkiye-for-one-more-year → blocked（来源访问受限）；https://www.subsea7.com/en/media/company-news/20240/Subsea7-awarded-contract-offshore-Turkiye.html → blocked（来源访问受限）；https://www.enerji.gov.tr/haber-detay?id=31945 → timeout（The operation was aborted）；https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye.html → blocked（来源访问受限）"
+      "reason": "intel-sakarya-irm-mukavemet-20261231 A 来源只有 0 条可读（需 2 条）；不合格：https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye_Dec_2026.html → blocked（来源访问受限）；https://www.offshore-energy.biz/2026/12/31/subsea7-to-keep-providing-irm-services-offshore-turkiye-for-one-more-year → blocked（来源访问受限）；https://www.subsea7.com/en/media/company-news/20240/Subsea7-awarded-contract-offshore-Turkiye.html → blocked（来源访问受限）；https://www.enerji.gov.tr/haber-detay?id=31945 → http-error（未返回 HTTP 200）；https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye.html → blocked（来源访问受限）"
     }
   ],
   "skipped": [],
@@ -86,7 +94,6 @@
     "classic-chestnut-hill-leavitt-1894",
     "intel-canada-gsl-led-label-20270101",
     "classic-franklin-spinning-bowls-1761",
-    "intel-eu-ecall-packet-20270101",
     "classic-gargamelle-eight-views-19730719",
     "intel-eu-heat-pump-duct-20270101",
     "classic-glenunga-turning-line-1945",
@@ -107,9 +114,10 @@
     "intel-wuhu-rail-headway-20270101",
     "classic-seto-sliding-rail-19880410",
     "classic-sheffield-converter-air-1856",
-    "classic-tehachapi-overlap-1876"
+    "classic-tehachapi-overlap-1876",
+    "classic-thomas-point-ice-fender-1875"
   ],
-  "evidenceVersion": "d54be59b955133f4080976dd18a06eb10cd15e9c1247d6d0a9861a10ece975c1",
-  "checkedAt": "2027-01-01T11:13:32.926Z",
-  "run": "53129932761"
+  "evidenceVersion": "64f744485d14e46c220f9b9c0ef5ee52b6e477afed513865a99f56853d3ef108",
+  "checkedAt": "2027-01-01T11:34:08.092Z",
+  "run": "53132137793"
 }
