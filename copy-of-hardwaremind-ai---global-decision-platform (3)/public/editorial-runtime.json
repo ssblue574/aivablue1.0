@@ -45579,6 +45579,58 @@
   ],
   "articles": [
     {
+      "id": "flash-tracecoach-pcb-demo-20270101",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "TraceCoach 开发者 liuweiqing",
+      "sourceUrl": "https://github.com/14790897/trace-coach/releases/tag/demo-v1.0",
+      "locales": {
+        "zh": {
+          "title": "故意画错一条电源线，TraceCoach 在电路板上标出问题",
+          "lead": "1 月 1 日，TraceCoach 开发者公开了一段软件操作演示视频，展示如何在嘉立创 EDA 专业版里检查电路板走线。演示者先改变负载电流，再刻意画错一段线，让读者看到建议、检查结果和撤销过程。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在这段 8 分 34 秒的录像里，演示者选中一条 3.3 伏电源线。负载电流从 500 毫安调到 2000 毫安后，这块示范板上的建议线宽从 20 mil 变为至少 110 mil。线宽变了，画面中的路径仍然先经过电容 C4，再到芯片。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "演示者随后点击「模拟画错并检查」。软件在工程的临时副本里画出一段宽度只有 8 mil、绕过 C4 的线。画布上出现黄色叉号，检查报告列出 5 处错误和 1 处警告。按推荐路径写入铜线后，走线从 2 段增加到 6 段。点「撤销上一步」，新增的 4 段被移除，原有两段仍在。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这段录像来自嘉立创 EDA 生态热身赛的参赛项目，采用实际操作画面和后期合成的中文讲解。开发者说明，工具主要提供单层走线指导，复杂多层板的阻抗控制、差分等长和回流路径仍需人工复核。"
+            }
+          ],
+          "insight": "这段演示最值得看的是撤销前后留下了什么。把建议画在提示层、写进工程副本和删掉新增走线分开演示，用户可以看清每一步对原设计的影响。片中的线宽数值只对应这块示范板及其设定。"
+        }
+      },
+      "image": "/images/cards/flash-tracecoach-pcb-demo-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/14790897/trace-coach/3987944cab9c3fde7990c5020ec63f98a714d59c/docs/images/demo_cover_1080p.jpg",
+      "imageCredit": "TraceCoach 项目组的画布布线演示封面，嘉立创 EDA 生态热身赛参赛作品。Copyright (c) 2027 liuweiqing，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/14790897/trace-coach/3987944cab9c3fde7990c5020ec63f98a714d59c/LICENSE",
+      "launch": true,
+      "eventName": "TraceCoach 画布布线辅助软件真机演示",
+      "eventSourceUrl": "https://github.com/14790897/trace-coach/releases/tag/demo-v1.0",
+      "video": {
+        "url": "https://github.com/14790897/trace-coach/releases/download/demo-v1.0/TraceCoach-demo-1080p.mp4",
+        "title": "TraceCoach 画布布线私教 · 真机演示",
+        "source": "TraceCoach · liuweiqing",
+        "occurredAt": "2027-01-01"
+      },
+      "verifiedSources": [
+        "https://github.com/14790897/trace-coach/releases/tag/demo-v1.0",
+        "https://raw.githubusercontent.com/14790897/trace-coach/3987944cab9c3fde7990c5020ec63f98a714d59c/README.md",
+        "https://github.com/14790897/trace-coach/releases/download/demo-v1.0/TraceCoach-demo-1080p.mp4",
+        "https://github.com/14790897/trace-coach/releases/download/demo-v1.0/TraceCoach-demo-1080p.zh.srt"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "startup-waymo-2026-year-ridership-20261222",
       "channel": "startup",
       "occurredAt": "2026-12-22",
