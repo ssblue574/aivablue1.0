@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 2,
       "stalled": 2,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -173,7 +173,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 112,
+    "pending": 113,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -182,7 +182,7 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 41,
+  "uniqueAdmitted": 42,
   "totalAdmitted": 40,
   "lines": {
     "科技": {
@@ -546,18 +546,26 @@
     },
     "startup": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {
+          "KR": 1,
           "CN": 1
         },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
+        "sources": {
+          "KR": 1
+        },
         "exposed": {
+          "KR": 1,
           "CN": 1
         },
         "concentrated": [],
         "topSources": [
+          [
+            "newswire.co.kr",
+            1
+          ],
           [
             "prnewswire.com",
             1
@@ -565,13 +573,13 @@
         ]
       },
       "lastSevenDays": {
-        "total": 58,
+        "total": 59,
         "subjects": {
+          "KR": 4,
           "CN": 9,
           "IT": 1,
           "JP": 8,
           "CA": 1,
-          "KR": 3,
           "US": 10,
           "SE": 6,
           "FR": 1,
@@ -593,17 +601,18 @@
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
+          "KR": 1,
           "JP": 5,
           "SE": 3,
           "DE": 1,
           "CN": 1
         },
         "exposed": {
+          "KR": 4,
           "CN": 9,
           "IT": 1,
           "JP": 8,
           "CA": 1,
-          "KR": 3,
           "US": 10,
           "SE": 6,
           "FR": 1,
@@ -668,7 +677,7 @@
   },
   "startup": {
     "since": "2027-01-01",
-    "admitted": 1,
+    "admitted": 2,
     "target": 10
   },
   "candidateIdsToday": 88,
@@ -732,6 +741,7 @@
     "intel-tgs-obn-latam-20261230",
     "intel-tianjin-haijing-export-20261230",
     "intel-xing41-flash-open-weights-20261230",
+    "startup-agmo-seamos-20261229",
     "startup-pudu-financing-denner-20261230",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
   ],
@@ -776,6 +786,7 @@
     "intel-tgs-obn-latam-20261230",
     "intel-tianjin-haijing-export-20261230",
     "intel-xing41-flash-open-weights-20261230",
+    "startup-agmo-seamos-20261229",
     "startup-pudu-financing-denner-20261230",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
   ],
