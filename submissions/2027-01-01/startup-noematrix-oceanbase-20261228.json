@@ -1,0 +1,38 @@
+{
+  "id": "startup-noematrix-oceanbase-20261228",
+  "source": "蚂蚁集团与 OceanBase、澎湃新闻、智东西",
+  "occurredAt": "2026-12-28",
+  "founded": "2023年11月",
+  "location": "中国上海市闵行区｜签约地为浙江杭州，药房试点位于辽宁沈阳",
+  "customerType": "连锁药房等需要机器人完成拣选和打包的企业，以及机器人模型研发团队",
+  "stage": "已有门店试点，签署机器人训练数据联合研发协议",
+  "title": "穹彻智能与 OceanBase 签约，要让机器人训练时能一起查到动作和受力记录",
+  "lead": "机器人抓取药盒时，录像能看见盒子滑落，却未必解释得了原因。上海穹彻智能与 OceanBase 将共同开发工具，让研发人员能把视频、运动轨迹和力传感器记录放在一起分析。",
+  "content": "2026年12月28日，穹彻智能与蚂蚁旗下 OceanBase 在杭州签署战略合作协议。双方计划先围绕穹彻智能自己的模型研发流程，改进多种类型训练数据的存储、检索和处理，再把经过验证的做法整理成其他机器人团队可以采用的方案。双方没有公布合同金额和交付日期。\n\n穹彻智能成立于2023年11月，研发重点是让机器人在接触物体时根据受力情况调整动作。按双方公告，穹彻智能此前已使用自研的 RoboPocket 设备在国内近百座城市采集真实场景数据，积累了数十万小时的记录，由自有平台 DM3 管理。这些是签约前的积累，不能用来衡量新合作的效果。\n\n以药房拣货为例，工程师想找出机器人在哪一步碰歪了邻近的盒子，需要从一整段视频里找到手臂接近货架的几秒钟，再调出同一时刻的位置、夹持力度和转动情况。如果每种记录都要单独筛选，下次换一批包装或改动抓取动作，团队还得重新整理样本。能否按一次操作调出成套记录，会直接影响复盘失败案例的时间。\n\n据《经济参考报》2026年6月报道，穹彻智能与漱玉平民合作的沈阳门店已完成拣货机器人试点，机器人对接门店原有订单系统，从接单到取货、打包，单均拣货时间约两分钟。这项试点早于本次签约。接下来，双方还将探索让训练数据在不同云服务环境下使用。验证新工具的价值，可以从同一批门店记录出发，比较一次筛选能找回多少可用样本，以及现场问题多久能进入下一轮训练。",
+  "insight": "对有多个试点的机器人企业，值得跟踪的是换一家门店后能沿用多少已有样本。若每次更换货架或商品都要从头标注，扩店仍会占用大量工程时间。",
+  "gap": "联合工具尚未披露客户验收结果、节省的计算费用或处理同一批数据的耗时对照。",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2058776/20261228050220EST_image_1.jpg?id=OA3144662&p=medium",
+  "imageCredit": "蚂蚁集团与 OceanBase 经美通社发布，OceanBase 与穹彻智能代表签约现场，仅供新闻报道",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "sourceUrl": "https://www.prnewswire.com/apac/news-releases/oceanbase-and-noematrix-partner-to-build-multimodal-data-foundation-for-embodied-intelligence-302975262.html",
+  "verifiedSources": [
+    "https://www.prnewswire.com/apac/news-releases/oceanbase-and-noematrix-partner-to-build-multimodal-data-foundation-for-embodied-intelligence-302975262.html",
+    "https://www.thepaper.cn/newsDetail_forward_34803286",
+    "https://zhidx.com/p/624799.html",
+    "https://c.capital/portfolio/noematrix",
+    "https://www.jjckb.cn/20260608/b52f55dd225446a4b9f3131bcf34d0f4/c.html",
+    "https://technode.global/2026/12/28/oceanbase-noematrix-robot-training-data/"
+  ],
+  "referenceUrls": [
+    "https://www.thepaper.cn/newsDetail_forward_34803286",
+    "https://zhidx.com/p/624799.html",
+    "https://c.capital/portfolio/noematrix",
+    "https://www.jjckb.cn/20260608/b52f55dd225446a4b9f3131bcf34d0f4/c.html",
+    "https://technode.global/2026/12/28/oceanbase-noematrix-robot-training-data/"
+  ]
+}
