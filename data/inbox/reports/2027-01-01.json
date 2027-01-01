@@ -9,8 +9,8 @@
       "gap": 0,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 10,
+      "visible": 10,
+      "pendingRelease": 0,
       "openTopics": 23,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -26,29 +26,29 @@
       "gap": 0,
       "waiting": 4,
       "stalled": 4,
-      "visible": 0,
-      "pendingRelease": 18,
+      "visible": 18,
+      "pendingRelease": 0,
       "openTopics": 20,
-      "nextDayDrafts": 13,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 10,
       "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
+      "admitted": 8,
+      "gap": 2,
       "waiting": 2,
       "stalled": 2,
-      "visible": 0,
-      "pendingRelease": 7,
+      "visible": 7,
+      "pendingRelease": 1,
       "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 3,
+      "writeNow": 2,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -60,8 +60,8 @@
       "gap": 5,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 5,
+      "visible": 5,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -77,8 +77,8 @@
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
-      "visible": 0,
-      "pendingRelease": 24,
+      "visible": 24,
+      "pendingRelease": 0,
       "openTopics": 1,
       "nextDayDrafts": 18,
       "reserveGap": 0,
@@ -118,7 +118,6 @@
         "classic-thomas-point-ice-fender-1875",
         "intel-au-stc-home-battery-20270101",
         "intel-canada-gsl-led-label-20270101",
-        "intel-eu-ecall-packet-20270101",
         "intel-eu-heat-pump-duct-20270101",
         "intel-gb48001-mechanical-release-20270101",
         "intel-mataian-bridge-north-20261231",
@@ -130,6 +129,7 @@
       ],
       "failed": [
         "intel-au-nves-fleet-20270101",
+        "intel-eu-ecall-packet-20270101",
         "intel-india-almm-cell-metering-20270101",
         "intel-sakarya-irm-mukavemet-20261231"
       ],
@@ -138,7 +138,7 @@
         "intel-php82-upstream-20261231"
       ]
     },
-    "checkedAt": "2027-01-01T12:45:45.573Z",
+    "checkedAt": "2027-01-01T12:59:36.350Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-cape-henry-daymark-1881",
@@ -161,7 +161,6 @@
       "intel-au-stc-home-battery-20270101",
       "intel-canada-gsl-led-label-20270101",
       "intel-de-structured-invoice-20270101",
-      "intel-eu-ecall-packet-20270101",
       "intel-eu-heat-pump-duct-20270101",
       "intel-gb48001-mechanical-release-20270101",
       "intel-mataian-bridge-north-20261231",
@@ -186,18 +185,18 @@
     ]
   },
   "publication": {
-    "nextCheck": "2027-01-01T21:00:00+08:00",
+    "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 135,
-    "needed": 0,
+    "pending": 1,
+    "needed": 9,
     "budget": {
-      "used": 0,
+      "used": 1,
       "limit": 2,
-      "left": 2
+      "left": 1
     },
-    "targetDay": "2027-01-01"
+    "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 64,
+  "uniqueAdmitted": 65,
   "totalAdmitted": 52,
   "lines": {
     "科技": {
@@ -529,7 +528,7 @@
         ]
       },
       "next": {
-        "total": 11,
+        "total": 10,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -568,11 +567,11 @@
             1
           ],
           [
-            "eur-lex.europa.eu",
+            "gov.uk",
             1
           ],
           [
-            "gov.uk",
+            "miit-eidc.org.cn",
             1
           ]
         ]
@@ -580,9 +579,9 @@
     },
     "startup": {
       "today": {
-        "total": 7,
+        "total": 8,
         "subjects": {
-          "JP": 1,
+          "JP": 2,
           "CN": 2,
           "DE": 1,
           "US": 1,
@@ -595,14 +594,15 @@
           "KR": 1
         },
         "exposed": {
-          "JP": 1,
+          "JP": 2,
           "CN": 2,
           "DE": 1,
           "US": 1,
           "KR": 1
         },
         "concentrated": [
-          "CN"
+          "CN",
+          "JP"
         ],
         "topSources": [
           [
@@ -614,23 +614,23 @@
             1
           ],
           [
+            "chart-inc.com",
+            1
+          ],
+          [
             "ksb.com",
             1
           ],
           [
             "letsverne.com",
             1
-          ],
-          [
-            "newswire.co.kr",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 64,
+        "total": 65,
         "subjects": {
-          "JP": 9,
+          "JP": 10,
           "CN": 10,
           "DE": 4,
           "US": 11,
@@ -663,7 +663,7 @@
           "CN": 1
         },
         "exposed": {
-          "JP": 9,
+          "JP": 10,
           "CN": 10,
           "DE": 4,
           "US": 11,
@@ -729,12 +729,14 @@
       "flash-product-lens-example-20270101"
     ],
     "withVideo": 1,
-    "liveVideoIds": [],
+    "liveVideoIds": [
+      "flash-product-lens-example-20270101"
+    ],
     "videoGap": 0
   },
   "startup": {
     "since": "2027-01-01",
-    "admitted": 7,
+    "admitted": 8,
     "target": 10
   },
   "candidateIdsToday": 91,
@@ -749,7 +751,7 @@
       "admitted": 1,
       "waiting": 0,
       "held": 0,
-      "live": 0
+      "live": 1
     },
     {
       "version": "ff19cbab482ef9acfd243b64e1c46477dbbbb78ef13ae59b611b3042df1a24b4",
@@ -769,7 +771,7 @@
       "admitted": 1,
       "waiting": 0,
       "held": 0,
-      "live": 0
+      "live": 1
     }
   ],
   "alternates": {
@@ -834,6 +836,7 @@
     "intel-xing41-flash-open-weights-20261230",
     "startup-advance-composite-sbi-20261215",
     "startup-agmo-seamos-20261229",
+    "startup-chart-preseed-balloon-20261127",
     "startup-ksb-ai-omatic-full-ownership-20261221",
     "startup-noematrix-oceanbase-20261228",
     "startup-pudu-financing-denner-20261230",
@@ -844,8 +847,7 @@
     "waveshare-esp32-s3-touch-lcd-43-25948-cn",
     "waveshare-esp32-s3-touch-lcd-5-28117-cn"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "arduino-mega-2560-a000067-eu",
     "arduino-nano-33-ble-sense-rev2-abx00069-eu",
     "arduino-nano-esp32-abx00083-eu",
@@ -910,6 +912,9 @@
     "waveshare-esp32-s3-touch-lcd-35-30733-cn",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn",
     "waveshare-esp32-s3-touch-lcd-5-28117-cn"
+  ],
+  "awaitingReleaseIds": [
+    "startup-chart-preseed-balloon-20261127"
   ],
   "waitingIds": [
     "classic-harrison-siebe-brine-1857",
