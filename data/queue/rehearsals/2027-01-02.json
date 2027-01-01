@@ -7,7 +7,7 @@
     },
     "intel": {
       "eligible": 14,
-      "passed": 11
+      "passed": 10
     },
     "startup": {
       "eligible": 0,
@@ -65,6 +65,13 @@
       "reason": "intel-au-nves-fleet-20270101 A 来源只有 1 条可读（需 2 条）；不合格：https://www.nvesregulator.gov.au/news-events/latest-news/2027-performance-period-starts-1-january → timeout（The operation was aborted）；https://www.nvesregulator.gov.au/complying-nves/your-obligations?page=1%2C%2C1 → timeout（The operation was aborted）；https://www.aada.asn.au/wp-content/uploads/2024/12/2024.12.19-AADA-NVES-factsheet.pdf → unreadable（PDF 需单独核阅许可条款）"
     },
     {
+      "id": "intel-eu-ecall-packet-20270101",
+      "channel": "intel",
+      "file": "2027-01-02-intel-eu-ecall-packet-20270101.json",
+      "passed": false,
+      "reason": "intel-eu-ecall-packet-20270101 A 来源只有 1 条可读（需 2 条）；不合格：https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32025R1871 → http-error（未返回 HTTP 200）；https://eur-lex.europa.eu/legal-content/EN/TXT/?qid=1715094751748&uri=CELEX%3A32024R1180 → http-error（未返回 HTTP 200）；https://www.ietl.net/news-details/ecall-from-1-january-2027-exemptions-for-unsold-cars.html → timeout（The operation was aborted）"
+    },
+    {
       "id": "intel-india-almm-cell-metering-20270101",
       "channel": "intel",
       "file": "2027-01-02-intel-india-almm-cell-metering-20270101.json",
@@ -87,7 +94,6 @@
     "classic-chestnut-hill-leavitt-1894",
     "intel-canada-gsl-led-label-20270101",
     "classic-franklin-spinning-bowls-1761",
-    "intel-eu-ecall-packet-20270101",
     "classic-gargamelle-eight-views-19730719",
     "intel-eu-heat-pump-duct-20270101",
     "classic-glenunga-turning-line-1945",
@@ -111,7 +117,7 @@
     "classic-tehachapi-overlap-1876",
     "classic-thomas-point-ice-fender-1875"
   ],
-  "evidenceVersion": "d2f690fbb2c18d6114fbc946ab0e6daaa67779dd62a3b60629e7254b7e275602",
-  "checkedAt": "2027-01-01T12:45:45.573Z",
-  "run": "53139903407"
+  "evidenceVersion": "41e9c5d64cd6aaf3f0dad9a51fb6464c8d2d3ff25ae963df5f8a5d50e7baaa23",
+  "checkedAt": "2027-01-01T12:59:36.350Z",
+  "run": "53141389619"
 }
