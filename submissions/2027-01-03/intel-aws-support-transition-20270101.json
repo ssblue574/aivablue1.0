@@ -1,0 +1,24 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-aws-support-transition-20270101",
+  "occurredAt": "2027-01-01",
+  "source": "亚马逊云科技 AWS",
+  "sourceUrl": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
+  "verifiedSources": [
+    "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
+    "https://aws.amazon.com/premiumsupport/faqs/",
+    "https://aws.amazon.com/premiumsupport/pricing/",
+    "https://kb.wisc.edu/news.php?id=14398"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Amazon_headquarters_building_Seattle.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Amazon_headquarters_building_Seattle.jpg",
+  "imageCredit": "Adbar / Wikimedia Commons，亚马逊西雅图总部办公楼资料照，非数据中心。裁切转码沿用 CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+  "title": "AWS 三项旧支持计划到期，AI 排障对话不计入人工工单响应时间",
+  "lead": "AWS 将2027年1月1日定为三项旧支持计划的终止日，美国 GovCloud 区域例外。使用 Business Support+ 的团队可以直接提交工单，无需先向助手提问。",
+  "content": "中国出海团队在海外云账户里遇到故障，值班工程师先和人工智能助手聊了十分钟，再把问题提交给技术支持。这十分钟算不算已经在等工程师回复？按照亚马逊云科技对 Business Support+ 的说明，服务响应目标从提交工单时才开始计时，具体响应时间取决于提交时选择的严重程度。助手即使马上给出了排查建议，也不代表人工工单已经建立。\n\n这个区别在元旦的支持计划切换后尤其值得核查。AWS 公布的终止日期为2027年1月1日，涉及开发者支持、原有的商业支持和面向企业的 Enterprise On-Ramp。三项计划在美国 GovCloud 区域继续保留。此次到期的是技术支持服务方案，并不意味着用户部署在云上的计算实例也在这一天停止运行。\n\n三类客户的迁移办法有别。AWS 对企业过渡方案的安排是在2026年续约时或分批升到企业支持，并提前一个月发送通知。对于原有商业支持账户，AWS 的通用问答明确说不会自动转到 Business Support+，用户需要主动选择。威斯康星大学麦迪逊分校的公共云团队则在去年10月给校内用户的通知中写明，商业支持用户会自动切换。两份说明对自动迁移的表述不同，校方通知不能作为其他组织已完成迁移的凭据。\n\n对自行订阅的团队，账户数量还会改变成本。按 AWS 公示的美元费率，Business Support+ 每个账户每月最低29美元，月度计费基数在一万美元以内的部分按百分之九计算，两者取高。假设两个独立订阅的账户各有200美元符合条件的月度费用，分别计算就是每个账户29美元，合计58美元。若只按总额400美元乘以百分之九，会少算22美元。\n\n多账户的另一项限制出现在排障环节。助手只能依据当前登录账户和用户权限范围给出有针对性的回答，范围之外只能提供一般建议。若应用和数据库分属不同账户，团队还要分别核实资源状态。以上费率和功能来自 AWS 国际站，不能直接套用到中国区域的采购合同。",
+  "insight": "评估智能助手有没有缩短故障处理时间，可以把首次提问、正式提交、人工首次响应和业务恢复分开记录。如果助手没能解决问题，先聊天再提交反而可能推迟人工介入。严重故障是否允许值班人员直接提单，比助手首条回复有多快更值得检查。"
+}
