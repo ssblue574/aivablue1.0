@@ -1,7 +1,7 @@
 // Only public, inert text and HEAD metadata are used. Release notes alone
 // are never proof of a demonstration. Never run an example or fetch a binary.
 import { requestPublic } from './fetch-cover.mjs';
-import {releasedFiles,packagedDemo,verifyPackage,textAsset,captionedPair,verifyPair,directFilms,verifyDirectFilm,exerciseText} from './demo-package.mjs';
+import {releasedFiles,packagedDemo,verifyPackage,textAsset,captionedPair,verifyPair,directFilms,verifyDirectFilm,exerciseText,releasedSubtitles} from './demo-package.mjs';
 export const releaseUrl=/^https:\/\/github\.com\/([a-z0-9-]+\/[\w.-]+)\/releases\/tag\/([\w.+-]{1,96})$/i;
 const shaPattern=/^[a-f0-9]{40}$/;
 const exact=(a,b)=>typeof a==='string'&&a.toLowerCase()===b.toLowerCase();
@@ -446,10 +446,17 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
     const film=directFilms(rel,project,md+'\n'+localizedText,beijing).find(f=>f.url===x.video.url);
     if(film){
       need(!reservedArt(localizedText)&&await tagCommit(api,tag,request)===revision,'演示视频与正式版本不符');
-      for(const path of [file,film.path]){
+      for(const path of film.chapters?[file]:[file,film.path]){
         const rows=await publicJson(api+'/commits?path='+encodeURIComponent(path)+'&sha='+revision+'&per_page=6',request);
         need(Array.isArray(rows)&&rows.length>0&&rows.length<6&&
           rows.every(r=>shaPattern.test(r.sha)&&beijing(r.commit?.committer?.date)===x.occurredAt),'演示视频或封面并非本次首次公开');
+      }
+      if(film.chapters){
+        const cover=await request(x.imageSourceUrl,'image',{method:'HEAD'});
+        need(md.includes(']('+file+')]('+rel.html_url+')')&&cover.status===200&&cover.url===x.imageSourceUrl&&
+          cover.headers['content-type']===film.poster.content_type&&Number(cover.headers['content-length'])===film.poster.size,
+          '封面未指向同版录像或尺寸与发行清单不符');
+        return verifyDirectFilm(x,film,await releasedSubtitles(film.sub,request),request);
       }
       need(await sourceFilmSize(project,revision,film.path,request)===film.film.size,'本版未收录相同演示视频');
       return verifyDirectFilm(x,film,await textAsset(folder+'assets/'+film.sub.name,request),request);
