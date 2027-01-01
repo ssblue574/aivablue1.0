@@ -62,6 +62,11 @@ function validate(packet,day,capacity){
   if(['intel','startup','product'].includes(ch)&&!docs.some(s=>s.role==='independent'&&domain(url(s.url))!==domain(url(c.sourceUrl))&&sourceUrls.includes(url(s.url))))return fail('missing independent source evidence');
   const im=e.image??{};
   if(!url(c.imageSourceUrl)||!url(c.imageLicenseUrl)||!text(c.imageCredit,3)||same(c.imageSourceUrl,c.imageLicenseUrl)||sourceUrls.includes(url(c.imageSourceUrl)))return fail('missing exact image/credit/license trio');
+  // AGENTS.md: permission is separate evidence, never a factual or price source.
+  // Check before adding to the plan, not only after a writer submits a draft.
+  const license=url(c.imageLicenseUrl);
+  if(sourceUrls.includes(license)||(ch==='product'&&[c.priceSourceUrl,c.chinaPrice?.sourceUrl].some(u=>same(u,license))))
+    return fail('image license must be independent of factual and price sources');
   if(im.url!==c.imageSourceUrl||im.licenseUrl!==c.imageLicenseUrl||im.httpStatus!==200||!/^image\/(?:jpeg|png|webp|gif|avif|tiff)$/i.test(im.contentType??'')||!checkedAt(im.checkedAt,day)||im.licenseReviewed!==true||im.licenseHttpStatus!==200||!checkedAt(im.licenseCheckedAt,day)||!text(im.permissionSummary,8)||im.exactMatch!==true||im.rightsScope!==(ch==='product'?'product-card':'editorial'))return fail('image evidence or usage scope not confirmed');
   // Never trust or propagate flags that let the planner bypass its own source checks.
   const clean={id:c.id,channel:ch,line:c.line,title:c.title.trim(),occurredAt:c.occurredAt,
