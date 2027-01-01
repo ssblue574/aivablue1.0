@@ -2,8 +2,8 @@
   "version": 1,
   "day": "2027-01-01",
   "summary": {
-    "total": 1128,
-    "uniqueIds": 1128,
+    "total": 1130,
+    "uniqueIds": 1130,
     "withGaps": 175,
     "withCoreGaps": 104,
     "missing": {
@@ -51,7 +51,7 @@
       }
     },
     "product": {
-      "total": 68,
+      "total": 69,
       "withGaps": 31,
       "withCoreGaps": 18,
       "missing": {
@@ -89,6 +89,23 @@
         "purchaseLinks": 1
       }
     },
+    "startup": {
+      "total": 240,
+      "withGaps": 13,
+      "withCoreGaps": 13,
+      "missing": {
+        "imageSourceUrl": 13,
+        "imageCredit": 13,
+        "imageLicenseUrl": 13,
+        "occurredAt": 11,
+        "content": 10,
+        "founded": 11,
+        "location": 11,
+        "customerType": 11,
+        "stage": 11,
+        "image": 8
+      }
+    },
     "intel": {
       "total": 361,
       "withGaps": 51,
@@ -112,23 +129,6 @@
         "imageSourceUrl": 5,
         "imageCredit": 5,
         "imageLicenseUrl": 5
-      }
-    },
-    "startup": {
-      "total": 239,
-      "withGaps": 13,
-      "withCoreGaps": 13,
-      "missing": {
-        "imageSourceUrl": 13,
-        "imageCredit": 13,
-        "imageLicenseUrl": 13,
-        "occurredAt": 11,
-        "content": 10,
-        "founded": 11,
-        "location": 11,
-        "customerType": 11,
-        "stage": 11,
-        "image": 8
       }
     }
   },
