@@ -91,6 +91,49 @@ export function fullFirstFrame(source,d){
   throw Error('发布演示的动画封装不完整');
 }
 
+// Some Arduino datasheets store a JPEG under a .png filename. Only reinterpret
+// an immutable manufacturer asset, never a redirect, renamed upload or an
+// arbitrary MIME mismatch. These are Git object IDs, not admission approvals.
+const checkedBoardFiles = new Map([
+  ['https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/mega-2560/datasheet/assets/ArduinoFeatureImage.png', { size:118345, sha:'84ae5b1816a80c90ba047be3c255db5a9e19b8e9' }],
+]);
+
+function mime(response) {
+  return String(response.headers?.['content-type'] ?? '').split(';', 1)[0].trim().toLowerCase();
+}
+
+async function verifiedBoardJpeg(entry, head, response, request, signal) {
+  const asset = entry.imageSourceUrl;
+  const match = /^https:\/\/raw\.githubusercontent\.com\/arduino\/docs-content\/([a-f0-9]{40})\/(content\/hardware\/[a-z0-9_-]+\/boards\/([a-z0-9_-]+)\/datasheet\/assets)\/ArduinoFeatureImage\.png$/.exec(asset);
+  if (!match || entry.channel !== 'product' || entry.brand !== 'Arduino' || entry.imageStatus !== 'real' ||
+      entry.coverMode !== 'runner' || head.url !== asset || response.url !== asset ||
+      mime(head) !== 'image/png' || mime(response) !== 'image/png' ||
+      !/Arduino/.test(entry.imageCredit) || !/CC BY-SA 4\.0\b/.test(entry.imageCredit) ||
+      !Array.isArray(entry.verifiedSources)) return false;
+  const [,ref,dir,board] = match;
+  const root = 'https://raw.githubusercontent.com/arduino/docs-content/' + ref;
+  if (entry.imageLicenseUrl !== root + '/LICENSE.md' ||
+      String(entry.model).toLowerCase().replace(/[-_ ]/g,'') !== board.replace(/[-_]/g,'') ||
+      !entry.verifiedSources.includes(root + '/' + dir.slice(0,-7) + '/en-datasheet.md') ||
+      !entry.verifiedSources.includes('https://docs.arduino.cc/hardware/' + board + '/')) return false;
+  let file = checkedBoardFiles.get(asset);
+  if (!file) {
+    // Use directory metadata only. Never accept a manifest URL from a draft.
+    const url = 'https://api.github.com/repos/arduino/docs-content/contents/' + dir + '?ref=' + ref;
+    const result = await request(url, 'json', { signal });
+    if (result.status !== 200 || result.url !== url || mime(result) !== 'application/json') return false;
+    const files = JSON.parse(result.bytes.toString('utf8'));
+    const rows = Array.isArray(files) && files.filter(f => f?.type === 'file' &&
+      f.path === dir + '/ArduinoFeatureImage.png' && f.download_url === asset);
+    if (!rows || rows.length !== 1) return false;
+    file = rows[0];
+  }
+  const bytes = response.bytes;
+  if (file.size !== bytes.length || !/^[a-f0-9]{40}$/.test(file.sha)) return false;
+  const blob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+  return blob === file.sha;
+}
+
 export async function prepareRunnerProductCover(entry, index, { request = requestPublic } = {}) {
   const issue = runnerProductCoverIssue(entry);
   if (!usesRunnerProductCover(entry) || issue || !idPattern.test(entry.id)) throw new Error(issue ?? '无效产品抓图任务');
@@ -124,11 +167,15 @@ export async function prepareRunnerProductCover(entry, index, { request = reques
   const destination = https(response.url);
   if (!destination || headDestination.href !== destination.href) throw new Error('图片 HEAD 与 GET 的最终地址不一致');
   const source = response.bytes;
-  const media = String(response.headers?.['content-type'] ?? '').split(';', 1)[0].trim().toLowerCase();
+  const media = mime(response);
   const d = dimensions(source);
-  if (!usableDimensions(d) || !['image/'+d.format,'application/octet-stream'].includes(media) ||
-      source.length < min || source.length > 12 * 1024 * 1024) {
-    throw new Error('图源实际响应不是合规静态照片（文件格式、大小、MIME 或尺寸不符）');
+  if (!usableDimensions(d) || source.length < min || source.length > 12 * 1024 * 1024) {
+    throw new Error('图源实际响应不是合规静态照片（' +
+      (d ? d.format+' '+d.width+'×'+d.height : '无法识别完整文件') + '，'+source.length+'B）');
+  }
+  if (!['image/'+d.format,'application/octet-stream'].includes(media) &&
+      !(d.format === 'jpeg' && media === 'image/png' && await verifiedBoardJpeg(entry, head, response, request, signal))) {
+    throw new Error('图源实际响应不是合规静态照片（MIME 与 '+d.format+' 不符，未能确认同版原图）');
   }
   const work = await mkdtemp(path.join(os.tmpdir(), 'aiva-product-cover-'));
   try {

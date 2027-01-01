@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cwd } from 'node:process';
+import { pathToFileURL } from 'node:url';
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -28,8 +29,6 @@ const card = id => {
     specs:Array.from({length:4},(_,i)=>({label:'Spec '+i,value:'Known'})) };
 };
 const exact = x => JSON.stringify(x,null,2)+'\n';
-const approved = (x, raw = exact(x)) => ({id:x.id,version:x.reviewVersion,approvedBy:'Fixture reviewer',
-  approvedAt:'2026-12-09T00:00:00+08:00',candidateSha256:createHash('sha256').update(raw).digest('hex')});
 const imageFixture = target => {
   try { execFileSync('magick',['-size','640x480','plasma:','-colorspace','sRGB',target]); }
   catch(e) {
@@ -67,17 +66,71 @@ test('public cover manifest must be explicitly real and credited; conversion rej
   await assert.rejects(prepareRunnerProductCover({...item,imageSourceUrl:'https://127.0.0.1/cover.png'},new Map()),/DNS 指向非公网地址/);
 });
 
-test('real merge job: approved bare draft downloads and stores WebP without editing archived JSON; failures remain isolated',async t=>{
+test('same-version Arduino docs JPEG is decoded and re-encoded only after exact file and credit checks', async t => {
+  const root=await mkdtemp(join(tmpdir(),'board-mime-'));t.after(()=>rm(root,{recursive:true,force:true}));
+  const fixture=join(root,'sample.jpg');
+  imageFixture(fixture);
+  const bytes=await readFile(fixture);
+  const sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  const ref='a'.repeat(40), dir='content/hardware/mega/boards/mega-2560/datasheet/assets';
+  const docs='https://raw.githubusercontent.com/arduino/docs-content/'+ref;
+  const asset=docs+'/'+dir+'/ArduinoFeatureImage.png';
+  const url='https://api.github.com/repos/arduino/docs-content/contents/'+dir+'?ref='+ref;
+  const item={...card('sample-cn'),brand:'Arduino',model:'Mega 2560',imageStatus:'real',coverMode:'runner',
+    imageCredit:'Arduino Documentation CC BY-SA 4.0',imageSourceUrl:asset,imageLicenseUrl:docs+'/LICENSE.md',
+    verifiedSources:['https://docs.arduino.cc/hardware/mega-2560/',docs+'/content/hardware/mega/boards/mega-2560/datasheet/en-datasheet.md']};
+  const file={type:'file',path:dir+'/ArduinoFeatureImage.png',size:bytes.length,sha,download_url:asset};
+  const mock=(change={},dest=asset,headers='image/png')=>async (requestUrl,kind)=>{
+    if (kind==='image') return {status:200,url:dest,bytes,headers:{'content-type':headers}};
+    assert.equal(kind,'json');
+    assert.equal(requestUrl,url);
+    return {status:200,url,headers:{'content-type':'application/json; charset=utf-8'},
+      bytes:Buffer.from(JSON.stringify([{...file,...change}]))};
+  };
+  assert.equal(dimensions(bytes).format,'jpeg');
+  const ok=await prepareRunnerProductCover(item,new Map(),{request:mock()});
+  assert.equal(dimensions(ok.bytes).format,'webp');
+  assert.equal(ok.imageSourceUrl,asset);
+  for(const request of [mock({sha:'0'.repeat(40)}),mock({size:0}),mock({type:'symlink'}),mock({path:'different'}),
+    mock({download_url:asset+'?x'}),mock({},asset+'?redirect'),mock({},asset,'text/html')]) {
+    await assert.rejects(prepareRunnerProductCover(item,new Map(),{request}), /MIME/);
+  }
+  for(const change of [{channel:'flash'},{brand:'Other'},{model:'Mega 2561'},{verifiedSources:[]},
+    {imageCredit:'Arduino'},{imageLicenseUrl:docs+'/README.md'},{imageSourceUrl:asset.replace(ref,'main')},
+    {imageSourceUrl:asset.replace('arduino/','lookalike/')}]) {
+    const edited={...item,...change};
+    await assert.rejects(prepareRunnerProductCover(edited,new Map(),{request:mock({},edited.imageSourceUrl)}),/MIME/);
+  }
+  // An unrelated image served under the previously checked manufacturer's path never matches.
+  const pinned=JSON.parse(JSON.stringify(item).replaceAll(ref,'35a348a5c24b00d6e41bd9d2e762e6a8b9302f38'));
+  await assert.rejects(prepareRunnerProductCover(pinned,new Map(),{request:mock({},pinned.imageSourceUrl)}),/MIME/);
+});
+
+test('real merge job: byte-matched current gate draft downloads and stores WebP without editing archived JSON; failures remain isolated',async t=>{
   const root=await mkdtemp(join(tmpdir(),'cover-merge-'));t.after(()=>rm(root,{recursive:true,force:true}));
   const put=async(p,v)=>{ const f=join(root,p);await mkdir(dirname(f),{recursive:true});await writeFile(f,v); };
-  const ok=card('ready-cn'), blocked=card('blocked-cn'), forbidden={...card('forbidden-cn'),image:null}, corrupted={...card('corrupted-cn'),image:''};
-  const compressed=card('compressed-cn');
-  const digestMismatch={...card('changed-cn'),price:{...originalPrice,value:9999}};
-  const refusedUpdate=card('changed-cn');
+  const day = new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+  const current = id => {
+    const c = card(id);
+    c.story.chapters.forEach(ch => { ch.body = '隔离样例核验设备的实际状态、亮度感知和反馈控制变化。'.repeat(8); });
+    return {...c, brand:'Fixture',model:'PT-35',brandCountry:'CN',brandOriginUrl:'https://manufacturer.com/about',
+      line:'国货自有',occurredAt:day,smartFeature:'通过环境光传感器判断亮度变化并自动调节照明',smartSourceUrl:c.sourceUrl,
+      chinaPrice:{value:originalPrice.value,currency:'CNY',checkedOn:day,sourceUrl:c.sourceUrl},
+      purchaseLinks:[{name:'官方商城',market:'中国大陆',url:c.sourceUrl}]};
+  };
+  const ok=current('ready-cn'), blocked=current('blocked-cn'), forbidden={...current('forbidden-cn'),image:null},
+    corrupted={...current('corrupted-cn'),image:''}, compressed=current('compressed-cn');
+  const digestMismatch={...current('changed-cn'),price:{...originalPrice,value:9999}};
+  const gate={dry:false,at:day+'T00:00:00+08:00',policyDay:day,items:[]};
   await put(runtime,JSON.stringify({cards:[],articles:[],classics:[]}));
-  await put('data/review/approvals.json',JSON.stringify([approved(ok),approved(forbidden),approved(corrupted),approved(compressed),approved(refusedUpdate)]));
-  for(const [n,item] of [forbidden,corrupted,blocked,digestMismatch,compressed,ok].entries())
-    await put('data/inbox/'+(n+1)+'.json',exact(item));
+  await put('data/review/approvals.json','[]');
+  for(const [n,item] of [forbidden,corrupted,blocked,digestMismatch,compressed,ok].entries()){
+    const file=(n+1)+'.json';
+    await put('data/inbox/'+file,exact(item));
+    if (item!==blocked) gate.items.push({file,PASS:true,
+      candidateSha256:createHash('sha256').update(exact(item===digestMismatch?current('changed-cn'):item)).digest('hex')});
+  }
+  await put('data/inbox/last-run.json',exact(gate));
   const fixture=join(root,'original.png');imageFixture(fixture);
   const httpTrace=join(root,'http-trace.log');
   // Stub only DNS and HTTP transport. The production downloader, merger, approval, conversion and writes are unchanged.
@@ -106,9 +159,11 @@ https.get = (url, opts, callback) => {
 };
 syncBuiltinESMExports();
 `);
-  const result=spawnSync(process.execPath,['--import',injected,join(repo,'scripts','merge-inbox.mjs')],{cwd:root,encoding:'utf8'});
+  const result=spawnSync(process.execPath,['--import',pathToFileURL(injected).href,join(repo,'scripts','merge-inbox.mjs')],
+    {cwd:root,encoding:'utf8',env:{...process.env,AIVA_RECORD_PRODUCT_GATE:'1',GITHUB_RUN_ID:'42'}});
   assert.equal(result.status,0,result.stderr);
   const [published]=JSON.parse(await readFile(join(root,runtime),'utf8')).cards;
+  assert.ok(published,result.stdout+' '+await readFile(join(root,'data/inbox/last-run.json'),'utf8'));
   assert.equal(published.id,ok.id,result.stdout);
   assert.equal(published.image,'/images/cards/ready-cn.webp');
   assert.equal(published.imageCredit,ok.imageCredit);
@@ -117,12 +172,15 @@ syncBuiltinESMExports();
   assert.equal(published.imageLicenseUrl,licenseUrl);
   assert.deepEqual(published.price,originalPrice);
   assert.deepEqual(await readdir(join(root,imageDir)),['ready-cn.webp']);
+  const proof=JSON.parse(await readFile(join(root,'data/review/product-gates/ready-cn.json'),'utf8'));
+  assert.equal(proof.candidateSha256,gate.items.at(-1).candidateSha256);
+  assert.equal(proof.provenance.runId,'42');
   const report=JSON.parse(await readFile(join(root,'data/inbox/last-run.json'),'utf8'));
   assert.deepEqual([report.accepted,report.rejected,report.pendingCovers],[1,2,3]);
   assert.ok(report.pendingCoverDetail.some(x=>x.id===forbidden.id && /403/.test(x.reason)));
   assert.ok(report.pendingCoverDetail.some(x=>x.id===corrupted.id && /合规静态照片/.test(x.reason)));
-  assert.ok(report.rejectedDetail.some(x=>x.id===blocked.id && /人工批准/.test(x.reason)));
-  assert.ok(report.rejectedDetail.some(x=>x.id===digestMismatch.id && /人工批准/.test(x.reason)));
+  assert.ok(report.rejectedDetail.some(x=>x.id===blocked.id && /同一原稿字节/.test(x.reason)));
+  assert.ok(report.rejectedDetail.some(x=>x.id===digestMismatch.id && /同一原稿字节/.test(x.reason)));
   assert.ok(report.pendingCoverDetail.some(x=>x.id===compressed.id && /编码限制/.test(x.reason)));
   const done=join(root,'data/inbox/done'), [month]=await readdir(done);
   assert.equal(await readFile(join(done,month,'6.json'),'utf8'),exact(ok));
