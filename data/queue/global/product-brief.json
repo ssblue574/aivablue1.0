@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2027-01-01",
   "counts": {
-    "raw": 347,
-    "groups": 308,
+    "raw": 348,
+    "groups": 309,
     "merged": 39,
-    "firstSeen": 7,
+    "firstSeen": 8,
     "reportToday": 0,
     "catalogueToday": 0,
     "samePage": 1,
@@ -15,25 +15,25 @@
     "verify": 11,
     "other": 10,
     "undated": 3,
-    "index": 117,
+    "index": 118,
     "older": 136,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 94,
     "issued": 8,
-    "pending": 62,
+    "pending": 54,
     "restricted": 2,
-    "pages": 32,
-    "readable": 29,
-    "nativePrice": 4,
+    "pages": 40,
+    "readable": 35,
+    "nativePrice": 5,
     "nativeCNY": 1,
-    "nativeImages": 15,
+    "nativeImages": 19,
     "imageChecked": 4,
     "imageHeaders": 4,
     "salesReview": 0,
-    "nativeFeatures": 15,
-    "nativeSpecs": 7,
+    "nativeFeatures": 16,
+    "nativeSpecs": 9,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 69
@@ -410,10 +410,10 @@
     {
       "day": "2027-01-01",
       "counts": {
-        "raw": 347,
-        "groups": 308,
+        "raw": 348,
+        "groups": 309,
         "merged": 39,
-        "firstSeen": 7,
+        "firstSeen": 8,
         "reportToday": 0,
         "catalogueToday": 0,
         "samePage": 1,
@@ -423,25 +423,25 @@
         "verify": 11,
         "other": 10,
         "undated": 3,
-        "index": 117,
+        "index": 118,
         "older": 136,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 94,
         "issued": 8,
-        "pending": 62,
+        "pending": 54,
         "restricted": 2,
-        "pages": 32,
-        "readable": 29,
-        "nativePrice": 4,
+        "pages": 40,
+        "readable": 35,
+        "nativePrice": 5,
         "nativeCNY": 1,
-        "nativeImages": 15,
+        "nativeImages": 19,
         "imageChecked": 4,
         "imageHeaders": 4,
         "salesReview": 0,
-        "nativeFeatures": 15,
-        "nativeSpecs": 7,
+        "nativeFeatures": 16,
+        "nativeSpecs": 9,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 69
@@ -1466,6 +1466,33 @@
       "headlineCNY": [],
       "eventHints": [
         "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "fd0121ca5d7c51cb3a43",
+      "model": null,
+      "firstSeen": "2027-01-01",
+      "links": [
+        {
+          "title": "元点机器人达成5000台消费级人形机器人量产交付 - 36Kr",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1IaVBoUFktQms5MXhzMUQ3S3Q3cUF2Y0s0Uk1JY0NqYW5PR3loeUZGNHdNNUUwQTN5S0xSNXQxdm9NNlNSdmZ3bkVmQzFWU0ZMc255RXFSbThuVzg?oc=5",
+          "source": "36氪",
+          "index": true,
+          "firstSeen": "2027-01-01",
+          "reportDate": "2026-12-29",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
       ],
       "releaseDate": null,
       "queue": "index",
@@ -5125,7 +5152,8 @@
           "index": false,
           "firstSeen": "2026-12-29",
           "reportDate": "2026-12-29",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-29"
         }
       ],
       "targets": [
@@ -5307,7 +5335,8 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
@@ -5395,14 +5424,15 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-27"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1176/1176366.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-28",
+      "latestReport": "2026-12-27",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -5424,14 +5454,15 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-29",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1176/1176546.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-29",
+      "latestReport": "2026-12-28",
       "headlineCNY": [],
       "eventHints": [
         "reference"
@@ -6196,7 +6227,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         },
         {
           "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
@@ -10208,6 +10240,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/049/001.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "MTT E300 装入人形机器人,摩尔线程推出具身智能全栈平台 MT LambdaX - IT之家",
+        "articleDate": "2026-12-29",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/2ddbcbc3-bc76-49da-beab-55db88c84c98.jpg"
+      }
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/",
       "day": "2027-01-01",
       "attempts": 1,
@@ -10276,6 +10321,19 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/048/332.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "新版家用清洁机器人性能测试国家标准发布:不光看“能不能扫”,还要看“扫得准不准、覆盖全不全” - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000014.000139291.html",
       "day": "2027-01-01",
       "attempts": 1,
@@ -10293,6 +10351,101 @@
         "features": [],
         "image": null
       }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176366.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人也要出道了!智元首发超拟人NORA:号称全球首个具身偶像--快科技--科技改变未来",
+        "articleDate": "2026-12-27",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176546.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "川崎重工CEO泼冷水!人形机器人量产价值被高估:样样都会可能样样不精--快科技--科技改变未来",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000127494.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000204.000087924.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.switch-science.com/products/11544",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "PONO PN32-60m 3D LiDAR — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "80°C",
+          "10Hz",
+          "20mm",
+          "30mm",
+          "30V",
+          "4.5W",
+          "63mm",
+          "60mm",
+          "55°C",
+          "4g",
+          "1KHz"
+        ],
+        "features": [],
+        "image": "https://www.switch-science.com/cdn/shop/files/802b8707-83a3-4949-b00d-96665c8eb3a1_1024x1024.png?v=1796622319",
+        "model": "PONO PN32-60m 3D LiDAR",
+        "sku": "11544",
+        "supplierSku": "PONO-PN32",
+        "availability": "in-stock",
+        "price": {
+          "value": 113960,
+          "currency": "JPY",
+          "basis": "日本店标价"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Asus launches an adorable AI plush robot that can detect your presence and talk to you - Gizmochina",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "143x136x140mm",
+          "2.4GHz",
+          "200mAh",
+          "48hours",
+          "25W",
+          "750Hz",
+          "680Hz"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
+      }
     }
   ],
   "worklist": [
@@ -10309,22 +10462,22 @@
     },
     {
       "hour": 12,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2027-01-01T00:38:25.668Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 13,
       "family": "智能收音",
       "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
       "checkedAt": "2026-12-31T18:50:36.528Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 13,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2026-12-31T16:57:59.628Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -10728,7 +10881,7 @@
       "family": "机器人",
       "title": "机器人也要出道了！智元首发超拟人NORA：号称全球首个具身偶像",
       "url": "https://news.mydrivers.com/1/1176/1176366.htm",
-      "reportDate": "2026-12-28",
+      "reportDate": "2026-12-27",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
