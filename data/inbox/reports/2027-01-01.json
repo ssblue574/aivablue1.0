@@ -33,8 +33,8 @@
       "reserveGap": 6,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 3,
+      "verifiedReserveGap": 7
     },
     "startup": {
       "label": "初创雷达",
@@ -84,8 +84,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -98,9 +98,7 @@
   "inventory": {
     "day": "2027-01-02",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-canon-f1-film-back-1971",
         "classic-chestnut-hill-leavitt-1894",
         "classic-franklin-spinning-bowls-1761",
@@ -112,12 +110,17 @@
         "classic-prague-unequal-hours-1410",
         "classic-tehachapi-overlap-1876",
         "intel-mataian-bridge-north-20261231",
-        "intel-sakarya-irm-mukavemet-20261231",
         "intel-vanki-wind-sixth-20261231",
         "intel-wpd-293-germany-20261231"
+      ],
+      "failed": [
+        "intel-sakarya-irm-mukavemet-20261231"
+      ],
+      "untested": [
+        "intel-sg-erp2-obu-20270101"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2027-01-01T00:38:26.066Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-chestnut-hill-leavitt-1894",
@@ -130,7 +133,7 @@
       "classic-prague-unequal-hours-1410",
       "classic-tehachapi-overlap-1876",
       "intel-mataian-bridge-north-20261231",
-      "intel-sakarya-irm-mukavemet-20261231",
+      "intel-sg-erp2-obu-20270101",
       "intel-vanki-wind-sixth-20261231",
       "intel-wpd-293-germany-20261231"
     ],
@@ -464,14 +467,35 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 3,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "TW": 1,
+          "IN": 1,
+          "SE": 1
+        },
+        "exposed": {
+          "TW": 1,
+          "IN": 1,
+          "SE": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "ntpc.co.in",
+            1
+          ],
+          [
+            "placera.se",
+            1
+          ],
+          [
+            "thbu4.thb.gov.tw",
+            1
+          ]
+        ]
       }
     },
     "startup": {
