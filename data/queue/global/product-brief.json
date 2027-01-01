@@ -2,10 +2,10 @@
   "schema": 1,
   "day": "2027-01-01",
   "counts": {
-    "raw": 353,
-    "groups": 314,
+    "raw": 356,
+    "groups": 317,
     "merged": 39,
-    "firstSeen": 13,
+    "firstSeen": 16,
     "reportToday": 1,
     "catalogueToday": 0,
     "samePage": 5,
@@ -15,25 +15,25 @@
     "verify": 11,
     "other": 11,
     "undated": 3,
-    "index": 122,
+    "index": 125,
     "older": 136,
     "hold": 29,
     "covered": 2,
     "priceConflicts": 0,
     "targets": 94,
     "issued": 8,
-    "pending": 22,
+    "pending": 14,
     "restricted": 2,
-    "pages": 72,
-    "readable": 57,
+    "pages": 80,
+    "readable": 63,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 35,
+    "nativeImages": 40,
     "imageChecked": 8,
     "imageHeaders": 8,
     "salesReview": 0,
-    "nativeFeatures": 26,
-    "nativeSpecs": 21,
+    "nativeFeatures": 29,
+    "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -410,10 +410,10 @@
     {
       "day": "2027-01-01",
       "counts": {
-        "raw": 353,
-        "groups": 314,
+        "raw": 356,
+        "groups": 317,
         "merged": 39,
-        "firstSeen": 13,
+        "firstSeen": 16,
         "reportToday": 1,
         "catalogueToday": 0,
         "samePage": 5,
@@ -423,25 +423,25 @@
         "verify": 11,
         "other": 11,
         "undated": 3,
-        "index": 122,
+        "index": 125,
         "older": 136,
         "hold": 29,
         "covered": 2,
         "priceConflicts": 0,
         "targets": 94,
         "issued": 8,
-        "pending": 22,
+        "pending": 14,
         "restricted": 2,
-        "pages": 72,
-        "readable": 57,
+        "pages": 80,
+        "readable": 63,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 35,
+        "nativeImages": 40,
         "imageChecked": 8,
         "imageHeaders": 8,
         "salesReview": 0,
-        "nativeFeatures": 26,
-        "nativeSpecs": 21,
+        "nativeFeatures": 29,
+        "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -456,13 +456,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 5,
+        "admitted": 6,
         "visible": 0,
         "waiting": 0,
-        "gap": 5,
+        "gap": 4,
         "balanceGap": {
           "china": 3,
-          "overseas": 2
+          "overseas": 1
         }
       }
     }
@@ -1365,6 +1365,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "0f5f2aee27c8761e1797",
+      "model": null,
+      "firstSeen": "2027-01-01",
+      "links": [
+        {
+          "title": "テスラ、人型ロボット第3世代公開 自律作業能力を強化 - Chosunbiz",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPUUQyNDZUWElCOGRabGF3RWZ1c3hVRXB2WDVyMDhDenExODZaS0VmZkRwX1VPMVhERTBZcUc0MzlDNVNfNlZlODBwSlNBeHlXYVd3TzVtbHdJVjU4YmlEN3dueHNlR212cEtUdmxnQ0ZOcDRPNnRteE1sVXl5dTN1UGNn0gGWAUFVX3lxTE5RUkJCTVhYdl9rZVFlMTJmci1nY1lza1BTaVJQc2Y0RXBUOHFaUEdWTkdyMFEwemRYaTRyRThoU1hHSE9TR1pOMzlHRDg5WGpGeFNGZ1NTcFNDVUt2VEdRWnlFcVdVTm5ablZ1aXU0YXplOXJJWnNOblVTN21MdUFHajNIT1RwNnpWV3lDTml4UGlQOWhwQQ?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2027-01-01",
+          "reportDate": "2027-01-01",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "1a6ee996305671bc2cfc",
       "model": null,
       "firstSeen": "2027-01-01",
@@ -1446,6 +1473,33 @@
       "unverifiedPrices": []
     },
     {
+      "id": "47fb1bd4bffdd2495424",
+      "model": null,
+      "firstSeen": "2027-01-01",
+      "links": [
+        {
+          "title": "シャオミ、新ロボットAI「Xiaomi-Robotics-2」を発表―未知の環境での作業成功率は54.2% - 財経新聞",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1QUm95QXdvQTF6WW5FT2R6VWVMWmJaQ0wtYm1ra2h4Ulo2ZnVZZ1J6OGZGOHhrbHRGSHNJUG56QjdRLVpsd2lObUNFbEQyc2dfRHJQMGpXeXlXbUNZejBqdHNhZ9IBaEFVX3lxTE9kMVNXTG5RTFZCXzNZUzIzS25nU0N0VUFTUGVMcTlMbHJHeDlMakdxVlBhN3VJZUx2ZUhlUks4aUF3d1J5YkpWTzY2dFI1UUk1Tm1abjFCVWl3OGoxUWlGSTZkRlJIdzVE?oc=5",
+          "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2027-01-01",
+          "reportDate": "2027-01-01",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
       "id": "4a4ed242dc95d763ef36",
       "model": null,
       "firstSeen": "2027-01-01",
@@ -1481,6 +1535,33 @@
           "title": "WeaveWAM、公開データを組み合わせたロボットモデルを発表 - remio",
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONjl3VVUxdFlMdGJ5aGF6Y0JwNEFLaElzZm1qWEhPLXpkYnpWb1lrZWlZckFvUV9URDRUQXBFY1dFSVlMb05wLXlaU0NWalFLek5DSDJjdXlDYjdLZi14eTZ6M3NDVWhXckJxNnozdWgxYWkzV2t3a3hueWhzWUZXZGU3QkFiWlc5OWc?oc=5",
           "source": "日本技术发布活动",
+          "index": true,
+          "firstSeen": "2027-01-01",
+          "reportDate": "2027-01-01",
+          "event": "announcement"
+        }
+      ],
+      "targets": [],
+      "indexOnly": true,
+      "latestReport": null,
+      "headlineCNY": [],
+      "eventHints": [
+        "announcement"
+      ],
+      "releaseDate": null,
+      "queue": "index",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "6d5ad5e107042aeac97f",
+      "model": null,
+      "firstSeen": "2027-01-01",
+      "links": [
+        {
+          "title": "遠隔操作なしでサッカーをするロボット…テスラ、テスラボット（オプティマス）第3世代を公開 - 매일경제",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE00NlRLdFRUQTlBRXltV3J2VUZCbkdvU0tXTnAxNDIyWXg4S3J6LV9YbmluZWFHWjEzMWhnRzIxeHVGUEwzN1EyWUJPMGZ0TElHSV9N?oc=5",
+          "source": "日本厂商公开演示记录",
           "index": true,
           "firstSeen": "2027-01-01",
           "reportDate": "2027-01-01",
@@ -6411,7 +6492,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
@@ -6505,7 +6587,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
@@ -8725,6 +8808,19 @@
               "variant": "左手"
             }
           ]
+        },
+        {
+          "url": "https://www.switch-science.com/products/10976",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "右手"
+            }
+          ]
         }
       ],
       "unverifiedPrices": []
@@ -8798,7 +8894,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         },
         {
           "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
@@ -8824,7 +8921,23 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-15"
+          },
+          "prices": [
+            {
+              "value": 179,
+              "currency": "CNY",
+              "basis": "定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8839,7 +8952,8 @@
           "index": false,
           "firstSeen": "2026-12-14",
           "reportDate": "2026-12-14",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-14"
         }
       ],
       "targets": [
@@ -8853,7 +8967,20 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 699,
+              "currency": "CNY",
+              "basis": "媒体报道大陆标价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8868,7 +8995,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-11"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -8891,7 +9019,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "articleDate": "2026-12-11",
+          "event": {
+            "type": "厂商展示升级款",
+            "on": "2026-12-10"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -10845,10 +10983,41 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/046/462.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "宇树 G1-D 双臂人形机器人在汽配产线落地,承担多个工件上料与下料作业 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/b0606611-b92c-4442-b237-7626acc716ca.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
       "day": "2027-01-01",
       "attempts": 1,
       "status": "unexpected-page"
+    },
+    {
+      "url": "https://www.ithome.com/1/046/094.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "加速进化 BOOSTER 1 人形机器人亮相:身高 95cm,全身 23 个自由度 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "95cm",
+          "15kg"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/0f5b603d-97c2-4f81-bb9c-be29364ee38e.jpg"
+      }
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
@@ -11036,6 +11205,12 @@
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
     },
     {
       "url": "https://news.mydrivers.com/1/1173/1173752.htm",
@@ -11474,6 +11649,132 @@
           }
         ]
       }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10976",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
+        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
+        "sku": "10976",
+        "supplierSku": "SEEED-100063642",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "右手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "7.9mm",
+          "24GHz",
+          "10分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 179,
+            "currency": "CNY",
+            "basis": "定价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-15"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Baseus launches 200W 6-in-1 desktop charging station with built-in cooling fan and smart display - Gizmochina",
+        "articleDate": "2026-12-14",
+        "specs": [
+          "200W",
+          "245W",
+          "120.8x76.5x66mm",
+          "80cm",
+          "120cm",
+          "140W",
+          "65W",
+          "22.5W",
+          "195W",
+          "90W",
+          "72hours",
+          "12°C"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/baseus-energeek-pro-gd31-200w-charging-station.png",
+        "reportedPrices": [
+          {
+            "value": 699,
+            "currency": "CNY",
+            "basis": "媒体报道大陆标价"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+        "articleDate": "2026-12-11",
+        "features": [
+          "地形感知",
+          "仿生操作"
+        ],
+        "specs": [],
+        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
+        "eventHint": {
+          "type": "厂商展示升级款",
+          "on": "2026-12-10"
+        }
+      }
     }
   ],
   "worklist": [
@@ -11495,7 +11796,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
       "listedCNY": 1199,
       "stock": true,
-      "checkedAt": "2027-01-01T02:08:29.693Z",
+      "checkedAt": "2027-01-01T10:08:40.221Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
