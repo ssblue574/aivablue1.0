@@ -1,15 +1,8 @@
 {
-  "at": "2027-01-01T19:15:12.730+08:00",
-  "accepted": 1,
-  "cards": 1,
-  "articles": 0,
+  "at": "2027-01-01T19:17:44.760+08:00",
+  "accepted": 0,
   "rejected": 3,
   "skipped": 0,
-  "acceptedIds": [
-    "waveshare-esp32-s3-touch-lcd-35-30733-cn"
-  ],
-  "storyPatches": 0,
-  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -27,12 +20,17 @@
       "reason": "经典新建取图失败：图片源 HTTP 403"
     }
   ],
-  "pendingCovers": 1,
+  "pendingCovers": 2,
   "pendingCoverDetail": [
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
       "reason": "原图读取超时，保留原稿，2027-01-01T11:25:02.945Z 后重试"
+    },
+    {
+      "file": "2027-01-01-waveshare-esp32-s3-touch-lcd-5-28117-cn.json",
+      "id": "waveshare-esp32-s3-touch-lcd-5-28117-cn",
+      "reason": "合并运行器抓图失败：图源实际响应不是合规静态照片（MIME 与 jpeg 不符，未能确认同版原图）"
     }
   ],
   "pendingSourceDetail": [
@@ -71,10 +69,5 @@
       "retryAt": 1798803484796,
       "reason": "intel-seatrium-amigo-process-barges-20261229 A 来源只有 1 条可读（需 2 条）；不合格：https://investors.seatrium.com/news.html/id/2640181 → http-error（未返回 HTTP 200）；https://www.reuters.com/markets/asia/singapores-seatrium-bags-over-23-billion-contract-mexico-lng-project-2026-12-29/ → http-error（未返回 HTTP 200）；https://www.offshore-energy.biz/2026/12/29/seatrium-awarded-dollar231-billion-epcic-contract-for-mexican-lng-project → blocked（来源访问受限）"
     }
-  ],
-  "totals": {
-    "cards": 454,
-    "articles": 689,
-    "classics": 378
-  }
+  ]
 }
