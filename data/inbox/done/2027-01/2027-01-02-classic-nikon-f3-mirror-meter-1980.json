@@ -1,0 +1,94 @@
+{
+  "id": "classic-nikon-f3-mirror-meter-1980",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "尼康F3的反光镜上，为什么要留五万个小孔？",
+  "gist": "摄影师换上腰平取景器也想照常测光。尼康把测光元件搬进机身，再从反光镜上借出一小部分光。",
+  "source": "尼康影像档案、Casual Photophile、35mmc",
+  "sourceUrl": "https://imaging.nikon.com/imaging/information/chronicle/history-f3/",
+  "verifiedSources": [
+    "https://imaging.nikon.com/imaging/information/chronicle/history-f3/",
+    "https://imaging.nikon.com/imaging/information/chronicle/rhnc03f3-e/",
+    "https://casualphotophile.com/2016/04/10/nikon-f3-camera-review/",
+    "https://www.35mmc.com/27/07/2026/nikon-f3-review-a-love-story-with-a-red-flag/"
+  ],
+  "occurredAt": "1980",
+  "category": "胶片相机",
+  "risk": "测光需要分走一部分光线，早期方案容易使取景画面变暗或局部出现阴影。",
+  "gap": "采用1980年3月上市的年份。针孔指镀膜留空区域。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Nikon_F3.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Nikon_F3.jpg",
+  "imageCredit": "Photopath 摄，Nikon F3 配 Nikkor 50mm f/1.8，Flickr 经 Wikimedia Commons，CC BY-SA 2.0，封面转码沿用同一许可。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nikon_F3.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "日本尼康 · F3 单镜头反光相机",
+    "opening": "想贴近地面拍一朵花，摄影师可以把相机放低，从上往下看取景屏。可要是拆掉相机顶部那块凸起的取景器，连测光表也跟着被拿走了怎么办？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "换个角度看，测光就断了",
+        "body": "在尼康早期的专业单反系统里，通过镜头测量光线的部件装在特定的取景器中。摄影师换上没装测光表的腰平取景器或运动取景器，就失去了这项功能。1980年3月推出的F3改用机身测光。即使把相机上面的取景器整个摘下来，感光元件也留在原位。",
+        "facts": [
+          {
+            "label": "上市时间",
+            "value": "1980年3月"
+          },
+          {
+            "label": "测光元件位置",
+            "value": "机身内"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "小孔只开在镀膜上",
+        "body": "取景时，镜头后面的反光镜要把光送到上面的对焦屏。如果直接截走一束光，眼前的画面就可能发暗，甚至多出一片阴影。尼康在镜面中央分散留下约五万个椭圆形小点，每个约二十微米乘三十微米。这些地方没有镀上反射膜，光能穿过去，玻璃本身仍然完整。",
+        "facts": [
+          {
+            "label": "透光点数量",
+            "value": "约五万个"
+          },
+          {
+            "label": "单点尺寸",
+            "value": "约20×30微米"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "镜子背面还有一面镜子",
+        "body": "透过这些小点，光线先遇到主反光镜背后的一面小反光镜，转向反光镜箱底部，再由聚光镜送到测光元件。工程师调整小点的分布，就能改变画面各部分在读数里占的分量。F3把约八成权重留给中央，背景里的亮窗和中央的人脸对读数的影响就有了区别。",
+        "facts": [
+          {
+            "label": "测光方式",
+            "value": "中央重点测光"
+          },
+          {
+            "label": "中央权重",
+            "value": "约80%"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "按下快门以后，换一条光路",
+        "body": "拍照时主镜抬起，原先穿过小孔的光路随之改变。配上专用的SB-12闪光灯，机身底部的同一枚元件还能读取胶片表面反射的闪光，控制曝光。今天给旧F3选配件，这种布局仍有实际好处。摄影师换上高眼点取景器方便戴眼镜构图，无须为了更换取景器另调曝光补偿。",
+        "facts": [
+          {
+            "label": "专用闪光灯",
+            "value": "SB-12"
+          },
+          {
+            "label": "高眼点取景器",
+            "value": "DE-3"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,1961 @@
 {
   "cards": [
     {
+      "id": "arduino-portenta-h7-abx00042-eu",
+      "name": "Arduino Portenta H7 双核开发板（ABX00042）",
+      "gist": "一套公开的课程项目把四类动作的识别模型放进 Arduino Portenta H7。配上六轴传感器就能在板上计算，结果可以看指示灯，也可以传给手机。训练和测试数据仅来自三人。",
+      "source": "Arduino、everkjian6-cyber 发布的 USI 物联网边缘计算课程项目",
+      "sourceUrl": "https://store.arduino.cc/products/portenta-h7",
+      "occurredAt": "2026-12-12",
+      "priceSourceUrl": "https://store.arduino.cc/products/portenta-h7",
+      "brand": "Arduino",
+      "brandCountry": "IT",
+      "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+      "model": "Portenta H7",
+      "features": [
+        "外接 BMI160 同时采集三轴加速度与三轴角速度，板端分类四种动作",
+        "每秒更新一次预测，利用近期结果抑制偶发的标签跳动",
+        "通过板载彩色指示灯或外接 OLED 查看状态，也可用低功耗蓝牙发送动作标签"
+      ],
+      "image": "/images/cards/arduino-portenta-h7-abx00042-eu.webp",
+      "market": "欧盟",
+      "price": {
+        "value": 120.8,
+        "currency": "EUR",
+        "type": "Arduino 欧洲官方商城单板含税在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能穿戴 · 动作识别开发板",
+      "state": "在售",
+      "risk": "腕带需要自配传感器和电源，佩戴角度会影响分类。课程原型没有验证儿童日常场景中的可靠性，不能替代看护。",
+      "gap": "团队只采集了三人的数据，未提供不同佩戴姿势、复杂日常活动及长期续航的独立测试。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/pro/boards/portenta-h7/datasheet/assets/portentaH7.jpg",
+      "imageCredit": "© Arduino，Arduino Documentation，Portenta H7 数据手册 ABX00042 对应原图 portentaH7.jpg，按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+      "story": {
+        "brandLine": "Arduino · 腕带动作识别",
+        "opening": "坐在椅子上抬起手腕，和站着把手垂在身侧，传感器读到的差异有多大？这套腕带项目把判断过程和训练数据一并公开，适合拿来做一次能亲手验证的实验。",
+        "chapters": [
+          {
+            "kicker": "01｜观察",
+            "title": "先看板上的灯怎么变",
+            "body": "社区作者 everkjian6-cyber 在北京时间 12 月 12 日公开了课程小组的腕带程序。把六轴传感器固定在手腕上，接到 Portenta H7 后，坐下时可以看到蓝灯，站立对应绿灯，走路和跑步则分别用黄色和红色表示。程序在开发板上完成分类，手机不用一直连着。想保留文字提示，可以接一块小型 OLED 屏。如果打算自己写个记录工具，也能通过低功耗蓝牙按秒接收当前动作的英文标签。",
+            "facts": [
+              {
+                "label": "状态数量",
+                "value": "坐、站、走、跑四类"
+              },
+              {
+                "label": "本地提示",
+                "value": "板载彩色指示灯和外接屏幕"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜计算",
+            "title": "为什么手腕动一下，标签未必跟着变",
+            "body": "外接的 BMI160 每秒采集二十组加速度和角速度。程序一次取最近四秒的八十组读数，每过一秒再算一次。腕部朝向会影响各轴的平均加速度，摆臂幅度和节奏则会改变读数的波动。程序把这些信息整理成十三个特征，交给带十六个隐藏单元的小型神经网络。固件还保留了最近的判断结果，如果前两次判断相同，第三次突然出现不同标签，显示端会暂时沿用前面的结果。",
+            "facts": [
+              {
+                "label": "采样窗口",
+                "value": "4 秒，共 80 组数据"
+              },
+              {
+                "label": "模型输入",
+                "value": "13 个特征"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜误差",
+            "title": "换只手佩戴，先重新做一次对照",
+            "body": "团队在两次采集里记录了三个人的动作，一共有十八段，每段约两分钟。训练时相邻的四秒片段会共用部分数据，作者因此按整段记录划分测试集。只拿两个人的数据训练、留第三个人做测试时，团队报告的准确率为 97.4%。这个数字只说明该次实验的表现。作者指出，坐和站主要靠手臂朝向区分。自己复现时，可以先保持手腕方向不变，再改变佩戴角度重复一轮，看看哪些姿势最容易被混淆。",
+            "facts": [
+              {
+                "label": "采集规模",
+                "value": "3 人，共 18 段记录"
+              },
+              {
+                "label": "主要限制",
+                "value": "采集时腕部位置和方向固定"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜购置",
+            "title": "899 元只包括开发板",
+            "body": "DFRobot 创客商城货号 DFR0724 对应带无线模块的 Portenta H7 单板，核价时为 899 元。Arduino 欧洲商城同款 ABX00042 含税价为 120.80 欧元，美国商城标价 114 美元。复现完整项目还要另备六轴传感器、显示屏和光学传感器，团队用 USB 或移动电源供电，试过的纽扣电池供电不足。安装时在 Arduino IDE 里选择这块板的 M7 核心，并按说明装好蓝牙和显示等依赖库。单板售后向购买渠道确认，腕带的组装与模型调试要自行完成。",
+            "facts": [
+              {
+                "label": "大陆渠道",
+                "value": "DFR0724 单板"
+              },
+              {
+                "label": "开发环境",
+                "value": "Arduino IDE，选择 M7 核心"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "原厂货号",
+          "value": "ABX00042"
+        },
+        {
+          "label": "大陆渠道货号",
+          "value": "DFR0724"
+        },
+        {
+          "label": "主控",
+          "value": "STM32H747XI"
+        },
+        {
+          "label": "双核主频",
+          "value": "Cortex-M7 480 MHz、Cortex-M4 240 MHz"
+        },
+        {
+          "label": "内存",
+          "value": "8 MB SDRAM"
+        },
+        {
+          "label": "闪存",
+          "value": "16 MB NOR Flash"
+        },
+        {
+          "label": "无线",
+          "value": "Murata 1DX，Wi-Fi 与蓝牙"
+        },
+        {
+          "label": "逻辑电压",
+          "value": "3.3 V"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "六轴传感器采集手腕加速度和角速度，板端神经网络从四秒数据中提取动作特征并分类，用不同颜色提示坐、站、走、跑，离开手机仍能查看结果。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/README.md",
+      "chinaPrice": {
+        "value": 899,
+        "currency": "CNY",
+        "checkedOn": "2027-01-01",
+        "sourceUrl": "https://www.dfrobot.com.cn/goods-3003.html"
+      },
+      "purchaseLinks": [
+        {
+          "name": "DFRobot 创客商城 · DFR0724 单板现货",
+          "market": "中国大陆",
+          "url": "https://www.dfrobot.com.cn/goods-3003.html"
+        },
+        {
+          "name": "Arduino 欧洲官方商城 · ABX00042 可下单",
+          "market": "欧盟",
+          "url": "https://store.arduino.cc/products/portenta-h7"
+        },
+        {
+          "name": "Arduino 美国官方商城 · ABX00042 可下单",
+          "market": "美国",
+          "url": "https://store-usa.arduino.cc/products/portenta-h7"
+        }
+      ],
+      "verifiedSources": [
+        "https://store.arduino.cc/products/portenta-h7",
+        "https://www.dfrobot.com.cn/goods-3003.html",
+        "https://docs.arduino.cc/hardware/portenta-h7/",
+        "https://github.com/everkjian6-cyber/child-monitor-wearable/commit/bf43471a745c24b3e5ac6ced439a05b2cba62366",
+        "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/README.md",
+        "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/pro/boards/portenta-h7/datasheet/datasheet.md",
+        "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+        "https://store-usa.arduino.cc/products/portenta-h7",
+        "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/firmware/child_monitor/child_monitor.ino",
+        "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/firmware/child_monitor/model_inference.h",
+        "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/firmware/child_monitor/model_data.h"
+      ],
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-canon-f1-film-back-1971",
+      "name": "佳能 F-1 换上长片后背，一次能拍完十米胶片",
+      "gist": "固定好机位，人在远处按快门。拍完一卷又得跑回去开后盖，怎么办？佳能给初代F-1准备了能装两只片盒的后背。",
+      "source": "佳能相机博物馆、马来西亚摄影器材档案 MIR、Canon Classics",
+      "sourceUrl": "https://global.canon/en/c-museum/product/film78.html",
+      "occurredAt": "1971",
+      "image": "/images/cards/classic-canon-f1-film-back-1971.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "摄影器材",
+      "state": null,
+      "risk": "长片后背要搭配马达和专用片盒，装片也需专门工具。",
+      "gap": "以初代机身上市年份为准，封面展示装有眼平取景器的初代机身，未装长片后背。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Canon_F-1_%2813746363604%29.jpg",
+      "imageCredit": "s58y 摄，Canon F-1 (13746363604)，Wikimedia Commons，CC BY 2.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Canon_F-1_%2813746363604%29.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本 · 佳能 F-1",
+        "opening": "把相机架在够不着的地方，接上遥控装置，快门就可以隔空按下去。可在胶片时代，第一张拍完之后，还有件事得有人替你做。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "手指还得拨一下",
+            "body": "1971年3月上市的初代佳能F-1，是一台使用三十五毫米胶片的单反相机。按下快门，下一格胶片还在暗盒里。用标准机身拍摄，拇指得把机顶的过片扳手拨过一百八十度，也可以分几次拨完。拍摄者一旦离开机位，光有遥控快门就不够了。",
+            "facts": [
+              {
+                "label": "机身上市",
+                "value": "1971年3月"
+              },
+              {
+                "label": "过片行程",
+                "value": "180度"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把机背换成两个片仓",
+            "body": "要在无人照看的时候连续拍上许多张，佳能给这套系统配了可替换的长片后背。背后左右各装一只专用片盒，一边把还没曝光的胶片送出来，另一边把拍好的胶片收进去。中间那一段照旧从快门后方经过。十米长的胶片装进去，一次能拍二百五十张。",
+            "facts": [
+              {
+                "label": "胶片长度",
+                "value": "10米"
+              },
+              {
+                "label": "容量",
+                "value": "250张"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两台马达得走在一起",
+            "body": "过片和收片是两件事。机身配套的马达负责向前输送胶片，后背里的微型电机同步把它卷起来。后背和马达装置用三芯接头连接，整段拍完会自动停机。省下的是拍摄途中反复换卷的时间，开拍前却要先用专用装片器把长胶片装进片盒。",
+            "facts": [
+              {
+                "label": "收片动力",
+                "value": "后背内置微型电机"
+              },
+              {
+                "label": "连接",
+                "value": "三芯接头"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "换一处附件，改变一项工作",
+            "body": "这台机器连取景器都可以换。把标准的眼平五棱镜取景器换成伺服自动曝光取景器，摄影师就能选定快门速度，让相机控制光圈。今天设置远程机位，仍得分开考虑谁来触发、谁管曝光、能存多少张。初代F-1把这些决定摆在了机身的不同接口上。",
+            "facts": [
+              {
+                "label": "标准取景器",
+                "value": "眼平五棱镜"
+              },
+              {
+                "label": "选配自动曝光",
+                "value": "快门优先"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-cape-henry-daymark-1881",
+      "name": "亨利角新灯塔亮了，百米外的老塔为什么还要留着？",
+      "gist": "旧塔不再负责夜间发光，白天却仍能给船员一个固定的测量参照。两座塔之间的距离，让人看见航标的两种用法。",
+      "source": "美国国家公园管理局、弗吉尼亚历史保护协会、McPherson Design Group",
+      "sourceUrl": "https://www.nps.gov/came/cape-henry-lighthouses.htm",
+      "occurredAt": "1881",
+      "image": "/images/cards/classic-cape-henry-daymark-1881.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航海设施",
+      "state": null,
+      "risk": "对塔身稳定性的担忧促成另建新塔，现代勘察发现的裂缝原因不能直接倒推到十九世纪。",
+      "gap": "以第二座灯塔建成年份记录，封面为1792年竣工的老塔。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Cape_Henry_Lighthouse_Old_%28244865851%29.jpeg",
+      "imageCredit": "Randy Everette 摄，Cape Henry Lighthouse Old，2018年，500px 经 Wikimedia Commons，CC BY-SA 3.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Cape_Henry_Lighthouse_Old_%28244865851%29.jpeg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国弗吉尼亚海滩 · 亨利角灯塔",
+        "opening": "船从大西洋驶向切萨皮克湾，岸上有两座相距不过一百多米的灯塔。夜里靠灯光辨认入口，到了白天，连那座早就不亮的石塔也能帮上忙。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先给海湾入口立一个记号",
+            "body": "1792年10月，小约翰·麦库姆承建的亨利角灯塔落成。工人用阿奎亚砂岩把塔身砌起来，工程花费一万七千七百美元。这座塔守在通往切萨皮克湾的航路旁。美国内战期间它一度受损，为了让船只继续得到入湾指引，北方军队又把它修了起来。",
+            "facts": [
+              {
+                "label": "老塔竣工",
+                "value": "1792年10月"
+              },
+              {
+                "label": "塔身石料",
+                "value": "阿奎亚砂岩"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把新的灯装到另一座塔上",
+            "body": "到了十九世纪后期，老塔的稳定性让人担忧。1881年，第二座灯塔在距离石塔约三百五十英尺的地方建成，换算下来约一百零七米。站在岸上分辨两座塔很容易，旧塔露着砂岩本色，新塔外墙则涂成醒目的黑白两色。夜间引航的任务从此有了新的承担者。",
+            "facts": [
+              {
+                "label": "新塔建成",
+                "value": "1881年"
+              },
+              {
+                "label": "两塔间距",
+                "value": "约107米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "熄灯之后，留下的是一个方位",
+            "body": "白天看得清海岸时，船员可以把老塔当作三角定位的参照。只知道老塔在哪个方向，船的位置还可能落在同一条方位线上的许多地方。再看向另一处位置已知的岸标，从海图上分别画出对应的方位线，两线相交处就给出了船位的估计。老塔在这一步提供的是一个能反复认出的固定点。",
+            "facts": [
+              {
+                "label": "旧塔保留用途",
+                "value": "日间航标"
+              },
+              {
+                "label": "观测量",
+                "value": "岸标相对船的方向"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "今天还要量塔自己动没动",
+            "body": "旧塔在1930年交由弗吉尼亚历史保护协会照管。后来参与维修的工程团队发现，埋在结构里的金属件锈蚀会引起竖向裂缝，于是安装了裂缝监测装置。2015年，他们又到现场检查塔顶和砖石塔身之间有没有相对位移。近旁的黑白灯塔如今已自动运行，仍由美国海岸警卫队维护。",
+            "facts": [
+              {
+                "label": "塔顶专项勘察",
+                "value": "2015年"
+              },
+              {
+                "label": "新塔运行方式",
+                "value": "自动运行"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-chestnut-hill-leavitt-1894",
+      "name": "波士顿栗树山泵站的三号机，为什么从主力退到备用席？",
+      "gist": "为了给高处送水，工程师想办法让水泵跑得更快。决定哪台机器长期当班的，还有它多久得停下来检修一次。",
+      "source": "美国机械工程师学会、波士顿大都会水务博物馆",
+      "sourceUrl": "https://www.asme.org/about-asme/engineering-history/landmarks/2-leavitt-riedler-pumping-engine",
+      "occurredAt": "1894",
+      "image": "/images/cards/classic-chestnut-hill-leavitt-1894.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "供水工程",
+      "state": null,
+      "risk": "特殊结构需要频繁维护，后来转为辅助泵。",
+      "gap": "按三号机组安装年份记载。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Leavitt-Riedler_Pumping_Engine.JPG",
+      "imageCredit": "Marcbela 摄，Leavitt-Riedler Pumping Engine，Wikimedia Commons，CC0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Leavitt-Riedler_Pumping_Engine.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国波士顿 · 栗树山泵站",
+        "opening": "住在坡上的人拧开龙头，水得先爬上坡。波士顿曾把这件事交给一台连汽缸外壁都要用蒸汽保温的大机器。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "水库旁为什么还要建泵站",
+            "body": "水能顺坡往下流，送到高处却得另找动力。波士顿在布赖顿的栗树山水库南侧建了高区供水泵站。1887年开站时，站里已经装了两台霍利－加斯基尔抽水机，每台一天能抽八百万美制加仑。七年后，工程师利维特设计的三号机进了站，接过主力供水的任务。",
+            "facts": [
+              {
+                "label": "泵站启用",
+                "value": "1887年"
+              },
+              {
+                "label": "三号机安装",
+                "value": "1894年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "让一股蒸汽接连做三次功",
+            "body": "三号机用三级膨胀的蒸汽机带动水泵。蒸汽在一个汽缸里膨胀做功，压力和温度随之下降，接下来还得推动下一级活塞。利维特在汽缸之间装了管式再热器，又给各缸的缸盖和缸筒套上蒸汽夹套。锅炉送来的高压蒸汽分出一路，给这些部件供热。",
+            "facts": [
+              {
+                "label": "动力形式",
+                "value": "三级膨胀"
+              },
+              {
+                "label": "级间加热",
+                "value": "管式再热器"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "抽得越快，阀门越要跟得上",
+            "body": "把视线从汽缸移到水泵，会发现两套各有分工的阀门。蒸汽机的每个汽缸装有四个格栅阀，各靠自己的凸轮控制开合。水泵那一端，活塞往复得越快，留给进出水阀动作的时间就越短。利维特采用了奥地利教授里德勒设计的泵阀机构，让水泵能以更高的速度运转。",
+            "facts": [
+              {
+                "label": "汽缸配汽",
+                "value": "每缸四个格栅阀"
+              },
+              {
+                "label": "泵阀设计来源",
+                "value": "里德勒教授"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "值班表给出的答案",
+            "body": "三号机运转时效率不错，特殊的设计却需要频繁检修。更可靠的阿利斯机组装好后，三号机改做辅助泵，到1928年退役。今天在大都会水务博物馆的大厅里，还能把它和阿利斯、沃辛顿两台原机放在一起看。给城市选泵，除了算开机一天能送多少水，还得算检修那天谁能接班。",
+            "facts": [
+              {
+                "label": "停用年份",
+                "value": "1928年"
+              },
+              {
+                "label": "馆内保存",
+                "value": "三台原装蒸汽抽水机"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-franklin-spinning-bowls-1761",
+      "name": "富兰克林的玻璃琴，为什么不用往杯里加水了？",
+      "gist": "大小不同的玻璃碗套在同一根轴上，脚负责旋转，手指只管在碗沿选音。",
+      "source": "富兰克林研究所、美国独立厅协会、威廉斯堡殖民地基金会",
+      "sourceUrl": "https://fi.edu/en/science-and-education/collection/benjamin-franklins-glass-armonica",
+      "occurredAt": "1761",
+      "image": "/images/cards/classic-franklin-spinning-bowls-1761.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "乐器机械",
+      "state": null,
+      "risk": "玻璃碗制造时便要控制音高，演奏仍要保持手指湿润。",
+      "gap": "按富兰克林完成发明的年份记载。封面是大都会艺术博物馆的18世纪同类藏品，非富兰克林原琴。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/501781/1018631/main-image",
+      "imageCredit": "The Metropolitan Museum of Art，Glass Harmonica，89.4.1211，The Crosby Brown Collection of Musical Instruments, 1889，Public Domain。",
+      "imageLicenseUrl": "https://www.metmuseum.org/art/collection/search/501781",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国伦敦 · 富兰克林玻璃琴",
+        "opening": "拿湿手指绕着高脚杯的杯口画圈，可以听见一声长鸣。要同时维持三个音，手指得在三只杯口上各画一个圆。富兰克林把画圈这份活儿交给了脚。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先把水从杯里倒掉",
+            "body": "十八世纪的英国，演奏者把高脚杯排在桌上，往杯里注入多少液体，决定了各自的音高。1761年，富兰克林在伦敦和玻璃工匠合作，把调音这道工序提前到制碗时。工匠要同时控制碗的大小和玻璃的厚度，让每只空碗都能发出预定的音。",
+            "facts": [
+              {
+                "label": "完成年份",
+                "value": "1761年"
+              },
+              {
+                "label": "调音依据",
+                "value": "碗的大小和厚度"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "三十七只碗共用一根轴",
+            "body": "把碗全都立在桌上，桌子越摆越长，手指还得跨过一只只碗口。富兰克林让玻璃碗侧躺下来，按大小依次套叠。每只碗中央开孔，用软木固定在水平铁轴上。美国独立厅协会记述的这套琴用了三十七只玻璃碗，演奏者面前只露出一排相邻的碗沿。",
+            "facts": [
+              {
+                "label": "玻璃碗",
+                "value": "37只"
+              },
+              {
+                "label": "固定材料",
+                "value": "软木"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "脚踏一下，所有碗沿都动起来",
+            "body": "铁轴一端连着轮子，脚踩踏板就能让整排碗一起转动。水仍有用处，演奏者从水槽里润湿手指，接触旋转的玻璃边缘就能发声。为了让人迅速找到要碰的碗，碗沿还按音名分色，红色代表C，橙色代表D。几根手指同时落下，就能奏出和弦。",
+            "facts": [
+              {
+                "label": "驱动方式",
+                "value": "脚踏带动轮轴"
+              },
+              {
+                "label": "辨音标记",
+                "value": "碗沿分色"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "脚踏琴为何归入摩擦乐器",
+            "body": "富兰克林研究所保存的伦敦制琴按他的指示制作，铁杆和软木外面有桃花心木琴箱和支架。纽约大都会艺术博物馆另藏一件十八世纪玻璃琴，产地可能是德国，馆方把它归入摩擦体鸣乐器。今天威廉斯堡的音乐会上仍有乐手演奏玻璃琴，听众听到的正是玻璃本身的振动。",
+            "facts": [
+              {
+                "label": "伦敦制琴师",
+                "value": "查尔斯·詹姆斯"
+              },
+              {
+                "label": "纽约藏品编号",
+                "value": "89.4.1211"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-gargamelle-eight-views-19730719",
+      "name": "照片上没有来路，物理学家怎么知道中微子来过？",
+      "gist": "欧洲核子研究中心用一台重达千吨的气泡室寻找没有入射轨迹的碰撞，再从八个角度核对胶片。",
+      "source": "欧洲核子研究中心、费米国家加速器实验室",
+      "sourceUrl": "https://home.cern/science/experiments/gargamelle/",
+      "occurredAt": "1973-07-19",
+      "image": "/images/cards/classic-gargamelle-eight-views-19730719.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "粒子探测",
+      "state": null,
+      "risk": "中微子本身不留带电径迹，胶片需要人工判读，腔体开裂后停用。",
+      "gap": "采用公布弱中性流观测结果的日期，配图为1970年安装现场。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Gargamelle_bubble_chamber%2C_CERN_1970.jpg",
+      "imageCredit": "CERN，Installation of the Gargamelle chamber body，1970，Wikimedia Commons，CC BY 4.0，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Gargamelle_bubble_chamber%2C_CERN_1970.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "欧洲核子研究中心 · Gargamelle 气泡室",
+        "opening": "一张碰撞照片上，几道细线从同一点出发，却没有一条线通向那里。要从这样的画面认出一次相互作用，先得弄清这台相机拍不到什么。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把靶子装进镜头里",
+            "body": "中微子不带电，穿过气泡室时不会沿途画出一条气泡线。欧洲核子研究中心的研究人员把接近十二立方米的液态氟利昂装进一座长四点八米、直径两米的腔体。相比常用的液氢，这种重液体增加了中微子发生相互作用的机会，受撞后飞出的带电粒子又能在其中留下痕迹。",
+            "facts": [
+              {
+                "label": "腔体长度",
+                "value": "4.8米"
+              },
+              {
+                "label": "工作介质",
+                "value": "液态氟利昂"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "沿着出发的线往回找",
+            "body": "研究人员把胶片放到专用放映机上，同一座气泡室有八个视角可供对照。沿着几条向外伸展的轨迹往回找，可以检查它们是否出自同一个孤立的点。在他们寻找的一类事例里，中微子与质子或中子发生作用，现场只见强子从那里飞出，中微子离开时依旧没有可见的去路。",
+            "facts": [
+              {
+                "label": "观察视角",
+                "value": "八个"
+              },
+              {
+                "label": "判读对象",
+                "value": "孤立的相互作用顶点"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "一张电子照片和一百多次碰撞",
+            "body": "另一条线索来自电子。1972年12月，团队找到了首个轻子事例。到次年七月，他们确认了一个电子事例和一百六十六个强子事例。1973年7月19日，保罗·米塞代表合作组公布弱中性流的观测证据。两类照片里，研究者都得从可见的反冲产物推断那个看不见的来客。",
+            "facts": [
+              {
+                "label": "公布日期",
+                "value": "1973年7月19日"
+              },
+              {
+                "label": "强子事例",
+                "value": "166个"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "气泡室停了，测量还在继续",
+            "body": "1979年，腔体出现无法修补的裂纹，这台探测器停止工作。四年后，欧洲核子研究中心的另外两项实验发现了W和Z玻色子，其中Z玻色子正是传递弱中性流相互作用的粒子。今天，大型强子对撞机上的实验仍在精测电弱理论的参数。当年靠放映机逐张辨认的现象，成了检验理论精度的起点之一。",
+            "facts": [
+              {
+                "label": "气泡室停用",
+                "value": "1979年"
+              },
+              {
+                "label": "发现W和Z玻色子",
+                "value": "1983年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-glenunga-turning-line-1945",
+      "name": "晾一篮衣服不用来回走，澳大利亚后院的铁架怎样转起来？",
+      "gist": "一根横穿院子的晾衣绳总往树上挂。兰斯·希尔把绳子绕到四根悬臂上，再借用汽车零件，解决挂满湿衣后怎么把架子升高的问题。",
+      "source": "澳大利亚动力博物馆、澳大利亚广播公司",
+      "sourceUrl": "https://collection.powerhouse.com.au/object/77040",
+      "occurredAt": "1945",
+      "image": "/images/cards/classic-glenunga-turning-line-1945.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "家用机械",
+      "state": null,
+      "risk": "转臂扫过的范围需要净空，固定式支柱也要有安装位置。",
+      "gap": "采用希尔战后返家改造晾衣设施的年份。博物馆记载商品于1946年推出，封面为2009年同系列后院实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hills_Hoist_Balwyn_Victoria.JPG",
+      "imageCredit": "Nick carson 摄，Hills Hoist Balwyn Victoria，2009年8月，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Hills_Hoist_Balwyn_Victoria.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "澳大利亚阿德莱德 · Hills Hoist",
+        "opening": "把床单夹上晾衣绳，走到另一头，才发现先挂好的衣角又被果树勾住了。1945年，兰斯·希尔回到阿德莱德郊区的家，妻子雪莉向他说起了后院的这桩麻烦。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "取消院子中间那根撑杆",
+            "body": "希尔家住在格莱农加。原来的晾衣绳拉在两根柱子之间，湿衣服一重，绳子中间还得拿木杆撑起来。希尔找来旧水管和铁丝，把横跨院子的长线改成围绕一根立柱布置的方形架子。这样一来，晾衣的范围就能集中在院子里一块避开树枝的空地上。",
+            "facts": [
+              {
+                "label": "原先支点",
+                "value": "两端立柱和中间撑杆"
+              },
+              {
+                "label": "改造材料",
+                "value": "旧水管和铁丝"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "两种转动，各管一件事",
+            "body": "晾衣篮放在脚边，伸手转一下架顶的四根支臂，空着的下一段线就到了面前。衣服挂满以后，另一种转动才派上用场。摇动立柱旁的手柄，整架湿衣就能升到高处迎风。希尔在早期试制时改装了汽车差速器，用它解决升降传动的问题。",
+            "facts": [
+              {
+                "label": "上部结构",
+                "value": "四根旋转支臂"
+              },
+              {
+                "label": "升降操作",
+                "value": "摇动手柄"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "比旋转更难的是找到管子",
+            "body": "早在1926年，吉尔伯特·托因就已在阿德莱德为旋转晾衣架取得专利。希尔和亲属哈罗德·林在1946年合办公司时，眼前的难关是金属管短缺。他们从军方处理的旧飞机上回收管材和金属线。直到公司有了生产水管的工厂，供应才逐渐宽裕起来。",
+            "facts": [
+              {
+                "label": "早期专利持有人",
+                "value": "吉尔伯特·托因"
+              },
+              {
+                "label": "希尔公司成立",
+                "value": "1946年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "铁架能用多久，先看哪儿能换",
+            "body": "这种架子赶上了战后郊区住宅兴建的年代。中央立柱省去了沿绳走动的麻烦，四根长臂转一圈仍得有足够大的空地。2017年，澳大利亚广播公司记录了一位比克顿居民的使用经历。她家那架购于1955年，换过晾衣线后还在用。直接承受日晒和拉扯的线用旧了，金属骨架可以继续留下。",
+            "facts": [
+              {
+                "label": "个案购入年份",
+                "value": "1955年"
+              },
+              {
+                "label": "更换部件",
+                "value": "晾衣线"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-hulett-riding-grab-1899",
+      "name": "卸一船铁矿石，司机为什么坐在抓斗上方？",
+      "gist": "美国五大湖区的休利特卸船机把驾驶室装在一条会升降的钢腿上。抓斗穿过舱口时，司机也跟着它往下走。",
+      "source": "美国机械工程师学会、凯斯西储大学克利夫兰历史百科全书",
+      "sourceUrl": "https://www.asme.org/about-asme/engineering-history/landmarks/199-hulett-ore-unloaders",
+      "occurredAt": "1899",
+      "image": "/images/cards/classic-hulett-riding-grab-1899.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "港口机械",
+      "state": null,
+      "risk": "大型岸机占用码头空间，依赖专用设施，后被自卸船逐渐取代。",
+      "gap": "首台投用年份为1899年，照片为1943年克利夫兰码头的后期机群。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Huletts.jpg",
+      "imageCredit": "Jack Delano 摄，1943年5月，克利夫兰宾夕法尼亚铁路矿石码头，美国战争信息办公室馆藏影像，Wikimedia Commons，美国公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Huletts.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国五大湖 · 休利特卸船机",
+        "opening": "矿石堆在甲板下，抓斗要从比货舱窄的开口进去。站在岸上能看见船边，却未必看得清舱底还剩哪一堆。把司机送到抓斗旁边会怎样？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "第一台先用蒸汽",
+            "body": "五大湖的矿船把铁矿石送到港口，船靠岸之后还得把散货一斗斗掏出来。克利夫兰人乔治·休利特在1898年设计了专用卸船机。次年，第一台蒸汽驱动的机器在俄亥俄州康尼奥特投入使用，抓斗容量十吨，按美国机械工程师学会的记录，每小时能卸约二百七十五吨。",
+            "facts": [
+              {
+                "label": "首台投用",
+                "value": "1899年"
+              },
+              {
+                "label": "首台动力",
+                "value": "蒸汽"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "跟着钢腿往下走",
+            "body": "从侧面看，码头上方伸出一根长悬臂，前端垂下一条粗大的钢腿，最下方才是开合的抓斗。后来的电动机型把小驾驶室设在钢腿里，紧挨着抓斗上方。抓斗从舱口落下时，司机也随之降低，能从靠近矿堆的位置控制下一次抓取。",
+            "facts": [
+              {
+                "label": "驾驶室位置",
+                "value": "垂直钢腿内"
+              },
+              {
+                "label": "后期动力",
+                "value": "电力"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "船等多久，码头就占用多久",
+            "body": "抓斗能把铁矿石、煤和石灰石从货舱中带出来，后期的大型抓斗一次可抓起十七吨。凯斯西储大学的地方史资料拿六百英尺长的货轮举例，过去卸完整船可能用掉一周，换上这种机器后约半天就能完成。五大湖各港一度有七十七台，其中十四台在克利夫兰。",
+            "facts": [
+              {
+                "label": "大型抓斗",
+                "value": "可达17吨"
+              },
+              {
+                "label": "克利夫兰",
+                "value": "一度有14台"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "卸货设备后来上了船",
+            "body": "这套办法有个绕不开的条件，岸上得给巨大的机器腾出位置。自卸货轮把卸货设备带在船上，靠岸时对大型岸机的依赖随之减小。到1992年，五大湖区六十六艘美国货船中已有六十一艘可以自卸。那年航季结束，克利夫兰威士忌岛码头最后四台休利特卸船机停了下来。",
+            "facts": [
+              {
+                "label": "美国自卸货船",
+                "value": "1992年有61艘"
+              },
+              {
+                "label": "岛上四机停用",
+                "value": "1992年航季结束"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-iwakuni-timber-renewal-1674",
+      "name": "锦带桥守了276年，桥上的木头换过多少轮？",
+      "gist": "岩国把一座桥拆成三张维修时间表，桥板、拱跨和两端的梁桥各有自己的更换周期。",
+      "source": "日本国土交通省、岩国市",
+      "sourceUrl": "https://www.mlit.go.jp/hakusyo/mlit/h24/hakusho/h25/html/n2210c00.html",
+      "occurredAt": "1674",
+      "image": "/images/cards/classic-iwakuni-timber-renewal-1674.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "木桥养护",
+      "state": null,
+      "risk": "木材露天易腐，选材还需要足够大的树径。",
+      "gap": "以洪水后当年重建为时间点，配图为后世桥景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Kintai_Bridge.jpg",
+      "imageCredit": "Reggaeman 摄，Samat 上传裁切版，Kintai Bridge，Wikimedia Commons，公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Kintai_Bridge.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本山口县岩国市 · 锦带桥",
+        "opening": "如果桥面已经踩坏，两头的承重梁却还能用很多年，应该等到哪一年才把桥拆开？锦带桥的维修账里，答案得看你指的是哪一块木头。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "建成第二年就得重来",
+            "body": "1673年，岩国藩主吉川广嘉建成锦带桥。第二年一场洪水就把桥冲走了。岩国人在1674年内重建，此后一直到1950年的台风，整座桥有276年没有被冲走过。翻开当地保存的修桥日记，却会发现这段看似平静的年月里，木匠反复回来拆桥、换料、再架桥。",
+            "facts": [
+              {
+                "label": "初建",
+                "value": "1673年"
+              },
+              {
+                "label": "洪水后重建",
+                "value": "1674年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "从岸边走到河心，周期减半",
+            "body": "站在岸边看，桥面一起一伏，五段像是同一种结构。按维修记录分，两头的第一跨和第五跨属于梁桥，大约四十年重架一次。走到中间三跨，承重结构换成木拱，重架间隔就缩到约二十年。脚下的桥板和手边的栏杆换得更勤，大约十五年就轮到一次。",
+            "facts": [
+              {
+                "label": "中间三拱",
+                "value": "约20年重架"
+              },
+              {
+                "label": "桥板和栏杆",
+                "value": "约15年更换"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "给下一轮木匠留出钱",
+            "body": "木头能分批换，钱也得提前筹。重建后，岩国在桥两端安排守桥人，照管日常事务。为了筹集改修费，武士和农民都要分担。到了1678年，当地又把这笔开支固定下来，按年征收专门用于桥梁的稻米。这项叫作“桥出米”的制度持续到1871年。",
+            "facts": [
+              {
+                "label": "日常照管",
+                "value": "两端设守桥人"
+              },
+              {
+                "label": "桥出米",
+                "value": "1678年至1871年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "十五年一换，备料却要想得更远",
+            "body": "今天看岩国市公布的用材规格，还能看出定期换桥有多难。靠近树皮的边材容易腐朽，桥上用的是靠里的心材。做外露装饰的桧木还要避开树心，尽量少留树节。一根大木料能锯出合格构件的部分因此有限，有的部件用到树龄超过两百年的木材。修桥的日历，也得往林子里翻。",
+            "facts": [
+              {
+                "label": "现用木材",
+                "value": "六种"
+              },
+              {
+                "label": "部分木料树龄",
+                "value": "超过200年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-jodrell-tilt-bearings-19570802",
+      "name": "直径76米的射电望远镜，怎样抬头看银河？",
+      "gist": "环形铁轨负责转向，两艘退役战列舰的炮塔轴承帮天线改变仰角。",
+      "source": "英国土木工程师学会、焦德雷尔班克天文台",
+      "sourceUrl": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/jodrell-bank-telescope-the-lovell-telescope",
+      "occurredAt": "1957-08-02",
+      "image": "/images/cards/classic-jodrell-tilt-bearings-19570802.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "射电天文",
+      "state": null,
+      "risk": "巨型天线转向与俯仰需要分别承重，施工中多次修改设计。",
+      "gap": "按首次扫描银河的日期记录。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Lovell_Telescope.jpg",
+      "imageCredit": "Mike Peel，Jodrell Bank Centre for Astrophysics, University of Manchester，Wikimedia Commons，CC BY-SA 4.0，转码裁切沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Lovell_Telescope.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国柴郡 · 洛弗尔射电望远镜",
+        "opening": "把一口直径超过七十米的大锅转向南边，再把锅口抬高一点。这两步在观测室里只用报两个角度，在天线底下却要找两套完全不同的机械装置。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "接得到，也要跟得上",
+            "body": "1947年，焦德雷尔班克的研究人员用金属网搭起一面直径218英尺的天线，接收到了来自仙女座星系的无线电波。要把观测方向也掌握在自己手里，伯纳德·洛弗尔找到了擅长造桥的查尔斯·赫斯本德。他们为新望远镜定下的目标是让整面直径250英尺的天线都能转动。",
+            "facts": [
+              {
+                "label": "早期天线",
+                "value": "218英尺"
+              },
+              {
+                "label": "新天线直径",
+                "value": "76.2米"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先在地面画一个圆",
+            "body": "如果只看地面，施工现场很像一座没有出口的火车站。工人铺出环形铁轨，让承托天线的塔架沿圆周走，改变天线在水平方向上的朝向。轨道工程一直做到1954年3月。又过了近三年，1957年2月3日，工程师第一次试着让这座大家伙挪动了区区一英寸。",
+            "facts": [
+              {
+                "label": "轨道形状",
+                "value": "环形"
+              },
+              {
+                "label": "首次试移",
+                "value": "一英寸"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "抬头要靠旧炮塔",
+            "body": "绕圈只能改变方位。要从低空看到头顶，天线还得在两座塔架之间俯仰。恰逢英国战列舰“复仇”号和“君权”号拆解，两套原本装在十五英寸舰炮炮塔机构上的轴承组件有了新用途。工程师按旧部件的尺寸设计部分新结构，把它们用在望远镜的俯仰机构里。",
+            "facts": [
+              {
+                "label": "旧件来源",
+                "value": "两艘战列舰"
+              },
+              {
+                "label": "新用途",
+                "value": "俯仰转动支承"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "第一遍扫过的是银河",
+            "body": "1957年8月2日，这台当时叫马克一号的望远镜第一次扫描了银河。两个月后，苏联发射第一颗人造地球卫星，天文台又用它跟踪运载火箭。能转向的骨架给后来的改造留下了余地。到2003年，整面反射盘完成换面，今天仍能在洛弗尔望远镜下看到那圈决定它朝向的轨道。",
+            "facts": [
+              {
+                "label": "首次扫描",
+                "value": "1957年8月2日"
+              },
+              {
+                "label": "反射面更新",
+                "value": "2003年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-klemzig-guidewheel-1986",
+      "name": "公交车拐上专用道，哪只轮子接手了方向盘？",
+      "gist": "在阿德莱德，一辆公交车可以先穿过居民区，再驶上混凝土轨道。乘客留在原座，车身两侧的小滚轮开始替司机掌握方向。",
+      "source": "阿德莱德公共交通局、美国交通研究委员会、澳大利亚广播公司",
+      "sourceUrl": "https://www.adelaidemetro.com.au/about-us/news/news-items/2026/fast-and-furious-the-o-bahn-turns-40",
+      "occurredAt": "1986",
+      "image": "/images/cards/classic-klemzig-guidewheel-1986.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "公共交通",
+      "state": null,
+      "risk": "机械导向只控制行车方向，车速和制动仍由司机掌握，部分班次只提供接驳服务。",
+      "gap": "按首段通车年份记，封面为2011年克莱姆齐格站实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Klemzig_Station,_O-Bahn_Busway,_Adelaide.jpg",
+      "imageCredit": "Marcus Wong 摄，Klemzig Station, O-Bahn Busway, Adelaide，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Klemzig_Station,_O-Bahn_Busway,_Adelaide.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "澳大利亚阿德莱德 · O-Bahn 导向公交",
+        "opening": "从东北郊的家门口坐公交进城，早高峰最怕刚从小街绕出来，就堵在进城干道上。修一条轨道能绕过车流，可乘客到了车站还要下车换乘吗？阿德莱德把上轨道的任务交给了公交车。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把接人的车也送上轨道",
+            "body": "当地最初考虑铺轻轨，后来把目光投向德国埃森的导向公交。1983年工程开工，1986年首段经克莱姆齐格通往帕拉代斯。最早开上去的是奔驰O305。早高峰有些班车先在居民区沿街接人，再汇入专用道，车上乘客可以一路坐进市区。",
+            "facts": [
+              {
+                "label": "首段启用",
+                "value": "1986年"
+              },
+              {
+                "label": "参考城市",
+                "value": "德国埃森"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "小轮沿侧壁滚，大轮跟着转",
+            "body": "车轮下方是混凝土行驶面，旁边还有竖起的导向边。进轨时，司机把向外伸出的小滚轮对准入口处延长的导轨。滚轮直接连着转向节，导轨往哪边弯，滚轮就带着转向轮偏转。司机仍然控制油门和刹车。车开回普通公路，方向又由司机掌握。",
+            "facts": [
+              {
+                "label": "传动连接点",
+                "value": "转向节"
+              },
+              {
+                "label": "入口导轨材料",
+                "value": "钢"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "出了专用道，小轮成了牵挂",
+            "body": "导向轮伸在车外，位置又低。回到普通街道，一遇坡度突然变化，路缘和凸起物就可能碰到它。运营方为此改过部分街道。工程人员还专门计算了滚轮连接件的断裂载荷，遇到猛烈撞击时，让连接件先断开，免得撞击通过转向机构把整辆车带偏。",
+            "facts": [
+              {
+                "label": "易碰位置",
+                "value": "坡度突变处"
+              },
+              {
+                "label": "保护部件",
+                "value": "导向轮连接件"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "每天早晨，许多条线共用一条路",
+            "body": "1989年，线路延伸至茶树广场，全程达到十二公里。后来公交车从奔驰换成斯堪尼亚，郊区多条线路仍然能汇到同一段轨道上。运营方在通车四十周年时统计，早上七点到九点，往市区方向平均每分钟就有一班车。这是多条线路汇合后的班次，家门口那一站还得单看时刻表。",
+            "facts": [
+              {
+                "label": "东北郊换乘站",
+                "value": "3座"
+              },
+              {
+                "label": "延长段启用",
+                "value": "1989年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-loschwitz-haul-rope-19010506",
+      "name": "德累斯顿的车厢悬在半空，爬坡的力气从哪来？",
+      "gist": "山上山下相差84米，车厢头顶有钢轨，拉动车厢的机器却藏在上站。沿着钢索往回找，就能分清这条悬挂铁路上谁承重、谁牵引。",
+      "source": "上易北河交通联合会、萨克森工业文化档案、易北河欧洲区域、德累斯顿广播电台",
+      "sourceUrl": "https://www.vvo-online.de/de/freizeit/historische-fahrzeuge/schwebebahn-198",
+      "occurredAt": "1901-05-06",
+      "image": "/images/cards/classic-loschwitz-haul-rope-19010506.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "山地交通",
+      "state": null,
+      "risk": "两车共用牵引系统，不能各自随到随发。",
+      "gap": "按首次行车日期记录，次日才开始按时刻表运营。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Dresden_Schwebebahnanlage.jpg",
+      "imageCredit": "Steffen Müller 摄，Dresden Schwebebahnanlage，Wikimedia Commons，CC BY-SA 3.0，改编沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Dresden_Schwebebahnanlage.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "德国德累斯顿 · 洛施维茨悬挂铁路",
+        "opening": "从易北河边往山坡上走，抬头能看见车厢的底板。再往高处看，才找得到车轮。可是，要找出让车厢爬坡的动力，还得走到山顶。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "走两百多米，升高八十多米",
+            "body": "德累斯顿的洛施维茨紧挨易北河，往上走到上洛施维茨，短短一段路就要爬升八十四米。1901年5月6日，一条全长只有二百七十四米的悬挂铁路在这里首次行车。沿途的钢架顺着坡地一级级升高，乘客在山脚上车，一路坐到坡顶。",
+            "facts": [
+              {
+                "label": "首次行车",
+                "value": "1901年5月6日"
+              },
+              {
+                "label": "上下站高差",
+                "value": "84米"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把承重的钢轨举起来",
+            "body": "这条线采用德国工程师欧根·朗根的悬挂式单轨设计。三十三座钢支架沿着坡面排开，最高处约十四米，托住两条相互独立的轨道梁。车轮在上面滚动，车厢从走行装置下方吊下来。站在路边看似悬空的车身，重量就这样沿着钢梁传到地面。",
+            "facts": [
+              {
+                "label": "钢支架",
+                "value": "33座"
+              },
+              {
+                "label": "最高支架",
+                "value": "约14米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "一根钢索管两辆车",
+            "body": "要往高处走，还得另外找一股沿坡向上的拉力。两辆车连着一根长三百九十米、直径三十八毫米的钢索，牵引机装在山顶车站。一辆车上行，另一辆就得配合着下行。这样省去了每辆车各带一套动力装置的麻烦，也意味着两边得一起安排发车。",
+            "facts": [
+              {
+                "label": "钢索长度",
+                "value": "390米"
+              },
+              {
+                "label": "钢索直径",
+                "value": "38毫米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "换了动力，机房还在原处",
+            "body": "开通初期，在山顶拉动钢索的是蒸汽机。1909年，直流电动机接过这份工作，车厢依然悬在钢梁下面。1975年，这条铁路被列入文物保护范围。今天它还在运送乘客，到了上站也能参观机房，看看刚刚把自己拉上山的机器究竟有多大。",
+            "facts": [
+              {
+                "label": "改用电动机",
+                "value": "1909年"
+              },
+              {
+                "label": "列入保护",
+                "value": "1975年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-luna-sodium-cloud-19590102",
+      "name": "月球一号飞远了，地面怎样拍到它的行踪？",
+      "gist": "1959年1月2日，苏联发射月球一号。次日，火箭上面级放出一公斤钠，让地面的天文学家有了可以拍照的目标。",
+      "source": "美国国家航空航天局、EarthSky",
+      "sourceUrl": "https://www.nasa.gov/history/60-years-ago-luna-2-makes-impact-in-moon-race/",
+      "occurredAt": "1959-01-02",
+      "image": "/images/cards/classic-luna-sodium-cloud-19590102.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "深空探测",
+      "state": null,
+      "risk": "上面级工作过久，探测器错过月球。电池耗尽后无线电联系中断。",
+      "gap": "以发射日为准，钠云实验在次日进行。配图为莫斯科馆藏等比例模型。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Luna-1_%28Memorial_Museum_of_Astronautics%29.JPG",
+      "imageCredit": "Armael 摄，莫斯科航天纪念博物馆月球一号等比例模型，Wikimedia Commons，CC0 1.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Luna-1_%28Memorial_Museum_of_Astronautics%29.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "苏联 · 月球一号",
+        "opening": "在离地球近十二万公里的地方找一个金属球，天文学家把镜头对准了一团橙色的云。留下这团云的东西，发射时就装在火箭上。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先把球送出地球轨道",
+            "body": "1958年，苏联前三次尝试飞向月球，都在发射过程中遇到了火箭故障。1959年1月2日升空的这枚火箭换上新的上面级，终于把球形探测器送到了逃逸速度。球里装着六项科学实验所需的设备，要一路记录空间辐射、磁场和微流星体撞击。",
+            "facts": [
+              {
+                "label": "发射日期",
+                "value": "1959年1月2日"
+              },
+              {
+                "label": "科学实验",
+                "value": "六项"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "给望远镜一个更大的目标",
+            "body": "1月3日，火箭上面级在距离地球约七万四千英里的地方释放了一公斤钠。扩散开的钠蒸气发出橙光，从地面看，亮度接近一颗六等星。苏联天文学家拍下了这团云。照片留下了飞行途中一个可以核对的位置，还能用来研究气体在太空中怎样散开。",
+            "facts": [
+              {
+                "label": "释放装置所在位置",
+                "value": "火箭上面级"
+              },
+              {
+                "label": "钠的质量",
+                "value": "一公斤"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "看得见位置，仍然会错过月球",
+            "body": "上面级点火持续的时间比计划稍长。飞了约三十四个小时，探测器从距月球约六千公里的地方掠过，随后进入绕太阳运行的轨道。无线电联系还维持了一段时间，直到发射后约六十二小时，机上的电池耗尽。地面能收到信号，并不意味着飞行器就能按计划抵达。",
+            "facts": [
+              {
+                "label": "掠过月球",
+                "value": "发射后约34小时"
+              },
+              {
+                "label": "通信时长",
+                "value": "约62小时"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "第二次飞行，又带上了一公斤钠",
+            "body": "同年九月，外形和设备都很相近的月球二号再次出发。上面级保留了释放一公斤钠的设计，这次释放地点离地球约九万七千英里。9月13日，月球二号撞上月面。今天回看这两次任务，钠云照片回答的是飞行器经过哪里，要判断它最后能否碰到月球，还得知道它在那里飞得多快、朝向何方。",
+            "facts": [
+              {
+                "label": "月球二号发射",
+                "value": "1959年9月12日"
+              },
+              {
+                "label": "触及月面",
+                "value": "1959年9月13日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-m2f1-lakebed-tow-19630816",
+      "name": "没有大机翼，M2-F1 松开拖绳后怎么着陆？",
+      "gist": "要验证航天器能否靠机身滑翔落地，美国研究人员先给一辆敞篷车改了座椅，让观察员背对行驶方向，盯住车后的试验机。",
+      "source": "美国国家航空航天局、HistoryNet",
+      "sourceUrl": "https://www.nasa.gov/news-release/the-m2-f1-an-unlikely-forerunner-to-the-space-shuttle/",
+      "occurredAt": "1963-08-16",
+      "image": "/images/cards/classic-m2f1-lakebed-tow-19630816.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "飞行试验",
+      "state": null,
+      "risk": "低空无动力滑翔试验不能替代高速再入试验，车拖离地与脱钩自由飞行分属不同日期。",
+      "gap": "按首次脱钩自由飞行日记，照片为当天由运输机牵引的阶段。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/NASA_M2-F1.jpg",
+      "imageCredit": "NASA 摄，NASA M2-F1，1963年8月16日，Wikimedia Commons，PD-USGov-NASA，美国公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:NASA_M2-F1.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国加利福尼亚州 · M2-F1 升力体",
+        "opening": "返回舱挂着降落伞落下来，离地越近，挑选落点的余地越小。如果能像飞机那样对准跑道滑翔着陆，又不必伸出一对大机翼，飞行员手里还能有多少操纵余地？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先让机身托住自己",
+            "body": "美国艾姆斯研究中心的工程师想借流过机身表面的空气产生升力，这种外形叫升力体。飞行研究中心的戴尔·里德用轻木和薄纸做出小模型，先在办公楼走廊里试飞，后来又拿到楼顶放飞。等到有人驾驶的版本获批，团队找来擅长造木制滑翔机的格斯·布里格勒制作机身。",
+            "facts": [
+              {
+                "label": "试验机编号",
+                "value": "M2-F1"
+              },
+              {
+                "label": "小模型材料",
+                "value": "轻木和薄纸"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "观察员要倒着坐",
+            "body": "试验机自身没有动力，得先有人拖它加速。团队给一辆庞蒂亚克卡塔利娜敞篷车加装防滚架，把副驾驶座转向后方。这样一来，司机只管看前方的干湖床，观察员可以一直盯着拖绳另一头。改装后的汽车拖着试验机，时速能达到一百一十英里，约合一百七十七公里。",
+            "facts": [
+              {
+                "label": "牵引车年款",
+                "value": "1963年款"
+              },
+              {
+                "label": "变速器",
+                "value": "四挡"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "在湖床上弹跳的那一天",
+            "body": "1963年3月1日，米尔特·汤普森坐进驾驶舱。汽车一路加速，试验机却在主起落架上来回弹跳，始终没能飞起来。团队把它送进艾姆斯的风洞，依据测得的数据修改操纵系统。4月5日再试，汤普森终于能让它离地。又练了几次，他已能在四英里的牵引全程保持腾空。",
+            "facts": [
+              {
+                "label": "首次车拖尝试",
+                "value": "1963年3月1日"
+              },
+              {
+                "label": "车拖离地",
+                "value": "1963年4月5日"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "留给飞行员的时间不到两分钟",
+            "body": "8月16日，一架C-47运输机把试验机拖到湖床上方约一千五百八十五米。汤普森松开拖绳，沿陡峭的航迹滑下，平均每分钟下降约一千二百二十米。从脱钩到落地不到两分钟。后来更重的升力体继续试飞，航天飞机设计者由此积累了无动力进场时怎样控制飞机的实测资料。",
+            "facts": [
+              {
+                "label": "空中牵引机",
+                "value": "C-47"
+              },
+              {
+                "label": "脱钩高度",
+                "value": "距湖床约5200英尺"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-nikon-f3-mirror-meter-1980",
+      "name": "尼康F3的反光镜上，为什么要留五万个小孔？",
+      "gist": "摄影师换上腰平取景器也想照常测光。尼康把测光元件搬进机身，再从反光镜上借出一小部分光。",
+      "source": "尼康影像档案、Casual Photophile、35mmc",
+      "sourceUrl": "https://imaging.nikon.com/imaging/information/chronicle/history-f3/",
+      "occurredAt": "1980",
+      "image": "/images/cards/classic-nikon-f3-mirror-meter-1980.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "胶片相机",
+      "state": null,
+      "risk": "测光需要分走一部分光线，早期方案容易使取景画面变暗或局部出现阴影。",
+      "gap": "采用1980年3月上市的年份。针孔指镀膜留空区域。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Nikon_F3.jpg",
+      "imageCredit": "Photopath 摄，Nikon F3 配 Nikkor 50mm f/1.8，Flickr 经 Wikimedia Commons，CC BY-SA 2.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nikon_F3.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本尼康 · F3 单镜头反光相机",
+        "opening": "想贴近地面拍一朵花，摄影师可以把相机放低，从上往下看取景屏。可要是拆掉相机顶部那块凸起的取景器，连测光表也跟着被拿走了怎么办？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "换个角度看，测光就断了",
+            "body": "在尼康早期的专业单反系统里，通过镜头测量光线的部件装在特定的取景器中。摄影师换上没装测光表的腰平取景器或运动取景器，就失去了这项功能。1980年3月推出的F3改用机身测光。即使把相机上面的取景器整个摘下来，感光元件也留在原位。",
+            "facts": [
+              {
+                "label": "上市时间",
+                "value": "1980年3月"
+              },
+              {
+                "label": "测光元件位置",
+                "value": "机身内"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "小孔只开在镀膜上",
+            "body": "取景时，镜头后面的反光镜要把光送到上面的对焦屏。如果直接截走一束光，眼前的画面就可能发暗，甚至多出一片阴影。尼康在镜面中央分散留下约五万个椭圆形小点，每个约二十微米乘三十微米。这些地方没有镀上反射膜，光能穿过去，玻璃本身仍然完整。",
+            "facts": [
+              {
+                "label": "透光点数量",
+                "value": "约五万个"
+              },
+              {
+                "label": "单点尺寸",
+                "value": "约20×30微米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "镜子背面还有一面镜子",
+            "body": "透过这些小点，光线先遇到主反光镜背后的一面小反光镜，转向反光镜箱底部，再由聚光镜送到测光元件。工程师调整小点的分布，就能改变画面各部分在读数里占的分量。F3把约八成权重留给中央，背景里的亮窗和中央的人脸对读数的影响就有了区别。",
+            "facts": [
+              {
+                "label": "测光方式",
+                "value": "中央重点测光"
+              },
+              {
+                "label": "中央权重",
+                "value": "约80%"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "按下快门以后，换一条光路",
+            "body": "拍照时主镜抬起，原先穿过小孔的光路随之改变。配上专用的SB-12闪光灯，机身底部的同一枚元件还能读取胶片表面反射的闪光，控制曝光。今天给旧F3选配件，这种布局仍有实际好处。摄影师换上高眼点取景器方便戴眼镜构图，无须为了更换取景器另调曝光补偿。",
+            "facts": [
+              {
+                "label": "专用闪光灯",
+                "value": "SB-12"
+              },
+              {
+                "label": "高眼点取景器",
+                "value": "DE-3"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-prague-unequal-hours-1410",
+      "name": "布拉格天文钟上的一小时，冬天怎么只有四十分钟？",
+      "gist": "同一根指针，沿着它从里往外看，能读出三套时间。读哪一圈，取决于你想知道离日落多久，还是白天已经过了几份。",
+      "source": "布拉格市旅游局、布拉格天文钟专题档案",
+      "sourceUrl": "https://prague.eu/en/about-the-old-town-astronomical-clock/",
+      "occurredAt": "1410",
+      "image": "/images/cards/classic-prague-unequal-hours-1410.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "机械计时",
+      "state": null,
+      "risk": "天文盘不随夏令时拨快，不等时的小时也不能直接当作六十分钟。",
+      "gap": "以天文钟安装年份为准，未把后世添加的部件归入初建。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Staromestsky_orloj_detail_1.jpg",
+      "imageCredit": "George Groutas 摄，Staromestsky orloj detail 1，Wikimedia Commons，CC BY 2.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Staromestsky_orloj_detail_1.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "捷克 · 布拉格老城市政厅",
+        "opening": "冬天去布拉格老城广场，想知道天黑前还剩多少白昼，可以试着在天文钟上找一找金色的太阳。只盯着最外面那只金手，容易读成另一种时间。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先认出指针末端的手",
+            "body": "1410年，来自卡丹的钟表匠米库拉什制作的天文钟装在老城市政厅塔楼的支柱之间。大表盘采用星盘的画法，把天球上的位置投影到平面上。找出末端带金手的太阳指针，沿着它看向罗马数字，就能读到我们熟悉的中欧标准时间。",
+            "facts": [
+              {
+                "label": "安装年份",
+                "value": "1410年"
+              },
+              {
+                "label": "标准时间刻度",
+                "value": "罗马数字"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "白天先分成十二份",
+            "body": "把视线从金手往回收，盘面上有一组扇形展开的曲线。太阳指针与黄道圈相交的地方，落在哪一格，就表示白昼走到了哪一步。这套巴比伦计时法把日出到日落平均分成十二份。在布拉格，冬季最短的一份约四十分钟，夏季最长的一份约八十分钟。",
+            "facts": [
+              {
+                "label": "白昼分段",
+                "value": "12等份"
+              },
+              {
+                "label": "每份时长",
+                "value": "约40至80分钟"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "另一圈数字为什么要转",
+            "body": "再往外看，有一圈能转动的二十四小时刻度。古捷克计时法也把一天分成二十四个等长的小时，却从太阳落下的时候开始数。日落每天都在挪动，外圈便要跟着调整。这样一来，同一根指针指向固定的罗马数字时，也能在外圈指示从上一次日落起过了多久。",
+            "facts": [
+              {
+                "label": "计时起点",
+                "value": "日落"
+              },
+              {
+                "label": "外圈",
+                "value": "可转动的24小时刻度"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "夏天差一小时，先别急着校钟",
+            "body": "这座钟也经历过大修。1866年改修后，工匠用机械精密计时器调控原有机构。今天游客把手机举到盘面旁，在当地实行夏令时的日子，仍会发现罗马数字读数慢了一小时。天文盘全年按标准时间运行，太阳标记还得继续对应天空里太阳的位置。",
+            "facts": [
+              {
+                "label": "大修",
+                "value": "1866年"
+              },
+              {
+                "label": "夏令时期间",
+                "value": "天文盘比当地民用时间慢一小时"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-sax-conical-family-1846",
+      "name": "黄铜做的萨克斯管，为什么坐进了木管声部？",
+      "gist": "从吹嘴上的一片簧片到逐渐扩大的管腔，阿道夫·萨克斯想让两组音色不同的乐器在露天合奏时接得更自然。",
+      "source": "布鲁塞尔乐器博物馆、大都会艺术博物馆、雅马哈",
+      "sourceUrl": "https://www.mim.be/en/collection-piece/alto-saxophone",
+      "occurredAt": "1846",
+      "image": "/images/cards/classic-sax-conical-family-1846.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "管乐器",
+      "state": null,
+      "risk": "通用指法方便更换不同音区的乐器，但整套乐器并未成为交响乐团常设编制。",
+      "gap": "采用专利年份。封面是1882年制降B调高音萨克斯管。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/504201/1021923/main-image",
+      "imageCredit": "The Metropolitan Museum of Art，The Crosby Brown Collection of Musical Instruments, 1889，89.4.2138，Public Domain。",
+      "imageLicenseUrl": "https://www.metmuseum.org/art/collection/search/504201",
+      "line": "精选",
+      "story": {
+        "brandLine": "法国巴黎 · 阿道夫·萨克斯",
+        "opening": "如果只看展柜里那根泛着金光的管子，很难猜到它和单簧管有多近。要给它分家，先得看演奏者嘴边那一小片会振动的东西。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "让两排乐手接得上",
+            "body": "露天乐队里，铜管和木管的音色差得很远。比利时制管乐器的工匠阿道夫·萨克斯想给两组声音搭个过渡。他在1846年的专利里提出，要让这套新乐器成为露天乐团的基础。最初的设计就有八种规格，构造和指法尽量统一，换到别的音区也能沿用熟悉的手势。",
+            "facts": [
+              {
+                "label": "专利年份",
+                "value": "1846年"
+              },
+              {
+                "label": "最初的家族",
+                "value": "八种规格"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "发声看簧片，音色还要看管腔",
+            "body": "萨克斯管靠吹嘴上的单片簧片振动发声，因此归入木管。若把一支直身的高音萨克斯管和单簧管并排放好，从外面看，两者都有一长排按键。顺着内壁往下看，单簧管的主体接近圆柱，萨克斯管却一路渐宽。雅马哈的乐器指南记载，最初的设计用了三度的锥角。",
+            "facts": [
+              {
+                "label": "起振部件",
+                "value": "单簧片"
+              },
+              {
+                "label": "管腔",
+                "value": "圆锥形"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两件实物，两个声部",
+            "body": "布鲁塞尔乐器博物馆有一支降E调中音管，管身刻着制作者姓名、巴黎字样和序号25307。萨克斯给乐器按时间顺序编号，馆方据此把它定在1863年。封面上纽约大都会艺术博物馆收藏的则是另一支，制于1882年，担当更高的声部，管身用的是未经电镀的黄铜。",
+            "facts": [
+              {
+                "label": "布鲁塞尔藏品",
+                "value": "1863年中音管"
+              },
+              {
+                "label": "纽约藏品",
+                "value": "1882年高音管"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一套指法留下了什么",
+            "body": "这套乐器始终没能完整地进入交响乐团的常规编制，却在军乐队和民间管乐队里站稳了脚跟，后来又成为爵士乐里常听到的独奏声音。今天看一场常见的萨克斯四重奏，高音、中音、次中音和上低音各占一个席位。四位乐手用相似的指法，分担了从旋律到低声部的工作。",
+            "facts": [
+              {
+                "label": "四重奏最高声部",
+                "value": "高音萨克斯管"
+              },
+              {
+                "label": "四重奏最低声部",
+                "value": "上低音萨克斯管"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-seto-sliding-rail-19880410",
+      "name": "濑户大桥两端能伸缩一米多，火车怎么过这道缝？",
+      "gist": "工程师把钢轨沿长度方向分开，让一部分跟着桥梁移动。列车上桥前，还得用近千吨的试验车验证车轮走得稳不稳。",
+      "source": "本州四国联络高速公路公司、日本铁道综合技术研究所、JR四国",
+      "sourceUrl": "https://www.jb-honshi.co.jp/seto-ohashi/shoukai/kakeru9.html",
+      "occurredAt": "1988-04-10",
+      "image": "/images/cards/classic-seto-sliding-rail-19880410.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "铁路工程",
+      "state": null,
+      "risk": "设计伸缩量综合列车荷载和温度等因素，不能解读成单列车经过就产生一米位移。",
+      "gap": "按儿岛至坂出跨海通道启用日，封面为南备赞濑户大桥。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg",
+      "imageCredit": "Kanchi1979 摄，南备赞濑户大桥，Wikimedia Commons，CC BY-SA 4.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本濑户内海 · 南备赞濑户大桥",
+        "opening": "钢轨热胀冷缩可以留缝。可要是桥头需要给钢轨留出一米多的活动余量，车轮总不能跳过去。濑户大桥上的解法，得顺着铁轨看。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "车头过桥，桥也跟着动",
+            "body": "南备赞濑户大桥的两座主塔相距一千一百米。跨过塔顶的主缆通过吊索拉住下方的加劲桁架，钢轨就铺在这套会变形的结构上。长列车从桥的一头开往另一头，重量集中的位置也在变。主缆随之改变形状，桁架跟着挠曲，变化一直传到桥的两端。",
+            "facts": [
+              {
+                "label": "主塔间距",
+                "value": "1100米"
+              },
+              {
+                "label": "承重构件",
+                "value": "主缆和吊索"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "接头既要伸缩，还要转角",
+            "body": "在桥端，轨道既会沿着行车方向伸缩，也会在两段梁的接头处出现角度变化。设计人员把车辆重量、温度变化等影响合在一起计算，南北两座备赞濑户大桥的桥端纵向伸缩量都可能超过一米，转角还会超过约零点六度。车轮过接头要同时应付这两种变化。",
+            "facts": [
+              {
+                "label": "纵向伸缩量",
+                "value": "设计计算超过1米"
+              },
+              {
+                "label": "角度变化",
+                "value": "超过约0.6度"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "把钢轨顺着车走的方向分开",
+            "body": "工程师在伸缩段把钢轨纵向分成两部分，其中一部分带着切口，固定在一根可以滑动的插入梁上。桥的加劲桁架前后移动，插入梁也随之在两侧梁之间进退。轨道局部不连续的地方另设护轨，引导车轮通过。装在悬索桥上的这套装置，能容纳一千五百毫米的伸缩量。",
+            "facts": [
+              {
+                "label": "装置型号",
+                "value": "1500型"
+              },
+              {
+                "label": "伸缩能力",
+                "value": "1.5米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "开通之前，先让重车跑一趟",
+            "body": "1988年初的试车中，最重的试验列车约有一千吨。试验人员既要检查车轮有没有脱轨风险，也要看乘客坐起来是否平稳。4月10日，儿岛至坂出的跨海通道启用。今天读这些试验记录，仍能看出铁路桥验收的一道难题，桥能承受多重的车是一项指标，车轮怎样从会动的梁端滚过去又是另一项。",
+            "facts": [
+              {
+                "label": "试验列车最大重量",
+                "value": "约1000吨"
+              },
+              {
+                "label": "通道启用",
+                "value": "1988年4月10日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-sheffield-converter-air-1856",
+      "name": "往铁水里吹冷空气，贝塞麦转炉怎么反而热了起来？",
+      "gist": "炼钢曾经要为除去多余的碳付出高昂的燃料费。贝塞麦让铁水里的碳自己供热，却在换了一批原料后遇到了麻烦。",
+      "source": "谢菲尔德博物馆、英国科学博物馆集团、美国机械工程师学会、Mindat 矿物学词典",
+      "sourceUrl": "https://www.sheffieldmuseums.org.uk/whats-on/bessemer-converter/",
+      "occurredAt": "1856",
+      "image": "/images/cards/classic-sheffield-converter-air-1856.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "冶金设备",
+      "state": null,
+      "risk": "早期工艺受原料含磷量限制，吹炼阶段放热不代表熔化原料无需能源。",
+      "gap": "以贝塞麦工艺公开年份为准，照片为后来在沃金顿服役的转炉。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Bessemer_Converter%2C_Kelham_Island%2C_Sheffield_-_geograph.org.uk_-_3914632.jpg",
+      "imageCredit": "Stephen Richards 摄，Geograph 3914632，谢菲尔德凯勒姆岛博物馆贝塞麦转炉，Wikimedia Commons，CC BY-SA 2.0，转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Bessemer_Converter%2C_Kelham_Island%2C_Sheffield_-_geograph.org.uk_-_3914632.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国谢菲尔德 · 贝塞麦转炉",
+        "opening": "在谢菲尔德的凯勒姆岛博物馆门口，立着一个六米多高的蛋形钢壳。要弄清它怎么省下燃料，得先看炉子下边那些让空气进来的孔。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "最贵的一步是把碳请出去",
+            "body": "十九世纪中叶，工厂已经能得到熔化的生铁，可要把它变成容易加工的钢，还要降低其中的含碳量。早期炼钢一次只能处理一小批料，为了在去除杂质的过程中维持高温，工厂得消耗昂贵的燃料。1856年，亨利·贝塞麦研究起把空气吹进铁水时冒出的火花。",
+            "facts": [
+              {
+                "label": "工艺公开",
+                "value": "1856年"
+              },
+              {
+                "label": "原料",
+                "value": "熔融生铁"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "会点头的炉身",
+            "body": "这种转炉的钢壳里面衬着耐火材料，两侧用短轴支承。工人可以把炉身倾过来装入铁水，吹炼结束再把钢水倒出。炉底或侧面开有风孔，压缩空气由此穿过铁水。空气里的氧和一部分碳发生反应，放出的热量让吹炼这一步不必另添燃料。要先把生铁熔化，那笔能耗仍然存在。",
+            "facts": [
+              {
+                "label": "炉体支承",
+                "value": "两侧耳轴"
+              },
+              {
+                "label": "吹炼热源",
+                "value": "碳氧化放热"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "同样的风，换家工厂却不灵",
+            "body": "别的铸造厂照着贝塞麦的办法试，得到的钢却不合用。差别出在送进炉里的铁水。贝塞麦试验所用的铁几乎不含磷，英国其他地方的工厂用的铁含磷高得多。早期转炉能有效降低碳含量，却解决不了这些原料带来的磷问题。贝塞麦转而在容易得到低磷矿石的英格兰北部自办工厂。",
+            "facts": [
+              {
+                "label": "原料差异",
+                "value": "含磷量"
+              },
+              {
+                "label": "早期选址条件",
+                "value": "低磷矿石供应"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "留在厂门外的那一台",
+            "body": "到十九世纪八十年代，谢菲尔德每周生产约一万吨贝塞麦钢，约占当时全英这类钢产量的四分之一。博物馆门前这台炉子原在沃金顿工作，直到1974年才退役。今天炼钢厂常用的碱性氧气转炉已经改用氧气，仍沿用了当年那条思路，让去除多余碳的反应也承担供热的任务。",
+            "facts": [
+              {
+                "label": "馆藏转炉退役",
+                "value": "1974年"
+              },
+              {
+                "label": "后续工艺",
+                "value": "碱性氧气转炉"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-tehachapi-overlap-1876",
+      "name": "货车还没出隧道，车头怎么已经开到车尾上方？",
+      "gist": "加州特哈查皮山口的一段铁路绕着小山爬升，长列车能在同一个位置同时占据两个高度。",
+      "source": "加州州立公园管理局、联合太平洋铁路、美国土木工程师学会、特哈查皮车站铁路博物馆",
+      "sourceUrl": "https://www.parks.ca.gov/ListedResources/Detail/508",
+      "occurredAt": "1876",
+      "image": "/images/cards/classic-tehachapi-overlap-1876.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "山地铁路",
+      "state": null,
+      "risk": "环线增加行程，坡度仍在，早期沿线需设水塔服务蒸汽机车。",
+      "gap": "采用环线完工年份，照片为后来的线路全景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Tehachapi_Loop.jpg",
+      "imageCredit": "Dicklyon 摄，Tehachapi Loop，Wikimedia Commons，作者释入公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Tehachapi_Loop.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国加利福尼亚州 · 特哈查皮环线",
+        "opening": "要看清一列长货车是怎样翻山的，可以先盯住隧道口。记下车头钻进去的时刻，再抬眼看上方的铁轨，车尾还没进洞，车头就可能又出现了。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把高度摊进里程",
+            "body": "从圣华金谷向特哈查皮山地铺轨，南太平洋铁路的工程人员算过一笔账，四十六英里的路上要爬升约四千英尺。这个平均数掩盖了局部陡坡。蒸汽机车拖着满载的车厢上山，偏偏是短短一段陡坡，就可能决定整列车能拉多少货。",
+            "facts": [
+              {
+                "label": "山口路段",
+                "value": "约46英里"
+              },
+              {
+                "label": "需爬升",
+                "value": "约4000英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "在一座小山上借路",
+            "body": "工程师威廉·胡德主持修建的环线在1876年完工。沿上坡方向，铁轨先钻进山脚的隧道，出洞后绕着山丘逆时针转一圈，回到隧道上方。按联合太平洋铁路给出的数据，这段路长约零点七三英里，坡度约百分之二，相当于每走一百米就升高两米。",
+            "facts": [
+              {
+                "label": "环线长度",
+                "value": "约1.17公里"
+              },
+              {
+                "label": "完工",
+                "value": "1876年"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "车头和车尾差了七层楼",
+            "body": "加州的历史地标说明选了一列四千英尺长的火车做例子。把车长换成公制，大约是一千二百二十米，比绕山一圈的路还长。于是车头越过隧道顶时，后面的车厢还在洞里。两处铁轨上下相隔七十七英尺，约合二十三米。短列车走的是同一条路，却看不到首尾相叠。",
+            "facts": [
+              {
+                "label": "示例车长",
+                "value": "约1220米"
+              },
+              {
+                "label": "上下高差",
+                "value": "约23米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "弯道留下，水塔的任务变了",
+            "body": "绕一圈解决了局部坡度，整条山口线还得穿山架桥。约三千名华工参与修筑，原线有十八座隧道、十座桥，沿途另设水塔供蒸汽机车补水。今天货运列车仍沿着山腰绕行。机车换代可以省去沿途为锅炉添水的麻烦，要让重载列车平缓爬坡，工程师当年多铺的那段路仍然管用。",
+            "facts": [
+              {
+                "label": "原线隧道",
+                "value": "18座"
+              },
+              {
+                "label": "原线桥梁",
+                "value": "10座"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-thomas-point-ice-fender-1875",
+      "name": "七根铁桩托住一座灯塔，为什么北面还要另打三根？",
+      "gist": "美国切萨皮克湾里，一座白色木屋把航标灯送到浅滩尽头。冬天浮冰一来，先受力的是水面附近的细长铁桩，受损的却还有屋顶的透镜。",
+      "source": "美国灯塔协会切萨皮克分会、美国国家公园管理局",
+      "sourceUrl": "https://cheslights.org/thomas-point-lighthouse/",
+      "occurredAt": "1875",
+      "image": "/images/cards/classic-thomas-point-ice-fender-1875.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航标工程",
+      "state": null,
+      "risk": "七根承重桩与后来增设的独立防冰结构用途不同，现存灯具也经历过更换。",
+      "gap": "按水上灯塔取代岸上旧塔的年份记，配图为2009年实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Thomas_Point_Shoal_Lighthose.jpg",
+      "imageCredit": "MSLampner 摄，Thomas Point Shoal Lighthose，Wikimedia Commons，CC BY-SA 4.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Point_Shoal_Lighthose.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国马里兰州 · 托马斯角浅滩灯塔",
+        "opening": "船长看见岸上的灯，能认出海角，却还要判断从海角伸进海湾的浅滩究竟延伸到哪里。把灯直接安到浅滩末端，航行的人省了一道判断，造灯塔的人却得在水里找一块地基。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把房子搬到危险处",
+            "body": "在马里兰州安纳波利斯附近，托马斯角外的浅滩伸进切萨皮克湾。1874年，州政府把浅滩末端五英亩的水底土地移交给联邦政府。次年，一栋六角形木屋取代岸上的旧灯塔，灯室设在屋顶，守灯人住在下面，出门沿着环廊就能绕屋一周。",
+            "facts": [
+              {
+                "label": "新塔位置",
+                "value": "托马斯角东南约1.5英里"
+              },
+              {
+                "label": "初设居室",
+                "value": "厨房、起居室和两间卧室"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "像拧螺钉一样固定房脚",
+            "body": "从上往下看，六根熟铁桩沿外圈排开，相邻两根相隔六十度，正中间再立一根。每根桩的直径有十英寸，竖直旋进水底十一英尺六英寸，约合三米半。桩顶托起钢制平台，平台上才是木屋。人从一层沿中央楼梯上楼，还要爬一段船梯才能进灯室。",
+            "facts": [
+              {
+                "label": "承重桩",
+                "value": "共7根"
+              },
+              {
+                "label": "木屋直径",
+                "value": "35英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "水面挨撞，屋顶的灯也遭殃",
+            "body": "1877年冬天，大片浮冰撞坏了桩基，灯室里的菲涅耳透镜也翻倒受损。维修时，工人换上四等透镜，又在灯塔以北约九十英尺处另设一道防冰设施。三根桩用成对的槽铁梁连在一起，顶部装上厚重的铸铁帽，桩旁还抛下块石，让来冰先碰到这道屏障。",
+            "facts": [
+              {
+                "label": "防冰设施",
+                "value": "独立三桩结构"
+              },
+              {
+                "label": "离塔距离",
+                "value": "约27米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "守灯人离开后，谁还能上船",
+            "body": "1986年，灯塔实现自动化，海岸警卫队结束驻守。到2004年，安纳波利斯市和当地博物馆等四方接手保护工作，移交文件保留了海岸警卫队进入灯塔和使用航标的权利。今天参加参观团，游客从安纳波利斯海事博物馆乘船出发，还能在复原的厨房里看到老式炉子和烤饼模。",
+            "facts": [
+              {
+                "label": "保护合作开始",
+                "value": "2004年"
+              },
+              {
+                "label": "登塔交通",
+                "value": "乘船"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
       "id": "waveshare-esp32-s3-touch-lcd-5-28117-cn",
       "name": "微雪 ESP32-S3-Touch-LCD-5 开发板（带触摸高清版）",
       "gist": "社区项目 Claude Deck 发布首版 Windows 配套应用。电脑识别当前窗口，把对应的工具面板送到微雪触摸屏上，接到 Teams 来电时还能临时显示接听选项。",
@@ -45579,6 +47534,567 @@
   ],
   "articles": [
     {
+      "id": "intel-au-stc-home-battery-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "澳大利亚清洁能源监管局",
+      "sourceUrl": "https://cer.gov.au/news-and-media/media/2026/december/industry-notice-upcoming-changes-to-home-battery-rebate",
+      "locales": {
+        "zh": {
+          "title": "澳大利亚下调户用电池补贴系数，10度电系统少了11张证书",
+          "lead": "1月1日起，澳大利亚户用电池计划的基础系数从6.8降到5.7。按每张证书37澳元估算，10千瓦时可用容量对应的折扣减少407澳元。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "澳大利亚联邦政府的家用电池补贴计划在2027年1月1日调整计价方式。符合要求的太阳能配套电池，每千瓦时可用容量对应的小型技术证书基础系数由6.8降至5.7。对于去年底已经付订金、今年才安装的家庭，先要核对报价单采用的安装日期。澳大利亚清洁能源监管局已要求零售商和安装商向客户说明交付时间及延误可能带来的折扣变化。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "以一套可用容量恰好为10千瓦时的合格电池为例，按去年12月的系数可生成68张证书，按今年1月的系数则是57张。沿用当地太阳能比价机构 Solar Choice 每张37澳元的估价，两种情况下的证书价值分别为2516澳元和2109澳元。这个差额只反映系数变化。证书成交价、安装费和商家的折扣都会影响最终账单，不能把407澳元当成所有同容量电池统一上涨的金额。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "更大容量的系统还要分段计算。按1月适用的办法，前14千瓦时采用完整系数，超过14至28千瓦时的部分按六成计，超过28至50千瓦时的部分按一成半计。比如把一套14千瓦时的系统扩到20千瓦时，新增的6千瓦时只按每千瓦时3.42张的系数计算，原来的14千瓦时仍享受完整系数。直接用20乘以5.7会高估折扣。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "澳大利亚清洁能源监管局的季度报告提供了此前调整的参照。2026年5月引入分段规则后，获批系统平均可用容量从4月的36千瓦时降至5月的22千瓦时。部分需求可能提前到调价前释放，仅凭这两个月还无法判断家庭的长期用电需求。监管局另列出了3月和4月的拟议调整，其中仍需配套法规的措施没有计入上述1月算例。"
+            }
+          ],
+          "insight": "对向澳大利亚供货的国内储能厂商，值得跟踪的是14千瓦时以上扩容模块的实际成交率。以1月规则计算，同样增加一度可用电量，越过14千瓦时后能获得的证书价值减少四成。扩容方案能否卖得动，更取决于用户夜间有多少用电可以从白天转移过来。"
+        }
+      },
+      "image": "/images/cards/intel-au-stc-home-battery-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Two_Tesla_power_wall_3_devices_installed_inside_in_a_residential_home.jpg",
+      "imageCredit": "Rsparks3 / Wikimedia Commons，CC0 1.0。两台 Tesla Powerwall 3 室内安装资料照，非文中测算案例。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Two_Tesla_power_wall_3_devices_installed_inside_in_a_residential_home.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-canada-gsl-led-label-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "加拿大联邦政府能效法规专页",
+      "sourceUrl": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/energy-efficiency-regulations/general-service-lamps-0.html",
+      "locales": {
+        "zh": {
+          "title": "加拿大通用LED灯泡进入新能效考核期，包装正面须列明每瓦流明数",
+          "lead": "从2027年1月1日生产的适用灯泡开始，加拿大要求在包装主展示面按顺序列出亮度、光效、功率、寿命和色温。出口商还要核对灯体和纸盒上的型号。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "货架上两只灯泡都标着“相当于60瓦”，哪一只更省电？加拿大从2027年1月1日起对新生产的通用LED灯泡等产品实施新一阶段能效和标识要求。消费者可以直接在包装上找到每瓦能产生多少流明的光，再对照实际用电功率。加拿大联邦政府给这类通用照明灯规定的最低光效为每瓦45流明。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "新规按制造日期分批适用。通用白炽灯和通用白炽反射灯已在2026年进入相应阶段，今年轮到其余符合定义的通用灯，包括常见的LED灯泡。判断一款产品是否在范围内，还要核对灯头、电压、初始光通量和用途。以普通一体式LED灯泡为例，初始光通量范围是310至3300流明，120伏产品处于规定的电压区间。完整灯具、LED筒灯改装套件和电器专用灯另有区分，不能只看包装上的LED字样。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "包装主展示面要用英语和法语依次标出光通量、光效、功率、寿命和相关色温。三档灯泡要分别列出各档数据，可调色温产品则须显示工作范围或逐档信息。加拿大自然资源部提供了单档和三档标签模板，厂商可以自行设计版式，但仍要满足项目顺序和字体等要求，灯体与包装都要印上型号。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "拿两只光通量同为800流明的假设样品来算，一只消耗8瓦，另一只消耗10瓦，光效分别为每瓦100流明和80流明。两者都高于最低门槛，每天点亮相同时间，前者用电量少两成。这个比较要求两只灯都在相应的标称工作状态下运行，调暗后的耗电差距还需另测。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对国内照明企业，包装改版还牵涉测试和申报。能效报告除上述数据外还要列出额定显色指数。两只灯即使光效相同，也未必能同样准确地呈现商品颜色，标称寿命同样需要长期使用数据来检验。"
+            }
+          ],
+          "insight": "多档调光和调色温产品值得优先复核。把每个型号的测试数据、灯体标识和包装逐档对照，能发现只拿最高亮度一档代表整只灯的问题。对零售采购方，先匹配所需流明和显色效果，再比较每瓦流明数，节电估算才有相同的照明基础。"
+        }
+      },
+      "image": "/images/cards/intel-canada-gsl-led-label-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/LED_bulb_800_Lm_Soft_white_2024.agr.jpg",
+      "imageCredit": "FEIT Electric 800流明、8.8瓦、120伏E26灯泡资料照，2024年购入，非加拿大新版标签样品。ArnoldReinhold / Wikimedia Commons，裁切转码，CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:LED_bulb_800_Lm_Soft_white_2024.agr.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-de-structured-invoice-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "德国联邦法律数据库《增值税法》第27条",
+      "sourceUrl": "https://www.gesetze-im-internet.de/ustg_1980/__27.html",
+      "locales": {
+        "zh": {
+          "title": "德国企业电子发票进入新阶段，年营业额超80万欧元的开票方须核对数据格式",
+          "lead": "从1月1日起，德国境内部分企业间交易结束纸质发票普遍过渡期。普通PDF和带结构化数据的混合发票，打开后可能看起来完全一样。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "德国本地仓库给零售商发了一份电子邮件，附件中的发票能打开、能打印，采购系统却读不到任何行项目。对在德国设有销售公司的中国企业，这种情况从2027年1月1日起多了一层影响。按德国《增值税法》第27条的过渡安排，开票方2026年总营业额超过80万欧元时，今年发生的适用德国境内企业间交易原则上要开具结构化电子发票。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这次变化落在开票环节。德国早在2025年就要求境内企业具备接收电子发票的能力，接收端可以使用电子邮箱。普通PDF同样能发到这个邮箱，但文件里若只有供人阅读的版面，缺少可由软件直接处理的结构化字段，就不满足新定义。仅把纸张扫描成图片再打包成PDF，也没有解决数据交换问题。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "科隆工商会列举了两种常用做法。采用XRechnung时，收件方可以通过阅读工具把结构化数据呈现为可读的发票。采用符合要求的ZUGFeRD混合格式时，同一个文件里既有可视化的PDF页面，又有嵌入的XML数据。假如业务员修改了页面上的金额，生成文件的程序却没有同步更新XML，税务处理原则上以结构化部分为准。企业归档时也要保留这部分数据，单独保存打印件会丢掉关键记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "80万欧元看的是开票企业上一年总营业额。恰好达到这一数额的企业仍可在2027年沿用一般过渡安排，使用纸质发票，或经接收方同意发送普通PDF。符合特定条件的电子数据交换方式另有过渡安排。总额不超过250欧元的小额发票和部分免税交易也有例外。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对国内软件团队，先要分清谁在向谁开票。中国工厂直接向德国进口商销售，与德国子公司向当地经销商供货，不能仅凭收货地址套用同一规则。系统上线后，自动对账能节省多少工作，还要看采购订单号、税额和行项目能否在交易双方的软件里准确匹配。"
+            }
+          ],
+          "insight": "验收混合发票时，可以让开票系统生成一笔含折扣的测试订单，收件端只读XML入账，再与原始订单和可视页面逐行核对。这个测试能发现舍入、折扣分摊和字段映射差异，单看打印预览发现不了这些问题。"
+        }
+      },
+      "image": "/images/cards/intel-de-structured-invoice-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Detlev-Rohwedder-Haus_Berlin.jpg",
+      "imageCredit": "柏林德国联邦财政部办公楼资料照。Jensens / Wikimedia Commons，作者已将照片置于公共领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Detlev-Rohwedder-Haus_Berlin.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-eu-ecall-packet-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "欧盟委员会",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32025R1871",
+      "locales": {
+        "zh": {
+          "title": "欧盟新车登记开始核查分组交换式 eCall，旧款库存车也要看通信版本",
+          "lead": "从1月1日起，在欧盟销售的部分新车即便此前拿到车型批准，也会因车载紧急呼叫系统只支持旧式网络而无法按常规程序首次登记。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "同一款车，去年已经上牌的一辆可以继续行驶，今年才准备交付的另一辆却可能卡在登记环节。2027年1月1日，欧盟针对车载紧急呼叫系统的过渡条款进入新阶段。对适用法规、在2018年3月31日之后获批的新车，如果车载系统不符合指定的分组交换通信规范，成员国主管机关在办理登记等手续时须将车辆一致性证书视为失效。受影响的主要是M1类乘用车和N1类轻型商用车。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项变化从车内很难看出来。发生严重碰撞时，车载系统可以自动向112报警，也可以由乘员按下求助键。接警中心需要收到车辆位置等最小数据集，还要能和车内人员通话。过去这套流程依赖第二代、第三代移动通信网络。随着运营商陆续关闭旧网，新一代系统改用第四代、第五代网络传输。德国汽车俱乐部指出，驾驶员发起求助的操作基本不变。车机能够联网导航，仍不足以证明紧急呼叫能在新网络上完成上述两项任务。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "欧盟委员会第2025/1871号授权法规给出了两套不同的时间表。今年申请新的型式批准，相关车辆和系统要满足EN 17184和EN 17240的2024年版标准，备用电源性能也有明确要求。对于已经获批、尚未登记的新车，今年仍认可法规列出的两份较早版本技术规范。到2028年1月1日，这条使用旧规范证明符合性的路径也将关闭。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "已登记车辆没有因此被统一要求改装。对尚未交付的库存车，国际交通法研究所梳理的多国做法表明，停产尾批车辆可否例外登记取决于所在国的审批，申请主体和证明期限也有差别。国内车企向欧洲发车前，可以按车辆识别代号核对通信模块、适用规范和目的国的例外批准。法规改变的是准入条件，事故发生地的信号覆盖、接警端处理和实际救援耗时仍要分别观察。"
+            }
+          ],
+          "insight": "判断出口风险时，最有用的是逐车匹配批准版本和预计登记日。同一车型可能装有不同批次的通信模块，而欧盟对新申请和既有批准设置了两个过渡节点，按车型名称统计库存容易漏掉无法按期交付的车辆。"
+        }
+      },
+      "image": "/images/cards/intel-eu-ecall-packet-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/E-call_in_a_vw_e-golf_2018.jpg/1280px-E-call_in_a_vw_e-golf_2018.jpg",
+      "imageCredit": "大众 e-Golf 2018 车内紧急呼叫按钮资料照，仅示意操作位置，非新一代通信模块。Marius Vassnes / Wikimedia Commons，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:E-call_in_a_vw_e-golf_2018.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-eu-heat-pump-duct-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "欧盟委员会气候行动总司",
+      "sourceUrl": "https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en",
+      "locales": {
+        "zh": {
+          "title": "欧盟收紧小型热泵制冷剂限制，部分室内双风管机型获得一年过渡期",
+          "lead": "同样是12千瓦的空气源热泵，向水路供热还是直接向室内送风，会影响新规何时适用。室内安装的一体机还要核对空气从哪里来。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2027年1月1日起，额定容量不超过12千瓦的分体式空气源热泵，如果把热量送给水系统，原则上不得再使用全球变暖潜值达到或超过150的含氟温室气体作为制冷剂投放欧盟市场。欧盟委员会列出的相同容量空气对空气分体系统，适用这道门槛的日期则是2029年1月1日。两类设备均保留满足现场安全要求所必需的例外。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这两年时间差很容易被“空气源”三个字掩盖。前一种设备把热量交给水，再通过地暖或散热器给房间供暖。后一种直接调节空气温度。若一家工厂同时为两类产品采购制冷剂，沿用同一份物料表，出货时就可能遇到不同的市场准入结果。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "以常用的R32为例，欧盟委员会给出的百年全球变暖潜值为675，超过新门槛。这个指标比较的是相同质量气体排入大气后带来的增温影响。它不能用来推算一台热泵冬天要用多少电。评估替代机型时，仍需在相同室外温度和供水温度下比较制热量与耗电量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "今年还有一项容易误读的临时安排。欧盟第2026/2486号实施条例给特定室内机型留出一年过渡期，截止到12月31日。其中一类是额定容量不超过12千瓦、装在室内并通过双风管与室外换气的空气对水一体机。欧委会网站刊载的澄清文件说明，这类固定双风管设备在相关条款下按分体系统管理。只从室内取风的热水热泵不在这项豁免之内，符合条件的设备还须标明限定用途。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对向欧洲供货的中国厂商，另一个关键节点是进口时间。欧洲热泵协会解释，进口设备在欧盟海关放行进入自由流通属于投放市场。去年签单或装船、今年才办完进口手续的订单，不能只凭出厂日期判断适用规则。已安装设备也不会因为新机投放门槛改变而一律需要拆换。"
+            }
+          ],
+          "insight": "筛选跨年订单时，先对照水路图和风管图确认系统类别，再查额定容量、制冷剂和海关放行记录。只按“一体机”筛库存，会把按分体规则管理的固定双风管设备分错类，也容易把一年期豁免套给普通热水机。"
+        }
+      },
+      "image": "/images/cards/intel-eu-heat-pump-duct-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Waermepumpe_Au%C3%9Feneinheit_mit_Elekroauto.jpg",
+      "imageCredit": "空气源热泵室外机资料照，仅示意供暖设备，非室内双风管豁免机型。Mueller felix / Wikimedia Commons，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Waermepumpe_Au%C3%9Feneinheit_mit_Elekroauto.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-gb48001-mechanical-release-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "工业和信息化部装备工业发展中心",
+      "sourceUrl": "https://www.miit-eidc.org.cn/art/2026/12/28/art_1657_13092.html",
+      "locales": {
+        "zh": {
+          "title": "汽车车门把手新国标开始执行，机械开门与手部空间分两步验收",
+          "lead": "从1月1日起，新申请型式批准的车型开始执行车门把手强制性国标。外把手在不同状态下要给手留多大空间，另有一年过渡期。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2027年1月1日，强制性国家标准《汽车车门把手安全技术要求》进入实施阶段。工业和信息化部装备工业发展中心在车辆准入通知中把新申请型式批准车型的执行日期分成两档。除第4.1.1.3条外，其余要求从今天起执行。单列出来的这一条针对外把手的手部操作空间，从2028年1月1日起执行。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这两个日期对应两道不同的工程问题。第一道是车门能否通过机械方式打开。对于标准涉及的车门，背门除外，内侧和外侧都要有机械释放手段。平时按一下按钮就能电动开门的车型，也要给乘员和车外人员保留机械开门的路径。内侧至少要有一个便于乘员识别的机械释放把手，安装位置还要考虑乘员坐在对应座位时，视线会不会被内饰遮挡。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "外侧的考核还考虑了车辆已经上锁的情况。对于使用电控或自动激活式门锁的车辆，在不可逆约束装置展开、动力电池发生热扩散等规定情形下，车外人员应能不用工具，通过外把手机械释放打开车门。考核有明确的触发条件，不能由此推断车身遭受严重挤压、门框变形之后任何车门都一定能打开。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "第二道问题是人手能否够到并操作这套机构。按下一阶段的要求，外把手处于不同状态时，它与车身表面之间都要留出能够容纳标准规定模块的操作空间。这会直接影响把手收回后与车身齐平的设计。即使内部已有机械拉索，设计团队仍要验证手指能否伸入并完成动作。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "已获批准车型还有过渡安排。中国汽车技术研究中心专家在解释标准时指出，到2029年1月1日，生产的所有适用车型都要符合要求。消费者在今年看到的在售车辆可能处于不同的执行阶段，仅凭购车日期无法判断一辆车适用哪一档要求。"
+            }
+          ],
+          "insight": "车企验证机械开门方案时，可以把测试拆成“找到把手、握住把手、带动门锁”三个动作。最后一步在台架上成功，仍可能掩盖前两步的问题。让不熟悉该车型的人分别从车内和车外操作，记录首次找到把手和完成开门所需的时间，更能暴露设计上的盲点。"
+        }
+      },
+      "image": "/images/cards/intel-gb48001-mechanical-release-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Car_Handle.jpg",
+      "imageCredit": "汽车门把手资料照，非合规测试样车。Margeorge / Wikimedia Commons，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Car_Handle.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-mataian-bridge-north-20261231",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-31",
+      "displayDate": "2026-12-31",
+      "line": "资讯",
+      "source": "公路局东区养护工程分局",
+      "sourceUrl": "https://thbu4.thb.gov.tw/News_Content_table.aspx?n=5066&s=313454&sms=13366",
+      "locales": {
+        "zh": {
+          "title": "花莲马太鞍溪桥北上桥面开放双向通行，梁底比旧桥抬高约9米",
+          "lead": "台9线恢复使用永久桥跨越马太鞍溪。新桥把主跨加大到85米，桥墩外包钢板，上游另设多道水位计。南下线仍在施工。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2026年12月31日中午12时，台湾花莲台9线马太鞍溪桥北上线开放双向通车。前一天举行的是复建工程通车典礼。对往返花东的车辆来说，这次转换意味着两个方向的车流都可以走上新建的永久桥，但仍需共用一侧桥面。复建桥全长564米，单侧宽14米，另一侧的南下线尚未交付。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "旧桥在2025年9月23日的堰塞湖溢流中被冲断。抢修团队先在当年10月打通涵管便道，随后在2026年元旦启用钢便桥。临时通道承担交通的这一年里，永久桥施工遭遇了河床快速淤积的问题。5月15日暴雨带来的泥沙埋住河道内六座在建桥墩的基础，清淤就花了50天。8月底至9月初，工区又多次受到泥石流影响，施工方还需随堤防治理方案调整设计。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "新桥在两个方向上扩大了洪水通过的空间。竖向看，梁底高程达到180米，比旧桥抬高约9米，比两岸堤顶高约1.8米。横向看，主跨加大至85米，水流在主跨下有了更宽的通道。上部采用钢箱梁和混凝土桥面板，下部采用直径1.5米的全套管基桩，框架式桥墩柱周围包覆钢板，以增强抵抗横向剪力和洪流冲击的能力。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "施工期间，公路部门还在上游布置了多道水位计，把流域雷达回波与堰塞湖监测信息结合起来。监测能为工区和道路管理人员提供判断水情的依据。公开资料尚未给出不同雨量下的预警提前量，也没有新桥经历同等级洪水后的冲刷实测数据。公路部门把南下线通车目标定在2027年7月，届时两侧桥面的交通组织还需另行确认。"
+            }
+          ],
+          "insight": "从六座桥墩基础被埋的经历看，评价这座桥的防洪能力，要持续测量汛后河床与梁底之间还剩多少空间。梁底抬升是固定的，泥沙淤积会改变实际净空。把河床断面复测与上游水位记录放在一起，才能判断哪些位置应优先清淤或加强巡检。"
+        }
+      },
+      "image": "/images/cards/intel-mataian-bridge-north-20261231.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Matai%27an_Creek_Bridge.jpg",
+      "imageCredit": "交通部公路局東區養護工程分局 / Wikimedia Commons，依政府网站资料开放宣告署名使用。2022年马太鞍溪旧桥资料照，供改建前后对照。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Matai'an_Creek_Bridge.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-php82-upstream-20261231",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-31",
+      "displayDate": "2026-12-31",
+      "line": "资讯",
+      "source": "PHP 项目组",
+      "sourceUrl": "https://www.php.net/supported-versions.php",
+      "locales": {
+        "zh": {
+          "title": "PHP 8.2 结束官方安全支持，8.4 转入仅修复关键安全问题阶段",
+          "lead": "PHP 项目组公布的受支持分支现从 8.3 起步。仍在使用 8.2 的网站可以继续运行，维护团队需要查清后续补丁由谁提供。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2026年12月31日，PHP 8.2 的官方安全维护期结束。跨年后，PHP 项目组的受支持版本表列出 8.3、8.4、8.5 和 8.6 四个分支。对于还在用 8.2 处理订单、生成网页或执行定时任务的团队，这次变化首先影响的是下一次需要修复软件问题时，能从哪里取得更新。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "8.2 的常规缺陷修复早就结束了。项目组在发布 8.2.27 时，已将其列为该系列最后一个常规修错版本，并把后续安全修复的截止日定在2026年最后一天。按照项目组的维护方式，一个分支先接受常规缺陷和安全问题修复，之后两年只处理关键安全问题。这一阶段按需发布，可能连续出现几个小版本，也可能没有更新。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "同一天跨过维护节点的还有 8.4。它刚结束常规维护，仍可获得关键安全修复至2028年12月31日。相比之下，8.3 的安全支持只剩到2027年底。若一套老系统受插件兼容性限制，只能从 8.2 升至 8.3，团队在安排本次改造时就得为下一次迁移预留时间。能兼容 8.5 的应用则还有到2027年底的常规维护期，之后安全支持延续到2029年底。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "托管平台的时间表还要单独看。以 Pantheon 为例，该平台将2027年3月14日设为 8.2 的停售节点，此后新建站点不能再选择这个版本。已在运行的站点可以继续使用，平台表示在停售期间会应用能够获得的安全补丁，尚未确定移除日期，并承诺移除前至少提前90天告知用户。这项安排只适用于该平台，也没有保证每个新问题都会有对应补丁。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "国内团队交接网站时，可以把网页服务、命令行任务和新站部署模板分开验收。老站能够打开，只能说明当前环境还在运行。如果复制站点时仍由旧模板指定 8.2，新环境可能已不再提供这个选项。用一份备份在目标版本上恢复站点，逐项跑通登录、下单和后台任务，才能同时检查应用兼容性与重建能力。"
+            }
+          ],
+          "insight": "判断迁移优先级时，应先核对补丁来源，再看环境能否重建。托管商可能继续维持老站，却先关闭新建入口。对依赖快速恢复的业务，这个时间差会让一次普通的扩容或灾备切换提前变成版本升级。"
+        }
+      },
+      "image": "/images/cards/intel-php82-upstream-20261231.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Custom-software-developement-php-net.JPG",
+      "imageCredit": "PHP 代码资料照，非特定版本界面。Ron23545 / Wikimedia Commons，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Custom-software-developement-php-net.JPG",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-sg-erp2-obu-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "新加坡陆路交通管理局",
+      "sourceUrl": "https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/ERP.html",
+      "locales": {
+        "zh": {
+          "title": "新加坡启用卫星定位道路收费，外地车没装终端怎么计费？",
+          "lead": "从1月1日起，新加坡按新规则识别车辆经过收费点的行为。境外注册车辆可以不装车载单元，但停留期间的收费运行日会影响账单。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2027年1月1日，新加坡陆路交通管理局启动第二代电子道路收费系统 ERP 2 的切换。旧系统有一条直观的识别线索，司机抬头就能看到横跨道路的收费门架。新系统借助全球导航卫星系统定位，由车载单元判断车辆何时经过收费地点，并计算相应费用。收费点仍然存在，只是识别车辆的工作转移到了车上。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "在收费地点附近，司机可以留意路面的蓝色椭圆标记和路旁标志。车载单元会在驶入前提示收费信息，经过时再显示扣款金额。即使还看得到旧门架，也不能只凭门架判断是否要付费。此次切换沿用按收费地点识别通行的方式，司机无法单凭一趟行程跑了多少公里算出费用。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "新加坡注册且符合条件的车辆从当天起必须安装车载单元。不能驶上本岛公共道路的部分工程设备、限于港区等特定场所使用的车辆以及挂车等有例外。陆交局公布的安装进度有明确时间范围，截至2026年12月1日，符合条件的本地注册车辆中已有99%完成安装。这个比例反映终端覆盖情况，无法说明系统识别每次通行的准确率。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对从马来西亚等地驶入新加坡的跨境车队，变化落在另一张账单上。境外注册车辆可以自行选择是否安装终端。未安装的车辆按在新加坡停留期间遇到的收费运行日计费，摩托车每天3新元，其他车辆每天10新元。周六、周日和公共假日不运行。因此，元旦当天规则生效，恰逢公共假日，当天本身不计入这笔日费。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "如果车载扣款没有成功，司机可查看屏幕通知，通过车载单元或陆交局的线上服务补缴。普通道路收费漏缴有七天宽限期，新规将这项安排也用于漏缴电子日许可证费用的车辆。"
+            }
+          ],
+          "insight": "跨境车队评估是否装机，首先要从行程记录里数出收费运行日，再把这些日子的实际路线和过点时段逐一对应到费率表。两辆每月入境次数相同的货车，一辆经常跨工作日停留，另一辆只在周末往返，安装终端能节省的费用可能相差很大。"
+        }
+      },
+      "image": "/images/cards/intel-sg-erp2-obu-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/ERP2.0_On_Board_Unit_display.jpg/1280px-ERP2.0_On_Board_Unit_display.jpg",
+      "imageCredit": "新加坡 ERP 2 车载单元显示屏实拍，Sgconlaw / Wikimedia Commons，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:ERP2.0_On_Board_Unit_display.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-uk-eu-ev-cell-origin-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "英国税务与海关总署",
+      "sourceUrl": "https://www.gov.uk/guidance/using-temporary-rules-of-origin-arrangements-for-electrified-vehicles-and-batteries-traded-between-the-uk-and-eu",
+      "locales": {
+        "zh": {
+          "title": "英欧电动车原产地新规开始适用，磷酸铁锂与三元电芯如何合并核算？",
+          "lead": "1月1日起，英欧贸易中的动力电池和电动车适用更严格的原产地规则。符合条件的电芯可跨技术路线分配原产资格，但合格总数不能增加。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2027年1月1日，英国与欧盟之间交易的电动车及动力电池开始适用新一阶段的产品原产地规则。对于在当地生产、向英吉利海峡另一侧供货的电池厂，同一核算期内，使用不同正极材料的电芯可以在规定条件下共同记账。工厂仍要算出有多少电芯符合原产地要求，但有机会把这些资格分配给另一条产线的产品。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "英国税务与海关总署给出了一家工厂的假设案例。工厂在一个核算期内生产10万颗电芯，其中6万颗磷酸铁锂电芯不符合原产要求，4万颗镍锰钴三元电芯符合要求。采用库存分账方法，企业最多可以在这两类电芯中为4万颗分配原产资格，包括使用非原产正极活性材料的磷酸铁锂电芯。如果把4万个名额全部分给后者，原来那批三元电芯就不能再用同一批资格申报优惠。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这项安排来自英欧双方2026年12月21日通过的决定。针对今年开始适用的规则，分账办法可用到2029年年底。英国指南规定，企业要通过库存管理系统记录生产、分配和销售情况，核算期最长12个月。期末没有用完的数量不能结转，下期生产的合格电芯也不能倒过来填补上期缺口。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "另有一项期限较短的单证安排。符合过渡规则、且有2026年年底前出具的有效供应商声明或同等文件支持的产品，相关原产地声明最晚可延用至2028年年底。供应商要分清客户依靠的是旧文件还是新一阶段的生产记录。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "电池环节的核算结果也不能直接套用到整车上。按英国指南，走新规则的整车还要单独核查非原产材料的价值占比，上限为45%。中国工厂直接出口到英国或欧盟的电芯，也不会因为当地客户使用分账办法就自动获得英欧之间的优惠资格。"
+            }
+          ],
+          "insight": "对给欧洲工厂供货的中国材料商，客户的采购弹性取决于当地合格产量和出口节奏。如果合格电芯集中在年底下线，而工厂按季度结账，第四季度的产量就无法填补第一季度的缺口。谈年度供货量时，核对客户的结账周期和分月排产比只看全年产能更有用。"
+        }
+      },
+      "image": "/images/cards/intel-uk-eu-ev-cell-origin-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/NMUK.JPG",
+      "imageCredit": "John_the_mackem / Wikimedia Commons，英国桑德兰日产工厂资料照，非文中算例企业。裁切转码沿用 CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:NMUK.JPG",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-vanki-wind-sixth-20261231",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-31",
+      "displayDate": "2026-12-31",
+      "line": "资讯",
+      "source": "印度国家电力公司 NTPC",
+      "sourceUrl": "https://ntpc.co.in/sites/default/files/announcement/2026/2026-12/31122026_COD_0.pdf",
+      "locales": {
+        "zh": {
+          "title": "印度 Vanki 风电项目第六批投运，半年内六次披露合计新增94.5兆瓦",
+          "lead": "古吉拉特邦这座风场最新投运15.75兆瓦。它同时涉及全天候供电和混合能源项目，单看风机容量还无法判断逐时供电表现。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "印度当地时间2026年12月31日零时，古吉拉特邦卡奇地区纳卡特拉纳的 Vanki 风电项目再有15.75兆瓦进入商业运行。开发主体是印度国家电力公司 NTPC 通过旗下绿色能源公司控股的 NTPC 可再生能源公司。绿色能源公司在12月30日披露了这批容量的商运安排，母公司次日向交易所报送文件，列明生效时间。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "把这座风场的六次公告按时间排开，可以看到一个分批投产的过程。7月披露的首批为50.4兆瓦。9月有三批，分别为6.3兆瓦、9.45兆瓦和6.3兆瓦。12月先有6.3兆瓦，月底又增加15.75兆瓦。六批合计94.5兆瓦，其中超过一半来自首批。若把每次披露都理解成整座风场落成，就会重复计算项目数量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这批机组对应的供电安排也容易引起误读。公告同时列出了两组数字，一组是印度铁路能源管理公司500兆瓦全天候供电项目下的1050兆瓦风电部分，另一组是印度太阳能公司第七批混合能源项目中300兆瓦项目下的100兆瓦风电部分。文件没有把本次新增的15.75兆瓦在两者之间逐项分摊，因而不能给两份合同各记一次新增容量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对照两级公司的披露还能看出统计范围的差异。绿色能源子集团的商业运行容量由11436.89兆瓦升至11452.64兆瓦。母公司统计的整个集团装机容量则为91696兆瓦，其中商业运行容量90616兆瓦。子集团已经包含在集团内。上述数据记录的是进入商业运行的设备规模，公告没有给出新机组首日上网电量、夜间出力曲线或低风速时段的履约记录。"
+            }
+          ],
+          "insight": "国内做风光配套供电的团队可以把这组六批公告当作核算工程进度的样本。验证全天候供电能力还需要把各时段交付电量与合同要求逐一对齐，尤其要看低风时段由什么电源补足、成本多少。仅凭配套风电装机超过合同规模两倍，无法推算缺电时长。"
+        }
+      },
+      "image": "/images/cards/intel-vanki-wind-sixth-20261231.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Windmills_of_gujarat.jpg",
+      "imageCredit": "印度古吉拉特邦风机资料照，非 Vanki 项目现场。Priyaansh pandey / Wikimedia Commons，裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Windmills_of_gujarat.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-wpd-293-germany-20261231",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2026-12-31",
+      "displayDate": "2026-12-31",
+      "line": "资讯",
+      "source": "维斯塔斯北欧及中欧区（Placera 刊载公告原文）",
+      "sourceUrl": "https://www.placera.se/pressmeddelanden/vestas-wind-systems-vestas-announces-293-mw-of-new-orders-with-wpd-in-germany-20261231",
+      "locales": {
+        "zh": {
+          "title": "德国开发商 wpd 为八个风电项目订下47台风机，三种机型怎样分配？",
+          "lead": "丹麦维斯塔斯披露德国客户总计293兆瓦的确定订单。单机功率最大的7.2兆瓦机型拿到18台，数量最多的却是6.2兆瓦机型。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2026年12月31日，丹麦风机制造商维斯塔斯在汉堡公布了德国开发商 wpd 的八个风电项目订单。按公告逐项统计，这批订单共有47台风机，跨越 EnVentus 和4兆瓦两个产品平台，单机功率从4.2兆瓦到7.2兆瓦。维斯塔斯将其列为确定订单，尚未披露交货和调试时间。德国电网何时能接收这批机组发出的电力，目前还没有时间表。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "订单明细里有一组很直观的对照。三个项目各选了6台、7台和8台单机功率6.2兆瓦的 V162，合计21台。另三个项目选了单机功率7.2兆瓦的 V172，其中两个项目各用5台，另一个用8台。余下两个项目选择单机功率4.2兆瓦的 V150，分别采购5台和3台。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "以容量接近的两个项目为例，6台 V162 的铭牌功率相加为37.2兆瓦，5台 V172 则是36兆瓦。两者只差1.2兆瓦，后者少了一个机位。对风场建设方来说，这意味着可以少建一座风机基础，但更大机型的运输、吊装和基础工程费用还需要单独核算。维斯塔斯表示选型考虑了场址条件，未公布八处场址的风速分布、道路条件或塔架高度，无法从订单反推哪种组合的单位发电成本更低。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "三种机型还有一个容易被忽略的细节。按台数乘以各自标称功率，三组分别为130.2兆瓦、129.6兆瓦和33.6兆瓦，合计293.4兆瓦，与公告按整数列示的293兆瓦相符。若把表格里八行已经取整的数字直接相加，结果却是294兆瓦。核算设备规模时保留单机功率的小数位，最后再统一取整，就能避免把这点差额误读成新增容量。"
+            }
+          ],
+          "insight": "6.2兆瓦和7.2兆瓦机型的总功率几乎相同，前者却要多设三个机位。对国内风电开发团队，更值得比较的是在相同场址、相同送出上限下，减少机位节约的土建和运维成本能否覆盖大机组增加的运输与吊装成本。不同场址的订单只能提供比较思路。"
+        }
+      },
+      "image": "/images/cards/intel-wpd-293-germany-20261231.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Vestas_V162_Enventus_Gro%C3%9Fe_Schanze.jpg",
+      "imageCredit": "Windrad7 / Wikimedia Commons，CC0 1.0。德国 Große Schanze 的维斯塔斯 V162 EnVentus 资料照，非本批项目现场。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Vestas_V162_Enventus_Gro%C3%9Fe_Schanze.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "intel-wuhu-rail-headway-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "芜湖市运达轨道交通建设运营有限公司",
+      "sourceUrl": "https://www.wuhurailtransit.com/OperationalAnnouncements/info.aspx?itemid=497288",
+      "locales": {
+        "zh": {
+          "title": "芜湖单轨启用新运行图，两条线高峰发车间隔都压到5分钟内",
+          "lead": "芜湖1号线和2号线一期的工作日高峰计划间隔只差4秒，上线列车却相差10列。元旦按休息日安排，乘客还要看另一组时间。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "2027年1月1日起，芜湖轨道交通启用新版列车运行图。运营方将1号线工作日高峰的计划行车间隔定为4分58秒，2号线一期定为4分54秒。两个高峰窗口分别是上午7点至9点和下午5点至7点。元旦假期出行要看休息日安排，1号线计划每8分25秒一班，2号线一期每7分21秒一班。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "要把车站里两班车之间的时间压到接近5分钟，两条线需要调动的车辆数量差别很大。1号线在平峰和休息日安排13列车上线，工作日高峰增至22列。2号线一期则从8列增至12列。这里增加的9列和4列是同一张运行图中不同时段的配车差额，不能据此推断运营方新买了13列车。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "把时间换算成发车频率，差别会更直观。假定列车均匀到站，1号线单方向平峰每小时约有7.1班，高峰约12.1班。2号线一期平峰约8.2班，高峰约12.2班。按同一方向的发车间隔乘以上线列车数粗算，1号线高峰时一列车完成一次周转约需109分钟，2号线一期约需59分钟。这能解释为什么两条线班次接近，配车数量却几乎相差一倍。估算包含折返等时间，不能拿来当作乘客单程乘车时长。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "对需要换乘公交的乘客，另一项变化发生在出站之前。运营方与公交集团在1号线博览中心站和2号线神山口站试点换乘信息屏，乘客可以在站内查看周边公交动态。现有公告只确认了这两座车站，尚未披露公交到站信息的更新延迟，也没有给出换乘等待时间的实测变化。工作日高峰的实际行车间隔还需结合节后到站记录验证。"
+            }
+          ],
+          "insight": "判断加密班次的效果，除了统计每小时开出多少班车，还应看最拥挤车站连续两班之间的最长空档。如果前车因上下客时间过长而延误，后车很快追上，小时总班次可能达标，站台却仍会积压乘客。把实际到站间隔与滞留人数对照，才看得出加车是否用在最需要的时段。"
+        }
+      },
+      "image": "/images/cards/intel-wuhu-rail-headway-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Interior_of_Wuhu_Rail_Transit_Line_1_20260517_01.jpg",
+      "imageCredit": "芜湖轨道交通1号线车厢资料照，4084470 0.smil / Wikimedia Commons，CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ ，裁切转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Wuhu_Rail_Transit_Line_1_20260517_01.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
       "id": "flash-duskroom-android-color-20270101",
       "channel": "intel",
       "kind": "flash",
@@ -76566,6 +79082,1786 @@
     }
   ],
   "classics": [
+    {
+      "id": "classic-canon-f1-film-back-1971",
+      "name": "佳能 F-1 换上长片后背，一次能拍完十米胶片",
+      "gist": "固定好机位，人在远处按快门。拍完一卷又得跑回去开后盖，怎么办？佳能给初代F-1准备了能装两只片盒的后背。",
+      "source": "佳能相机博物馆、马来西亚摄影器材档案 MIR、Canon Classics",
+      "sourceUrl": "https://global.canon/en/c-museum/product/film78.html",
+      "occurredAt": "1971",
+      "image": "/images/cards/classic-canon-f1-film-back-1971.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "摄影器材",
+      "state": null,
+      "risk": "长片后背要搭配马达和专用片盒，装片也需专门工具。",
+      "gap": "以初代机身上市年份为准，封面展示装有眼平取景器的初代机身，未装长片后背。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Canon_F-1_%2813746363604%29.jpg",
+      "imageCredit": "s58y 摄，Canon F-1 (13746363604)，Wikimedia Commons，CC BY 2.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Canon_F-1_%2813746363604%29.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本 · 佳能 F-1",
+        "opening": "把相机架在够不着的地方，接上遥控装置，快门就可以隔空按下去。可在胶片时代，第一张拍完之后，还有件事得有人替你做。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "手指还得拨一下",
+            "body": "1971年3月上市的初代佳能F-1，是一台使用三十五毫米胶片的单反相机。按下快门，下一格胶片还在暗盒里。用标准机身拍摄，拇指得把机顶的过片扳手拨过一百八十度，也可以分几次拨完。拍摄者一旦离开机位，光有遥控快门就不够了。",
+            "facts": [
+              {
+                "label": "机身上市",
+                "value": "1971年3月"
+              },
+              {
+                "label": "过片行程",
+                "value": "180度"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把机背换成两个片仓",
+            "body": "要在无人照看的时候连续拍上许多张，佳能给这套系统配了可替换的长片后背。背后左右各装一只专用片盒，一边把还没曝光的胶片送出来，另一边把拍好的胶片收进去。中间那一段照旧从快门后方经过。十米长的胶片装进去，一次能拍二百五十张。",
+            "facts": [
+              {
+                "label": "胶片长度",
+                "value": "10米"
+              },
+              {
+                "label": "容量",
+                "value": "250张"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两台马达得走在一起",
+            "body": "过片和收片是两件事。机身配套的马达负责向前输送胶片，后背里的微型电机同步把它卷起来。后背和马达装置用三芯接头连接，整段拍完会自动停机。省下的是拍摄途中反复换卷的时间，开拍前却要先用专用装片器把长胶片装进片盒。",
+            "facts": [
+              {
+                "label": "收片动力",
+                "value": "后背内置微型电机"
+              },
+              {
+                "label": "连接",
+                "value": "三芯接头"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "换一处附件，改变一项工作",
+            "body": "这台机器连取景器都可以换。把标准的眼平五棱镜取景器换成伺服自动曝光取景器，摄影师就能选定快门速度，让相机控制光圈。今天设置远程机位，仍得分开考虑谁来触发、谁管曝光、能存多少张。初代F-1把这些决定摆在了机身的不同接口上。",
+            "facts": [
+              {
+                "label": "标准取景器",
+                "value": "眼平五棱镜"
+              },
+              {
+                "label": "选配自动曝光",
+                "value": "快门优先"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-cape-henry-daymark-1881",
+      "name": "亨利角新灯塔亮了，百米外的老塔为什么还要留着？",
+      "gist": "旧塔不再负责夜间发光，白天却仍能给船员一个固定的测量参照。两座塔之间的距离，让人看见航标的两种用法。",
+      "source": "美国国家公园管理局、弗吉尼亚历史保护协会、McPherson Design Group",
+      "sourceUrl": "https://www.nps.gov/came/cape-henry-lighthouses.htm",
+      "occurredAt": "1881",
+      "image": "/images/cards/classic-cape-henry-daymark-1881.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航海设施",
+      "state": null,
+      "risk": "对塔身稳定性的担忧促成另建新塔，现代勘察发现的裂缝原因不能直接倒推到十九世纪。",
+      "gap": "以第二座灯塔建成年份记录，封面为1792年竣工的老塔。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Cape_Henry_Lighthouse_Old_%28244865851%29.jpeg",
+      "imageCredit": "Randy Everette 摄，Cape Henry Lighthouse Old，2018年，500px 经 Wikimedia Commons，CC BY-SA 3.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Cape_Henry_Lighthouse_Old_%28244865851%29.jpeg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国弗吉尼亚海滩 · 亨利角灯塔",
+        "opening": "船从大西洋驶向切萨皮克湾，岸上有两座相距不过一百多米的灯塔。夜里靠灯光辨认入口，到了白天，连那座早就不亮的石塔也能帮上忙。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先给海湾入口立一个记号",
+            "body": "1792年10月，小约翰·麦库姆承建的亨利角灯塔落成。工人用阿奎亚砂岩把塔身砌起来，工程花费一万七千七百美元。这座塔守在通往切萨皮克湾的航路旁。美国内战期间它一度受损，为了让船只继续得到入湾指引，北方军队又把它修了起来。",
+            "facts": [
+              {
+                "label": "老塔竣工",
+                "value": "1792年10月"
+              },
+              {
+                "label": "塔身石料",
+                "value": "阿奎亚砂岩"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把新的灯装到另一座塔上",
+            "body": "到了十九世纪后期，老塔的稳定性让人担忧。1881年，第二座灯塔在距离石塔约三百五十英尺的地方建成，换算下来约一百零七米。站在岸上分辨两座塔很容易，旧塔露着砂岩本色，新塔外墙则涂成醒目的黑白两色。夜间引航的任务从此有了新的承担者。",
+            "facts": [
+              {
+                "label": "新塔建成",
+                "value": "1881年"
+              },
+              {
+                "label": "两塔间距",
+                "value": "约107米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "熄灯之后，留下的是一个方位",
+            "body": "白天看得清海岸时，船员可以把老塔当作三角定位的参照。只知道老塔在哪个方向，船的位置还可能落在同一条方位线上的许多地方。再看向另一处位置已知的岸标，从海图上分别画出对应的方位线，两线相交处就给出了船位的估计。老塔在这一步提供的是一个能反复认出的固定点。",
+            "facts": [
+              {
+                "label": "旧塔保留用途",
+                "value": "日间航标"
+              },
+              {
+                "label": "观测量",
+                "value": "岸标相对船的方向"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "今天还要量塔自己动没动",
+            "body": "旧塔在1930年交由弗吉尼亚历史保护协会照管。后来参与维修的工程团队发现，埋在结构里的金属件锈蚀会引起竖向裂缝，于是安装了裂缝监测装置。2015年，他们又到现场检查塔顶和砖石塔身之间有没有相对位移。近旁的黑白灯塔如今已自动运行，仍由美国海岸警卫队维护。",
+            "facts": [
+              {
+                "label": "塔顶专项勘察",
+                "value": "2015年"
+              },
+              {
+                "label": "新塔运行方式",
+                "value": "自动运行"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-chestnut-hill-leavitt-1894",
+      "name": "波士顿栗树山泵站的三号机，为什么从主力退到备用席？",
+      "gist": "为了给高处送水，工程师想办法让水泵跑得更快。决定哪台机器长期当班的，还有它多久得停下来检修一次。",
+      "source": "美国机械工程师学会、波士顿大都会水务博物馆",
+      "sourceUrl": "https://www.asme.org/about-asme/engineering-history/landmarks/2-leavitt-riedler-pumping-engine",
+      "occurredAt": "1894",
+      "image": "/images/cards/classic-chestnut-hill-leavitt-1894.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "供水工程",
+      "state": null,
+      "risk": "特殊结构需要频繁维护，后来转为辅助泵。",
+      "gap": "按三号机组安装年份记载。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Leavitt-Riedler_Pumping_Engine.JPG",
+      "imageCredit": "Marcbela 摄，Leavitt-Riedler Pumping Engine，Wikimedia Commons，CC0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Leavitt-Riedler_Pumping_Engine.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国波士顿 · 栗树山泵站",
+        "opening": "住在坡上的人拧开龙头，水得先爬上坡。波士顿曾把这件事交给一台连汽缸外壁都要用蒸汽保温的大机器。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "水库旁为什么还要建泵站",
+            "body": "水能顺坡往下流，送到高处却得另找动力。波士顿在布赖顿的栗树山水库南侧建了高区供水泵站。1887年开站时，站里已经装了两台霍利－加斯基尔抽水机，每台一天能抽八百万美制加仑。七年后，工程师利维特设计的三号机进了站，接过主力供水的任务。",
+            "facts": [
+              {
+                "label": "泵站启用",
+                "value": "1887年"
+              },
+              {
+                "label": "三号机安装",
+                "value": "1894年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "让一股蒸汽接连做三次功",
+            "body": "三号机用三级膨胀的蒸汽机带动水泵。蒸汽在一个汽缸里膨胀做功，压力和温度随之下降，接下来还得推动下一级活塞。利维特在汽缸之间装了管式再热器，又给各缸的缸盖和缸筒套上蒸汽夹套。锅炉送来的高压蒸汽分出一路，给这些部件供热。",
+            "facts": [
+              {
+                "label": "动力形式",
+                "value": "三级膨胀"
+              },
+              {
+                "label": "级间加热",
+                "value": "管式再热器"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "抽得越快，阀门越要跟得上",
+            "body": "把视线从汽缸移到水泵，会发现两套各有分工的阀门。蒸汽机的每个汽缸装有四个格栅阀，各靠自己的凸轮控制开合。水泵那一端，活塞往复得越快，留给进出水阀动作的时间就越短。利维特采用了奥地利教授里德勒设计的泵阀机构，让水泵能以更高的速度运转。",
+            "facts": [
+              {
+                "label": "汽缸配汽",
+                "value": "每缸四个格栅阀"
+              },
+              {
+                "label": "泵阀设计来源",
+                "value": "里德勒教授"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "值班表给出的答案",
+            "body": "三号机运转时效率不错，特殊的设计却需要频繁检修。更可靠的阿利斯机组装好后，三号机改做辅助泵，到1928年退役。今天在大都会水务博物馆的大厅里，还能把它和阿利斯、沃辛顿两台原机放在一起看。给城市选泵，除了算开机一天能送多少水，还得算检修那天谁能接班。",
+            "facts": [
+              {
+                "label": "停用年份",
+                "value": "1928年"
+              },
+              {
+                "label": "馆内保存",
+                "value": "三台原装蒸汽抽水机"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-franklin-spinning-bowls-1761",
+      "name": "富兰克林的玻璃琴，为什么不用往杯里加水了？",
+      "gist": "大小不同的玻璃碗套在同一根轴上，脚负责旋转，手指只管在碗沿选音。",
+      "source": "富兰克林研究所、美国独立厅协会、威廉斯堡殖民地基金会",
+      "sourceUrl": "https://fi.edu/en/science-and-education/collection/benjamin-franklins-glass-armonica",
+      "occurredAt": "1761",
+      "image": "/images/cards/classic-franklin-spinning-bowls-1761.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "乐器机械",
+      "state": null,
+      "risk": "玻璃碗制造时便要控制音高，演奏仍要保持手指湿润。",
+      "gap": "按富兰克林完成发明的年份记载。封面是大都会艺术博物馆的18世纪同类藏品，非富兰克林原琴。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/501781/1018631/main-image",
+      "imageCredit": "The Metropolitan Museum of Art，Glass Harmonica，89.4.1211，The Crosby Brown Collection of Musical Instruments, 1889，Public Domain。",
+      "imageLicenseUrl": "https://www.metmuseum.org/art/collection/search/501781",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国伦敦 · 富兰克林玻璃琴",
+        "opening": "拿湿手指绕着高脚杯的杯口画圈，可以听见一声长鸣。要同时维持三个音，手指得在三只杯口上各画一个圆。富兰克林把画圈这份活儿交给了脚。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先把水从杯里倒掉",
+            "body": "十八世纪的英国，演奏者把高脚杯排在桌上，往杯里注入多少液体，决定了各自的音高。1761年，富兰克林在伦敦和玻璃工匠合作，把调音这道工序提前到制碗时。工匠要同时控制碗的大小和玻璃的厚度，让每只空碗都能发出预定的音。",
+            "facts": [
+              {
+                "label": "完成年份",
+                "value": "1761年"
+              },
+              {
+                "label": "调音依据",
+                "value": "碗的大小和厚度"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "三十七只碗共用一根轴",
+            "body": "把碗全都立在桌上，桌子越摆越长，手指还得跨过一只只碗口。富兰克林让玻璃碗侧躺下来，按大小依次套叠。每只碗中央开孔，用软木固定在水平铁轴上。美国独立厅协会记述的这套琴用了三十七只玻璃碗，演奏者面前只露出一排相邻的碗沿。",
+            "facts": [
+              {
+                "label": "玻璃碗",
+                "value": "37只"
+              },
+              {
+                "label": "固定材料",
+                "value": "软木"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "脚踏一下，所有碗沿都动起来",
+            "body": "铁轴一端连着轮子，脚踩踏板就能让整排碗一起转动。水仍有用处，演奏者从水槽里润湿手指，接触旋转的玻璃边缘就能发声。为了让人迅速找到要碰的碗，碗沿还按音名分色，红色代表C，橙色代表D。几根手指同时落下，就能奏出和弦。",
+            "facts": [
+              {
+                "label": "驱动方式",
+                "value": "脚踏带动轮轴"
+              },
+              {
+                "label": "辨音标记",
+                "value": "碗沿分色"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "脚踏琴为何归入摩擦乐器",
+            "body": "富兰克林研究所保存的伦敦制琴按他的指示制作，铁杆和软木外面有桃花心木琴箱和支架。纽约大都会艺术博物馆另藏一件十八世纪玻璃琴，产地可能是德国，馆方把它归入摩擦体鸣乐器。今天威廉斯堡的音乐会上仍有乐手演奏玻璃琴，听众听到的正是玻璃本身的振动。",
+            "facts": [
+              {
+                "label": "伦敦制琴师",
+                "value": "查尔斯·詹姆斯"
+              },
+              {
+                "label": "纽约藏品编号",
+                "value": "89.4.1211"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-gargamelle-eight-views-19730719",
+      "name": "照片上没有来路，物理学家怎么知道中微子来过？",
+      "gist": "欧洲核子研究中心用一台重达千吨的气泡室寻找没有入射轨迹的碰撞，再从八个角度核对胶片。",
+      "source": "欧洲核子研究中心、费米国家加速器实验室",
+      "sourceUrl": "https://home.cern/science/experiments/gargamelle/",
+      "occurredAt": "1973-07-19",
+      "image": "/images/cards/classic-gargamelle-eight-views-19730719.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "粒子探测",
+      "state": null,
+      "risk": "中微子本身不留带电径迹，胶片需要人工判读，腔体开裂后停用。",
+      "gap": "采用公布弱中性流观测结果的日期，配图为1970年安装现场。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Gargamelle_bubble_chamber%2C_CERN_1970.jpg",
+      "imageCredit": "CERN，Installation of the Gargamelle chamber body，1970，Wikimedia Commons，CC BY 4.0，封面转码。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Gargamelle_bubble_chamber%2C_CERN_1970.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "欧洲核子研究中心 · Gargamelle 气泡室",
+        "opening": "一张碰撞照片上，几道细线从同一点出发，却没有一条线通向那里。要从这样的画面认出一次相互作用，先得弄清这台相机拍不到什么。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把靶子装进镜头里",
+            "body": "中微子不带电，穿过气泡室时不会沿途画出一条气泡线。欧洲核子研究中心的研究人员把接近十二立方米的液态氟利昂装进一座长四点八米、直径两米的腔体。相比常用的液氢，这种重液体增加了中微子发生相互作用的机会，受撞后飞出的带电粒子又能在其中留下痕迹。",
+            "facts": [
+              {
+                "label": "腔体长度",
+                "value": "4.8米"
+              },
+              {
+                "label": "工作介质",
+                "value": "液态氟利昂"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "沿着出发的线往回找",
+            "body": "研究人员把胶片放到专用放映机上，同一座气泡室有八个视角可供对照。沿着几条向外伸展的轨迹往回找，可以检查它们是否出自同一个孤立的点。在他们寻找的一类事例里，中微子与质子或中子发生作用，现场只见强子从那里飞出，中微子离开时依旧没有可见的去路。",
+            "facts": [
+              {
+                "label": "观察视角",
+                "value": "八个"
+              },
+              {
+                "label": "判读对象",
+                "value": "孤立的相互作用顶点"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "一张电子照片和一百多次碰撞",
+            "body": "另一条线索来自电子。1972年12月，团队找到了首个轻子事例。到次年七月，他们确认了一个电子事例和一百六十六个强子事例。1973年7月19日，保罗·米塞代表合作组公布弱中性流的观测证据。两类照片里，研究者都得从可见的反冲产物推断那个看不见的来客。",
+            "facts": [
+              {
+                "label": "公布日期",
+                "value": "1973年7月19日"
+              },
+              {
+                "label": "强子事例",
+                "value": "166个"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "气泡室停了，测量还在继续",
+            "body": "1979年，腔体出现无法修补的裂纹，这台探测器停止工作。四年后，欧洲核子研究中心的另外两项实验发现了W和Z玻色子，其中Z玻色子正是传递弱中性流相互作用的粒子。今天，大型强子对撞机上的实验仍在精测电弱理论的参数。当年靠放映机逐张辨认的现象，成了检验理论精度的起点之一。",
+            "facts": [
+              {
+                "label": "气泡室停用",
+                "value": "1979年"
+              },
+              {
+                "label": "发现W和Z玻色子",
+                "value": "1983年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-glenunga-turning-line-1945",
+      "name": "晾一篮衣服不用来回走，澳大利亚后院的铁架怎样转起来？",
+      "gist": "一根横穿院子的晾衣绳总往树上挂。兰斯·希尔把绳子绕到四根悬臂上，再借用汽车零件，解决挂满湿衣后怎么把架子升高的问题。",
+      "source": "澳大利亚动力博物馆、澳大利亚广播公司",
+      "sourceUrl": "https://collection.powerhouse.com.au/object/77040",
+      "occurredAt": "1945",
+      "image": "/images/cards/classic-glenunga-turning-line-1945.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "家用机械",
+      "state": null,
+      "risk": "转臂扫过的范围需要净空，固定式支柱也要有安装位置。",
+      "gap": "采用希尔战后返家改造晾衣设施的年份。博物馆记载商品于1946年推出，封面为2009年同系列后院实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hills_Hoist_Balwyn_Victoria.JPG",
+      "imageCredit": "Nick carson 摄，Hills Hoist Balwyn Victoria，2009年8月，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Hills_Hoist_Balwyn_Victoria.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "澳大利亚阿德莱德 · Hills Hoist",
+        "opening": "把床单夹上晾衣绳，走到另一头，才发现先挂好的衣角又被果树勾住了。1945年，兰斯·希尔回到阿德莱德郊区的家，妻子雪莉向他说起了后院的这桩麻烦。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "取消院子中间那根撑杆",
+            "body": "希尔家住在格莱农加。原来的晾衣绳拉在两根柱子之间，湿衣服一重，绳子中间还得拿木杆撑起来。希尔找来旧水管和铁丝，把横跨院子的长线改成围绕一根立柱布置的方形架子。这样一来，晾衣的范围就能集中在院子里一块避开树枝的空地上。",
+            "facts": [
+              {
+                "label": "原先支点",
+                "value": "两端立柱和中间撑杆"
+              },
+              {
+                "label": "改造材料",
+                "value": "旧水管和铁丝"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "两种转动，各管一件事",
+            "body": "晾衣篮放在脚边，伸手转一下架顶的四根支臂，空着的下一段线就到了面前。衣服挂满以后，另一种转动才派上用场。摇动立柱旁的手柄，整架湿衣就能升到高处迎风。希尔在早期试制时改装了汽车差速器，用它解决升降传动的问题。",
+            "facts": [
+              {
+                "label": "上部结构",
+                "value": "四根旋转支臂"
+              },
+              {
+                "label": "升降操作",
+                "value": "摇动手柄"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "比旋转更难的是找到管子",
+            "body": "早在1926年，吉尔伯特·托因就已在阿德莱德为旋转晾衣架取得专利。希尔和亲属哈罗德·林在1946年合办公司时，眼前的难关是金属管短缺。他们从军方处理的旧飞机上回收管材和金属线。直到公司有了生产水管的工厂，供应才逐渐宽裕起来。",
+            "facts": [
+              {
+                "label": "早期专利持有人",
+                "value": "吉尔伯特·托因"
+              },
+              {
+                "label": "希尔公司成立",
+                "value": "1946年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "铁架能用多久，先看哪儿能换",
+            "body": "这种架子赶上了战后郊区住宅兴建的年代。中央立柱省去了沿绳走动的麻烦，四根长臂转一圈仍得有足够大的空地。2017年，澳大利亚广播公司记录了一位比克顿居民的使用经历。她家那架购于1955年，换过晾衣线后还在用。直接承受日晒和拉扯的线用旧了，金属骨架可以继续留下。",
+            "facts": [
+              {
+                "label": "个案购入年份",
+                "value": "1955年"
+              },
+              {
+                "label": "更换部件",
+                "value": "晾衣线"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-hulett-riding-grab-1899",
+      "name": "卸一船铁矿石，司机为什么坐在抓斗上方？",
+      "gist": "美国五大湖区的休利特卸船机把驾驶室装在一条会升降的钢腿上。抓斗穿过舱口时，司机也跟着它往下走。",
+      "source": "美国机械工程师学会、凯斯西储大学克利夫兰历史百科全书",
+      "sourceUrl": "https://www.asme.org/about-asme/engineering-history/landmarks/199-hulett-ore-unloaders",
+      "occurredAt": "1899",
+      "image": "/images/cards/classic-hulett-riding-grab-1899.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "港口机械",
+      "state": null,
+      "risk": "大型岸机占用码头空间，依赖专用设施，后被自卸船逐渐取代。",
+      "gap": "首台投用年份为1899年，照片为1943年克利夫兰码头的后期机群。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Huletts.jpg",
+      "imageCredit": "Jack Delano 摄，1943年5月，克利夫兰宾夕法尼亚铁路矿石码头，美国战争信息办公室馆藏影像，Wikimedia Commons，美国公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Huletts.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国五大湖 · 休利特卸船机",
+        "opening": "矿石堆在甲板下，抓斗要从比货舱窄的开口进去。站在岸上能看见船边，却未必看得清舱底还剩哪一堆。把司机送到抓斗旁边会怎样？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "第一台先用蒸汽",
+            "body": "五大湖的矿船把铁矿石送到港口，船靠岸之后还得把散货一斗斗掏出来。克利夫兰人乔治·休利特在1898年设计了专用卸船机。次年，第一台蒸汽驱动的机器在俄亥俄州康尼奥特投入使用，抓斗容量十吨，按美国机械工程师学会的记录，每小时能卸约二百七十五吨。",
+            "facts": [
+              {
+                "label": "首台投用",
+                "value": "1899年"
+              },
+              {
+                "label": "首台动力",
+                "value": "蒸汽"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "跟着钢腿往下走",
+            "body": "从侧面看，码头上方伸出一根长悬臂，前端垂下一条粗大的钢腿，最下方才是开合的抓斗。后来的电动机型把小驾驶室设在钢腿里，紧挨着抓斗上方。抓斗从舱口落下时，司机也随之降低，能从靠近矿堆的位置控制下一次抓取。",
+            "facts": [
+              {
+                "label": "驾驶室位置",
+                "value": "垂直钢腿内"
+              },
+              {
+                "label": "后期动力",
+                "value": "电力"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "船等多久，码头就占用多久",
+            "body": "抓斗能把铁矿石、煤和石灰石从货舱中带出来，后期的大型抓斗一次可抓起十七吨。凯斯西储大学的地方史资料拿六百英尺长的货轮举例，过去卸完整船可能用掉一周，换上这种机器后约半天就能完成。五大湖各港一度有七十七台，其中十四台在克利夫兰。",
+            "facts": [
+              {
+                "label": "大型抓斗",
+                "value": "可达17吨"
+              },
+              {
+                "label": "克利夫兰",
+                "value": "一度有14台"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "卸货设备后来上了船",
+            "body": "这套办法有个绕不开的条件，岸上得给巨大的机器腾出位置。自卸货轮把卸货设备带在船上，靠岸时对大型岸机的依赖随之减小。到1992年，五大湖区六十六艘美国货船中已有六十一艘可以自卸。那年航季结束，克利夫兰威士忌岛码头最后四台休利特卸船机停了下来。",
+            "facts": [
+              {
+                "label": "美国自卸货船",
+                "value": "1992年有61艘"
+              },
+              {
+                "label": "岛上四机停用",
+                "value": "1992年航季结束"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-iwakuni-timber-renewal-1674",
+      "name": "锦带桥守了276年，桥上的木头换过多少轮？",
+      "gist": "岩国把一座桥拆成三张维修时间表，桥板、拱跨和两端的梁桥各有自己的更换周期。",
+      "source": "日本国土交通省、岩国市",
+      "sourceUrl": "https://www.mlit.go.jp/hakusyo/mlit/h24/hakusho/h25/html/n2210c00.html",
+      "occurredAt": "1674",
+      "image": "/images/cards/classic-iwakuni-timber-renewal-1674.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "木桥养护",
+      "state": null,
+      "risk": "木材露天易腐，选材还需要足够大的树径。",
+      "gap": "以洪水后当年重建为时间点，配图为后世桥景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Kintai_Bridge.jpg",
+      "imageCredit": "Reggaeman 摄，Samat 上传裁切版，Kintai Bridge，Wikimedia Commons，公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Kintai_Bridge.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本山口县岩国市 · 锦带桥",
+        "opening": "如果桥面已经踩坏，两头的承重梁却还能用很多年，应该等到哪一年才把桥拆开？锦带桥的维修账里，答案得看你指的是哪一块木头。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "建成第二年就得重来",
+            "body": "1673年，岩国藩主吉川广嘉建成锦带桥。第二年一场洪水就把桥冲走了。岩国人在1674年内重建，此后一直到1950年的台风，整座桥有276年没有被冲走过。翻开当地保存的修桥日记，却会发现这段看似平静的年月里，木匠反复回来拆桥、换料、再架桥。",
+            "facts": [
+              {
+                "label": "初建",
+                "value": "1673年"
+              },
+              {
+                "label": "洪水后重建",
+                "value": "1674年"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "从岸边走到河心，周期减半",
+            "body": "站在岸边看，桥面一起一伏，五段像是同一种结构。按维修记录分，两头的第一跨和第五跨属于梁桥，大约四十年重架一次。走到中间三跨，承重结构换成木拱，重架间隔就缩到约二十年。脚下的桥板和手边的栏杆换得更勤，大约十五年就轮到一次。",
+            "facts": [
+              {
+                "label": "中间三拱",
+                "value": "约20年重架"
+              },
+              {
+                "label": "桥板和栏杆",
+                "value": "约15年更换"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "给下一轮木匠留出钱",
+            "body": "木头能分批换，钱也得提前筹。重建后，岩国在桥两端安排守桥人，照管日常事务。为了筹集改修费，武士和农民都要分担。到了1678年，当地又把这笔开支固定下来，按年征收专门用于桥梁的稻米。这项叫作“桥出米”的制度持续到1871年。",
+            "facts": [
+              {
+                "label": "日常照管",
+                "value": "两端设守桥人"
+              },
+              {
+                "label": "桥出米",
+                "value": "1678年至1871年"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "十五年一换，备料却要想得更远",
+            "body": "今天看岩国市公布的用材规格，还能看出定期换桥有多难。靠近树皮的边材容易腐朽，桥上用的是靠里的心材。做外露装饰的桧木还要避开树心，尽量少留树节。一根大木料能锯出合格构件的部分因此有限，有的部件用到树龄超过两百年的木材。修桥的日历，也得往林子里翻。",
+            "facts": [
+              {
+                "label": "现用木材",
+                "value": "六种"
+              },
+              {
+                "label": "部分木料树龄",
+                "value": "超过200年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-jodrell-tilt-bearings-19570802",
+      "name": "直径76米的射电望远镜，怎样抬头看银河？",
+      "gist": "环形铁轨负责转向，两艘退役战列舰的炮塔轴承帮天线改变仰角。",
+      "source": "英国土木工程师学会、焦德雷尔班克天文台",
+      "sourceUrl": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/jodrell-bank-telescope-the-lovell-telescope",
+      "occurredAt": "1957-08-02",
+      "image": "/images/cards/classic-jodrell-tilt-bearings-19570802.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "射电天文",
+      "state": null,
+      "risk": "巨型天线转向与俯仰需要分别承重，施工中多次修改设计。",
+      "gap": "按首次扫描银河的日期记录。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Lovell_Telescope.jpg",
+      "imageCredit": "Mike Peel，Jodrell Bank Centre for Astrophysics, University of Manchester，Wikimedia Commons，CC BY-SA 4.0，转码裁切沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Lovell_Telescope.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国柴郡 · 洛弗尔射电望远镜",
+        "opening": "把一口直径超过七十米的大锅转向南边，再把锅口抬高一点。这两步在观测室里只用报两个角度，在天线底下却要找两套完全不同的机械装置。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "接得到，也要跟得上",
+            "body": "1947年，焦德雷尔班克的研究人员用金属网搭起一面直径218英尺的天线，接收到了来自仙女座星系的无线电波。要把观测方向也掌握在自己手里，伯纳德·洛弗尔找到了擅长造桥的查尔斯·赫斯本德。他们为新望远镜定下的目标是让整面直径250英尺的天线都能转动。",
+            "facts": [
+              {
+                "label": "早期天线",
+                "value": "218英尺"
+              },
+              {
+                "label": "新天线直径",
+                "value": "76.2米"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "先在地面画一个圆",
+            "body": "如果只看地面，施工现场很像一座没有出口的火车站。工人铺出环形铁轨，让承托天线的塔架沿圆周走，改变天线在水平方向上的朝向。轨道工程一直做到1954年3月。又过了近三年，1957年2月3日，工程师第一次试着让这座大家伙挪动了区区一英寸。",
+            "facts": [
+              {
+                "label": "轨道形状",
+                "value": "环形"
+              },
+              {
+                "label": "首次试移",
+                "value": "一英寸"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "抬头要靠旧炮塔",
+            "body": "绕圈只能改变方位。要从低空看到头顶，天线还得在两座塔架之间俯仰。恰逢英国战列舰“复仇”号和“君权”号拆解，两套原本装在十五英寸舰炮炮塔机构上的轴承组件有了新用途。工程师按旧部件的尺寸设计部分新结构，把它们用在望远镜的俯仰机构里。",
+            "facts": [
+              {
+                "label": "旧件来源",
+                "value": "两艘战列舰"
+              },
+              {
+                "label": "新用途",
+                "value": "俯仰转动支承"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "第一遍扫过的是银河",
+            "body": "1957年8月2日，这台当时叫马克一号的望远镜第一次扫描了银河。两个月后，苏联发射第一颗人造地球卫星，天文台又用它跟踪运载火箭。能转向的骨架给后来的改造留下了余地。到2003年，整面反射盘完成换面，今天仍能在洛弗尔望远镜下看到那圈决定它朝向的轨道。",
+            "facts": [
+              {
+                "label": "首次扫描",
+                "value": "1957年8月2日"
+              },
+              {
+                "label": "反射面更新",
+                "value": "2003年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-klemzig-guidewheel-1986",
+      "name": "公交车拐上专用道，哪只轮子接手了方向盘？",
+      "gist": "在阿德莱德，一辆公交车可以先穿过居民区，再驶上混凝土轨道。乘客留在原座，车身两侧的小滚轮开始替司机掌握方向。",
+      "source": "阿德莱德公共交通局、美国交通研究委员会、澳大利亚广播公司",
+      "sourceUrl": "https://www.adelaidemetro.com.au/about-us/news/news-items/2026/fast-and-furious-the-o-bahn-turns-40",
+      "occurredAt": "1986",
+      "image": "/images/cards/classic-klemzig-guidewheel-1986.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "公共交通",
+      "state": null,
+      "risk": "机械导向只控制行车方向，车速和制动仍由司机掌握，部分班次只提供接驳服务。",
+      "gap": "按首段通车年份记，封面为2011年克莱姆齐格站实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Klemzig_Station,_O-Bahn_Busway,_Adelaide.jpg",
+      "imageCredit": "Marcus Wong 摄，Klemzig Station, O-Bahn Busway, Adelaide，Wikimedia Commons，CC BY-SA 3.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Klemzig_Station,_O-Bahn_Busway,_Adelaide.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "澳大利亚阿德莱德 · O-Bahn 导向公交",
+        "opening": "从东北郊的家门口坐公交进城，早高峰最怕刚从小街绕出来，就堵在进城干道上。修一条轨道能绕过车流，可乘客到了车站还要下车换乘吗？阿德莱德把上轨道的任务交给了公交车。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把接人的车也送上轨道",
+            "body": "当地最初考虑铺轻轨，后来把目光投向德国埃森的导向公交。1983年工程开工，1986年首段经克莱姆齐格通往帕拉代斯。最早开上去的是奔驰O305。早高峰有些班车先在居民区沿街接人，再汇入专用道，车上乘客可以一路坐进市区。",
+            "facts": [
+              {
+                "label": "首段启用",
+                "value": "1986年"
+              },
+              {
+                "label": "参考城市",
+                "value": "德国埃森"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "小轮沿侧壁滚，大轮跟着转",
+            "body": "车轮下方是混凝土行驶面，旁边还有竖起的导向边。进轨时，司机把向外伸出的小滚轮对准入口处延长的导轨。滚轮直接连着转向节，导轨往哪边弯，滚轮就带着转向轮偏转。司机仍然控制油门和刹车。车开回普通公路，方向又由司机掌握。",
+            "facts": [
+              {
+                "label": "传动连接点",
+                "value": "转向节"
+              },
+              {
+                "label": "入口导轨材料",
+                "value": "钢"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "出了专用道，小轮成了牵挂",
+            "body": "导向轮伸在车外，位置又低。回到普通街道，一遇坡度突然变化，路缘和凸起物就可能碰到它。运营方为此改过部分街道。工程人员还专门计算了滚轮连接件的断裂载荷，遇到猛烈撞击时，让连接件先断开，免得撞击通过转向机构把整辆车带偏。",
+            "facts": [
+              {
+                "label": "易碰位置",
+                "value": "坡度突变处"
+              },
+              {
+                "label": "保护部件",
+                "value": "导向轮连接件"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "每天早晨，许多条线共用一条路",
+            "body": "1989年，线路延伸至茶树广场，全程达到十二公里。后来公交车从奔驰换成斯堪尼亚，郊区多条线路仍然能汇到同一段轨道上。运营方在通车四十周年时统计，早上七点到九点，往市区方向平均每分钟就有一班车。这是多条线路汇合后的班次，家门口那一站还得单看时刻表。",
+            "facts": [
+              {
+                "label": "东北郊换乘站",
+                "value": "3座"
+              },
+              {
+                "label": "延长段启用",
+                "value": "1989年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-loschwitz-haul-rope-19010506",
+      "name": "德累斯顿的车厢悬在半空，爬坡的力气从哪来？",
+      "gist": "山上山下相差84米，车厢头顶有钢轨，拉动车厢的机器却藏在上站。沿着钢索往回找，就能分清这条悬挂铁路上谁承重、谁牵引。",
+      "source": "上易北河交通联合会、萨克森工业文化档案、易北河欧洲区域、德累斯顿广播电台",
+      "sourceUrl": "https://www.vvo-online.de/de/freizeit/historische-fahrzeuge/schwebebahn-198",
+      "occurredAt": "1901-05-06",
+      "image": "/images/cards/classic-loschwitz-haul-rope-19010506.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "山地交通",
+      "state": null,
+      "risk": "两车共用牵引系统，不能各自随到随发。",
+      "gap": "按首次行车日期记录，次日才开始按时刻表运营。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Dresden_Schwebebahnanlage.jpg",
+      "imageCredit": "Steffen Müller 摄，Dresden Schwebebahnanlage，Wikimedia Commons，CC BY-SA 3.0，改编沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Dresden_Schwebebahnanlage.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "德国德累斯顿 · 洛施维茨悬挂铁路",
+        "opening": "从易北河边往山坡上走，抬头能看见车厢的底板。再往高处看，才找得到车轮。可是，要找出让车厢爬坡的动力，还得走到山顶。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "走两百多米，升高八十多米",
+            "body": "德累斯顿的洛施维茨紧挨易北河，往上走到上洛施维茨，短短一段路就要爬升八十四米。1901年5月6日，一条全长只有二百七十四米的悬挂铁路在这里首次行车。沿途的钢架顺着坡地一级级升高，乘客在山脚上车，一路坐到坡顶。",
+            "facts": [
+              {
+                "label": "首次行车",
+                "value": "1901年5月6日"
+              },
+              {
+                "label": "上下站高差",
+                "value": "84米"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "把承重的钢轨举起来",
+            "body": "这条线采用德国工程师欧根·朗根的悬挂式单轨设计。三十三座钢支架沿着坡面排开，最高处约十四米，托住两条相互独立的轨道梁。车轮在上面滚动，车厢从走行装置下方吊下来。站在路边看似悬空的车身，重量就这样沿着钢梁传到地面。",
+            "facts": [
+              {
+                "label": "钢支架",
+                "value": "33座"
+              },
+              {
+                "label": "最高支架",
+                "value": "约14米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "一根钢索管两辆车",
+            "body": "要往高处走，还得另外找一股沿坡向上的拉力。两辆车连着一根长三百九十米、直径三十八毫米的钢索，牵引机装在山顶车站。一辆车上行，另一辆就得配合着下行。这样省去了每辆车各带一套动力装置的麻烦，也意味着两边得一起安排发车。",
+            "facts": [
+              {
+                "label": "钢索长度",
+                "value": "390米"
+              },
+              {
+                "label": "钢索直径",
+                "value": "38毫米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "换了动力，机房还在原处",
+            "body": "开通初期，在山顶拉动钢索的是蒸汽机。1909年，直流电动机接过这份工作，车厢依然悬在钢梁下面。1975年，这条铁路被列入文物保护范围。今天它还在运送乘客，到了上站也能参观机房，看看刚刚把自己拉上山的机器究竟有多大。",
+            "facts": [
+              {
+                "label": "改用电动机",
+                "value": "1909年"
+              },
+              {
+                "label": "列入保护",
+                "value": "1975年"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-luna-sodium-cloud-19590102",
+      "name": "月球一号飞远了，地面怎样拍到它的行踪？",
+      "gist": "1959年1月2日，苏联发射月球一号。次日，火箭上面级放出一公斤钠，让地面的天文学家有了可以拍照的目标。",
+      "source": "美国国家航空航天局、EarthSky",
+      "sourceUrl": "https://www.nasa.gov/history/60-years-ago-luna-2-makes-impact-in-moon-race/",
+      "occurredAt": "1959-01-02",
+      "image": "/images/cards/classic-luna-sodium-cloud-19590102.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "深空探测",
+      "state": null,
+      "risk": "上面级工作过久，探测器错过月球。电池耗尽后无线电联系中断。",
+      "gap": "以发射日为准，钠云实验在次日进行。配图为莫斯科馆藏等比例模型。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Luna-1_%28Memorial_Museum_of_Astronautics%29.JPG",
+      "imageCredit": "Armael 摄，莫斯科航天纪念博物馆月球一号等比例模型，Wikimedia Commons，CC0 1.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Luna-1_%28Memorial_Museum_of_Astronautics%29.JPG",
+      "line": "精选",
+      "story": {
+        "brandLine": "苏联 · 月球一号",
+        "opening": "在离地球近十二万公里的地方找一个金属球，天文学家把镜头对准了一团橙色的云。留下这团云的东西，发射时就装在火箭上。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先把球送出地球轨道",
+            "body": "1958年，苏联前三次尝试飞向月球，都在发射过程中遇到了火箭故障。1959年1月2日升空的这枚火箭换上新的上面级，终于把球形探测器送到了逃逸速度。球里装着六项科学实验所需的设备，要一路记录空间辐射、磁场和微流星体撞击。",
+            "facts": [
+              {
+                "label": "发射日期",
+                "value": "1959年1月2日"
+              },
+              {
+                "label": "科学实验",
+                "value": "六项"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "给望远镜一个更大的目标",
+            "body": "1月3日，火箭上面级在距离地球约七万四千英里的地方释放了一公斤钠。扩散开的钠蒸气发出橙光，从地面看，亮度接近一颗六等星。苏联天文学家拍下了这团云。照片留下了飞行途中一个可以核对的位置，还能用来研究气体在太空中怎样散开。",
+            "facts": [
+              {
+                "label": "释放装置所在位置",
+                "value": "火箭上面级"
+              },
+              {
+                "label": "钠的质量",
+                "value": "一公斤"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "看得见位置，仍然会错过月球",
+            "body": "上面级点火持续的时间比计划稍长。飞了约三十四个小时，探测器从距月球约六千公里的地方掠过，随后进入绕太阳运行的轨道。无线电联系还维持了一段时间，直到发射后约六十二小时，机上的电池耗尽。地面能收到信号，并不意味着飞行器就能按计划抵达。",
+            "facts": [
+              {
+                "label": "掠过月球",
+                "value": "发射后约34小时"
+              },
+              {
+                "label": "通信时长",
+                "value": "约62小时"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "第二次飞行，又带上了一公斤钠",
+            "body": "同年九月，外形和设备都很相近的月球二号再次出发。上面级保留了释放一公斤钠的设计，这次释放地点离地球约九万七千英里。9月13日，月球二号撞上月面。今天回看这两次任务，钠云照片回答的是飞行器经过哪里，要判断它最后能否碰到月球，还得知道它在那里飞得多快、朝向何方。",
+            "facts": [
+              {
+                "label": "月球二号发射",
+                "value": "1959年9月12日"
+              },
+              {
+                "label": "触及月面",
+                "value": "1959年9月13日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-m2f1-lakebed-tow-19630816",
+      "name": "没有大机翼，M2-F1 松开拖绳后怎么着陆？",
+      "gist": "要验证航天器能否靠机身滑翔落地，美国研究人员先给一辆敞篷车改了座椅，让观察员背对行驶方向，盯住车后的试验机。",
+      "source": "美国国家航空航天局、HistoryNet",
+      "sourceUrl": "https://www.nasa.gov/news-release/the-m2-f1-an-unlikely-forerunner-to-the-space-shuttle/",
+      "occurredAt": "1963-08-16",
+      "image": "/images/cards/classic-m2f1-lakebed-tow-19630816.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "飞行试验",
+      "state": null,
+      "risk": "低空无动力滑翔试验不能替代高速再入试验，车拖离地与脱钩自由飞行分属不同日期。",
+      "gap": "按首次脱钩自由飞行日记，照片为当天由运输机牵引的阶段。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/NASA_M2-F1.jpg",
+      "imageCredit": "NASA 摄，NASA M2-F1，1963年8月16日，Wikimedia Commons，PD-USGov-NASA，美国公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:NASA_M2-F1.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国加利福尼亚州 · M2-F1 升力体",
+        "opening": "返回舱挂着降落伞落下来，离地越近，挑选落点的余地越小。如果能像飞机那样对准跑道滑翔着陆，又不必伸出一对大机翼，飞行员手里还能有多少操纵余地？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先让机身托住自己",
+            "body": "美国艾姆斯研究中心的工程师想借流过机身表面的空气产生升力，这种外形叫升力体。飞行研究中心的戴尔·里德用轻木和薄纸做出小模型，先在办公楼走廊里试飞，后来又拿到楼顶放飞。等到有人驾驶的版本获批，团队找来擅长造木制滑翔机的格斯·布里格勒制作机身。",
+            "facts": [
+              {
+                "label": "试验机编号",
+                "value": "M2-F1"
+              },
+              {
+                "label": "小模型材料",
+                "value": "轻木和薄纸"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "观察员要倒着坐",
+            "body": "试验机自身没有动力，得先有人拖它加速。团队给一辆庞蒂亚克卡塔利娜敞篷车加装防滚架，把副驾驶座转向后方。这样一来，司机只管看前方的干湖床，观察员可以一直盯着拖绳另一头。改装后的汽车拖着试验机，时速能达到一百一十英里，约合一百七十七公里。",
+            "facts": [
+              {
+                "label": "牵引车年款",
+                "value": "1963年款"
+              },
+              {
+                "label": "变速器",
+                "value": "四挡"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "在湖床上弹跳的那一天",
+            "body": "1963年3月1日，米尔特·汤普森坐进驾驶舱。汽车一路加速，试验机却在主起落架上来回弹跳，始终没能飞起来。团队把它送进艾姆斯的风洞，依据测得的数据修改操纵系统。4月5日再试，汤普森终于能让它离地。又练了几次，他已能在四英里的牵引全程保持腾空。",
+            "facts": [
+              {
+                "label": "首次车拖尝试",
+                "value": "1963年3月1日"
+              },
+              {
+                "label": "车拖离地",
+                "value": "1963年4月5日"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "留给飞行员的时间不到两分钟",
+            "body": "8月16日，一架C-47运输机把试验机拖到湖床上方约一千五百八十五米。汤普森松开拖绳，沿陡峭的航迹滑下，平均每分钟下降约一千二百二十米。从脱钩到落地不到两分钟。后来更重的升力体继续试飞，航天飞机设计者由此积累了无动力进场时怎样控制飞机的实测资料。",
+            "facts": [
+              {
+                "label": "空中牵引机",
+                "value": "C-47"
+              },
+              {
+                "label": "脱钩高度",
+                "value": "距湖床约5200英尺"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-nikon-f3-mirror-meter-1980",
+      "name": "尼康F3的反光镜上，为什么要留五万个小孔？",
+      "gist": "摄影师换上腰平取景器也想照常测光。尼康把测光元件搬进机身，再从反光镜上借出一小部分光。",
+      "source": "尼康影像档案、Casual Photophile、35mmc",
+      "sourceUrl": "https://imaging.nikon.com/imaging/information/chronicle/history-f3/",
+      "occurredAt": "1980",
+      "image": "/images/cards/classic-nikon-f3-mirror-meter-1980.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "胶片相机",
+      "state": null,
+      "risk": "测光需要分走一部分光线，早期方案容易使取景画面变暗或局部出现阴影。",
+      "gap": "采用1980年3月上市的年份。针孔指镀膜留空区域。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Nikon_F3.jpg",
+      "imageCredit": "Photopath 摄，Nikon F3 配 Nikkor 50mm f/1.8，Flickr 经 Wikimedia Commons，CC BY-SA 2.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Nikon_F3.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本尼康 · F3 单镜头反光相机",
+        "opening": "想贴近地面拍一朵花，摄影师可以把相机放低，从上往下看取景屏。可要是拆掉相机顶部那块凸起的取景器，连测光表也跟着被拿走了怎么办？",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "换个角度看，测光就断了",
+            "body": "在尼康早期的专业单反系统里，通过镜头测量光线的部件装在特定的取景器中。摄影师换上没装测光表的腰平取景器或运动取景器，就失去了这项功能。1980年3月推出的F3改用机身测光。即使把相机上面的取景器整个摘下来，感光元件也留在原位。",
+            "facts": [
+              {
+                "label": "上市时间",
+                "value": "1980年3月"
+              },
+              {
+                "label": "测光元件位置",
+                "value": "机身内"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "小孔只开在镀膜上",
+            "body": "取景时，镜头后面的反光镜要把光送到上面的对焦屏。如果直接截走一束光，眼前的画面就可能发暗，甚至多出一片阴影。尼康在镜面中央分散留下约五万个椭圆形小点，每个约二十微米乘三十微米。这些地方没有镀上反射膜，光能穿过去，玻璃本身仍然完整。",
+            "facts": [
+              {
+                "label": "透光点数量",
+                "value": "约五万个"
+              },
+              {
+                "label": "单点尺寸",
+                "value": "约20×30微米"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "镜子背面还有一面镜子",
+            "body": "透过这些小点，光线先遇到主反光镜背后的一面小反光镜，转向反光镜箱底部，再由聚光镜送到测光元件。工程师调整小点的分布，就能改变画面各部分在读数里占的分量。F3把约八成权重留给中央，背景里的亮窗和中央的人脸对读数的影响就有了区别。",
+            "facts": [
+              {
+                "label": "测光方式",
+                "value": "中央重点测光"
+              },
+              {
+                "label": "中央权重",
+                "value": "约80%"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "按下快门以后，换一条光路",
+            "body": "拍照时主镜抬起，原先穿过小孔的光路随之改变。配上专用的SB-12闪光灯，机身底部的同一枚元件还能读取胶片表面反射的闪光，控制曝光。今天给旧F3选配件，这种布局仍有实际好处。摄影师换上高眼点取景器方便戴眼镜构图，无须为了更换取景器另调曝光补偿。",
+            "facts": [
+              {
+                "label": "专用闪光灯",
+                "value": "SB-12"
+              },
+              {
+                "label": "高眼点取景器",
+                "value": "DE-3"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-prague-unequal-hours-1410",
+      "name": "布拉格天文钟上的一小时，冬天怎么只有四十分钟？",
+      "gist": "同一根指针，沿着它从里往外看，能读出三套时间。读哪一圈，取决于你想知道离日落多久，还是白天已经过了几份。",
+      "source": "布拉格市旅游局、布拉格天文钟专题档案",
+      "sourceUrl": "https://prague.eu/en/about-the-old-town-astronomical-clock/",
+      "occurredAt": "1410",
+      "image": "/images/cards/classic-prague-unequal-hours-1410.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "机械计时",
+      "state": null,
+      "risk": "天文盘不随夏令时拨快，不等时的小时也不能直接当作六十分钟。",
+      "gap": "以天文钟安装年份为准，未把后世添加的部件归入初建。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Staromestsky_orloj_detail_1.jpg",
+      "imageCredit": "George Groutas 摄，Staromestsky orloj detail 1，Wikimedia Commons，CC BY 2.0。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Staromestsky_orloj_detail_1.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "捷克 · 布拉格老城市政厅",
+        "opening": "冬天去布拉格老城广场，想知道天黑前还剩多少白昼，可以试着在天文钟上找一找金色的太阳。只盯着最外面那只金手，容易读成另一种时间。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "先认出指针末端的手",
+            "body": "1410年，来自卡丹的钟表匠米库拉什制作的天文钟装在老城市政厅塔楼的支柱之间。大表盘采用星盘的画法，把天球上的位置投影到平面上。找出末端带金手的太阳指针，沿着它看向罗马数字，就能读到我们熟悉的中欧标准时间。",
+            "facts": [
+              {
+                "label": "安装年份",
+                "value": "1410年"
+              },
+              {
+                "label": "标准时间刻度",
+                "value": "罗马数字"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "白天先分成十二份",
+            "body": "把视线从金手往回收，盘面上有一组扇形展开的曲线。太阳指针与黄道圈相交的地方，落在哪一格，就表示白昼走到了哪一步。这套巴比伦计时法把日出到日落平均分成十二份。在布拉格，冬季最短的一份约四十分钟，夏季最长的一份约八十分钟。",
+            "facts": [
+              {
+                "label": "白昼分段",
+                "value": "12等份"
+              },
+              {
+                "label": "每份时长",
+                "value": "约40至80分钟"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "另一圈数字为什么要转",
+            "body": "再往外看，有一圈能转动的二十四小时刻度。古捷克计时法也把一天分成二十四个等长的小时，却从太阳落下的时候开始数。日落每天都在挪动，外圈便要跟着调整。这样一来，同一根指针指向固定的罗马数字时，也能在外圈指示从上一次日落起过了多久。",
+            "facts": [
+              {
+                "label": "计时起点",
+                "value": "日落"
+              },
+              {
+                "label": "外圈",
+                "value": "可转动的24小时刻度"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "夏天差一小时，先别急着校钟",
+            "body": "这座钟也经历过大修。1866年改修后，工匠用机械精密计时器调控原有机构。今天游客把手机举到盘面旁，在当地实行夏令时的日子，仍会发现罗马数字读数慢了一小时。天文盘全年按标准时间运行，太阳标记还得继续对应天空里太阳的位置。",
+            "facts": [
+              {
+                "label": "大修",
+                "value": "1866年"
+              },
+              {
+                "label": "夏令时期间",
+                "value": "天文盘比当地民用时间慢一小时"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-sax-conical-family-1846",
+      "name": "黄铜做的萨克斯管，为什么坐进了木管声部？",
+      "gist": "从吹嘴上的一片簧片到逐渐扩大的管腔，阿道夫·萨克斯想让两组音色不同的乐器在露天合奏时接得更自然。",
+      "source": "布鲁塞尔乐器博物馆、大都会艺术博物馆、雅马哈",
+      "sourceUrl": "https://www.mim.be/en/collection-piece/alto-saxophone",
+      "occurredAt": "1846",
+      "image": "/images/cards/classic-sax-conical-family-1846.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "管乐器",
+      "state": null,
+      "risk": "通用指法方便更换不同音区的乐器，但整套乐器并未成为交响乐团常设编制。",
+      "gap": "采用专利年份。封面是1882年制降B调高音萨克斯管。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/504201/1021923/main-image",
+      "imageCredit": "The Metropolitan Museum of Art，The Crosby Brown Collection of Musical Instruments, 1889，89.4.2138，Public Domain。",
+      "imageLicenseUrl": "https://www.metmuseum.org/art/collection/search/504201",
+      "line": "精选",
+      "story": {
+        "brandLine": "法国巴黎 · 阿道夫·萨克斯",
+        "opening": "如果只看展柜里那根泛着金光的管子，很难猜到它和单簧管有多近。要给它分家，先得看演奏者嘴边那一小片会振动的东西。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "让两排乐手接得上",
+            "body": "露天乐队里，铜管和木管的音色差得很远。比利时制管乐器的工匠阿道夫·萨克斯想给两组声音搭个过渡。他在1846年的专利里提出，要让这套新乐器成为露天乐团的基础。最初的设计就有八种规格，构造和指法尽量统一，换到别的音区也能沿用熟悉的手势。",
+            "facts": [
+              {
+                "label": "专利年份",
+                "value": "1846年"
+              },
+              {
+                "label": "最初的家族",
+                "value": "八种规格"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "发声看簧片，音色还要看管腔",
+            "body": "萨克斯管靠吹嘴上的单片簧片振动发声，因此归入木管。若把一支直身的高音萨克斯管和单簧管并排放好，从外面看，两者都有一长排按键。顺着内壁往下看，单簧管的主体接近圆柱，萨克斯管却一路渐宽。雅马哈的乐器指南记载，最初的设计用了三度的锥角。",
+            "facts": [
+              {
+                "label": "起振部件",
+                "value": "单簧片"
+              },
+              {
+                "label": "管腔",
+                "value": "圆锥形"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "两件实物，两个声部",
+            "body": "布鲁塞尔乐器博物馆有一支降E调中音管，管身刻着制作者姓名、巴黎字样和序号25307。萨克斯给乐器按时间顺序编号，馆方据此把它定在1863年。封面上纽约大都会艺术博物馆收藏的则是另一支，制于1882年，担当更高的声部，管身用的是未经电镀的黄铜。",
+            "facts": [
+              {
+                "label": "布鲁塞尔藏品",
+                "value": "1863年中音管"
+              },
+              {
+                "label": "纽约藏品",
+                "value": "1882年高音管"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "一套指法留下了什么",
+            "body": "这套乐器始终没能完整地进入交响乐团的常规编制，却在军乐队和民间管乐队里站稳了脚跟，后来又成为爵士乐里常听到的独奏声音。今天看一场常见的萨克斯四重奏，高音、中音、次中音和上低音各占一个席位。四位乐手用相似的指法，分担了从旋律到低声部的工作。",
+            "facts": [
+              {
+                "label": "四重奏最高声部",
+                "value": "高音萨克斯管"
+              },
+              {
+                "label": "四重奏最低声部",
+                "value": "上低音萨克斯管"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-seto-sliding-rail-19880410",
+      "name": "濑户大桥两端能伸缩一米多，火车怎么过这道缝？",
+      "gist": "工程师把钢轨沿长度方向分开，让一部分跟着桥梁移动。列车上桥前，还得用近千吨的试验车验证车轮走得稳不稳。",
+      "source": "本州四国联络高速公路公司、日本铁道综合技术研究所、JR四国",
+      "sourceUrl": "https://www.jb-honshi.co.jp/seto-ohashi/shoukai/kakeru9.html",
+      "occurredAt": "1988-04-10",
+      "image": "/images/cards/classic-seto-sliding-rail-19880410.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "铁路工程",
+      "state": null,
+      "risk": "设计伸缩量综合列车荷载和温度等因素，不能解读成单列车经过就产生一米位移。",
+      "gap": "按儿岛至坂出跨海通道启用日，封面为南备赞濑户大桥。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg",
+      "imageCredit": "Kanchi1979 摄，南备赞濑户大桥，Wikimedia Commons，CC BY-SA 4.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "日本濑户内海 · 南备赞濑户大桥",
+        "opening": "钢轨热胀冷缩可以留缝。可要是桥头需要给钢轨留出一米多的活动余量，车轮总不能跳过去。濑户大桥上的解法，得顺着铁轨看。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "车头过桥，桥也跟着动",
+            "body": "南备赞濑户大桥的两座主塔相距一千一百米。跨过塔顶的主缆通过吊索拉住下方的加劲桁架，钢轨就铺在这套会变形的结构上。长列车从桥的一头开往另一头，重量集中的位置也在变。主缆随之改变形状，桁架跟着挠曲，变化一直传到桥的两端。",
+            "facts": [
+              {
+                "label": "主塔间距",
+                "value": "1100米"
+              },
+              {
+                "label": "承重构件",
+                "value": "主缆和吊索"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "接头既要伸缩，还要转角",
+            "body": "在桥端，轨道既会沿着行车方向伸缩，也会在两段梁的接头处出现角度变化。设计人员把车辆重量、温度变化等影响合在一起计算，南北两座备赞濑户大桥的桥端纵向伸缩量都可能超过一米，转角还会超过约零点六度。车轮过接头要同时应付这两种变化。",
+            "facts": [
+              {
+                "label": "纵向伸缩量",
+                "value": "设计计算超过1米"
+              },
+              {
+                "label": "角度变化",
+                "value": "超过约0.6度"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "把钢轨顺着车走的方向分开",
+            "body": "工程师在伸缩段把钢轨纵向分成两部分，其中一部分带着切口，固定在一根可以滑动的插入梁上。桥的加劲桁架前后移动，插入梁也随之在两侧梁之间进退。轨道局部不连续的地方另设护轨，引导车轮通过。装在悬索桥上的这套装置，能容纳一千五百毫米的伸缩量。",
+            "facts": [
+              {
+                "label": "装置型号",
+                "value": "1500型"
+              },
+              {
+                "label": "伸缩能力",
+                "value": "1.5米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "开通之前，先让重车跑一趟",
+            "body": "1988年初的试车中，最重的试验列车约有一千吨。试验人员既要检查车轮有没有脱轨风险，也要看乘客坐起来是否平稳。4月10日，儿岛至坂出的跨海通道启用。今天读这些试验记录，仍能看出铁路桥验收的一道难题，桥能承受多重的车是一项指标，车轮怎样从会动的梁端滚过去又是另一项。",
+            "facts": [
+              {
+                "label": "试验列车最大重量",
+                "value": "约1000吨"
+              },
+              {
+                "label": "通道启用",
+                "value": "1988年4月10日"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-sheffield-converter-air-1856",
+      "name": "往铁水里吹冷空气，贝塞麦转炉怎么反而热了起来？",
+      "gist": "炼钢曾经要为除去多余的碳付出高昂的燃料费。贝塞麦让铁水里的碳自己供热，却在换了一批原料后遇到了麻烦。",
+      "source": "谢菲尔德博物馆、英国科学博物馆集团、美国机械工程师学会、Mindat 矿物学词典",
+      "sourceUrl": "https://www.sheffieldmuseums.org.uk/whats-on/bessemer-converter/",
+      "occurredAt": "1856",
+      "image": "/images/cards/classic-sheffield-converter-air-1856.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "冶金设备",
+      "state": null,
+      "risk": "早期工艺受原料含磷量限制，吹炼阶段放热不代表熔化原料无需能源。",
+      "gap": "以贝塞麦工艺公开年份为准，照片为后来在沃金顿服役的转炉。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Bessemer_Converter%2C_Kelham_Island%2C_Sheffield_-_geograph.org.uk_-_3914632.jpg",
+      "imageCredit": "Stephen Richards 摄，Geograph 3914632，谢菲尔德凯勒姆岛博物馆贝塞麦转炉，Wikimedia Commons，CC BY-SA 2.0，转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Bessemer_Converter%2C_Kelham_Island%2C_Sheffield_-_geograph.org.uk_-_3914632.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "英国谢菲尔德 · 贝塞麦转炉",
+        "opening": "在谢菲尔德的凯勒姆岛博物馆门口，立着一个六米多高的蛋形钢壳。要弄清它怎么省下燃料，得先看炉子下边那些让空气进来的孔。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "最贵的一步是把碳请出去",
+            "body": "十九世纪中叶，工厂已经能得到熔化的生铁，可要把它变成容易加工的钢，还要降低其中的含碳量。早期炼钢一次只能处理一小批料，为了在去除杂质的过程中维持高温，工厂得消耗昂贵的燃料。1856年，亨利·贝塞麦研究起把空气吹进铁水时冒出的火花。",
+            "facts": [
+              {
+                "label": "工艺公开",
+                "value": "1856年"
+              },
+              {
+                "label": "原料",
+                "value": "熔融生铁"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "会点头的炉身",
+            "body": "这种转炉的钢壳里面衬着耐火材料，两侧用短轴支承。工人可以把炉身倾过来装入铁水，吹炼结束再把钢水倒出。炉底或侧面开有风孔，压缩空气由此穿过铁水。空气里的氧和一部分碳发生反应，放出的热量让吹炼这一步不必另添燃料。要先把生铁熔化，那笔能耗仍然存在。",
+            "facts": [
+              {
+                "label": "炉体支承",
+                "value": "两侧耳轴"
+              },
+              {
+                "label": "吹炼热源",
+                "value": "碳氧化放热"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "同样的风，换家工厂却不灵",
+            "body": "别的铸造厂照着贝塞麦的办法试，得到的钢却不合用。差别出在送进炉里的铁水。贝塞麦试验所用的铁几乎不含磷，英国其他地方的工厂用的铁含磷高得多。早期转炉能有效降低碳含量，却解决不了这些原料带来的磷问题。贝塞麦转而在容易得到低磷矿石的英格兰北部自办工厂。",
+            "facts": [
+              {
+                "label": "原料差异",
+                "value": "含磷量"
+              },
+              {
+                "label": "早期选址条件",
+                "value": "低磷矿石供应"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "留在厂门外的那一台",
+            "body": "到十九世纪八十年代，谢菲尔德每周生产约一万吨贝塞麦钢，约占当时全英这类钢产量的四分之一。博物馆门前这台炉子原在沃金顿工作，直到1974年才退役。今天炼钢厂常用的碱性氧气转炉已经改用氧气，仍沿用了当年那条思路，让去除多余碳的反应也承担供热的任务。",
+            "facts": [
+              {
+                "label": "馆藏转炉退役",
+                "value": "1974年"
+              },
+              {
+                "label": "后续工艺",
+                "value": "碱性氧气转炉"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-tehachapi-overlap-1876",
+      "name": "货车还没出隧道，车头怎么已经开到车尾上方？",
+      "gist": "加州特哈查皮山口的一段铁路绕着小山爬升，长列车能在同一个位置同时占据两个高度。",
+      "source": "加州州立公园管理局、联合太平洋铁路、美国土木工程师学会、特哈查皮车站铁路博物馆",
+      "sourceUrl": "https://www.parks.ca.gov/ListedResources/Detail/508",
+      "occurredAt": "1876",
+      "image": "/images/cards/classic-tehachapi-overlap-1876.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "山地铁路",
+      "state": null,
+      "risk": "环线增加行程，坡度仍在，早期沿线需设水塔服务蒸汽机车。",
+      "gap": "采用环线完工年份，照片为后来的线路全景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Tehachapi_Loop.jpg",
+      "imageCredit": "Dicklyon 摄，Tehachapi Loop，Wikimedia Commons，作者释入公有领域。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Tehachapi_Loop.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国加利福尼亚州 · 特哈查皮环线",
+        "opening": "要看清一列长货车是怎样翻山的，可以先盯住隧道口。记下车头钻进去的时刻，再抬眼看上方的铁轨，车尾还没进洞，车头就可能又出现了。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把高度摊进里程",
+            "body": "从圣华金谷向特哈查皮山地铺轨，南太平洋铁路的工程人员算过一笔账，四十六英里的路上要爬升约四千英尺。这个平均数掩盖了局部陡坡。蒸汽机车拖着满载的车厢上山，偏偏是短短一段陡坡，就可能决定整列车能拉多少货。",
+            "facts": [
+              {
+                "label": "山口路段",
+                "value": "约46英里"
+              },
+              {
+                "label": "需爬升",
+                "value": "约4000英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "在一座小山上借路",
+            "body": "工程师威廉·胡德主持修建的环线在1876年完工。沿上坡方向，铁轨先钻进山脚的隧道，出洞后绕着山丘逆时针转一圈，回到隧道上方。按联合太平洋铁路给出的数据，这段路长约零点七三英里，坡度约百分之二，相当于每走一百米就升高两米。",
+            "facts": [
+              {
+                "label": "环线长度",
+                "value": "约1.17公里"
+              },
+              {
+                "label": "完工",
+                "value": "1876年"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "车头和车尾差了七层楼",
+            "body": "加州的历史地标说明选了一列四千英尺长的火车做例子。把车长换成公制，大约是一千二百二十米，比绕山一圈的路还长。于是车头越过隧道顶时，后面的车厢还在洞里。两处铁轨上下相隔七十七英尺，约合二十三米。短列车走的是同一条路，却看不到首尾相叠。",
+            "facts": [
+              {
+                "label": "示例车长",
+                "value": "约1220米"
+              },
+              {
+                "label": "上下高差",
+                "value": "约23米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "弯道留下，水塔的任务变了",
+            "body": "绕一圈解决了局部坡度，整条山口线还得穿山架桥。约三千名华工参与修筑，原线有十八座隧道、十座桥，沿途另设水塔供蒸汽机车补水。今天货运列车仍沿着山腰绕行。机车换代可以省去沿途为锅炉添水的麻烦，要让重载列车平缓爬坡，工程师当年多铺的那段路仍然管用。",
+            "facts": [
+              {
+                "label": "原线隧道",
+                "value": "18座"
+              },
+              {
+                "label": "原线桥梁",
+                "value": "10座"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
+    {
+      "id": "classic-thomas-point-ice-fender-1875",
+      "name": "七根铁桩托住一座灯塔，为什么北面还要另打三根？",
+      "gist": "美国切萨皮克湾里，一座白色木屋把航标灯送到浅滩尽头。冬天浮冰一来，先受力的是水面附近的细长铁桩，受损的却还有屋顶的透镜。",
+      "source": "美国灯塔协会切萨皮克分会、美国国家公园管理局",
+      "sourceUrl": "https://cheslights.org/thomas-point-lighthouse/",
+      "occurredAt": "1875",
+      "image": "/images/cards/classic-thomas-point-ice-fender-1875.webp",
+      "market": null,
+      "price": null,
+      "channel": "intel",
+      "kind": "classic",
+      "category": "航标工程",
+      "state": null,
+      "risk": "七根承重桩与后来增设的独立防冰结构用途不同，现存灯具也经历过更换。",
+      "gap": "按水上灯塔取代岸上旧塔的年份记，配图为2009年实景。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Thomas_Point_Shoal_Lighthose.jpg",
+      "imageCredit": "MSLampner 摄，Thomas Point Shoal Lighthose，Wikimedia Commons，CC BY-SA 4.0，封面转码沿用同一许可。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Point_Shoal_Lighthose.jpg",
+      "line": "精选",
+      "story": {
+        "brandLine": "美国马里兰州 · 托马斯角浅滩灯塔",
+        "opening": "船长看见岸上的灯，能认出海角，却还要判断从海角伸进海湾的浅滩究竟延伸到哪里。把灯直接安到浅滩末端，航行的人省了一道判断，造灯塔的人却得在水里找一块地基。",
+        "chapters": [
+          {
+            "kicker": "01",
+            "title": "把房子搬到危险处",
+            "body": "在马里兰州安纳波利斯附近，托马斯角外的浅滩伸进切萨皮克湾。1874年，州政府把浅滩末端五英亩的水底土地移交给联邦政府。次年，一栋六角形木屋取代岸上的旧灯塔，灯室设在屋顶，守灯人住在下面，出门沿着环廊就能绕屋一周。",
+            "facts": [
+              {
+                "label": "新塔位置",
+                "value": "托马斯角东南约1.5英里"
+              },
+              {
+                "label": "初设居室",
+                "value": "厨房、起居室和两间卧室"
+              }
+            ]
+          },
+          {
+            "kicker": "02",
+            "title": "像拧螺钉一样固定房脚",
+            "body": "从上往下看，六根熟铁桩沿外圈排开，相邻两根相隔六十度，正中间再立一根。每根桩的直径有十英寸，竖直旋进水底十一英尺六英寸，约合三米半。桩顶托起钢制平台，平台上才是木屋。人从一层沿中央楼梯上楼，还要爬一段船梯才能进灯室。",
+            "facts": [
+              {
+                "label": "承重桩",
+                "value": "共7根"
+              },
+              {
+                "label": "木屋直径",
+                "value": "35英尺"
+              }
+            ]
+          },
+          {
+            "kicker": "03",
+            "title": "水面挨撞，屋顶的灯也遭殃",
+            "body": "1877年冬天，大片浮冰撞坏了桩基，灯室里的菲涅耳透镜也翻倒受损。维修时，工人换上四等透镜，又在灯塔以北约九十英尺处另设一道防冰设施。三根桩用成对的槽铁梁连在一起，顶部装上厚重的铸铁帽，桩旁还抛下块石，让来冰先碰到这道屏障。",
+            "facts": [
+              {
+                "label": "防冰设施",
+                "value": "独立三桩结构"
+              },
+              {
+                "label": "离塔距离",
+                "value": "约27米"
+              }
+            ]
+          },
+          {
+            "kicker": "04",
+            "title": "守灯人离开后，谁还能上船",
+            "body": "1986年，灯塔实现自动化，海岸警卫队结束驻守。到2004年，安纳波利斯市和当地博物馆等四方接手保护工作，移交文件保留了海岸警卫队进入灯塔和使用航标的权利。今天参加参观团，游客从安纳波利斯海事博物馆乘船出发，还能在复原的厨房里看到老式炉子和烤饼模。",
+            "facts": [
+              {
+                "label": "保护合作开始",
+                "value": "2004年"
+              },
+              {
+                "label": "登塔交通",
+                "value": "乘船"
+              }
+            ]
+          }
+        ]
+      },
+      "admittedOn": "2027-01-02"
+    },
     {
       "id": "classic-kirkaldy-horizontal-test-18660101",
       "name": "桥还没架起来，先把一根梁送到伦敦拉一拉",

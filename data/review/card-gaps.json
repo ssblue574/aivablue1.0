@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "summary": {
-    "total": 1159,
-    "uniqueIds": 1159,
+    "total": 1193,
+    "uniqueIds": 1193,
     "withGaps": 181,
     "withCoreGaps": 104,
     "missing": {
@@ -39,7 +39,7 @@
   },
   "byChannel": {
     "classic": {
-      "total": 380,
+      "total": 400,
       "withGaps": 15,
       "withCoreGaps": 15,
       "missing": {
@@ -51,7 +51,7 @@
       }
     },
     "product": {
-      "total": 75,
+      "total": 76,
       "withGaps": 31,
       "withCoreGaps": 18,
       "missing": {
@@ -89,6 +89,20 @@
         "purchaseLinks": 1
       }
     },
+    "intel": {
+      "total": 377,
+      "withGaps": 51,
+      "withCoreGaps": 51,
+      "missing": {
+        "imageLicenseUrl": 51,
+        "content": 18,
+        "imageSourceUrl": 33,
+        "imageCredit": 33,
+        "sourceUrl": 1,
+        "occurredAt": 13,
+        "image": 5
+      }
+    },
     "flash": {
       "total": 89,
       "withGaps": 69,
@@ -115,20 +129,6 @@
         "customerType": 11,
         "stage": 11,
         "image": 8
-      }
-    },
-    "intel": {
-      "total": 364,
-      "withGaps": 51,
-      "withCoreGaps": 51,
-      "missing": {
-        "imageLicenseUrl": 51,
-        "content": 18,
-        "imageSourceUrl": 33,
-        "imageCredit": 33,
-        "sourceUrl": 1,
-        "occurredAt": 13,
-        "image": 5
       }
     }
   },

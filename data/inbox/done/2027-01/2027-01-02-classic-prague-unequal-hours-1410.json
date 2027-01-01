@@ -1,0 +1,93 @@
+{
+  "id": "classic-prague-unequal-hours-1410",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "布拉格天文钟上的一小时，冬天怎么只有四十分钟？",
+  "gist": "同一根指针，沿着它从里往外看，能读出三套时间。读哪一圈，取决于你想知道离日落多久，还是白天已经过了几份。",
+  "source": "布拉格市旅游局、布拉格天文钟专题档案",
+  "sourceUrl": "https://prague.eu/en/about-the-old-town-astronomical-clock/",
+  "verifiedSources": [
+    "https://prague.eu/en/about-the-old-town-astronomical-clock/",
+    "https://prague.eu/en/old-town-astronomical-clock/",
+    "https://orloj.eu/cs/summary.htm"
+  ],
+  "occurredAt": "1410",
+  "category": "机械计时",
+  "risk": "天文盘不随夏令时拨快，不等时的小时也不能直接当作六十分钟。",
+  "gap": "以天文钟安装年份为准，未把后世添加的部件归入初建。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Staromestsky_orloj_detail_1.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Staromestsky_orloj_detail_1.jpg",
+  "imageCredit": "George Groutas 摄，Staromestsky orloj detail 1，Wikimedia Commons，CC BY 2.0。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Staromestsky_orloj_detail_1.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "捷克 · 布拉格老城市政厅",
+    "opening": "冬天去布拉格老城广场，想知道天黑前还剩多少白昼，可以试着在天文钟上找一找金色的太阳。只盯着最外面那只金手，容易读成另一种时间。",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "先认出指针末端的手",
+        "body": "1410年，来自卡丹的钟表匠米库拉什制作的天文钟装在老城市政厅塔楼的支柱之间。大表盘采用星盘的画法，把天球上的位置投影到平面上。找出末端带金手的太阳指针，沿着它看向罗马数字，就能读到我们熟悉的中欧标准时间。",
+        "facts": [
+          {
+            "label": "安装年份",
+            "value": "1410年"
+          },
+          {
+            "label": "标准时间刻度",
+            "value": "罗马数字"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "白天先分成十二份",
+        "body": "把视线从金手往回收，盘面上有一组扇形展开的曲线。太阳指针与黄道圈相交的地方，落在哪一格，就表示白昼走到了哪一步。这套巴比伦计时法把日出到日落平均分成十二份。在布拉格，冬季最短的一份约四十分钟，夏季最长的一份约八十分钟。",
+        "facts": [
+          {
+            "label": "白昼分段",
+            "value": "12等份"
+          },
+          {
+            "label": "每份时长",
+            "value": "约40至80分钟"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "另一圈数字为什么要转",
+        "body": "再往外看，有一圈能转动的二十四小时刻度。古捷克计时法也把一天分成二十四个等长的小时，却从太阳落下的时候开始数。日落每天都在挪动，外圈便要跟着调整。这样一来，同一根指针指向固定的罗马数字时，也能在外圈指示从上一次日落起过了多久。",
+        "facts": [
+          {
+            "label": "计时起点",
+            "value": "日落"
+          },
+          {
+            "label": "外圈",
+            "value": "可转动的24小时刻度"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "夏天差一小时，先别急着校钟",
+        "body": "这座钟也经历过大修。1866年改修后，工匠用机械精密计时器调控原有机构。今天游客把手机举到盘面旁，在当地实行夏令时的日子，仍会发现罗马数字读数慢了一小时。天文盘全年按标准时间运行，太阳标记还得继续对应天空里太阳的位置。",
+        "facts": [
+          {
+            "label": "大修",
+            "value": "1866年"
+          },
+          {
+            "label": "夏令时期间",
+            "value": "天文盘比当地民用时间慢一小时"
+          }
+        ]
+      }
+    ]
+  }
+}

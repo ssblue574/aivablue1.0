@@ -1,13 +1,45 @@
 {
-  "at": "2027-01-01T23:56:12.084+08:00",
-  "accepted": 2,
-  "cards": 0,
-  "articles": 2,
+  "at": "2027-01-02T00:11:41.022+08:00",
+  "accepted": 34,
+  "cards": 1,
+  "articles": 13,
   "rejected": 3,
   "skipped": 0,
   "acceptedIds": [
-    "flash-duskroom-android-color-20270101",
-    "flash-reelqc-subtitle-handoff-20261230"
+    "arduino-portenta-h7-abx00042-eu",
+    "classic-canon-f1-film-back-1971",
+    "classic-cape-henry-daymark-1881",
+    "classic-chestnut-hill-leavitt-1894",
+    "classic-franklin-spinning-bowls-1761",
+    "classic-gargamelle-eight-views-19730719",
+    "classic-glenunga-turning-line-1945",
+    "classic-hulett-riding-grab-1899",
+    "classic-iwakuni-timber-renewal-1674",
+    "classic-jodrell-tilt-bearings-19570802",
+    "classic-klemzig-guidewheel-1986",
+    "classic-loschwitz-haul-rope-19010506",
+    "classic-luna-sodium-cloud-19590102",
+    "classic-m2f1-lakebed-tow-19630816",
+    "classic-nikon-f3-mirror-meter-1980",
+    "classic-prague-unequal-hours-1410",
+    "classic-sax-conical-family-1846",
+    "classic-seto-sliding-rail-19880410",
+    "classic-sheffield-converter-air-1856",
+    "classic-tehachapi-overlap-1876",
+    "classic-thomas-point-ice-fender-1875",
+    "intel-au-stc-home-battery-20270101",
+    "intel-canada-gsl-led-label-20270101",
+    "intel-de-structured-invoice-20270101",
+    "intel-eu-ecall-packet-20270101",
+    "intel-eu-heat-pump-duct-20270101",
+    "intel-gb48001-mechanical-release-20270101",
+    "intel-mataian-bridge-north-20261231",
+    "intel-php82-upstream-20261231",
+    "intel-sg-erp2-obu-20270101",
+    "intel-uk-eu-ev-cell-origin-20270101",
+    "intel-vanki-wind-sixth-20261231",
+    "intel-wpd-293-germany-20261231",
+    "intel-wuhu-rail-headway-20270101"
   ],
   "storyPatches": 0,
   "classicPatches": 0,
@@ -71,11 +103,25 @@
       "candidateSha256": "e6024b7b113663abe87f7d6accc93c12dcae949375d31134a31b1c5a1f9566f2",
       "retryAt": 1798820718721,
       "reason": "intel-seatrium-amigo-process-barges-20261229 A 来源只有 1 条可读（需 2 条）；不合格：https://investors.seatrium.com/news.html/id/2640181 → http-error（未返回 HTTP 200）；https://www.reuters.com/markets/asia/singapores-seatrium-bags-over-23-billion-contract-mexico-lng-project-2026-12-29/ → http-error（未返回 HTTP 200）；https://www.offshore-energy.biz/2026/12/29/seatrium-awarded-dollar231-billion-epcic-contract-for-mexican-lng-project → blocked（来源访问受限）"
+    },
+    {
+      "file": "2027-01-02-intel-au-nves-fleet-20270101.json",
+      "id": "intel-au-nves-fleet-20270101",
+      "candidateSha256": "23f56051f712c1ae57381fa0662b9112695a1b2066a2a0f0f0f0a2fe3115b7f2",
+      "retryAt": 1798821469491,
+      "reason": "intel-au-nves-fleet-20270101 A 来源只有 1 条可读（需 2 条）；不合格：https://www.nvesregulator.gov.au/news-events/latest-news/2027-performance-period-starts-1-january → timeout（The operation was aborted）；https://www.nvesregulator.gov.au/complying-nves/your-obligations?page=1%2C%2C1 → timeout（The operation was aborted）；https://www.aada.asn.au/wp-content/uploads/2024/12/2024.12.19-AADA-NVES-factsheet.pdf → unreadable（PDF 需单独核阅许可条款）"
+    },
+    {
+      "file": "2027-01-02-intel-sakarya-irm-mukavemet-20261231.json",
+      "id": "intel-sakarya-irm-mukavemet-20261231",
+      "candidateSha256": "8ca2d4dd801eed03b5419d1b46eadee91b7490a8b1100b85281cedfae647ab3d",
+      "retryAt": 1798821526966,
+      "reason": "intel-sakarya-irm-mukavemet-20261231 A 来源只有 0 条可读（需 2 条）；不合格：https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye_Dec_2026.html → blocked（来源访问受限）；https://www.offshore-energy.biz/2026/12/31/subsea7-to-keep-providing-irm-services-offshore-turkiye-for-one-more-year → blocked（来源访问受限）；https://www.subsea7.com/en/media/company-news/20240/Subsea7-awarded-contract-offshore-Turkiye.html → blocked（来源访问受限）；https://www.enerji.gov.tr/haber-detay?id=31945 → http-error（未返回 HTTP 200）；https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye.html → blocked（来源访问受限）"
     }
   ],
   "totals": {
-    "cards": 457,
-    "articles": 702,
-    "classics": 380
+    "cards": 478,
+    "articles": 715,
+    "classics": 400
   }
 }
