@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
+      "admitted": 8,
+      "gap": 2,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 7,
+      "pendingRelease": 8,
       "openTopics": 23,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 3,
+      "writeNow": 2,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -90,8 +90,8 @@
   },
   "priority": [
     "flash",
-    "product",
-    "startup"
+    "startup",
+    "product"
   ],
   "coreMet": false,
   "allMet": false,
@@ -183,7 +183,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 123,
+    "pending": 124,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -192,8 +192,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 52,
-  "totalAdmitted": 45,
+  "uniqueAdmitted": 53,
+  "totalAdmitted": 46,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -206,7 +206,7 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 12
     },
@@ -225,18 +225,18 @@
     "since": "2026-12-26",
     "through": "2027-01-01",
     "today": {
-      "china": 1,
+      "china": 2,
       "overseas": 6,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.14285714285714285
+      "shareKnown": 0.25
     },
     "lastSevenDays": {
-      "china": 13,
+      "china": 14,
       "overseas": 6,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.6842105263157895
+      "shareKnown": 0.7
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -254,7 +254,7 @@
         "overseas": 6
       },
       "gap": {
-        "china": 3,
+        "china": 2,
         "overseas": 0
       },
       "met": false
@@ -317,22 +317,22 @@
   "regions": {
     "product": {
       "today": {
-        "total": 7,
+        "total": 8,
         "subjects": {
+          "CN": 2,
           "IT": 5,
-          "GB": 1,
-          "CN": 1
+          "GB": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "GB": 1,
-          "CN": 1
+          "CN": 2,
+          "GB": 1
         },
         "sources": {},
         "exposed": {
+          "CN": 2,
           "IT": 5,
-          "GB": 1,
-          "CN": 1
+          "GB": 1
         },
         "concentrated": [
           "IT"
@@ -343,38 +343,38 @@
             4
           ],
           [
+            "waveshare.net",
+            2
+          ],
+          [
             "kiwi-electronics.com",
             1
           ],
           [
             "thepihut.com",
             1
-          ],
-          [
-            "waveshare.net",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 19,
+        "total": 20,
         "subjects": {
+          "CN": 14,
           "IT": 5,
-          "GB": 1,
-          "CN": 13
+          "GB": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "GB": 1,
-          "CN": 13
+          "CN": 14,
+          "GB": 1
         },
         "sources": {
           "CN": 1
         },
         "exposed": {
+          "CN": 14,
           "IT": 5,
-          "GB": 1,
-          "CN": 13
+          "GB": 1
         },
         "concentrated": [
           "CN",
@@ -383,7 +383,7 @@
         "topSources": [
           [
             "waveshare.net",
-            12
+            13
           ],
           [
             "store.arduino.cc",
@@ -809,6 +809,7 @@
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
     "startup-verne-berlin-mapping-20261223",
+    "waveshare-esp32-s3-touch-lcd-183-32790-cn",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
   ],
   "liveIds": [],
@@ -864,6 +865,7 @@
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
     "startup-verne-berlin-mapping-20261223",
+    "waveshare-esp32-s3-touch-lcd-183-32790-cn",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn"
   ],
   "waitingIds": [
