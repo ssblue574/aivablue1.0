@@ -1,0 +1,27 @@
+{
+  "id": "flash-moonl10n-trial-20270101",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2027-01-01",
+  "sourceUrl": "https://github.com/GSB99650/moon_l10n/releases/tag/v0.8.3",
+  "eventSourceUrl": "https://github.com/GSB99650/moon_l10n/releases/tag/v0.8.3",
+  "verifiedSources": [
+    "https://github.com/GSB99650/moon_l10n/releases/tag/v0.8.3",
+    "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/README.md",
+    "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/examples/zh.json",
+    "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/examples/zh.fixed.json"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/docs/first-look.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/LICENSE",
+  "imageCredit": "MoonL10n 试用期、商品数量和支付按钮的中英对照界面。Copyright (c) 2026 MoonL10n contributors，MIT License。",
+  "source": "MoonL10n 开发者 GSB99650",
+  "eventName": "MoonL10n v0.8.3 多语言翻译检查软件公开演示",
+  "title": "试用期已经延长，中文页面还写着 7 天，MoonL10n 演示如何查出旧译文",
+  "lead": "1 月 1 日，开发者 GSB99650 在 MoonL10n v0.8.3 中公开演示了一个翻译检查过程。约 16 秒的离线示例展示了哪些问题可以自动修复，哪些还得由人确认。",
+  "content": "用浏览器打开离线文件，点击「一键演示」，首先看到的是一组中英文文案。英文的试用期已经延长到 30 天，中文仍写着「免费试用 7 天」。商品数量也有一处差异，英文用的是 {count}，中文却用了 {total}。\n\n第一次检查列出 4 个错误和 2 个提醒。软件先把商品数量的变量名改回去，问题剩下 5 项。试用期的数字要经过确认，演示按示例里预设的决定将译文更新为「免费试用 30 天」，这时仍有 4 项待处理。\n\n最后一次复查显示为零。此时载入的修正版已经经过人工补译和字段整理，包括填上退出登录和支付按钮的文案。演示只操作内置副本，可以暂停、回看。想自己尝试批量修改和撤销，可从首页进入工作台。",
+  "insight": "变量名必须与程序约定一致，可以直接比对。数字变化还可能涉及不同市场的试用政策。把这两类修改分开确认，能让审核人员把时间用在需要业务判断的地方。"
+}
