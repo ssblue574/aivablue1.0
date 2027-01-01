@@ -338,12 +338,81 @@ async function verifyExercise(x,proof,body,plain,read){
   return proof.type;
 }
 
+// A same-day motion example may be distributed separately from the
+// public still. A download, logo animation or gallery alone is insufficient.
+function motionExample(rel,md,file,assets){
+  const body=rel.body,tag=rel.tag_name;
+  if(typeof body!=='string'||/\b(?:planned|forthcoming|upcoming|not yet|unavailable|coming soon)\b/i.test(body)||!/^[vV]?\d+(?:\.\d+){0,3}$/.test(tag))return;
+  const one=(re)=>assets.filter(a=>re.test(a.name)&&a.size>10000&&
+    rel.assets.filter(b=>b.name===a.name).length===1);
+  const seconds=body.match(/\b([1-9]\d{0,2})[- ]second (?:[\w-]{1,18} ){0,3}walkthrough\b/i)?.[1];
+  if(seconds&&+seconds>=5&&/\b(?:fictional|synthetic|simulated) data\b/i.test(body)){
+    const action=body.match(/\bclick\s+\*\*([a-z][a-z ]{2,28})\*\*/i)?.[1];
+    const counts=body.match(/\b([1-9]\d{0,4}) of ([1-9]\d{0,4}) (tracks|files|items|rows|records)\b/i);
+    const reel=labelLinks(md,'.webp').filter(m=>m[1].includes(seconds+'-second ')&&/\bwalkthrough\b/i.test(m[1]));
+    const report=labelLinks(md,'.html').filter(m=>/sample (?:audit )?report/i.test(m[1]));
+    const film=one(/[-_]demo\.mp4$/i),bundle=one(/\.zip$/i).filter(a=>body.includes(a.name));
+    const still=labelLinks(md,file).some(m=>m[2]===file&&/synthetic|fictional|simulated/i.test(m[1]));
+    if(action&&md.includes('**'+action+'**')&&counts&&+counts[1]<+counts[2]&&still&&reel.length===1&&
+      report.length===1&&reel[0][2]!==file&&film.length===1&&bundle.length===1&&
+      /^(?:application\/octet-stream|video\/mp4)$/i.test(film[0].content_type)&&
+      [film[0],bundle[0]].every(a=>a.name.split(/[-_]/).includes(tag))&&bundle[0].digest!==film[0].digest&&
+      film[0].name.endsWith('-'+reel[0][2].split('/').at(-1).replace(/\.webp$/,'.mp4'))&&
+      md.includes(counts[2]+' expected '+counts[3])&&md.includes(counts[1]+' present')&&
+      /\b(?:fictional|synthetic|simulated) data\b/i.test(md))
+      return {type:'recorded-report',path:reel[0][2],report:report[0][2],seconds,action,
+        ratio:counts[1]+'/'+counts[2],asset:film[0].name};
+  }
+  // Side-by-side processing demonstration. Use the project's own process
+  // diagram, not a photograph embedded in the before/after example.
+  if(!/\b(?:initial|first) (?:open-source |public )?release\b/i.test(body)||
+    !/\b(?:presets|filters)\b/i.test(body)||!/\b(?:live|real-time)\b/i.test(body)||
+    !/\bbefore-and-after comparison\b/i.test(md)||!/\bnon-destructive\b/i.test(md)||
+    !one(/\.(?:apk|dmg|msi|deb|AppImage)$/i).some(a=>a.size>100000&&body.includes(a.name)&&body.includes(a.digest.slice(7))&&
+      /^application\/(?:vnd\.android\.package-archive|x-apple-diskimage|x-msi|vnd\.debian\.binary-package|x-executable)$/i.test(a.content_type)))return;
+  const pics=[...md.matchAll(/<img\b[^>]{0,400}\bsrc="([\w./-]{1,196})"[^>]{0,240}\balt="([^"]{1,170})"[^>]{0,100}>/gi)];
+  if(!pics.some(m=>m[1]===file&&/pipeline diagram/i.test(m[2])))return;
+  for(const [,path,alt] of pics){
+    if(!validPath(path)||!/-demo\.gif$/i.test(path)||!/\bdemo\b/i.test(alt))continue;
+    const movie=path.replace(/\.gif$/,'.mp4');
+    const effects=alt.match(/\boriginal vs (.+)$/i)?.[1].split(/,\s*(?:and )?| and /i).map(v=>v.trim());
+    if(effects?.length>=2&&effects.length<=6&&new Set(effects).size===effects.length&&
+        effects.every(v=>/^[\w -]{3,36}$/.test(v)&&md.includes('*'+v+'*'))&&md.includes('href="'+movie+'"')&&
+        /\b(?:full-resolution|original) MP4\b/i.test(md))return {type:'motion-comparison',path,movie,effects};
+  }
+}
+
+async function verifyMotion(x,proof,file,read,history,filmSize,motionHead){
+  const copy=x.content||'';
+  need(await history(file)&&await history(proof.path),'演示动图及配图必须同版本、同日首次公开');
+  need(typeof motionHead==='function'&&await motionHead(proof.path),'官方演示动图不可读或类型不符');
+  if(proof.type==='recorded-report'){
+    need(await history(proof.report),'同版本报告未在演示当日首次公开');
+    const html=clearHTML(await read(proof.report));
+    const plain=html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
+    const details=new Set([...copy.matchAll(/「([^\n「」]{2,40})」/g)].map(m=>m[1]).filter(v=>
+      v!==proof.action&&v!==proof.ratio&&plain.includes(v)));
+    need(/<table\b/i.test(html)&&/\b(?:synthetic|fictional|simulated) (?:demo|data|example)\b/i.test(plain)&&
+      new RegExp('\\b'+proof.ratio+'\\b').test(plain)&&new RegExp('\\b'+proof.ratio+'\\b').test(copy)&&
+      /虚构|合成数据|模拟数据/.test(copy)&&copy.includes(proof.action)&&
+      new RegExp('(?:^|\\D)'+proof.seconds+'\\s*秒').test(copy)&&details.size>=2&&
+      [...details].some(s=>/[a-z]{2}\d{2,}/i.test(s)),'需核对真实操作、模拟样例的数量和至少两处具体报告结果');
+  }else{
+    need(await history(proof.movie)&&await filmSize(proof.movie)>10000,'缺同版本原始对比短片');
+    need(/原图|原片|原始画面/.test(copy)&&/对比|比较|对照/.test(copy)&&proof.effects.every(v=>copy.includes(v)),
+      '原始输入与各组演示效果未在正文中对应');
+  }
+  return proof.type;
+}
+
 export function packagedDemo(rel,md,file,beijing){
   const day=beijing(rel.published_at),body=rel.body||'';
   if(!day||typeof rel.tag_name!=='string'||!rel.tag_name||rel.draft!==false||rel.prerelease!==false||!validPath(file)||
      !(md.includes(']('+file+')')||md.includes('src="'+file+'"'))||!rel.html_url.endsWith('/releases/tag/'+rel.tag_name)||
      /coming soon|not yet available|planned demo|预告|即将发布|稍后上传|尚未开放/i.test(body))return;
   const assets=releasedFiles(rel,day,beijing);
+  const motion=motionExample(rel,md,file,assets);
+  if(motion)return motion;
   const replay=offlineReplay(rel,md,file,assets);
   if(replay)return replay;
   const exercise=offlineExercise(rel,md,file,assets);
@@ -387,8 +456,10 @@ export async function textAsset(url,request){
     r.bytes?.length>0&&r.bytes.length<=1024*1024,'未读到同版本原始演示材料');
   return new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
 }
-export async function verifyPackage(x,proof,file,read,history,filmSize,readExercise){
+export async function verifyPackage(x,proof,file,read,history,filmSize,readExercise,motionHead){
   need(x.eventSourceUrl===x.sourceUrl&&!x.video,'操作示例或图解不能充当视频或外部播放器');
+  if(['recorded-report','motion-comparison'].includes(proof.type))
+    return verifyMotion(x,proof,file,read,history,filmSize,motionHead);
   if(proof.type==='offline-exercise'){
     need(await history(file,true),'配图并非本次演示首次发布');
     if(!proof.distributed)need(await history(proof.path,true),'离线演示与本次发布不同日');

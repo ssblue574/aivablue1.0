@@ -237,6 +237,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         if(!art.length)continue;
         delete record.retryAt;
         candidates.push({project,published,url:rel.html_url,readme,license,art,type:demo.type,
+          ...(demo.type==='recorded-report'?{motion:folder+demo.path,report:folder+demo.report,attachment:demo.asset}:{}),
+          ...(demo.type==='motion-comparison'?{motion:folder+demo.path,companion:folder+demo.movie}:{}),
           ...(demo.type==='recorded-case'?{manual:folder+demo.path,report:folder+demo.report,attachment:demo.asset}:{}),
           ...(demo.type==='walkthrough-set'?{manual:folder+demo.guide,demonstrations:demo.total}:{}),
           ...(demo.type==='captioned-player'?{playerToCheck:demo.zh,localized:folder+'README.zh-CN.md',attachment:demo.chinese.name}:

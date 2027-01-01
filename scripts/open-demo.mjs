@@ -494,8 +494,16 @@ export async function checkOpenDemo(x,page,fetcher=requestPublic,readPlayer=page
       return Array.isArray(rows)&&rows.length>0&&rows.length<limit&&
         rows.every(c=>shaPattern.test(c?.sha)&&beijing(c?.commit?.committer?.date)===x.occurredAt);
     };
+    if(bundle.type==='recorded-report')need(x.verifiedSources.includes(folder+bundle.report),'缺同版本原始样例报告');
+    const motionHead=async path=>{
+      const target=folder+path;
+      const r=await request(target,'image',{method:'HEAD'});
+      const bytes=Number(r.headers?.['content-length']);
+      return r.status===200&&r.url===target&&r.headers?.['content-type']==='image/'+path.split('.').at(-1)&&
+        Number.isSafeInteger(bytes)&&bytes>10000;
+    };
     return verifyPackage(x,bundle,file,p=>textAsset(folder+p,request),history,
-      path=>sourceFilmSize(project,revision,path,request),proof=>exerciseText(proof,request));
+      path=>sourceFilmSize(project,revision,path,request),proof=>exerciseText(proof,request),motionHead);
   }
   const example=releaseDemo(rel,md);
   if(example&&x.eventSourceUrl===x.sourceUrl) {
