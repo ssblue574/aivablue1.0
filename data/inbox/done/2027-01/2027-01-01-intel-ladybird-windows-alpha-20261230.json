@@ -1,0 +1,30 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-ladybird-windows-alpha-20261230",
+  "occurredAt": "2026-12-30",
+  "occurredAtBasis": "Ladybird 官方公告原文署名 Andreas Kling，日期 2026 年 12 月 30 日；独立试用在 12 月 31 日，不改事件日。",
+  "source": "Ladybird Browser Initiative / GIGAZINE / SiliconANGLE / IT之家",
+  "title": "Ladybird 独立浏览器引擎首次登陆 Windows，x64 Alpha 已开放下载",
+  "lead": "版本 2026.53.0 带来原生 Windows 支持。它使用独立引擎和 GPU 视频解码，但仍处于公开测试期，项目不保证 Alpha 的安全性。",
+  "content": "12月30日，非营利组织 Ladybird Browser Initiative 宣布，独立浏览器 Ladybird 的 Windows 原生 Alpha 版开放下载，首个版本为 2026.53.0。此前项目已为 macOS 和 Linux 提供 Alpha。Windows 版沿用自主开发的浏览器引擎，而非换壳移植其他浏览器。团队因用户需求提前推进，目前仅支持 x64 电脑。\n\n该版本用 Direct3D 绘制网页，由 GPU 解码视频，并在沙盒中运行网页内容，同时接入 Windows 拼写检查、媒体控制和更新安装服务。项目需要处理的已不只是网页排版，还涉及不同显卡、系统服务与电脑配置的兼容性。独立引擎由此取得第三个桌面平台的实际运行基础，但这不代表三个系统的体验完全一致。\n\n日本媒体 GIGAZINE 随后实际安装并试用，正常显示其日文网页、播放 YouTube 视频，但也发现内容拦截效果有限。单台电脑、少量网页的测试只能证明部分功能可用，不能推断整体性能和安全水平。IT之家与 SiliconANGLE 的报道同样确认了 Windows Alpha 的发布日期和平台范围。\n\n浏览器内核影响网页应用所能依赖的技术标准，独立实现增加了开发者的验证选择。不过项目组明确不保证 Alpha 的安全性，并邀请用户反馈异常网页、崩溃及漏洞。接下来应观察测试覆盖、兼容修复、硬件支持与稳定版本进度。现阶段适合在隔离环境探索，不宜迁入重要业务和敏感账号。",
+  "insight": "对网页开发者来说，这是一个可实测的独立引擎候选，而不是已经完成商用验证的替代方案。测试时应分开记录兼容性、图形渲染和安全问题。",
+  "sourceUrl": "https://ladybird.org/posts/windows-alpha/",
+  "verifiedSources": [
+    "https://ladybird.org/posts/windows-alpha/",
+    "https://gigazine.net/gsc_news/en/20261231-ladybird-windows",
+    "https://siliconangle.com/2026/12/30/ladybird-brings-its-from-scratch-browser-engine-to-windows-in-first-alpha/",
+    "https://www.ithome.com/1/050/234.htm"
+  ],
+  "referenceUrls": [
+    "https://gigazine.net/gsc_news/en/20261231-ladybird-windows",
+    "https://siliconangle.com/2026/12/30/ladybird-brings-its-from-scratch-browser-engine-to-windows-in-first-alpha/",
+    "https://www.ithome.com/1/050/234.htm"
+  ],
+  "imageSourceUrl": "https://raw.githubusercontent.com/LadybirdBrowser/ladybird/master/UI/Icons/ladybird.png",
+  "imageLicenseUrl": "https://ladybird.org/trademark/",
+  "imageCredit": "Ladybird Browser Initiative，项目官方应用图标（非运行截图），依品牌公开政策用于编辑报道，不暗示背书"
+}

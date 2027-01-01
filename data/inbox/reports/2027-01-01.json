@@ -22,18 +22,18 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 4,
       "stalled": 4,
       "visible": 0,
-      "pendingRelease": 16,
-      "openTopics": 21,
-      "nextDayDrafts": 10,
+      "pendingRelease": 17,
+      "openTopics": 20,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 10,
+      "rehearsed": 11,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -119,6 +119,7 @@
         "classic-thomas-point-ice-fender-1875",
         "intel-au-stc-home-battery-20270101",
         "intel-canada-gsl-led-label-20270101",
+        "intel-eu-ecall-packet-20270101",
         "intel-eu-heat-pump-duct-20270101",
         "intel-gb48001-mechanical-release-20270101",
         "intel-mataian-bridge-north-20261231",
@@ -130,13 +131,12 @@
       ],
       "failed": [
         "intel-au-nves-fleet-20270101",
-        "intel-eu-ecall-packet-20270101",
         "intel-india-almm-cell-metering-20270101",
         "intel-sakarya-irm-mukavemet-20261231"
       ],
       "untested": []
     },
-    "checkedAt": "2027-01-01T11:34:08.092Z",
+    "checkedAt": "2027-01-01T11:49:05.199Z",
     "eligibleIds": [
       "classic-canon-f1-film-back-1971",
       "classic-cape-henry-daymark-1881",
@@ -158,6 +158,7 @@
       "classic-thomas-point-ice-fender-1875",
       "intel-au-stc-home-battery-20270101",
       "intel-canada-gsl-led-label-20270101",
+      "intel-eu-ecall-packet-20270101",
       "intel-eu-heat-pump-duct-20270101",
       "intel-gb48001-mechanical-release-20270101",
       "intel-mataian-bridge-north-20261231",
@@ -184,7 +185,7 @@
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 129,
+    "pending": 130,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -193,8 +194,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 58,
-  "totalAdmitted": 49,
+  "uniqueAdmitted": 59,
+  "totalAdmitted": 50,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -212,7 +213,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 0,
       "reference": 10
     },
@@ -417,7 +418,7 @@
     },
     "intel": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -458,7 +459,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 123,
+        "total": 124,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -523,7 +524,7 @@
         ]
       },
       "next": {
-        "total": 10,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -562,11 +563,11 @@
             1
           ],
           [
-            "gov.uk",
+            "eur-lex.europa.eu",
             1
           ],
           [
-            "miit-eidc.org.cn",
+            "gov.uk",
             1
           ]
         ]
@@ -758,7 +759,7 @@
       "planned": 57,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 1,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -814,6 +815,7 @@
     "intel-guangzhou-metro-through-20261230",
     "intel-hk-itif-pilot-lines-20261231",
     "intel-jinwei-tianjin-rail-laying-20261230",
+    "intel-ladybird-windows-alpha-20261230",
     "intel-tesla-shanghai-million-20261230",
     "intel-tgs-obn-latam-20261230",
     "intel-tianjin-haijing-export-20261230",
@@ -875,6 +877,7 @@
     "intel-guangzhou-metro-through-20261230",
     "intel-hk-itif-pilot-lines-20261231",
     "intel-jinwei-tianjin-rail-laying-20261230",
+    "intel-ladybird-windows-alpha-20261230",
     "intel-tesla-shanghai-million-20261230",
     "intel-tgs-obn-latam-20261230",
     "intel-tianjin-haijing-export-20261230",
