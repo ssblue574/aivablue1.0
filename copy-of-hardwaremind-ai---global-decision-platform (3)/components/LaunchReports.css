@@ -268,6 +268,7 @@
     z-index: 100;
 }
 .dark .launch-screen { background: #18181b; }
+.launch-screen:has([data-portrait]) { max-width: 540px; }
 .launch-screen::backdrop { background: #000a; backdrop-filter: blur(14px); }
 .screen-body { padding: 0 26px 20px; }
 .screen-heading { min-height: 74px; padding-block: 12px; }

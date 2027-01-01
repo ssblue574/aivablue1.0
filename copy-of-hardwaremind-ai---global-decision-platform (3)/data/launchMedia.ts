@@ -1,5 +1,6 @@
 import type { LaunchVideo, RuntimeArticle } from './editorialRuntime';
 import { validVideo } from './editorialSupplements';
+import downloads from './launchDownloads.json';
 
 export type Clip = {
     file: string;
@@ -7,6 +8,7 @@ export type Clip = {
     en: string;
     duration: string;
     captions?: 'zh' | 'en';
+    portrait?: boolean;
 };
 
 const clip = (file: string, duration: string, zh = '', en = '', captions?: Clip['captions']): Clip =>
@@ -30,6 +32,9 @@ const releases = {
 };
 
 export const launchClips = new Map<string, Clip[]>([
+    ...Object.entries(downloads).map(([url, items]): [string, Clip[]] => [url, items.map(item => ({
+        ...item, captions: item.captions === 'zh' ? 'zh' : 'en',
+    }))]),
     ...Object.entries(releases).map(([url, item]): [string, Clip[]] => [url, item.clips]),
     ['https://lance-gan.github.io/ReleaseLens/watch/?film=demo&lang=zh', [
         clip('releaselens-demo-zh', '1:45', '完整演示 · 中文', 'Demo · 中文', 'zh'),

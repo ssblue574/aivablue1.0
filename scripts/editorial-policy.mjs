@@ -749,7 +749,7 @@ export async function verifyEditorial(x, day, read, cfg) {
           r.signals?.player===true&&r.signals?.clips?.length>=1&&r.signals.clips.length<=6&&x.video?.url===url)return r.signals;
         return page(url);
       });
-      if(['captioned-player','walkthrough-set'].includes(result?.type)&&result.url===x.video?.url)return;
+      if(['captioned-player','walkthrough-set','direct-film'].includes(result?.type)&&result.url===x.video?.url)return;
     }else ensure((event.test(eventPage.text)||localizedDemo.test(eventPage.text)||publishedDemo.test(eventPage.text)||
       completedShowcase(eventPage.text)||await interactiveLaunch(x,eventPage,page)) &&
       !future.test(intro)&&!planned.test(intro)&&!preview.test(intro), '原文未核实已举行的技术发布会或演示');
