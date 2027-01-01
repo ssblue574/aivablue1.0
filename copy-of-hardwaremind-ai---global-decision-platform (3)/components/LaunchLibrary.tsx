@@ -9,6 +9,7 @@ export type Screening = { video: StandaloneVideo; article?: RuntimeArticle };
 export const filmPath = '/videos/launch/';
 
 const titles: Record<string, [string, string]> = {
+    'product-lens-zh': ['Product Lens 把修改意见变成示例', 'Showing a coding agent what to change'],
     'releaselens-demo-zh': ['ReleaseLens 对比两个版本的发布文件', 'Comparing releases with ReleaseLens'],
     'opendive-2048': ['OpenDive 用语音操作 Mac', 'Controlling a Mac by voice with OpenDive'],
     'swoop-turntable': ['Swoop 如何处理临时改口的指令', 'Changing instructions with Swoop'],

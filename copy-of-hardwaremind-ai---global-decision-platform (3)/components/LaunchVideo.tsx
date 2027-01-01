@@ -52,17 +52,17 @@ function Player({ video, poster, isZh = true, startPlaying = false }: Props) {
         setRequested(true);
     }
 
-    return <div className="launch-player" data-launch-video="">
+    return <div className="launch-player" data-launch-video="" data-portrait={clip?.portrait || undefined}>
         {failed ? <div className="grid aspect-video place-content-center justify-items-center gap-3 rounded-xl bg-zinc-900 text-white">
             <p role="alert" className="text-sm">{isZh ? '视频暂时无法加载' : 'Video could not load'}</p>
             <button type="button" onClick={() => { setRequested(true); setFailed(false); }}
                 className="inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2">
                 <RotateCcw size={16} aria-hidden="true" />{isZh ? '重新播放' : 'Retry'}
             </button>
-        </div> : file ? <div className="relative">
+        </div> : file ? <div className="relative launch-frame">
             <video ref={native} key={file} controls={!clip || requested} preload="none" playsInline poster={cover} src={file}
                 autoPlay={requested} onError={onFailure} onPlay={() => setRequested(true)}
-                className="block aspect-video w-full rounded-xl bg-black object-contain" aria-label={name}>
+                className="block w-full rounded-xl bg-black object-contain" aria-label={name}>
                 {clip?.captions && <track kind="captions" label={clip.captions === 'zh' ? '中文' : 'English'}
                     srcLang={clip.captions} src={base + '.vtt'} />}
             </video>

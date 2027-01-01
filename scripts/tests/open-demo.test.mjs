@@ -165,6 +165,69 @@ const raw='https://raw.githubusercontent.com/author/instrument/'+sha+'/';
 const url='https://github.com/author/instrument/releases/tag/v1';
 const root='https://author.github.io/instrument/';
 const img='![panel](docs/ui.png)\n';
+test('直链须同时匹配正式附件、站内字节、两段字幕、官方域名和可播放的 HEAD',async()=>{
+  const {directFilms,verifyDirectFilm}=await import('../demo-package.mjs');
+  const text=['点击进入界面','拖动分隔线','保留原来的栏目'].map((s,i)=>
+    (i+1)+'\n00:00:0'+i+',000 --> 00:00:0'+(i+1)+',000\n'+s+'\n').join('\n');
+  const bytes=Buffer.alloc(22000,5),src=root+'intro.mp4',day='2026-12-14T08:00:00Z';
+  const file=(name,content_type,buf)=>({name,content_type,state:'uploaded',size:Buffer.byteLength(buf),
+    created_at:day,updated_at:day,browser_download_url:url.replace('/tag/','/download/')+'/'+name,
+    digest:'sha256:'+createHash('sha256').update(buf).digest('hex')});
+  const md='[录像]('+src+')',r={tag_name:'v1',draft:false,prerelease:false,html_url:url,published_at:day,
+    body:'Drag a divider. '+md,assets:[file('intro.mp4','video/mp4',bytes),file('intro.srt','text/plain',text)]};
+  const find=(rel=r,doc=md)=>directFilms(rel,'author/instrument',doc,beijing);
+  const [proof]=find();
+  assert.equal(proof.url,src);
+  for(const change of [{body:'Drag a divider.'},{prerelease:true},{assets:r.assets.slice(0,1)},
+    {assets:[...r.assets,r.assets[0]]},{published_at:'2026-12-12T08:00:00Z'}])assert.equal(find({...r,...change}).length,0);
+  assert.equal(find(r,md.replace('author.','other.')).length,0);
+  const x={sourceUrl:url,eventSourceUrl:url,video:{url:src},verifiedSources:[src],content:'「点击进入界面」「拖动分隔线」'};
+  const run=({copy=x.content,caption=text,local=bytes,redirect=false,mime='video/mp4',registered=true}={})=>
+    verifyDirectFilm({...x,content:copy},proof,caption,async(u,k,o)=>{
+      assert.equal(k,'video');assert.equal(o.method,'HEAD');
+      return {status:200,url:redirect?u+'/other':u,headers:{'content-type':mime,'content-length':String(bytes.length)}};
+    },async u=>u.pathname.endsWith('.json')?JSON.stringify(registered?{[src]:[{file:'intro',source:src}]}:{}):
+      u.pathname.endsWith('.vtt')?'WEBVTT\n\n'+text.replaceAll(',000','.000'):local);
+  assert.deepEqual(await run(),{type:'direct-film',url:src});
+  for(const change of [{registered:false},{copy:'「拖动分隔线」'},{caption:text+' '},{mime:'text/html'},
+    {redirect:true},{local:Buffer.alloc(bytes.length)}])await assert.rejects(run(change));
+});
+
+test('离线操作原件、示例文件和输出相互印证，中文一键演示可被扫描',async()=>{
+  const {packagedDemo,verifyPackage,exerciseText}=await import('../demo-package.mjs');
+  const day='2026-12-14T08:00:00Z',file='docs/ui.png',download=url.replace('/tag/','/download/')+'/app.html';
+  const html='<!doctype html><button>一键演示</button><button>退出</button>v1 虚构：旧文案包含七天，新文案包含三十天 a.md b.md'+
+    '<script>button.onclick=go</script>'+' '.repeat(11000);
+  const a={name:'app.html',content_type:'text/html',state:'uploaded',size:Buffer.byteLength(html),created_at:day,updated_at:day,
+    browser_download_url:download,digest:'sha256:'+createHash('sha256').update(html).digest('hex')};
+  const r={tag_name:'v1',draft:false,prerelease:false,html_url:url,published_at:day,assets:[a],
+    body:'[离线演示]('+download+') 点击「一键演示」，虚构示例，刷新清空。'};
+  const doc='[离线演示]('+download+') 点击 **一键演示** 虚构示例，刷新清空。\n![操作对照]('+file+')';
+  const x={sourceUrl:url,eventSourceUrl:url,imageSourceUrl:raw+file,content:'离线虚构示例，刷新清空。点击「一键演示」，从「旧文案包含七天」到「新文案包含三十天」。',
+    verifiedSources:['a','b'].map(f=>raw+'examples/'+f+'.md')};
+  const proof=packagedDemo(r,doc,file,beijing);
+  const distributed=packagedDemo(r,doc.replace('/download/v1/','/latest/download/'),file,beijing);
+  const run=({entry=x,p=proof,b=html,current=true,second='新文案包含三十天',otherHost=false}={})=>
+    verifyPackage(entry,p,file,async f=>f==='app.html'?b:f==='examples/a.md'?'旧文案包含七天':second,
+      async()=>current,undefined,q=>exerciseText(q,async()=>({url:otherHost?'https://other.example/demo':download,
+      status:200,headers:{'content-type':'application/octet-stream'},bytes:Buffer.from(b)})));
+  assert.equal(await run(),'offline-exercise');
+  assert.equal(await run({p:distributed}),'offline-exercise');
+  for(const change of [{entry:{...x,video:{}}},{entry:{...x,verifiedSources:[raw+'examples/a.md']}},{current:false},
+    {b:html+' '},{second:'不同输出'},{p:distributed,otherHost:true},{p:distributed,b:html.replace('三十','十九')}])
+    await assert.rejects(run(change));
+  const result=await scanDemos('2026-12-14',{},async(u,k,opt)=>{
+    const item={full_name:'author/instrument',license:{spdx_id:'MIT'},default_branch:'main',pushed_at:day};
+    const body=k==='json'?JSON.stringify(u.includes('/search/')?{items:[item]}:u.includes('releases/latest')?r:
+      {object:{type:'commit',sha}}):u.endsWith('README.md')?doc:'MIT License\nCopyright 2026 A\nPermission is hereby granted';
+    if(k==='image')assert.equal(opt.method,'HEAD');
+    return {url:u,bytes:Buffer.from(body),status:200,headers:{'content-type':k==='json'?'application/json':
+      k==='image'?'image/png':'text/plain','content-length':'12000'}};
+  });
+  assert.equal(result.candidates[0]?.type,'offline-exercise');
+  assert.equal(result.candidates[0].control,'一键演示');
+  assert.ok(result.apiCalls<=24);
+});
 const asset=url.replace('tag','download')+'/scene.html';
 const base={sourceUrl:url,eventSourceUrl:url,imageLicenseUrl:raw+'LICENSE',imageSourceUrl:raw+'docs/ui.png',imageCredit:'© 2026 Author MIT',
   verifiedSources:[url,raw+'README.md'],occurredAt:'2026-12-15'};

@@ -363,6 +363,10 @@ export async function sources(entry, { probeSource = probeWithRetry, cache = new
   const unique = new Map();
   const results = [];
   for (const source of new Set(candidates)) {
+    // Direct media is checked with HEAD, tag history, captions and a local
+    // digest during editorial verification. It cannot count as a text source.
+    if(active&&entry.channel==='flash'&&source===entry.video?.url&&
+       /^https:\/\/github\.com\/[^?#]+\/releases\/tag\//i.test(entry.sourceUrl)&&source.endsWith('.mp4'))continue;
     const parsed = normalizeUrl(source);
     if (!parsed) { results.push({ input: source, result: 'invalid-url' }); continue; }
     if (!unique.has(parsed.href)) unique.set(parsed.href, parsed);

@@ -1,6 +1,7 @@
 // Check publisher examples as inert text. Never fetch a ZIP, run HTML,
 // evaluate scripts, or accept a cover from a different tag as its output.
 import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 const validPath=p=>typeof p==='string'&&p.length<200&&/^[\w.-]+(?:\/[\w.-]+)*$/.test(p)&&!p.split('/').some(x=>x==='.'||x==='..');
 const need=(cond,msg)=>{if(!cond)throw Error(msg)};
 const escapeRe=s=>s.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
@@ -14,6 +15,54 @@ export function releasedFiles(rel,day,beijing){
     /^[\w-][\w.-]{1,115}$/.test(a.name)&&a.browser_download_url===prefix+a.name&&
     /^sha256:[a-f0-9]{64}$/.test(a.digest)&&Number.isSafeInteger(a.size)&&a.size>0&&
     day===beijing(a.created_at)&&day===beijing(a.updated_at));
+}
+
+// A directly playable MP4 is different from a release attachment. Require a
+// matching publisher site, signed-off local copy and time-coded companion.
+export function directFilms(rel,project,md,beijing){
+  const day=beijing(rel.published_at),body=rel.body||'';
+  if(!day||rel.draft!==false||rel.prerelease!==false||
+    !/^[a-z0-9-]+\/[a-z0-9][\w.-]*$/i.test(project)||
+    rel.html_url!=='https://github.com/'+project+'/releases/tag/'+rel.tag_name||
+    !/\b(?:drag|click|edit|toggle|switch|select|compare|replay)\b|拖动|切换|对比|回放/i.test(body)||
+    /coming soon|not yet available|预告|待发布|即将发布/i.test(body))return [];
+  const root='https://'+project.split('/')[0].toLowerCase()+'.github.io/'+project.split('/')[1]+'/';
+  const assets=releasedFiles(rel,day,beijing).filter(a=>rel.assets.filter(b=>b.name===a.name).length===1);
+  const clips=[];
+  for(const film of assets){
+    if(!film.name.endsWith('.mp4')||film.content_type!=='video/mp4'||film.size<=10000||film.size>50000000)continue;
+    const url=root+film.name;
+    const sub=assets.find(a=>a.name===film.name.slice(0,-4)+'.srt'&&a.size>=100&&a.size<128*1024);
+    if(sub&&body.includes(']('+url+')')&&md.includes(']('+url+')'))
+      clips.push({type:'direct-film',url,film,sub,path:'assets/'+film.name});
+  }
+  return clips;
+}
+
+const sha256=value=>'sha256:'+createHash('sha256').update(value).digest('hex');
+export async function verifyDirectFilm(x,proof,subtitles,request,local=readFile){
+  const {film,sub,url}=proof;
+  need(x.video?.url===url&&x.eventSourceUrl===x.sourceUrl&&x.verifiedSources.includes(url)&&
+    Buffer.byteLength(subtitles)===sub.size&&sha256(subtitles)===sub.digest,'片名、字幕摘要或发布页不匹配');
+  const cues=[...subtitles.matchAll(/^\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3}\r?\n([^\n\r]+)/gm)];
+  const labels=[...new Set([...(x.content||'').matchAll(/「([^」\n]{3,40})」/g)].map(m=>m[1]))];
+  need(cues.length>=3&&labels.length>=2&&labels.every(s=>subtitles.includes(s))&&
+    cues.filter(c=>labels.some(s=>c[1].includes(s))).length>=2,'正文须准确标出至少两段字幕中可复核的操作或结果');
+  const head=await request(url,'video',{method:'HEAD'});
+  need(head.status===200&&head.url===url&&/^video\/mp4(?:;|$)/i.test(head.headers['content-type'])&&
+    Number(head.headers['content-length'])===film.size,'发布方直链不可播放或长度不符');
+  // Only approved paths tracked alongside the player. No remote path is used
+  // as a filename and the reviewer never downloads media.
+  const root=new URL('../copy-of-hardwaremind-ai---global-decision-platform (3)/',import.meta.url);
+  const registry=JSON.parse(await local(new URL('data/launchDownloads.json',root),'utf8'));
+  const clip=registry[url]?.[0];
+  need(clip?.source===url&&/^[a-z0-9-]{2,80}$/.test(clip.file),'视频尚无核实的站内副本');
+  const base='public/videos/launch/'+clip.file;
+  const bytes=await local(new URL(base+'.mp4',root));
+  const captions=await local(new URL(base+'.vtt',root),'utf8');
+  const vtt='WEBVTT\n\n'+subtitles.replace(/\r\n/g,'\n').replace(/(\d\d:\d\d:\d\d),(\d{3})/g,'$1.$2');
+  need(bytes.length===film.size&&sha256(bytes)===film.digest&&captions===vtt,'站内原片或字幕与发布版不一致');
+  return {type:'direct-film',url};
 }
 // Accept an offline demonstration only if the versioned source text
 // is byte-for-byte the public release attachment. Inspect it as data:
@@ -200,6 +249,62 @@ async function verifyCase(x,proof,guide,read,history,filmSize){
   return proof.type;
 }
 
+// A published offline exercise needs a concrete control in both documents,
+// two example files at the released tag and exact output visible in the demo.
+function offlineExercise(rel,md,file,assets){
+  const body=rel.body||'';
+  if(!/离线/.test(body)||!/离线/.test(md)||!/示例|虚构/.test(body)||!/示例|虚构/.test(md)||
+    !/点击|选择|点\s*\*\*/.test(body)||!/演示/.test(md)||!/演示/.test(body)||
+    !md.split('\n').some(line=>line.includes(']('+file+')')&&/演示|操作|对照/.test(line)))return;
+  const control=[...body.matchAll(/「([^」\n]{3,18})」|\*\*([^*\n]{3,18})\*\*/g)].map(m=>m[1]||m[2])
+    .find(label=>/^[\u4e00-\u9fff]+$/.test(label)&&md.includes('**'+label+'**'));
+  if(!control)return;
+  const apps=assets.filter(a=>/^[\w.-]+\.html$/.test(a.name)&&a.size>10000&&a.size<=1024*1024&&
+    /^text\/html(?:;|$)/i.test(a.content_type)&&body.includes(']('+a.browser_download_url+')')&&
+    rel.assets.filter(b=>b.name===a.name).length===1);
+  if(apps.length!==1)return;
+  const app=apps[0],pinned=md.includes(']('+app.browser_download_url+')');
+  const distributed=!pinned&&md.includes(']('+app.browser_download_url.replace('/download/'+rel.tag_name+'/','/latest/download/')+')')&&
+    /虚构/.test(body)&&/虚构/.test(md)&&/刷新/.test(body)&&/刷新/.test(md);
+  if(!pinned&&!distributed)return;
+  return {type:'offline-exercise',path:app.name,asset:app.name,digest:app.digest,size:app.size,control,
+    version:rel.tag_name,download:app.browser_download_url,distributed};
+}
+
+// A release-only HTML is accepted as inert UTF-8 data, only via the URL derived
+// from that release. Do not follow any links inside, write or evaluate the file.
+export async function exerciseText(proof,request){
+  const r=await request(proof.download,'text');
+  const target=new URL(r.url);
+  need(r.status===200&&(r.url===proof.download||target.origin==='https://release-assets.githubusercontent.com'&&
+    target.pathname.startsWith('/github-production-release-asset/'))&&
+    /^(?:text\/html|application\/octet-stream)(?:;|$)/i.test(r.headers['content-type'])&&
+    r.bytes?.length===proof.size&&sha256(r.bytes)===proof.digest,'离线体验页与原发布附件不一致');
+  return new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
+}
+
+async function verifyExercise(x,proof,body,plain,read){
+  const labels=[...new Set([...(x.content||'').matchAll(/「([^」\n]{3,42})」/g)].map(m=>m[1]))];
+  need(Buffer.byteLength(body)===proof.size&&sha256(body)===proof.digest&&
+    /^\s*<!doctype html\b/i.test(body)&&!/<(?:iframe|embed|object|base)\b|<script\b[^>]{0,700}\bsrc\s*=/i.test(body)&&
+    (plain.match(/<button\b/gi)||[]).length>=2&&/(?:\.onclick\s*=|addEventListener\(\s*['"]click['"])/.test(body)&&
+    labels.includes(proof.control)&&labels.every(s=>body.includes(s))&&/离线/.test(x.content)&&
+    (proof.distributed?/虚构/.test(body)&&/虚构/.test(x.content)&&/刷新/.test(x.content):
+      plain.includes(proof.control)&&plain.includes(proof.version)&&/示例/.test(x.content)),'未核实同版离线示例、控件或附件摘要');
+  const root=x.imageSourceUrl.match(/^https:\/\/raw\.githubusercontent\.com\/[a-z0-9-]+\/[\w.-]+\/[0-9a-f]{40}\//i)?.[0];
+  const files=x.verifiedSources.filter(u=>root&&u.startsWith(root+'examples/')).map(u=>u.slice(root.length));
+  need(files.length===2&&new Set(files).size===2&&files.every(f=>validPath(f)&&/\.(?:json|html|md|txt)$/.test(f)),
+    '需列出恰好两份同版本示例原始文件');
+  const matched=new Set();
+  for(const f of files){
+    const text=await read(f);
+    const label=labels.find(l=>l!==proof.control&&!matched.has(l)&&text.includes(l));
+    need(label&&(!proof.distributed||body.includes(f.split('/').at(-1))),'演示和原始示例未能逐一印证具体内容');
+    matched.add(label);
+  }
+  return proof.type;
+}
+
 export function packagedDemo(rel,md,file,beijing){
   const day=beijing(rel.published_at),body=rel.body||'';
   if(!day||typeof rel.tag_name!=='string'||!rel.tag_name||rel.draft!==false||rel.prerelease!==false||!validPath(file)||
@@ -208,6 +313,8 @@ export function packagedDemo(rel,md,file,beijing){
   const assets=releasedFiles(rel,day,beijing);
   const replay=offlineReplay(rel,md,file,assets);
   if(replay)return replay;
+  const exercise=offlineExercise(rel,md,file,assets);
+  if(exercise)return exercise;
   if(!md.includes(']('+file+')'))return;
   const recorded=recordedCase(rel,md,file,assets);
   if(recorded)return recorded;
@@ -247,8 +354,14 @@ export async function textAsset(url,request){
     r.bytes?.length>0&&r.bytes.length<=1024*1024,'未读到同版本原始演示材料');
   return new TextDecoder('utf-8',{fatal:true}).decode(r.bytes);
 }
-export async function verifyPackage(x,proof,file,read,history,filmSize){
+export async function verifyPackage(x,proof,file,read,history,filmSize,readExercise){
   need(x.eventSourceUrl===x.sourceUrl&&!x.video,'操作示例或图解不能充当视频或外部播放器');
+  if(proof.type==='offline-exercise'){
+    need(await history(file,true),'配图并非本次演示首次发布');
+    if(!proof.distributed)need(await history(proof.path,true),'离线演示与本次发布不同日');
+    const html=proof.distributed?await readExercise(proof):await read(proof.path);
+    return verifyExercise(x,proof,html,clearHTML(html),read);
+  }
   need(await history(file),'配图并非本次演示首次发布');
   const body=await read(proof.path),plain=clearHTML(body),copy=x.content||'';
   if(proof.type==='recorded-case')return verifyCase(x,proof,body,read,history,filmSize);

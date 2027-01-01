@@ -3,7 +3,8 @@
 import {createHash} from 'node:crypto';
 import {requestPublic} from './fetch-cover.mjs';
 import {beijing,releaseDemo,recording,releaseUrl,publicJson,tagCommit,publishedMovie,sourceFilmSize,reportedFilm,guidedDemo,walkthroughSet,linkedManual,manualPictures} from './open-demo.mjs';
-import {packagedDemo,captionedPair} from './demo-package.mjs';
+import {packagedDemo,captionedPair,directFilms} from './demo-package.mjs';
+const previewDemo=/(?:^|[^a-z0-9])(?:demo|example|walkthrough)(?:[^a-z0-9]|$)|\.(?:gif|mp4)\b|(?:交互式?|图解|实机|一键|离线|操作|虚构|分步)演示|演示视频|デモ動画|操作デモ/i;
 const guideOf=(rel,md)=>images(md).map(file=>({file,guide:guidedDemo(rel,md,file)||packagedDemo(rel,md,file,beijing)})).find(row=>row.guide);
 const series=(rel,project,md)=>!images(md).length?walkthroughSet(rel,project,md):undefined;
 const distinct=x=>[...new Map(x.map(row=>[row.url,row])).values()];
@@ -118,7 +119,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
     '"live demo" in:readme','"scripted" "tour" in:readme','"デモ動画" in:readme'][slice%12];
   const dateKey=slice%3===2?'pushed':'created';
   const companion=['"offline demo"','"demo.html"','"交互演示"','"sample report"','"离线" "样例"',
-    '"demo data" "releases"','"demo.html"','"offline example"','"离线演示"','"interactive example"',
+    '"demo data" "releases"','"一键演示"','"offline example"','"离线演示"','"interactive example"',
     '"self-contained demo"','"デモ" "ダウンロード"'][slice%12]+' in:readme';
   const candidates=[];
   try {
@@ -159,7 +160,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const record={name:project,updated:p.pushed_at,day};
         log.inspected=log.inspected.filter(x=>x.name!==project);
         log.inspected.push(record);
-        if((!images(preview).length&&!linkedManual(preview))||!/\b(?:demo|example|walkthrough)\b|\.gif\b|\.mp4\b|(?:交互|图解|实机)演示|演示视频/i.test(preview))continue;
+        if((!images(preview).length&&!linkedManual(preview))||!previewDemo.test(preview))continue;
         record.retryAt=now+6*3600000;
         let rel;
         try {rel=await publicJson(base+'/releases/latest',request)}
@@ -179,7 +180,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         const movie=publishedMovie(rel,project,preview,localized);
         if(rel.prerelease&&!(movie?.type==='release-film'&&/source preview/i.test(rel.name)&&
           /(?:replayed|simulated) (?:touches|input)/i.test(rel.body)))continue;
-        const rec=recording(preview,project),worked=series(rel,project,preview)||captionedPair(rel,project,preview,beijing)||reportedFilm(rel,preview)||guideOf(rel,preview)?.guide||releaseDemo(rel,preview);
+        const rec=recording(preview,project),worked=series(rel,project,preview)||captionedPair(rel,project,preview,beijing)||
+          directFilms(rel,project,preview,beijing)[0]||reportedFilm(rel,preview)||guideOf(rel,preview)?.guide||releaseDemo(rel,preview);
         if(!movie&&!rec&&!worked)continue;
         log.withDemo++;
         let revision;
@@ -206,9 +208,11 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         if(!/^[a-f0-9]{40}$/.test(revision))continue;
         const folder=raw+project+'/'+revision+'/',readme=folder+'README.md';
         const md=await read(readme);
-        const zh=movie?.type==='localized-film'?await read(folder+'README.zh-CN.md'):'';
+        const zh=movie?.type==='localized-film'||worked?.type==='direct-film'&&md.includes('(README.zh-CN.md)')?
+          await read(folder+'README.zh-CN.md'):'';
+        const films=worked?.type==='direct-film'?directFilms(rel,project,md+'\n'+zh,beijing):[];
         const guided=guideOf(rel,md);
-        const demo=series(rel,project,md)||captionedPair(rel,project,md,beijing)||publishedMovie(rel,project,md,zh)||reportedFilm(rel,md)||guided?.guide||releaseDemo(rel,md)||recording(md,project);
+        const demo=series(rel,project,md)||captionedPair(rel,project,md,beijing)||films[0]||publishedMovie(rel,project,md,zh)||reportedFilm(rel,md)||guided?.guide||releaseDemo(rel,md)||recording(md,project);
         const pictures=demo?.type==='walkthrough-set'?
           manualPictures(await read(folder+demo.guide)).filter(path=>/panel|dashboard|overview|workspace|window/i.test(path)):images(md);
         if(!demo||demo.type!==(movie||worked||rec).type||!pictures.length||
@@ -236,7 +240,10 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
           ...(demo.type==='captioned-player'?{playerToCheck:demo.zh,localized:folder+'README.zh-CN.md',attachment:demo.chinese.name}:
             demo.type==='reported-film'?{playerToCheck:demo.root,attachment:demo.file}:demo.root?{player:demo.root}:{}),
           ...(rel.prerelease?{sourcePreview:true,replayedInput:true}:{}),
-          ...(zh?{localized:folder+'README.zh-CN.md',playerToCheck:'https://github.com/'+project+'/blob/'+revision+'/README.zh-CN.md'}:{}),
+          ...(demo.type==='offline-exercise'?{control:demo.control,attachment:demo.asset,download:demo.download}:{}),
+          ...(films.length?{recordingsToCheck:films.map(f=>({url:f.url,subtitles:folder+'assets/'+f.sub.name,digest:f.film.digest})),
+            ...(zh?{localized:folder+'README.zh-CN.md'}:{})}:
+            zh?{localized:folder+'README.zh-CN.md',playerToCheck:'https://github.com/'+project+'/blob/'+revision+'/README.zh-CN.md'}:{}),
           seenOn:day});
       } catch(e) {if(e.stop)throw e;if(e.status!==404)log.refused++}
     }
