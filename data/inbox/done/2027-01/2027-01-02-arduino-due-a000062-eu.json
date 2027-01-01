@@ -1,0 +1,174 @@
+{
+  "id": "arduino-due-a000062-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino Due 开发板（A000062）",
+  "title": "让机械臂把洋葱和大蒜分开放，Arduino Due 负责哪一步？",
+  "gist": "社区作者 tdkton 公开了四自由度分拣机械臂的模型和程序。电脑识别蔬菜、计算关节角度，Arduino Due 控制电机和夹爪。适合已有机械结构、想把视觉识别接到实物上的团队。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "Due",
+  "category": "智能机器人 · 视觉分拣控制板",
+  "price": {
+    "value": 52.5,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城单板含税在售价"
+  },
+  "source": "Arduino、tdkton 社区机械臂项目",
+  "sourceUrl": "https://store.arduino.cc/products/arduino-due",
+  "priceSourceUrl": "https://store.arduino.cc/products/arduino-due",
+  "occurredAt": "2026-12-04",
+  "occurredAtBasis": "北京时间 2026 年 12 月 4 日，tdkton 在提交 3336b08 中一并公开训练好的 best.pt、视觉节点、抓取规划程序及 Arduino Due 电机固件，附实物搭建照片。这是社区分拣方案的公开交付日期，开发板此前已上市。",
+  "smartFeature": "电脑从相机画面识别洋葱和大蒜，按类别规划落点并将动作指令传给 Due，板端控制步进电机和夹爪，把两类物品分开放置。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/3336b089ee34ede4ff2b105929422828808d6bda/README.md",
+  "chinaPrice": {
+    "value": 373,
+    "currency": "CNY",
+    "checkedOn": "2027-01-02",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-660.html"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · DFR0220 意大利原装单板现货",
+      "market": "中国大陆",
+      "url": "https://www.dfrobot.com.cn/goods-660.html"
+    },
+    {
+      "name": "Arduino 欧洲官方商城 · A000062 可下单",
+      "market": "欧盟",
+      "url": "https://store.arduino.cc/products/arduino-due"
+    },
+    {
+      "name": "Arduino 美国官方商城 · A000062 可下单",
+      "market": "美国",
+      "url": "https://store-usa.arduino.cc/products/arduino-due"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/arduino-due",
+    "https://www.dfrobot.com.cn/goods-660.html",
+    "https://docs.arduino.cc/hardware/due/",
+    "https://github.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/commit/3336b089ee34ede4ff2b105929422828808d6bda",
+    "https://raw.githubusercontent.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/3336b089ee34ede4ff2b105929422828808d6bda/README.md",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/due/datasheet/en-datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://store-usa.arduino.cc/products/arduino-due",
+    "https://raw.githubusercontent.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/3336b089ee34ede4ff2b105929422828808d6bda/firmware/README.md",
+    "https://raw.githubusercontent.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/3336b089ee34ede4ff2b105929422828808d6bda/ros2/src/robot_pkg/pkg/vision.py",
+    "https://raw.githubusercontent.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/3336b089ee34ede4ff2b105929422828808d6bda/ros2/src/robot_pkg/pkg/planner_node.py",
+    "https://raw.githubusercontent.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/3336b089ee34ede4ff2b105929422828808d6bda/firmware/src/control.cpp",
+    "https://raw.githubusercontent.com/tdkton/4-DOF-SORTING-ROBOT-ARM-YOLO11-ROS2/3336b089ee34ede4ff2b105929422828808d6bda/ros2/src/robot_pkg/config/params.yaml"
+  ],
+  "risk": "需自配机械臂、驱动器和相机。固件中的校准超时计算有疑点，联机前需独立核验限位与停机动作。",
+  "gap": "作者公开了实物照片与模型，未给出可独立核对的连续分拣成功率，训练图像未随项目提供。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/due/datasheet/assets/featured.png",
+  "imageCredit": "© Arduino，Arduino Documentation，Eric Emmanuel Chavez 编写的 Due A000062 数据手册主图 featured.png，按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "外接相机与电脑，用 YOLO11 检出洋葱和大蒜并定位中心",
+    "按类别分配放置区，将工作台坐标换算成关节动作",
+    "Due 通过串口接收控制指令，驱动三路步进电机及夹爪舵机"
+  ],
+  "specs": [
+    {
+      "label": "原厂货号",
+      "value": "A000062"
+    },
+    {
+      "label": "大陆渠道货号",
+      "value": "DFR0220"
+    },
+    {
+      "label": "主控",
+      "value": "SAM3X8E，Arm Cortex-M3"
+    },
+    {
+      "label": "主频",
+      "value": "84 MHz"
+    },
+    {
+      "label": "逻辑电压",
+      "value": "3.3 V"
+    },
+    {
+      "label": "存储",
+      "value": "512 KB 闪存、96 KB SRAM"
+    },
+    {
+      "label": "输入输出",
+      "value": "54 个数字引脚、12 路模拟输入"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 机械臂运动控制",
+    "opening": "画面上已经框出了大蒜，夹爪却落在旁边。做桌面分拣实验，识别出物体只是第一步。社区作者 tdkton 公开的这套方案，可以沿着相机、电脑和控制板逐段查找偏差。",
+    "chapters": [
+      {
+        "kicker": "01｜识别",
+        "title": "先看电脑给出的类别和中心点",
+        "body": "这套四自由度机械臂要把桌上的洋葱和大蒜送到不同位置。相机采集工作台画面，电脑上的视觉程序加载项目随附的模型权重，用 YOLO11 检测目标。程序取检测框两条对角线的交点作为物品的位置，随类别一起传给规划程序。代码把置信度门槛设为 0.7。这个数字决定哪些结果能进入下一步，不能据此推算抓取成功率。想换成其他蔬菜，要先准备对应类别的数据，作者没有随权重一起提供训练照片。",
+        "facts": [
+          {
+            "label": "视觉输入",
+            "value": "工作台相机画面"
+          },
+          {
+            "label": "模型文件",
+            "value": "best.pt"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜定位",
+        "title": "相机挪了位置，抓取点也要重算",
+        "body": "电脑读到的是像素，机械臂需要知道目标离底座有多远。视觉程序结合每厘米对应的像素数和相机相对底座的偏移量，把检测中心换成机械臂坐标。作者的示例配置把每厘米设为十二个像素，相机沿一个方向偏移十五厘米。换镜头、改变拍摄高度或挪动支架后，都应重新测量。调试时可以先在台面上标出几个已知位置，对照程序显示的坐标，观察误差是整体偏向一侧，还是越靠近边缘越明显。",
+        "facts": [
+          {
+            "label": "标定参数",
+            "value": "像素比例与相机偏移"
+          },
+          {
+            "label": "示例抓取高度",
+            "value": "50 毫米"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜执行",
+        "title": "两种落点由电脑选，电机节拍由板子管",
+        "body": "规划程序读取识别标签，分别查询洋葱和大蒜的放置区。示例把两处的横坐标设在正负一百五十毫米，纵坐标相同。电脑通过逆运动学求出关节动作，再经串口传给 Due。板端程序控制三台步进电机和夹爪舵机，接入限位开关。复现时要特别检查回零过程。公开代码中有一处用起始时间减去当前时间来判断校准是否超时，无符号运算可能导致提前报错，不能把这项检查当成可靠的停机保护。",
+        "facts": [
+          {
+            "label": "串口速率",
+            "value": "115200 波特"
+          },
+          {
+            "label": "动作指令",
+            "value": "每包 24 字节"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜购买",
+        "title": "373 元买到的是控制板",
+        "body": "DFRobot 创客商城将意大利原装 Arduino Due 列作 DFR0220，核价时单板现货为 373 元。原厂欧洲商城同款货号 A000062，含税价 52.50 欧元。搭建还需要电机驱动器、机械结构、相机和能运行 ROS 2 Humble 的电脑。作者提供 PlatformIO 固件工程，依赖 AccelStepper 库。已有实验台的读者还要核对驱动器输入是否适配板上的 3.3 伏逻辑电平。购买板卡前应向销售方确认保修范围，分拣程序和机械设计由社区作者提供。",
+        "facts": [
+          {
+            "label": "大陆渠道",
+            "value": "DFRobot 创客商城"
+          },
+          {
+            "label": "美国商城",
+            "value": "单板 49.40 美元"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5,16 +5,16 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 1,
-      "gap": 9,
+      "admitted": 2,
+      "gap": 8,
       "waiting": 0,
       "stalled": 0,
       "visible": 0,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 9,
+      "writeNow": 8,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -89,8 +89,8 @@
     }
   },
   "priority": [
-    "product",
     "flash",
+    "product",
     "startup"
   ],
   "coreMet": false,
@@ -144,7 +144,7 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 44,
+    "pending": 45,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -153,8 +153,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 38,
-  "totalAdmitted": 34,
+  "uniqueAdmitted": 39,
+  "totalAdmitted": 35,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -162,7 +162,7 @@
       "reference": 10
     },
     "海外品牌": {
-      "admitted": 1,
+      "admitted": 2,
       "waiting": 0,
       "reference": 18
     },
@@ -187,17 +187,17 @@
     "through": "2027-01-02",
     "today": {
       "china": 0,
-      "overseas": 1,
+      "overseas": 2,
       "unknown": 0,
       "common": 0,
       "shareKnown": 0
     },
     "lastSevenDays": {
       "china": 16,
-      "overseas": 7,
+      "overseas": 8,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.6956521739130435
+      "shareKnown": 0.6666666666666666
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -216,7 +216,7 @@
       },
       "gap": {
         "china": 4,
-        "overseas": 5
+        "overseas": 4
       },
       "met": false
     },
@@ -278,28 +278,28 @@
   "regions": {
     "product": {
       "today": {
-        "total": 1,
+        "total": 2,
         "subjects": {
-          "IT": 1
+          "IT": 2
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {},
         "exposed": {
-          "IT": 1
+          "IT": 2
         },
         "concentrated": [],
         "topSources": [
           [
             "store.arduino.cc",
-            1
+            2
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 23,
+        "total": 24,
         "subjects": {
-          "IT": 6,
+          "IT": 7,
           "CN": 16,
           "GB": 1
         },
@@ -312,7 +312,7 @@
           "CN": 1
         },
         "exposed": {
-          "IT": 6,
+          "IT": 7,
           "CN": 16,
           "GB": 1
         },
@@ -327,7 +327,7 @@
           ],
           [
             "store.arduino.cc",
-            5
+            6
           ],
           [
             "dfrobot.com.cn",
@@ -631,6 +631,7 @@
   "plannedInLibrary": null,
   "plannedExplicitA": null,
   "admittedIds": [
+    "arduino-due-a000062-eu",
     "arduino-portenta-h7-abx00042-eu",
     "classic-canon-f1-film-back-1971",
     "classic-cape-henry-daymark-1881",
@@ -672,6 +673,7 @@
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
+    "arduino-due-a000062-eu",
     "arduino-portenta-h7-abx00042-eu",
     "classic-canon-f1-film-back-1971",
     "classic-cape-henry-daymark-1881",
