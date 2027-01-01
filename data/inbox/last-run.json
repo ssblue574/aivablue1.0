@@ -1,12 +1,12 @@
 {
-  "at": "2027-01-01T20:54:45.333+08:00",
+  "at": "2027-01-01T20:56:37.051+08:00",
   "accepted": 1,
-  "cards": 0,
-  "articles": 1,
+  "cards": 1,
+  "articles": 0,
   "rejected": 3,
   "skipped": 0,
   "acceptedIds": [
-    "intel-cn-watch-gb46859-20270101"
+    "waveshare-esp32-s3-touch-lcd-5-28117-cn"
   ],
   "storyPatches": 0,
   "classicPatches": 0,
@@ -27,17 +27,12 @@
       "reason": "经典新建取图失败：图片源 HTTP 403"
     }
   ],
-  "pendingCovers": 2,
+  "pendingCovers": 1,
   "pendingCoverDetail": [
     {
       "file": "2026-12-17-startup-slip-robotics-heavy-loads-20261210.json",
       "id": "startup-slip-robotics-heavy-loads-20261210",
       "reason": "原图读取超时，保留原稿，2027-01-01T15:31:09.953Z 后重试"
-    },
-    {
-      "file": "2027-01-01-waveshare-esp32-s3-touch-lcd-5-28117-cn.json",
-      "id": "waveshare-esp32-s3-touch-lcd-5-28117-cn",
-      "reason": "合并运行器抓图失败：图源实际响应不是合规静态照片（MIME 与 jpeg 不符，未能确认同版原图）"
     }
   ],
   "pendingSourceDetail": [
@@ -78,7 +73,7 @@
     }
   ],
   "totals": {
-    "cards": 456,
+    "cards": 457,
     "articles": 696,
     "classics": 380
   }

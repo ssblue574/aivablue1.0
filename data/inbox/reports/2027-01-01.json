@@ -5,17 +5,17 @@
     "product": {
       "label": "产品",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
-      "waiting": 1,
-      "stalled": 1,
+      "admitted": 10,
+      "gap": 0,
+      "waiting": 0,
+      "stalled": 0,
       "visible": 0,
-      "pendingRelease": 9,
+      "pendingRelease": 10,
       "openTopics": 23,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -29,7 +29,7 @@
       "visible": 0,
       "pendingRelease": 18,
       "openTopics": 20,
-      "nextDayDrafts": 11,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -90,8 +90,7 @@
   },
   "priority": [
     "flash",
-    "startup",
-    "product"
+    "startup"
   ],
   "coreMet": false,
   "allMet": false,
@@ -134,7 +133,9 @@
         "intel-india-almm-cell-metering-20270101",
         "intel-sakarya-irm-mukavemet-20261231"
       ],
-      "untested": []
+      "untested": [
+        "intel-de-structured-invoice-20270101"
+      ]
     },
     "checkedAt": "2027-01-01T12:45:45.573Z",
     "eligibleIds": [
@@ -158,6 +159,7 @@
       "classic-thomas-point-ice-fender-1875",
       "intel-au-stc-home-battery-20270101",
       "intel-canada-gsl-led-label-20270101",
+      "intel-de-structured-invoice-20270101",
       "intel-eu-ecall-packet-20270101",
       "intel-eu-heat-pump-duct-20270101",
       "intel-gb48001-mechanical-release-20270101",
@@ -178,14 +180,13 @@
       "intel-linux75-strix-20261227",
       "intel-seatrium-amigo-process-barges-20261229",
       "startup-sandbase-cloud-sandbox-seed-20261211",
-      "startup-slip-robotics-heavy-loads-20261210",
-      "waveshare-esp32-s3-touch-lcd-5-28117-cn"
+      "startup-slip-robotics-heavy-loads-20261210"
     ]
   },
   "publication": {
     "nextCheck": "2027-01-01T21:00:00+08:00",
     "threshold": 10,
-    "pending": 134,
+    "pending": 135,
     "needed": 0,
     "budget": {
       "used": 0,
@@ -194,8 +195,8 @@
     },
     "targetDay": "2027-01-01"
   },
-  "uniqueAdmitted": 63,
-  "totalAdmitted": 51,
+  "uniqueAdmitted": 64,
+  "totalAdmitted": 52,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -208,8 +209,8 @@
       "reference": 18
     },
     "国货自有": {
-      "admitted": 3,
-      "waiting": 1,
+      "admitted": 4,
+      "waiting": 0,
       "reference": 12
     },
     "资讯": {
@@ -227,18 +228,18 @@
     "since": "2026-12-26",
     "through": "2027-01-01",
     "today": {
-      "china": 3,
+      "china": 4,
       "overseas": 6,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.3333333333333333
+      "shareKnown": 0.4
     },
     "lastSevenDays": {
-      "china": 15,
+      "china": 16,
       "overseas": 6,
       "unknown": 0,
       "common": 0,
-      "shareKnown": 0.7142857142857143
+      "shareKnown": 0.7272727272727273
     },
     "maxChinaShare": 0.4,
     "prioritizeOverseas": true,
@@ -256,10 +257,10 @@
         "overseas": 6
       },
       "gap": {
-        "china": 1,
+        "china": 0,
         "overseas": 0
       },
-      "met": false
+      "met": true
     },
     "rehearsedNext": {
       "china": 0,
@@ -319,20 +320,20 @@
   "regions": {
     "product": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {
-          "CN": 3,
+          "CN": 4,
           "IT": 5,
           "GB": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 3,
+          "CN": 4,
           "GB": 1
         },
         "sources": {},
         "exposed": {
-          "CN": 3,
+          "CN": 4,
           "IT": 5,
           "GB": 1
         },
@@ -346,7 +347,7 @@
           ],
           [
             "waveshare.net",
-            3
+            4
           ],
           [
             "kiwi-electronics.com",
@@ -359,22 +360,22 @@
         ]
       },
       "lastSevenDays": {
-        "total": 21,
+        "total": 22,
         "subjects": {
-          "CN": 15,
+          "CN": 16,
           "IT": 5,
           "GB": 1
         },
         "subjectUnknown": 0,
         "markets": {
-          "CN": 15,
+          "CN": 16,
           "GB": 1
         },
         "sources": {
           "CN": 1
         },
         "exposed": {
-          "CN": 15,
+          "CN": 16,
           "IT": 5,
           "GB": 1
         },
@@ -385,7 +386,7 @@
         "topSources": [
           [
             "waveshare.net",
-            14
+            15
           ],
           [
             "store.arduino.cc",
@@ -838,7 +839,8 @@
     "startup-verne-berlin-mapping-20261223",
     "waveshare-esp32-s3-touch-lcd-183-32790-cn",
     "waveshare-esp32-s3-touch-lcd-35-30733-cn",
-    "waveshare-esp32-s3-touch-lcd-43-25948-cn"
+    "waveshare-esp32-s3-touch-lcd-43-25948-cn",
+    "waveshare-esp32-s3-touch-lcd-5-28117-cn"
   ],
   "liveIds": [],
   "awaitingReleaseIds": [
@@ -904,7 +906,8 @@
     "startup-verne-berlin-mapping-20261223",
     "waveshare-esp32-s3-touch-lcd-183-32790-cn",
     "waveshare-esp32-s3-touch-lcd-35-30733-cn",
-    "waveshare-esp32-s3-touch-lcd-43-25948-cn"
+    "waveshare-esp32-s3-touch-lcd-43-25948-cn",
+    "waveshare-esp32-s3-touch-lcd-5-28117-cn"
   ],
   "waitingIds": [
     "classic-harrison-siebe-brine-1857",
@@ -915,8 +918,7 @@
     "intel-linux75-strix-20261227",
     "intel-seatrium-amigo-process-barges-20261229",
     "startup-sandbase-cloud-sandbox-seed-20261211",
-    "startup-slip-robotics-heavy-loads-20261210",
-    "waveshare-esp32-s3-touch-lcd-5-28117-cn"
+    "startup-slip-robotics-heavy-loads-20261210"
   ],
   "heldProducts": [
     "apple-airpods-max-2-silver-red-us",

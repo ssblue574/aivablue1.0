@@ -1,0 +1,24 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-de-structured-invoice-20270101",
+  "occurredAt": "2027-01-01",
+  "source": "德国联邦法律数据库《增值税法》第27条",
+  "sourceUrl": "https://www.gesetze-im-internet.de/ustg_1980/__27.html",
+  "verifiedSources": [
+    "https://www.gesetze-im-internet.de/ustg_1980/__27.html",
+    "https://www.ihk.de/koeln/hauptnavigation/recht-steuern/recht/die-neue-erechnung-ab-2025-6260168",
+    "https://www.frankfurt-main.ihk.de/recht/frage-der-woche/muss-ich-ab-2027-eine-e-rechnung-ausstellen--7251698",
+    "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/956171283/2026%2BGermany%2B2026%2BeInvoicing%2BCountry%2BSheet?src=contextnavpagetreemode"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Detlev-Rohwedder-Haus_Berlin.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Detlev-Rohwedder-Haus_Berlin.jpg",
+  "imageCredit": "柏林德国联邦财政部办公楼资料照。Jensens / Wikimedia Commons，作者已将照片置于公共领域。",
+  "title": "德国企业电子发票进入新阶段，年营业额超80万欧元的开票方须核对数据格式",
+  "lead": "从1月1日起，德国境内部分企业间交易结束纸质发票普遍过渡期。普通PDF和带结构化数据的混合发票，打开后可能看起来完全一样。",
+  "content": "德国本地仓库给零售商发了一份电子邮件，附件中的发票能打开、能打印，采购系统却读不到任何行项目。对在德国设有销售公司的中国企业，这种情况从2027年1月1日起多了一层影响。按德国《增值税法》第27条的过渡安排，开票方2026年总营业额超过80万欧元时，今年发生的适用德国境内企业间交易原则上要开具结构化电子发票。\n\n这次变化落在开票环节。德国早在2025年就要求境内企业具备接收电子发票的能力，接收端可以使用电子邮箱。普通PDF同样能发到这个邮箱，但文件里若只有供人阅读的版面，缺少可由软件直接处理的结构化字段，就不满足新定义。仅把纸张扫描成图片再打包成PDF，也没有解决数据交换问题。\n\n科隆工商会列举了两种常用做法。采用XRechnung时，收件方可以通过阅读工具把结构化数据呈现为可读的发票。采用符合要求的ZUGFeRD混合格式时，同一个文件里既有可视化的PDF页面，又有嵌入的XML数据。假如业务员修改了页面上的金额，生成文件的程序却没有同步更新XML，税务处理原则上以结构化部分为准。企业归档时也要保留这部分数据，单独保存打印件会丢掉关键记录。\n\n80万欧元看的是开票企业上一年总营业额。恰好达到这一数额的企业仍可在2027年沿用一般过渡安排，使用纸质发票，或经接收方同意发送普通PDF。符合特定条件的电子数据交换方式另有过渡安排。总额不超过250欧元的小额发票和部分免税交易也有例外。\n\n对国内软件团队，先要分清谁在向谁开票。中国工厂直接向德国进口商销售，与德国子公司向当地经销商供货，不能仅凭收货地址套用同一规则。系统上线后，自动对账能节省多少工作，还要看采购订单号、税额和行项目能否在交易双方的软件里准确匹配。",
+  "insight": "验收混合发票时，可以让开票系统生成一笔含折扣的测试订单，收件端只读XML入账，再与原始订单和可视页面逐行核对。这个测试能发现舍入、折扣分摊和字段映射差异，单看打印预览发现不了这些问题。"
+}

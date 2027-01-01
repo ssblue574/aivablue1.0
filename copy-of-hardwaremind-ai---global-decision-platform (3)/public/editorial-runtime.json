@@ -1,6 +1,177 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-s3-touch-lcd-5-28117-cn",
+      "name": "微雪 ESP32-S3-Touch-LCD-5 开发板（带触摸高清版）",
+      "gist": "社区项目 Claude Deck 发布首版 Windows 配套应用。电脑识别当前窗口，把对应的工具面板送到微雪触摸屏上，接到 Teams 来电时还能临时显示接听选项。",
+      "source": "微雪电子 Waveshare、adoots-m 的 Claude Deck 版本记录",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-5.htm",
+      "occurredAt": "2026-12-30",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.com/about_us",
+      "model": "ESP32-S3-Touch-LCD-5",
+      "features": [
+        "识别 Windows 前台应用，自动切换对应的触控按键布局",
+        "识别 Teams 来电窗口，在屏幕上提供语音接听、视频接听和拒接选项",
+        "把符合长度和选项限制的 Claude Code 单选问题显示在屏上，超时交回电脑处理"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-touch-lcd-5-28117-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 199.98,
+        "currency": "CNY",
+        "type": "微雪中国商城带触摸高清版在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "创作工具 · 智能桌面控制面板",
+      "state": "在售",
+      "risk": "第三方 Windows 程序未签名，会读取前台窗口信息。工作设备应先核对软件安装规定和数据权限，涉及授权的请求应自行看清再决定。",
+      "gap": "没有中文 Teams 各版本的弹窗识别率数据，也未确认其他尺寸和分辨率的屏幕可以直接使用。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-5/77252e5ebd2f1ff9b06e22d8693903c960652669/assets/Product-1.webp",
+      "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-5 原厂工程文档主图，Apache License 2.0，缩放转码用作封面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-5/77252e5ebd2f1ff9b06e22d8693903c960652669/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 社区桌面控制台",
+        "opening": "开着视频会议改代码，临时要关麦克风，会议窗口却压在编辑器后面。把常用按钮移到键盘旁边的小屏上，可以让主屏留在正在处理的文件上。",
+        "chapters": [
+          {
+            "kicker": "01｜切换",
+            "title": "小屏怎么知道你在用哪个软件",
+            "body": "社区作者 adoots-m 发布的 Claude Deck 首版 Windows 应用，给微雪 5 英寸触摸板配了一套会跟随窗口变化的按键。电脑端程序先找出最前面的窗口，再取出运行程序的名字和窗口标题，判断该显示哪一套面板。比如从浏览器切到 VS Code，手边的屏幕就可以换成编辑器的布局。使用者也可以从首页点开指定面板，或者自己修改配置文件，留下经常用到的几个按钮。",
+            "facts": [
+              {
+                "label": "识别输入",
+                "value": "前台窗口标题和进程名"
+              },
+              {
+                "label": "面板配置",
+                "value": "panels.json"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜来电",
+            "title": "来电弹窗能让面板临时换一套按键",
+            "body": "正在看文档时接到 Teams 电话，程序会寻找电脑上弹出的来电小窗，尝试从中读出来电人，再把语音接听、视频接听和拒接三个选项摆在触控屏上。这里有个中文用户容易碰到的问题。配套程序的一条取名规则会查找英文来电提示，找不到时还会尝试从窗口标题取名。若单位的客户端使用中文界面，或更新后弹窗样式变了，就不能保证能读对姓名。实际使用前可以先在托盘菜单里预览来电画面，再用真实来电检查。",
+            "facts": [
+              {
+                "label": "来电依据",
+                "value": "Teams 的响铃窗口"
+              },
+              {
+                "label": "预览入口",
+                "value": "Windows 系统托盘菜单"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜确认",
+            "title": "哪些问题仍然要回到电脑处理",
+            "body": "使用 Claude Code 的人可以另外接通项目提供的交互功能。开发工具需要人做选择时，面板只接收一道简短的单选题，选项最多四个。涉及操作许可的请求也要能在屏上完整读完，内容太长就留在电脑上处理。如果三十秒内没有触碰屏幕，问题会交还给 Claude Code。工作中碰到要改动文件的请求，最好先回到原窗口查看上下文，再决定是否同意。",
+            "facts": [
+              {
+                "label": "单选限制",
+                "value": "一次一题，最多四个选项"
+              },
+              {
+                "label": "等待时间",
+                "value": "30 秒后交回电脑"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购",
+            "title": "先对上 800 × 480 和触摸版本",
+            "body": "微雪中国商城的货号 28117 对应带触摸的高清版，目录标价 199.98 元。项目指定的是 800 × 480 屏幕，同系列另有无触摸和高清升级选项。买回开发板后还要用 Arduino IDE 编译刷入社区固件，用 USB-C 数据线接到 Windows 10 或 11 电脑。只当普通快捷键盘用时可以不启动配套程序，自动跟随窗口则要靠它通过串口传递状态。作者说明首版程序没有数字签名，单位电脑宜先确认安装政策。硬件售后可向微雪咨询，社区应用的兼容性需另行核实。",
+            "facts": [
+              {
+                "label": "固件版本",
+                "value": "v0.5，搭配 Windows 程序 v1.0.0"
+              },
+              {
+                "label": "连接要求",
+                "value": "支持传输数据的 USB-C 线"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "28117"
+        },
+        {
+          "label": "版本",
+          "value": "带触摸版本，高清版"
+        },
+        {
+          "label": "显示",
+          "value": "5 英寸 LCD，800 × 480"
+        },
+        {
+          "label": "触控",
+          "value": "GT911 电容触摸，支持五点触控"
+        },
+        {
+          "label": "主控",
+          "value": "ESP32-S3 双核，最高 240 MHz"
+        },
+        {
+          "label": "存储",
+          "value": "16 MB Flash、8 MB PSRAM"
+        },
+        {
+          "label": "无线",
+          "value": "2.4 GHz Wi-Fi、BLE 5"
+        },
+        {
+          "label": "扩展接口",
+          "value": "CAN、RS485、I2C"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "电脑端程序识别前台窗口的进程和标题，经串口让触摸板切换应用面板，再根据来电弹窗临时显示接听选项，减少在多个窗口之间寻找按钮的操作。",
+      "smartSourceUrl": "https://github.com/adoots-m/claude-deck/commit/e52ef32e862af52ca23ea24e950169c1748bff91",
+      "chinaPrice": {
+        "value": 199.98,
+        "currency": "CNY",
+        "checkedOn": "2027-01-01",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城 · 带触摸高清版 28117 可下单",
+          "market": "中国大陆",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-5.htm"
+        },
+        {
+          "name": "Waveshare 国际商城 · 28117（36.99 美元）",
+          "market": "国际",
+          "url": "https://www.waveshare.com/esp32-s3-touch-lcd-5.htm?sku=28117"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-5.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-Touch-LCD-5/",
+        "https://github.com/adoots-m/claude-deck/releases/tag/v1.0.0",
+        "https://raw.githubusercontent.com/adoots-m/claude-deck/v1.0.0/README.md",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-5/77252e5ebd2f1ff9b06e22d8693903c960652669/README_ZH.md",
+        "https://www.waveshare.com/about_us",
+        "https://www.waveshare.com/esp32-s3-touch-lcd-5.htm?sku=28117",
+        "https://raw.githubusercontent.com/adoots-m/claude-deck/v1.0.0/firmware/README.md",
+        "https://github.com/adoots-m/claude-deck/commit/e52ef32e862af52ca23ea24e950169c1748bff91",
+        "https://raw.githubusercontent.com/adoots-m/claude-deck/v1.0.0/helper/claude_deck.py",
+        "https://raw.githubusercontent.com/adoots-m/claude-deck/v1.0.0/tests/test_calls.py"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "classic-kirkaldy-horizontal-test-18660101",
       "name": "桥还没架起来，先把一根梁送到伦敦拉一拉",
       "gist": "1866年元旦，大卫·柯卡尔迪的试验所在伦敦开门接单。为了让整件建筑构件接受拉压试验，他把一台机器横着铺了十四米多。",
