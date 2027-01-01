@@ -45408,6 +45408,150 @@
   ],
   "articles": [
     {
+      "id": "flash-memory-kit-garden-20270101",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "Personal Memory Kit 开发者 huangjw1826",
+      "sourceUrl": "https://github.com/huangjw1826/Personal-Memory-Kit/releases/tag/v1.0.0",
+      "locales": {
+        "zh": {
+          "title": "样品通过就能整批制作吗？Personal Memory Kit 演示如何追查一条记录的出处",
+          "lead": "1 月 1 日，开发者 huangjw1826 发布 Personal Memory Kit v1.0.0，通过一座虚构花园公开演示了如何把一条结论追溯到制作单和手记，再交给本人复核。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在离线演示中，花园里的一块木牌已经通过确认。剩下的木牌能否照着做？点开「查看依据」，可以找到两份原始记录。制作单写的是「确认了一块木牌的样式」，其余木牌要等雨后检查再决定。另一份手记记下了「木牌边缘吸水后起翘」。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "两条记录放在一起，验收范围就清楚了。样式已经选定，耐水性还有待验证。演示还把相似的问题带到印刷场景，让读者判断一份样品究竟验证了什么。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "页面另有一组复核练习。两篇笔记提到的会不会是同一盆苗？读者可以给出自己的判断。单页版只包含虚构材料，无需账号，刷新后临时选择会清空。完整工具包可以把复核决定保存在本机目录，供后续整理时查阅。"
+            }
+          ],
+          "insight": "决定是否批量制作时，“通过”两个字省略了最关键的条件。保留原文位置和后续记录，下一个接手的人就能区分已经定下的样式和仍待完成的测试。"
+        }
+      },
+      "image": "/images/cards/flash-memory-kit-garden-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/huangjw1826/Personal-Memory-Kit/c68776cc7c75ecc2b979bc1c710bf5d7582c6b3d/assets/overview.png",
+      "imageCredit": "Personal Memory Kit 虚构花园案例中的木牌样品、出处与复核入口。Copyright (c) 2027 Personal Memory Kit contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/huangjw1826/Personal-Memory-Kit/c68776cc7c75ecc2b979bc1c710bf5d7582c6b3d/LICENSE",
+      "launch": true,
+      "eventName": "Personal Memory Kit v1.0.0 本地记忆管理软件公开演示",
+      "eventSourceUrl": "https://github.com/huangjw1826/Personal-Memory-Kit/releases/tag/v1.0.0",
+      "verifiedSources": [
+        "https://github.com/huangjw1826/Personal-Memory-Kit/releases/tag/v1.0.0",
+        "https://raw.githubusercontent.com/huangjw1826/Personal-Memory-Kit/c68776cc7c75ecc2b979bc1c710bf5d7582c6b3d/README.md",
+        "https://raw.githubusercontent.com/huangjw1826/Personal-Memory-Kit/c68776cc7c75ecc2b979bc1c710bf5d7582c6b3d/examples/garden/work/01-sign.md",
+        "https://raw.githubusercontent.com/huangjw1826/Personal-Memory-Kit/c68776cc7c75ecc2b979bc1c710bf5d7582c6b3d/examples/garden/notes/01-after-rain.html"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
+      "id": "flash-moonl10n-trial-20270101",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "MoonL10n 开发者 GSB99650",
+      "sourceUrl": "https://github.com/GSB99650/moon_l10n/releases/tag/v0.8.3",
+      "locales": {
+        "zh": {
+          "title": "试用期已经延长，中文页面还写着 7 天，MoonL10n 演示如何查出旧译文",
+          "lead": "1 月 1 日，开发者 GSB99650 在 MoonL10n v0.8.3 中公开演示了一个翻译检查过程。约 16 秒的离线示例展示了哪些问题可以自动修复，哪些还得由人确认。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "用浏览器打开离线文件，点击「一键演示」，首先看到的是一组中英文文案。英文的试用期已经延长到 30 天，中文仍写着「免费试用 7 天」。商品数量也有一处差异，英文用的是 {count}，中文却用了 {total}。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "第一次检查列出 4 个错误和 2 个提醒。软件先把商品数量的变量名改回去，问题剩下 5 项。试用期的数字要经过确认，演示按示例里预设的决定将译文更新为「免费试用 30 天」，这时仍有 4 项待处理。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "最后一次复查显示为零。此时载入的修正版已经经过人工补译和字段整理，包括填上退出登录和支付按钮的文案。演示只操作内置副本，可以暂停、回看。想自己尝试批量修改和撤销，可从首页进入工作台。"
+            }
+          ],
+          "insight": "变量名必须与程序约定一致，可以直接比对。数字变化还可能涉及不同市场的试用政策。把这两类修改分开确认，能让审核人员把时间用在需要业务判断的地方。"
+        }
+      },
+      "image": "/images/cards/flash-moonl10n-trial-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/docs/first-look.png",
+      "imageCredit": "MoonL10n 试用期、商品数量和支付按钮的中英对照界面。Copyright (c) 2026 MoonL10n contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/LICENSE",
+      "launch": true,
+      "eventName": "MoonL10n v0.8.3 多语言翻译检查软件公开演示",
+      "eventSourceUrl": "https://github.com/GSB99650/moon_l10n/releases/tag/v0.8.3",
+      "verifiedSources": [
+        "https://github.com/GSB99650/moon_l10n/releases/tag/v0.8.3",
+        "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/README.md",
+        "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/examples/zh.json",
+        "https://raw.githubusercontent.com/GSB99650/moon_l10n/7e7917fd69f611727ee6a777bd9b44eeffea6447/examples/zh.fixed.json"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
+      "id": "flash-product-lens-example-20270101",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "Product Lens 开发者 logisticPM",
+      "sourceUrl": "https://github.com/logisticPM/product-lens/releases/tag/v1.0.3",
+      "locales": {
+        "zh": {
+          "title": "“侧栏再窄一点”有多窄？Product Lens 演示怎样把修改意见交给 AI",
+          "lead": "1 月 1 日，开发者 logisticPM 发布 Product Lens v1.0.3，公开演示了三种表达修改意见的方法。用户可以拖动界面、切换结算规则，也可以直接改写一份周报。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "在这段 30 秒的静音演示里，用户把分隔线拖到合适的位置，“窄一点”就有了具体数值。画面停在「180 像素」，编程助手可以据此调整侧栏。切换到结算页，打开优惠叠加开关，三笔示例订单同时重算。其中两笔实付金额发生变化，没用券的那笔仍是「27 美元」。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "第三个例子里，用户对四种周报格式都不满意，索性把一条例子改成“已完成”和“待跟进”两栏。接着出现的是一次测试回放。测试时，开发者明确要求助手保留这两个栏目名。换一批记录，示例应用仍按这两栏输出。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "网页版无需密钥。只有改写内容与录好的样例一致时，页面才会显示对应回放。自行输入的版本可以复制到编程对话中，网页本身不会调用模型或更改项目文件。插件版需要另行配置 DeepSeek Harness。"
+            }
+          ],
+          "insight": "同一条修改意见可以配上两类例子。先说哪两笔订单应该变，再指出第三笔应当保持原价，开发者就能据此检查新规则有没有影响无关订单。"
+        }
+      },
+      "image": "/images/cards/flash-product-lens-example-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/assets/overview.png",
+      "imageCredit": "Product Lens 界面，展示布局、结算规则和周报改写。Copyright (c) 2026 Product Lens contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/LICENSE",
+      "launch": true,
+      "eventName": "Product Lens v1.0.3 编程辅助插件公开演示",
+      "eventSourceUrl": "https://github.com/logisticPM/product-lens/releases/tag/v1.0.3",
+      "video": {
+        "url": "https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4",
+        "title": "Product Lens · 用一次改写向 AI 说明需求",
+        "source": "Product Lens",
+        "occurredAt": "2027-01-01"
+      },
+      "verifiedSources": [
+        "https://github.com/logisticPM/product-lens/releases/tag/v1.0.3",
+        "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/README.md",
+        "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/README.zh-CN.md",
+        "https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "intel-ladybird-windows-alpha-20261230",
       "channel": "intel",
       "kind": "headline",

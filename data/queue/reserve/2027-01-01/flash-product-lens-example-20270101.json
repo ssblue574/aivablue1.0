@@ -1,0 +1,33 @@
+{
+  "id": "flash-product-lens-example-20270101",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2027-01-01",
+  "sourceUrl": "https://github.com/logisticPM/product-lens/releases/tag/v1.0.3",
+  "eventSourceUrl": "https://github.com/logisticPM/product-lens/releases/tag/v1.0.3",
+  "verifiedSources": [
+    "https://github.com/logisticPM/product-lens/releases/tag/v1.0.3",
+    "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/README.md",
+    "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/README.zh-CN.md",
+    "https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/assets/overview.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/logisticPM/product-lens/94588a63b5cb238858ba4eaf89de637795c8aea2/LICENSE",
+  "imageCredit": "Product Lens 界面，展示布局、结算规则和周报改写。Copyright (c) 2026 Product Lens contributors，MIT License。",
+  "source": "Product Lens 开发者 logisticPM",
+  "eventName": "Product Lens v1.0.3 编程辅助插件公开演示",
+  "title": "“侧栏再窄一点”有多窄？Product Lens 演示怎样把修改意见交给 AI",
+  "lead": "1 月 1 日，开发者 logisticPM 发布 Product Lens v1.0.3，公开演示了三种表达修改意见的方法。用户可以拖动界面、切换结算规则，也可以直接改写一份周报。",
+  "content": "在这段 30 秒的静音演示里，用户把分隔线拖到合适的位置，“窄一点”就有了具体数值。画面停在「180 像素」，编程助手可以据此调整侧栏。切换到结算页，打开优惠叠加开关，三笔示例订单同时重算。其中两笔实付金额发生变化，没用券的那笔仍是「27 美元」。\n\n第三个例子里，用户对四种周报格式都不满意，索性把一条例子改成“已完成”和“待跟进”两栏。接着出现的是一次测试回放。测试时，开发者明确要求助手保留这两个栏目名。换一批记录，示例应用仍按这两栏输出。\n\n网页版无需密钥。只有改写内容与录好的样例一致时，页面才会显示对应回放。自行输入的版本可以复制到编程对话中，网页本身不会调用模型或更改项目文件。插件版需要另行配置 DeepSeek Harness。",
+  "insight": "同一条修改意见可以配上两类例子。先说哪两笔订单应该变，再指出第三笔应当保持原价，开发者就能据此检查新规则有没有影响无关订单。",
+  "video": {
+    "url": "https://logisticpm.github.io/product-lens/Product-Lens-30s-zh.mp4",
+    "title": "Product Lens · 用一次改写向 AI 说明需求",
+    "source": "Product Lens",
+    "occurredAt": "2027-01-01"
+  }
+}

@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2027-01-01",
   "summary": {
-    "total": 1148,
-    "uniqueIds": 1148,
-    "withGaps": 177,
+    "total": 1151,
+    "uniqueIds": 1151,
+    "withGaps": 179,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 60,
+      "video": 62,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 86,
+      "withGaps": 67,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 62,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "intel": {
       "total": 363,
       "withGaps": 51,
@@ -101,17 +112,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 83,
-      "withGaps": 65,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 60,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     },
     "startup": {
@@ -993,6 +993,22 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-memory-kit-garden-20270101",
+      "channel": "flash",
+      "title": "样品通过就能整批制作吗？Personal Memory Kit 演示如何追查一条记录的出处",
+      "missing": [
+        "video"
+      ]
+    },
+    {
+      "id": "flash-moonl10n-trial-20270101",
+      "channel": "flash",
+      "title": "试用期已经延长，中文页面还写着 7 天，MoonL10n 演示如何查出旧译文",
+      "missing": [
+        "video"
       ]
     },
     {
