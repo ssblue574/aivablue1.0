@@ -12,8 +12,8 @@
       "visible": 10,
       "pendingRelease": 0,
       "openTopics": 23,
-      "nextDayDrafts": 0,
-      "reserveGap": 10,
+      "nextDayDrafts": 1,
+      "reserveGap": 9,
       "writeNow": 0,
       "met": true,
       "rehearsed": 0,
@@ -133,12 +133,14 @@
         "intel-sakarya-irm-mukavemet-20261231"
       ],
       "untested": [
+        "arduino-portenta-h7-abx00042-eu",
         "intel-de-structured-invoice-20270101",
         "intel-php82-upstream-20261231"
       ]
     },
     "checkedAt": "2027-01-01T12:59:36.350Z",
     "eligibleIds": [
+      "arduino-portenta-h7-abx00042-eu",
       "classic-canon-f1-film-back-1971",
       "classic-cape-henry-daymark-1881",
       "classic-chestnut-hill-leavitt-1894",
@@ -246,10 +248,10 @@
     "note": "仅统计能按入库日核对的新增产品。品牌归属未知单列，不按销售市场推断。历史未标入库日的产品不计入近七天。",
     "nextDay": {
       "china": 0,
-      "overseas": 0,
+      "overseas": 1,
       "unknown": 0,
       "common": 0,
-      "shareKnown": null
+      "shareKnown": 0
     },
     "balanceToday": {
       "target": {
