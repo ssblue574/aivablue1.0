@@ -1,6 +1,178 @@
 {
   "cards": [
     {
+      "id": "arduino-uno-r4-minima-abx00080-eu",
+      "name": "Arduino UNO R4 Minima（ABX00080）",
+      "gist": "一项社区课程项目把九轴传感器的读数合成姿态角。学生可以转动实物，观察估算结果如何变化。大陆单板现货 159 元，传感器需另购。",
+      "source": "Arduino、社区作者 Krish Mehta 和 Adam Hagarty、DFRobot 创客商城",
+      "sourceUrl": "https://store.arduino.cc/products/uno-r4-minima",
+      "occurredAt": "2026-12-16",
+      "priceSourceUrl": "https://store.arduino.cc/products/uno-r4-minima",
+      "brand": "Arduino",
+      "brandCountry": "IT",
+      "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+      "model": "UNO R4 Minima",
+      "features": [
+        "根据角速度连续预测姿态",
+        "结合重力和磁场观测修正估计",
+        "输出横滚、俯仰和相对偏航角",
+        "配套脚本通过串口记录并绘制曲线"
+      ],
+      "image": "/images/cards/arduino-uno-r4-minima-abx00080-eu.webp",
+      "market": "欧盟",
+      "price": {
+        "value": 22,
+        "currency": "EUR",
+        "type": "Arduino 欧洲官方商城单板含税在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "智能姿态感知开发板",
+      "state": "在售",
+      "risk": "偏航角以启动姿态为参照，附近磁场变化会干扰估算，不能据此确定正北方向。",
+      "gap": "实物实验没有独立标定的姿态参照，公开整理版程序与试验时所用各版固件也未逐字节确认一致。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/uno/boards/uno-r4-minima/datasheet/assets/featured.png",
+      "imageCredit": "© Arduino，Arduino Documentation，UNO R4 Minima 数据手册 featured.png。按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+      "story": {
+        "brandLine": "Arduino · 姿态感知实验",
+        "opening": "把一块小板平放在桌上，抬起前沿，再把它放平转个方向。人眼很容易分清这两个动作，程序怎样从传感器的一串数字中看出区别？",
+        "chapters": [
+          {
+            "kicker": "01｜感知",
+            "title": "从转得多快算到转了多少",
+            "body": "北京时间 2026 年 12 月 16 日，Krish Mehta 和 Adam Hagarty 公开了课程项目的姿态估算程序。两人给已有的 Arduino UNO R4 Minima 接上 Adafruit LSM9DS1 九轴传感器，让开发板在本地计算姿态。陀螺仪告诉程序物体转得有多快。沿着时间把这些变化累加起来，就能估计此刻的朝向，但细小的测量偏差也会随之累积。程序还会检查加速度计测到的重力方向和磁力计测到的磁场方向，用符合条件的观测来修正预测。",
+            "facts": [
+              {
+                "label": "传感器",
+                "value": "Adafruit LSM9DS1"
+              },
+              {
+                "label": "运算位置",
+                "value": "UNO R4 Minima 板端"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜读数",
+            "title": "转回起点时，看偏航角能否回到零附近",
+            "body": "这套程序把姿态转换成三个便于观察的角度。左右侧倾看横滚，抬高或压低前沿看俯仰，平放后旋转则看偏航。偏航读数以启动时的朝向为参照，即使开机时板子正对窗户，读数接近零也不能说明窗户朝北。实物程序把两次估算之间的间隔设为 20 毫秒，每成功更新两次才发送一组结果。正常连续运行时，电脑每秒大约能收到 25 组数据，足以把一段缓慢的手动转动分成许多观察点。",
+            "facts": [
+              {
+                "label": "估算间隔",
+                "value": "20 毫秒"
+              },
+              {
+                "label": "标称输出",
+                "value": "约每秒 25 组"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜复现",
+            "title": "先静置，再录一段手动转动",
+            "body": "在 Arduino IDE 里选择 Minima 版，安装 Adafruit 的 LSM9DS1 库及其依赖，通过 I²C 连接传感器。项目分为模拟和实物两套程序，接好模块后应打开实物目录里的程序，并按自己的环境校准磁力计。上电后先保持静止，让程序取得 150 个有效样本。等串口出现 READY 提示，关闭占用串口的监视器，再用作者提供的 MATLAB 脚本录制曲线。团队记录了六段各 30 秒的手动试验，没有独立仪器提供真实角度，因此不能把模拟实验的误差当作实物精度。",
+            "facts": [
+              {
+                "label": "启动采样",
+                "value": "150 个有效样本"
+              },
+              {
+                "label": "实物试验",
+                "value": "六段，每段 30 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜选购",
+            "title": "159 元买到哪一部分",
+            "body": "2027 年 1 月 1 日，DFRobot 创客商城显示 UNO R4 Minima 单板有货，货号 DFR1085，售价 159 元。原厂货号 ABX00080，欧洲官方商城含税价 22 欧元，美国商城标价 20 美元。下单时要留意同页还有 WiFi 版可选。按作者的方案复现，需要另备九轴传感器和连接线，使用配套绘图脚本还要有 MATLAB 环境。单板保修向购买渠道确认。程序由课程团队公开，作者说明发布时整理过代码，不能保证与每次实物试验使用的版本完全一致。",
+            "facts": [
+              {
+                "label": "大陆单板",
+                "value": "159 元"
+              },
+              {
+                "label": "版本",
+                "value": "UNO R4 Minima"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "原厂货号",
+          "value": "ABX00080"
+        },
+        {
+          "label": "大陆渠道货号",
+          "value": "DFR1085"
+        },
+        {
+          "label": "主控",
+          "value": "Renesas RA4M1，Arm Cortex-M4"
+        },
+        {
+          "label": "主频",
+          "value": "48 MHz"
+        },
+        {
+          "label": "闪存",
+          "value": "256 KB"
+        },
+        {
+          "label": "静态内存",
+          "value": "32 KB"
+        },
+        {
+          "label": "工作电压",
+          "value": "5 V"
+        }
+      ],
+      "line": "海外品牌",
+      "smartFeature": "主控利用陀螺仪预测姿态，再用加速度计和磁力计的读数修正估计，输出横滚、俯仰和相对偏航角，让学生把手里的转动与屏幕上的角度曲线对应起来。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/krishm90210/imu-quaternion-attitude-estimation/956df3cb73b710398c5fedb468b02ae54913622f/README.md",
+      "chinaPrice": {
+        "value": 159,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.dfrobot.com.cn/goods-3710.html",
+        "checkedOn": "2027-01-01"
+      },
+      "purchaseLinks": [
+        {
+          "name": "DFRobot 创客商城（DFR1085，Minima 版现货）",
+          "url": "https://www.dfrobot.com.cn/goods-3710.html",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Arduino 欧洲官方商城（ABX00080，可下单）",
+          "url": "https://store.arduino.cc/products/uno-r4-minima",
+          "market": "欧盟"
+        },
+        {
+          "name": "Arduino 美国官方商城（ABX00080，可下单）",
+          "url": "https://store-usa.arduino.cc/products/uno-r4-minima",
+          "market": "美国"
+        }
+      ],
+      "verifiedSources": [
+        "https://store.arduino.cc/products/uno-r4-minima",
+        "https://docs.arduino.cc/hardware/uno-r4-minima/",
+        "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/uno/boards/uno-r4-minima/datasheet/en-datasheet.md",
+        "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+        "https://www.dfrobot.com.cn/goods-3710.html",
+        "https://store-usa.arduino.cc/products/uno-r4-minima",
+        "https://github.com/krishm90210/imu-quaternion-attitude-estimation/commit/956df3cb73b710398c5fedb468b02ae54913622f",
+        "https://raw.githubusercontent.com/krishm90210/imu-quaternion-attitude-estimation/956df3cb73b710398c5fedb468b02ae54913622f/README.md",
+        "https://raw.githubusercontent.com/krishm90210/imu-quaternion-attitude-estimation/956df3cb73b710398c5fedb468b02ae54913622f/arduino/physical/LSM9DS1_Quaternion_Kalman_Live_for_personal_portfolio/LSM9DS1_Quaternion_Kalman_Live_for_personal_portfolio.ino",
+        "https://raw.githubusercontent.com/krishm90210/imu-quaternion-attitude-estimation/956df3cb73b710398c5fedb468b02ae54913622f/matlab/loggers/LSM9DS1_Log_Live.m"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "bbc-microbit-v2-mbt0039-uk",
       "name": "BBC micro:bit V2 单板（MBT0039）",
       "gist": "ARTHONG1 发布的 AI Lab 扩展让学生按键采集样本，在板上完成分类。用同一盏台灯，可以对比训练样本如何改变判断。大陆单板现货 135 元。",
@@ -44719,6 +44891,55 @@
     }
   ],
   "articles": [
+    {
+      "id": "startup-advance-composite-sbi-20261215",
+      "channel": "startup",
+      "occurredAt": "2026-12-15",
+      "displayDate": "2026-12-15",
+      "line": "资讯",
+      "source": "Advance Composite",
+      "sourceUrl": "https://advance-composite.co.jp/sbi%E6%96%B0%E7%94%9F%E9%8A%80%E8%A1%8C%E3%81%8B%E3%82%89%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC%E3%83%87%E3%83%83%E3%83%88%E3%81%AB%E3%82%88%E3%82%8B%E8%B3%87%E9%87%91%E8%AA%BF%E9%81%94/",
+      "locales": {
+        "zh": {
+          "title": "日本复合材料企业 Advance Composite 获 SBI 新生银行贷款，扩充供货能力",
+          "lead": "汽车生产线和半导体制造设备已经用上这家公司的材料。银行看中的下一步，是让工厂能把客户选定的材料稳定地批量交付。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "一块安装在精密设备里的零件，既要把热量传出去，又要在温度变化时尽量保持原来的尺寸。如果还要跟着机构反复移动，重量和刚度也会影响选材。日本静冈县富士市的 Advance Composite 把几种材料做进同一块零件里，按使用场景调整这些性能之间的取舍。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "12月15日，SBI 新生银行宣布已向这家公司发放附带新股认购权的贷款。银行表示，此次融资旨在支持企业加强量产与供应能力。公司和银行均未披露贷款金额，也没有公布认购权的行使条件。企业拿到的是需要偿还的贷款，认购权能否转为股份还要看后续安排。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这家成立于2015年的企业采用挤压铸造工艺，在高压下让熔融金属渗入陶瓷等材料中，使两者结合成一个整体。以铝为例，工程师可以根据零件的用途选择搭配陶瓷或石墨，分别侧重导热、降低热膨胀或提高刚度。对设备厂来说，选材时要先给出零件的使用温度、允许的尺寸变化和负载，才能判断哪种组合合适。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "银行披露了两类已有用途。一类在汽车相关的制造工序中，另一类直接用作半导体制造设备的零部件。前者的使用地点是生产线，公开资料尚不能据此确认材料装进了量产汽车。双方也没有公布具体采购企业和供货数量。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "公司还在开发面向数据中心和空调设备的材料。它此前已为电子设备散热提供另一条技术路线，2025年1月宣布开始寄送树脂与陶瓷复合的绝缘材料样品。配图展示的正是这款样品，其用途是在保持电气绝缘的同时导出热量。"
+            }
+          ],
+          "insight": "设备厂评估复合材料时，可以要求供应商把不同批次的热膨胀数据和加工后的合格率放在一起。两项指标都稳定，才能判断换材料后每件合格零件的实际成本。"
+        }
+      },
+      "image": "/images/cards/startup-advance-composite-sbi-20261215.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/152154/3/152154-3-2224db3b37e6d41429bd36cd434940ed-705x308.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85&width=1950",
+      "imageCredit": "アドバンスコンポジット株式会社 / PR TIMES，2025年1月公开的树脂陶瓷复合材料样品",
+      "imageLicenseUrl": "https://prtimes.jp/main/html/kiyaku",
+      "founded": "2015年7月22日",
+      "location": "日本静冈县富士市",
+      "customerType": "汽车生产企业、半导体制造设备及零部件厂商",
+      "stage": "已进入工业客户供货阶段，获得附认股权贷款",
+      "gap": "贷款金额、量产增幅和工业客户采购量均未披露。",
+      "admittedOn": "2027-01-01"
+    },
     {
       "id": "startup-verne-berlin-mapping-20261223",
       "channel": "startup",
