@@ -225,7 +225,8 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
         }
         if(!license)continue;
         const art=[];
-        for(const path of (guided?.guide===demo?[guided.file]:pictures.slice(0,4))){
+        const covers=films[0]?.chapters?pictures.filter(p=>md.includes(']('+p+')]('+rel.html_url+')')):pictures;
+        for(const path of (guided?.guide===demo?[guided.file]:covers.slice(0,4))){
           const target=folder+path;
           const r=await request(target,'image',{method:'HEAD'});
           if(r.status===200&&r.url===target&&/^image\/(?:png|webp|jpeg)\b/i.test(r.headers['content-type'])&&Number(r.headers['content-length'])>3000)
@@ -241,7 +242,7 @@ export async function scanDemos(day,previous={},fetcher=requestPublic,now=Date.n
             demo.type==='reported-film'?{playerToCheck:demo.root,attachment:demo.file}:demo.root?{player:demo.root}:{}),
           ...(rel.prerelease?{sourcePreview:true,replayedInput:true}:{}),
           ...(demo.type==='offline-exercise'?{control:demo.control,attachment:demo.asset,download:demo.download}:{}),
-          ...(films.length?{recordingsToCheck:films.map(f=>({url:f.url,subtitles:folder+'assets/'+f.sub.name,digest:f.film.digest})),
+          ...(films.length?{recordingsToCheck:films.map(f=>({url:f.url,subtitles:f.chapters?f.sub.browser_download_url:folder+'assets/'+f.sub.name,digest:f.film.digest})),
             ...(zh?{localized:folder+'README.zh-CN.md'}:{})}:
             zh?{localized:folder+'README.zh-CN.md',playerToCheck:'https://github.com/'+project+'/blob/'+revision+'/README.zh-CN.md'}:{}),
           seenOn:day});

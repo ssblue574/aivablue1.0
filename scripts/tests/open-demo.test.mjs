@@ -193,6 +193,45 @@ test('直链须同时匹配正式附件、站内字节、两段字幕、官方�
     {redirect:true},{local:Buffer.alloc(bytes.length)}])await assert.rejects(run(change));
 });
 
+test('发布附件需有完整分段、固定直链、同场封面和本站可播放原片',async()=>{
+  const {directFilms,verifyDirectFilm,releasedSubtitles}=await import('../demo-package.mjs');
+  const when='2026-12-14T08:00:00Z',prefix=url.replace('/tag/','/download/')+'/';
+  const bytes=Buffer.alloc(23000);bytes.write('ftyp',4);
+  const text='\uFEFF'+['点击引脚','拖动滑块','撤销上一步'].map((s,i)=>
+    (i+1)+'\r\n00:00:0'+i+',000 --> 00:00:0'+(i+1)+',000\r\n'+s+'\r\n').join('\r\n');
+  const asset=(name,content_type,data)=>({name,content_type,browser_download_url:prefix+name,
+    state:'uploaded',size:Buffer.byteLength(data),digest:'sha256:'+createHash('sha256').update(data).digest('hex'),
+    created_at:when,updated_at:when});
+  const film=asset('intro.mp4','video/mp4',bytes),sub=asset('intro.zh.srt','application/octet-stream',text);
+  const poster=asset('cover.jpg','image/jpeg',Buffer.alloc(4000));
+  const src=film.browser_download_url,srt=sub.browser_download_url;
+  const origin='https://release-assets.githubusercontent.com/github-production-release-asset/42/file';
+  const md='原片：'+src+'\n字幕：'+srt;
+  const body='真机演示视频 \x60intro.mp4\x60 \x60intro.zh.srt\x60 \x60cover.jpg\x60\n'+
+    '| 00:00 | 点击引脚 |\n| 00:01 | 拖动滑块 |\n| 00:02 | 撤销上一步 |';
+  const rel={tag_name:'v1',html_url:url,published_at:when,draft:false,prerelease:false,assets:[film,sub,poster],body};
+  const find=(c={},doc=md)=>directFilms({...rel,...c},'author/instrument',doc,beijing);
+  const [proof]=find();
+  assert.deepEqual(proof.chapters,[0,1,2]);
+  assert.equal(find({},md.replace('/download/v1/','/latest/download/')).length,0);
+  for(const change of [{body:body.replace('00:02','00:01')},{body:body.replace('intro.mp4','other.mp4')},
+    {assets:[film,sub]},{assets:[film,{...sub,updated_at:'2026-12-15T00:00:00Z'},poster]}])assert.equal(find(change).length,0);
+  const response={url:origin,status:200,headers:{'content-type':'application/octet-stream'},bytes:Buffer.from(text)};
+  assert.equal(await releasedSubtitles(sub,async()=>response),text);
+  for(const diff of [{bytes:Buffer.alloc(text.length)},{url:origin.replace('githubusercontent.com','example.com')}])
+    await assert.rejects(releasedSubtitles(sub,async()=>({...response,...diff})));
+  const x={sourceUrl:url,eventSourceUrl:url,video:{url:src},verifiedSources:[src,srt],content:'「点击引脚」再「撤销上一步」'};
+  const run=({target=origin,name=film.name,entry=x,p=proof}={})=>verifyDirectFilm(entry,p,text,async(u,k,opt)=>{
+    assert.equal(opt.method,'HEAD');assert.equal(u,src);
+    return {url:target,status:200,headers:{'content-type':'application/octet-stream','content-length':String(bytes.length),
+      'content-disposition':'attachment; filename='+name}};
+  },async u=>u.pathname.endsWith('.json')?JSON.stringify({[src]:[{file:'play',source:src}]}):
+    u.pathname.endsWith('.vtt')?'WEBVTT\n\n'+text.slice(1).replaceAll('\r\n','\n').replaceAll(',000','.000'):bytes);
+  assert.equal((await run()).url,src);
+  for(const c of [{name:'other.mp4'},{target:'https://files.example.org/demo'},{entry:{...x,verifiedSources:[src]}},
+    {p:{...proof,chapters:[0,1,10]}}])await assert.rejects(run(c));
+});
+
 test('离线操作原件、示例文件和输出相互印证，中文一键演示可被扫描',async()=>{
   const {packagedDemo,verifyPackage,exerciseText}=await import('../demo-package.mjs');
   const day='2026-12-14T08:00:00Z',file='docs/ui.png',download=url.replace('/tag/','/download/')+'/app.html';
