@@ -39,17 +39,17 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 9,
-      "gap": 1,
+      "admitted": 10,
+      "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 7,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 1,
-      "met": false,
+      "writeNow": 0,
+      "met": true,
       "rehearsed": 0,
       "verifiedReserveGap": 10
     },
@@ -89,8 +89,7 @@
     }
   },
   "priority": [
-    "flash",
-    "startup"
+    "flash"
   ],
   "coreMet": false,
   "allMet": false,
@@ -187,8 +186,8 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 2,
-    "needed": 8,
+    "pending": 3,
+    "needed": 7,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -196,7 +195,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 66,
+  "uniqueAdmitted": 67,
   "totalAdmitted": 52,
   "lines": {
     "科技": {
@@ -579,9 +578,9 @@
     },
     "startup": {
       "today": {
-        "total": 9,
+        "total": 10,
         "subjects": {
-          "US": 2,
+          "US": 3,
           "JP": 2,
           "CN": 2,
           "DE": 1,
@@ -594,15 +593,13 @@
           "KR": 1
         },
         "exposed": {
-          "US": 2,
+          "US": 3,
           "JP": 2,
           "CN": 2,
           "DE": 1,
           "KR": 1
         },
         "concentrated": [
-          "CN",
-          "JP",
           "US"
         ],
         "topSources": [
@@ -629,9 +626,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 66,
+        "total": 67,
         "subjects": {
-          "US": 12,
+          "US": 13,
           "JP": 10,
           "CN": 10,
           "DE": 4,
@@ -664,7 +661,7 @@
           "CN": 1
         },
         "exposed": {
-          "US": 12,
+          "US": 13,
           "JP": 10,
           "CN": 10,
           "DE": 4,
@@ -737,7 +734,7 @@
   },
   "startup": {
     "since": "2027-01-01",
-    "admitted": 9,
+    "admitted": 10,
     "target": 10
   },
   "candidateIdsToday": 91,
@@ -844,6 +841,7 @@
     "startup-pudu-financing-denner-20261230",
     "startup-ubiqd-ubigro-greenhouse-orders-20261207",
     "startup-verne-berlin-mapping-20261223",
+    "startup-waymo-2026-year-ridership-20261222",
     "waveshare-esp32-s3-touch-lcd-183-32790-cn",
     "waveshare-esp32-s3-touch-lcd-35-30733-cn",
     "waveshare-esp32-s3-touch-lcd-43-25948-cn",
@@ -917,7 +915,8 @@
   ],
   "awaitingReleaseIds": [
     "startup-asylon-digit-inspection-20261203",
-    "startup-chart-preseed-balloon-20261127"
+    "startup-chart-preseed-balloon-20261127",
+    "startup-waymo-2026-year-ridership-20261222"
   ],
   "waitingIds": [
     "classic-harrison-siebe-brine-1857",
