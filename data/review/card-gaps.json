@@ -2,9 +2,9 @@
   "version": 1,
   "day": "2027-01-01",
   "summary": {
-    "total": 1145,
-    "uniqueIds": 1145,
-    "withGaps": 175,
+    "total": 1146,
+    "uniqueIds": 1146,
+    "withGaps": 176,
     "withCoreGaps": 104,
     "missing": {
       "imageLicenseUrl": 96,
@@ -21,7 +21,7 @@
       "model": 8,
       "category": 1,
       "price": 1,
-      "video": 58,
+      "video": 59,
       "content": 28,
       "sourceUrl": 1,
       "occurredAt": 24,
@@ -89,6 +89,17 @@
         "purchaseLinks": 1
       }
     },
+    "flash": {
+      "total": 82,
+      "withGaps": 64,
+      "withCoreGaps": 5,
+      "missing": {
+        "video": 59,
+        "imageSourceUrl": 5,
+        "imageCredit": 5,
+        "imageLicenseUrl": 5
+      }
+    },
     "startup": {
       "total": 246,
       "withGaps": 13,
@@ -118,17 +129,6 @@
         "sourceUrl": 1,
         "occurredAt": 13,
         "image": 5
-      }
-    },
-    "flash": {
-      "total": 81,
-      "withGaps": 63,
-      "withCoreGaps": 5,
-      "missing": {
-        "video": 58,
-        "imageSourceUrl": 5,
-        "imageCredit": 5,
-        "imageLicenseUrl": 5
       }
     }
   },
@@ -993,6 +993,14 @@
         "features",
         "priceSourceUrl",
         "chinaPrice"
+      ]
+    },
+    {
+      "id": "flash-pastepatch-cell-review-20261231",
+      "channel": "flash",
+      "title": "粘贴一片表格，单独保留原负责人，PastePatch 演示如何少改一格",
+      "missing": [
+        "video"
       ]
     },
     {

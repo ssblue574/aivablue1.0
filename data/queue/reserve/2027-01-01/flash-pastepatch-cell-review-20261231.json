@@ -1,0 +1,26 @@
+{
+  "id": "flash-pastepatch-cell-review-20261231",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-31",
+  "sourceUrl": "https://github.com/XRS0/pastepatch/releases/tag/v0.2.0",
+  "eventSourceUrl": "https://github.com/XRS0/pastepatch/releases/tag/v0.2.0",
+  "verifiedSources": [
+    "https://github.com/XRS0/pastepatch/releases/tag/v0.2.0",
+    "https://raw.githubusercontent.com/XRS0/pastepatch/b0986e76a2094f13cd768cac0195daf383745175/README.md",
+    "https://github.com/XRS0/pastepatch/releases/download/v0.2.0/pastepatch.html"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/XRS0/pastepatch/b0986e76a2094f13cd768cac0195daf383745175/assets/cover.webp",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/XRS0/pastepatch/b0986e76a2094f13cd768cac0195daf383745175/LICENSE",
+  "imageCredit": "PastePatch 的轨道太阳能板修补主题项目封面。Copyright (c) 2026 XRS0，MIT License。",
+  "source": "XRS0（PastePatch）",
+  "eventName": "PastePatch v0.2.0 表格逐格复核软件公开演示",
+  "title": "粘贴一片表格，单独保留原负责人，PastePatch 演示如何少改一格",
+  "lead": "12月31日，开发者 XRS0 公开了 PastePatch 的离线交互演示。新样例允许用户在提交前单独取消一格改动，再撤销和重做整次粘贴，观察哪些数据被保留下来。",
+  "content": "用现代浏览器打开发布附件 pastepatch.html，点击“Paste example”，表格从 B2 开始预览三行四列数据。十二个位置里，三格将替换原值，六格会填入新内容，一格会被清空，另有两格保持原样。\\n\\n勾选“Skip blanks”后，空白输入不会抹掉 E2 的备注，待修改数量降至九格。此时再取消选中 C3，原负责人 Marin 就能留下，最终只写入八格。点击撤销，再重做，可以对照写入前后的两张表。若想恢复手动取消的选项，重置选择时仍会保留跳过空白的规则。\\n\\n离线样例自带数据，无需启动服务器。用户也能从 Excel 或在线表格复制选区到演示页。开发者若要在自己的应用中加入这套复核界面，需要接入支持 React 18.2 或 19 的组件。",
+  "insight": "跳过空白只能防止备注被清空。遇到新旧负责人都有姓名的情况，仍需逐格判断哪一份记录有效。"
+}
