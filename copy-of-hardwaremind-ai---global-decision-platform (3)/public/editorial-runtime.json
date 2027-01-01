@@ -45408,6 +45408,51 @@
   ],
   "articles": [
     {
+      "id": "flash-wdmtg-session-budget-20270101",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "Where Did My Tokens Go 开发者 lukiiiz22",
+      "sourceUrl": "https://github.com/lukiiiz22/where-did-my-tokens-go/releases/tag/v0.4.0",
+      "locales": {
+        "zh": {
+          "title": "同样用掉 8 万个词元，速度为何相差 8 倍？开发者演示 Codex 跨会话用量核对",
+          "lead": "1月1日，开发者 lukiiiz22 发布 Where Did My Tokens Go v0.4.0，用两段模拟的 Codex 会话演示如何在重启后继续统计用量，并分辨消耗加快的原因。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "用浏览器打开随版本发布的离线文件 wdmtg.html，选择「Budgets」，就能查看模拟重启前后的两段记录，无需导入自己的日志。第一段用 40 分钟消耗了 8 万个词元，第二段只用了 5 分钟。两段合并计算，监视器在第 43 分钟提示消耗速度异常，到第 45 分钟，用量超过了示例设定的每小时 15 万个词元。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "把统计口径从「Total tokens」切到「Fresh input」，再比较两段会话。按总量计算，第二段每分钟的消耗是第一段的 8 倍，单看新输入则是 2 倍。开发者指出，缓存读取解释了两种统计结果之间的很大一部分差距。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这套工具也能在本机读取 Codex 和 Claude Code 的会话日志。离线查看器需要重新打开文件才能刷新数据，日志过于稀疏时，提醒可能延迟或遗漏。即使用量超过预算，工具也不会自动中止任务。"
+            }
+          ],
+          "insight": "重启会话后，只看新窗口容易漏掉同一小时内已经发生的消耗。合并记录能看清用量变化，但日志里的词元数不能直接换算成账单金额或剩余额度。"
+        }
+      },
+      "image": "/images/cards/flash-wdmtg-session-budget-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/c740fc50d8a032589ef75458d75f816a93d25b48/docs/preview.png",
+      "imageCredit": "Where Did My Tokens Go 离线查看器界面，展示模拟记录的缓存读取、输入与输出。Copyright (c) 2026 lukiiiz22，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/c740fc50d8a032589ef75458d75f816a93d25b48/LICENSE",
+      "launch": true,
+      "eventName": "Where Did My Tokens Go v0.4.0 跨会话用量与预算提醒软件公开演示",
+      "eventSourceUrl": "https://github.com/lukiiiz22/where-did-my-tokens-go/releases/tag/v0.4.0",
+      "verifiedSources": [
+        "https://github.com/lukiiiz22/where-did-my-tokens-go/releases/tag/v0.4.0",
+        "https://raw.githubusercontent.com/lukiiiz22/where-did-my-tokens-go/c740fc50d8a032589ef75458d75f816a93d25b48/README.md",
+        "https://github.com/lukiiiz22/where-did-my-tokens-go/releases/download/v0.4.0/wdmtg.html"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "flash-pastepatch-cell-review-20261231",
       "channel": "intel",
       "kind": "flash",
