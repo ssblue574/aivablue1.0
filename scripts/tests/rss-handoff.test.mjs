@@ -1,3 +1,4 @@
+import { receive } from '../receive-drafts.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -102,4 +103,57 @@ test('all five channels accept only their evidence shape; shared secondary URL i
   const ref=await mailbox(root,[product,startup,flash,classic,a,b]);const r=await importRssHandoff({root,day:DAY,ref});
   assert.equal(r.imported,6,r.records.map(x=>x.reason).join('\n'));const c=await read(root,candidatePath);assert.equal(new Set(c.map(x=>x.channel)).size,5);
   assert.ok(c.some(x=>x.channel==='product'&&x.chinaPrice.currency==='CNY'&&!x.official));
+});
+
+test('reject license reused as primary, secondary or price evidence before selection',async t=>{
+  const root=await setup(t);
+  const primary=packet('license-primary'), secondary=packet('license-secondary');
+  const price=packet('license-price',{channel:'product',line:'科技'});
+  const valid=packet('independent-license');
+  primary.evidence.image.licenseUrl=primary.candidate.imageLicenseUrl=primary.candidate.sourceUrl;
+  secondary.evidence.image.licenseUrl=secondary.candidate.imageLicenseUrl=secondary.candidate.sources[1]+'?utm_source=test#credit';
+  price.candidate.priceSourceUrl=price.candidate.imageLicenseUrl;
+  const ref=await mailbox(root,[primary,secondary,price,valid]);
+  const r=await importRssHandoff({root,day:DAY,ref});
+  assert.equal(r.imported,1);
+  assert.deepEqual((await read(root,candidatePath)).map(c=>c.id),[valid.candidate.id]);
+  assert.equal(r.records.filter(x=>x.status==='blocked'&&x.reason.includes('image license must be independent')).length,3);
+});
+
+const fixtureRuntime = 'copy-of-hardwaremind-ai---global-decision-platform (3)/public/editorial-runtime.json';
+
+function draft(id, extra = {}) {
+  const url = extra.sourceUrl ?? 'https://research.example.org/' + id;
+  return {
+    id, channel: 'intel', line: '资讯', kind: 'headline', title: '光学实验室的仪器测量记录 ' + id,
+    lead: '实验室公布测量数据。', content: '正文'.repeat(260), insight: '需要继续验证。',
+    occurredAt: DAY, source: '实验室', sourceUrl: url,
+    verifiedSources: [url, 'https://news.example.net/' + id],
+    imageStatus: 'real', imageSourceUrl: 'https://research.example.org/images/' + id + '.jpg',
+    imageLicenseUrl: 'https://research.example.org/media-terms', imageCredit: '实验室，供新闻报道使用',
+    ...extra,
+  };
+}
+
+
+test('same ID -> selected -> queued -> reserve, with no production writes',async t=>{
+  const root=await setup(t);
+  await put(root,fixtureRuntime,{cards:[],articles:[],classics:[]});
+  const p=packet('intel-synthetic-bridge'), c=p.candidate;
+  const ref=await mailbox(root,[p]);
+  await importRssHandoff({root,day:DAY,ref});
+  execFileSync(process.execPath,[path.join(root,'scripts/plan-queue.mjs'),'--date',DAY],{cwd:root});
+  const rec=(await reconcileRssPlan({root,day:DAY})).records[0];
+  assert.equal(rec.planStatus,'selected');
+  const id=rec.candidateId;
+  assert.equal(id,c.id);
+  const x=draft(id,{sourceUrl:c.sourceUrl,verifiedSources:c.sources,imageSourceUrl:c.imageSourceUrl,imageLicenseUrl:c.imageLicenseUrl,occurredAt:DAY,occurredAtBasis:c.occurredAtBasis});
+  await put(root,'submissions/'+DAY+'/'+id+'.json',x);
+  git(root,['add','submissions']);git(root,['-c','user.name=fixture','-c','user.email=fixture@example.com','commit','-m','test']);
+  git(root,['update-ref','refs/remotes/origin/codex/aiva-drafts','HEAD']);
+  const got=await receive({root,day:DAY,required:true});
+  assert.deepEqual(got.blocked,[]);
+  assert.deepEqual(got.queued,[id]);
+  assert.equal((await read(root,'data/queue/reserve/'+DAY+'/'+id+'.json')).id,id);
+  assert.deepEqual((await receive({root,day:DAY,required:true})).queued,[]);
 });
