@@ -1,0 +1,28 @@
+{
+  "id": "flash-reelqc-subtitle-handoff-20261230",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2026-12-30",
+  "sourceUrl": "https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0",
+  "eventSourceUrl": "https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0",
+  "verifiedSources": [
+    "https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0",
+    "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/README.md",
+    "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/README.zh-CN.md",
+    "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/examples/report.html",
+    "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/CHANGELOG.md"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/examples/workbench-v08-en.png",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/LICENSE",
+  "imageCredit": "ReelQC 英文工作台的合成字幕交付样例。Copyright (c) 2026 Reel Subtitle QC contributors，MIT License。",
+  "source": "ReelQC 开发者 jadenhorse",
+  "eventName": "ReelQC v0.8.0 双语字幕交付质检软件公开演示",
+  "title": "四集短剧收到 11 条字幕，ReelQC 演示如何查出缺交和错版",
+  "lead": "12 月 30 日，开发者 jadenhorse 发布 ReelQC v0.8.0，用一组虚构的短剧字幕公开演示了中英双语工作台如何找出缺失的语种、不符的版本和时间轴问题。",
+  "content": "演示从四集短剧的交付清单开始。每集需要中、英、日三种字幕。点选「Try sample」，报告显示实收 11/12 条，整批状态为「HOLD」。少的那条是第二集的日语字幕。同一集的英语文件虽然交了，版本却停在 v1，这批字幕要求的是 v2。两项问题都能在「EP002」对应的记录里找到。\n\n还有两个问题靠数文件发现不了。第三集日语字幕的两条台词在第 2.5 秒发生重叠，第四集有字幕超出了剧集时长。四个阻断项之外，报告单列五个需要复核的提示。\n\n开发者随版本公开的 28 秒工作台实录使用虚构数据。基础核查可在装有 Python 3.10 或更高版本的电脑上离线运行。语义筛查要另备本地模型，工具也无法代替译审判断台词是否准确。",
+  "insight": "交片前把缺件、版本和时间轴分开检查，制片方能一次列清需要补哪条、重交哪版、修哪段，减少供应商来回传整包文件的次数。"
+}

@@ -45579,6 +45579,97 @@
   ],
   "articles": [
     {
+      "id": "flash-duskroom-android-color-20270101",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "Duskroom 开发团队 noturtrishanjit",
+      "sourceUrl": "https://github.com/noturtrishanjit/DuskRoom/releases/tag/V1",
+      "locales": {
+        "zh": {
+          "title": "一张原图能调出几种色调？Duskroom 展示安卓端离线调色过程",
+          "lead": "1 月 1 日，Duskroom 项目组发布安卓调色软件 v1.0.0，公开演示了同一画面套用三种预设后的变化。用户可以保留原片，稍后重新选择风格。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "发布页配套的调色演示从原图开始，依次对比 Portra 400、Cinema Teal 和 Noir Classic 三种效果。想要看清变化，可以先盯住画面中同一处亮部和暗部，观察色调与明暗层次怎样随预设改变。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这款工具把调整参数保存在本机项目中。用户可以按住画面对照原片，也可以打开直方图查看亮度和各颜色通道的分布。如果已经有惯用的调色方案，还能导入 .cube 格式的色彩查找表，逐步调整应用强度。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "首版面向 Android 7.0 及以上设备，项目方在版本页提供安装包，支持把照片另存为 JPEG、PNG 或 WebP。演示展示了预设效果，未给出不同机型处理高分辨率素材的用时。"
+            }
+          ],
+          "insight": "需要给同一张照片交付彩色和黑白两版时，保留原片与调整参数，能让后续修改从同一份素材开始。"
+        }
+      },
+      "image": "/images/cards/flash-duskroom-android-color-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/noturtrishanjit/DuskRoom/1b5b0b9cd5c667ae2711b921db9fa3dba2751940/docs/assets/duskroom-pipeline.png",
+      "imageCredit": "Duskroom 项目组绘制的非破坏性调色流程图。Copyright (c) 2027 Duskroom Contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/noturtrishanjit/DuskRoom/1b5b0b9cd5c667ae2711b921db9fa3dba2751940/LICENSE",
+      "launch": true,
+      "eventName": "Duskroom v1.0.0 安卓调色软件公开演示",
+      "eventSourceUrl": "https://github.com/noturtrishanjit/DuskRoom/releases/tag/V1",
+      "verifiedSources": [
+        "https://github.com/noturtrishanjit/DuskRoom/releases/tag/V1",
+        "https://raw.githubusercontent.com/noturtrishanjit/DuskRoom/1b5b0b9cd5c667ae2711b921db9fa3dba2751940/README.md"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
+      "id": "flash-reelqc-subtitle-handoff-20261230",
+      "channel": "intel",
+      "kind": "flash",
+      "occurredAt": "2026-12-30",
+      "displayDate": "2026-12-30",
+      "line": "资讯",
+      "source": "ReelQC 开发者 jadenhorse",
+      "sourceUrl": "https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0",
+      "locales": {
+        "zh": {
+          "title": "四集短剧收到 11 条字幕，ReelQC 演示如何查出缺交和错版",
+          "lead": "12 月 30 日，开发者 jadenhorse 发布 ReelQC v0.8.0，用一组虚构的短剧字幕公开演示了中英双语工作台如何找出缺失的语种、不符的版本和时间轴问题。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "演示从四集短剧的交付清单开始。每集需要中、英、日三种字幕。点选「Try sample」，报告显示实收 11/12 条，整批状态为「HOLD」。少的那条是第二集的日语字幕。同一集的英语文件虽然交了，版本却停在 v1，这批字幕要求的是 v2。两项问题都能在「EP002」对应的记录里找到。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "还有两个问题靠数文件发现不了。第三集日语字幕的两条台词在第 2.5 秒发生重叠，第四集有字幕超出了剧集时长。四个阻断项之外，报告单列五个需要复核的提示。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "开发者随版本公开的 28 秒工作台实录使用虚构数据。基础核查可在装有 Python 3.10 或更高版本的电脑上离线运行。语义筛查要另备本地模型，工具也无法代替译审判断台词是否准确。"
+            }
+          ],
+          "insight": "交片前把缺件、版本和时间轴分开检查，制片方能一次列清需要补哪条、重交哪版、修哪段，减少供应商来回传整包文件的次数。"
+        }
+      },
+      "image": "/images/cards/flash-reelqc-subtitle-handoff-20261230.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/examples/workbench-v08-en.png",
+      "imageCredit": "ReelQC 英文工作台的合成字幕交付样例。Copyright (c) 2026 Reel Subtitle QC contributors，MIT License。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/LICENSE",
+      "launch": true,
+      "eventName": "ReelQC v0.8.0 双语字幕交付质检软件公开演示",
+      "eventSourceUrl": "https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0",
+      "verifiedSources": [
+        "https://github.com/jadenhorse/reel-subtitle-qc/releases/tag/v0.8.0",
+        "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/README.md",
+        "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/README.zh-CN.md",
+        "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/examples/report.html",
+        "https://raw.githubusercontent.com/jadenhorse/reel-subtitle-qc/95b6eef8d2dcae0ab84c43571767afde01eba0a1/CHANGELOG.md"
+      ],
+      "admittedOn": "2027-01-01"
+    },
+    {
       "id": "flash-tracecoach-pcb-demo-20270101",
       "channel": "intel",
       "kind": "flash",
