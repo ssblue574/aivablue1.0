@@ -1,0 +1,176 @@
+{
+  "id": "arduino-portenta-h7-abx00042-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino Portenta H7 双核开发板（ABX00042）",
+  "title": "Portenta H7 新增社区腕带方案，靠手腕动作分辨坐、站、走、跑",
+  "gist": "一套公开的课程项目把四类动作的识别模型放进 Arduino Portenta H7。配上六轴传感器就能在板上计算，结果可以看指示灯，也可以传给手机。训练和测试数据仅来自三人。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "Portenta H7",
+  "category": "智能穿戴 · 动作识别开发板",
+  "price": {
+    "value": 120.8,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城单板含税在售价"
+  },
+  "source": "Arduino、everkjian6-cyber 发布的 USI 物联网边缘计算课程项目",
+  "sourceUrl": "https://store.arduino.cc/products/portenta-h7",
+  "priceSourceUrl": "https://store.arduino.cc/products/portenta-h7",
+  "occurredAt": "2026-12-12",
+  "occurredAtBasis": "北京时间 2026 年 12 月 12 日，社区作者 everkjian6-cyber 在提交 bf43471 中首次一并公开 Portenta H7 腕带的应用程序、训练权重和板端特征提取与推理代码。11 月的记录是采样日期，后续补充手机应用链接未计为事件。此次交付为学生团队的社区实现，开发板此前已在售。",
+  "smartFeature": "六轴传感器采集手腕加速度和角速度，板端神经网络从四秒数据中提取动作特征并分类，用不同颜色提示坐、站、走、跑，离开手机仍能查看结果。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/README.md",
+  "chinaPrice": {
+    "value": 899,
+    "currency": "CNY",
+    "checkedOn": "2027-01-01",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-3003.html"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · DFR0724 单板现货",
+      "market": "中国大陆",
+      "url": "https://www.dfrobot.com.cn/goods-3003.html"
+    },
+    {
+      "name": "Arduino 欧洲官方商城 · ABX00042 可下单",
+      "market": "欧盟",
+      "url": "https://store.arduino.cc/products/portenta-h7"
+    },
+    {
+      "name": "Arduino 美国官方商城 · ABX00042 可下单",
+      "market": "美国",
+      "url": "https://store-usa.arduino.cc/products/portenta-h7"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/portenta-h7",
+    "https://www.dfrobot.com.cn/goods-3003.html",
+    "https://docs.arduino.cc/hardware/portenta-h7/",
+    "https://github.com/everkjian6-cyber/child-monitor-wearable/commit/bf43471a745c24b3e5ac6ced439a05b2cba62366",
+    "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/README.md",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/pro/boards/portenta-h7/datasheet/datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://store-usa.arduino.cc/products/portenta-h7",
+    "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/firmware/child_monitor/child_monitor.ino",
+    "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/firmware/child_monitor/model_inference.h",
+    "https://raw.githubusercontent.com/everkjian6-cyber/child-monitor-wearable/bf43471a745c24b3e5ac6ced439a05b2cba62366/firmware/child_monitor/model_data.h"
+  ],
+  "risk": "腕带需要自配传感器和电源，佩戴角度会影响分类。课程原型没有验证儿童日常场景中的可靠性，不能替代看护。",
+  "gap": "团队只采集了三人的数据，未提供不同佩戴姿势、复杂日常活动及长期续航的独立测试。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/pro/boards/portenta-h7/datasheet/assets/portentaH7.jpg",
+  "imageCredit": "© Arduino，Arduino Documentation，Portenta H7 数据手册 ABX00042 对应原图 portentaH7.jpg，按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "外接 BMI160 同时采集三轴加速度与三轴角速度，板端分类四种动作",
+    "每秒更新一次预测，利用近期结果抑制偶发的标签跳动",
+    "通过板载彩色指示灯或外接 OLED 查看状态，也可用低功耗蓝牙发送动作标签"
+  ],
+  "specs": [
+    {
+      "label": "原厂货号",
+      "value": "ABX00042"
+    },
+    {
+      "label": "大陆渠道货号",
+      "value": "DFR0724"
+    },
+    {
+      "label": "主控",
+      "value": "STM32H747XI"
+    },
+    {
+      "label": "双核主频",
+      "value": "Cortex-M7 480 MHz、Cortex-M4 240 MHz"
+    },
+    {
+      "label": "内存",
+      "value": "8 MB SDRAM"
+    },
+    {
+      "label": "闪存",
+      "value": "16 MB NOR Flash"
+    },
+    {
+      "label": "无线",
+      "value": "Murata 1DX，Wi-Fi 与蓝牙"
+    },
+    {
+      "label": "逻辑电压",
+      "value": "3.3 V"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 腕带动作识别",
+    "opening": "坐在椅子上抬起手腕，和站着把手垂在身侧，传感器读到的差异有多大？这套腕带项目把判断过程和训练数据一并公开，适合拿来做一次能亲手验证的实验。",
+    "chapters": [
+      {
+        "kicker": "01｜观察",
+        "title": "先看板上的灯怎么变",
+        "body": "社区作者 everkjian6-cyber 在北京时间 12 月 12 日公开了课程小组的腕带程序。把六轴传感器固定在手腕上，接到 Portenta H7 后，坐下时可以看到蓝灯，站立对应绿灯，走路和跑步则分别用黄色和红色表示。程序在开发板上完成分类，手机不用一直连着。想保留文字提示，可以接一块小型 OLED 屏。如果打算自己写个记录工具，也能通过低功耗蓝牙按秒接收当前动作的英文标签。",
+        "facts": [
+          {
+            "label": "状态数量",
+            "value": "坐、站、走、跑四类"
+          },
+          {
+            "label": "本地提示",
+            "value": "板载彩色指示灯和外接屏幕"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜计算",
+        "title": "为什么手腕动一下，标签未必跟着变",
+        "body": "外接的 BMI160 每秒采集二十组加速度和角速度。程序一次取最近四秒的八十组读数，每过一秒再算一次。腕部朝向会影响各轴的平均加速度，摆臂幅度和节奏则会改变读数的波动。程序把这些信息整理成十三个特征，交给带十六个隐藏单元的小型神经网络。固件还保留了最近的判断结果，如果前两次判断相同，第三次突然出现不同标签，显示端会暂时沿用前面的结果。",
+        "facts": [
+          {
+            "label": "采样窗口",
+            "value": "4 秒，共 80 组数据"
+          },
+          {
+            "label": "模型输入",
+            "value": "13 个特征"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜误差",
+        "title": "换只手佩戴，先重新做一次对照",
+        "body": "团队在两次采集里记录了三个人的动作，一共有十八段，每段约两分钟。训练时相邻的四秒片段会共用部分数据，作者因此按整段记录划分测试集。只拿两个人的数据训练、留第三个人做测试时，团队报告的准确率为 97.4%。这个数字只说明该次实验的表现。作者指出，坐和站主要靠手臂朝向区分。自己复现时，可以先保持手腕方向不变，再改变佩戴角度重复一轮，看看哪些姿势最容易被混淆。",
+        "facts": [
+          {
+            "label": "采集规模",
+            "value": "3 人，共 18 段记录"
+          },
+          {
+            "label": "主要限制",
+            "value": "采集时腕部位置和方向固定"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜购置",
+        "title": "899 元只包括开发板",
+        "body": "DFRobot 创客商城货号 DFR0724 对应带无线模块的 Portenta H7 单板，核价时为 899 元。Arduino 欧洲商城同款 ABX00042 含税价为 120.80 欧元，美国商城标价 114 美元。复现完整项目还要另备六轴传感器、显示屏和光学传感器，团队用 USB 或移动电源供电，试过的纽扣电池供电不足。安装时在 Arduino IDE 里选择这块板的 M7 核心，并按说明装好蓝牙和显示等依赖库。单板售后向购买渠道确认，腕带的组装与模型调试要自行完成。",
+        "facts": [
+          {
+            "label": "大陆渠道",
+            "value": "DFR0724 单板"
+          },
+          {
+            "label": "开发环境",
+            "value": "Arduino IDE，选择 M7 核心"
+          }
+        ]
+      }
+    ]
+  }
+}
