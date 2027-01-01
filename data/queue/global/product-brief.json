@@ -21,19 +21,19 @@
     "covered": 2,
     "priceConflicts": 0,
     "targets": 94,
-    "issued": 8,
-    "pending": 14,
+    "issued": 3,
+    "pending": 12,
     "restricted": 2,
-    "pages": 80,
-    "readable": 63,
+    "pages": 82,
+    "readable": 65,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 40,
+    "nativeImages": 42,
     "imageChecked": 8,
     "imageHeaders": 8,
     "salesReview": 0,
     "nativeFeatures": 29,
-    "nativeSpecs": 23,
+    "nativeSpecs": 24,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -429,19 +429,19 @@
         "covered": 2,
         "priceConflicts": 0,
         "targets": 94,
-        "issued": 8,
-        "pending": 14,
+        "issued": 3,
+        "pending": 12,
         "restricted": 2,
-        "pages": 80,
-        "readable": 63,
+        "pages": 82,
+        "readable": 65,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 40,
+        "nativeImages": 42,
         "imageChecked": 8,
         "imageHeaders": 8,
         "salesReview": 0,
         "nativeFeatures": 29,
-        "nativeSpecs": 23,
+        "nativeSpecs": 24,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -456,13 +456,13 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 6,
+        "admitted": 9,
         "visible": 0,
-        "waiting": 0,
-        "gap": 4,
+        "waiting": 1,
+        "gap": 1,
         "balanceGap": {
-          "china": 3,
-          "overseas": 1
+          "china": 1,
+          "overseas": 0
         }
       }
     }
@@ -7136,7 +7136,8 @@
           "index": false,
           "firstSeen": "2026-12-22",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         }
       ],
       "targets": [
@@ -7550,7 +7551,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -11038,6 +11040,24 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "自变量发布新一代通用服务机器人“椰仔”:搭载旗舰具身模型,覆盖多元场景 - IT之家",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "60厘米",
+          "4厘米",
+          "1.8米",
+          "4小时"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/4f9e1ba1-4c1b-4325-9d60-2abfb9576c90.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
       "day": "2027-01-01",
       "attempts": 1,
@@ -11077,6 +11097,19 @@
           "无线连接"
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "day": "2027-01-01",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "OpenAI 推出 Voyager 项目:向少数企业开放前沿 AI 能力,首款模型 GPT-Ada 覆盖芯片设计、机器人等方向 - IT之家",
+        "articleDate": "2026-12-21",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d91f9699-a294-423a-9f16-df47e0c40108.png"
       }
     },
     {
@@ -11610,7 +11643,8 @@
     {
       "url": "https://www.cnx-software.com/2026/12/02/tny-360-an-esp32-s3-quadruped-robot-with-200hz-closed-loop-control-and-modified-mg996r-servos/",
       "day": "2027-01-01",
-      "attempts": 1,
+      "attempts": 2,
+      "previousStatus": "http-500",
       "status": "http-500"
     },
     {
@@ -11791,6 +11825,16 @@
     },
     {
       "hour": 12,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2027-01-01T11:31:43.362Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 13,
       "family": "智能收音",
       "title": "DJI Mic Mini 2S（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN",
@@ -11800,27 +11844,7 @@
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
-      "hour": 13,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2027-01-01T06:07:39.605Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
       "hour": 14,
-      "family": "智能感知",
-      "title": "OAK-D-S2",
-      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
-      "listedCNY": 2810,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 15,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -11830,11 +11854,21 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 16,
+      "hour": 15,
       "family": "移动机器人",
       "title": "WAVE ROVER",
       "url": "https://www.waveshare.net/shop/WAVE-ROVER.htm",
       "listedCNY": 494.9,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 16,
+      "family": "智能感知",
+      "title": "OAK-D-S2",
+      "url": "https://www.waveshare.net/shop/OAK-D-S2.htm",
+      "listedCNY": 2810,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
@@ -11903,22 +11937,22 @@
     },
     {
       "hour": 0,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 1,
       "family": "移动机器人",
       "title": "UGV Beast PT PI4B ROS2 Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-PI4B-ROS2-Kit.htm",
       "listedCNY": 5152.01,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Robotics.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 1,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
