@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 8,
-      "gap": 2,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 2,
       "stalled": 2,
       "visible": 7,
-      "pendingRelease": 1,
+      "pendingRelease": 2,
       "openTopics": 42,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 2,
+      "writeNow": 1,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -187,8 +187,8 @@
   "publication": {
     "nextCheck": "2027-01-02T09:00:00+08:00",
     "threshold": 10,
-    "pending": 1,
-    "needed": 9,
+    "pending": 2,
+    "needed": 8,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -196,7 +196,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 65,
+  "uniqueAdmitted": 66,
   "totalAdmitted": 52,
   "lines": {
     "科技": {
@@ -579,12 +579,12 @@
     },
     "startup": {
       "today": {
-        "total": 8,
+        "total": 9,
         "subjects": {
+          "US": 2,
           "JP": 2,
           "CN": 2,
           "DE": 1,
-          "US": 1,
           "KR": 1
         },
         "subjectUnknown": 1,
@@ -594,15 +594,16 @@
           "KR": 1
         },
         "exposed": {
+          "US": 2,
           "JP": 2,
           "CN": 2,
           "DE": 1,
-          "US": 1,
           "KR": 1
         },
         "concentrated": [
           "CN",
-          "JP"
+          "JP",
+          "US"
         ],
         "topSources": [
           [
@@ -614,26 +615,26 @@
             1
           ],
           [
+            "agilityrobotics.com",
+            1
+          ],
+          [
             "chart-inc.com",
             1
           ],
           [
             "ksb.com",
             1
-          ],
-          [
-            "letsverne.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 65,
+        "total": 66,
         "subjects": {
+          "US": 12,
           "JP": 10,
           "CN": 10,
           "DE": 4,
-          "US": 11,
           "KR": 4,
           "IT": 1,
           "CA": 1,
@@ -663,10 +664,10 @@
           "CN": 1
         },
         "exposed": {
+          "US": 12,
           "JP": 10,
           "CN": 10,
           "DE": 4,
-          "US": 11,
           "KR": 4,
           "IT": 1,
           "CA": 1,
@@ -701,11 +702,11 @@
             1
           ],
           [
-            "airev.aero",
+            "agilityrobotics.com",
             1
           ],
           [
-            "aitomatic.com",
+            "airev.aero",
             1
           ]
         ]
@@ -736,7 +737,7 @@
   },
   "startup": {
     "since": "2027-01-01",
-    "admitted": 8,
+    "admitted": 9,
     "target": 10
   },
   "candidateIdsToday": 91,
@@ -836,6 +837,7 @@
     "intel-xing41-flash-open-weights-20261230",
     "startup-advance-composite-sbi-20261215",
     "startup-agmo-seamos-20261229",
+    "startup-asylon-digit-inspection-20261203",
     "startup-chart-preseed-balloon-20261127",
     "startup-ksb-ai-omatic-full-ownership-20261221",
     "startup-noematrix-oceanbase-20261228",
@@ -914,6 +916,7 @@
     "waveshare-esp32-s3-touch-lcd-5-28117-cn"
   ],
   "awaitingReleaseIds": [
+    "startup-asylon-digit-inspection-20261203",
     "startup-chart-preseed-balloon-20261127"
   ],
   "waitingIds": [
