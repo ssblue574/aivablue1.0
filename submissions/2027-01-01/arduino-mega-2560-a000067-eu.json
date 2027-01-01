@@ -1,0 +1,172 @@
+{
+  "id": "arduino-mega-2560-a000067-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino Mega 2560 Rev3（A000067）",
+  "title": "六轮车爬坡，Arduino Mega 2560 新程序让货台反向调平",
+  "gist": "一套社区程序分别测量车架和货台的倾角，用两个舵机修正前后和左右倾斜。大陆单板现货 349 元，适合搭建反馈控制实验，作者尚未公布负载测试结果。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "Mega 2560",
+  "category": "机器人姿态控制开发板",
+  "price": {
+    "value": 52.8,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城单板含税在售价"
+  },
+  "source": "Arduino、社区项目 igridlab-code 与 DFRobot 创客商城",
+  "sourceUrl": "https://store.arduino.cc/products/arduino-mega-2560-rev3",
+  "priceSourceUrl": "https://store.arduino.cc/products/arduino-mega-2560-rev3",
+  "occurredAt": "2026-12-29",
+  "occurredAtBasis": "北京时间 2026 年 12 月 29 日 14:54，igridlab-code 在初始提交 d223b96 同时公开 Mega 2560 双惯性传感器调平程序与接线说明，新增车架前馈和货台反馈相结合的双轴控制应用。日期按社区代码交付计算，板卡早已在售，作者未披露实车测试日期。",
+  "smartFeature": "两组惯性传感器分别检测车架和货台的倾斜，主控根据车架姿态预先补偿，再按货台剩余偏差调节两路舵机，帮助搭建者观察颠簸时的调平过程。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/igridlab-code/Stabilization-Container/d223b963818f489c853feac85af95508e12255af/README.md",
+  "chinaPrice": {
+    "value": 349,
+    "currency": "CNY",
+    "type": "在售价",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-533.html",
+    "checkedOn": "2027-01-01"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城（DFR0108，现货）",
+      "url": "https://www.dfrobot.com.cn/goods-533.html",
+      "market": "中国大陆"
+    },
+    {
+      "name": "Arduino 欧洲官方商城（A000067，可下单）",
+      "url": "https://store.arduino.cc/products/arduino-mega-2560-rev3",
+      "market": "欧盟"
+    },
+    {
+      "name": "Arduino 美国官方商城（A000067，可下单）",
+      "url": "https://store-usa.arduino.cc/products/arduino-mega-2560-rev3",
+      "market": "美国"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/arduino-mega-2560-rev3",
+    "https://docs.arduino.cc/hardware/mega-2560/",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/mega-2560/datasheet/en-datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://www.dfrobot.com.cn/goods-533.html",
+    "https://store-usa.arduino.cc/products/arduino-mega-2560-rev3",
+    "https://github.com/igridlab-code/Stabilization-Container/commit/d223b963818f489c853feac85af95508e12255af",
+    "https://raw.githubusercontent.com/igridlab-code/Stabilization-Container/d223b963818f489c853feac85af95508e12255af/README.md",
+    "https://raw.githubusercontent.com/igridlab-code/Stabilization-Container/d223b963818f489c853feac85af95508e12255af/stablization_container/stablization_container.ino"
+  ],
+  "risk": "舵机的转向和行程需按机械结构调整，程序没有提供负载或防泼洒保证。",
+  "gap": "项目列出了斜坡和不平路面测试方法，未提供实测调平误差、载荷或响应曲线。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/mega-2560/datasheet/assets/ArduinoFeatureImage.png",
+  "imageCredit": "© Arduino，Arduino Documentation，Mega 2560 Rev3 数据手册 ArduinoFeatureImage.png。按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "融合加速度和角速度读数估算两处倾角",
+    "按车架倾角提前给出反向补偿",
+    "根据货台残余倾角分别调整两个舵机",
+    "通过串口同步查看车架与货台姿态"
+  ],
+  "specs": [
+    {
+      "label": "原厂货号",
+      "value": "A000067"
+    },
+    {
+      "label": "大陆渠道货号",
+      "value": "DFR0108"
+    },
+    {
+      "label": "主控",
+      "value": "ATmega2560"
+    },
+    {
+      "label": "主频",
+      "value": "16 MHz"
+    },
+    {
+      "label": "数字输入输出",
+      "value": "54 路"
+    },
+    {
+      "label": "模拟输入",
+      "value": "16 路"
+    },
+    {
+      "label": "硬件串口",
+      "value": "4 路"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 机器人调平实验",
+    "opening": "车轮一边高、一边低，车上的托盘还离水平位置差多少？把两只传感器分别固定在车架和托盘上，就能在同一行读数里看出差别。",
+    "chapters": [
+      {
+        "kicker": "01｜测量",
+        "title": "车架和货台各装一只传感器",
+        "body": "2026 年 12 月 29 日，Indra Ganesan 工程学院的 A. Akthar Barvish Khan 和 V. Harish Maya 通过 igridlab-code 公开了一套六轮车货台调平程序。他们选用已有的 Arduino Mega 2560，给车架和货台各配一只 MPU6050。车架上的传感器反映车轮遇到的坡度变化，货台上的传感器则用来检查托盘是否还在倾斜。两只模块共用一条通信总线，程序用不同地址区分它们。装配时如果两只模块的地址相同，控制板就无法分别读出这两组数据。",
+        "facts": [
+          {
+            "label": "惯性传感器",
+            "value": "两只 MPU6050"
+          },
+          {
+            "label": "总线地址",
+            "value": "0x68、0x69"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜纠偏",
+        "title": "先跟着车架反向转，再看货台还差多少",
+        "body": "以左侧车轮压上凸起为例，车架向一侧倾斜，程序随即按测得的角度给出反方向的舵机指令。载荷偏在一边时，这一步可能还不够。控制板还会把货台的实测角度与水平位置比较，结合当前偏差、累积偏差和偏差变化速度，算出需要追加的修正量。左右侧倾和前后俯仰各由一路舵机负责。代码把输出限制在 30 度到 150 度之间，这是舵机指令的范围，不能据此推算车辆能爬多陡的坡。",
+        "facts": [
+          {
+            "label": "控制方式",
+            "value": "车架前馈与货台反馈"
+          },
+          {
+            "label": "舵机信号",
+            "value": "数字口 9 和 10"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜复现",
+        "title": "先在水平桌面上看四个角度",
+        "body": "用 Arduino IDE 打开项目里的 stablization_container.ino，选择 Mega 2560 和对应串口后上传。作者要求舵机使用合适的独立电源，并与开发板共地。启动时车架和货台都要放平，程序会依次校准两只传感器。打开 115200 波特的串口监视器，每隔约十分之一秒就能看到车架和货台各自的侧倾角、俯仰角。可以先空载缓慢抬起车架一侧，观察货台读数是否向零靠近。作者列出了组合倾斜和不平路面等测试项目，尚未给出实测误差或承重上限。",
+        "facts": [
+          {
+            "label": "启动条件",
+            "value": "车架与货台均水平"
+          },
+          {
+            "label": "串口速率",
+            "value": "115200 波特"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "349 元买到的是控制板",
+        "body": "2027 年 1 月 1 日，DFRobot 创客商城显示 Arduino Mega 2560 Rev3 有货，大陆货号 DFR0108，单板售价 349 元。对应的原厂货号是 A000067，Arduino 欧洲商城含税价 52.80 欧元，美国商城标价 49.90 美元。照项目搭建还要另备六轮底盘、两只惯性传感器、两只舵机、活动货台和电源。已有这块板的读者可以直接从接线和校准开始。单板保修条件向购买渠道确认，调平程序由社区团队提供，机械安装和控制参数需要随车调试。",
+        "facts": [
+          {
+            "label": "大陆单板",
+            "value": "349 元"
+          },
+          {
+            "label": "原厂版本",
+            "value": "Mega 2560 Rev3"
+          }
+        ]
+      }
+    ]
+  }
+}
