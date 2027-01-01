@@ -1,0 +1,176 @@
+{
+  "id": "arduino-giga-r1-wifi-abx00063-eu",
+  "channel": "product",
+  "kind": "product",
+  "line": "海外品牌",
+  "market": "欧盟",
+  "state": "在售",
+  "name": "Arduino GIGA R1 WiFi 开发板（ABX00063）",
+  "title": "盆土还有多久会干？给 Arduino GIGA R1 WiFi 配一套浇水记录仪",
+  "gist": "社区项目 Plant Waterer 用电脑估算盆土变干的速度，由开发板决定何时开泵。作者已在实物上读到土壤和空气温湿度数据，尚未证实水泵整套联动的可靠性。",
+  "brand": "Arduino",
+  "brandCountry": "IT",
+  "brandOriginUrl": "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+  "model": "GIGA R1 WiFi",
+  "category": "智能园艺 · 盆栽监测与灌溉控制板",
+  "price": {
+    "value": 77.9,
+    "currency": "EUR",
+    "type": "Arduino 欧洲官方商城单板含税在售价"
+  },
+  "source": "Arduino、BeeswaxNshea23572 社区项目 Plant Waterer",
+  "sourceUrl": "https://store.arduino.cc/products/giga-r1-wifi",
+  "priceSourceUrl": "https://store.arduino.cc/products/giga-r1-wifi",
+  "occurredAt": "2026-12-07",
+  "occurredAtBasis": "北京时间 12 月 7 日，社区作者 BeeswaxNshea23572 在提交 83f7fe0 中首次同时公开 GIGA 浇水器的 Wi-Fi 程序、电脑端应用和盆土干燥预测模型。同日修复编译问题。文中复现对应仍支持这块板的 d9bbe8e 版本，后续目录迁移未计作新事件。",
+  "smartFeature": "开发板监测盆土和空气温湿度变化，按阈值与等待时间控制水泵，电脑端模型分析历史读数，预测下次需要浇水的时间。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/BeeswaxNshea23572/Plant_Watering_Arduino_Version/a7457b4c90c876cb1b809498429d93b8613182a3/README.md",
+  "chinaPrice": {
+    "value": 510,
+    "currency": "CNY",
+    "checkedOn": "2027-01-02",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-3718.html"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · DFR1056 单板现货",
+      "market": "中国大陆",
+      "url": "https://www.dfrobot.com.cn/goods-3718.html"
+    },
+    {
+      "name": "Arduino 欧洲官方商城 · ABX00063 可下单",
+      "market": "欧盟",
+      "url": "https://store.arduino.cc/products/giga-r1-wifi"
+    },
+    {
+      "name": "Arduino 美国官方商城 · ABX00063 可下单",
+      "market": "美国",
+      "url": "https://store-usa.arduino.cc/products/giga-r1-wifi"
+    }
+  ],
+  "verifiedSources": [
+    "https://store.arduino.cc/products/giga-r1-wifi",
+    "https://www.dfrobot.com.cn/goods-3718.html",
+    "https://docs.arduino.cc/hardware/giga-r1-wifi/",
+    "https://github.com/BeeswaxNshea23572/Automated_Houseplant_Watering/commit/83f7fe02537ae898bb85afe89b48020eb80a3053",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Plant_Watering_Arduino_Version/a7457b4c90c876cb1b809498429d93b8613182a3/README.md",
+    "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/giga-r1-wifi/datasheet/en-datasheet.md",
+    "https://blog.arduino.cc/2013/03/15/a-visit-to-the-arduino-factory/",
+    "https://store-usa.arduino.cc/products/giga-r1-wifi",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Automated_Houseplant_Watering/d9bbe8e1b009448adbdcef1fb11d69cb87971b13/docs/WIRING.md",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Automated_Houseplant_Watering/d9bbe8e1b009448adbdcef1fb11d69cb87971b13/app/README.md",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Automated_Houseplant_Watering/d9bbe8e1b009448adbdcef1fb11d69cb87971b13/app/TECHNICAL.md",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Automated_Houseplant_Watering/d9bbe8e1b009448adbdcef1fb11d69cb87971b13/sketches/plant_watering_wifi/plant_watering_wifi.ino",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Automated_Houseplant_Watering/83f7fe02537ae898bb85afe89b48020eb80a3053/app/README.md",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Automated_Houseplant_Watering/83f7fe02537ae898bb85afe89b48020eb80a3053/app/waterer/model.py",
+    "https://raw.githubusercontent.com/BeeswaxNshea23572/Automated_Houseplant_Watering/d9bbe8e1b009448adbdcef1fb11d69cb87971b13/app/INSTALL.md"
+  ],
+  "risk": "作者的接线记录中水泵一侧尚待测试，初次调试需有人看护并防止漏水。电脑端新版仅适用于 ESP32，GIGA 需要保留兼容版本。",
+  "gap": "缺少跨季节预测误差和水泵连续运行记录。空气与水中的探头读数不能代替实际盆土标定。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/content/hardware/mega/boards/giga-r1-wifi/datasheet/assets/featured.png",
+  "imageCredit": "© Arduino，Arduino Documentation，Ali Jahangiri 编写的 GIGA R1 WiFi 数据手册 ABX00063 主图 featured.png，按 CC BY-SA 4.0 缩放转码，图片沿用相同许可。",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/arduino/docs-content/35a348a5c24b00d6e41bd9d2e762e6a8b9302f38/LICENSE.md",
+  "features": [
+    "读取电容式土壤探头与 DHT22 温湿度传感器，向电脑发送读数",
+    "电脑结合温湿度、季节与土壤历史读数估算下次浇水时间",
+    "开发板判断干燥持续时间，浇后等待水分渗透，达到重试上限时锁定"
+  ],
+  "specs": [
+    {
+      "label": "原厂货号",
+      "value": "ABX00063"
+    },
+    {
+      "label": "大陆渠道货号",
+      "value": "DFR1056"
+    },
+    {
+      "label": "主控",
+      "value": "STM32H747XIH6"
+    },
+    {
+      "label": "双核主频",
+      "value": "Cortex-M7 最高 480 MHz、Cortex-M4 最高 240 MHz"
+    },
+    {
+      "label": "无线模块",
+      "value": "Murata 1DX，支持 Wi-Fi 和蓝牙"
+    },
+    {
+      "label": "数字输入输出",
+      "value": "76 路"
+    },
+    {
+      "label": "连接",
+      "value": "USB-C"
+    }
+  ],
+  "story": {
+    "brandLine": "Arduino · 盆栽监测与灌溉",
+    "opening": "同一盆植物，开暖气后可能比上周干得快。Plant Waterer 把两个问题分开处理。电脑根据历史记录估算还要等多久，开发板根据眼前的传感器读数决定是否浇水。",
+    "chapters": [
+      {
+        "kicker": "01｜读数",
+        "title": "先弄清这支探头怎样表示干湿",
+        "body": "项目作者把电容式土壤探头接到 Arduino GIGA R1 WiFi 上，同时用 DHT22 读取空气温度和湿度。台架记录里，探头悬空时的读数在 854 到 856 之间，放入清水至标线时降到 317。对这套硬件来说，数字越大表示越干。作者以 640 作为基础程序的起始阈值。换一盆土，探头埋得深浅、浇水的位置都会影响结果。第一次使用时，最好先记下自己判断该浇水时的读数，再决定用什么阈值。",
+        "facts": [
+          {
+            "label": "台架供电",
+            "value": "传感器测试使用 USB"
+          },
+          {
+            "label": "土壤输入",
+            "value": "模拟引脚 A0"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜预测",
+        "title": "看一眼明天可能要浇的盆栽",
+        "body": "社区作者在十二月七日公开的电脑应用里加入了干燥速度模型。它使用按小时整理的记录，排除浇水扰动，再结合气温、空气湿度、季节和当前盆土状态，估算下次需要浇水的时间。模型会根据积累的数据重新拟合。刚开始记录时，季节变化提供的信息很少，技术说明指出，接近一年数据时这个因素才更有用。平时可以把预测当作检查花盆的提醒，尤其是刚换过位置的植物，要继续对照实际读数。",
+        "facts": [
+          {
+            "label": "运算位置",
+            "value": "电脑端应用"
+          },
+          {
+            "label": "预测方法",
+            "value": "岭回归估算干燥速度"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜控制",
+        "title": "水泵停下后，留出渗透时间",
+        "body": "板端程序先看土壤平均读数有没有超过干燥阈值，再进入等待状态。开启自动浇水后，还要检查等待时间和温度条件才会启动水泵。每次出水结束，程序会留时间让水向土里渗透，随后重新判断干湿，达到重试上限则锁定。电脑应用还会对符合条件的泵送记录做前后比较，默认等三十分钟再检查土壤有没有变湿。收到提醒时，可以先看储水容器是否已经空了、出水管是否滑出盆外。作者公布的台架记录尚未完成十二伏水泵测试。",
+        "facts": [
+          {
+            "label": "泵送检查",
+            "value": "正向运行至少 3 秒，量杯校准除外"
+          },
+          {
+            "label": "执行部件",
+            "value": "另配蠕动泵和 L298N 驱动模块"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜版本",
+        "title": "先留好兼容的电脑应用",
+        "body": "准备复现时要核对下载版本。电脑应用支持 GIGA 的最后一个版本是 2026.12.25，作者保留了对应的 d9bbe8e 源码，后续版本已经转向 ESP32。在 Arduino IDE 里选好 GIGA R1 WiFi 后，应配合无线版程序使用。电脑可以运行受支持的 Linux 系统或 macOS。DFRobot 创客商城的 DFR1056 单板现货为 510 元，欧洲原厂含税价为 77.90 欧元。传感器和水泵需要另外采购，板卡售后由销售渠道受理，社区应用的维护范围需查作者说明。",
+        "facts": [
+          {
+            "label": "原厂货号",
+            "value": "ABX00063"
+          },
+          {
+            "label": "美国商城",
+            "value": "单板 69.60 美元"
+          }
+        ]
+      }
+    ]
+  }
+}
