@@ -4,6 +4,29 @@ import assert from 'node:assert/strict';
 import {beijing,checkOpenDemo,releaseDemo,recording,sourceFilmSize} from '../open-demo.mjs';
 import {images,scanDemos,testProject} from '../demo-scan.mjs';
 import {fullFirstFrame} from '../runner-product-cover.mjs';
+test('only an explicit GitHub quota reset defers a 403, without another request',async()=>{
+  const {networkHold}=await import('../verify-content.mjs');
+  const reset=String(Math.floor(Date.now()/1000)+3600);
+  for(const [left,stamp,redirect,temporary] of [
+    ['0',reset,false,true],['1',reset,false,false],['0','0',false,false],
+    ['0',reset,true,false],['0','invalid',false,false],['0',undefined,false,false],
+  ]){
+    let attempted=0;
+    const run=checkOpenDemo(base,async()=>({text:img}),async(url,kind)=>{
+      if(kind==='text')return {url,status:200,headers:{'content-type':'text/plain'},bytes:Buffer.from(license)};
+      attempted++;
+      return {url:redirect?'https://example.com/denied':url,status:403,
+        headers:{'x-ratelimit-remaining':left,'x-ratelimit-reset':stamp}};
+    });
+    await assert.rejects(run,e=>{
+      if(!temporary)return !e.demoProbe;
+      assert.equal(e.demoProbe.status,403);
+      assert.deepEqual(networkHold([e.demoProbe]),{temporary:true,retryAt:Number(stamp)*1000});
+      return true;
+    });
+    assert.equal(attempted,1);
+  }
+});
 test('only a complete full-canvas first frame qualifies as a demo still',()=>{
   const dims={format:'webp',width:640,height:400};
   const b=Buffer.alloc(60);

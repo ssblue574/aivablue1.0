@@ -13,7 +13,7 @@ import {heldIds,productPolicyIssue} from './product-release.mjs';
 import {schema} from './verify-content.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {depthInstrument} from './product-discovery.mjs';
-import {storeCandidate} from './editorial-policy.mjs';
+import {releasedInteractiveDemo,storeCandidate} from './editorial-policy.mjs';
 
 const home=fileURLToPath(new URL('../',import.meta.url));
 const upstream='refs/remotes/origin/codex/aiva-drafts';
@@ -135,13 +135,22 @@ export async function receive({root=home,day=today(),required=false}={}){
       const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(before));
       store=digest(before)===blob&&x?.id===id&&!!storeCandidate(x);
     }
-    const retry=media||store||(!parentBlob&&prior&&!old.preflightVersion&&old.blob===blob&&
-      old.reason==='快讯仅限已发生的技术发布会或演示');
+    const headlineOnly=!parentBlob&&prior&&old.blob===blob&&originals.get(file)===blob&&
+      old.reason==='快讯仅限已发生的技术发布会或演示';
+    let interactive=false;
+    if(headlineOnly&&old.preflightVersion===2){
+      const bytes=await git(root,'cat-file','blob',blob);
+      try {
+        const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+        interactive=digest(bytes)===blob&&x?.id===id&&releasedInteractiveDemo(x);
+      } catch { /* Invalid originals are never eligible for another intake. */ }
+    }
+    const retry=media||store||(headlineOnly&&(!old.preflightVersion||interactive));
     if(old?.blob===blob&&!retry){out.unchanged++;continue}
     if(old&&!retry){out.blocked.push({id,reason:'已登记的原件不能覆盖'});continue}
     if(retry)receipt=path.join(await ensure(root,'data/queue/receipts/'+requested+'/rechecks'),id+'.json');
     const row={id,requested,date,blob,ref,preflightVersion:2};
-    if(retry)row.previous={ref:old.ref,reason:old.reason,...(media||store?{blob:old.blob}:{})};
+    if(retry)row.previous={ref:old.ref,reason:old.reason,...(media||store||interactive?{blob:old.blob}:{})};
     let raw,draft;
     try{
       check(type==='blob'&&mode==='100644'&&Number(bytes)>1&&Number(bytes)<=98304,'只接收普通 JSON 文件，最大 96 KiB');
@@ -152,6 +161,7 @@ export async function receive({root=home,day=today(),required=false}={}){
         check(!['__proto__','prototype','constructor'].includes(k),'非法字段');
         return v;
       });
+      if(draft?.channel==='flash')row.preflightVersion=3;
       check(draft?.id===id&&!Array.isArray(draft),'文件名与 ID 不一致');
       check(!seenIds.has(id)&&(!claims.has(id)||retry),'ID 已登记、已退件或暂缓');
       if(media){

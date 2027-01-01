@@ -151,6 +151,37 @@ test('演示预检修复仅复核原字节一次，保留原回执，正式退�
   assert.equal((await run()).queued.length,0);
   for(const id of ids.slice(1))await assert.rejects(reserve(id),{code:'ENOENT'});
 });
+test('只复核旧标题规则误拦的同字节交互演示，原退件、暂缓及已改动的稿件不动', async t=>{
+  const {submit,commit,write,run,reserve,receipt}=await fixture(t);
+  const ids=['proof-ready','proof-rejected','proof-edited','proof-preview','proof-current','proof-other'];
+  await write('data/config/capacity.json',{editorialPolicy:{activeFrom:day},limits:{maxAgeDays:{flash:2}}});
+  const input=id=>draft(id,{channel:'flash',kind:'flash',coverMode:'runner',launch:true,
+    title:'核对一批表格时如何保留原值 '+id,
+    lead:id==='proof-preview'?'开发者将发布离线交互演示。':'开发者公开了表格软件的离线交互演示。',
+    eventName:'表格软件公开演示',eventSourceUrl:draft(id).sourceUrl});
+  const original=new Map();
+  for(const id of ids)original.set(id,await submit(input(id),yesterday));
+  const ref=commit();
+  for(const id of ids){
+    const raw=original.get(id);
+    await write('data/queue/receipts/'+yesterday+'/'+id+'.json',{id,status:'blocked',requested:yesterday,
+      date:yesterday,ref,reason:id==='proof-other'?'其它退回':'快讯仅限已发生的技术发布会或演示',
+      preflightVersion:id==='proof-current'?3:2,blob:createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')});
+  }
+  await write('data/inbox/rejected/proof-rejected.json',input('proof-rejected'));
+  await submit({...input('proof-edited'),title:'改过的标题'},yesterday);
+  commit();
+  const result=await run();
+  assert.deepEqual(result.queued,['proof-ready'],JSON.stringify(result));
+  assert.deepEqual(await reserve('proof-ready'),original.get('proof-ready'));
+  const old=await receipt('proof-ready',yesterday),fresh=await receipt('rechecks/proof-ready',yesterday);
+  assert.equal(old.status,'blocked');
+  assert.equal(fresh.blob,old.blob);
+  assert.equal(fresh.preflightVersion,3);
+  assert.equal(fresh.date,day);
+  for(const id of ids.slice(1))await assert.rejects(receipt('rechecks/'+id,yesterday),{code:'ENOENT'});
+  assert.deepEqual((await run()).queued,[]);
+});
 test('没有投稿分支时，例行轮询空跑，指定收稿则报告缺失', async t => {
   const { root, run } = await fixture(t);
   assert.deepEqual(await receive({ root, day }), { day, queued: [], blocked: [], unchanged: 0 });
