@@ -2,9 +2,9 @@
   "schema": 1,
   "day": "2027-01-02",
   "counts": {
-    "raw": 364,
+    "raw": 365,
     "groups": 325,
-    "merged": 39,
+    "merged": 40,
     "firstSeen": 9,
     "reportToday": 2,
     "catalogueToday": 0,
@@ -22,19 +22,19 @@
     "covered": 2,
     "priceConflicts": 0,
     "targets": 94,
-    "issued": 4,
-    "pending": 13,
+    "issued": 2,
+    "pending": 11,
     "restricted": 1,
-    "pages": 81,
-    "readable": 64,
+    "pages": 83,
+    "readable": 66,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 40,
+    "nativeImages": 42,
     "imageChecked": 6,
     "imageHeaders": 6,
     "salesReview": 0,
     "nativeFeatures": 30,
-    "nativeSpecs": 23,
+    "nativeSpecs": 24,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -407,9 +407,9 @@
     {
       "day": "2027-01-02",
       "counts": {
-        "raw": 364,
+        "raw": 365,
         "groups": 325,
-        "merged": 39,
+        "merged": 40,
         "firstSeen": 9,
         "reportToday": 2,
         "catalogueToday": 0,
@@ -427,19 +427,19 @@
         "covered": 2,
         "priceConflicts": 0,
         "targets": 94,
-        "issued": 4,
-        "pending": 13,
+        "issued": 2,
+        "pending": 11,
         "restricted": 1,
-        "pages": 81,
-        "readable": 64,
+        "pages": 83,
+        "readable": 66,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 40,
+        "nativeImages": 42,
         "imageChecked": 6,
         "imageHeaders": 6,
         "salesReview": 0,
         "nativeFeatures": 30,
-        "nativeSpecs": 23,
+        "nativeSpecs": 24,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -1829,6 +1829,15 @@
       "model": null,
       "firstSeen": "2026-12-29",
       "links": [
+        {
+          "title": "启元Q1/T1机器人海内外已开售，上纬新材接受调研，称现有用户能接受当前定价 - 凤凰网",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8tdm52QllUZU80VXJ4Q21KYlQ2SDVyand4dXU0R0R4ODkzeEVOU0ttY0lVRHVISS1QRnh4dUFRcWhvem9jZGtFU0dfaFI?oc=5",
+          "source": "中国智能新品大陆定价",
+          "index": true,
+          "firstSeen": "2027-01-02",
+          "reportDate": "2026-12-29",
+          "event": "sale"
+        },
         {
           "title": "启元Q1/T1机器人海内外已开售，上纬新材接受调研，称现有用户能接受当前定价 - 东方财富",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB5UV91VEdWX0o5cUxGa3NtUGE5VVEya0ZGSDZwczZnb3FnTEhRZUtqcUFkbllkWEVfTHFRRV8tMktFNnZLaGNLWVViV2ZjVkVla0dIbjNoTjlzbjByWVdsa0tpZnNZUQ?oc=5",
@@ -7769,7 +7778,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -7798,7 +7808,8 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-20"
         }
       ],
       "targets": [
@@ -11317,6 +11328,38 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/045/391.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "OpenAI 推出 Voyager 项目:向少数企业开放前沿 AI 能力,首款模型 GPT-Ada 覆盖芯片设计、机器人等方向 - IT之家",
+        "articleDate": "2026-12-21",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d91f9699-a294-423a-9f16-df47e0c40108.png"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/044/701.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Meta 在美推出 Hologram 高拟真虚拟分身功能:登陆雷朋智能眼镜,支持 WhatsApp 视频通话 - IT之家",
+        "articleDate": "2026-12-20",
+        "specs": [
+          "5分钟",
+          "500毫秒",
+          "160毫秒",
+          "80毫秒",
+          "240毫秒"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e440ddbd-7c89-4e8a-badd-9dfbf2a3443d.png?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
       "day": "2027-01-02",
       "attempts": 1,
@@ -12016,6 +12059,16 @@
     },
     {
       "hour": 15,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 16,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -12025,23 +12078,13 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 16,
+      "hour": 17,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-AI-Kit.htm",
       "listedCNY": 5262.1,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 17,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -12108,22 +12151,22 @@
     },
     {
       "hour": 1,
-      "family": "移动机器人",
-      "title": "UGV Rover M2 PI5 AI Kit",
-      "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
-      "listedCNY": 3532.98,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/new.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 2,
       "family": "智能感知",
       "title": "OAK-D-Lite",
       "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
       "listedCNY": 2290,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 2,
+      "family": "移动机器人",
+      "title": "UGV Rover M2 PI5 AI Kit",
+      "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
+      "listedCNY": 3532.98,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/new.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
