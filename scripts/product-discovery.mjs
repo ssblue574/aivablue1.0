@@ -1,6 +1,15 @@
 // 只做产品发现和来源统计。不得以销售市场、语言、装配地代替品牌归属。
 const tidy = x => String(x ?? '').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
 const clean = x => tidy(x).replace(/[\s._-]/g,'');
+
+// Discovery identity only. A shared photo cannot identify a SKU. Never infer
+// the brand from the store or use a discovery date as a product revision.
+export function productKey(row) {
+  const brand = tidy(row.brand || row.evidence?.brand || row.evidence?.vendor);
+  const model = tidy(row.model || row.evidence?.sku);
+  if (!brand || !model || [brand,model].some(s=>/^(?:unknown|未核实|未知|n\/a|-)$/.test(s))) return '';
+  return 'sku:' + JSON.stringify([brand, model, tidy(row.releaseVersion)]);
+}
 const regions = new Intl.DisplayNames('en',{type:'region',fallback:'none'});
 function publicURL(s) {
   try {

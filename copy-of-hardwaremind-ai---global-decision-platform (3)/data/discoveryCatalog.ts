@@ -2,6 +2,7 @@ import { verifiedMarketLabel, type MarketDate, type RuntimeCard } from './editor
 import { preferredPrice } from './editorialSupplements';
 import type { Product } from './types';
 import { brandRegion } from './editorialMix.mjs';
+import { productVisualFor } from './productVisual';
 
 export function toDiscoveryProduct(card: RuntimeCard): Product {
     const price = preferredPrice(card);
@@ -13,6 +14,7 @@ export function toDiscoveryProduct(card: RuntimeCard): Product {
         category: card.category ?? '',
         imageUrl: card.image,
         imageStatus: card.imageStatus,
+        visual: productVisualFor(card),
         description: card.gist,
         priceEstimate: price
             ? [price.currency, String(price.value), price.type].filter(Boolean).join(' ')

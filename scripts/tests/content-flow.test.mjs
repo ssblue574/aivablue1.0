@@ -14,7 +14,7 @@ function fixture(t){
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   for(const dir of ['scripts','data/queue/candidates','data/inbox','data/config',app+'/public'])
     mkdirSync(join(root,dir),{recursive:true});
-  for(const script of ['plan-queue','line-quota','product-discovery'])
+  for(const script of ['plan-queue','line-quota','product-discovery','product-visual-trial','product-visual-routing'])
     cpSync(new URL('../'+script+'.mjs',import.meta.url),join(root,'scripts',script+'.mjs'));
   const put=(p,d)=>writeFileSync(join(root,p),JSON.stringify(d));
   const run=(s,...args)=>execFileSync(process.execPath,['scripts/'+s+'.mjs',...args],{cwd:root,encoding:'utf8'});

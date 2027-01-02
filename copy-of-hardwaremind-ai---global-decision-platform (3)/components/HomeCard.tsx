@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom';
 import { clsx } from 'clsx';
 import { classicHasDetail, displayPrice, hasPublishedImage, sourceLink, type CardImageStatus, type Figure, type RuntimeArticle, type RuntimeCard } from '../data/editorialRuntime';
 import { OfficialRenderBadge } from './OfficialRenderImage';
+import { ProductPlate, ViewHint } from './ProductVisual';
+import { productVisualFor } from '../data/productVisual';
 import { preferredPrice } from '../data/editorialSupplements';
 import { RuntimeArticleSvg } from './RuntimeArticleSvg';
 import './HomeCard.css';
@@ -106,7 +108,10 @@ export function HomeCard(props: HomeCardProps) {
             <span className="truncate text-xs">{item.category}</span>
         </div>
     ) : null;
-    const media = imageAvailable ? (
+    const visual = productVisualFor(item.card);
+    const media = illustration && visual ? (
+        <ProductPlate visual={visual} />
+    ) : imageAvailable ? (
         (!rail || props.loadImage) && <>
             <img src={image} alt="" data-media="image" loading="lazy" decoding="async"
             className={clsx('absolute inset-0 h-full w-full', item.imageStatus ? 'object-contain bg-[#f1f2f5] dark:bg-[#202126]' : 'object-cover')} onError={() => setFailedImage(image)} />
@@ -145,6 +150,7 @@ export function HomeCard(props: HomeCardProps) {
             <article data-rail-card="" data-card-id={item.id} data-image-status={illustration ? 'fallback' : item.imageStatus} className="relative h-full min-w-0 overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/10 dark:bg-zinc-900">
                 {!noMedia && <div data-home-card-media="" className="relative aspect-[4/3] w-full overflow-hidden">
                     {media}
+                    {visual?.model && <ViewHint />}
                 </div>}
                 <div className="min-w-0 space-y-1 px-3 py-2">
                     <h3 className="truncate text-sm font-bold">{item.title}</h3>
@@ -170,6 +176,8 @@ export function HomeCard(props: HomeCardProps) {
                 className="group flex min-w-0 items-center gap-2.5 rounded-xl border border-black/10 bg-white p-2 text-zinc-900 hover:border-violet-400 focus-visible:outline focus-visible:outline-2 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 sm:gap-4 sm:p-3">
                 <div data-home-card-media="" className="relative flex h-[120px] w-[160px] shrink-0 items-center overflow-hidden rounded-lg bg-zinc-100 dark:bg-white/5" aria-hidden="true">
                     {media}
+                    {visual?.model && <ViewHint />}
+                    {illustration && <IllustrationNote overlay />}
                 </div>
                 <div className="min-w-0 flex-1">
                     <h2 className="line-clamp-2 break-words text-sm font-bold leading-snug group-hover:text-violet-700 dark:group-hover:text-violet-300 sm:text-lg">{item.title}</h2>
@@ -203,6 +211,7 @@ export function HomeCard(props: HomeCardProps) {
                 {!noMedia && <div data-home-card-media=""
                     className={clsx('relative w-full shrink-0 overflow-hidden', hero ? 'flex-1 min-h-0' : 'aspect-[4/3]')}>
                     {media}
+                    {visual?.model && <ViewHint />}
                     {illustration && <IllustrationNote overlay />}
                 </div>}
                 <div className={hero ? 'shrink-0 p-4' : 'p-2.5 sm:p-3'}>

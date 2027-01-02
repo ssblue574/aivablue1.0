@@ -283,6 +283,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     <ImageWithFallback
                         src={product.imageUrl}
                         imageStatus={product.imageStatus}
+                        visual={product.visual}
                         alt={product.name || 'Product image'}
                         category={product.category}
                         className="absolute inset-0 h-full w-full"
@@ -290,9 +291,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         loading="lazy"
 
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                    {!product.visual && <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />}
 
-                    <div className="absolute top-2 left-2 right-2 flex items-start justify-between gap-2">
+                    <div className="av-card-tools absolute top-2 left-2 right-2 flex items-start justify-between gap-2">
                         {place && <span title={place} className="min-w-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/40 text-white/90 backdrop-blur-sm border border-white/10" aria-label={facts ? (isZh ? `市场：${facts.market}` : `Market: ${facts.market}`) : undefined}>
                             {!facts && <span aria-hidden="true">{countryInfo.flag}</span>}
                             <span className="truncate">{place}</span>
@@ -501,6 +502,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     <ImageWithFallback
                         src={product.imageUrl}
                         imageStatus={product.imageStatus}
+                        visual={product.visual}
                         alt={product.name}
                         category={product.category}
                         className="absolute inset-0 h-full w-full"

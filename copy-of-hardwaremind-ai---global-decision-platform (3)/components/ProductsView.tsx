@@ -4,7 +4,7 @@ import { displayPrice, marketDateLabel, newestFirst, sourceLink, verifiedMarketL
 import { canSpotlightDiscovery, compareDiscoveryDates, discoveryEventDate } from '../data/discoveryCatalog';
 import { buyingOptions, isWebLink, mainlandPriceLabel, validPrice } from '../data/editorialSupplements';
 import './DetailLayout.css';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Box } from 'lucide-react';
 import './DiscoveryGrid.css';
 import { IndustryCover } from './IndustryCover';
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
@@ -16,6 +16,8 @@ import { GlassmorphicCard } from './GlassmorphicCard';
 import { useTheme } from '../ThemeContext';
 import { ImageWithFallback } from './ImageWithFallback';
 import { ImageCreditLine, OfficialRenderBadge } from './OfficialRenderImage';
+import { ProductFigure, ProductPlate } from './ProductVisual';
+import { productVisualFor } from '../data/productVisual';
 import { storageService } from '../services/storageService';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { detectPerformance } from '../utils/performance';
@@ -156,7 +158,15 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
         [products]
     );
 
-    const filteredAndSortedProducts = useMemo(() => {
+    const location = useLocation();
+    const dimensionsOnly = new URLSearchParams(location.search).get('view') === '3d';
+    const setDimensionsOnly = (active: boolean) => {
+        const query = new URLSearchParams(location.search);
+        if (active) query.set('view', '3d');
+        else query.delete('view');
+        navigate({ pathname: location.pathname, search: query.toString() }, { preventScrollReset: true });
+    };
+    const matches = useMemo(() => {
         let filtered = [...products];
 
         // Type bucket filter (数码 / 家用 / 玩具 ...)
@@ -235,9 +245,11 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
         return filtered;
     }, [products, filters, sortBy, selectedType, activeCategory, categories, submittedQuery]);
 
+    const withDimensions = useMemo(() => matches.filter(p => p.visual?.model), [matches]);
+    const filteredAndSortedProducts = dimensionsOnly ? withDimensions : matches;
     useEffect(() => {
         setVisibleCount(12);
-    }, [selectedTypeId, sortBy, filters, submittedQuery]);
+    }, [selectedTypeId, sortBy, filters, submittedQuery, dimensionsOnly]);
 
     // Personalized recommendations
     const { recommendations } = usePersonalizedRecommendations(products, userPersona);
@@ -325,6 +337,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
     const activateProductSearch = useDisclosureActivation(() => handleSearchSubmit(), true);
 
     const clearAllFilters = () => {
+        if (dimensionsOnly) setDimensionsOnly(false);
         // 淇濆瓨褰撳墠绛涢€夌姸鎬佺敤浜庢挙閿€
         setLastFilters({ ...filters });
         setFilters({
@@ -343,7 +356,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
         }
     };
 
-    const hasActiveFilters = filters.brands.length > 0 ||
+    const hasActiveFilters = dimensionsOnly || filters.brands.length > 0 ||
                              filters.riskLevels.length > 0 ||
                              filters.stages.length > 0 ||
                              filters.priceRange !== null ||
@@ -932,6 +945,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                     <div className="relative h-[38vh] min-h-[260px] max-h-[420px] overflow-hidden rounded-none sm:rounded-3xl sm:mx-5 lg:mx-auto sm:max-w-[1400px]">
                         <ImageWithFallback
                             src={spotlightProduct.imageUrl}
+                            imageStatus={spotlightProduct.imageStatus}
+                            visual={spotlightProduct.visual}
                             alt={spotlightProduct.name}
                             category={spotlightProduct.category}
                             className="absolute inset-0 h-full w-full"
@@ -1285,7 +1300,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                             </GlassmorphicCard>
                         )}
 
-                        <div className="flex items-end justify-between gap-4 pt-2">
+                        <div className="flex flex-wrap items-end justify-between gap-4 pt-2">
                             <div>
                                 <p className={clsx(
                                     "text-[11px] font-medium tracking-[0.22em] uppercase mb-1",
@@ -1299,6 +1314,13 @@ export const ProductsView: React.FC<ProductsViewProps> = ({
                                         : `${filteredAndSortedProducts.length} drops · ${selectedType.descEn}`}
                                 </p>
                             </div>
+                            {(withDimensions.length > 0 || dimensionsOnly) && <button
+                                type="button" className="av-filter" aria-pressed={dimensionsOnly}
+                                onClick={() => setDimensionsOnly(!dimensionsOnly)}>
+                                <Box size={16} aria-hidden="true" />
+                                {isZh ? '只看可旋转' : '3D views only'} · {withDimensions.length}
+                                {dimensionsOnly && <X size={14} aria-hidden="true" />}
+                            </button>}
                             {batchMode && selectedProducts.length > 0 && (
                                 <div className="flex items-center gap-3">
                                     <span className="text-sm text-[#FF4D00]">
@@ -1496,6 +1518,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                 </div>
                 <div className="story-hero-grid">
                     <figure className="credited-image">
+                    <ProductFigure key={card.id} card={card}>
                     <div className="story-shot">
                         {physicalImage
                             ? <img src={physicalImage} alt={card.imageStatus === 'fallback' ? '' : card.name}
@@ -1505,6 +1528,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                         {physicalImage && card.imageStatus === 'official-render' && <OfficialRenderBadge />}
                     </div>
                     {physicalImage && !photoCredit && <ImageCreditLine status={card.imageStatus} credit={card.imageCredit} licenseUrl={card.imageLicenseUrl} />}
+                    </ProductFigure>
                     </figure>
                     <div className="story-intro">
                         <h1>{card.name}</h1>
@@ -1574,8 +1598,14 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
             </section>}
             {related.length > 0 && <section className="detail-related" aria-label="同类可对比">
                 <h2>同类可对比</h2>
-                <ul>{related.map(item => <li key={item.id}><Link to={`/products/${encodeURIComponent(item.id)}`}>
-                    {item.image?.startsWith('/images/') && !failedImages.includes(item.image) && (
+                <ul>{related.map(item => {
+                    const visual = item.imageStatus === 'fallback' && productVisualFor(item);
+                    return <li key={item.id}><Link to={`/products/${encodeURIComponent(item.id)}`}>
+                    {visual ?
+                        <div className="av-related">
+                            <ProductPlate visual={visual}/>
+                            <span className="av-annotation">示意图</span>
+                        </div> : item.image?.startsWith('/images/') && !failedImages.includes(item.image) && (
                         item.imageStatus === 'official-render'
                             ? <div className="relative">
                                 <img src={item.image} alt="" loading="lazy"
@@ -1586,7 +1616,7 @@ export function RuntimeProductDetail({ card, catalog }: { card: RuntimeCard; cat
                                 onError={() => setFailedImages(images => [...images, item.image])} />
                     )}
                     <span>{item.name}</span>
-                </Link></li>)}</ul>
+                </Link></li>})}</ul>
             </section>}
             {offers.length > 0 && <section aria-label="购买渠道" className="mt-8 border-t border-current/15 pt-6">
                 <h2 className="text-xl font-bold">购买渠道</h2>
