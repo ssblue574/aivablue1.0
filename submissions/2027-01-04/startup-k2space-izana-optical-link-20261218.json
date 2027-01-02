@@ -1,0 +1,38 @@
+{
+  "id": "startup-k2space-izana-optical-link-20261218",
+  "vendor": "K2 Space",
+  "occurredAt": "2026-12-18",
+  "occurredAtBasis": "欧洲航天局12月18日首次披露西班牙伊萨尼亚站双向图像测试成果，未列单次过境日期。与SES于11月4日披露的法国雷恩站视频试验分列。",
+  "founded": "2022年",
+  "location": "美国加利福尼亚州托兰斯，地面试验位于西班牙特内里费岛",
+  "customerType": "需要搭载通信设备开展在轨验证的卫星运营商，本次载荷来自卢森堡运营商SES",
+  "stage": "大型卫星平台已在轨运行，搭载客户载荷参与多次星地通信测试",
+  "source": "欧洲航天局",
+  "title": "K2 Space卫星与西班牙地面站用激光往返传输图像",
+  "lead": "欧洲航天局披露，美国初创公司K2 Space运营的Gravitas卫星多次飞越特内里费岛时，地面站与星上通信终端反复建立起双向激光连接，信号传输速率达到每秒2.5吉比特。",
+  "content": "当地面站抬头追踪一颗卫星时，卫星不一定从头顶经过。在欧洲航天局12月18日公布的一次测试中，卫星最接近地面站上空时，仰角也只有约34度。激光要斜穿更厚的大气层才能到达接收端。位于西班牙特内里费岛的伊萨尼亚光学地面站把一份图像文件发往太空，又成功接收了传回的图像。\n\n这条链路由几家公司和地面团队共同搭建。成立于2022年的K2 Space提供并运营Gravitas卫星平台。卢森堡卫星运营商SES把名为Pathfinder-1的试验载荷装在这颗卫星上，负责收发激光信号的则是Mynaric生产的CONDOR光通信终端。\n\n地面团队先要让很窄的光束对准高速移动的卫星。为此，地面站使用带有相机的激光信标系统，在卫星过境期间跟踪目标并保持连接。光束返回地面时，大气扰动又会改变光的传播路径。接收端通过自适应光学模块补偿这些畸变，把光汇聚到单模光纤中，再交给调制解调器解码。\n\n对运营卫星平台的K2 Space来说，这次测试提供了同一套在轨硬件与不同地面设备协同工作的实例。此前SES曾披露通过法国雷恩的一座光学地面站传输视频消息。西班牙团队此次验证的是另一座地面站的信标和接收设备，经过与SES联合调试，在多次过境中重复建立了双向连接。",
+  "insight": "每秒2.5吉比特是这次试验的信号速率。遥感企业估算每天能下载多少张图，还要看每次过境能连通多久、寻找目标耗去几秒，以及云层遮挡时是否有其他地面站接替。",
+  "gap": "未披露本次单次过境日期、文件大小和商业服务价格。",
+  "imageSourceUrl": "https://resilience.esa.int/wp-content/uploads/2026/12/20261121_032138-1024x768.jpg",
+  "imageCredit": "照片 ©ESA，西班牙特内里费岛伊萨尼亚光学地面站内部",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageLicenseUrl": "https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos",
+  "sourceUrl": "https://resilience.esa.int/archives/news/esas-scylight-advances-high-speed-laser-communications-through-the-atmosphere",
+  "verifiedSources": [
+    "https://resilience.esa.int/archives/news/esas-scylight-advances-high-speed-laser-communications-through-the-atmosphere",
+    "https://thebestnewsnetwork.com/esa-exchanges-an-image-with-a-satellite-over-a-two-way-laser-link-from-tenerife-at-2-5-gigabits-per-second/",
+    "https://techcrunch.com/2026/03/19/k2-to-launch-its-first-high-powered-satellite-for-space-compute/",
+    "https://www.latimes.com/b2b/industry-lists/top-aerospace-defense-companies/k2-space",
+    "https://www.ses.com/news/press-release/ses-achieves-optical-communications-milestone-for-future-meosphere-network"
+  ],
+  "referenceUrls": [
+    "https://thebestnewsnetwork.com/esa-exchanges-an-image-with-a-satellite-over-a-two-way-laser-link-from-tenerife-at-2-5-gigabits-per-second/",
+    "https://techcrunch.com/2026/03/19/k2-to-launch-its-first-high-powered-satellite-for-space-compute/",
+    "https://www.latimes.com/b2b/industry-lists/top-aerospace-defense-companies/k2-space",
+    "https://www.ses.com/news/press-release/ses-achieves-optical-communications-milestone-for-future-meosphere-network"
+  ]
+}
