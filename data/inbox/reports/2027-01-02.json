@@ -22,14 +22,14 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 19,
+      "admitted": 20,
       "gap": 0,
       "waiting": 6,
       "stalled": 6,
       "visible": 14,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 17,
-      "nextDayDrafts": 12,
+      "nextDayDrafts": 13,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -133,7 +133,9 @@
         "intel-india-vahan-29ca-20270101",
         "intel-sg-corenet-cop4-20270101"
       ],
-      "untested": []
+      "untested": [
+        "intel-cn-distributed-grid-deadlines-20270101"
+      ]
     },
     "checkedAt": "2027-01-02T11:23:38.832Z",
     "eligibleIds": [
@@ -149,6 +151,7 @@
       "classic-yuliang-stonelock-2001",
       "intel-apple-california-age-range-20270101",
       "intel-aws-support-transition-20270101",
+      "intel-cn-distributed-grid-deadlines-20270101",
       "intel-cn-gb47955-assisted-driving-20270101",
       "intel-cn-rail-water-container-20270101",
       "intel-eu-offshore-ets-20270101",
@@ -184,7 +187,7 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 20,
+    "pending": 21,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -193,8 +196,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 66,
-  "totalAdmitted": 52,
+  "uniqueAdmitted": 67,
+  "totalAdmitted": 53,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -212,7 +215,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 19,
+      "admitted": 20,
       "waiting": 2,
       "reference": 10
     },
@@ -406,7 +409,7 @@
     },
     "intel": {
       "today": {
-        "total": 19,
+        "total": 20,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -437,15 +440,15 @@
         "concentrated": [],
         "topSources": [
           [
+            "climate.ec.europa.eu",
+            2
+          ],
+          [
             "canada.ca",
             1
           ],
           [
             "cer.gov.au",
-            1
-          ],
-          [
-            "climate.ec.europa.eu",
             1
           ],
           [
@@ -459,7 +462,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 131,
+        "total": 132,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -848,6 +851,7 @@
     "intel-de-structured-invoice-20270101",
     "intel-eu-ecall-packet-20270101",
     "intel-eu-heat-pump-duct-20270101",
+    "intel-eu-stationary-chillers-20270101",
     "intel-gb48001-mechanical-release-20270101",
     "intel-hanoi-lez-dispatch-20270101",
     "intel-mataian-bridge-north-20261231",
@@ -935,6 +939,7 @@
     "classic-xinghua-winter-silt-20221006",
     "classic-zhaolin-lamp-groove-19630207",
     "intel-cn-gb47834-pv-efficiency-20270101",
+    "intel-eu-stationary-chillers-20270101",
     "intel-hanoi-lez-dispatch-20270101",
     "intel-ny-raise-reporting-20270101",
     "intel-sanmen-6-first-concrete-20270101",
