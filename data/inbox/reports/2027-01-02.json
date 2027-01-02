@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 20,
+      "admitted": 21,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 20,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 6,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -168,8 +168,8 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 5,
-    "needed": 5,
+    "pending": 6,
+    "needed": 4,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -177,8 +177,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 51,
-  "totalAdmitted": 38,
+  "uniqueAdmitted": 52,
+  "totalAdmitted": 39,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -201,7 +201,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 20,
+      "admitted": 21,
       "waiting": 0,
       "reference": 10
     }
@@ -768,6 +768,7 @@
     "classic-sheffield-converter-air-1856",
     "classic-tehachapi-overlap-1876",
     "classic-thomas-point-ice-fender-1875",
+    "classic-zhaolin-lamp-groove-19630207",
     "flash-truth-citation-chain-20270101",
     "intel-au-stc-home-battery-20270101",
     "intel-canada-gsl-led-label-20270101",
@@ -846,6 +847,7 @@
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-zhaolin-lamp-groove-19630207",
     "startup-22robotics-maihama-factory-20270101",
     "startup-circular-app-corrections-20261224",
     "startup-shuny-tech-seaweed-film-20261229",
