@@ -23,18 +23,18 @@
     "priceConflicts": 0,
     "targets": 94,
     "issued": 8,
-    "pending": 30,
+    "pending": 22,
     "restricted": 0,
-    "pages": 64,
-    "readable": 49,
+    "pages": 72,
+    "readable": 55,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 28,
+    "nativeImages": 32,
     "imageChecked": 6,
     "imageHeaders": 6,
     "salesReview": 0,
-    "nativeFeatures": 23,
-    "nativeSpecs": 17,
+    "nativeFeatures": 25,
+    "nativeSpecs": 19,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -428,18 +428,18 @@
         "priceConflicts": 0,
         "targets": 94,
         "issued": 8,
-        "pending": 30,
+        "pending": 22,
         "restricted": 0,
-        "pages": 64,
-        "readable": 49,
+        "pages": 72,
+        "readable": 55,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 28,
+        "nativeImages": 32,
         "imageChecked": 6,
         "imageHeaders": 6,
         "salesReview": 0,
-        "nativeFeatures": 23,
-        "nativeSpecs": 17,
+        "nativeFeatures": 25,
+        "nativeSpecs": 19,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -456,12 +456,12 @@
       },
       "paused": [],
       "editorial": {
-        "admitted": 4,
+        "admitted": 5,
         "visible": 4,
         "waiting": 0,
-        "gap": 6,
+        "gap": 5,
         "balanceGap": {
-          "china": 3,
+          "china": 2,
           "overseas": 3
         }
       }
@@ -6261,7 +6261,8 @@
           "index": false,
           "firstSeen": "2026-12-25",
           "reportDate": "2026-12-25",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-25"
         }
       ],
       "targets": [
@@ -6320,7 +6321,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -7792,14 +7794,15 @@
           "index": false,
           "firstSeen": "2026-12-20",
           "reportDate": "2026-12-20",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-19"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1174/1174653.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-20",
+      "latestReport": "2026-12-19",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -8635,7 +8638,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-16",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-16"
         }
       ],
       "targets": [
@@ -8857,7 +8861,28 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://geoshake.org/geoshake-t1-pro",
+          "articleDate": null,
+          "event": {
+            "type": "厂商预售",
+            "on": null
+          },
+          "prices": [
+            {
+              "value": 299,
+              "currency": "USD",
+              "basis": "海外预售价"
+            },
+            {
+              "value": 499,
+              "currency": "USD",
+              "basis": "海外常规定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -8927,7 +8952,21 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.switch-science.com/products/10975",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "左手"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -10914,6 +10953,19 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/047/428.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器狗不用加装机械臂:一条前腿搞定 10 项双臂操作任务,还能直接部署宇树 Go2 真机 - IT之家",
+        "articleDate": "2026-12-25",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/d136acaa-940d-4f14-b08e-846d94140e42.png"
+      }
+    },
+    {
       "url": "https://news.mydrivers.com/1/1175/1175581.htm",
       "day": "2027-01-02",
       "attempts": 1,
@@ -10924,6 +10976,21 @@
         "specs": [],
         "features": [],
         "image": null
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/046/735.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "可供 400 台机器人一起学做家务!Figure AI 公布“同类规模最大”研究中心 - IT之家",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "5分钟"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/147ba24a-5fa1-41d3-8929-a663a93e92c9.png"
       }
     },
     {
@@ -11051,10 +11118,31 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://prtimes.jp/main/html/rd/p/000000022.000163087.html",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
       "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
       "day": "2027-01-02",
       "attempts": 1,
       "status": "http-500"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1174/1174653.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人真要进厂打工了!北京人形发布天轶3.0:连续工作千小时级--快科技--科技改变未来",
+        "articleDate": "2026-12-19",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": null
+      }
     },
     {
       "url": "https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b",
@@ -11166,6 +11254,28 @@
         ],
         "features": [],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "request-failed"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173752.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "硬核除冰机器人上线!10分钟啃完500米高压线:还能自己飞到下一段--快科技--科技改变未来",
+        "articleDate": "2026-12-16",
+        "specs": [
+          "10分钟",
+          "500米"
+        ],
+        "features": [],
+        "image": null
       }
     },
     {
@@ -11500,6 +11610,89 @@
         ],
         "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/GeoShake-T1-Pro.jpg"
       }
+    },
+    {
+      "url": "https://geoshake.org/geoshake-t1-pro",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "GeoShake T1 Pro: a seismic station for the room you live in",
+        "articleDate": null,
+        "specs": [
+          "24V",
+          "2.4GHz",
+          "5V",
+          "11.1V",
+          "4.5Hz",
+          "28.8V",
+          "16g",
+          "2.5V",
+          "4.93V",
+          "3.3V",
+          "1.25mm",
+          "9V"
+        ],
+        "features": [
+          "温湿度测量",
+          "无线连接"
+        ],
+        "image": "https://geoshake.org/assets/t1-pro/og.jpg",
+        "model": "GeoShake T1 Pro",
+        "reportedPrices": [
+          {
+            "value": 299,
+            "currency": "USD",
+            "basis": "海外预售价"
+          },
+          {
+            "value": 499,
+            "currency": "USD",
+            "basis": "海外常规定价"
+          }
+        ],
+        "eventHint": {
+          "type": "厂商预售",
+          "on": null
+        }
+      }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10975",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(左手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/e7bc6b9c-71ae-4139-aca5-69b62772d019_1024x1024.jpg?v=1776758720",
+        "model": "Amazing Hand - オープンソースロボットハンド(左手)",
+        "sku": "10975",
+        "supplierSku": "SEEED-100062181",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "左手"
+          }
+        ]
+      }
     }
   ],
   "worklist": [
@@ -11516,22 +11709,22 @@
     },
     {
       "hour": 13,
-      "family": "骑行与户外装备",
-      "title": "Edge Explore 3 Plus",
-      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
-      "listedCNY": 3990,
-      "stock": true,
-      "checkedAt": "2027-01-02T05:00:05.301Z",
-      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
-    },
-    {
-      "hour": 14,
       "family": "智能收音",
       "title": "DJI Mic Mini 2（两发一收，含充电盒）",
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
       "checkedAt": "2027-01-02T02:16:55.600Z",
+      "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
+    },
+    {
+      "hour": 14,
+      "family": "骑行与户外装备",
+      "title": "Edge Explore 3 Plus",
+      "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
+      "listedCNY": 3990,
+      "stock": true,
+      "checkedAt": "2027-01-02T05:00:05.301Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -11895,7 +12088,7 @@
       "family": "机器人",
       "title": "机器人真要进厂打工了！北京人形发布天轶3.0：连续工作千小时级",
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
-      "reportDate": "2026-12-20",
+      "reportDate": "2026-12-19",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
