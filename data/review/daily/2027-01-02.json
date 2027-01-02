@@ -70,15 +70,52 @@
         "classics": 380
       },
       "liveFp": "a8da2e5a11c5d164"
+    },
+    {
+      "at": "2027-01-02T09:00:01.513+08:00",
+      "slot": "BJ-09",
+      "runId": "53225414716",
+      "attempt": "1",
+      "upstreamId": 53225088507,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 52 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": {
+        "cards": 4,
+        "articles": 28,
+        "classics": 20
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-s3-touch-amoled-143-30106-cn",
+          "arduino-uno-r3-a000066-eu",
+          "arduino-due-a000062-eu",
+          "arduino-portenta-h7-abx00042-eu"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 457,
+        "articles": 696,
+        "classics": 380
+      },
+      "liveFp": "a8da2e5a11c5d164"
     }
   ],
   "main": {
     "counts": {
-      "cards": 480,
-      "articles": 719,
+      "cards": 481,
+      "articles": 724,
       "classics": 400
     },
-    "fp": "b3d5f94751c2802e"
+    "fp": "9cb47d291dae50b7"
   },
-  "mainSha": "642e16169d99a6315d5e7433968f11d48f3c5e0e"
+  "mainSha": "f80e190d5888b2cdcb72d0d3f0c8cc232e979574"
 }
