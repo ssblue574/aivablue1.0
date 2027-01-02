@@ -1,0 +1,25 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-pl-ksef-batch-payments-20270101",
+  "occurredAt": "2027-01-01",
+  "source": "波兰财政部国家电子发票系统",
+  "sourceUrl": "https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/numer-ksef-i-zbiorczy-identyfikator/",
+  "verifiedSources": [
+    "https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/numer-ksef-i-zbiorczy-identyfikator/",
+    "https://www.gov.pl/web/finanse/ostatni-etap-wdrozenia-ksef-zmiany-od-1-stycznia-2027-r",
+    "https://luna.tychy.pl/luna-pl/ksef-od-1-stycznia-2027-r-jak-przygotowac-mala-firme/",
+    "https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20/?query=token",
+    "https://kto-zaplacil.pl/pl/artykuly/koniec-limitu-10000-zl-w-ksef"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Skyline_of_Warsaw.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Warsaw.jpg",
+  "imageCredit": "Xtumech / Wikimedia Commons，波兰华沙城市资料照。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "title": "波兰电子发票系统进入付款环节，同一卖家的多张发票可合并标识",
+  "lead": "从1月1日起，波兰部分企业转账需要附上国家电子发票系统分配的编号。对在波兰运营的中国企业，跨年未付款的发票也值得逐笔检查。",
+  "content": "一家波兰公司去年12月收到供应商开出的结构化电子发票，今年1月才安排付款，财务人员还能照旧只填卖方的发票流水号吗？波兰财政部对新规则的解释把适用时间落在付款日。若买卖双方均为活跃增值税纳税人，这笔交易使用能填写转账附言的银行转账等方式结算，并且发票属于规定范围，买方在新年付款时就需要带上国家电子发票系统KSeF的编号或汇总标识。\n\n这个编号从哪里来，决定了企业要改动哪一段软件。卖方制作发票时，会按自己的编号规则在票据字段P_2中写入流水号。文件发送到KSeF并被系统接收以后，平台才会自动分配唯一编号，通过官方接收凭证返回。前一个号码已经存在时，后一个号码可能还没生成。财务系统如果只在制单时抓取一次数据，就有可能把供应商的内部编号带到银行付款页面。\n\n批量付款还有一道对应关系。同一卖家出具的至少两张结构化发票可以用一个汇总标识关联起来。连接KSeF接口的商业财务软件可以生成这个标识。系统支持两个方向的查询，既能从汇总标识查出包含哪些发票，也能从一张发票的系统编号反查它被纳入了哪些汇总标识。对于同时向多个零件商采购的工厂，按收款供应商分组是建立这层对应关系的第一步。\n\n同一天结束的还有小额开票过渡安排。此前每月符合条件的开票销售额含税不超过一万兹罗提的经营者，可以暂缓通过平台开具相应发票。随着这一安排到期，采购方也可能从过去用其他方式开票的小供应商那里收到系统发票。实际能减少多少人工对账工作，取决于企业能否把官方接收凭证、付款记录和采购订单匹配起来。汇总标识本身只能说明关联了哪些发票，无法证明款项已经到账。",
+  "insight": "在波兰有子公司的团队可以用两笔业务验收财务软件，一笔是去年开票今年付款，另一笔是同一卖家多票合付。前者能暴露系统是否误用开票日判断规则，后者能检验银行回单导入后能否逐张核销。"
+}

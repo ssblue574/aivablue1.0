@@ -1,0 +1,36 @@
+{
+  "id": "startup-ceres-photonic-inference-20261208",
+  "vendor": "Ceres（原OptiCore）",
+  "occurredAt": "2026-12-08",
+  "occurredAtBasis": "公司于12月8日公开新品牌及6500万美元融资，EE Times采访创始人核实研发进度。",
+  "founded": "2024年（据投资方红杉资本，行业媒体Optics.org记为2023年）",
+  "location": "美国加利福尼亚州伯克利",
+  "customerType": "面向运行人工智能推理服务的数据中心和算力基础设施供应商",
+  "stage": "已完成新一轮融资，测试芯片向机架级产品开发过渡",
+  "source": "Ceres（PR Newswire）",
+  "title": "光计算初创公司Ceres融资6500万美元，推进数据中心推理芯片开发",
+  "lead": "美国伯克利芯片公司OptiCore以Ceres的新名称亮相。团队已在测试芯片上做出256行、256列的光计算阵列，下一步要把它做成能装进数据中心机架的推理设备。",
+  "content": "12月8日，Ceres宣布获得6500万美元融资，由Maverick Silicon领投，红杉资本、美光科技和J&M Copper Beech等机构参投。公司计划扩充工程团队，继续开发面向人工智能推理任务的硅光芯片，并推进商业化。参与投资的美光是一家存储芯片厂商，双方没有在本次公告中披露采购安排。\n\n大模型生成回答时，需要反复把输入数据与模型权重做矩阵乘法。Ceres选择用光来完成其中一部分计算。按联合创始人兼首席执行官Zaijun Chen向美国电子工程媒体EE Times介绍的做法，芯片把数据和权重分别写入两束激光，通过光的干涉完成乘法，再由光电探测器把结果转成电信号并累加。\n\n这套设计的难点在于，一块面积有限的芯片能同时容纳多少条计算通道。如果每增加一条通道都需要添置一组体积较大的光学器件，阵列很快就会占满芯片。Ceres让少量负责把数据写入光信号的调制器服务于一整片探测器阵列，并让后续输入反复使用这套硬件。手机相机中密布的感光像素，也使用了光电探测器。\n\n团队先前展示的测试芯片包含256乘256的阵列。按创始人披露的测试条件，每秒输入200亿次采样时，阵列每秒约能完成一千万亿次运算。这个数字描述的是计算阵列的吞吐量。把它装进机架后，还要让存储器持续送入数据，读出计算结果，再交给模型的其他环节处理。公司尚未在本轮公告中公布客户机房实测结果。",
+  "insight": "采购推理设备时，可以让供应商用同一模型、相同输出质量和响应时间，比较整机每生成一千个词元消耗多少电。这样才能看出光学阵列省下的电量有多少被数据搬运和信号转换抵消。",
+  "gap": "创立年份按投资方档案列示并保留异说。未披露付费客户和量产出货量。",
+  "imageSourceUrl": "https://mmx.prnewswire.com/media/MS2049587/CERES-Photonic-Chip.jpg?id=OA3119484",
+  "imageCredit": "Ceres／PR Newswire，Ceres光子人工智能推理加速芯片官方配图",
+  "channel": "startup",
+  "kind": "startup",
+  "line": "资讯",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "imageLicenseUrl": "https://prnmedia.prnewswire.com/prnj-faq/",
+  "sourceUrl": "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html",
+  "verifiedSources": [
+    "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html",
+    "https://www.eetimes.com/opticore-rebrands-as-ceres-raises-65m-for-photonic-compute-chips/",
+    "https://sequoiacap.com/companies/ceres",
+    "https://optics.org/news/opticore-revamps-as-ceres-with-65m-to-develop-photonic-compute-chips"
+  ],
+  "referenceUrls": [
+    "https://www.eetimes.com/opticore-rebrands-as-ceres-raises-65m-for-photonic-compute-chips/",
+    "https://sequoiacap.com/companies/ceres",
+    "https://optics.org/news/opticore-revamps-as-ceres-with-65m-to-develop-photonic-compute-chips"
+  ]
+}

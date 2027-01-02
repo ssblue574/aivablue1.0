@@ -1,0 +1,23 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-sg-corenet-cop4-20270101",
+  "occurredAt": "2027-01-01",
+  "source": "新加坡 CORENET X 官方平台",
+  "sourceUrl": "https://info.corenet.gov.sg/regulatory-process/corenet-x-code-of-practice",
+  "verifiedSources": [
+    "https://info.corenet.gov.sg/regulatory-process/corenet-x-code-of-practice",
+    "https://www.amanengineering.com.sg/ifc-submission-standards/",
+    "https://www.constructionplacements.com/corenet-x-software-singapore/"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/NSC_Construction_site_at_Bugis.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:NSC_Construction_site_at_Bugis.jpg",
+  "imageCredit": "zhenkang / Wikimedia Commons，新加坡武吉士南北交通廊道工地资料照，未指称该项目采用新版报审。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "title": "新加坡工程报审切换第四版规范，已过设计审查的项目也要看下次提交时间",
+  "lead": "从1月1日起，新加坡 CORENET X 平台上新提交的阶段审批和变更申请执行第四版操作规范。此前已提交、仍在同一阶段审查的项目可以沿用原版本补件。",
+  "content": "两支设计团队去年都把建筑模型交给了新加坡主管部门。今年元旦以后，一支按审查意见修改原来的设计申报，另一支已经拿到设计批准，准备第一次送交施工阶段资料。按新加坡工程报审平台 CORENET X 公布的过渡安排，前者可以继续用原版规范，后者要按第四版准备新一轮申报。两支团队即便使用同一款建模软件，交付要求也会不同。\n\n这次切换在2027年1月1日生效。CORENET X 把多个监管部门所需的工程资料放在若干关键阶段协调审查。第四版操作规范覆盖新发起的阶段申报，既包括首次提交设计方案，也包括已有项目进入下一阶段。有些项目已经送审，正在根据主管部门的书面指示补交材料，原版规范可以一直用到该阶段获批。\n\n对于年初准备调整方案的团队，还有另一条分界。变更申报从元旦起同样采用第四版。以前获批的模型如果受到变更影响，或者主管部门要求调阅更新，就要处理相应部分。没有受影响的已批模型通常可以保留。跨阶段申报也要核对下一阶段实际要求哪些模型，不能只看文件创建日期就决定把整个项目重做一遍。\n\n具体到需要交付 IFC+SG 数据的项目，模型在屏幕上看起来完整，并不能说明报审信息齐全。新加坡工程咨询机构 Aman Engineering 列举了门、墙和空间等构件的属性集。以一扇门为例，标准 IFC 属性和新加坡本地属性分开组织。如果设计人员把参数只留在原软件里，导出后可能仍能看到门的位置和形状，审查需要的字段却没有随之传递。\n\n中国设计院和承包商参与这类项目，可以请当地报审负责人先确认下一次提交属于哪种情形，再让各专业各选一组典型构件，导出后重新打开交换文件，逐项核对属性名称、取值和坐标。这样能在整栋建筑合模前发现映射问题。此次公布的是申报要求和过渡办法，实际能缩短多少审查时间，还要看后续项目的退补记录。",
+  "insight": "工程团队最容易低估的工作，是同一项目可能同时维护两套交付要求。把审批阶段、提交类型和导出配置一起写进交付清单，比统一替换全公司的模型模板更稳妥，也能避免在处理旧版补件时误改已获批的内容。"
+}
