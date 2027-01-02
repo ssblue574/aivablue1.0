@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 16,
+      "admitted": 17,
       "gap": 0,
       "waiting": 6,
       "stalled": 6,
       "visible": 14,
-      "pendingRelease": 2,
+      "pendingRelease": 3,
       "openTopics": 17,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -171,7 +171,7 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 10,
+    "pending": 11,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -180,8 +180,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 56,
-  "totalAdmitted": 43,
+  "uniqueAdmitted": 57,
+  "totalAdmitted": 44,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -199,7 +199,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 16,
+      "admitted": 17,
       "waiting": 2,
       "reference": 10
     },
@@ -393,12 +393,12 @@
     },
     "intel": {
       "today": {
-        "total": 16,
+        "total": 17,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 2,
+          "CN": 3,
           "AU": 1,
           "CA": 1,
           "DE": 1,
@@ -409,7 +409,7 @@
           "SE": 1
         },
         "exposed": {
-          "CN": 2,
+          "CN": 3,
           "AU": 1,
           "CA": 1,
           "DE": 1,
@@ -444,12 +444,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 128,
+        "total": 129,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 25,
+          "CN": 26,
           "AU": 2,
           "CA": 1,
           "DE": 1,
@@ -468,7 +468,7 @@
           "NL": 1
         },
         "exposed": {
-          "CN": 25,
+          "CN": 26,
           "AU": 2,
           "CA": 1,
           "DE": 1,
@@ -486,7 +486,9 @@
           "PL": 1,
           "NL": 1
         },
-        "concentrated": [],
+        "concentrated": [
+          "CN"
+        ],
         "topSources": [
           [
             "pib.gov.in",
@@ -786,6 +788,7 @@
     "intel-ny-raise-reporting-20270101",
     "intel-php82-upstream-20261231",
     "intel-plaud-cloud-files-20261231",
+    "intel-sanmen-6-first-concrete-20270101",
     "intel-sg-erp2-obu-20270101",
     "intel-uk-eu-ev-cell-origin-20270101",
     "intel-vanki-wind-sixth-20261231",
@@ -859,6 +862,7 @@
     "classic-zhaolin-lamp-groove-19630207",
     "intel-cn-gb47834-pv-efficiency-20270101",
     "intel-ny-raise-reporting-20270101",
+    "intel-sanmen-6-first-concrete-20270101",
     "startup-22robotics-maihama-factory-20270101",
     "startup-circular-app-corrections-20261224",
     "startup-shuny-tech-seaweed-film-20261229",
