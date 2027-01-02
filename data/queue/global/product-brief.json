@@ -8,10 +8,11 @@
     "firstSeen": 5,
     "reportToday": 0,
     "catalogueToday": 0,
-    "samePage": 2,
-    "withFields": 2,
-    "namedSpecPages": 6,
-    "withNamedFields": 2,
+    "samePage": 3,
+    "withFields": 3,
+    "withoutImageLead": 0,
+    "namedSpecPages": 7,
+    "withNamedFields": 3,
     "verify": 3,
     "other": 5,
     "undated": 4,
@@ -22,18 +23,18 @@
     "priceConflicts": 0,
     "targets": 93,
     "issued": 8,
-    "pending": 53,
+    "pending": 45,
     "restricted": 0,
-    "pages": 40,
-    "readable": 32,
-    "nativePrice": 6,
+    "pages": 48,
+    "readable": 38,
+    "nativePrice": 7,
     "nativeCNY": 1,
-    "nativeImages": 18,
-    "imageChecked": 3,
-    "imageHeaders": 3,
+    "nativeImages": 22,
+    "imageChecked": 4,
+    "imageHeaders": 4,
     "salesReview": 0,
-    "nativeFeatures": 17,
-    "nativeSpecs": 9,
+    "nativeFeatures": 18,
+    "nativeSpecs": 11,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 69
@@ -412,10 +413,11 @@
         "firstSeen": 5,
         "reportToday": 0,
         "catalogueToday": 0,
-        "samePage": 2,
-        "withFields": 2,
-        "namedSpecPages": 6,
-        "withNamedFields": 2,
+        "samePage": 3,
+        "withFields": 3,
+        "withoutImageLead": 0,
+        "namedSpecPages": 7,
+        "withNamedFields": 3,
         "verify": 3,
         "other": 5,
         "undated": 4,
@@ -426,18 +428,18 @@
         "priceConflicts": 0,
         "targets": 93,
         "issued": 8,
-        "pending": 53,
+        "pending": 45,
         "restricted": 0,
-        "pages": 40,
-        "readable": 32,
-        "nativePrice": 6,
+        "pages": 48,
+        "readable": 38,
+        "nativePrice": 7,
         "nativeCNY": 1,
-        "nativeImages": 18,
-        "imageChecked": 3,
-        "imageHeaders": 3,
+        "nativeImages": 22,
+        "imageChecked": 4,
+        "imageHeaders": 4,
         "salesReview": 0,
-        "nativeFeatures": 17,
-        "nativeSpecs": 9,
+        "nativeFeatures": 18,
+        "nativeSpecs": 11,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 69
@@ -5656,7 +5658,8 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
@@ -5714,7 +5717,8 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
@@ -5743,14 +5747,15 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-27"
         }
       ],
       "targets": [
         "https://news.mydrivers.com/1/1176/1176366.htm"
       ],
       "indexOnly": false,
-      "latestReport": "2026-12-28",
+      "latestReport": "2026-12-27",
       "headlineCNY": [],
       "eventHints": [
         "announcement"
@@ -5801,7 +5806,8 @@
           "index": false,
           "firstSeen": "2026-12-28",
           "reportDate": "2026-12-28",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-28"
         }
       ],
       "targets": [
@@ -8361,7 +8367,8 @@
           "index": false,
           "firstSeen": "2026-12-17",
           "reportDate": "2026-12-17",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-17"
         },
         {
           "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
@@ -8581,7 +8588,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+          "articleDate": "2026-12-12",
+          "event": {
+            "type": "厂商记录该版本发布",
+            "on": "2026-12-04"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -10631,10 +10648,62 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/048/332.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "新版家用清洁机器人性能测试国家标准发布:不光看“能不能扫”,还要看“扫得准不准、覆盖全不全” - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/fbfc2090-9079-48b2-9e99-cf43a7df8f4d.jpg"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000014.000139291.html",
       "day": "2027-01-02",
       "attempts": 1,
       "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176456.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "家用清洁机器人新版国标发布!清扫、导航、能耗测试全面升级--快科技--科技改变未来",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1176/1176366.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "机器人也要出道了!智元首发超拟人NORA:号称全球首个具身偶像--快科技--科技改变未来",
+        "articleDate": "2026-12-27",
+        "specs": [],
+        "features": [],
+        "image": null
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/048/713.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "曾承诺“买断无订阅”:Rabbit R1 取消所有免费 AI 功能,年费超硬件原价 - IT之家",
+        "articleDate": "2026-12-28",
+        "specs": [],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/e911d357-67c5-44cd-8f44-9bb2093058b9.png?x-bce-process=image/format,f_auto"
+      }
     },
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000014.000127494.html",
@@ -10716,6 +10785,18 @@
         ],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
       }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000006.000075627.html",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "unexpected-page"
     },
     {
       "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
@@ -10808,6 +10889,123 @@
         "mime": "image/webp",
         "bytes": 40520
       }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/16/ugreen-25000mah-165w-pb730-power-bank-launched-specs-price/",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Ugreen launches 25,000mAh 165W power bank with dual built-in USB-C cables and smart TFT display - Gizmochina",
+        "articleDate": "2026-12-17",
+        "specs": [
+          "000mAh",
+          "165W",
+          "200W",
+          "25000mAh",
+          "140W",
+          "100W",
+          "65W",
+          "34cm",
+          "14.5cm",
+          "22.5W",
+          "90W",
+          "2.2hours"
+        ],
+        "features": [],
+        "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/ugreen-launches-25-000mah-165w-power-bank-with-dual-built-in-usb-c-cables-and.jpg"
+      }
+    },
+    {
+      "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "listing": {
+        "kind": "brand",
+        "url": "https://shop.m5stack.com/products/atoms3r-ai-chatbot-kit-8mb-psram-v1b",
+        "sourceUrl": "https://shop.m5stack.com/collections/all-products.atom",
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "currency": "USD",
+        "value": 21,
+        "image": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274.webp?v=1797069129",
+        "observedOn": "2027-01-02"
+      },
+      "status": "ok",
+      "native": {
+        "model": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B",
+        "sku": "K147-V1B",
+        "market": "M5Stack 国际商城",
+        "articleDate": null,
+        "documentUrl": "https://docs.m5stack.com/en/products/sku/K147-V1B",
+        "eventHint": {
+          "type": "厂商记录该版本发布",
+          "on": "2026-12-04"
+        },
+        "availability": "in-stock",
+        "price": {
+          "value": 21,
+          "currency": "USD",
+          "basis": "M5Stack 国际商城目录与在售货号一致",
+          "observedOn": "2027-01-02"
+        },
+        "title": "AtomS3R AI Chatbot Kit (8MB PSRAM) V1B | M5Stack-Store",
+        "features": [
+          "语音识别",
+          "唤醒词",
+          "无线连接"
+        ],
+        "specs": [
+          "240MHz",
+          "8MB",
+          "2.4GHz",
+          "1W",
+          "24.0x24.0x12.9mm",
+          "24.0x24.0x14.1mm",
+          "6.6g",
+          "6.4g"
+        ],
+        "specPairs": [
+          {
+            "label": "SoC",
+            "value": "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+          },
+          {
+            "label": "Flash",
+            "value": "8MB"
+          },
+          {
+            "label": "PSRAM",
+            "value": "8MB"
+          },
+          {
+            "label": "Color IPS Resolution",
+            "value": "128 x 128"
+          },
+          {
+            "label": "Wi-Fi",
+            "value": "2.4 GHz Wi-Fi"
+          },
+          {
+            "label": "Speaker",
+            "value": "2014 cavity speaker: 1W @ 8Ω"
+          },
+          {
+            "label": "Product Size",
+            "value": "AtomS3R: 24.0 x 24.0 x 12.9mm Atomic Voice Base: 24.0 x 24.0 x 14.1mm"
+          },
+          {
+            "label": "Product Weight",
+            "value": "AtomS3R: 6.6g Atomic Voice Base: 6.4g"
+          }
+        ],
+        "image": "https://shop.m5stack.com/cdn/shop/files/1_a29bcd71-3b3f-4634-a541-12e6e4c91274_1200x.webp?v=1797069129"
+      },
+      "imageCheck": {
+        "status": "headers-ok",
+        "mime": "image/webp",
+        "bytes": 38736
+      }
     }
   ],
   "worklist": [
@@ -10844,16 +11042,6 @@
     },
     {
       "hour": 15,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 16,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -10863,13 +11051,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 17,
+      "hour": 16,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-AI-Kit.htm",
       "listedCNY": 5262.1,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 17,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -10944,22 +11142,22 @@
     },
     {
       "hour": 2,
-      "family": "智能感知",
-      "title": "OAK-D-Lite",
-      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
-      "listedCNY": 2290,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 3,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 3,
+      "family": "智能感知",
+      "title": "OAK-D-Lite",
+      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+      "listedCNY": 2290,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -11235,7 +11433,7 @@
       "family": "机器人",
       "title": "机器人也要出道了！智元首发超拟人NORA：号称全球首个具身偶像",
       "url": "https://news.mydrivers.com/1/1176/1176366.htm",
-      "reportDate": "2026-12-28",
+      "reportDate": "2026-12-27",
       "firstCheck": "核对厂商原文与大陆同款在售货号、独立图权"
     },
     {
