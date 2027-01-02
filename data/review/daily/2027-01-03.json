@@ -31,6 +31,27 @@
         "classics": 408
       },
       "liveFp": "d1e577c636a620bc"
+    },
+    {
+      "at": "2027-01-03T02:52:42.040+08:00",
+      "slot": "BJ-21",
+      "runId": "53342202556",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 0,
+        "limit": 2,
+        "left": 2
+      },
+      "pending": null,
+      "products": null,
+      "live": null,
+      "liveFp": null,
+      "error": "fetch failed"
     }
   ],
   "main": {
@@ -41,5 +62,5 @@
     },
     "fp": "0be96d13b5b26fb0"
   },
-  "mainSha": "a5a387bffa61ed60ba96a68301858ebab1810f89"
+  "mainSha": "0cbf301ca4cc273f5dd7d921561edaf39a5bf053"
 }
