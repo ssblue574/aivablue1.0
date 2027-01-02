@@ -39,13 +39,13 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 10,
+      "admitted": 12,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 7,
-      "pendingRelease": 3,
-      "openTopics": 41,
+      "pendingRelease": 5,
+      "openTopics": 39,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 0,
@@ -169,8 +169,8 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 3,
-    "needed": 7,
+    "pending": 5,
+    "needed": 5,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -178,7 +178,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 49,
+  "uniqueAdmitted": 51,
   "totalAdmitted": 38,
   "lines": {
     "科技": {
@@ -556,24 +556,26 @@
     },
     "startup": {
       "today": {
-        "total": 10,
+        "total": 12,
         "subjects": {
+          "JP": 3,
+          "FR": 1,
           "SG": 1,
           "KR": 2,
           "US": 3,
-          "JP": 2,
           "CN": 1,
           "NZ": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "JP": 3,
+          "JP": 4,
           "KR": 1
         },
         "exposed": {
+          "JP": 4,
+          "FR": 1,
           "SG": 1,
-          "JP": 3,
           "KR": 2,
           "US": 3,
           "CN": 1,
@@ -589,6 +591,10 @@
             3
           ],
           [
+            "prtimes.jp",
+            2
+          ],
+          [
             "aillis.jp",
             1
           ],
@@ -599,27 +605,23 @@
           [
             "bak.co.jp",
             1
-          ],
-          [
-            "businesswire.com",
-            1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 67,
+        "total": 69,
         "subjects": {
+          "JP": 11,
+          "FR": 2,
           "SG": 3,
           "KR": 6,
           "US": 14,
-          "JP": 10,
           "CN": 11,
           "NZ": 2,
           "DE": 3,
           "IT": 1,
           "CA": 1,
           "SE": 4,
-          "FR": 1,
           "IL": 2,
           "TW": 1,
           "AE": 1,
@@ -632,15 +634,16 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
-          "JP": 7,
+          "JP": 8,
           "KR": 2,
           "SE": 2,
           "DE": 1,
           "CN": 1
         },
         "exposed": {
+          "JP": 12,
+          "FR": 2,
           "SG": 3,
-          "JP": 11,
           "KR": 6,
           "US": 14,
           "CN": 11,
@@ -649,7 +652,6 @@
           "IT": 1,
           "CA": 1,
           "SE": 4,
-          "FR": 1,
           "IL": 2,
           "TW": 1,
           "AE": 1,
@@ -676,11 +678,11 @@
             2
           ],
           [
-            "advance-composite.co.jp",
-            1
+            "prtimes.jp",
+            2
           ],
           [
-            "agilityrobotics.com",
+            "advance-composite.co.jp",
             1
           ]
         ]
@@ -707,19 +709,29 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 10,
+    "admitted": 12,
     "target": 10
   },
-  "candidateIdsToday": 88,
+  "candidateIdsToday": 89,
   "selectedIds": 58,
-  "assignedDistinct": 58,
+  "assignedDistinct": 59,
   "batches": [
+    {
+      "version": "b74cdb92dc033d1eca45785cb6ebd45881ed03695e76748e7459bf98e5389c5b",
+      "planned": 58,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 2,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "current",
       "planned": 58,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 0,
+      "admitted": 2,
       "waiting": 0,
       "held": 0,
       "live": 0
@@ -770,9 +782,11 @@
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
     "intel-wuhu-rail-headway-20270101",
+    "startup-22robotics-maihama-factory-20270101",
     "startup-aillis-murata-nodoca-20261204",
     "startup-aquafortus-abx-permian-20261214",
     "startup-bak-cobak-requirements-20261208",
+    "startup-circular-app-corrections-20261224",
     "startup-hyperaccel-thailand-bertha500-20261228",
     "startup-hyperhands-f1-dubai-20261209",
     "startup-shuny-tech-seaweed-film-20261229",
@@ -831,6 +845,8 @@
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
   ],
   "awaitingReleaseIds": [
+    "startup-22robotics-maihama-factory-20270101",
+    "startup-circular-app-corrections-20261224",
     "startup-shuny-tech-seaweed-film-20261229",
     "startup-vdyne-trinova-trivita-20261201",
     "startup-zelostech-trc-robovan-20261130"
