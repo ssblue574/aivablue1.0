@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "mailboxCommit": "50bd7164b09af430b2129838d6658fcb6625c9d3",
+  "mailboxCommit": "6d19d889e0ff5329c23694a31c5031eddd4482fd",
   "mailboxFiles": 4,
   "processed": 4,
   "deferred": 0,
@@ -9,7 +9,7 @@
     {
       "file": "rss-handoff/2027-01-01/22robotics-launch-20270101.json",
       "blob": "6d88fe5ddcab75c0bcc0cd7f87340b4542a07c85",
-      "mailboxCommit": "50bd7164b09af430b2129838d6658fcb6625c9d3",
+      "mailboxCommit": "6d19d889e0ff5329c23694a31c5031eddd4482fd",
       "status": "already-imported",
       "packetSha256": "cd631de9a78cd1dbbecc6cd2823995ce9dfcc3c02f138547e8877a7b2611b78d",
       "eventKey": "22robotics-launch-20270101",
@@ -17,12 +17,13 @@
       "candidateId": "startup-22robotics-maihama-factory-20270101",
       "origin": "rss-handoff",
       "reason": "deduplication: existing event/source/title; not a new import",
-      "planStatus": "selected"
+      "planStatus": "not-selected",
+      "planReason": "主来源已在库或已交稿"
     },
     {
       "file": "rss-handoff/2027-01-01/circular-app-corrections-20261224.json",
       "blob": "0c352baedd2461bacebe9f67e4efc47297f190e0",
-      "mailboxCommit": "50bd7164b09af430b2129838d6658fcb6625c9d3",
+      "mailboxCommit": "6d19d889e0ff5329c23694a31c5031eddd4482fd",
       "status": "already-imported",
       "packetSha256": "6f48ced571f7a3985644d36b8c60259b985be34950ddc17917a8b9c50d527ab8",
       "eventKey": "circular-app-corrections-20261224",
@@ -30,12 +31,13 @@
       "candidateId": "startup-circular-app-corrections-20261224",
       "origin": "rss-handoff",
       "reason": "deduplication: existing event/source/title; not a new import",
-      "planStatus": "selected"
+      "planStatus": "not-selected",
+      "planReason": "主来源已在库或已交稿"
     },
     {
       "file": "rss-handoff/2027-01-01/ksb-ai-omatic-full-ownership-20261221.json",
       "blob": "a28f06f797bd363caf4db620811bb4fa48fa0968",
-      "mailboxCommit": "50bd7164b09af430b2129838d6658fcb6625c9d3",
+      "mailboxCommit": "6d19d889e0ff5329c23694a31c5031eddd4482fd",
       "status": "existing-candidate-or-draft",
       "packetSha256": "70eab60f0ef41fff972a1a958a9031cf83c66a60ea463a1d25dea9cb64ead8ce",
       "eventKey": "ksb-ai-omatic-full-ownership-20261221",
@@ -49,7 +51,7 @@
     {
       "file": "rss-handoff/2027-01-01/ladybird-windows-alpha-20261230.json",
       "blob": "a0c88583b22f800972aa84443c706a9976745e99",
-      "mailboxCommit": "50bd7164b09af430b2129838d6658fcb6625c9d3",
+      "mailboxCommit": "6d19d889e0ff5329c23694a31c5031eddd4482fd",
       "status": "existing-candidate-or-draft",
       "packetSha256": "492e02ea0df50a62f2a62317067fd425183c8767310d25e1241c81455870909a",
       "eventKey": "ladybird-windows-alpha-20261230",
@@ -61,5 +63,5 @@
       "planReason": "主来源已在库或已交稿"
     }
   ],
-  "planGeneratedAt": "2027-01-02T10:17:55.497+08:00"
+  "planGeneratedAt": "2027-01-02T18:43:41.257+08:00"
 }
