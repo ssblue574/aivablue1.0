@@ -1,0 +1,23 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-sg-nric-identity-20270101",
+  "occurredAt": "2027-01-01",
+  "source": "新加坡数码发展及新闻部",
+  "sourceUrl": "https://www.mddi.gov.sg/newsroom/responsible-use-of-nric-numbers-across-public-and-private-sectors/",
+  "verifiedSources": [
+    "https://www.mddi.gov.sg/newsroom/responsible-use-of-nric-numbers-across-public-and-private-sectors/",
+    "https://www.channelnewsasia.com/singapore/nric-number-authentication-private-organisations-phased-out-pdpc-what-you-need-know-5903026",
+    "https://www.straitstimes.com/singapore/private-organisations-still-using-nric-numbers-for-authentication-may-face-sanctions-from-2027"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Skyline_of_Singapore_Central_Business_District_20250903.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Singapore_Central_Business_District_20250903.jpg",
+  "imageCredit": "DvTor8303 / Wikimedia Commons，CC0 1.0。新加坡中央商务区资料照。",
+  "title": "新加坡加强身份认证执法，证件号码不能再当默认密码",
+  "lead": "新加坡给私营机构的整改期已结束。即使把证件号码截短，再拼上生日，用它解锁电子账单也在执法范围内。",
+  "content": "一份发到邮箱的电子账单，打开时要求输入身份证号码后几位和出生日期。收件人确实多做了一步，但这一步能证明打开文件的人就是账户持有人吗？新加坡个人资料保护委员会从2027年1月1日起加强对私营机构滥用国民登记身份证号码（NRIC）进行身份认证的执法。当地数码发展及新闻部在去年2月公布了时间表，留给企业的过渡期到2026年12月31日结束。\n\n这项调整同时涉及登录账户和打开数字文件两个场景。按照新加坡官方列出的例子，无论使用完整号码还是截取部分字符，机构都应停用这类默认密码。即便再加上姓名、出生日期等容易取得的个人资料，组合后的字符串依然属于整改范围。公众发现机构沿用这些做法，可以通过政府指定的渠道举报。\n\n理解这条界线，可以把客服处理查询的过程拆成两步。第一步要从同名客户中找到对应的记录，第二步才是确认来电者有权查看记录。一个编号即便能准确完成第一步，也无法单凭这一点承担第二步。机构是否可以收集和使用编号来查找资料，还要另外判断具体用途及适用规则。这次执法安排没有给企业收集完整号码的一般许可。\n\n新加坡公共部门还有一项容易混淆的调整。政府机构已停止用这类号码做身份认证，同时正逐步减少用局部号码区分个人。后者要解决的是不同的人可能拥有相同的号码片段，工作人员据此查找资料会认错人。把片段补全有助于区分记录，却无法让一个可能被多人知晓的编号变成秘密。\n\n对服务新加坡客户的中国软件团队，值得单独检查的是每月自动出账的后台任务。即使登录页面已经换用新的验证方式，生成附件的程序仍可能独立套用旧密码模板。可以抽取一份切换后新生成的测试账单，核对从投递到解锁的完整流程。现有公告给出了执法起点，尚不能据此判断多少企业已完成改造，或误读账单的事件减少了多少。",
+  "insight": "验收时应把账户登录和文件解锁分开测试。附件能脱离账户页面独立打开，登录端新增的验证步骤就未必能保护已经发出的副本。"
+}

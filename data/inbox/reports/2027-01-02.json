@@ -29,7 +29,7 @@
       "visible": 14,
       "pendingRelease": 5,
       "openTopics": 17,
-      "nextDayDrafts": 14,
+      "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
@@ -50,8 +50,8 @@
       "reserveGap": 4,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 2,
-      "verifiedReserveGap": 8
+      "rehearsed": 6,
+      "verifiedReserveGap": 4
     },
     "flash": {
       "label": "发布快讯",
@@ -111,32 +111,31 @@
         "intel-apple-california-age-range-20270101",
         "intel-aws-support-transition-20270101",
         "intel-cn-gb47955-assisted-driving-20270101",
+        "intel-cn-rail-water-container-20270101",
         "intel-eu-offshore-ets-20270101",
         "intel-fr-zone-thermostat-20270101",
         "intel-google-custom-search-json-20270101",
         "intel-nl-solar-netting-20270101",
         "intel-nsw-eid-sheep-20270101",
         "intel-pl-ksef-batch-payments-20270101",
-        "intel-sg-corenet-cop4-20270101",
         "intel-uk-niton-navtex-20270101",
         "intel-vn-lach-huyen-customs-20270101",
         "startup-aio2o-webforai-korea-vietnam-20261214",
-        "startup-impulse-space-mira-gdc-20261208"
-      ],
-      "failed": [
-        "intel-br-fio-b-gd2-20270101",
-        "intel-india-vahan-29ca-20270101"
-      ],
-      "untested": [
-        "intel-ca-sb501-ebike-pack-20270101",
-        "intel-cn-rail-water-container-20270101",
+        "startup-impulse-space-mira-gdc-20261208",
         "startup-maiaspace-esa-launcher-contract-20261210",
         "startup-preneu-training-delivery-20261228",
         "startup-publictech-kitashiobara-rides-20261124",
         "startup-ricedao-chubu-farm-partnership-20261222"
-      ]
+      ],
+      "failed": [
+        "intel-br-fio-b-gd2-20270101",
+        "intel-ca-sb501-ebike-pack-20270101",
+        "intel-india-vahan-29ca-20270101",
+        "intel-sg-corenet-cop4-20270101"
+      ],
+      "untested": []
     },
-    "checkedAt": "2027-01-02T08:56:38.300Z",
+    "checkedAt": "2027-01-02T11:23:38.832Z",
     "eligibleIds": [
       "classic-cragside-library-lamps-1880",
       "classic-fisgard-iron-stairs-1860",
@@ -150,7 +149,6 @@
       "classic-yuliang-stonelock-2001",
       "intel-apple-california-age-range-20270101",
       "intel-aws-support-transition-20270101",
-      "intel-ca-sb501-ebike-pack-20270101",
       "intel-cn-gb47955-assisted-driving-20270101",
       "intel-cn-rail-water-container-20270101",
       "intel-eu-offshore-ets-20270101",
@@ -159,7 +157,6 @@
       "intel-nl-solar-netting-20270101",
       "intel-nsw-eid-sheep-20270101",
       "intel-pl-ksef-batch-payments-20270101",
-      "intel-sg-corenet-cop4-20270101",
       "intel-uk-niton-navtex-20270101",
       "intel-vn-lach-huyen-customs-20270101",
       "startup-aio2o-webforai-korea-vietnam-20261214",
@@ -534,22 +531,20 @@
         "subjectUnknown": null,
         "markets": {},
         "sources": {
-          "CN": 1,
+          "CN": 2,
           "FR": 1,
           "NL": 1,
           "AU": 1,
           "PL": 1,
-          "SG": 1,
           "GB": 1,
           "VN": 1
         },
         "exposed": {
-          "CN": 1,
+          "CN": 2,
           "FR": 1,
           "NL": 1,
           "AU": 1,
           "PL": 1,
-          "SG": 1,
           "GB": 1,
           "VN": 1
         },
@@ -712,28 +707,48 @@
         ]
       },
       "next": {
-        "total": 2,
+        "total": 6,
         "subjects": {
-          "KR": 1,
-          "US": 1
+          "KR": 2,
+          "US": 1,
+          "FR": 1,
+          "JP": 2
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
-          "KR": 1
+          "KR": 2,
+          "JP": 2
         },
         "exposed": {
-          "KR": 1,
-          "US": 1
+          "KR": 2,
+          "US": 1,
+          "FR": 1,
+          "JP": 2
         },
-        "concentrated": [],
+        "concentrated": [
+          "JP",
+          "KR"
+        ],
         "topSources": [
           [
-            "nasa.gov",
+            "newswire.co.kr",
+            2
+          ],
+          [
+            "chuden.co.jp",
             1
           ],
           [
-            "newswire.co.kr",
+            "esa.int",
+            1
+          ],
+          [
+            "exx.co.jp",
+            1
+          ],
+          [
+            "nasa.gov",
             1
           ]
         ]
