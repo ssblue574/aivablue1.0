@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 14,
+      "admitted": 15,
       "gap": 0,
       "waiting": 6,
       "stalled": 6,
       "visible": 14,
-      "pendingRelease": 0,
+      "pendingRelease": 1,
       "openTopics": 17,
       "nextDayDrafts": 11,
       "reserveGap": 0,
@@ -168,8 +168,8 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 8,
-    "needed": 2,
+    "pending": 9,
+    "needed": 1,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -177,8 +177,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 54,
-  "totalAdmitted": 41,
+  "uniqueAdmitted": 55,
+  "totalAdmitted": 42,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -196,7 +196,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 14,
+      "admitted": 15,
       "waiting": 2,
       "reference": 10
     },
@@ -390,7 +390,7 @@
     },
     "intel": {
       "today": {
-        "total": 14,
+        "total": 15,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -441,7 +441,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 126,
+        "total": 127,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -779,6 +779,7 @@
     "intel-eu-heat-pump-duct-20270101",
     "intel-gb48001-mechanical-release-20270101",
     "intel-mataian-bridge-north-20261231",
+    "intel-ny-raise-reporting-20270101",
     "intel-php82-upstream-20261231",
     "intel-plaud-cloud-files-20261231",
     "intel-sg-erp2-obu-20270101",
@@ -852,6 +853,7 @@
     "classic-kenrokuen-rope-20240401",
     "classic-rogers-tupper-gap-1966",
     "classic-zhaolin-lamp-groove-19630207",
+    "intel-ny-raise-reporting-20270101",
     "startup-22robotics-maihama-factory-20270101",
     "startup-circular-app-corrections-20261224",
     "startup-shuny-tech-seaweed-film-20261229",

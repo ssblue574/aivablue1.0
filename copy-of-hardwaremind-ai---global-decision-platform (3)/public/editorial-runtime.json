@@ -48310,6 +48310,47 @@
   ],
   "articles": [
     {
+      "id": "intel-ny-raise-reporting-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "纽约州参议院《一般商业法》第1422条",
+      "sourceUrl": "https://www.nysenate.gov/legislation/laws/GBS/1422",
+      "locales": {
+        "zh": {
+          "title": "纽约州前沿模型安全报告制度生效，紧急披露另有24小时时限",
+          "lead": "纽约州 RAISE 法案于当地时间1月1日生效。对于受规管的前沿模型开发者，何时掌握了足以判断事故的事实，会直接影响报告期限。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "纽约州将前沿模型的发布和事故处置分成两个环节。在部署新模型或对既有模型作出实质修改后部署时，开发者最迟须在部署的同时，在自己的网站显著位置公开透明度报告。用户从中可以查到模型发布日期、支持的语言、能够输出的内容形式，以及与开发者沟通的渠道。企业采购团队据此可以核对，正在接入的版本是否对应供应商公开说明的那一版。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这套规则首先看谁组织了训练、训练规模有多大。州法对前沿模型划出的计算量门槛是超过10的26次方次整数或浮点运算。计算时除了最初那轮训练，还包括开发者随后实施的微调、强化学习和其他实质性修改。上一日历年与关联方合计总收入超过5亿美元，是划分大型前沿开发者的另一项条件。普通应用团队仅仅调用第三方接口，不能据此认定它承担了训练方的同一套义务。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "进入运行阶段后，开发者一旦认定发生法定重大安全事件，或已经掌握足以合理相信事件发生的事实，就有72小时向纽约州金融服务部门内负责执行这项法律的办公室报告。报告要说明日期、为何符合条件、事情经过以及是否关联模型的内部使用。初报后发现新信息，还可以补交修订报告。这意味着等待完整的根因分析出炉，可能错过首次报告的期限。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "事件的后果和场景也有明确边界。例如，模型失控导致人员死亡或身体受伤属于列明情形，普通问答出错本身不足以作此判断。如果开发者发现事件带来迫在眉睫的死亡或严重人身伤害风险，还须在24小时内向有管辖权的适当机构披露。这个紧急渠道可能涉及执法或公共安全机构。两种时限对应的接收方和触发条件都有区别，目前还没有足够的运行数据判断它们能把事故响应缩短多少。"
+            }
+          ],
+          "insight": "对采购海外模型的中国团队，最值得核查的是服务商能否把每次请求追溯到具体版本，并在事故工单里保留首次获知事实的时间。只保存最终调查报告，既难判断哪批用户受到影响，也难还原何时已经具备上报依据。"
+        }
+      },
+      "image": "/images/cards/intel-ny-raise-reporting-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/The_New_York_State_Capitol.jpg",
+      "imageCredit": "Nightmareman765 / Wikimedia Commons，纽约州议会大厦资料照。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:The_New_York_State_Capitol.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
       "id": "startup-22robotics-maihama-factory-20270101",
       "channel": "startup",
       "occurredAt": "2027-01-01",
