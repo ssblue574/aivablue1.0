@@ -1,0 +1,24 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-apple-california-age-range-20270101",
+  "occurredAt": "2027-01-01",
+  "source": "苹果开发者官网",
+  "sourceUrl": "https://developer.apple.com/support/age-assurance",
+  "verifiedSources": [
+    "https://developer.apple.com/support/age-assurance",
+    "https://www.macrumors.com/2026/12/23/apple-account-rules-california/",
+    "https://support.apple.com/en-us/149442",
+    "https://9to5mac.com/2026/12/29/apple-account-age-requirement-california/"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Apple_Park_-_Visitor_Center_-_Side_view_-_November_2017.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Apple_Park_-_Visitor_Center_-_Side_view_-_November_2017.jpg",
+  "imageCredit": "Ez7b4q / Wikimedia Commons，苹果园区访客中心资料照，非功能界面。裁切转码沿用 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "title": "苹果明确加州新账户年龄段接口适用范围，开发者按需获取分组",
+  "lead": "从2027年1月1日起，苹果对在加州自该日起创建的账户明确了年龄段自动共享规则。应用要发起请求，系统版本也有门槛，开发者拿不到孩子的具体生日。",
+  "content": "同一部设备上，一个孩子注册苹果账户时需要成年人确认出生日期，打开应用后，开发者却只需要知道用户属于哪个年龄段。苹果在面向开发者的加州说明中，把2027年1月1日列为新账户按请求自动共享年龄分组的节点。这给准备在当地发行应用和游戏的团队划出了一个具体的测试范围。\n\n这里有两个容易混用的日期。苹果美国支持网站在去年12月29日发布用户说明，写明加州自当天起创建的新账户适用年龄要求。未满18岁的用户建号时，需要一位已经确认年满18岁的成年人核实其出生日期。成年人若不确认年龄，仍可继续使用设备，但下载或购买标为18岁以上的应用前需要完成确认。\n\n开发者文档描述的是应用如何读取年龄段。苹果明确写到，从今年元旦起，对当日及以后创建的加州账户，开发者通过 Declared Age Range 接口请求时，系统自动返回年龄类别。在苹果列出的三个平台上，这项接口要求 iOS、iPadOS 或 macOS 达到27.3或更高版本。用户支持页说明账户端要求较早开始，不能把元旦写成苹果首次在当地启用全部年龄检查的日期。\n\n对应用开发者，自动共享仍以应用发出请求为前提。苹果在说明中强调，接口不会把孩子实际的出生日期交给应用。假设一个教育应用需要为不同年龄段提供不同的互动选项，开发团队可以根据返回的分组决定显示哪些入口。若还需要精确到某一天的生日，仅靠这项接口无法提供。\n\n这也影响中国团队给海外版本做验收的方式。可以将账户创建日期、设备系统版本、应用有没有成功拿到分组三项分别记录。比如旧系统无法调用相关接口，应用应能区分这种状态与已经收到成年分组的情况。对于去年12月底创建的账户，最好单独验证实际返回结果。公开说明没有给出各版本的调用成功率，也没有证明年龄分组能覆盖所有家庭共用设备的情形。",
+  "insight": "年龄段描述的是账户，屏幕前的人却可能换了。儿童与家长共用平板时，最值得检查的是切换账户后应用会不会继续沿用上一次的分组。把这一步纳入测试，比只验证新账户第一次打开应用更有机会发现权限设置出错的地方。"
+}
