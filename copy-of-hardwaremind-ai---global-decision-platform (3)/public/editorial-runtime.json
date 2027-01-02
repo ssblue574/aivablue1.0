@@ -48310,6 +48310,47 @@
   ],
   "articles": [
     {
+      "id": "intel-cn-gb47834-pv-efficiency-20270101",
+      "channel": "intel",
+      "kind": "headline",
+      "occurredAt": "2027-01-01",
+      "displayDate": "2027-01-01",
+      "line": "资讯",
+      "source": "全国标准信息公共服务平台",
+      "sourceUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=5583D6ADACC07231E06397BE0A0ACDD2",
+      "locales": {
+        "zh": {
+          "title": "光伏能效新国标实施，同为23.8%的组件为何分属三个等级",
+          "lead": "1月1日起，中国强制性国家标准 GB 47834—2026 开始实施。晶体硅光伏组件按技术路线分级，光伏并网逆变器则要同时考察峰值表现和多种工况下的效率。",
+          "body": [
+            {
+              "kind": "paragraph",
+              "text": "假设三块晶体硅光伏组件按标准测得的光电转换效率都是23.8%。只看这一项，异质结组件恰好达到一级门槛，隧穿氧化层钝化接触组件达到二级，背接触组件则落在三级。三者的能效等级各不相同，给定相同的受光面积和测试条件，它们把入射光能转成电能的比例却一样。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "这组差异来自1月1日实施的《晶体硅光伏组件和逆变器能效限定值及能效等级》。标准把一级设为最高等级。异质结（HJT）、隧穿氧化层钝化接触（TOPCon）和背接触（BC）组件的一级转换效率门槛依次是23.8%、24%和24.2%。其中TOPCon的二级门槛为23.7%，背接触的二级门槛为23.9%，三级为23.5%。采购方拿到报价单时，先看检测报告上的技术路线，再看具体数值，才能理解同一等级对应多少转换效率。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "组件和电池片也要分清。屋顶能放下多少块板，取决于整块组件的外形和安装间距。只给出单片电池的实验室效率，无法推算铺满可用屋顶之后能装多少千瓦。这项标准的适用范围还排除了建筑一体化光伏组件、消费型光伏组件和钙钛矿与晶体硅叠层组件，不能把上述三个等级直接套在所有太阳能产品上。"
+            },
+            {
+              "kind": "paragraph",
+              "text": "电从组件出来后，还要经过逆变器。对于纳入标准的并网逆变器，测试既看最大转换效率，也看平均加权总效率。后者要在不同最大功率点电压和七档负载下测量，把直流转交流的转换效率与静态最大功率点跟踪效率结合起来，再按权重计算。这样可以把峰值之外的表现纳入比较。真实电站在各档负载上运行多久，还受朝向、遮挡和当地日照影响，标准测试结果无法直接兑现为全年发电量。"
+            }
+          ],
+          "insight": "对于屋顶面积受限的项目，先按可安装的整板数量乘以单板额定功率，比较各方案装得下多少容量，再结合逆变器部分负载效率估算交流侧发电量。若先按能效等级淘汰方案，可能把单位面积输出相同的组件误判成高下不同。"
+        }
+      },
+      "image": "/images/cards/intel-cn-gb47834-pv-efficiency-20270101.webp",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Solar_panels_-_4_July_2025.jpg",
+      "imageCredit": "Aethonatic / Wikimedia Commons，CC0 1.0。英国 Fairham 住宅屋顶光伏板资料照，未标示组件等级。",
+      "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Solar_panels_-_4_July_2025.jpg",
+      "admittedOn": "2027-01-02"
+    },
+    {
       "id": "intel-ny-raise-reporting-20270101",
       "channel": "intel",
       "kind": "headline",
