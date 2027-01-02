@@ -39,12 +39,12 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 12,
+      "admitted": 13,
       "gap": 0,
       "waiting": 2,
       "stalled": 2,
       "visible": 7,
-      "pendingRelease": 5,
+      "pendingRelease": 6,
       "openTopics": 39,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -171,7 +171,7 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 12,
+    "pending": 13,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -180,7 +180,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 58,
+  "uniqueAdmitted": 59,
   "totalAdmitted": 45,
   "lines": {
     "科技": {
@@ -562,8 +562,9 @@
     },
     "startup": {
       "today": {
-        "total": 12,
+        "total": 13,
         "subjects": {
+          "SE": 1,
           "JP": 3,
           "FR": 1,
           "SG": 1,
@@ -579,6 +580,7 @@
           "KR": 1
         },
         "exposed": {
+          "SE": 1,
           "JP": 4,
           "FR": 1,
           "SG": 1,
@@ -615,8 +617,9 @@
         ]
       },
       "lastSevenDays": {
-        "total": 69,
+        "total": 70,
         "subjects": {
+          "SE": 5,
           "JP": 11,
           "FR": 2,
           "SG": 3,
@@ -627,7 +630,6 @@
           "DE": 3,
           "IT": 1,
           "CA": 1,
-          "SE": 4,
           "IL": 2,
           "TW": 1,
           "AE": 1,
@@ -647,6 +649,7 @@
           "CN": 1
         },
         "exposed": {
+          "SE": 5,
           "JP": 12,
           "FR": 2,
           "SG": 3,
@@ -657,7 +660,6 @@
           "DE": 3,
           "IT": 1,
           "CA": 1,
-          "SE": 4,
           "IL": 2,
           "TW": 1,
           "AE": 1,
@@ -667,9 +669,7 @@
           "SA": 1,
           "CH": 1
         },
-        "concentrated": [
-          "US"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "prnewswire.com",
@@ -715,7 +715,7 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 12,
+    "admitted": 13,
     "target": 10
   },
   "candidateIdsToday": 89,
@@ -801,6 +801,7 @@
     "startup-circular-app-corrections-20261224",
     "startup-hyperaccel-thailand-bertha500-20261228",
     "startup-hyperhands-f1-dubai-20261209",
+    "startup-junipeer-flakten-orders-20261119",
     "startup-shuny-tech-seaweed-film-20261229",
     "startup-vdyne-trinova-trivita-20261201",
     "startup-wunder-cleargen-rooftops-20261207",
@@ -866,6 +867,7 @@
     "intel-sanmen-6-first-concrete-20270101",
     "startup-22robotics-maihama-factory-20270101",
     "startup-circular-app-corrections-20261224",
+    "startup-junipeer-flakten-orders-20261119",
     "startup-shuny-tech-seaweed-film-20261229",
     "startup-vdyne-trinova-trivita-20261201",
     "startup-zelostech-trc-robovan-20261130",
