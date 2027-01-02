@@ -1,0 +1,23 @@
+{
+  "kind": "headline",
+  "channel": "intel",
+  "line": "资讯",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "id": "intel-plaud-cloud-files-20261231",
+  "occurredAt": "2026-12-31",
+  "source": "Plaud 安全公告",
+  "sourceUrl": "https://security.plaud.ai/notice",
+  "verifiedSources": [
+    "https://security.plaud.ai/notice",
+    "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+    "https://9to5google.com/2027/01/01/plaud-says-data-breach-compromised-user-recordings-and-ai-transcripts/"
+  ],
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Servers_in_a_Rack.jpg",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg",
+  "imageCredit": "Abigor / Wikimedia Commons，服务器机架资料照，非 Plaud 或 AWS 涉事机房。裁切转码沿用 CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+  "title": "Plaud 确认部分云端录音、转写和 AI 摘要遭未授权访问",
+  "lead": "Plaud 在12月31日确认受影响的数据类型，并分批通知客户。团队用户需向工作区管理员核对，公告发布时还无法从通知页查到逐份文件清单。",
+  "content": "一场用智能录音设备记录的会议，结束后可能留下三份内容。原始音频保留现场对话，转写稿把发言变成可检索的文字，人工智能摘要又从中提取决定和待办事项。Plaud 在2026年12月31日更新的安全公告中确认，部分客户工作区内这三类文件都出现了未经授权的访问。每名用户涉及的文件有所不同，不能由此断定一场会议的三份内容必然同时受到影响。\n\n这次披露有两个时间点。Plaud 称，团队在12月15日发现其使用的亚马逊云存储中有一小部分出现异常活动，随即关闭相关访问途径并启动调查。到12月31日，公司才确认哪些类型的客户文件受到影响。前一个日期是发现异常的时间，公告没有据此确定首次访问发生在哪一天。The Verge 和 9to5Google 随后也报道了此次事件。\n\n按公司的说法，参与调查的外部安全专家已确认相关访问问题得到处理，设备仍可使用，全球业务没有中断。公司在公告更新时也表示尚无证据显示相关数据被滥用。已经发生的文件访问、是否出现后续利用和录音设备能否继续工作，是三个需要分别核对的问题。用户今天能正常录音，并不能说明过去存入云端的文件都未受影响。\n\n对于使用团队版记录客户访谈的企业，通知可能先到管理员或主要联系人的邮箱。Plaud 表示邮件分批发送，个人尚未收到邮件，不能单独作为排除依据。公告发布时，用户即使登录查看更多答复，也无法在该页面逐项确认受影响的文件。公司表示正准备在应用内提供个人文件明细，没有在这份公告里给出确定交付日。\n\n这也留下一个实际难题。被记录的参会人未必有 Plaud 账户，拿到工作区通知的管理员却未必参加过每一场会议。团队可以先把会议日期、文件归属和共享范围整理好，等有了具体清单再逐项核对。现有公开信息还不足以计算全部用户的受影响比例，也无法据此判断某一款录音硬件的风险更高。",
+  "insight": "采购智能录音设备时，可以要求供应商现场演示如何从一条会议记录找到对应的音频、转写和摘要，以及管理员能分别看到哪些访问记录。只有工作区级别的通知时，企业很难准确告知参会人哪段对话受到影响。文件能否逐项追溯，应和转写准确率一起验收。"
+}
