@@ -209,17 +209,51 @@
         "classics": 400
       },
       "liveFp": "9cb47d291dae50b7"
+    },
+    {
+      "at": "2027-01-02T21:00:03.195+08:00",
+      "slot": "BJ-21",
+      "runId": "53299709742",
+      "attempt": "1",
+      "upstreamId": 53299450075,
+      "stage": "plan",
+      "action": "trigger",
+      "method": "hook",
+      "reason": "新增或实质更新 21 条",
+      "hookConfigured": true,
+      "budget": {
+        "used": 1,
+        "limit": 2,
+        "left": 1
+      },
+      "pending": {
+        "cards": 1,
+        "articles": 12,
+        "classics": 8
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-s3-touch-lcd-7b-31726-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 481,
+        "articles": 724,
+        "classics": 400
+      },
+      "liveFp": "9cb47d291dae50b7"
     }
   ],
   "main": {
     "counts": {
-      "cards": 488,
-      "articles": 733,
-      "classics": 406
+      "cards": 490,
+      "articles": 736,
+      "classics": 408
     },
-    "fp": "08321ee2781273e8"
+    "fp": "d1e577c636a620bc"
   },
-  "mainSha": "cb4ea8ae16ffbb9b58aa6f9cdfc0585d3607a300",
+  "mainSha": "7a65bad5c9fa70a0d20786a25992f39c83e53b5d",
   "lastRelease": {
     "at": "2027-01-02T09:01:05.687+08:00",
     "fp": "9cb47d291dae50b7",
