@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 21,
+      "admitted": 23,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 20,
-      "pendingRelease": 1,
+      "pendingRelease": 3,
       "openTopics": 6,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -168,8 +168,8 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 6,
-    "needed": 4,
+    "pending": 8,
+    "needed": 2,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -177,8 +177,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 52,
-  "totalAdmitted": 39,
+  "uniqueAdmitted": 54,
+  "totalAdmitted": 41,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -201,7 +201,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 21,
+      "admitted": 23,
       "waiting": 0,
       "reference": 10
     }
@@ -757,12 +757,14 @@
     "classic-hulett-riding-grab-1899",
     "classic-iwakuni-timber-renewal-1674",
     "classic-jodrell-tilt-bearings-19570802",
+    "classic-kenrokuen-rope-20240401",
     "classic-klemzig-guidewheel-1986",
     "classic-loschwitz-haul-rope-19010506",
     "classic-luna-sodium-cloud-19590102",
     "classic-m2f1-lakebed-tow-19630816",
     "classic-nikon-f3-mirror-meter-1980",
     "classic-prague-unequal-hours-1410",
+    "classic-rogers-tupper-gap-1966",
     "classic-sax-conical-family-1846",
     "classic-seto-sliding-rail-19880410",
     "classic-sheffield-converter-air-1856",
@@ -847,6 +849,8 @@
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-kenrokuen-rope-20240401",
+    "classic-rogers-tupper-gap-1966",
     "classic-zhaolin-lamp-groove-19630207",
     "startup-22robotics-maihama-factory-20270101",
     "startup-circular-app-corrections-20261224",
