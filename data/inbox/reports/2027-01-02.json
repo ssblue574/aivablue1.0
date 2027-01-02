@@ -9,9 +9,9 @@
       "gap": 6,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 4,
-      "openTopics": 0,
+      "visible": 4,
+      "pendingRelease": 0,
+      "openTopics": 23,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 6,
@@ -26,15 +26,15 @@
       "gap": 0,
       "waiting": 6,
       "stalled": 6,
-      "visible": 0,
-      "pendingRelease": 14,
-      "openTopics": 0,
-      "nextDayDrafts": 13,
+      "visible": 14,
+      "pendingRelease": 0,
+      "openTopics": 17,
+      "nextDayDrafts": 11,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 9,
+      "verifiedReserveGap": 1
     },
     "startup": {
       "label": "初创雷达",
@@ -43,9 +43,9 @@
       "gap": 3,
       "waiting": 2,
       "stalled": 2,
-      "visible": 0,
-      "pendingRelease": 7,
-      "openTopics": 0,
+      "visible": 7,
+      "pendingRelease": 0,
+      "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
       "writeNow": 3,
@@ -60,8 +60,8 @@
       "gap": 9,
       "waiting": 0,
       "stalled": 0,
-      "visible": 0,
-      "pendingRelease": 1,
+      "visible": 1,
+      "pendingRelease": 0,
       "openTopics": 0,
       "nextDayDrafts": 0,
       "reserveGap": 10,
@@ -77,15 +77,15 @@
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
-      "visible": 0,
-      "pendingRelease": 20,
-      "openTopics": 0,
+      "visible": 20,
+      "pendingRelease": 0,
+      "openTopics": 6,
       "nextDayDrafts": 10,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 10,
+      "verifiedReserveGap": 0
     }
   },
   "priority": [
@@ -98,9 +98,7 @@
   "inventory": {
     "day": "2027-01-03",
     "rehearsal": {
-      "passed": [],
-      "failed": [],
-      "untested": [
+      "passed": [
         "classic-cragside-library-lamps-1880",
         "classic-fisgard-iron-stairs-1860",
         "classic-jianshui-pavilion-2006",
@@ -111,22 +109,26 @@
         "classic-shrewsbury-ironframe-1797",
         "classic-wada-attic-braces-19951226",
         "classic-yuliang-stonelock-2001",
-        "intel-apple-california-age-range-20270101",
         "intel-aws-support-transition-20270101",
-        "intel-br-fio-b-gd2-20270101",
         "intel-cn-gb47955-assisted-driving-20270101",
         "intel-eu-offshore-ets-20270101",
         "intel-fr-zone-thermostat-20270101",
         "intel-google-custom-search-json-20270101",
-        "intel-india-vahan-29ca-20270101",
         "intel-nl-solar-netting-20270101",
         "intel-nsw-eid-sheep-20270101",
         "intel-sg-corenet-cop4-20270101",
-        "intel-uk-niton-navtex-20270101",
+        "intel-uk-niton-navtex-20270101"
+      ],
+      "failed": [
+        "intel-br-fio-b-gd2-20270101",
+        "intel-india-vahan-29ca-20270101"
+      ],
+      "untested": [
+        "intel-apple-california-age-range-20270101",
         "intel-vn-lach-huyen-customs-20270101"
       ]
     },
-    "checkedAt": null,
+    "checkedAt": "2027-01-02T00:54:18.751Z",
     "eligibleIds": [
       "classic-cragside-library-lamps-1880",
       "classic-fisgard-iron-stairs-1860",
@@ -140,12 +142,10 @@
       "classic-yuliang-stonelock-2001",
       "intel-apple-california-age-range-20270101",
       "intel-aws-support-transition-20270101",
-      "intel-br-fio-b-gd2-20270101",
       "intel-cn-gb47955-assisted-driving-20270101",
       "intel-eu-offshore-ets-20270101",
       "intel-fr-zone-thermostat-20270101",
       "intel-google-custom-search-json-20270101",
-      "intel-india-vahan-29ca-20270101",
       "intel-nl-solar-netting-20270101",
       "intel-nsw-eid-sheep-20270101",
       "intel-sg-corenet-cop4-20270101",
@@ -168,14 +168,14 @@
     ]
   },
   "publication": {
-    "nextCheck": "2027-01-02T09:00:00+08:00",
+    "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 52,
-    "needed": 0,
+    "pending": 0,
+    "needed": 10,
     "budget": {
-      "used": 0,
+      "used": 1,
       "limit": 2,
-      "left": 2
+      "left": 1
     },
     "targetDay": "2027-01-02"
   },
@@ -510,14 +510,49 @@
         ]
       },
       "next": {
-        "total": 0,
+        "total": 9,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "CN": 1,
+          "FR": 1,
+          "NL": 1,
+          "AU": 1,
+          "SG": 1,
+          "GB": 1
+        },
+        "exposed": {
+          "CN": 1,
+          "FR": 1,
+          "NL": 1,
+          "AU": 1,
+          "SG": 1,
+          "GB": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "climate.ec.europa.eu",
+            1
+          ],
+          [
+            "developers.google.com",
+            1
+          ],
+          [
+            "docs.aws.amazon.com",
+            1
+          ],
+          [
+            "gov.uk",
+            1
+          ],
+          [
+            "info.corenet.gov.sg",
+            1
+          ]
+        ]
       }
     },
     "startup": {
@@ -673,16 +708,27 @@
     "admitted": 7,
     "target": 10
   },
-  "candidateIdsToday": null,
-  "selectedIds": null,
-  "assignedDistinct": null,
-  "batches": [],
+  "candidateIdsToday": 88,
+  "selectedIds": 58,
+  "assignedDistinct": 58,
+  "batches": [
+    {
+      "version": "current",
+      "planned": 58,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 0,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    }
+  ],
   "alternates": {
-    "available": 0,
+    "available": 29,
     "admitted": 0
   },
-  "plannedInLibrary": null,
-  "plannedExplicitA": null,
+  "plannedInLibrary": 0,
+  "plannedExplicitA": 0,
   "admittedIds": [
     "arduino-due-a000062-eu",
     "arduino-portenta-h7-abx00042-eu",
@@ -731,8 +777,7 @@
     "startup-zipline-amazon-now-20261218",
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
   ],
-  "liveIds": [],
-  "awaitingReleaseIds": [
+  "liveIds": [
     "arduino-due-a000062-eu",
     "arduino-portenta-h7-abx00042-eu",
     "arduino-uno-r3-a000066-eu",
@@ -780,6 +825,7 @@
     "startup-zipline-amazon-now-20261218",
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
   ],
+  "awaitingReleaseIds": [],
   "waitingIds": [
     "classic-harrison-siebe-brine-1857",
     "classic-mckay-stripper-bins-1885",
