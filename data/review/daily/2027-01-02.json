@@ -143,17 +143,50 @@
       "match": true,
       "seconds": 62,
       "error": ""
+    },
+    {
+      "at": "2027-01-02T15:16:41.422+08:00",
+      "slot": "BJ-09",
+      "runId": "53265031778",
+      "attempt": "1",
+      "stage": "plan",
+      "action": "hold-window",
+      "method": "none",
+      "reason": "已错过北京时间本次发布时段，顺延到下一时段",
+      "hookConfigured": true,
+      "budget": {
+        "used": 1,
+        "limit": 2,
+        "left": 1
+      },
+      "pending": {
+        "cards": 1,
+        "articles": 9,
+        "classics": 3
+      },
+      "products": {
+        "checked": [
+          "waveshare-esp32-s3-touch-lcd-7b-31726-cn"
+        ],
+        "blocked": []
+      },
+      "live": {
+        "cards": 481,
+        "articles": 724,
+        "classics": 400
+      },
+      "liveFp": "9cb47d291dae50b7"
     }
   ],
   "main": {
     "counts": {
-      "cards": 481,
-      "articles": 724,
-      "classics": 400
+      "cards": 485,
+      "articles": 733,
+      "classics": 403
     },
-    "fp": "9cb47d291dae50b7"
+    "fp": "16410f7aa8f76838"
   },
-  "mainSha": "f80e190d5888b2cdcb72d0d3f0c8cc232e979574",
+  "mainSha": "be6b088c92e94ca63fdf270eac6fbdede6224555",
   "lastRelease": {
     "at": "2027-01-02T09:01:05.687+08:00",
     "fp": "9cb47d291dae50b7",
