@@ -1,11 +1,11 @@
 # 智能硬件核查清单 · 2027-01-02
 
 按北京时间统计。360 条原始线索合并为 321 组，减少 39 条重复。今天首次看到 5 组，报道日期为今天且通过初筛的直链 0 组，目录日期为今天的 0 组。
-本日详情页已检查 **32 / 93**，还有 61 页未检查。本轮实际请求 8 页，包含复查。原站拒绝或限流 0 页，未转交第三方。
-含同日缓存，原站可读 27 / 32 页，其中 1 页列出人民币价且未发现冲突、15 页有功能线索、8 页有至少四项数值线索、15 页有图片链接。分项可重叠。
-在 1 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 1 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
-原厂规格表中，有 5 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 1 组。
-图片响应头抽查通过 2 / 2。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
+本日详情页已检查 **40 / 93**，还有 53 页未检查。本轮实际请求 8 页，包含复查。原站拒绝或限流 0 页，未转交第三方。
+含同日缓存，原站可读 32 / 40 页，其中 1 页列出人民币价且未发现冲突、17 页有功能线索、9 页有至少四项数值线索、18 页有图片链接。分项可重叠。
+在 2 组商品中找到未冲突的价格、功能线索、至少四个数值和图片链接。其中 2 组在同一页找到全部线索，其余用同货号官方目录补图。含历史商品，仍需核对规格含义与发布时间。
+原厂规格表中，有 6 页能对上货号并提取至少四对参数名和值。按这项标准另计，同时有功能、价格和图片线索的商品共 2 组。
+图片响应头抽查通过 3 / 3。只核对链接、格式和文件大小，不代表图片内容或授权已核实。
 标题只提示事件类型。首发、区域开售、预售和更新分开核实。金额、图权和功能仍需复核，不直接写入产品卡。
 
 ## 大陆同款目录与近期软件线索
@@ -93,7 +93,7 @@
 - Firecrawl 已配置，今日尚未请求。
 - Apify 按需启用，今日请求 1 次，当前有记录 1 页，API 返回 200 和 JSON 1 页，同址目标返回 200 0 页，新增待核字段 0 页。
 
-当日收稿报告快照显示入库 3，可见 0，距产品合计目标差 7。按品牌还缺国货 4、海外 3。 [当日日报](../../inbox/reports/2027-01-02.json)
+当日收稿报告快照显示入库 4，可见 0，距产品合计目标差 6。按品牌还缺国货 3、海外 3。 [当日日报](../../inbox/reports/2027-01-02.json)
 
 ## 优先核实
 
@@ -137,6 +137,8 @@
 - [小米 AI 眼镜 Pro](<https://www.gizmochina.com/2026/12/10/xiaomi-ai-glasses-pro-launches-with-4k-recording-and-eye-tracking/>) · 2026-12-10 · 媒体报道大陆标价 CNY 2799
 - [全球首个！中国消费级人形机器人量产再突破：元点M1累计交付5000台](<https://news.mydrivers.com/1/1176/1176891.htm>) · 2026-12-30 · 售价 CNY 10999
 - [王腾不怕小米推出399元智能戒指：期待小米、华为入局！帮忙教育市场](<https://news.mydrivers.com/1/1176/1176762.htm>) · 2026-12-29 · 售价 CNY 1799，售价 CNY 2199，区分不同版本
+- [众筹价69元！小米智能插座4 Pro发布：自带彩屏 支持功率/电量统计](<https://news.mydrivers.com/1/1176/1176605.htm>) · 2026-12-28 · 建议零售价 CNY 79
+- [AtomS3R-CAM AI Chatbot Kit  8MB PSRAM  V1B](<https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b>) · 2026-12-18 · 厂商记录该版本发布
 
 ## 原站与补查
 
@@ -171,13 +173,21 @@
 | [Xiaomi opens reservations for Smart Socket 4 Pro](<https://www.gizmochina.com/2026/12/29/xiaomi-smart-socket-4-pro-wifi-6-display/>) | 可读 | 待查 | 智能家居控制、无线连接、2.4GHz、500W | [查源](<https://www.gizmochina.com/wp-content/uploads/2026/12/xiaomi-smart-socket-4-pro-featured.jpg>) | — |
 | [韩国发布人形机器人安全指南:满足条件可不设围栏与工人同空间协作 - IT之家](<https://www.ithome.com/1/049/105.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2025/9/b470da62-5eff-478c-aa9c-ac61c5563388.jpg>) | — |
 | [王腾不怕小米推出399元智能戒指:期待小米、华为入局!帮忙教育市场--快科技--科技改变未来](<https://news.mydrivers.com/1/1176/1176762.htm>) | 可读 | 待查 | 待查 | 待查 | — |
+| [腾讯混元发布物理世界智能体 Hypa,让通用 AI 智能体也能操控机器人 - IT之家](<https://www.ithome.com/1/048/787.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/c4c71144-e5e2-485a-9c6f-0de5725188f0.png?x-bce-process=image/format,f_auto>) | — |
+| [众筹价69元!小米智能插座4 Pro发布:自带彩屏 支持功率/电量统计--快科技--科技改变未来](<https://news.mydrivers.com/1/1176/1176605.htm>) | 可读 | 待查 | 环境感应、语音控制、无线连接、2.4GHz、8小时、2500W | 待查 | — |
+| [MTT E300 装入人形机器人,摩尔线程推出具身智能全栈平台 MT LambdaX - IT之](<https://www.ithome.com/1/049/001.htm>) | 可读 | 待查 | 待查 | [查源](<https://img.ithome.com/newsuploadfiles/2026/12/2ddbcbc3-bc76-49da-beab-55db88c84c98.jpg>) | — |
 | [www.cnx-software.com](<https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/>) | 原站 HTTP 500 | 待查 | 待查 | 待查 | — |
 | [Samsung ISOCELL HPU brings bigger pixels to a 1/](<https://www.gizmochina.com/2026/12/28/samsung-isocell-hpu-brings-bigger-pixels-to-a-1-1-1-inch-200mp-sensor/>) | 可读 | 待查 | 200MP、7.5fps、30fps、50MP | [查源](<https://www.gizmochina.com/wp-content/uploads/2026/12/Samsung-ISOCELL-HPU-Announced.jpg>) | — |
+| [能跳芭蕾舞、会下腰!智元NORA超拟人机器人发布:脸上有30多种微表情--快科技--科技改变未来](<https://news.mydrivers.com/1/1176/1176777.htm>) | 可读 | 待查 | 174厘米、200毫秒 | 待查 | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000014.000139291.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000014.000127494.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000204.000087924.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
+| [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000117.000038478.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [PONO PN32-60m 3D LiDAR](<https://www.switch-science.com/products/11544>) · 11544 / PONO-PN32 | 可读 | JPY 113960 · 日本店标价 | 80°C、10Hz、20mm、30mm | [查源](<https://www.switch-science.com/cdn/shop/files/802b8707-83a3-4949-b00d-96665c8eb3a1_1024x1024.png?v=1796622319>) | — |
+| [prtimes.jp](<https://prtimes.jp/main/html/rd/p/000000052.000066814.html>) | 目标页不符 | 待查 | 待查 | 待查 | — |
 | [Asus launches an adorable AI plush robot that ca](<https://www.gizmochina.com/2026/12/22/asus-adol-ai-plush-robot-launched-specs-price/>) | 可读 | 待查 | 无线连接、143x136x140mm、2.4GHz、200mAh、48hours | [查源](<https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png>) | — |
+| [www.cnx-software.com](<https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/>) | 原站 HTTP 500 | 待查 | 待查 | 待查 | — |
+| [AtomS3R-CAM AI Chatbot Kit  8MB PSRAM  V1B](<https://shop.m5stack.com/products/atoms3r-cam-ai-chatbot-kit-8mb-psram-v1b>) · K147-CAM-V1B · [同货号文档入口](<https://docs.m5stack.com/en/products/sku/K147-CAM-V1B>) | 可读 | USD 24 · M5Stack 国际商城目录与在售货号一致 | 无线连接、SoC `ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz`、Flash `8MB`、PSRAM `8MB`、Wi-Fi `2.4 GHz Wi-Fi` | [响应正常](<https://shop.m5stack.com/cdn/shop/files/K147-CAM-V1B_AtomS3R-CAM_V1B_14_1200x.webp?v=1797581177>) | — |
 
 ## 近七天对照
 
@@ -189,7 +199,7 @@
 | 2026-12-30 | 339 | 300 | 68 | 9 | 26 | 9 | 0 / 0 | 0 / 0 | 2 / 0 |
 | 2026-12-31 | 344 | 305 | 69 | 9 | 26 | 9 | 0 / 0 | 0 / 1 | 4 / 0 |
 | 2027-01-01 | 358 | 319 | 77 | 9 | 27 | 9 | 0 / 0 | 0 / 0 | 10 / 10 |
-| 2027-01-02 | 360 | 321 | 27 | 5 | 8 | 5 | 0 / 0 | 0 / 1 | 3 / 0 |
+| 2027-01-02 | 360 | 321 | 32 | 6 | 9 | 6 | 0 / 0 | 0 / 1 | 4 / 0 |
 
 保留每日最后一次成功扫描的快照。补查仅计新字段线索，编辑审核与正式发布依照独立记录。
 
@@ -203,20 +213,20 @@
   - 04:14 前轮，需复查 [dji-mic-3](https://store.dji.com/cn/product/dji-mic-3?set_region=CN) 未核出报价
   - 04:14 前轮，需复查 [dji-mic-mini](https://store.dji.com/cn/product/dji-mic-mini?set_region=CN) 未核出报价
   - 04:14 前轮，需复查 [DJI Mic Mini 2（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN) 当时 ¥599
-  - 06:06 本轮 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
-  - 06:06 本轮 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥4499
-  - 06:06 本轮 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥3599
-  - 00:14 前轮，需复查 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥4999
-  - 00:14 前轮，需复查 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
-  - 02:08 前轮，需复查 [DJI ROMO S 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-s-water-tank-version?set_region=CN) 当时 ¥3499
+  - 06:06 前轮，需复查 [DJI Mic Mini 2S（两发一收，含充电盒）](https://store.dji.com/cn/product/dji-mic-mini-2s?set_region=CN) 当时 ¥1199
+  - 06:06 前轮，需复查 [DJI ROMO A2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-2-water-tank-version?set_region=CN) 当时 ¥4499
+  - 06:06 前轮，需复查 [DJI ROMO A 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-a-water-tank-version?set_region=CN) 当时 ¥3599
+  - 08:52 本轮 [DJI ROMO P2 扫拖机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-2-water-tank-version?set_region=CN) 当时 ¥4999
+  - 08:52 本轮 [DJI ROMO P 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-p-water-tank-version?set_region=CN) 当时 ¥3699
+  - 08:52 本轮 [DJI ROMO S 扫地机器人（水箱版）](https://store.dji.com/cn/product/dji-romo-s-water-tank-version?set_region=CN) 当时 ¥3499
 - 佳明中国官方在售运动设备 已查 10 款，最后一次核出报价 2 款。
-  - 06:06 本轮 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
-  - 00:14 前轮，需复查 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
-  - 02:07 前轮，需复查 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
-  - 02:07 前轮，需复查 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
+  - 06:06 前轮，需复查 [Edge Explore 3 Plus](https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/) 当时 ¥3990
+  - 08:52 本轮 [cirqa-band-s-black](https://www.garmin.com.cn/products/wearables/cirqa-band-s-black/) 未核出报价
+  - 08:52 本轮 [Descent X10](https://www.garmin.com.cn/products/wearables/descent-x10/) 当时 ¥2580
+  - 08:52 本轮 [forerunner-970-blue](https://www.garmin.com.cn/products/wearables/forerunner-970-blue/) 未核出报价
   - 02:07 前轮，需复查 [marq-adventurer-gen3](https://www.garmin.com.cn/products/wearables/marq-adventurer-gen3/) 未核出报价
   - 04:14 前轮，需复查 [marq-athlete-gen3](https://www.garmin.com.cn/products/wearables/marq-athlete-gen3/) 未核出报价
   - 04:14 前轮，需复查 [marq-aviator-gen3](https://www.garmin.com.cn/products/wearables/marq-aviator-gen3/) 未核出报价
   - 04:14 前轮，需复查 [marq-commander-gen3](https://www.garmin.com.cn/products/wearables/marq-commander-gen3/) 未核出报价
-  - 06:06 本轮 [marq-diver-gen3](https://www.garmin.com.cn/products/wearables/marq-diver-gen3/) 未核出报价
-  - 06:06 本轮 [marq-golfer-gen3](https://www.garmin.com.cn/products/wearables/marq-golfer-gen3/) 未核出报价
+  - 06:06 前轮，需复查 [marq-diver-gen3](https://www.garmin.com.cn/products/wearables/marq-diver-gen3/) 未核出报价
+  - 06:06 前轮，需复查 [marq-golfer-gen3](https://www.garmin.com.cn/products/wearables/marq-golfer-gen3/) 未核出报价
