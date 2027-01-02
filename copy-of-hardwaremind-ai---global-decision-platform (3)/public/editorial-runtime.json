@@ -1,6 +1,167 @@
 {
   "cards": [
     {
+      "id": "waveshare-esp32-s3-touch-lcd-7b-31726-cn",
+      "name": "微雪 ESP32-S3-Touch-LCD-7B 触控开发板（板载天线版）",
+      "gist": "社区作者 yyods 在微雪 7B 上接收 Polar H10 的心率读数，预测不同速度和坡度下的变化，再向 BowFlex T9 请求调整。作者只验证了自家设备，国内 220.18 元的报价仅含开发板商品。",
+      "source": "微雪电子 Waveshare 与社区开发者 yyods",
+      "sourceUrl": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-7B.htm",
+      "occurredAt": "2026-12-12",
+      "priceSourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+      "brand": "Waveshare",
+      "brandCountry": "CN",
+      "brandOriginUrl": "https://www.waveshare.com/about_us",
+      "model": "ESP32-S3-Touch-LCD-7B",
+      "features": [
+        "同时连接心率胸带与跑步机，分开显示请求值和回报值",
+        "在目标心率模式下比较多组速度和坡度方案",
+        "把训练记录保存在面板上，可通过无线网络另存到家庭服务器"
+      ],
+      "image": "/images/cards/waveshare-esp32-s3-touch-lcd-7b-31726-cn.webp",
+      "market": "中国大陆",
+      "price": {
+        "value": 220.18,
+        "currency": "CNY",
+        "type": "微雪中国商城板载天线触控版在售价"
+      },
+      "channel": "intel",
+      "kind": "product",
+      "category": "运动设备智能控制原型",
+      "state": "在售",
+      "risk": "蓝牙断连后跑带行为未经确认，不能把屏幕退出训练当作跑带停止。应保留原机安全钥匙和实体停止键，勿在运转时刷写。",
+      "gap": "作者只在自用 T9 上验证命令，未独立复测，其他机型及固件版本的适配情况未知。",
+      "imageStatus": "real",
+      "imageSourceUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-7B/1317c3ccedd396a72944b5cd5be9363dde8c047c/assets/Product-1.webp",
+      "imageCredit": "微雪电子 Waveshare，ESP32-S3-Touch-LCD-7B 原厂文档主图，Apache License 2.0，缩放转码用于封面。",
+      "imageLicenseUrl": "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-7B/1317c3ccedd396a72944b5cd5be9363dde8c047c/LICENSE",
+      "story": {
+        "brandLine": "微雪电子 · 运动设备控制",
+        "opening": "走上跑步机后，心率的变化往往落后于手上的调速动作。能否先估算几种调法的后果，再决定这一刻要不要碰速度键？",
+        "chapters": [
+          {
+            "kicker": "01｜连接",
+            "title": "一块屏幕要听懂两台设备",
+            "body": "社区开发者 yyods 把一块七英寸微雪触控板装在跑步机旁。面板用两条低功耗蓝牙连接分头工作，一条接收 Polar H10 胸带发来的心率，另一条通过健身设备服务向 BowFlex T9 请求速度和坡度。作者公开的实机照片里，面板与跑步机控制台同时显示每小时 5.6 公里。两个数字一致值得注意，因为发出请求、跑步机接受请求、机器回报当前状态是三件事。程序把这些信息分开呈现，便于使用者查清一次调整走到了哪一步。",
+            "facts": [
+              {
+                "label": "心率来源",
+                "value": "Polar H10"
+              },
+              {
+                "label": "控制对象",
+                "value": "BowFlex T9"
+              }
+            ]
+          },
+          {
+            "kicker": "02｜预测",
+            "title": "先比较保持原速和主动调整",
+            "body": "作者在去年 11 月已经接通手动控制。12 月 12 日公开的源码还包含第九版目标心率控制器。它在维持和逐步降低目标的阶段，每收到一次新读数，就对未来 150 秒做一次推算，最多比较 375 组小幅改变速度与坡度的方案。保持不动也参与比较。只有新方案明显占优，面板才请求执行其中的第一步，再等下一个读数重新计算。模型会根据本次运动中的反馈修正参数，结束时清掉这次学习结果，下一次不会直接套用上次的反应。",
+            "facts": [
+              {
+                "label": "控制方法",
+                "value": "模型预测控制"
+              },
+              {
+                "label": "预测窗口",
+                "value": "150 秒"
+              }
+            ]
+          },
+          {
+            "kicker": "03｜边界",
+            "title": "面板退出训练，跑带是否停下仍要确认",
+            "body": "这次公开的是第三方源码，需要用 PlatformIO 编译。作者给出的默认配置没有绑定真实跑步机，使用者还要核对蓝牙设备名、机型和软件版本。版本不符时连接只读。发出调整请求后，程序要在五秒内收到写入回复和设备成功消息才认定接受，答复不明确时会阻止新的调整。作者特别指出，蓝牙断开会结束面板上的自动训练，跑带此时如何响应尚未验证。原机停止键和安全钥匙必须保留，不能依靠无线面板急停。",
+            "facts": [
+              {
+                "label": "构建环境",
+                "value": "PlatformIO，Arduino 3.0.7"
+              },
+              {
+                "label": "确认条件",
+                "value": "五秒内收到两种回复"
+              }
+            ]
+          },
+          {
+            "kicker": "04｜核价",
+            "title": "买触控版要看完整货号",
+            "body": "1 月 2 日核对的大陆商品是微雪 31726，采用板载天线，支持五点电容触控。中国商城目录标价 220.18 元，国际商城同货号单件标价 38.99 美元。选购时要分清不带触控的 LCD-7B 与外接天线的 7B-U，前者不具备这套界面需要的触摸输入。开发板价格不包含胸带和跑步机，也不包括社区程序的安装服务。作者仅在自己的 T9 上做过验证，已有其他型号跑步机的读者应先核对控制协议，板卡退换与第三方固件支持也需分别确认。",
+            "facts": [
+              {
+                "label": "大陆在售价",
+                "value": "220.18 元"
+              },
+              {
+                "label": "国际单件价",
+                "value": "38.99 美元"
+              }
+            ]
+          }
+        ]
+      },
+      "specs": [
+        {
+          "label": "SKU",
+          "value": "31726"
+        },
+        {
+          "label": "主控",
+          "value": "ESP32-S3，双核 LX7，最高 240 MHz"
+        },
+        {
+          "label": "屏幕",
+          "value": "7 英寸 LCD，1024 × 600 像素"
+        },
+        {
+          "label": "触控",
+          "value": "五点电容触控"
+        },
+        {
+          "label": "存储",
+          "value": "16 MB Flash，8 MB PSRAM"
+        },
+        {
+          "label": "无线连接",
+          "value": "板载天线，2.4 GHz Wi-Fi、低功耗蓝牙 5"
+        }
+      ],
+      "line": "国货自有",
+      "smartFeature": "开发板接收胸带心率，预测不同速度和坡度组合下的心率变化，再按控制规则向跑步机发送调整请求，减少手动切换设置的次数。",
+      "smartSourceUrl": "https://raw.githubusercontent.com/yyods/t9-hr-panel/d34829ca4e34125675e643902527ca001b64103e/README.md",
+      "chinaPrice": {
+        "value": 220.18,
+        "currency": "CNY",
+        "type": "在售价",
+        "sourceUrl": "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "checkedOn": "2027-01-02"
+      },
+      "purchaseLinks": [
+        {
+          "name": "微雪中国商城 · 31726 现货可下单",
+          "url": "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-7B.htm",
+          "market": "中国大陆"
+        },
+        {
+          "name": "Waveshare 国际商城 · 31726 可下单",
+          "url": "https://www.waveshare.com/esp32-s3-lcd-7b.htm?sku=31726",
+          "market": "国际市场"
+        }
+      ],
+      "verifiedSources": [
+        "https://www.waveshare.net/shop/ESP32-S3-Touch-LCD-7B.htm",
+        "https://www.waveshare.net/left_column/ESP32-Board-Kit.htm",
+        "https://docs.waveshare.net/ESP32-S3-Touch-LCD-7B/",
+        "https://github.com/yyods/t9-hr-panel/commit/d34829ca4e34125675e643902527ca001b64103e",
+        "https://raw.githubusercontent.com/yyods/t9-hr-panel/d34829ca4e34125675e643902527ca001b64103e/README.md",
+        "https://raw.githubusercontent.com/yyods/t9-hr-panel/d34829ca4e34125675e643902527ca001b64103e/docs/panel-7b.md",
+        "https://raw.githubusercontent.com/waveshareteam/ESP32-S3-Touch-LCD-7B/1317c3ccedd396a72944b5cd5be9363dde8c047c/README_ZH.md",
+        "https://www.waveshare.com/about_us",
+        "https://www.waveshare.com/esp32-s3-lcd-7b.htm?sku=31726"
+      ],
+      "admittedOn": "2027-01-02"
+    },
+    {
       "id": "classic-kenrokuen-rope-20240401",
       "name": "一棵九米高的松树，过冬为什么要用八百根绳？",
       "gist": "日本金泽的园丁在松树上方架起五根高柱，把绳子一根根分给横伸的枝条。帮松枝分担湿雪重量的办法，名字却来自苹果。",
