@@ -2,11 +2,11 @@
   "schema": 1,
   "day": "2027-01-02",
   "counts": {
-    "raw": 363,
-    "groups": 324,
+    "raw": 364,
+    "groups": 325,
     "merged": 39,
-    "firstSeen": 8,
-    "reportToday": 1,
+    "firstSeen": 9,
+    "reportToday": 2,
     "catalogueToday": 0,
     "samePage": 5,
     "withFields": 5,
@@ -14,7 +14,7 @@
     "namedSpecPages": 9,
     "withNamedFields": 5,
     "verify": 3,
-    "other": 6,
+    "other": 7,
     "undated": 4,
     "index": 129,
     "older": 150,
@@ -23,18 +23,18 @@
     "priceConflicts": 0,
     "targets": 94,
     "issued": 8,
-    "pending": 22,
-    "restricted": 0,
-    "pages": 72,
-    "readable": 55,
+    "pending": 15,
+    "restricted": 1,
+    "pages": 79,
+    "readable": 61,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 32,
+    "nativeImages": 37,
     "imageChecked": 6,
     "imageHeaders": 6,
     "salesReview": 0,
-    "nativeFeatures": 25,
-    "nativeSpecs": 19,
+    "nativeFeatures": 29,
+    "nativeSpecs": 21,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -407,11 +407,11 @@
     {
       "day": "2027-01-02",
       "counts": {
-        "raw": 363,
-        "groups": 324,
+        "raw": 364,
+        "groups": 325,
         "merged": 39,
-        "firstSeen": 8,
-        "reportToday": 1,
+        "firstSeen": 9,
+        "reportToday": 2,
         "catalogueToday": 0,
         "samePage": 5,
         "withFields": 5,
@@ -419,7 +419,7 @@
         "namedSpecPages": 9,
         "withNamedFields": 5,
         "verify": 3,
-        "other": 6,
+        "other": 7,
         "undated": 4,
         "index": 129,
         "older": 150,
@@ -428,18 +428,18 @@
         "priceConflicts": 0,
         "targets": 94,
         "issued": 8,
-        "pending": 22,
-        "restricted": 0,
-        "pages": 72,
-        "readable": 55,
+        "pending": 15,
+        "restricted": 1,
+        "pages": 79,
+        "readable": 61,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 32,
+        "nativeImages": 37,
         "imageChecked": 6,
         "imageHeaders": 6,
         "salesReview": 0,
-        "nativeFeatures": 25,
-        "nativeSpecs": 19,
+        "nativeFeatures": 29,
+        "nativeSpecs": 21,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -573,6 +573,33 @@
       "targets": [
         "https://prtimes.jp/main/html/rd/p/000000134.000085581.html"
       ],
+      "indexOnly": false,
+      "latestReport": "2027-01-02",
+      "headlineCNY": [],
+      "eventHints": [
+        "reference"
+      ],
+      "releaseDate": null,
+      "queue": "other",
+      "evidence": [],
+      "unverifiedPrices": []
+    },
+    {
+      "id": "c64062dc33d5c730e85a",
+      "model": null,
+      "firstSeen": "2027-01-02",
+      "links": [
+        {
+          "title": "Tesla Optimus Gen 3 humanoid wants you to believe it's doing everything on its own this time",
+          "url": "https://www.digitaltrends.com/cool-tech/tesla-optimus-gen-3-humanoid-finally-kicks-off-though-owning-one-remains-a-distant-dream/",
+          "source": "Digital Trends",
+          "index": false,
+          "firstSeen": "2027-01-02",
+          "reportDate": "2027-01-02",
+          "event": "reference"
+        }
+      ],
+      "targets": [],
       "indexOnly": false,
       "latestReport": "2027-01-02",
       "headlineCNY": [],
@@ -5589,7 +5616,8 @@
           "index": false,
           "firstSeen": "2026-12-29",
           "reportDate": "2026-12-29",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-29"
         }
       ],
       "targets": [
@@ -6437,7 +6465,8 @@
           "index": false,
           "firstSeen": "2026-12-24",
           "reportDate": "2026-12-24",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-24"
         }
       ],
       "targets": [
@@ -6681,7 +6710,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
@@ -8965,6 +8995,19 @@
               "variant": "左手"
             }
           ]
+        },
+        {
+          "url": "https://www.switch-science.com/products/10976",
+          "articleDate": "2026-12-14",
+          "event": null,
+          "prices": [
+            {
+              "value": 20302,
+              "currency": "JPY",
+              "basis": "日本店标价（缺货）",
+              "variant": "右手"
+            }
+          ]
         }
       ],
       "unverifiedPrices": []
@@ -9038,7 +9081,8 @@
           "index": false,
           "firstSeen": "2026-12-15",
           "reportDate": "2026-12-15",
-          "event": "sale"
+          "event": "sale",
+          "originalReportDate": "2026-12-15"
         },
         {
           "title": "到手 179 元：小米智能屏显开关 2（双开四键）开售，单火、零火均可用",
@@ -9064,7 +9108,23 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+          "articleDate": "2026-12-15",
+          "event": {
+            "type": "媒体报道开售",
+            "on": "2026-12-15"
+          },
+          "prices": [
+            {
+              "value": 179,
+              "currency": "CNY",
+              "basis": "定价"
+            }
+          ]
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -9108,7 +9168,8 @@
           "index": false,
           "firstSeen": "2026-12-16",
           "reportDate": "2026-12-11",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-11"
         },
         {
           "title": "普渡机器人在GITEX发布升级版D9人形机器人及多机器人智慧商场方案 - QQ News",
@@ -9131,7 +9192,17 @@
       ],
       "releaseDate": null,
       "queue": "older",
-      "evidence": [],
+      "evidence": [
+        {
+          "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+          "articleDate": "2026-12-11",
+          "event": {
+            "type": "厂商展示升级款",
+            "on": "2026-12-10"
+          },
+          "prices": []
+        }
+      ],
       "unverifiedPrices": []
     },
     {
@@ -10752,8 +10823,32 @@
     {
       "url": "https://www.cnx-software.com/2026/12/29/hiwonder-wonderduck-a-rockchip-rk3566-powered-duck-like-bipedal-robot-designed-for-reinforcement-learning/",
       "day": "2027-01-02",
-      "attempts": 1,
-      "status": "http-500"
+      "attempts": 2,
+      "previousStatus": "http-500",
+      "status": "ok",
+      "native": {
+        "title": "Hiwonder WonderDuck – A Rockchip RK3566-powered duck-like bipedal robot designed for reinforcement learning - CNX Software",
+        "articleDate": "2026-12-29",
+        "specs": [
+          "1GB",
+          "32GB",
+          "8MP",
+          "2.0GHz",
+          "0.8TOPS",
+          "7.4V",
+          "200mAh",
+          "8.4V",
+          "143.9mm",
+          "35mm",
+          "50Hz"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Hiwonder-WonderDuck-bipedal-robot-in-white-yellow-black-and-blue.jpg"
+      }
     },
     {
       "url": "https://www.gizmochina.com/2026/12/28/samsung-isocell-hpu-brings-bigger-pixels-to-a-1-1-1-inch-200mp-sensor/",
@@ -11044,6 +11139,21 @@
       }
     },
     {
+      "url": "https://www.ithome.com/1/046/913.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "韩国“超级人形机器人”亮相:身高 2.9 米、重达 2 吨,双臂可举起 600 公斤重物 - IT之家",
+        "articleDate": "2026-12-24",
+        "specs": [
+          "2.9米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/025807ff-d881-46b0-b2b5-5d0b12fce0fd.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000052.000066814.html",
       "day": "2027-01-02",
       "attempts": 1,
@@ -11085,6 +11195,21 @@
           "无线连接"
         ],
         "image": "https://www.gizmochina.com/wp-content/uploads/2026/12/asus-adol-ai-plush-robot-2.png"
+      }
+    },
+    {
+      "url": "https://www.ithome.com/1/046/462.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "宇树 G1-D 双臂人形机器人在汽配产线落地,承担多个工件上料与下料作业 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "2米"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/b0606611-b92c-4442-b237-7626acc716ca.jpg?x-bce-process=image/format,f_auto"
       }
     },
     {
@@ -11693,6 +11818,105 @@
           }
         ]
       }
+    },
+    {
+      "url": "https://www.switch-science.com/products/10976",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Amazing Hand - オープンソースロボットハンド(右手) — スイッチサイエンス",
+        "articleDate": null,
+        "specs": [
+          "400g",
+          "5V",
+          "5.5x2.5mm",
+          "1.89kg",
+          "40°C",
+          "150mm",
+          "2mm",
+          "10mm",
+          "16mm"
+        ],
+        "features": [
+          "差动控制"
+        ],
+        "image": "https://www.switch-science.com/cdn/shop/files/8c267ad2-cf82-4cc2-8830-c3a8dae0e649_1024x1024.jpg?v=1776759320",
+        "model": "Amazing Hand - オープンソースロボットハンド(右手)",
+        "sku": "10976",
+        "supplierSku": "SEEED-100063642",
+        "availability": "out-of-stock",
+        "reportedPrices": [
+          {
+            "value": 20302,
+            "currency": "JPY",
+            "basis": "日本店标价（缺货）",
+            "variant": "右手"
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000196044.html",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "unexpected-page"
+    },
+    {
+      "url": "https://news.mydrivers.com/1/1173/1173378.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "179元!小米智能屏显开关2开售:自带彩屏、四控开关--快科技--科技改变未来",
+        "articleDate": "2026-12-15",
+        "specs": [
+          "7.9mm",
+          "24GHz",
+          "10分钟"
+        ],
+        "features": [
+          "无线连接"
+        ],
+        "image": null,
+        "reportedPrices": [
+          {
+            "value": 179,
+            "currency": "CNY",
+            "basis": "定价"
+          }
+        ],
+        "eventHint": {
+          "type": "媒体报道开售",
+          "on": "2026-12-15"
+        }
+      }
+    },
+    {
+      "url": "https://www.gizmochina.com/2026/12/13/baseus-energeek-pro-gd31-200w-charging-station-launched-specs-price/",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "http-403"
+    },
+    {
+      "url": "https://www.pudurobotics.com/en/news/pudu-robotics-gitex-global-2026-d9-smart-mall-en",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "Pudu Robotics Debuts Upgraded PUDU D9 Humanoid, Showcases Multi-Robot \"Smart Mall\" at GITEX GLOBAL 2026",
+        "articleDate": "2026-12-11",
+        "features": [
+          "地形感知",
+          "仿生操作"
+        ],
+        "specs": [],
+        "image": "https://cdn.pudutech.com/banner_bbb8d7cbf8.PNG",
+        "eventHint": {
+          "type": "厂商展示升级款",
+          "on": "2026-12-10"
+        }
+      }
     }
   ],
   "worklist": [
@@ -11729,16 +11953,6 @@
     },
     {
       "hour": 15,
-      "family": "智能感知",
-      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
-      "url": "https://www.dfrobot.com.cn/goods-4393.html",
-      "listedCNY": 1799,
-      "stock": false,
-      "listing": "https://www.dfrobot.com.cn/category-217.html",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 16,
       "family": "语音交互",
       "title": "ESP32-P4-WIFI6-DB",
       "url": "https://www.waveshare.net/shop/ESP32-P4-WIFI6-DB.htm",
@@ -11748,13 +11962,23 @@
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
-      "hour": 17,
+      "hour": 16,
       "family": "移动机器人",
       "title": "UGV Beast PT Jetson Orin AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Beast-PT-Jetson-Orin-AI-Kit.htm",
       "listedCNY": 5262.1,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 17,
+      "family": "智能感知",
+      "title": "固态Flash激光面阵雷达传感器（探测距离15m,视场角120°×45°,100kLux）",
+      "url": "https://www.dfrobot.com.cn/goods-4393.html",
+      "listedCNY": 1799,
+      "stock": false,
+      "listing": "https://www.dfrobot.com.cn/category-217.html",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {
@@ -11821,22 +12045,22 @@
     },
     {
       "hour": 1,
-      "family": "智能感知",
-      "title": "OAK-D-Lite",
-      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
-      "listedCNY": 2290,
-      "stock": false,
-      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
-      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
-    },
-    {
-      "hour": 2,
       "family": "移动机器人",
       "title": "UGV Rover M2 PI5 AI Kit",
       "url": "https://www.waveshare.net/shop/UGV-Rover-M2-PI5-AI-Kit.htm",
       "listedCNY": 3532.98,
       "stock": false,
       "listing": "https://www.waveshare.net/left_column/new.htm",
+      "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
+    },
+    {
+      "hour": 2,
+      "family": "智能感知",
+      "title": "OAK-D-Lite",
+      "url": "https://www.waveshare.net/shop/OAK-D-Lite.htm",
+      "listedCNY": 2290,
+      "stock": false,
+      "listing": "https://www.waveshare.net/left_column/AI-Board-Kit.htm",
       "firstCheck": "先查同型号可下单状态和版本，再查首次发布与图权"
     },
     {

@@ -1,11 +1,11 @@
 {
   "day": "2027-01-02",
   "searched": 120,
-  "examined": 21,
-  "apiCalls": 14,
-  "readme": 21,
+  "examined": 3,
+  "apiCalls": 3,
+  "readme": 3,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1213,11 +1213,6 @@
       "retryAt": 1798805141568
     },
     {
-      "name": "Cui-Tianfu/erhai-face",
-      "updated": "2027-01-01T03:47:57Z",
-      "day": "2027-01-01"
-    },
-    {
       "name": "sipeed/OpenMaix-V",
       "updated": "2026-12-31T15:34:07Z",
       "day": "2027-01-01"
@@ -1311,12 +1306,6 @@
       "name": "Malio1105/TideDesk",
       "updated": "2026-12-30T14:00:02Z",
       "day": "2027-01-01"
-    },
-    {
-      "name": "zlNumber/Tongzhi",
-      "updated": "2026-12-31T17:15:03Z",
-      "day": "2027-01-01",
-      "retryAt": 1798812594980
     },
     {
       "name": "marxsen4you-svg/uvibe-mcp",
@@ -2877,23 +2866,39 @@
       "updated": "2027-01-02T05:50:02Z",
       "day": "2027-01-02",
       "retryAt": 1798891437224
+    },
+    {
+      "name": "Cui-Tianfu/erhai-face",
+      "updated": "2027-01-02T02:24:09Z",
+      "day": "2027-01-02"
+    },
+    {
+      "name": "1314521gjy/cyber-slave-owner",
+      "updated": "2027-01-01T18:25:05Z",
+      "day": "2027-01-02"
+    },
+    {
+      "name": "zlNumber/Tongzhi",
+      "updated": "2027-01-01T11:08:37Z",
+      "day": "2027-01-02",
+      "retryAt": 1798901597337
     }
   ],
   "searches": [
     {
       "date": "created",
-      "term": "walkthrough in:readme",
+      "term": "\"演示视频\" in:readme",
       "returned": 60,
-      "eligible": 53
+      "eligible": 57
     },
     {
       "date": "created",
-      "term": "\"sample report\" in:readme",
+      "term": "\"离线\" \"样例\" in:readme",
       "returned": 60,
-      "eligible": 54
+      "eligible": 53
     }
   ],
-  "releases": 6,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
