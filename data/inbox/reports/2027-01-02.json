@@ -22,18 +22,18 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 17,
+      "admitted": 18,
       "gap": 0,
       "waiting": 6,
       "stalled": 6,
       "visible": 14,
-      "pendingRelease": 3,
+      "pendingRelease": 4,
       "openTopics": 17,
       "nextDayDrafts": 12,
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 11,
+      "rehearsed": 12,
       "verifiedReserveGap": 0
     },
     "startup": {
@@ -50,8 +50,8 @@
       "reserveGap": 8,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 0,
-      "verifiedReserveGap": 10
+      "rehearsed": 2,
+      "verifiedReserveGap": 8
     },
     "flash": {
       "label": "发布快讯",
@@ -116,21 +116,20 @@
         "intel-google-custom-search-json-20270101",
         "intel-nl-solar-netting-20270101",
         "intel-nsw-eid-sheep-20270101",
+        "intel-pl-ksef-batch-payments-20270101",
         "intel-sg-corenet-cop4-20270101",
         "intel-uk-niton-navtex-20270101",
-        "intel-vn-lach-huyen-customs-20270101"
+        "intel-vn-lach-huyen-customs-20270101",
+        "startup-aio2o-webforai-korea-vietnam-20261214",
+        "startup-impulse-space-mira-gdc-20261208"
       ],
       "failed": [
         "intel-br-fio-b-gd2-20270101",
         "intel-india-vahan-29ca-20270101"
       ],
-      "untested": [
-        "intel-pl-ksef-batch-payments-20270101",
-        "startup-aio2o-webforai-korea-vietnam-20261214",
-        "startup-impulse-space-mira-gdc-20261208"
-      ]
+      "untested": []
     },
-    "checkedAt": "2027-01-02T05:00:44.512Z",
+    "checkedAt": "2027-01-02T07:24:40.617Z",
     "eligibleIds": [
       "classic-cragside-library-lamps-1880",
       "classic-fisgard-iron-stairs-1860",
@@ -175,7 +174,7 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 16,
+    "pending": 17,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -184,8 +183,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 62,
-  "totalAdmitted": 48,
+  "uniqueAdmitted": 63,
+  "totalAdmitted": 49,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -203,7 +202,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 17,
+      "admitted": 18,
       "waiting": 2,
       "reference": 10
     },
@@ -397,7 +396,7 @@
     },
     "intel": {
       "today": {
-        "total": 17,
+        "total": 18,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -448,7 +447,7 @@
         ]
       },
       "lastSevenDays": {
-        "total": 129,
+        "total": 130,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -490,9 +489,7 @@
           "PL": 1,
           "NL": 1
         },
-        "concentrated": [
-          "CN"
-        ],
+        "concentrated": [],
         "topSources": [
           [
             "pib.gov.in",
@@ -517,7 +514,7 @@
         ]
       },
       "next": {
-        "total": 11,
+        "total": 12,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -526,6 +523,7 @@
           "FR": 1,
           "NL": 1,
           "AU": 1,
+          "PL": 1,
           "SG": 1,
           "GB": 1,
           "VN": 1
@@ -535,6 +533,7 @@
           "FR": 1,
           "NL": 1,
           "AU": 1,
+          "PL": 1,
           "SG": 1,
           "GB": 1,
           "VN": 1
@@ -698,14 +697,31 @@
         ]
       },
       "next": {
-        "total": 0,
-        "subjects": {},
+        "total": 2,
+        "subjects": {
+          "KR": 1,
+          "US": 1
+        },
         "subjectUnknown": 0,
         "markets": {},
-        "sources": {},
-        "exposed": {},
+        "sources": {
+          "KR": 1
+        },
+        "exposed": {
+          "KR": 1,
+          "US": 1
+        },
         "concentrated": [],
-        "topSources": []
+        "topSources": [
+          [
+            "nasa.gov",
+            1
+          ],
+          [
+            "newswire.co.kr",
+            1
+          ]
+        ]
       }
     }
   },
@@ -797,6 +813,7 @@
     "intel-plaud-cloud-files-20261231",
     "intel-sanmen-6-first-concrete-20270101",
     "intel-sg-erp2-obu-20270101",
+    "intel-uk-cbam-records-20270101",
     "intel-uk-eu-ev-cell-origin-20270101",
     "intel-vanki-wind-sixth-20261231",
     "intel-wpd-293-germany-20261231",
@@ -875,6 +892,7 @@
     "intel-cn-gb47834-pv-efficiency-20270101",
     "intel-ny-raise-reporting-20270101",
     "intel-sanmen-6-first-concrete-20270101",
+    "intel-uk-cbam-records-20270101",
     "startup-22robotics-maihama-factory-20270101",
     "startup-circular-app-corrections-20261224",
     "startup-junipeer-flakten-orders-20261119",
