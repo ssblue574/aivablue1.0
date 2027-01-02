@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 26,
+      "admitted": 27,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 20,
-      "pendingRelease": 6,
+      "pendingRelease": 7,
       "openTopics": 6,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -187,7 +187,7 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 18,
+    "pending": 19,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -196,8 +196,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 64,
-  "totalAdmitted": 50,
+  "uniqueAdmitted": 65,
+  "totalAdmitted": 51,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -220,7 +220,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 26,
+      "admitted": 27,
       "waiting": 0,
       "reference": 10
     }
@@ -755,8 +755,18 @@
   },
   "candidateIdsToday": 89,
   "selectedIds": 58,
-  "assignedDistinct": 59,
+  "assignedDistinct": 61,
   "batches": [
+    {
+      "version": "06331210ee9e39919d899d8dcd991cb76a5b46364c7dbea2e031076ac215031b",
+      "planned": 58,
+      "inLibrary": 0,
+      "explicitA": 0,
+      "admitted": 2,
+      "waiting": 0,
+      "held": 0,
+      "live": 0
+    },
     {
       "version": "b74cdb92dc033d1eca45785cb6ebd45881ed03695e76748e7459bf98e5389c5b",
       "planned": 58,
@@ -772,14 +782,14 @@
       "planned": 58,
       "inLibrary": 0,
       "explicitA": 0,
-      "admitted": 2,
+      "admitted": 0,
       "waiting": 0,
       "held": 0,
       "live": 0
     }
   ],
   "alternates": {
-    "available": 29,
+    "available": 27,
     "admitted": 0
   },
   "plannedInLibrary": 0,
@@ -800,6 +810,7 @@
     "classic-jodrell-tilt-bearings-19570802",
     "classic-kenrokuen-rope-20240401",
     "classic-klemzig-guidewheel-1986",
+    "classic-laval-twin-outlets-1878",
     "classic-loschwitz-haul-rope-19010506",
     "classic-luna-sodium-cloud-19590102",
     "classic-m2f1-lakebed-tow-19630816",
@@ -901,6 +912,7 @@
   "awaitingReleaseIds": [
     "classic-baiheliang-pressure-20090518",
     "classic-kenrokuen-rope-20240401",
+    "classic-laval-twin-outlets-1878",
     "classic-rogers-tupper-gap-1966",
     "classic-svalbard-cooling-20080226",
     "classic-wanamaker-court-19110622",
