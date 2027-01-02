@@ -1,0 +1,28 @@
+{
+  "id": "flash-rollpair-backup-restore-20270102",
+  "channel": "flash",
+  "kind": "flash",
+  "line": "资讯",
+  "launch": true,
+  "occurredAt": "2027-01-02",
+  "sourceUrl": "https://github.com/jayantkjais/keepsake-check/releases/tag/v1.2.0",
+  "eventSourceUrl": "https://github.com/jayantkjais/keepsake-check/releases/tag/v1.2.0",
+  "verifiedSources": [
+    "https://github.com/jayantkjais/keepsake-check/releases/tag/v1.2.0",
+    "https://raw.githubusercontent.com/jayantkjais/keepsake-check/30ef98cfa03a7c9015641a1ee517446052ac2fdc/README.md",
+    "https://github.com/jayantkjais/keepsake-check/releases/download/v1.2.0/rollpair.html",
+    "https://raw.githubusercontent.com/jayantkjais/keepsake-check/30ef98cfa03a7c9015641a1ee517446052ac2fdc/src/example.ts",
+    "https://raw.githubusercontent.com/jayantkjais/keepsake-check/30ef98cfa03a7c9015641a1ee517446052ac2fdc/tests/web.mjs"
+  ],
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://raw.githubusercontent.com/jayantkjais/keepsake-check/30ef98cfa03a7c9015641a1ee517446052ac2fdc/docs/report.jpg",
+  "imageLicenseUrl": "https://raw.githubusercontent.com/jayantkjais/keepsake-check/30ef98cfa03a7c9015641a1ee517446052ac2fdc/LICENSE",
+  "imageCredit": "Rollpair 六文件样例比对报告界面。Copyright (c) 2026 Jayant Jaiswal，MIT License。",
+  "source": "Rollpair 作者 Jayant Jaiswal",
+  "eventName": "Rollpair v1.2.0 照片备份修复与撤销交互演示",
+  "title": "照片还在，动态片段却丢了？Rollpair 演示如何核对备份",
+  "lead": "1月2日，Jayant Jaiswal 发布 Rollpair v1.2.0，用一组旅行照片演示如何找出备份里缺失或被改动的文件。补回两份样本后，匹配数从四项升到六项，撤销后又回到四项。",
+  "content": "在桌面浏览器打开离线版，选择海岸旅行样例。六份原件中，港口照片换了文件夹，名字也从 Harbour.jpg 改成了 Marina.jpg。两份文件的字节完全相同，工具把它计入已匹配的四项。\n\n点开另外两项就能看出差别。明信片的静态图片还在，配套的短片却没有备份。帆船照片也没丢，但旁边记录照片说明的 JSON 文件被清空了说明文字。选择字节对比，可以看到第一个差异出现在第 13 个字节。\n\n点击「Restore the two sample files」，程序在内存中补回短片和原始说明，再次核对。点击「Undo sample repair」即可复原缺损状态。这两个按钮只操作样例。核对自己的资料时，可以选择文件夹或小于 4 GiB 的普通 ZIP 压缩包，加密包和分卷包需先解压到文件夹。",
+  "insight": "备份时可以把一张照片、配套视频和说明文件当作一组来检查。静态图能打开，只能确认这一项可读。清空存储卡前，还应从备份中试播动态片段，核对照片说明。"
+}
