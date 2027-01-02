@@ -22,19 +22,19 @@
     "covered": 2,
     "priceConflicts": 0,
     "targets": 94,
-    "issued": 8,
-    "pending": 15,
+    "issued": 4,
+    "pending": 13,
     "restricted": 1,
-    "pages": 79,
-    "readable": 61,
+    "pages": 81,
+    "readable": 64,
     "nativePrice": 9,
     "nativeCNY": 1,
-    "nativeImages": 37,
+    "nativeImages": 40,
     "imageChecked": 6,
     "imageHeaders": 6,
     "salesReview": 0,
-    "nativeFeatures": 29,
-    "nativeSpecs": 21,
+    "nativeFeatures": 30,
+    "nativeSpecs": 23,
     "priceHints": 0,
     "specHints": 0,
     "researchLeads": 68
@@ -427,19 +427,19 @@
         "covered": 2,
         "priceConflicts": 0,
         "targets": 94,
-        "issued": 8,
-        "pending": 15,
+        "issued": 4,
+        "pending": 13,
         "restricted": 1,
-        "pages": 79,
-        "readable": 61,
+        "pages": 81,
+        "readable": 64,
         "nativePrice": 9,
         "nativeCNY": 1,
-        "nativeImages": 37,
+        "nativeImages": 40,
         "imageChecked": 6,
         "imageHeaders": 6,
         "salesReview": 0,
-        "nativeFeatures": 29,
-        "nativeSpecs": 21,
+        "nativeFeatures": 30,
+        "nativeSpecs": 23,
         "priceHints": 0,
         "specHints": 0,
         "researchLeads": 68
@@ -6805,7 +6805,8 @@
           "index": false,
           "firstSeen": "2026-12-23",
           "reportDate": "2026-12-23",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-23"
         }
       ],
       "targets": [
@@ -7353,7 +7354,8 @@
           "index": false,
           "firstSeen": "2026-12-22",
           "reportDate": "2026-12-22",
-          "event": "announcement"
+          "event": "announcement",
+          "originalReportDate": "2026-12-22"
         }
       ],
       "targets": [
@@ -7683,7 +7685,8 @@
           "index": false,
           "firstSeen": "2026-12-21",
           "reportDate": "2026-12-21",
-          "event": "reference"
+          "event": "reference",
+          "originalReportDate": "2026-12-21"
         }
       ],
       "targets": [
@@ -11219,6 +11222,22 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/046/094.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "加速进化 BOOSTER 1 人形机器人亮相:身高 95cm,全身 23 个自由度 - IT之家",
+        "articleDate": "2026-12-23",
+        "specs": [
+          "95cm",
+          "15kg"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/0f5b603d-97c2-4f81-bb9c-be29364ee38e.jpg"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000000132.000085581.html",
       "day": "2027-01-02",
       "attempts": 1,
@@ -11237,6 +11256,24 @@
       "status": "unexpected-page"
     },
     {
+      "url": "https://www.ithome.com/1/045/802.htm",
+      "day": "2027-01-02",
+      "attempts": 1,
+      "status": "ok",
+      "native": {
+        "title": "自变量发布新一代通用服务机器人“椰仔”:搭载旗舰具身模型,覆盖多元场景 - IT之家",
+        "articleDate": "2026-12-22",
+        "specs": [
+          "60厘米",
+          "4厘米",
+          "1.8米",
+          "4小时"
+        ],
+        "features": [],
+        "image": "https://img.ithome.com/newsuploadfiles/2026/12/4f9e1ba1-4c1b-4325-9d60-2abfb9576c90.jpg?x-bce-process=image/format,f_auto"
+      }
+    },
+    {
       "url": "https://prtimes.jp/main/html/rd/p/000002236.000005089.html",
       "day": "2027-01-02",
       "attempts": 1,
@@ -11251,8 +11288,33 @@
     {
       "url": "https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/",
       "day": "2027-01-02",
-      "attempts": 1,
-      "status": "http-500"
+      "attempts": 2,
+      "previousStatus": "http-500",
+      "status": "ok",
+      "native": {
+        "title": "Mini Pupper 4 – A 12-DoF robot dog with ESP32-S3, Arduino UNO Q, or Raspberry Pi 5 (Crowdfunding) - CNX Software",
+        "articleDate": "2026-12-21",
+        "specs": [
+          "240MHz",
+          "8MB",
+          "16MB",
+          "2.4GHz",
+          "2.0GHz",
+          "845MHz",
+          "160MHz",
+          "2GB",
+          "4GB",
+          "32GB",
+          "8MP",
+          "200Hz"
+        ],
+        "features": [
+          "触控交互",
+          "智能家居控制",
+          "无线连接"
+        ],
+        "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Mini-Pupper-4-%E2%80%93-MangDangs-open-source-12-DoF-quadruped-robot-for-robotics-education-and-reinforcement-learning.jpg"
+      }
     },
     {
       "url": "https://news.mydrivers.com/1/1174/1174653.htm",
@@ -11384,8 +11446,9 @@
     {
       "url": "https://prtimes.jp/main/html/rd/p/000000028.000049450.html",
       "day": "2027-01-02",
-      "attempts": 1,
-      "status": "request-failed"
+      "attempts": 2,
+      "previousStatus": "request-failed",
+      "status": "unexpected-page"
     },
     {
       "url": "https://news.mydrivers.com/1/1173/1173752.htm",
@@ -11938,7 +12001,7 @@
       "url": "https://store.dji.com/cn/product/dji-mic-mini-2?set_region=CN",
       "listedCNY": 599,
       "stock": true,
-      "checkedAt": "2027-01-02T02:16:55.600Z",
+      "checkedAt": "2027-01-02T10:06:39.142Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
@@ -11948,7 +12011,7 @@
       "url": "https://www.garmin.com.cn/products/sports-recreation/edge-explore-3-plus/",
       "listedCNY": 3990,
       "stock": true,
-      "checkedAt": "2027-01-02T05:00:05.301Z",
+      "checkedAt": "2027-01-02T10:06:37.965Z",
       "firstCheck": "先复查同款库存与智能能力，再核近30天首次发布或实装、独立图权"
     },
     {
