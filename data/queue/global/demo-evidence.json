@@ -1,11 +1,11 @@
 {
   "day": "2027-01-02",
-  "searched": 120,
-  "examined": 21,
-  "apiCalls": 12,
-  "readme": 21,
+  "searched": 88,
+  "examined": 2,
+  "apiCalls": 3,
+  "readme": 2,
   "refused": 0,
-  "status": "ok",
+  "status": "http-403",
   "candidates": [],
   "transportErrors": 0,
   "apiTexts": 0,
@@ -1050,12 +1050,6 @@
       "name": "Praket7/AeroTrace",
       "updated": "2027-01-01T05:00:51Z",
       "day": "2027-01-01"
-    },
-    {
-      "name": "Yoxtomato/CardForge",
-      "updated": "2026-12-31T13:26:35Z",
-      "day": "2027-01-01",
-      "retryAt": 1798801253196
     },
     {
       "name": "dautuan88/fem_-workbench",
@@ -2805,23 +2799,34 @@
       "name": "abdallah-mosulhy/agents-md-impact",
       "updated": "2027-01-01T00:00:40Z",
       "day": "2027-01-02"
+    },
+    {
+      "name": "budeglobal/bude-pygame-projects",
+      "updated": "2027-01-02T04:57:54Z",
+      "day": "2027-01-02"
+    },
+    {
+      "name": "Yoxtomato/CardForge",
+      "updated": "2026-12-31T13:26:35Z",
+      "day": "2027-01-02",
+      "retryAt": 1798887478783
     }
   ],
   "searches": [
     {
-      "date": "created",
-      "term": "\"demo.mp4\" in:readme",
+      "date": "pushed",
+      "term": "\"interactive demo\" in:readme",
       "returned": 60,
-      "eligible": 54
+      "eligible": 57
     },
     {
       "date": "created",
-      "term": "\"demo.html\" in:readme",
-      "returned": 60,
-      "eligible": 52
+      "term": "\"交互演示\" in:readme",
+      "returned": 28,
+      "eligible": 26
     }
   ],
-  "releases": 7,
+  "releases": 0,
   "withDemo": 0,
   "alreadySubmitted": 0
 }
