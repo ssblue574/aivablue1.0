@@ -73,12 +73,12 @@
     "classic": {
       "label": "精选",
       "target": 10,
-      "admitted": 24,
+      "admitted": 26,
       "gap": 0,
       "waiting": 3,
       "stalled": 3,
       "visible": 20,
-      "pendingRelease": 4,
+      "pendingRelease": 6,
       "openTopics": 6,
       "nextDayDrafts": 10,
       "reserveGap": 0,
@@ -175,7 +175,7 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 14,
+    "pending": 16,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -184,8 +184,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 60,
-  "totalAdmitted": 46,
+  "uniqueAdmitted": 62,
+  "totalAdmitted": 48,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -208,7 +208,7 @@
       "reference": 10
     },
     "精选": {
-      "admitted": 24,
+      "admitted": 26,
       "waiting": 0,
       "reference": 10
     }
@@ -757,6 +757,7 @@
     "arduino-due-a000062-eu",
     "arduino-portenta-h7-abx00042-eu",
     "arduino-uno-r3-a000066-eu",
+    "classic-baiheliang-pressure-20090518",
     "classic-canon-f1-film-back-1971",
     "classic-cape-henry-daymark-1881",
     "classic-chestnut-hill-leavitt-1894",
@@ -780,6 +781,7 @@
     "classic-svalbard-cooling-20080226",
     "classic-tehachapi-overlap-1876",
     "classic-thomas-point-ice-fender-1875",
+    "classic-wanamaker-court-19110622",
     "classic-zhaolin-lamp-groove-19630207",
     "flash-truth-citation-chain-20270101",
     "intel-au-stc-home-battery-20270101",
@@ -864,9 +866,11 @@
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
   ],
   "awaitingReleaseIds": [
+    "classic-baiheliang-pressure-20090518",
     "classic-kenrokuen-rope-20240401",
     "classic-rogers-tupper-gap-1966",
     "classic-svalbard-cooling-20080226",
+    "classic-wanamaker-court-19110622",
     "classic-zhaolin-lamp-groove-19630207",
     "intel-cn-gb47834-pv-efficiency-20270101",
     "intel-ny-raise-reporting-20270101",
