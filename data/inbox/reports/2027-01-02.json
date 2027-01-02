@@ -33,8 +33,8 @@
       "reserveGap": 0,
       "writeNow": 0,
       "met": true,
-      "rehearsed": 9,
-      "verifiedReserveGap": 1
+      "rehearsed": 11,
+      "verifiedReserveGap": 0
     },
     "startup": {
       "label": "初创雷达",
@@ -108,6 +108,7 @@
         "classic-shrewsbury-ironframe-1797",
         "classic-wada-attic-braces-19951226",
         "classic-yuliang-stonelock-2001",
+        "intel-apple-california-age-range-20270101",
         "intel-aws-support-transition-20270101",
         "intel-cn-gb47955-assisted-driving-20270101",
         "intel-eu-offshore-ets-20270101",
@@ -116,18 +117,16 @@
         "intel-nl-solar-netting-20270101",
         "intel-nsw-eid-sheep-20270101",
         "intel-sg-corenet-cop4-20270101",
-        "intel-uk-niton-navtex-20270101"
+        "intel-uk-niton-navtex-20270101",
+        "intel-vn-lach-huyen-customs-20270101"
       ],
       "failed": [
         "intel-br-fio-b-gd2-20270101",
         "intel-india-vahan-29ca-20270101"
       ],
-      "untested": [
-        "intel-apple-california-age-range-20270101",
-        "intel-vn-lach-huyen-customs-20270101"
-      ]
+      "untested": []
     },
-    "checkedAt": "2027-01-02T00:54:18.751Z",
+    "checkedAt": "2027-01-02T02:32:01.159Z",
     "eligibleIds": [
       "classic-cragside-library-lamps-1880",
       "classic-fisgard-iron-stairs-1860",
@@ -509,7 +508,7 @@
         ]
       },
       "next": {
-        "total": 9,
+        "total": 11,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
@@ -519,7 +518,8 @@
           "NL": 1,
           "AU": 1,
           "SG": 1,
-          "GB": 1
+          "GB": 1,
+          "VN": 1
         },
         "exposed": {
           "CN": 1,
@@ -527,7 +527,8 @@
           "NL": 1,
           "AU": 1,
           "SG": 1,
-          "GB": 1
+          "GB": 1,
+          "VN": 1
         },
         "concentrated": [],
         "topSources": [
@@ -536,19 +537,19 @@
             1
           ],
           [
+            "dangcongsan.vn",
+            1
+          ],
+          [
+            "developer.apple.com",
+            1
+          ],
+          [
             "developers.google.com",
             1
           ],
           [
             "docs.aws.amazon.com",
-            1
-          ],
-          [
-            "gov.uk",
-            1
-          ],
-          [
-            "info.corenet.gov.sg",
             1
           ]
         ]
