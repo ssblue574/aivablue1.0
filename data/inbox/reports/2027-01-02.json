@@ -22,12 +22,12 @@
     "intel": {
       "label": "前沿资讯",
       "target": 10,
-      "admitted": 18,
+      "admitted": 19,
       "gap": 0,
       "waiting": 6,
       "stalled": 6,
       "visible": 14,
-      "pendingRelease": 4,
+      "pendingRelease": 5,
       "openTopics": 17,
       "nextDayDrafts": 12,
       "reserveGap": 0,
@@ -174,7 +174,7 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 17,
+    "pending": 18,
     "needed": 0,
     "budget": {
       "used": 1,
@@ -183,8 +183,8 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 63,
-  "totalAdmitted": 49,
+  "uniqueAdmitted": 64,
+  "totalAdmitted": 50,
   "lines": {
     "科技": {
       "admitted": 0,
@@ -202,7 +202,7 @@
       "reference": 12
     },
     "资讯": {
-      "admitted": 18,
+      "admitted": 19,
       "waiting": 2,
       "reference": 10
     },
@@ -396,11 +396,12 @@
     },
     "intel": {
       "today": {
-        "total": 18,
+        "total": 19,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "VN": 1,
           "CN": 3,
           "AU": 1,
           "CA": 1,
@@ -412,6 +413,7 @@
           "SE": 1
         },
         "exposed": {
+          "VN": 1,
           "CN": 3,
           "AU": 1,
           "CA": 1,
@@ -447,11 +449,12 @@
         ]
       },
       "lastSevenDays": {
-        "total": 130,
+        "total": 131,
         "subjects": {},
         "subjectUnknown": null,
         "markets": {},
         "sources": {
+          "VN": 8,
           "CN": 26,
           "AU": 2,
           "CA": 1,
@@ -463,7 +466,6 @@
           "SE": 1,
           "KR": 5,
           "HK": 7,
-          "VN": 7,
           "BR": 2,
           "FR": 1,
           "EG": 2,
@@ -471,6 +473,7 @@
           "NL": 1
         },
         "exposed": {
+          "VN": 8,
           "CN": 26,
           "AU": 2,
           "CA": 1,
@@ -482,7 +485,6 @@
           "SE": 1,
           "KR": 5,
           "HK": 7,
-          "VN": 7,
           "BR": 2,
           "FR": 1,
           "EG": 2,
@@ -807,6 +809,7 @@
     "intel-eu-ecall-packet-20270101",
     "intel-eu-heat-pump-duct-20270101",
     "intel-gb48001-mechanical-release-20270101",
+    "intel-hanoi-lez-dispatch-20270101",
     "intel-mataian-bridge-north-20261231",
     "intel-ny-raise-reporting-20270101",
     "intel-php82-upstream-20261231",
@@ -890,6 +893,7 @@
     "classic-wanamaker-court-19110622",
     "classic-zhaolin-lamp-groove-19630207",
     "intel-cn-gb47834-pv-efficiency-20270101",
+    "intel-hanoi-lez-dispatch-20270101",
     "intel-ny-raise-reporting-20270101",
     "intel-sanmen-6-first-concrete-20270101",
     "intel-uk-cbam-records-20270101",
