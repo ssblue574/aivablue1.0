@@ -39,16 +39,16 @@
     "startup": {
       "label": "初创雷达",
       "target": 10,
-      "admitted": 7,
-      "gap": 3,
+      "admitted": 9,
+      "gap": 1,
       "waiting": 2,
       "stalled": 2,
       "visible": 7,
-      "pendingRelease": 0,
+      "pendingRelease": 2,
       "openTopics": 41,
       "nextDayDrafts": 0,
       "reserveGap": 10,
-      "writeNow": 3,
+      "writeNow": 1,
       "met": false,
       "rehearsed": 0,
       "verifiedReserveGap": 10
@@ -170,8 +170,8 @@
   "publication": {
     "nextCheck": "2027-01-02T21:00:00+08:00",
     "threshold": 10,
-    "pending": 0,
-    "needed": 10,
+    "pending": 2,
+    "needed": 8,
     "budget": {
       "used": 1,
       "limit": 2,
@@ -179,7 +179,7 @@
     },
     "targetDay": "2027-01-02"
   },
-  "uniqueAdmitted": 46,
+  "uniqueAdmitted": 48,
   "totalAdmitted": 38,
   "lines": {
     "科技": {
@@ -557,28 +557,30 @@
     },
     "startup": {
       "today": {
-        "total": 7,
+        "total": 9,
         "subjects": {
+          "KR": 2,
+          "US": 3,
           "JP": 2,
-          "KR": 1,
           "CN": 1,
-          "US": 2,
           "NZ": 1
         },
         "subjectUnknown": 0,
         "markets": {},
         "sources": {
+          "KR": 1,
           "JP": 2
         },
         "exposed": {
+          "KR": 2,
+          "US": 3,
           "JP": 2,
-          "KR": 1,
           "CN": 1,
-          "US": 2,
           "NZ": 1
         },
         "concentrated": [
           "JP",
+          "KR",
           "US"
         ],
         "topSources": [
@@ -599,18 +601,18 @@
             1
           ],
           [
-            "zipline.com",
+            "businesswire.com",
             1
           ]
         ]
       },
       "lastSevenDays": {
-        "total": 64,
+        "total": 66,
         "subjects": {
+          "KR": 6,
+          "US": 14,
           "JP": 10,
-          "KR": 5,
           "CN": 11,
-          "US": 13,
           "NZ": 2,
           "DE": 3,
           "IT": 1,
@@ -630,17 +632,17 @@
         "subjectUnknown": 1,
         "markets": {},
         "sources": {
+          "KR": 2,
           "JP": 6,
-          "KR": 1,
           "SE": 2,
           "DE": 1,
           "CN": 1
         },
         "exposed": {
+          "KR": 6,
+          "US": 14,
           "JP": 10,
-          "KR": 5,
           "CN": 11,
-          "US": 13,
           "NZ": 2,
           "DE": 3,
           "IT": 1,
@@ -670,15 +672,15 @@
             2
           ],
           [
+            "newswire.co.kr",
+            2
+          ],
+          [
             "advance-composite.co.jp",
             1
           ],
           [
             "agilityrobotics.com",
-            1
-          ],
-          [
-            "aillis.jp",
             1
           ]
         ]
@@ -705,7 +707,7 @@
   },
   "startup": {
     "since": "2027-01-02",
-    "admitted": 7,
+    "admitted": 9,
     "target": 10
   },
   "candidateIdsToday": 88,
@@ -773,6 +775,8 @@
     "startup-bak-cobak-requirements-20261208",
     "startup-hyperaccel-thailand-bertha500-20261228",
     "startup-hyperhands-f1-dubai-20261209",
+    "startup-shuny-tech-seaweed-film-20261229",
+    "startup-vdyne-trinova-trivita-20261201",
     "startup-wunder-cleargen-rooftops-20261207",
     "startup-zipline-amazon-now-20261218",
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
@@ -825,7 +829,10 @@
     "startup-zipline-amazon-now-20261218",
     "waveshare-esp32-s3-touch-amoled-143-30106-cn"
   ],
-  "awaitingReleaseIds": [],
+  "awaitingReleaseIds": [
+    "startup-shuny-tech-seaweed-film-20261229",
+    "startup-vdyne-trinova-trivita-20261201"
+  ],
   "waitingIds": [
     "classic-harrison-siebe-brine-1857",
     "classic-mckay-stripper-bins-1885",

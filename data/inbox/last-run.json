@@ -1,8 +1,16 @@
 {
-  "at": "2027-01-02T10:14:18.317+08:00",
-  "accepted": 0,
+  "at": "2027-01-02T10:16:10.172+08:00",
+  "accepted": 2,
+  "cards": 0,
+  "articles": 2,
   "rejected": 3,
   "skipped": 0,
+  "acceptedIds": [
+    "startup-shuny-tech-seaweed-film-20261229",
+    "startup-vdyne-trinova-trivita-20261201"
+  ],
+  "storyPatches": 0,
+  "classicPatches": 0,
   "rejectedDetail": [
     {
       "file": "2026-12-21-classic-wii-pointer-20061202.json",
@@ -78,5 +86,10 @@
       "retryAt": 1798857697406,
       "reason": "intel-sakarya-irm-mukavemet-20261231 A 来源只有 0 条可读（需 2 条）；不合格：https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye_Dec_2026.html → blocked（来源访问受限）；https://www.offshore-energy.biz/2026/12/31/subsea7-to-keep-providing-irm-services-offshore-turkiye-for-one-more-year → blocked（来源访问受限）；https://www.subsea7.com/en/media/company-news/20240/Subsea7-awarded-contract-offshore-Turkiye.html → blocked（来源访问受限）；https://www.enerji.gov.tr/haber-detay?id=31945 → http-error（未返回 HTTP 200）；https://www.subsea7.com/en/media/company-news/2026/Subsea7_awarded_contract_extension_offshore_Turkiye.html → blocked（来源访问受限）"
     }
-  ]
+  ],
+  "totals": {
+    "cards": 481,
+    "articles": 726,
+    "classics": 400
+  }
 }
