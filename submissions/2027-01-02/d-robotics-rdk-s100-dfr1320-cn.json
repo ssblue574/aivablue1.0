@@ -1,0 +1,162 @@
+{
+  "id": "d-robotics-rdk-s100-dfr1320-cn",
+  "channel": "product",
+  "kind": "product",
+  "line": "国货自有",
+  "market": "中国大陆",
+  "state": "在售",
+  "name": "地瓜机器人 RDK S100 开发者套件（DFR1320 美标版）",
+  "title": "给巡检照片标出人和车，RDK S100 上的社区程序还能离线写简报",
+  "gist": "社区开发者 uldh 让地瓜机器人 RDK S100 在板端检测物体，按自定规则分级，再生成四行简报。大陆在售的美标套件为 3499 元，模型和运行环境需自行准备。",
+  "brand": "D-Robotics",
+  "brandCountry": "CN",
+  "brandOriginUrl": "https://en.d-robotics.cc/privacy-policy",
+  "model": "RDK S100",
+  "category": "机器人端侧视觉开发套件",
+  "price": {
+    "value": 3499,
+    "currency": "CNY",
+    "type": "DFRobot 创客商城美标版现货价"
+  },
+  "source": "DFRobot 创客商城、地瓜机器人、社区作者 uldh 与 Switch Science",
+  "sourceUrl": "https://www.dfrobot.com.cn/goods-4380.html",
+  "priceSourceUrl": "https://www.dfrobot.com.cn/goods-4380.html",
+  "occurredAt": "2026-12-08",
+  "occurredAtBasis": "北京时间 2026 年 12 月 8 日 22 时 55 分，uldh 在 d32dcc2 首次同时提交 RDK S100 巡检应用的检测器、语言模型调用程序、规则服务、网页和测试样本。后续提交仅改流程图。本次为已售硬件的第三方源码交付，未随附权重，也没有独立发行包。",
+  "smartFeature": "浏览器上传照片后，RDK S100 用 YOLOv8n 检测画面物体，按用户规则判级，再由板端语言模型生成简报，方便巡检人员对照标注图复核。",
+  "smartSourceUrl": "https://raw.githubusercontent.com/uldh/rdk-s100-safety-agent/d32dcc2a30d2041314d9b4083455104db2ba7a0a/README.md",
+  "chinaPrice": {
+    "value": 3499,
+    "currency": "CNY",
+    "type": "现货价",
+    "sourceUrl": "https://www.dfrobot.com.cn/goods-4380.html",
+    "checkedOn": "2027-01-02"
+  },
+  "purchaseLinks": [
+    {
+      "name": "DFRobot 创客商城 · DFR1320 美标现货",
+      "url": "https://www.dfrobot.com.cn/goods-4380.html",
+      "market": "中国大陆"
+    },
+    {
+      "name": "DFRobot 国际商城 · DFR1320 美标现货 499 美元",
+      "url": "https://www.dfrobot.com/product-3167.html",
+      "market": "国际"
+    }
+  ],
+  "verifiedSources": [
+    "https://www.dfrobot.com.cn/goods-4380.html",
+    "https://en.d-robotics.cc/rdks100",
+    "https://developer.d-robotics.cc/rdk_s_doc/RDK",
+    "https://github.com/uldh/rdk-s100-safety-agent/commit/d32dcc2a30d2041314d9b4083455104db2ba7a0a",
+    "https://raw.githubusercontent.com/uldh/rdk-s100-safety-agent/d32dcc2a30d2041314d9b4083455104db2ba7a0a/README.md",
+    "https://raw.githubusercontent.com/uldh/rdk-s100-safety-agent/d32dcc2a30d2041314d9b4083455104db2ba7a0a/project/server.py",
+    "https://en.d-robotics.cc/privacy-policy",
+    "https://www.dfrobot.com/product-3167.html",
+    "https://prtimes.com/main/html/rd/p/000000235.000064534.html"
+  ],
+  "risk": "通用模型可能漏检，规则只判断类别组合，无法核定人与车的距离。简报须人工复核，不能用于自动停机或放行。",
+  "gap": "作者未标明测试套件的插头版本。板端性能来自作者记录，未独立复测。",
+  "coverMode": "runner",
+  "imageStatus": "real",
+  "imageSourceUrl": "https://prcdn.freetls.fastly.net/release_image/64534/235/64534-235-9966e12c9f8b80b67e950a7056de35a7-1000x1000.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+  "imageCredit": "株式会社スイッチサイエンス（Switch Science）供图，RDK S100 标准版主板，PR TIMES 报道规约第 3 条，仅供新闻报道。",
+  "imageLicenseUrl": "https://prtimes.com/main/html/kiyaku",
+  "features": [
+    "浏览器拍照或拖入图片，在本地标出检测对象",
+    "调整规则优先级，保存后用原图重新判级",
+    "在板端生成四行简报，可对照检测框核查"
+  ],
+  "specs": [
+    {
+      "label": "大陆货号",
+      "value": "DFR1320，US 插头"
+    },
+    {
+      "label": "处理器",
+      "value": "六核 Arm Cortex-A78AE"
+    },
+    {
+      "label": "推理算力",
+      "value": "80 TOPS（INT8）"
+    },
+    {
+      "label": "内存",
+      "value": "12GB LPDDR5，96 位"
+    },
+    {
+      "label": "存储",
+      "value": "64GB eMMC"
+    },
+    {
+      "label": "网络",
+      "value": "双千兆以太网口"
+    }
+  ],
+  "story": {
+    "brandLine": "地瓜机器人 · 端侧巡检",
+    "opening": "仓库通道的一张照片同时拍到了人和货车。值班员想先挑出这类画面，再回看人车是否靠得太近。哪些判断能交给开发板，哪些还得自己看？",
+    "chapters": [
+      {
+        "kicker": "01｜看图",
+        "title": "从照片里挑出值得复查的场景",
+        "body": "12 月 8 日，社区作者 uldh 公开了一套在地瓜机器人 RDK S100 上运行的巡检程序。开发者在局域网里打开板卡提供的网页，可以拍照，也可以拖入已有图片。照片送到板上后，程序先把画面转换为检测器所需的格式，再让板载加速器运行 YOLOv8n。网页会把检测框画回原图，列出找到的目标。巡检员拿到一批交接照片时，可以先对着框看一眼，确认远处那辆车有没有被漏掉，再决定是否采用简报里的描述。",
+        "facts": [
+          {
+            "label": "社区作者",
+            "value": "uldh"
+          },
+          {
+            "label": "检测模型",
+            "value": "YOLOv8n"
+          }
+        ]
+      },
+      {
+        "kicker": "02｜分级",
+        "title": "人车同框为什么会改变结果",
+        "body": "按作者附带的规则，画面中单独出现车辆时等级为低，人员和车辆同时出现时升到中。如果还检出剪刀，排在前面的锐器规则会先命中，整张图就会被标为高。用户可以在网页上拖动顺序、修改类别组合和理由，保存后立即用当前照片重算。这个设计方便演示不同岗位的复查标准，也有清楚的局限。站在围栏后的人与远处车辆同框，就可能满足条件。程序没有据此量出两者的距离，也不能证明现场已经发生险情。",
+        "facts": [
+          {
+            "label": "可选类别",
+            "value": "COCO 通用 80 类"
+          },
+          {
+            "label": "匹配方式",
+            "value": "按顺序采用首条命中规则"
+          }
+        ]
+      },
+      {
+        "kicker": "03｜部署",
+        "title": "模型要另装，生成文字还要核对",
+        "body": "作者在 OpenHarmony 6.1.0.31 上使用 Python 3.12.7，检测和简报生成共用板载加速器。部署前要另备检测权重、量化语言模型、分词配置和相应运行库，再按同版说明配置文件路径。语言模型接收的是检测结果与分级提示，网页会逐段显示文字，最后整理为四行。作者记录过模型凭空添加物体的情况，因此又加了输出校正。随源码提供的 13 张测试图片适合检查程序能否正常处理输入，无法给出真实车间的漏检率。",
+        "facts": [
+          {
+            "label": "语言模型",
+            "value": "DeepSeek-R1-Distill-Qwen-1.5B，四位量化"
+          },
+          {
+            "label": "测试材料",
+            "value": "10 张场景图和 3 张边界样例"
+          }
+        ]
+      },
+      {
+        "kicker": "04｜选购",
+        "title": "认准标准版和电源插头",
+        "body": "1 月 2 日核价时，DFRobot 创客商城的 DFR1320 标价 3499 元，显示有 4 件库存。清单写明随箱为美标插头，购买前应确认使用地点的插座和电源规格。国际商城同货号现价 499 美元。日本 Switch Science 的套件另配当地电源，配图只展示标准版硬件，不能用来判断大陆包装内容。这里用的是 12GB 内存、80 TOPS 的 S100，购买时要与 24GB 的 S100P 分清。套件退换与保修请按下单渠道确认，社区程序需要自己部署，原厂商品并未承诺预装或维护这套应用。",
+        "facts": [
+          {
+            "label": "大陆现价",
+            "value": "3499 元"
+          },
+          {
+            "label": "套件版本",
+            "value": "RDK S100-US，DFR1320"
+          }
+        ]
+      }
+    ]
+  }
+}
