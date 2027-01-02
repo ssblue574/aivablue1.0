@@ -1,0 +1,93 @@
+{
+  "id": "classic-mettur-storage-1934",
+  "channel": "classic",
+  "kind": "classic",
+  "line": "精选",
+  "name": "梅图尔大坝水位又满了，库里还装得下当年那么多水吗？",
+  "gist": "水尺能告诉人们水面在哪里，库底积了多少泥却看不出来。印度工程师给一座老水库复测容量，用上了九幅不同水位下的水面轮廓。",
+  "source": "印度塞勒姆县政府、印度中央水委员会、《新印度快报》",
+  "sourceUrl": "https://salem.nic.in/tourist-place/mettur-dam/",
+  "verifiedSources": [
+    "https://salem.nic.in/tourist-place/mettur-dam/",
+    "https://cwc.gov.in/sites/default/files/sedimentation-assessment-mettur-stanley-reservoir-tamil-nadu-through-remote-sensing-may-2020.pdf#page=32",
+    "https://www.newindianexpress.com/states/tamil-nadu/2024/Jul/31/mettur-full-after-2-yrs-82k-cusecs-being-released"
+  ],
+  "occurredAt": "1934",
+  "category": "水库与遥感测量",
+  "risk": "水面变化只能帮助估算相应高程区间内的库容，无法直接看清深水区底部。",
+  "gap": "按梅图尔大坝建成年份记。封面为2024年7月30日十六孔桥实景，遥感测量采用2018至2019年的影像。",
+  "image": null,
+  "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Mettur_Dam_-_16_eye_bridge.jpg",
+  "coverArchiveUrl": "https://commons.wikimedia.org/wiki/File:Mettur_Dam_-_16_eye_bridge.jpg",
+  "imageCredit": "Amirthaprasee 摄，Mettur Dam - 16 eye bridge，Wikimedia Commons，CC0 1.0。",
+  "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Mettur_Dam_-_16_eye_bridge.jpg",
+  "imageStatus": "real",
+  "coverMode": "runner",
+  "status": "editorial-draft",
+  "story": {
+    "brandLine": "印度泰米尔纳德邦 · 梅图尔大坝与斯坦利水库",
+    "opening": "往量杯底铺一层沙，再把水倒到原来的刻度，同样的水位，杯子里装的水却少了。换成一座拦河大坝，既不能随手倒空，也看不清底下的泥，工程师怎么重新标刻度？",
+    "chapters": [
+      {
+        "kicker": "01",
+        "title": "一座水库，几拨人等水",
+        "body": "1925年，印度南部塞勒姆地区在高韦里河上开建梅图尔大坝。九年后工程完工，坝后形成斯坦利水库。下游农民等着引水灌田，发电和居民饮水也要靠它。安排下一轮供水之前，管理人员得知道水位降一截，能拿出多少水。",
+        "facts": [
+          {
+            "label": "开工年份",
+            "value": "1925年"
+          },
+          {
+            "label": "建成年份",
+            "value": "1934年"
+          }
+        ]
+      },
+      {
+        "kicker": "02",
+        "title": "老刻度为什么会变",
+        "body": "库里的泥沙逐年沉积，会占去原来能蓄水的空间。哪怕坝前的水尺一动没动，浅滩也可能已经向水里伸出去一截。印度中央水委员会评估这座水库时，选了一个从天上能看清的量，比较水面处在不同高度时铺开的面积。",
+        "facts": [
+          {
+            "label": "测量对象",
+            "value": "斯坦利水库"
+          },
+          {
+            "label": "要核算的量",
+            "value": "有效库容"
+          }
+        ]
+      },
+      {
+        "kicker": "03",
+        "title": "给同一座水库描九次边",
+        "body": "2018年6月10日，水面高程约216.35米。到了7月28日，水面高程已接近241米。研究人员把这两天和另外七个日期的水域边界分别描出来，每个面积配上当天的高程。将相邻两层之间的水量逐段累加，就能估算这段高度里装了多少水。",
+        "facts": [
+          {
+            "label": "影像时段",
+            "value": "2018至2019年"
+          },
+          {
+            "label": "水面样本",
+            "value": "9组"
+          }
+        ]
+      },
+      {
+        "kicker": "04",
+        "title": "满库后还要盯紧来水",
+        "body": "遥感能复核水位涨落扫过的区域，常年淹在深水下的库底仍难靠这招量清。2024年7月30日，大坝水尺读到满库的120英尺。当天傍晚六点到八点，泄流量从每秒46000立方英尺增至81500立方英尺。即使刻度到了顶，闸门也得跟着来水调整。",
+        "facts": [
+          {
+            "label": "当地满库读数",
+            "value": "120英尺"
+          },
+          {
+            "label": "当晚调度依据",
+            "value": "入库流量"
+          }
+        ]
+      }
+    ]
+  }
+}
